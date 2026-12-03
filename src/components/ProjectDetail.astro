@@ -196,7 +196,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
         also listed in {alsoIn.map((g, i) => <>{i > 0 && " · "}<a href={g.href} class="filter-link" style="color:#c7d0ca;">{g.techName}</a></>)}
       </p>
     )}
-    <BadgeSnippet pageUrl={canonicalPageUrl} dark />
+    <BadgeSnippet pageUrl={canonicalPageUrl} accent={accentText} radius="10px" dark />
 
     <h2 class="disp" style="font-size:21px; font-weight:600; color:#f1f6f2; margin:44px 0 18px;">more {theme.techName} repos</h2>
     <div class="mw-grid3" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px;">
@@ -298,7 +298,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
         Also listed in {alsoIn.map((g, i) => <>{i > 0 && " · "}<a href={g.href} class="filter-link" style="font-weight:600;">{g.techName}</a></>)}
       </p>
     )}
-    <BadgeSnippet pageUrl={canonicalPageUrl} dark={darkShell} />
+    <BadgeSnippet pageUrl={canonicalPageUrl} accent={readableOnLight(chipColor)} radius={radius} />
 
     <h2 class="disp" style="font-size:22px; font-weight:700; margin:44px 0 18px;">More {theme.techName} projects</h2>
     <div class="mw-grid3" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px;">
