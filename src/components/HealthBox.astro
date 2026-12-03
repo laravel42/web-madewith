@@ -1,121 +1,44 @@
 ---
 import type { Theme } from "../config/domains";
 import { formatStars } from "../lib/catalog";
-import type { ActivityTone, ProjectHealth } from "../lib/project-health";
+import type { ProjectHealth } from "../lib/project-health";
 import { projectDisplayName } from "../lib/preview-text";
 
 /**
- * Health & momentum as one compact strip of key numbers (GitHub-header style),
- * with the license and alternatives on a single line underneath.
+ * Health & momentum as a short paragraph of plain sentences (crawlable text with
+ * internal links) for the left column, under Tags. Only facts the page doesn't
+ * already show: activity status, rank in the gallery and in its category,
+ * 30-day star growth, and alternatives. Stars/forks/issues live in the header,
+ * last commit, license and versions in the sidebar.
  */
-interface Props { theme: Theme; health: ProjectHealth; dark?: boolean; }
-const { theme, health, dark = false } = Astro.props;
+interface Props { theme: Theme; health: ProjectHealth; name: string; dark?: boolean; }
+const { theme, health, name, dark = false } = Astro.props;
 const base = `/${theme.slug}`;
-const { activity, rank, categoryRank, growth, releases, community, license, alternatives } = health;
-
-const ink = dark ? "#eef3ef" : "#16201b";
-const muted = dark ? "#a3ada6" : "#5c665f";
-const border = dark ? "#262d29" : "#e3e8e5";
-const bg = dark ? "rgba(255,255,255,.03)" : "#ffffff";
-const tone: Record<ActivityTone, string> = dark
-  ? { good: "#4ade80", ok: "#fbbf24", warn: "#f87171" }
-  : { good: "#16a34a", ok: "#b45309", warn: "#dc2626" };
+const { activity, rank, categoryRank, growth, alternatives } = health;
 const n = (v: number) => v.toLocaleString("en-US");
-// Monorepo tags carry the package name ("shadcn@4.21.0"): show the version.
-const releaseName = releases?.latest.name ?? "";
-const releaseShort = releaseName.lastIndexOf("@") > 0 ? releaseName.slice(releaseName.lastIndexOf("@") + 1) : releaseName;
-const activityShort = activity ? { good: "Active", ok: "Maintained", warn: "Inactive" }[activity.tone] : "";
+
+const status = activity
+  ? { good: "is actively developed", ok: "is still maintained", warn: "looks inactive (no commits for over a year)" }[activity.tone]
+  : "";
+const growthText = growth
+  ? growth.delta > 0
+    ? `It gained ${formatStars(growth.delta)} stars in the last 30 days (+${growth.percent}%).`
+    : `It lost ${formatStars(-growth.delta)} stars in the last 30 days.`
+  : "";
 ---
-<section class="hs" aria-labelledby="hs-title"
-  style={`--hs-ink:${ink}; --hs-muted:${muted}; --hs-border:${border}; --hs-bg:${bg}; --hs-radius:${Math.min(theme.radius, 12)}px;`}>
-  <h2 id="hs-title" class="hs-title">Health &amp; momentum</h2>
-
-  <div class="hs-strip">
-    {activity && (
-      <div class="hs-cell" title={activity.detail}>
-        <span class="hs-dot" style={`background:${tone[activity.tone]};`}></span>
-        <strong>{activityShort}</strong><span class="hs-sub">{activity.short === "today" ? "today" : `${activity.short} ago`}</span>
-      </div>
-    )}
-    <div class="hs-cell" title={`#${n(rank.position)} of ${n(rank.of)} ${theme.techName} projects by GitHub stars`}>
-      <strong>#{n(rank.position)}</strong><span class="hs-sub">{theme.techName} · top {rank.topPercent}%</span>
-    </div>
-    {categoryRank && (
-      <a class="hs-cell hs-link" href={categoryRank.href} title={`#${n(categoryRank.position)} of ${n(categoryRank.of)} in ${categoryRank.label}`}>
-        <strong>#{n(categoryRank.position)}</strong><span class="hs-sub">{categoryRank.label}</span>
-      </a>
-    )}
-    {growth && (
-      <div class="hs-cell" title={`${growth.percent}% stars in the last 30 days`}>
-        <strong style={`color:${growth.delta > 0 ? tone.good : tone.warn};`}>{growth.delta > 0 ? "+" : ""}{formatStars(growth.delta)}</strong><span class="hs-sub">★ 30 days</span>
-      </div>
-    )}
-    {releases && (
-      <a class="hs-cell hs-link" href={releases.latest.url} target="_blank" rel="noopener" title={releaseName}>
-        <strong class="hs-mono">{releaseShort}</strong><span class="hs-sub">latest</span>
-      </a>
-    )}
-    {community?.forks && (
-      <div class="hs-cell">
-        <strong>{formatStars(community.forks)}</strong><span class="hs-sub">forks</span>
-      </div>
-    )}
-    {community?.issues && (
-      <div class="hs-cell">
-        <strong>{formatStars(community.issues)}</strong><span class="hs-sub">issues</span>
-      </div>
-    )}
-  </div>
-
-  <p class="hs-line">
-    <span class="hs-badge" style={`color:${tone[license.tone]}; border-color:${tone[license.tone]};`}>{license.name}</span>
-    <span>{license.summary}</span>
-  </p>
+<p class="hm" style={`--hm-ink:${dark ? "#c7d0ca" : "#3a443f"}; --hm-strong:${dark ? "#f1f6f2" : "#16201b"};`}>
+  {name} {status && <>{status} and </>}ranks <strong>#{n(rank.position)}</strong> of {n(rank.of)} {theme.techName} projects
+  by GitHub stars (top {rank.topPercent}%){categoryRank ? <>, and <strong>#{n(categoryRank.position)}</strong> of {n(categoryRank.of)} in <a href={categoryRank.href}>{categoryRank.label}</a>.</> : "."}
+  {growthText && <> {growthText}</>}
   {alternatives.length > 0 && categoryRank && (
-    <p class="hs-line">
-      <span class="hs-key">Alternatives:</span>
-      {alternatives.map((p, i) => <>{i > 0 && <span class="hs-sep">·</span>}<a href={`${base}/project/${p.slug}/`}>{projectDisplayName(p)}</a></>)}
-      <span class="hs-sep">·</span><a class="hs-muted-link" href={categoryRank.href}>all {categoryRank.label}</a>
-    </p>
+    <> Popular alternatives: {alternatives.map((p, i) => <>{i > 0 && (i === alternatives.length - 1 ? " and " : ", ")}<a href={`${base}/project/${p.slug}/`}>{projectDisplayName(p)}</a></>)},
+    or browse <a href={categoryRank.href}>all {categoryRank.label} projects</a>.</>
   )}
-</section>
+</p>
 
 <style>
-  .hs { margin-top: 36px; color: var(--hs-ink); }
-  .hs-title {
-    margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
-    color: var(--hs-muted);
-  }
-  .hs-strip {
-    display: flex; flex-wrap: wrap;
-    border: 1px solid var(--hs-border); border-radius: var(--hs-radius); background: var(--hs-bg);
-    overflow: hidden;
-  }
-  .hs-cell {
-    display: flex; align-items: baseline; gap: 6px; flex: 1 1 auto;
-    padding: 11px 16px; font-size: 14px; white-space: nowrap;
-    border-left: 1px solid var(--hs-border); margin-left: -1px;
-    color: inherit; text-decoration: none;
-  }
-  .hs-cell strong { font-size: 15.5px; font-weight: 750; }
-  .hs-sub { color: var(--hs-muted); font-size: 13px; }
-  .hs-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px !important; }
-  .hs-dot { width: 8px; height: 8px; border-radius: 50%; align-self: center; }
-  .hs-link:hover strong, .hs-link:hover .hs-sub { text-decoration: underline; text-underline-offset: 3px; }
-  .hs-link:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
-
-  .hs-line { margin: 10px 2px 0; font-size: 13.5px; line-height: 1.5; color: var(--hs-muted); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
-  .hs-line a { color: var(--hs-ink); font-weight: 600; text-decoration: none; }
-  .hs-line a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .hs-line .hs-muted-link { color: var(--hs-muted); font-weight: 500; }
-  .hs-key { color: var(--hs-ink); font-weight: 600; }
-  .hs-sep { opacity: .5; }
-  .hs-badge {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700;
-    padding: 1px 7px; border: 1px solid; border-radius: 5px;
-  }
-
-  @media (max-width: 560px) {
-    .hs-cell { flex: 1 1 45%; padding: 10px 12px; border-top: 1px solid var(--hs-border); margin-top: -1px; }
-  }
+  .hm { margin: 0; font-size: 15px; line-height: 1.7; color: var(--hm-ink); max-width: 68ch; }
+  .hm strong { color: var(--hm-strong); font-weight: 700; }
+  .hm a { color: var(--hm-strong); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+  .hm a:hover { text-decoration-color: currentColor; }
 </style>

@@ -154,6 +154,10 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
             </div>
           </div>
         )}
+        <div style="margin-top:34px;">
+          <h2 class="disp" style="font-size:22px; font-weight:600; color:#f1f6f2; margin:0 0 14px;"># health &amp; momentum</h2>
+          <HealthBox theme={theme} health={health} name={displayName} dark />
+        </div>
       </div>
       <div>
         <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:15px;">
@@ -169,6 +173,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
           ))}
           <div style={`border-top:1px solid #1c211e; margin-top:14px; padding-top:14px; display:flex; justify-content:space-between; font-size:12.5px;`}><span style={`color:${muted};`}>last commit</span><span style="color:#c7d0ca;">{timeAgo(project.pushedAt) || project.updated}</span></div>
           <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-top:9px;"><span style={`color:${muted};`}>license</span><a href={`${base}/?license=${encodeURIComponent(project.license)}`} class="filter-link" style="color:#c7d0ca;">{project.license}</a></div>
+          <div style={`font-size:11.5px; color:${muted}; line-height:1.45; margin-top:5px;`}>{health.license.summary}</div>
         </div>
         {versions.length > 0 && (
           <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:13px 15px; margin-top:16px;">
@@ -181,7 +186,6 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
       </div>
     </div>
 
-    <HealthBox theme={theme} health={health} dark />
     {descriptionHtml && (
       <section style="margin-top:44px;">
         <h2 class="disp" style="font-size:21px; font-weight:600; color:#f1f6f2; margin:0 0 14px;"># about</h2>
@@ -253,6 +257,10 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
             </div>
           </div>
         )}
+        <div style="margin-top:34px;">
+          <h2 class="disp" style="font-size:22px; font-weight:700; margin:0 0 14px;">Health &amp; momentum</h2>
+          <HealthBox theme={theme} health={health} name={displayName} dark={darkShell} />
+        </div>
       </div>
       <div>
         <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:16px;`}>
@@ -268,6 +276,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
           ))}
           <div style="border-top:1px solid #f0f2f0; margin-top:14px; padding-top:14px; display:flex; justify-content:space-between; font-size:13.5px;"><span style={`color:${cardMuted};`}>Last updated</span><span style="font-weight:600;">{timeAgo(project.pushedAt) || project.updated}</span></div>
           <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-top:9px;"><span style={`color:${cardMuted};`}>License</span><a href={`${base}/?license=${encodeURIComponent(project.license)}`} class="filter-link" style="font-weight:600; color:inherit;">{project.license}</a></div>
+          <div style={`font-size:12.5px; color:${cardMuted}; line-height:1.45; margin-top:5px;`}>{health.license.summary}</div>
         </div>
         {versions.length > 0 && (
           <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:13px 16px; margin-top:16px;`}>
@@ -280,7 +289,6 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
       </div>
     </div>
 
-    <HealthBox theme={theme} health={health} dark={darkShell} />
     {descriptionHtml && (
       <section style="margin-top:44px;">
         <h2 class="disp" style="font-size:22px; font-weight:700; margin:0 0 14px;">About this project</h2>
