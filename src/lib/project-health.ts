@@ -11,7 +11,8 @@ import { categoryHref } from "./category-pages";
 export type ActivityTone = "good" | "ok" | "warn";
 
 export interface ProjectHealth {
-  activity: { label: string; detail: string; tone: ActivityTone } | null;
+  /** `short` is the compact age for a big-number tile: "3d", "3 mo", "2 yr". */
+  activity: { label: string; detail: string; short: string; tone: ActivityTone } | null;
   rank: { position: number; of: number; topPercent: number };
   categoryRank: { position: number; of: number; label: string; href: string } | null;
   growth: { delta: number; percent: number } | null;
@@ -30,9 +31,10 @@ function activityOf(pushedAt: string | undefined, now: number): ProjectHealth["a
   const ago =
     days === 0 ? "today" : days === 1 ? "yesterday" : days < 60 ? `${days} days ago`
     : days < 730 ? `${Math.round(days / 30.44)} months ago` : `${Math.floor(days / 365)} years ago`;
-  if (days <= 90) return { label: "Actively developed", detail: `Last commit ${ago}`, tone: "good" };
-  if (days <= 365) return { label: "Maintained", detail: `Last commit ${ago}`, tone: "ok" };
-  return { label: "Inactive", detail: `No commits for ${ago.replace(" ago", "")}`, tone: "warn" };
+  const short = days === 0 ? "today" : days < 60 ? `${days}d` : days < 730 ? `${Math.round(days / 30.44)} mo` : `${Math.floor(days / 365)} yr`;
+  if (days <= 90) return { label: "Actively developed", detail: `Last commit ${ago}`, short, tone: "good" };
+  if (days <= 365) return { label: "Maintained", detail: `Last commit ${ago}`, short, tone: "ok" };
+  return { label: "Inactive", detail: `No commits for ${ago.replace(" ago", "")}`, short, tone: "warn" };
 }
 
 const PERMISSIVE = /^(MIT|MIT-0|Apache-2\.0|BSD-[0-4]-Clause(-Clear)?|ISC|0BSD|Unlicense|CC0-1\.0|Zlib|BSL-1\.0|WTFPL|PostgreSQL)$/i;

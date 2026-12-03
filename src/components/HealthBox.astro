@@ -1,5 +1,6 @@
 ---
 import type { Theme } from "../config/domains";
+import { readableOn, readableOnSurfaceDark, tint } from "../config/accessible-color";
 import { formatStars } from "../lib/catalog";
 import type { ActivityTone, ProjectHealth } from "../lib/project-health";
 import { projectDisplayName } from "../lib/preview-text";
@@ -7,85 +8,193 @@ import { projectDisplayName } from "../lib/preview-text";
 interface Props { theme: Theme; health: ProjectHealth; dark?: boolean; }
 const { theme, health, dark = false } = Astro.props;
 const base = `/${theme.slug}`;
-
-const ink = dark ? "#e8efe9" : "#16201b";
-const muted = dark ? "#a8b2ab" : "#5c665f";
-const border = dark ? "#232a26" : "#e3e8e5";
-const bg = dark ? "#0f1311" : "#ffffff";
-const tone: Record<ActivityTone, string> = dark
-  ? { good: "#4ade80", ok: "#fbbf24", warn: "#f87171" }
-  : { good: "#16a34a", ok: "#b45309", warn: "#dc2626" };
-const n = (v: number) => v.toLocaleString("en-US");
-const title = theme.variant === "terminal" ? "# health & momentum" : "Health & momentum";
 const { activity, rank, categoryRank, growth, releases, community, license, alternatives } = health;
+
+// Surfaces: a faint wash of the gallery's accent so the box belongs to its theme.
+const shell = dark ? "#0c0f0e" : "#ffffff";
+const surface = dark ? tint(theme.accent, 7, "#0f1311") : tint(theme.accent, 4, "#ffffff");
+const tile = dark ? "#121715" : "#ffffff";
+const border = dark ? "#232a26" : tint(theme.accent, 14, "#e6ebe8");
+const ink = dark ? "#eef3ef" : "#16201b";
+const muted = dark ? "#a3ada6" : "#5c665f";
+const accentInk = dark ? readableOnSurfaceDark(theme.accent, tile) : readableOn(theme.accent, tile);
+const radius = Math.min(theme.radius, 16);
+
+const TONES: Record<ActivityTone, { fg: string; bg: string }> = dark
+  ? { good: { fg: "#4ade80", bg: "rgba(74,222,128,.12)" }, ok: { fg: "#fbbf24", bg: "rgba(251,191,36,.12)" }, warn: { fg: "#f87171", bg: "rgba(248,113,113,.12)" } }
+  : { good: { fg: "#15803d", bg: "#dcfce7" }, ok: { fg: "#a16207", bg: "#fef3c7" }, warn: { fg: "#b91c1c", bg: "#fee2e2" } };
+const n = (v: number) => v.toLocaleString("en-US");
+// Bar for "top X%": a top-1% project fills it, the median half of it.
+const topFill = Math.max(4, Math.min(100, 100 - rank.topPercent + 1));
+const heading = theme.variant === "terminal" ? "health & momentum" : "Health & momentum";
+// Monorepo tags carry the package name ("shadcn@4.21.0", "@scope/pkg@0.3.1"):
+// the tile shows the version, the full tag is in the tooltip.
+const releaseName = releases?.latest.name ?? "";
+const releaseShort = releaseName.lastIndexOf("@") > 0 ? releaseName.slice(releaseName.lastIndexOf("@") + 1) : releaseName;
 ---
-<section class="health-box" aria-labelledby="health-title"
-  style={`margin-top:44px; border:1px solid ${border}; border-radius:${Math.min(theme.radius, 14)}px; background:${bg}; color:${ink}; padding:22px 24px;`}>
-  <h2 id="health-title" class="disp" style="font-size:20px; font-weight:700; margin:0 0 16px;">{title}</h2>
-  <dl class="health-grid">
+<section class="hb" aria-labelledby="hb-title"
+  style={`--hb-surface:${surface}; --hb-tile:${tile}; --hb-border:${border}; --hb-ink:${ink}; --hb-muted:${muted}; --hb-accent:${accentInk}; --hb-accent-raw:${theme.accent}; --hb-radius:${radius}px; --hb-shell:${shell};`}>
+  <header class="hb-head">
+    <div class="hb-title-wrap">
+      <span class="hb-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 12h4l2.5-6 5 12L17 12h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <h2 id="hb-title" class="disp hb-title">{heading}</h2>
+    </div>
     {activity && (
-      <div>
-        <dt style={`color:${muted};`}>Activity</dt>
-        <dd><span class="dot" style={`background:${tone[activity.tone]};`}></span><strong>{activity.label}</strong> · {activity.detail}</dd>
+      <span class="hb-pill" style={`color:${TONES[activity.tone].fg}; background:${TONES[activity.tone].bg};`}>
+        <span class="hb-dot" style={`background:${TONES[activity.tone].fg};`}></span>{activity.label}
+      </span>
+    )}
+  </header>
+
+  <div class="hb-grid">
+    <div class="hb-tile">
+      <span class="hb-label">Popularity</span>
+      <span class="hb-value">#{n(rank.position)}</span>
+      <span class="hb-caption">of {n(rank.of)} {theme.techName} projects</span>
+      <span class="hb-bar" role="img" aria-label={`Top ${rank.topPercent}% by GitHub stars`}><span style={`width:${topFill}%;`}></span></span>
+      <span class="hb-caption hb-strong">Top {rank.topPercent}%</span>
+    </div>
+
+    {categoryRank && (
+      <a class="hb-tile hb-link" href={categoryRank.href}>
+        <span class="hb-label">In {categoryRank.label}</span>
+        <span class="hb-value">#{n(categoryRank.position)}</span>
+        <span class="hb-caption">of {n(categoryRank.of)} {categoryRank.label.toLowerCase()} projects</span>
+        <span class="hb-more">See the category →</span>
+      </a>
+    )}
+
+    {activity && (
+      <div class="hb-tile">
+        <span class="hb-label">Last commit</span>
+        <span class="hb-value" style={`color:${TONES[activity.tone].fg};`}>{activity.short}</span>
+        <span class="hb-caption">{activity.detail}</span>
       </div>
     )}
-    <div>
-      <dt style={`color:${muted};`}>Popularity</dt>
-      <dd>
-        <strong>#{n(rank.position)}</strong> of {n(rank.of)} {theme.techName} projects (top {rank.topPercent}%)
-        {categoryRank && <> · <a href={categoryRank.href} style="color:inherit;"><strong>#{n(categoryRank.position)}</strong> of {n(categoryRank.of)} in {categoryRank.label}</a></>}
-      </dd>
-    </div>
+
     {growth && (
-      <div>
-        <dt style={`color:${muted};`}>Momentum</dt>
-        <dd>
-          <span class="dot" style={`background:${growth.delta > 0 ? tone.good : tone.warn};`}></span>
-          <strong>{growth.delta > 0 ? "+" : ""}{n(growth.delta)} stars</strong> in the last 30 days ({growth.delta > 0 ? "+" : ""}{growth.percent}%)
-        </dd>
+      <div class="hb-tile">
+        <span class="hb-label">Momentum · 30 days</span>
+        <span class="hb-value" style={`color:${growth.delta > 0 ? TONES.good.fg : TONES.warn.fg};`}>{growth.delta > 0 ? "+" : ""}{formatStars(growth.delta)} ★</span>
+        <span class="hb-caption">{growth.delta > 0 ? "+" : ""}{growth.percent}% stars</span>
       </div>
     )}
+
     {releases && (
-      <div>
-        <dt style={`color:${muted};`}>Releases</dt>
-        <dd>Latest <a href={releases.latest.url} target="_blank" rel="noopener" style="color:inherit;"><strong>{releases.latest.name}</strong></a>{releases.count > 1 && <> · {releases.count} recent releases</>}</dd>
-      </div>
+      <a class="hb-tile hb-link" href={releases.latest.url} target="_blank" rel="noopener">
+        <span class="hb-label">Latest release</span>
+        <span class="hb-value hb-mono hb-ellipsis" title={releaseName}>{releaseShort}</span>
+        <span class="hb-caption">{releases.count > 1 ? `${releases.count} recent releases` : "on GitHub"} ↗</span>
+      </a>
     )}
+
     {community && (
-      <div>
-        <dt style={`color:${muted};`}>Community</dt>
-        <dd>
-          {[
-            community.forks && `${formatStars(community.forks)} forks`,
-            community.issues && `${formatStars(community.issues)} open issues`,
-            community.watchers && `${formatStars(community.watchers)} watchers`,
-          ].filter(Boolean).join(" · ")}
-        </dd>
+      <div class="hb-tile">
+        <span class="hb-label">Community</span>
+        <div class="hb-stats">
+          {community.forks && <span><strong>{formatStars(community.forks)}</strong> forks</span>}
+          {community.issues && <span><strong>{formatStars(community.issues)}</strong> open issues</span>}
+          {community.watchers && <span><strong>{formatStars(community.watchers)}</strong> watchers</span>}
+        </div>
       </div>
     )}
-    <div>
-      <dt style={`color:${muted};`}>License</dt>
-      <dd><span class="dot" style={`background:${tone[license.tone]};`}></span><strong>{license.name}</strong>: {license.summary}</dd>
+  </div>
+
+  <div class="hb-license">
+    <span class="hb-badge" style={`color:${TONES[license.tone].fg}; background:${TONES[license.tone].bg};`}>{license.name}</span>
+    <span class="hb-license-text">{license.summary}</span>
+  </div>
+
+  {alternatives.length > 0 && categoryRank && (
+    <div class="hb-alts">
+      <span class="hb-label">Alternatives</span>
+      <div class="hb-chips">
+        {alternatives.map((p) => (
+          <a class="hb-chip" href={`${base}/project/${p.slug}/`}>
+            <span class="hb-chip-name">{projectDisplayName(p)}</span>
+            <span class="hb-chip-stars">★ {formatStars(p.stars)}</span>
+          </a>
+        ))}
+        <a class="hb-chip hb-chip-all" href={categoryRank.href}>All {categoryRank.label} →</a>
+      </div>
     </div>
-    {alternatives.length > 0 && categoryRank && (
-      <div>
-        <dt style={`color:${muted};`}>Alternatives</dt>
-        <dd>
-          {alternatives.map((p, i) => <>{i > 0 && " · "}<a href={`${base}/project/${p.slug}/`} style="color:inherit; font-weight:600;">{projectDisplayName(p)}</a> <span style={`color:${muted};`}>({formatStars(p.stars)} ★)</span></>)}
-          {" · "}<a href={categoryRank.href} style={`color:${muted};`}>all {categoryRank.label} →</a>
-        </dd>
-      </div>
-    )}
-  </dl>
+  )}
 </section>
 
 <style>
-  .health-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0; }
-  .health-grid > div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; align-items: baseline; font-size: 14.5px; line-height: 1.55; }
-  .health-grid dt { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
-  .health-grid dd { margin: 0; }
-  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
+  .hb {
+    margin-top: 44px;
+    padding: 22px;
+    border: 1px solid var(--hb-border);
+    border-radius: var(--hb-radius);
+    background: var(--hb-surface);
+    color: var(--hb-ink);
+    position: relative;
+    overflow: hidden;
+  }
+  /* accent hairline across the top edge */
+  .hb::before {
+    content: "";
+    position: absolute; inset: 0 0 auto 0; height: 3px;
+    background: linear-gradient(90deg, var(--hb-accent-raw), transparent 85%);
+  }
+  .hb-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .hb-title-wrap { display: flex; align-items: center; gap: 10px; }
+  .hb-icon {
+    width: 32px; height: 32px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+    color: var(--hb-accent); background: var(--hb-tile); border: 1px solid var(--hb-border);
+  }
+  .hb-title { font-size: 19px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+  .hb-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px; }
+  .hb-dot { width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 20%, transparent); }
+
+  .hb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  .hb-tile {
+    display: flex; flex-direction: column; gap: 3px; min-width: 0;
+    padding: 14px 15px; border-radius: calc(var(--hb-radius) - 4px);
+    background: var(--hb-tile); border: 1px solid var(--hb-border);
+    color: inherit; text-decoration: none;
+  }
+  .hb-link { transition: border-color .15s, transform .15s; }
+  .hb-link:hover { border-color: var(--hb-accent); transform: translateY(-1px); }
+  .hb-link:focus-visible { outline: 2px solid var(--hb-accent); outline-offset: 2px; }
+  .hb-label { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--hb-muted); }
+  .hb-value { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-top: 2px; overflow-wrap: anywhere; }
+  .hb-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal; }
+  .hb-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 20px; font-weight: 700; }
+  .hb-caption { font-size: 13px; color: var(--hb-muted); line-height: 1.4; }
+  .hb-strong { color: var(--hb-accent); font-weight: 700; }
+  .hb-more { font-size: 12.5px; font-weight: 600; color: var(--hb-accent); margin-top: auto; padding-top: 6px; }
+  .hb-bar { display: block; height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--hb-muted) 18%, transparent); margin-top: 8px; overflow: hidden; }
+  .hb-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--hb-accent-raw); }
+  .hb-stats { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; font-size: 13.5px; color: var(--hb-muted); }
+  .hb-stats strong { color: var(--hb-ink); font-size: 16px; margin-right: 3px; }
+
+  .hb-license {
+    display: flex; align-items: flex-start; gap: 12px; margin-top: 10px; padding: 12px 15px;
+    border-radius: calc(var(--hb-radius) - 4px); background: var(--hb-tile); border: 1px solid var(--hb-border);
+  }
+  .hb-badge { flex: none; font-size: 12.5px; font-weight: 800; padding: 3px 10px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .hb-license-text { font-size: 14px; line-height: 1.5; }
+
+  .hb-alts { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+  .hb-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hb-chip {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+    background: var(--hb-tile); border: 1px solid var(--hb-border); color: inherit; text-decoration: none; font-size: 13.5px;
+    transition: border-color .15s;
+  }
+  .hb-chip:hover { border-color: var(--hb-accent); }
+  .hb-chip-name { font-weight: 700; }
+  .hb-chip-stars { color: var(--hb-muted); font-size: 12.5px; }
+  .hb-chip-all { color: var(--hb-accent); font-weight: 600; }
+
   @media (max-width: 560px) {
-    .health-grid > div { grid-template-columns: 1fr; gap: 2px; }
+    .hb { padding: 16px; }
+    .hb-grid { grid-template-columns: 1fr 1fr; }
+    .hb-value { font-size: 22px; }
+    .hb-license { flex-direction: column; gap: 8px; }
   }
 </style>
