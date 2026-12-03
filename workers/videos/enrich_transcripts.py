@@ -115,6 +115,19 @@ def normalize_result(raw: dict[str, Any], generated: dict[str, Any], duration_se
     if not isinstance(seo, str) or len(seo.strip()) < 40:
         raise ValueError("seoDescription must be a meaningful sentence")
 
+    # Smaller models sometimes invent trailing chapters past the end of the
+    # video. Drop those rather than the whole result, as long as real chapters
+    # remain; a fully out-of-range answer still fails below.
+    def _start(c: Any) -> float | None:
+        try:
+            return float(c["startTime"])
+        except (KeyError, TypeError, ValueError):
+            return None
+    if duration_seconds > 0:
+        within = [c for c in chapters if isinstance(c, dict) and (s := _start(c)) is not None and s < duration_seconds]
+        if within and len(within) < len(chapters):
+            chapters = within
+
     slugs = unique_slugs([str(c.get("title", "")).strip() for c in chapters])
     normalized: list[dict[str, Any]] = []
     body_sections: list[str] = []
@@ -216,6 +229,31 @@ TIMESTAMPED RAW CAPTIONS
 """.strip()
 
 
+# Set once a server rejects response_format json_object (LM Studio), so later
+# requests in the same run go straight to json_schema instead of failing first.
+_JSON_SCHEMA_ONLY = False
+# Servers that enforce json_schema (LM Studio) then can't omit what normalize_result requires.
+_JSON_SCHEMA_FORMAT = {"type": "json_schema", "json_schema": {"name": "enrichment", "strict": True, "schema": {
+    "type": "object",
+    "required": ["seoDescription", "chapters", "summary"],
+    "properties": {
+        "seoDescription": {"type": "string", "minLength": 100},
+        "summary": {"type": "string", "minLength": 20},
+        "chapters": {"type": "array", "minItems": 1, "items": {
+            "type": "object",
+            "required": ["title", "description", "startTime", "endTime"],
+            "properties": {
+                "title": {"type": "string", "minLength": 1},
+                "description": {"type": "string", "minLength": 1},
+                "startTime": {"type": "number"},
+                "endTime": {"type": "number"},
+                "transcript": {"type": "string"},
+            },
+        }},
+    },
+}}}
+
+
 class TruncatedOutput(RuntimeError):
     """The model ran out of output tokens before finishing the JSON."""
 
@@ -223,6 +261,7 @@ class TruncatedOutput(RuntimeError):
 def generate(client: Any, model: str, prompt: str, max_output_tokens: int = MAX_OUTPUT_TOKENS,
              use_chat: bool = False, log: Any = print) -> dict[str, Any]:
     import openai
+    global _JSON_SCHEMA_ONLY
 
     # Misconfiguration fails the same way on every retry — surface it at once.
     fatal = (openai.AuthenticationError, openai.PermissionDeniedError, openai.NotFoundError, openai.BadRequestError)
@@ -231,7 +270,7 @@ def generate(client: Any, model: str, prompt: str, max_output_tokens: int = MAX_
         # Chat Completions API, not the Responses API.
         kwargs: dict[str, Any] = {"model": model, "messages": [{"role": "user", "content": prompt}],
                                   "max_tokens": max_output_tokens,
-                                  "response_format": {"type": "json_object"}}
+                                  "response_format": _JSON_SCHEMA_FORMAT if _JSON_SCHEMA_ONLY else {"type": "json_object"}}
     else:
         kwargs = {"model": model, "input": prompt, "max_output_tokens": max_output_tokens}
         if model.startswith("gpt-5"):
@@ -259,9 +298,9 @@ def generate(client: Any, model: str, prompt: str, max_output_tokens: int = MAX_
                     detail = f"{exc} {getattr(exc, 'body', '')} {getattr(getattr(exc, 'response', None), 'text', '')}"
                     if kwargs.get("response_format", {}).get("type") != "json_object" or "response_format" not in detail:
                         raise
-                    kwargs["response_format"] = {"type": "json_schema",
-                                                 "json_schema": {"name": "enrichment", "schema": {"type": "object"}}}
-                    log("    ↻ server rejected json_object; retrying with json_schema")
+                    _JSON_SCHEMA_ONLY = True
+                    kwargs["response_format"] = _JSON_SCHEMA_FORMAT
+                    log("    ↻ server rejected json_object; using json_schema from now on")
                     response = client.chat.completions.create(**kwargs)
                 dt = time.time() - t0
                 usage = getattr(response, "usage", None)
