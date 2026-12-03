@@ -250,7 +250,19 @@ def generate(client: Any, model: str, prompt: str, max_output_tokens: int = MAX_
         try:
             t0 = time.time()
             if use_chat:
-                response = client.chat.completions.create(**kwargs)
+                try:
+                    response = client.chat.completions.create(**kwargs)
+                except openai.BadRequestError as exc:
+                    # LM Studio only accepts json_schema / text ("'response_format.type'
+                    # must be 'json_schema' or 'text'"). An open object schema keeps
+                    # the output constrained to JSON without pinning its fields.
+                    detail = f"{exc} {getattr(exc, 'body', '')} {getattr(getattr(exc, 'response', None), 'text', '')}"
+                    if kwargs.get("response_format", {}).get("type") != "json_object" or "response_format" not in detail:
+                        raise
+                    kwargs["response_format"] = {"type": "json_schema",
+                                                 "json_schema": {"name": "enrichment", "schema": {"type": "object"}}}
+                    log("    ↻ server rejected json_object; retrying with json_schema")
+                    response = client.chat.completions.create(**kwargs)
                 dt = time.time() - t0
                 usage = getattr(response, "usage", None)
                 if usage is not None:
@@ -259,6 +271,13 @@ def generate(client: Any, model: str, prompt: str, max_output_tokens: int = MAX_
                     log(f"    ← {dt:.1f}s")
                 choice = response.choices[0]
                 if choice.finish_reason == "length":
+                    out_tokens = getattr(usage, "completion_tokens", None) or 0
+                    if usage is not None and out_tokens < max_output_tokens * 0.9:
+                        # Stopped well short of max_tokens: the server's context
+                        # window filled up (prompt + output), not our output cap.
+                        raise TruncatedOutput(
+                            f"the server's context window is full ({usage.prompt_tokens:,} in + {out_tokens:,} out); "
+                            "load the model with a longer context length (e.g. 32768 in LM Studio)")
                     raise TruncatedOutput(f"output cut off at max_tokens={max_output_tokens}")
                 return parse_model_json(choice.message.content or "")
             response = client.responses.create(**kwargs)

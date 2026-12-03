@@ -67,6 +67,19 @@ BLOG_COUNT = os.getenv("BLOG_COUNT", "10")
 CRAWL_HOURS = os.getenv("CRAWL_HOURS", "4")
 ENRICH_LIMIT = os.getenv("ENRICH_LIMIT", "25")
 ENRICH_SINCE_DAYS = os.getenv("ENRICH_SINCE_DAYS", "14")
+# Video summaries on a local OpenAI-compatible server (LM Studio, Ollama, vLLM)
+# instead of OpenAI/OpenRouter, e.g. VIDEO_LLM_URL=http://localhost:1234/v1 and
+# VIDEO_LLM_MODEL=openai/gpt-oss-20b. Unset: the hosted default.
+VIDEO_LLM_URL = os.getenv("VIDEO_LLM_URL", "")
+VIDEO_LLM_MODEL = os.getenv("VIDEO_LLM_MODEL", "")
+
+
+def video_llm_args() -> list[str]:
+    if not VIDEO_LLM_URL:
+        return []
+    if not VIDEO_LLM_MODEL:
+        die("VIDEO_LLM_URL is set but VIDEO_LLM_MODEL is not (e.g. VIDEO_LLM_MODEL=openai/gpt-oss-20b)")
+    return ["--base-url", VIDEO_LLM_URL, "--model", VIDEO_LLM_MODEL]
 BLOG_CONCURRENCY = os.getenv("BLOG_CONCURRENCY", "3")
 
 BLOCK_EXIT = 75  # transcriber's "this IP is flagged" signal
@@ -263,13 +276,15 @@ def cmd_videos_publish() -> None:
     elif code != 0:
         die(f"transcription failed with exit {code} — aborting", code)
 
-    step("2/4 Enrich transcripts (chapters, summary, SEO)")
-    if py(VIDEOS / "enrich_transcripts.py", "--limit", LIMIT, "--workers", WORKER_COUNT,
-          "--max-output-tokens", "32000") != 0:
+    step("2/4 Enrich transcripts (chapters, summary, SEO)" + (f" via {VIDEO_LLM_URL}" if VIDEO_LLM_URL else ""))
+    # A local server runs one model on one GPU: parallel requests only queue up.
+    workers = "1" if VIDEO_LLM_URL and "WORKERS" not in os.environ else WORKER_COUNT
+    if py(VIDEOS / "enrich_transcripts.py", "--limit", LIMIT, "--workers", workers,
+          "--max-output-tokens", "32000", *video_llm_args()) != 0:
         warn("some enrichments failed — they retry automatically on the next run")
 
     step("3/4 Rewrite descriptions for non-enriched videos")
-    if py(VIDEOS / "rewrite_descriptions.py", "--limit", LIMIT) != 0:
+    if py(VIDEOS / "rewrite_descriptions.py", "--limit", LIMIT, *video_llm_args()) != 0:
         warn("some description rewrites failed — they retry automatically on the next run")
 
     step("4/4 Publish video JSON")
