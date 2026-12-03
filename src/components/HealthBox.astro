@@ -11,11 +11,22 @@ import { projectDisplayName } from "../lib/preview-text";
  * 30-day star growth, and alternatives. Stars/forks/issues live in the header,
  * last commit, license and versions in the sidebar.
  */
-interface Props { theme: Theme; health: ProjectHealth; name: string; /** Terminal card (#101410) instead of a white one. */ dark?: boolean; }
-const { theme, health, name, dark = false } = Astro.props;
+interface Props {
+  theme: Theme; health: ProjectHealth; name: string;
+  /** Ink for ranks, links and the icon, readable on the card's background. */
+  accent: string;
+  /** Terminal card (#101410) instead of a white one. */
+  dark?: boolean;
+}
+const { theme, health, name, accent, dark = false } = Astro.props;
 const base = `/${theme.slug}`;
 const { activity, rank, categoryRank, growth, alternatives } = health;
 const n = (v: number) => v.toLocaleString("en-US");
+// A grey brand accent (Express) would make the highlights dimmer than the body
+// text: fall back to the strong ink so ranks and links still stand out.
+const rgb = (accent.match(/^#?([0-9a-f]{6})$/i)?.[1] ?? "").match(/../g)?.map((x) => parseInt(x, 16)) ?? [];
+const neutral = rgb.length === 3 && Math.max(...rgb) - Math.min(...rgb) < 28;
+const hi = neutral ? (dark ? "#f1f6f2" : "#16201b") : accent;
 
 const status = activity
   ? { good: "is actively developed", ok: "is still maintained", warn: "looks inactive (no commits for over a year)" }[activity.tone]
@@ -26,19 +37,26 @@ const growthText = growth
     : `It lost ${formatStars(-growth.delta)} stars in the last 30 days.`
   : "";
 ---
-<p class="hm" style={`--hm-ink:${dark ? "#c7d0ca" : "#3a443f"}; --hm-strong:${dark ? "#f1f6f2" : "#16201b"};`}>
-  {name} {status && <>{status} and </>}ranks <strong>#{n(rank.position)}</strong> of {n(rank.of)} {theme.techName} projects
-  by GitHub stars (top {rank.topPercent}%){categoryRank ? <>, and <strong>#{n(categoryRank.position)}</strong> of {n(categoryRank.of)} in <a href={categoryRank.href}>{categoryRank.label}</a>.</> : "."}
-  {growthText && <> {growthText}</>}
-  {alternatives.length > 0 && categoryRank && (
-    <> Popular alternatives: {alternatives.map((p, i) => <>{i > 0 && (i === alternatives.length - 1 ? " and " : ", ")}<a href={`${base}/project/${p.slug}/`}>{projectDisplayName(p)}</a></>)},
-    or browse <a href={categoryRank.href}>all {categoryRank.label} projects</a>.</>
-  )}
-</p>
+<div class="hm" style={`--hm-ink:${dark ? "#c7d0ca" : "#3a443f"}; --hm-muted:${dark ? "#a8b2ab" : "#5c665f"}; --hm-accent:${hi};`}>
+  <svg class="hm-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"></polyline><polyline points="14 7 21 7 21 14"></polyline></svg>
+  <p>
+    {name} {status && <>{status} and </>}ranks <strong>#{n(rank.position)}</strong> of {n(rank.of)} {theme.techName} projects
+    by GitHub stars <span class="hm-muted">(top {rank.topPercent}%)</span>{categoryRank ? <>, and <strong>#{n(categoryRank.position)}</strong> of {n(categoryRank.of)} in <a href={categoryRank.href}>{categoryRank.label}</a>.</> : "."}
+    {growthText && <> {growthText}</>}
+    {alternatives.length > 0 && categoryRank && (
+      <> Popular alternatives: {alternatives.map((p, i) => <>{i > 0 && (i === alternatives.length - 1 ? " and " : ", ")}<a href={`${base}/project/${p.slug}/`}>{projectDisplayName(p)}</a></>)},
+      or browse <a href={categoryRank.href}>all {categoryRank.label} projects</a>.</>
+    )}
+  </p>
+</div>
 
 <style>
-  .hm { margin: 0; font-size: 16px; line-height: 1.7; color: var(--hm-ink); }
-  .hm strong { color: var(--hm-strong); font-weight: 700; }
-  .hm a { color: var(--hm-strong); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+  .hm { display: flex; gap: 16px; align-items: flex-start; color: var(--hm-ink); }
+  .hm-icon { flex: 0 0 auto; margin-top: 4px; color: var(--hm-accent); }
+  .hm p { margin: 0; font-size: 16px; line-height: 1.7; }
+  .hm strong { color: var(--hm-accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hm-muted { color: var(--hm-muted); }
+  .hm a { color: var(--hm-accent); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
   .hm a:hover { text-decoration-color: currentColor; }
+  @media (max-width: 520px) { .hm-icon { display: none; } }
 </style>
