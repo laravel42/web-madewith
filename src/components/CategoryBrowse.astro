@@ -2,6 +2,7 @@
 import type { Theme } from "../config/domains";
 import { CATEGORY_META } from "../config/categories";
 import Glyph from "./Glyph.astro";
+import { categoryHref } from "../lib/category-pages";
 
 interface Cat { label: string; count: number; blurb: string; }
 interface Props { theme: Theme; cats: Cat[]; total: string; }
@@ -9,7 +10,7 @@ const { theme, cats, total } = Astro.props;
 const base = `/${theme.slug}`;
 const catCount = cats.length;
 const radius = `${theme.radius}px`;
-const href = (label: string) => `${base}/?tag=${encodeURIComponent(label)}`;
+const href = (label: string) => categoryHref(theme.slug, label);
 
 // The page chrome around the cards (breadcrumb, subcopy) sits straight on the
 // shell, and the light layout is not always on a light shell — Next runs the

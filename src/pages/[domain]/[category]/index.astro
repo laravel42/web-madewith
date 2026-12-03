@@ -1,0 +1,171 @@
+---
+import { safeJsonForScript } from "../../../lib/json-script";
+import { DOMAINS, getResolvedTheme } from "../../../config/domains";
+import { CATEGORY_META } from "../../../config/categories";
+import { canonicalUrl } from "../../../config/domain-settings";
+import { getCatalog, formatStars } from "../../../lib/catalog";
+import {
+  CATEGORY_PAGE_LIMIT,
+  categoryNoun,
+  categoryPages,
+  projectsInCategory,
+} from "../../../lib/category-pages";
+import { clipWords, projectDisplayName } from "../../../lib/preview-text";
+import CatalogLayout from "../../../layouts/CatalogLayout.astro";
+import ProjectGrid from "../../../components/ProjectGrid.astro";
+import Glyph from "../../../components/Glyph.astro";
+
+export function getStaticPaths() {
+  return DOMAINS.flatMap((theme) =>
+    categoryPages(getCatalog(theme.slug)).map((c) => ({
+      params: { domain: theme.slug, category: c.slug },
+      props: { themeSlug: theme.slug, label: c.label },
+    })),
+  );
+}
+
+const { themeSlug, label } = Astro.props as { themeSlug: string; label: string };
+const theme = getResolvedTheme(themeSlug);
+const data = getCatalog(theme.slug);
+const all = projectsInCategory(data, label);
+const listed = all.slice(0, CATEGORY_PAGE_LIMIT);
+const noun = categoryNoun(label);
+const meta = CATEGORY_META[label];
+const year = new Date().getFullYear();
+const base = `/${theme.slug}`;
+
+// ---- copy built from the data, so every page says something specific ----
+const count = all.length;
+const lead = count > CATEGORY_PAGE_LIMIT ? `Top ${CATEGORY_PAGE_LIMIT}` : `${count}`;
+const heading = `${lead} open-source ${theme.techName} ${noun}`;
+const title = `${heading} (${year}) — Made with ${theme.techName}`;
+const top3 = all.slice(0, 3);
+const topNames = top3.map((p) => `${projectDisplayName(p)} (${formatStars(p.stars)} ★)`);
+const langCounts = new Map<string, number>();
+for (const p of all) {
+  const lang = p.langs?.[0]?.name;
+  if (lang) langCounts.set(lang, (langCounts.get(lang) ?? 0) + 1);
+}
+const topLangs = [...langCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([l]) => l);
+const PERMISSIVE = /^(MIT|Apache-2\.0|BSD-[23]-Clause|ISC|0BSD|Unlicense)$/;
+const permissive = all.filter((p) => PERMISSIVE.test(p.license || "")).length;
+const yearAgo = Date.now() - 365 * 86400 * 1000;
+const active = all.filter((p) => p.pushedAt && Date.parse(p.pushedAt) > yearAgo).length;
+const pct = (n: number) => `${Math.round((n / Math.max(count, 1)) * 100)}%`;
+
+const intro = [
+  `${count.toLocaleString("en-US")} open-source ${noun} built with ${theme.techName}, ranked by GitHub stars.`,
+  topNames.length ? `The most popular are ${topNames.length > 1 ? `${topNames.slice(0, -1).join(", ")} and ${topNames.at(-1)}` : topNames[0]}.` : "",
+  topLangs.length ? `Most are written in ${topLangs.join(" or ")}` + (count >= 5 ? `; ${pct(permissive)} use a permissive license (MIT, Apache, BSD) and ${pct(active)} were updated in the past year.` : ".") : "",
+].filter(Boolean).join(" ");
+const description = clipWords(
+  `The best open-source ${theme.techName} ${noun}, ranked by GitHub stars${top3.length ? `: ${top3.map(projectDisplayName).join(", ")}` : ""}. ${count.toLocaleString("en-US")} projects, updated daily.`,
+  160,
+);
+
+// ---- internal links: sibling categories here, the same category elsewhere ----
+const siblings = categoryPages(data).filter((c) => c.label !== label);
+const otherStacks = DOMAINS.filter((d) => d.slug !== theme.slug)
+  .map((d) => ({ d, page: categoryPages(getCatalog(d.slug)).find((c) => c.label === label) }))
+  .filter((x): x is { d: (typeof DOMAINS)[number]; page: NonNullable<typeof x.page> } => !!x.page)
+  .sort((a, b) => b.page.count - a.page.count)
+  .slice(0, 12);
+
+const site = Astro.site!.href;
+const canonical = canonicalUrl(theme, Astro.url.pathname, site);
+const galleryUrl = canonicalUrl(theme, `${base}/`, site);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": canonical,
+      url: canonical,
+      name: heading,
+      description,
+      inLanguage: "en",
+      isPartOf: { "@type": "WebSite", name: `Made with ${theme.techName}`, url: galleryUrl },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: Math.min(listed.length, 20),
+        itemListElement: listed.slice(0, 20).map((p, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: projectDisplayName(p),
+          url: canonicalUrl(theme, `${base}/project/${p.slug}/`, site),
+        })),
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: `Made with ${theme.techName}`, item: galleryUrl },
+        { "@type": "ListItem", position: 2, name: "Categories", item: canonicalUrl(theme, `${base}/categories/`, site) },
+        { "@type": "ListItem", position: 3, name: label, item: canonical },
+      ],
+    },
+  ],
+};
+
+const terminal = theme.variant === "terminal";
+const muted = theme.darkShell ? "#9aa69e" : "#5c665f";
+const chipBorder = theme.darkShell ? "#2a312d" : "#e0e5e2";
+const accentInk = terminal || theme.darkShell ? meta.inkDark : meta.ink;
+---
+<CatalogLayout theme={theme} active="categories" title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={safeJsonForScript(jsonLd)} />
+  </Fragment>
+
+  <div class="shell-pad-x" style="max-width:1200px; margin:0 auto; padding:44px 32px 0;">
+    <nav aria-label="Breadcrumb" style={`font-size:13px; color:${muted}; margin-bottom:14px;`}>
+      <a href={`${base}/`} style="color:inherit; text-decoration:none;">{terminal ? "~" : "Home"}</a>
+      &nbsp;/&nbsp;<a href={`${base}/categories/`} style="color:inherit; text-decoration:none;">Categories</a>
+      &nbsp;/&nbsp;{label}
+    </nav>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <span style={`width:44px; height:44px; flex:none; border-radius:12px; display:flex; align-items:center; justify-content:center; border:1px solid ${meta.color};`}>
+        <Glyph name={label} size={22} color={accentInk} />
+      </span>
+      <h1 class="disp" style={`font-size:clamp(28px, 4.4vw, 40px); font-weight:800; letter-spacing:-0.03em; margin:0; line-height:1.12;${terminal ? " color:#f1f6f2;" : ""}`}>{heading}</h1>
+    </div>
+    <p style={`font-size:16px; line-height:1.6; color:${muted}; max-width:780px; margin:16px 0 0;`}>{intro}</p>
+  </div>
+
+  <ProjectGrid theme={theme} projects={listed} />
+
+  <div class="shell-pad-x" style="max-width:1200px; margin:0 auto; padding:0 32px 72px;">
+    {count > listed.length && (
+      <p style={`font-size:14px; color:${muted}; margin:0 0 36px;`}>
+        Showing the {listed.length} most-starred of {count.toLocaleString("en-US")}.
+        <a href={`${base}/?tag=${encodeURIComponent(label)}`} style={`color:${accentInk}; font-weight:600;`}>Browse all {label} in the gallery →</a>
+      </p>
+    )}
+
+    {siblings.length > 0 && (
+      <section style="margin-bottom:34px;">
+        <h2 class="disp" style={`font-size:20px; font-weight:700; margin:0 0 14px;${terminal ? " color:#f1f6f2;" : ""}`}>More {theme.techName} categories</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          {siblings.map((c) => (
+            <a href={`${base}/${c.slug}/`} style={`font-size:13.5px; padding:7px 13px; border-radius:999px; border:1px solid ${chipBorder}; text-decoration:none; color:inherit;`}>
+              {c.label} <span style={`color:${muted};`}>{c.count}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {otherStacks.length > 0 && (
+      <section>
+        <h2 class="disp" style={`font-size:20px; font-weight:700; margin:0 0 14px;${terminal ? " color:#f1f6f2;" : ""}`}>Open-source {noun} in other stacks</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          {otherStacks.map(({ d, page }) => (
+            <a href={`/${d.slug}/${page.slug}/`} style={`font-size:13.5px; padding:7px 13px; border-radius:999px; border:1px solid ${chipBorder}; text-decoration:none; color:inherit;`}>
+              {d.techName} <span style={`color:${muted};`}>{page.count}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</CatalogLayout>

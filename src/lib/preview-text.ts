@@ -124,7 +124,7 @@ const META_MIN = 70;
 const META_MAX = 160;
 
 /** Cut at a word boundary so the result (with "…") fits in `max` characters. */
-function clipWords(text: string, max: number): string {
+export function clipWords(text: string, max: number): string {
   if (text.length <= max) return text;
   const cut = text.slice(0, max - 1);
   const space = cut.lastIndexOf(" ");
