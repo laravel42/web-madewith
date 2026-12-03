@@ -67,14 +67,14 @@ const link = (p: { slug: string }) => `${base}/project/${p.slug}/`;
     {(neighbors.above || neighbors.below) && (
       <p>
         {neighbors.above && neighbors.below && <>
-          In the {theme.techName} ranking it sits between <a href={link(neighbors.above)}>{projectDisplayName(neighbors.above)}</a> <span class="hm-muted">(#{n(rank.position - 1)}, <span class="star" aria-hidden="true">★</span> {formatStars(neighbors.above.stars)})</span>{" "}
-          and <a href={link(neighbors.below)}>{projectDisplayName(neighbors.below)}</a> <span class="hm-muted">(#{n(rank.position + 1)}, <span class="star" aria-hidden="true">★</span> {formatStars(neighbors.below.stars)})</span>.
+          In the {theme.techName} ranking it sits between <a href={link(neighbors.above)}>{projectDisplayName(neighbors.above)}</a> <span class="hm-muted">(<strong>#{n(rank.position - 1)}</strong>, <span class="star" aria-hidden="true">★</span> {formatStars(neighbors.above.stars)})</span>{" "}
+          and <a href={link(neighbors.below)}>{projectDisplayName(neighbors.below)}</a> <span class="hm-muted">(<strong>#{n(rank.position + 1)}</strong>, <span class="star" aria-hidden="true">★</span> {formatStars(neighbors.below.stars)})</span>.
         </>}
         {!neighbors.above && neighbors.below && <>
           It is the most-starred {theme.techName} project in the gallery, ahead of <a href={link(neighbors.below)}>{projectDisplayName(neighbors.below)}</a> <span class="hm-muted">(<span class="star" aria-hidden="true">★</span> {formatStars(neighbors.below.stars)})</span>.
         </>}
         {neighbors.above && !neighbors.below && <>
-          It comes right after <a href={link(neighbors.above)}>{projectDisplayName(neighbors.above)}</a> <span class="hm-muted">(#{n(rank.position - 1)})</span> in the {theme.techName} ranking.
+          It comes right after <a href={link(neighbors.above)}>{projectDisplayName(neighbors.above)}</a> <span class="hm-muted">(<strong>#{n(rank.position - 1)}</strong>)</span> in the {theme.techName} ranking.
         </>}
         {share != null && categoryRank && <>
           {" "}{leader ? <>As the leader of {categoryRank.label}, it</> : "It"} holds <strong>{dec(share)}%</strong> of all the stars in that category.
