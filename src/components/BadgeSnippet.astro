@@ -1,0 +1,45 @@
+---
+/**
+ * "Featured on MadeWithWhat" README badge for maintainers. Each badge on a
+ * GitHub README is a backlink and a steady source of visitors, so the snippet
+ * sits on every project page, pointing at the project's canonical page.
+ */
+interface Props { pageUrl: string; dark?: boolean; }
+const { pageUrl, dark = false } = Astro.props;
+const badgeUrl = new URL("/badge.svg", Astro.site!).href;
+const markdown = `[![Featured on MadeWithWhat](${badgeUrl})](${pageUrl})`;
+const muted = dark ? "#a8b2ab" : "#5c665f";
+const border = dark ? "#2a312d" : "#e0e5e2";
+const fieldBg = dark ? "#121614" : "#fff";
+const ink = dark ? "#e8efe9" : "#16201b";
+---
+<details class="badge-snippet" style={`margin-top:20px; font-size:14px; color:${muted};`}>
+  <summary style="cursor:pointer;">Maintainer? Add a badge to your README</summary>
+  <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px;">
+    <img src="/badge.svg" alt="Featured on MadeWithWhat" width="178" height="20" loading="lazy" />
+    <div style="display:flex; flex:1; min-width:260px; gap:8px;">
+      <input data-badge-md readonly value={markdown} aria-label="Badge Markdown"
+        style={`flex:1; min-width:0; font:12.5px ui-monospace, SFMono-Regular, Menlo, monospace; padding:8px 10px; border:1px solid ${border}; border-radius:6px; background:${fieldBg}; color:${ink};`} />
+      <button type="button" data-badge-copy
+        style={`font-size:13px; font-weight:600; padding:8px 12px; border:1px solid ${border}; border-radius:6px; background:${fieldBg}; color:${ink}; cursor:pointer;`}>Copy</button>
+    </div>
+  </div>
+</details>
+
+<script>
+  document.addEventListener("click", async (e) => {
+    const button = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-badge-copy]");
+    if (!button) return;
+    const input = button.parentElement?.querySelector<HTMLInputElement>("[data-badge-md]");
+    if (!input) return;
+    try {
+      await navigator.clipboard.writeText(input.value);
+    } catch {
+      input.select();
+      document.execCommand("copy");
+    }
+    button.textContent = "Copied";
+    setTimeout(() => (button.textContent = "Copy"), 1600);
+    (window as any).posthog?.capture("badge_snippet_copied", { page: location.pathname });
+  });
+</script>

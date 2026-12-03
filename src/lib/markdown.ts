@@ -14,6 +14,13 @@ marked.use({
   renderer: {
     html: () => "",
   },
+  // Same reasoning for link targets: only web, mail, relative and in-page
+  // links survive, so a generated `javascript:` URL can't reach the page.
+  walkTokens(token) {
+    if ((token.type === "link" || token.type === "image") && !/^(https?:|mailto:|\/|#)/i.test(token.href.trim())) {
+      token.href = "#";
+    }
+  },
 });
 
 const CALLOUTS: Record<string, string> = {
