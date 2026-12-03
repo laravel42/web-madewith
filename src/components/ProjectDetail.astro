@@ -3,6 +3,7 @@ import type { Theme } from "../config/domains";
 import { categoryHref } from "../lib/category-pages";
 import { canonicalProjectPath, otherListings } from "../lib/project-canonical";
 import BadgeSnippet from "./BadgeSnippet.astro";
+import AlternativesBox from "./AlternativesBox.astro";
 import HealthBox from "./HealthBox.astro";
 import { projectHealth } from "../lib/project-health";
 import { getCatalog } from "../lib/catalog";
@@ -150,6 +151,9 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
           <HealthBox theme={theme} health={health} name={displayName} stars={project.stars} accent={accentText} dark />
         </div>
         <BadgeSnippet pageUrl={canonicalPageUrl} accent={accentText} radius="10px" dark />
+        {health.alternatives.length > 0 && health.categoryRank && (
+          <AlternativesBox theme={theme} alternatives={health.alternatives} category={health.categoryRank} accent={accentText} radius="10px" dark />
+        )}
       </div>
       <div>
         {project.stack.length > 0 && (
@@ -181,15 +185,6 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
             {versions.map((v) => (
               <a href={v.url} target="_blank" rel="noopener" class="version-link" style="font-size:12.5px; color:#c7d0ca;"><span style={`color:${accentText};`}>{v.name}</span><span style={`color:${muted};`}>↗</span></a>
             ))}
-          </div>
-        )}
-        {health.alternatives.length > 0 && health.categoryRank && (
-          <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:13px 15px; margin-top:16px;">
-            <h3 style={`font-size:12px; font-weight:400; color:${muted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 10px;`}>popular alternatives</h3>
-            {health.alternatives.map((p) => (
-              <a href={`${base}/project/${p.slug}/`} class="version-link" style="font-size:12.5px; color:#c7d0ca;"><span style={`color:${accentText};`}>{projectDisplayName(p)}</span><span style={`color:${muted};`}>★ {formatStars(p.stars)}</span></a>
-            ))}
-            <a href={health.categoryRank.href} class="filter-link" style={`display:inline-block; margin-top:8px; font-size:12px; color:${muted};`}>all {health.categoryRank.label} →</a>
           </div>
         )}
       </div>
@@ -261,6 +256,9 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
           <HealthBox theme={theme} health={health} name={displayName} stars={project.stars} accent={readableOnLight(chipColor)} />
         </div>
         <BadgeSnippet pageUrl={canonicalPageUrl} accent={readableOnLight(chipColor)} radius={radius} />
+        {health.alternatives.length > 0 && health.categoryRank && (
+          <AlternativesBox theme={theme} alternatives={health.alternatives} category={health.categoryRank} accent={readableOnLight(chipColor)} radius={radius} />
+        )}
       </div>
       <div>
         {project.stack.length > 0 && (
@@ -292,15 +290,6 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
             {versions.map((v) => (
               <a href={v.url} target="_blank" rel="noopener" class="version-link" style="font-size:13.5px; color:#3a443f;"><span style="font-weight:600;">{v.name}</span><span style={`color:${cardMuted};`}>↗</span></a>
             ))}
-          </div>
-        )}
-        {health.alternatives.length > 0 && health.categoryRank && (
-          <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:13px 16px; margin-top:16px;`}>
-            <h3 style={`font-size:13px; font-weight:700; color:${cardMuted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 10px;`}>Popular alternatives</h3>
-            {health.alternatives.map((p) => (
-              <a href={`${base}/project/${p.slug}/`} class="version-link" style="font-size:13.5px; color:#3a443f;"><span style="font-weight:600;">{projectDisplayName(p)}</span><span style={`color:${cardMuted};`}>★ {formatStars(p.stars)}</span></a>
-            ))}
-            <a href={health.categoryRank.href} class="filter-link" style={`display:inline-block; margin-top:8px; font-size:13px; font-weight:600; color:${cardMuted};`}>All {health.categoryRank.label} projects →</a>
           </div>
         )}
       </div>

@@ -1,0 +1,77 @@
+---
+import type { Theme } from "../config/domains";
+import { formatStars, type Project } from "../lib/catalog";
+import { clipWords, projectDisplayName, projectPreviewExcerpt } from "../lib/preview-text";
+
+/**
+ * "Popular alternatives" card for the left column: the top projects in the same
+ * category, each with its stars and a one-line description, then a link to the
+ * category page. Styled like the Health & momentum and badge cards.
+ */
+interface Props {
+  theme: Theme;
+  alternatives: Project[];
+  category: { label: string; href: string };
+  /** Ink for the icon and project names, readable on the card's background. */
+  accent: string;
+  /** Terminal card (#101410) instead of a white one. */
+  dark?: boolean;
+  radius?: string;
+}
+const { theme, alternatives, category, accent, dark = false, radius = "12px" } = Astro.props;
+const base = `/${theme.slug}`;
+// A grey brand accent (Express) would make the names dimmer than the body text.
+const rgb = (accent.match(/^#?([0-9a-f]{6})$/i)?.[1] ?? "").match(/../g)?.map((x) => parseInt(x, 16)) ?? [];
+const neutral = rgb.length === 3 && Math.max(...rgb) - Math.min(...rgb) < 28;
+const hi = neutral ? (dark ? "#f1f6f2" : "#16201b") : accent;
+const vars = dark
+  ? { ink: "#f1f6f2", body: "#c7d0ca", muted: "#a8b2ab", bg: "#101410", border: "#1f2622", rule: "#1c211e" }
+  : { ink: "#16201b", body: "#3a443f", muted: "#5c665f", bg: "#ffffff", border: "#eef0ef", rule: "#f0f2f0" };
+const items = alternatives.map((p) => ({
+  href: `${base}/project/${p.slug}/`,
+  name: projectDisplayName(p),
+  stars: formatStars(p.stars),
+  desc: clipWords(projectPreviewExcerpt(p), 150),
+}));
+---
+<section class="alt" aria-labelledby="alt-title"
+  style={`--alt-ink:${vars.ink}; --alt-body:${vars.body}; --alt-muted:${vars.muted}; --alt-bg:${vars.bg}; --alt-border:${vars.border}; --alt-rule:${vars.rule}; --alt-hi:${hi}; --alt-radius:${radius};`}>
+  <svg class="alt-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 13 9 5 9-5"></path></svg>
+  <div class="alt-body">
+    <h2 id="alt-title" class="alt-title">Popular alternatives</h2>
+    <ul class="alt-list">
+      {items.map((it) => (
+        <li>
+          <div class="alt-head">
+            <a href={it.href}>{it.name}</a>
+            <span class="alt-stars">★ {it.stars}</span>
+          </div>
+          <p>{it.desc}</p>
+        </li>
+      ))}
+    </ul>
+    <a class="alt-all" href={category.href}>All {category.label} projects →</a>
+  </div>
+</section>
+
+<style>
+  .alt {
+    display: flex; gap: 16px; align-items: flex-start;
+    margin-top: 20px; padding: 20px 22px;
+    background: var(--alt-bg); border: 1px solid var(--alt-border); border-radius: var(--alt-radius);
+    color: var(--alt-body);
+  }
+  .alt-icon { flex: 0 0 auto; margin-top: 2px; color: var(--alt-hi); }
+  .alt-body { flex: 1; min-width: 0; }
+  .alt-title { margin: 0 0 4px; font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--alt-ink); }
+  .alt-list { list-style: none; margin: 0; padding: 0; }
+  .alt-list li { padding: 12px 0; border-bottom: 1px solid var(--alt-rule); }
+  .alt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .alt-head a { font-size: 16px; font-weight: 700; color: var(--alt-hi); text-decoration: none; overflow-wrap: anywhere; }
+  .alt-head a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .alt-stars { flex: 0 0 auto; font-size: 14px; color: var(--alt-muted); font-variant-numeric: tabular-nums; }
+  .alt-list p { margin: 4px 0 0; font-size: 15px; line-height: 1.55; }
+  .alt-all { display: inline-block; margin-top: 12px; font-size: 14.5px; font-weight: 600; color: var(--alt-muted); text-decoration: none; }
+  .alt-all:hover { color: var(--alt-ink); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 520px) { .alt-icon { display: none; } }
+</style>
