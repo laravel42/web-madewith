@@ -78,8 +78,15 @@ _out = Path(os.getenv("CONTENT_OUTPUT_DIR", "output"))
 OUTPUT_DIR = _out if _out.is_absolute() else BASE_DIR / _out
 # Committed site articles (hydrate-blog's destination). Imported into the dedup
 # corpus at startup so a fresh checkout / deleted DB can't regenerate them.
-_site_blog = Path(os.getenv("SITE_BLOG_DIR", "../src/content/blog"))
-SITE_BLOG_DIR = _site_blog if _site_blog.is_absolute() else BASE_DIR / _site_blog
+# Default resolved from the repo root: "../src/content/blog" relative to
+# workers/posts pointed at workers/src/content/blog, which doesn't exist, so
+# nothing was imported and every run deduped against an empty corpus.
+_site_blog = os.getenv("SITE_BLOG_DIR")
+SITE_BLOG_DIR = (
+    (Path(_site_blog) if Path(_site_blog).is_absolute() else BASE_DIR / _site_blog)
+    if _site_blog
+    else BASE_DIR.parent.parent / "src" / "content" / "blog"
+)
 # LLM provider: OpenAI direct whenever OPENAI_API_KEY is set (FACTORY_BASE_URL
 # overrides the endpoint), OpenRouter only as a fallback when no OpenAI key is
 # configured. The endpoint is always resolved to a concrete URL — never left
@@ -226,6 +233,14 @@ ARTICLE_TYPE_LABELS = {
     "migration-guide": "Migration Guide",
     "performance-checklist": "Performance Checklist",
 }
+
+
+# Evergreen article types cover a topic once: a second "Medusa vs Magento"
+# comparison or "Ghost adoption analysis" is a duplicate however differently
+# it is worded (body-shingle similarity can't see that). Release news and
+# security alerts are tied to a specific release/advisory, so they repeat.
+EVERGREEN_TYPES = set(ARTICLE_TYPE_LABELS) - {"release-news", "security-alert"}
+UNORDERED_PAIR_TYPES = {"comparison", "stack-guide"}  # A vs B == B vs A; migrations keep direction
 
 
 TOKEN_USAGE = {"calls": 0, "prompt": 0, "completion": 0}
@@ -601,11 +616,49 @@ def fetch_security_advisories(token: str, per_page: int = 100) -> list[Advisory]
     return advisories
 
 
+_TYPE_BY_LABEL = {label.lower(): key for key, label in ARTICLE_TYPE_LABELS.items()}
+_TECH_LOOKUP: dict[str, str] = {}
+
+
+def _tech_key(value: str | None) -> str:
+    """TECHNOLOGIES key for a key, display name, topic or alias ("Vue.js" → "vue")."""
+    if not value:
+        return ""
+    if not _TECH_LOOKUP:
+        for key, data in TECHNOLOGIES.items():
+            for name in (key, data["name"], data.get("topic", ""), *data.get("aliases", [])):
+                if name:
+                    _TECH_LOOKUP[slugify(name)] = key
+    return _TECH_LOOKUP.get(slugify(value), slugify(value))
+
+
+def topic_key(article_type: str, primary: str | None, secondary: str | None) -> tuple[str, str, str] | None:
+    """Comparable identity of an evergreen topic; None for types that may repeat.
+
+    Accepts generator ids ("comparison", "medusa") and the labels/names that
+    imported articles carry in their frontmatter ("Comparison", "Medusa")."""
+    kind = _TYPE_BY_LABEL.get((article_type or "").lower(), (article_type or "").lower())
+    if kind not in EVERGREEN_TYPES:
+        return None
+    first, second = _tech_key(primary), _tech_key(secondary)
+    if kind in UNORDERED_PAIR_TYPES and second:
+        first, second = sorted((first, second))
+    return kind, first, second
+
+
+def covered_topics(conn: sqlite3.Connection) -> set[tuple[str, str, str]]:
+    """Evergreen topics already written: published, generated or imported from the site."""
+    rows = conn.execute(
+        "SELECT article_type, primary_tech, secondary_tech FROM articles WHERE status IN ('published', 'imported')"
+    ).fetchall()
+    return {key for row in rows if (key := topic_key(row[0], row[1], row[2]))}
+
+
 def category_members(category: str) -> list[str]:
     return [key for key, data in TECHNOLOGIES.items() if data["category"] == category]
 
 
-def iter_signatures(seed: int) -> Iterator[tuple[str, str, str | None]]:
+def iter_signatures(seed: int, covered: set[tuple[str, str, str]] | None = None) -> Iterator[tuple[str, str, str | None]]:
     """Endless deterministic stream of (article_type, primary, secondary)
     pairings. The main loop draws replacements from the same stream when an
     article is rejected or fails, so a batch can keep going until it has
@@ -617,6 +670,11 @@ def iter_signatures(seed: int) -> Iterator[tuple[str, str, str | None]]:
         category_keys[data["category"]].append(key)
 
     used_pairs: set[tuple[str, str, str]] = set()
+    covered = covered if covered is not None else set()
+
+    def taken(sig: tuple[str, str, str]) -> bool:
+        return sig in used_pairs or topic_key(*sig) in covered
+
     i = 0
     while True:
         article_type = ARTICLE_PLAN[i % len(ARTICLE_PLAN)]
@@ -642,7 +700,7 @@ def iter_signatures(seed: int) -> Iterator[tuple[str, str, str | None]]:
 
         signature = (article_type, primary, secondary or "")
         attempts = 0
-        while signature in used_pairs and attempts < len(keys):
+        while taken(signature) and attempts < len(keys):
             primary = rng.choice(keys)
             if article_type in {"comparison", "migration-guide"}:
                 peers = [x for x in category_keys[TECHNOLOGIES[primary]["category"]] if x != primary]
@@ -652,9 +710,11 @@ def iter_signatures(seed: int) -> Iterator[tuple[str, str, str | None]]:
             signature = (article_type, primary, secondary or "")
             attempts += 1
 
+        i += 1
+        if taken(signature):
+            continue  # every pairing for this slot is already written; try the next type
         used_pairs.add(signature)
         yield article_type, primary, secondary
-        i += 1
 
 
 def job_for_slot(
@@ -678,8 +738,9 @@ def job_for_slot(
     )
 
 
-def make_jobs(count: int, start_date: date, seed: int, offset: int = 0) -> list[ArticleJob]:
-    signatures = iter_signatures(seed)
+def make_jobs(count: int, start_date: date, seed: int, offset: int = 0,
+              covered: set[tuple[str, str, str]] | None = None) -> list[ArticleJob]:
+    signatures = iter_signatures(seed, covered)
     return [job_for_slot(next(signatures), i, start_date, offset) for i in range(count)]
 
 
@@ -2213,7 +2274,8 @@ def main() -> None:
     if resume:
         first_date, date_offset = next_archive_slot(conn, default_date)
 
-    jobs = make_jobs(args.count, first_date, args.seed, date_offset)
+    covered = covered_topics(conn)
+    jobs = make_jobs(args.count, first_date, args.seed, date_offset, covered)
     if args.dry_run:
         print(json.dumps([
             {
@@ -2266,7 +2328,7 @@ def main() -> None:
             advisories = fetch_security_advisories(github_token)
         return choose_advisory(advisories, job.primary_key, used_advisories)
 
-    signatures = iter_signatures(args.seed)
+    signatures = iter_signatures(args.seed, covered)
 
     def prepare(slot: int) -> Candidate:
         job = job_for_slot(next(signatures), slot, first_date, date_offset)
