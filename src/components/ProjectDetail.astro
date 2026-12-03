@@ -1,7 +1,7 @@
 ---
 import type { Theme } from "../config/domains";
 import { categoryHref } from "../lib/category-pages";
-import { canonicalProjectPath, otherListings } from "../lib/project-canonical";
+import { canonicalProjectPath } from "../lib/project-canonical";
 import BadgeSnippet from "./BadgeSnippet.astro";
 import AlternativesBox from "./AlternativesBox.astro";
 import HealthBox from "./HealthBox.astro";
@@ -26,8 +26,6 @@ const displayDesc = projectDisplayLong(project, "long1");
 const displayLong1 = projectDisplayLong(project, "long1");
 // The discovery worker's Markdown README, when this project has one.
 const descriptionHtml = project.descriptionMd ? renderArticle(project.descriptionMd) : "";
-// The same repo in other galleries (a Nuxt app is also listed under Vue).
-const alsoIn = otherListings(project, theme.slug);
 // Computed facts (activity, rank, license, alternatives): no LLM, unique per page.
 const health = projectHealth(project, getCatalog(theme.slug), theme.slug);
 // A real SPDX id gets a link to the gallery filtered by it; "—" or empty does not.
@@ -212,11 +210,6 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
         <div class="project-readme is-terminal" set:html={descriptionHtml} />
       </section>
     )}
-    {alsoIn.length > 0 && (
-      <p style={`font-size:13px; color:${muted}; margin:28px 0 0;`}>
-        also listed in {alsoIn.map((g, i) => <>{i > 0 && " · "}<a href={g.href} class="filter-link" style="color:#c7d0ca;">{g.techName}</a></>)}
-      </p>
-    )}
 
     <h2 class="disp" style="font-size:21px; font-weight:600; color:#f1f6f2; margin:44px 0 18px;">more {theme.techName} repos</h2>
     <div class="mw-grid3" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px;">
@@ -320,11 +313,6 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
         <h2 class="disp" style="font-size:22px; font-weight:700; margin:0 0 14px;">About this project</h2>
         <div class="project-readme" style={`--readme-body:${pageMuted};`} set:html={descriptionHtml} />
       </section>
-    )}
-    {alsoIn.length > 0 && (
-      <p style={`font-size:14px; color:${pageMuted}; margin:28px 0 0;`}>
-        Also listed in {alsoIn.map((g, i) => <>{i > 0 && " · "}<a href={g.href} class="filter-link" style="font-weight:600;">{g.techName}</a></>)}
-      </p>
     )}
 
     <h2 class="disp" style="font-size:22px; font-weight:700; margin:44px 0 18px;">More {theme.techName} projects</h2>
