@@ -146,6 +146,10 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
           <h2 class="disp" style="font-size:22px; font-weight:600; color:#f1f6f2; margin:0 0 14px;"># install</h2>
           <InstallBox theme={theme} project={project} />
         </div>
+        <div style="margin-top:34px; background:#101410; border:1px solid #1f2622; border-radius:10px; padding:18px 20px;">
+          <HealthBox theme={theme} health={health} name={displayName} accent={accentText} dark />
+        </div>
+        <BadgeSnippet pageUrl={canonicalPageUrl} accent={accentText} radius="10px" dark />
         {project.stack.length > 0 && (
           <div style="margin-top:34px;">
             <h2 class="disp" style="font-size:22px; font-weight:600; color:#f1f6f2; margin:0 0 14px;"># tags</h2>
@@ -154,10 +158,6 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
             </div>
           </div>
         )}
-        <div style="margin-top:34px; background:#101410; border:1px solid #1f2622; border-radius:10px; padding:18px 20px;">
-          <HealthBox theme={theme} health={health} name={displayName} accent={accentText} dark />
-        </div>
-        <BadgeSnippet pageUrl={canonicalPageUrl} accent={accentText} radius="10px" dark />
       </div>
       <div>
         <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:15px;">
@@ -257,6 +257,10 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
           <h2 class="disp" style="font-size:22px; font-weight:700; margin:0 0 14px;">Install</h2>
           <InstallBox theme={theme} project={project} />
         </div>
+        <div style={`margin-top:34px; background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:20px 22px;`}>
+          <HealthBox theme={theme} health={health} name={displayName} accent={readableOnLight(chipColor)} />
+        </div>
+        <BadgeSnippet pageUrl={canonicalPageUrl} accent={readableOnLight(chipColor)} radius={radius} />
         {project.stack.length > 0 && (
           <div style="margin-top:34px;">
             <h2 class="disp" style="font-size:22px; font-weight:700; margin:0 0 14px;">Tags</h2>
@@ -265,10 +269,6 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
             </div>
           </div>
         )}
-        <div style={`margin-top:34px; background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:20px 22px;`}>
-          <HealthBox theme={theme} health={health} name={displayName} accent={readableOnLight(chipColor)} />
-        </div>
-        <BadgeSnippet pageUrl={canonicalPageUrl} accent={readableOnLight(chipColor)} radius={radius} />
       </div>
       <div>
         <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:16px;`}>
