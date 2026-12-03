@@ -139,6 +139,10 @@ def run_chunk(chunk: int, sleep_seconds: float, workers: int) -> tuple[int, bool
             "--workers", str(workers),
         ],
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1,
+        # Unbuffered child: through a pipe Python block-buffers its output, so
+        # progress showed up in bursts (or not at all) and looked like a hang
+        # — and the stall watchdog would kill a healthy chunk.
+        env={**os.environ, "PYTHONUNBUFFERED": "1"},
     )
     queue_empty = False
     assert process.stdout is not None
