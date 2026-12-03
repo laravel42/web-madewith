@@ -41,11 +41,29 @@ export function stripNonLatinText(text: string): string {
     .replace(NON_LATIN_PARENS, "")
     .replace(NON_LATIN_BRACKETS, "")
     .replace(NON_LATIN_RUN, "")
+    // Removing CJK words leaves their full-width punctuation behind
+    // ("vue，，，！"). Map it to ASCII, then collapse the runs it leaves.
+    .replace(/[，、]/g, ", ")
+    .replace(/[。]/g, ". ")
+    .replace(/[！]/g, "! ")
+    .replace(/[？]/g, "? ")
+    .replace(/[：]/g, ": ")
+    .replace(/[；]/g, "; ")
+    .replace(/[（）【】「」『』《》〈〉]/g, " ")
     .replace(/\(\s*\)/g, "")
     .replace(/\[\s*\]/g, "")
     .replace(/\s+([,.;:!?])/g, "$1")
+    .replace(/([,;:])(?:\s*[,;:])+/g, "$1")
+    .replace(/[,;:]\s*([.!?])/g, "$1")
+    .replace(/([.!?])(?:\s*[,;:.!?])+/g, "$1")
+    .replace(/^[\s,.;:!?-]+|[\s,;:-]+$/g, "")
     .replace(/\s{2,}/g, " ")
     .trim();
+}
+
+/** At least three real words — "vue", "Vue.jsapp" or "vue.js 2.0demo" are stubs, not descriptions. */
+function isSubstantial(text: string): boolean {
+  return text.split(/\s+/).filter((w) => /[A-Za-z]{2,}/.test(w)).length >= 3;
 }
 
 function cleanCandidate(text: string): string {
@@ -88,7 +106,72 @@ export function projectPreviewExcerpt(project: Project): string {
   const stackHint = project.stack.length
     ? `Open-source project built with ${project.stack.slice(0, 4).join(", ")}.`
     : `Open-source project maintained by ${project.author}.`;
+  // Use the description when it is still a real sentence once non-English text
+  // is stripped. A stub like "vue" (what "vue，，，！" leaves) gets a factual
+  // line built from the project's own data instead — long1 repeats the
+  // stripped description and long2 is a template that opens with "It's".
+  const desc = project.desc ? cleanCandidate(project.desc) : "";
+  if (isMostlyEnglish(desc) && isSubstantial(desc)) return desc;
+  const stack = [...new Map(project.stack.map((s) => [s.toLowerCase(), s])).values()];
+  if (stack.length) {
+    const kind = project.category ? `${project.category} project` : "project";
+    return `Open-source ${kind} built with ${stack.slice(0, 4).join(", ")}.`;
+  }
   return englishPreviewText(project.desc, project.long2, project.long1, stackHint);
+}
+
+const META_MIN = 70;
+const META_MAX = 160;
+
+/** Cut at a word boundary so the result (with "…") fits in `max` characters. */
+function clipWords(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:.!?-]+$/, "")}…`;
+}
+
+/**
+ * Meta description for a project page, sized to the 70–160 characters search
+ * results show: the cleaned excerpt, then who built it and its stars. Long
+ * excerpts are clipped at a word boundary; short ones get the category,
+ * language and license appended.
+ */
+export function projectMetaDescription(project: Project, techName: string): string {
+  const excerpt = projectPreviewExcerpt(project).replace(/[\s.!?…]+$/, "");
+  const facts = `Built with ${techName} by ${project.author}, ${project.stars.toLocaleString("en-US")} GitHub stars.`;
+  let text = `${clipWords(excerpt, META_MAX - facts.length - 2)}. ${facts}`.replace(/…\./, "…");
+  if (text.length < META_MIN) {
+    const license = /^[A-Za-z0-9][\w.+-]+$/.test(project.license ?? "") && project.license !== "NOASSERTION" ? `${project.license} license` : "";
+    const extra = [project.category, project.langs?.[0]?.name, license]
+      .filter(Boolean)
+      .join(" · ");
+    if (extra) text = `${text} ${extra}.`;
+  }
+  if (text.length < META_MIN) text = `${text} Browse similar ${techName} projects on MadeWithWhat.`;
+  return clipWords(text, META_MAX);
+}
+
+/**
+ * Page-title name for a project. Repos that share a name inside one gallery
+ * (hilongjw/vue-video and wunci/vue-video) get their owner appended so each
+ * page has a unique title.
+ */
+const sharedNames = new WeakMap<object, Set<string>>();
+export function projectTitleName(project: Project, galleryProjects: Project[]): string {
+  let shared = sharedNames.get(galleryProjects);
+  if (!shared) {
+    const seen = new Set<string>();
+    shared = new Set<string>();
+    for (const p of galleryProjects) {
+      const key = projectDisplayName(p).toLowerCase();
+      if (seen.has(key)) shared.add(key);
+      seen.add(key);
+    }
+    sharedNames.set(galleryProjects, shared);
+  }
+  const name = projectDisplayName(project);
+  return shared.has(name.toLowerCase()) ? `${name} by ${project.author}` : name;
 }
 
 export function projectDisplayLong(project: Project, field: "long1" | "long2"): string {

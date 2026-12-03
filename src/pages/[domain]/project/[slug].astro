@@ -1,7 +1,8 @@
 ---
+import { safeJsonForScript } from "../../../lib/json-script";
 import { DOMAINS, type Theme } from "../../../config/domains";
 import { getCatalog, relatedProjects, type Project } from "../../../lib/catalog";
-import { projectDisplayName, projectPreviewExcerpt } from "../../../lib/preview-text";
+import { projectDisplayName, projectMetaDescription, projectPreviewExcerpt, projectTitleName } from "../../../lib/preview-text";
 import { canonicalUrl } from "../../../config/domain-settings";
 import CatalogLayout from "../../../layouts/CatalogLayout.astro";
 import ProjectDetail from "../../../components/ProjectDetail.astro";
@@ -18,10 +19,11 @@ export function getStaticPaths() {
 
 const { theme, project } = Astro.props as { theme: Theme; project: Project };
 const data = getCatalog(theme.slug);
-const related = relatedProjects(data, project, 3);
+// Six related cards (two rows): more onward links and real content per page.
+const related = relatedProjects(data, project, 6);
 const displayName = projectDisplayName(project);
-const title = `${displayName} — Made with ${theme.techName}`;
-const description = `${projectPreviewExcerpt(project)} Built with ${theme.techName} by ${project.author}. ${project.stars.toLocaleString()} GitHub stars.`;
+const title = `${projectTitleName(project, data.projects)} — Made with ${theme.techName}`;
+const description = projectMetaDescription(project, theme.techName);
 
 const site = Astro.site!.href;
 const canonical = canonicalUrl(theme, Astro.url.pathname, site);
@@ -54,7 +56,7 @@ const jsonLd = {
 ---
 <CatalogLayout theme={theme} active="" title={title} description={description}>
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={safeJsonForScript(jsonLd)} />
   </Fragment>
   <ProjectDetail theme={theme} project={project} related={related} />
 </CatalogLayout>
