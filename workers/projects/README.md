@@ -31,11 +31,11 @@ Never put real credential values in documentation or logs.
 ## GitHub discovery
 
 ```bash
-pnpm projects:scrape                          # all domains
-pnpm projects:scrape -- -a domains=laravel   # one catalog slug
-pnpm projects:status                  # inspect PostgreSQL search-run state
-pnpm projects:publish                 # publish all project JSON
-pnpm projects:publish -- laravel      # publish one slug
+bun run pipeline projects:scrape                          # all domains
+(cd workers/projects && ../.venv/bin/scrapy crawl github -a domains=laravel)   # one catalog slug
+workers/.venv/bin/python workers/projects/status.py                  # inspect PostgreSQL search-run state
+bun run pipeline projects:publish                 # publish all project JSON
+workers/.venv/bin/python workers/projects/publish.py laravel      # publish one slug
 ```
 
 Spider arguments:
@@ -99,7 +99,7 @@ If a technology row is missing, repository ingestion safely skips the orphan unl
 ## Publishing project JSON
 
 ```bash
-pnpm projects:publish
+bun run pipeline projects:publish
 node workers/utils/pull-data.mjs
 ```
 
@@ -117,7 +117,7 @@ If PostgreSQL publishing fails, committed JSON is kept. If PostgreSQL is unset, 
 Use this only to replay older committed project snapshots into PostgreSQL:
 
 ```bash
-pnpm projects:publish
+bun run pipeline projects:publish
 ```
 
 ## Validation
@@ -125,7 +125,7 @@ pnpm projects:publish
 ```bash
 workers/.venv/bin/python workers/projects/tests/test_categorize_laravel.py
 node workers/utils/pull-data.mjs
-pnpm run build
+bun run build
 ```
 
-`pnpm run build` is the canonical full check because its `prebuild` republishes project/video JSON, hydrates editorial content, and then generates all Astro pages.
+`bun run build` is the canonical full check because its `prebuild` republishes project/video JSON, hydrates editorial content, and then generates all Astro pages.

@@ -78,7 +78,7 @@ function ago(iso: string | null): string {
 }
 
 const STAGES = [
-  { name: "Discover", cmd: "pnpm scrape / pnpm scrape:youtube", out: "PostgreSQL (repositories, youtube_videos)", note: "GitHub GraphQL + ETags; YouTube Data API + strict relevance gate (25 ambiguous slugs)" },
+  { name: "Discover", cmd: "bun run add:projects / bun run add:videos", out: "PostgreSQL (repositories, youtube_videos)", note: "GitHub GraphQL + ETags; YouTube Data API + strict relevance gate (25 ambiguous slugs)" },
   { name: "Fetch captions", cmd: "youtube/transcribe_rotate.sh ~/vpn-wg 100 1 2", out: "youtube/data/transcripts/<id>.json (local cache)", note: "VPN location rotation; fail-fast exit 75 on IP blocks; blocked videos stay pending" },
   { name: "Enrich", cmd: "enrich_transcripts.py --workers 8 --max-output-tokens 32000", out: "src/data/transcripts/<id>.json (schema v3)", note: "OpenRouter → gemini-2.5-pro; chapters + seoDescription + summary + literal transcription; structure-only fallback on truncation" },
   { name: "Rewrite descriptions", cmd: "rewrite_descriptions.py", out: "src/data/video-descriptions.json", note: "Covers non-enriched videos; gemini-2.5-flash; display picks seoDescription → rewrite → sanitized raw" },

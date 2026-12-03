@@ -183,9 +183,9 @@ The deterministic classifier is intentionally conservative. Enable an LLM only a
 The cron entry points are Python now; the old shell runners are gone.
 
 ```bash
-pnpm github:discover     # or: workers/.venv/bin/python workers/github/scheduled.py discover
-pnpm github:import       # replay published JSON, then qualify only if new repos landed
-pnpm github:cli -- --help
+bun run pipeline github:discover     # or: workers/.venv/bin/python workers/github/scheduled.py discover
+bun run pipeline github:import       # replay published JSON, then qualify only if new repos landed
+workers/.venv/bin/madewith-github --help
 ```
 
 Both hold an atomic lockfile under `workers/github/logs/`, so a still-running

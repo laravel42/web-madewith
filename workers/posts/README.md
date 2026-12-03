@@ -142,7 +142,7 @@ output/
 After generating articles, sync factory output into the site content tree:
 
 ```bash
-pnpm blog:hydrate
+bun run pipeline blog:hydrate
 ```
 
 This copies:
@@ -150,7 +150,7 @@ This copies:
 - `workers/posts/output/articles/**` → `src/content/blog/**`
 - `workers/posts/output/assets/**` → `public/assets/**`
 
-`blog:hydrate` runs automatically before `pnpm dev` and `pnpm run build`. If `workers/posts/output/articles` is absent, the command exits successfully and keeps committed `src/content/blog` content.
+`blog:hydrate` runs automatically before `bun run dev` and `bun run build`. If `workers/posts/output/articles` is absent, the command exits successfully and keeps committed `src/content/blog` content.
 
 ## Housekeeping
 
@@ -168,7 +168,7 @@ python content_factory.py --prune-assets             # delete them
 No API keys or network access needed — GitHub and the LLM are stubbed:
 
 ```bash
-pnpm blog:test          # or: python tests/run.py
+bun run blog:test          # or: python tests/run.py
 python tests/run.py finalize --verbose
 ```
 

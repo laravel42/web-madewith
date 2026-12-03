@@ -29,7 +29,7 @@ src/config/domain-catalog.json
                                   (pages, RSS by addedAt, llms.txt + llms-full.txt)
 ```
 
-Two guards run after every project publish (both `pnpm projects:publish` and the
+Two guards run after every project publish (both `bun run pipeline projects:publish` and the
 build-time `pull-data.mjs` path): `workers/utils/scrub-cross-domain.mjs` evicts
 multi-tech tools from domains they merely integrate with, and
 `workers/utils/stamp-added-at.mjs` preserves/assigns each project's `addedAt`
@@ -38,7 +38,7 @@ feeds sort by `addedAt` and carry real `pubDate`s; each domain also serves a
 curated `llms.txt` (top 30) and an exhaustive `llms-full.txt` (all projects,
 grouped by category) for AI crawlers.
 
-`pnpm pipeline` at the repo root aggregates all of the below into single
+`bun run pipeline` at the repo root aggregates all of the below into single
 commands (`status`, `videos`, `projects`, `build`, `all`, `ship`); every step
 is idempotent, so each command resumes where the last run stopped.
 
@@ -146,34 +146,34 @@ Runs are parallel (`--workers`, default 4), verbose (per-call token usage incl. 
 
 ## Canonical commands
 
-`pnpm pipeline` is the aggregated entry point; the underlying commands remain available for surgical runs.
+`bun run pipeline` is the aggregated entry point; the underlying commands remain available for surgical runs.
 
 ```bash
 # Aggregated (each is idempotent and resumable)
-pnpm pipeline status     # DB queue counts + local coverage
-pnpm pipeline videos     # transcribe → enrich → rewrite descriptions → publish video JSON
-pnpm pipeline projects   # publish project catalogs (scrub + addedAt included)
-pnpm pipeline build      # full site build (prebuild hydrates from Postgres)
-pnpm pipeline ship       # videos + build + commit src/data + push
+bun run pipeline status     # DB queue counts + local coverage
+bun run pipeline videos     # transcribe → enrich → rewrite descriptions → publish video JSON
+bun run pipeline projects   # publish project catalogs (scrub + addedAt included)
+bun run pipeline build      # full site build (prebuild hydrates from Postgres)
+bun run pipeline ship       # videos + build + commit src/data + push
 
 # Individual steps
-pnpm projects:scrape -- -a domains=laravel                 # GitHub discovery → PostgreSQL
-pnpm youtube:scrape -- -a domains=laravel         # YouTube discovery → PostgreSQL
+(cd workers/projects && ../.venv/bin/scrapy crawl github -a domains=laravel)                 # GitHub discovery → PostgreSQL
+(cd workers/videos && ../.venv/bin/scrapy crawl youtube -a domains=laravel)         # YouTube discovery → PostgreSQL
 workers/videos/transcribe_rotate.py ~/vpn-wg 100 1 2     # caption fetch with VPN rotation
 workers/.venv/bin/python workers/videos/transcribe_youtube.py --limit 100 --workers 2
 workers/.venv/bin/python workers/videos/enrich_transcripts.py --limit 200 --workers 8 --max-output-tokens 32000
 workers/.venv/bin/python workers/videos/rewrite_descriptions.py
 workers/.venv/bin/python workers/videos/publish_videos.py
 workers/.venv/bin/python workers/videos/cleanup_videos.py            # dry-run gate re-check (--apply to delete)
-pnpm projects:publish                            # projects publish + scrub + addedAt
+bun run pipeline projects:publish                            # projects publish + scrub + addedAt
 node workers/utils/pull-data.mjs                         # PostgreSQL → generated JSON (same guards)
 node workers/utils/hydrate-blog.mjs                      # optional factory → committed blog tree
-pnpm run build                                     # full hydration + Astro generation
+bun run build                                     # full hydration + Astro generation
 ```
 
 ## Canonical validation
 
-`pnpm run build` is the end-to-end validation command. `prebuild` performs project/video publishing and editorial hydration before Astro runs. A passing build verifies the live PostgreSQL-to-JSON-to-static-site path when database credentials are configured.
+`bun run build` is the end-to-end validation command. `prebuild` performs project/video publishing and editorial hydration before Astro runs. A passing build verifies the live PostgreSQL-to-JSON-to-static-site path when database credentials are configured.
 
 Also run the Laravel classifier test after changes to `normalize.py` or `domain-catalog.json`:
 

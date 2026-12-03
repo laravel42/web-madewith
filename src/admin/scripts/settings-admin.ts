@@ -66,7 +66,7 @@ const SITE_GROUPS = [
         key: "GITHUB_TOKEN",
         label: "GitHub token (site scrape)",
         required: false,
-        purpose: "pnpm scrape — Scrapy GitHub discovery into Postgres.",
+        purpose: "bun run add:projects — Scrapy GitHub discovery into Postgres.",
         configure: "Root .env GITHUB_TOKEN=…",
       },
       {
@@ -192,7 +192,7 @@ export async function initSettingsPage() {
   } catch (e) {
     root.innerHTML = `
       <div class="mb-6 p-4 rounded-lg border border-red-200 bg-red-50 text-sm text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
-        Worker unreachable: ${esc((e as Error).message)}. Start the worker (<code class="font-mono">cd worker && npm run dev</code>) and set <code class="font-mono">ADMIN_WORKER_URL</code> in <code class="font-mono">.env</code>.
+        Worker unreachable: ${esc((e as Error).message)}. Start the worker (<code class="font-mono">cd worker && bun run dev</code>) and set <code class="font-mono">ADMIN_WORKER_URL</code> in <code class="font-mono">.env</code>.
       </div>
       ${renderTable("Site, Pages & local dev (worker offline)", renderSiteRows(false))}
       <p class="text-xs text-gray-500 dark:text-gray-400">Worker settings load when <code class="font-mono">/admin/api/settings</code> is reachable.</p>`;
