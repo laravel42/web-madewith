@@ -150,10 +150,10 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
         <div style="margin-top:34px; background:#101410; border:1px solid #1f2622; border-radius:10px; padding:18px 20px;">
           <HealthBox theme={theme} health={health} name={displayName} stars={project.stars} accent={accentText} dark />
         </div>
-        <BadgeSnippet pageUrl={canonicalPageUrl} accent={accentText} radius="10px" dark />
         {health.alternatives.length > 0 && health.categoryRank && (
           <AlternativesBox theme={theme} alternatives={health.alternatives} category={health.categoryRank} accent={accentText} radius="10px" dark />
         )}
+        <BadgeSnippet pageUrl={canonicalPageUrl} accent={accentText} radius="10px" dark />
       </div>
       <div>
         {project.stack.length > 0 && (
@@ -255,10 +255,10 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
         <div style={`margin-top:34px; background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:20px 22px;`}>
           <HealthBox theme={theme} health={health} name={displayName} stars={project.stars} accent={readableOnLight(chipColor)} />
         </div>
-        <BadgeSnippet pageUrl={canonicalPageUrl} accent={readableOnLight(chipColor)} radius={radius} />
         {health.alternatives.length > 0 && health.categoryRank && (
           <AlternativesBox theme={theme} alternatives={health.alternatives} category={health.categoryRank} accent={readableOnLight(chipColor)} radius={radius} />
         )}
+        <BadgeSnippet pageUrl={canonicalPageUrl} accent={readableOnLight(chipColor)} radius={radius} />
       </div>
       <div>
         {project.stack.length > 0 && (
