@@ -87,6 +87,7 @@ class Vpn:
         # Why the last up() failed: "handshake" (the server never answered) or
         # "traffic" (it answered, but nothing gets through). See up().
         self.last_failure = ""
+        self.last_probe_error = ""
 
     @staticmethod
     def _quiet(*cmd: str) -> subprocess.CompletedProcess:
@@ -149,7 +150,8 @@ class Vpn:
             # Up but not passing traffic: transcribing through it would just hang.
             if self.handshake_seen(config.stem):
                 self.last_failure = "traffic"
-                why = "the server answered, but no traffic gets through (routing or DNS clash)"
+                why = (f"the server answered, but no traffic gets through ({self.last_probe_error or 'no reply'}); "
+                       "this server may be overloaded")
             else:
                 self.last_failure = "handshake"
                 why = ("no handshake with the server: the key was not accepted "
@@ -160,16 +162,29 @@ class Vpn:
         self.last_failure = ""
         return True
 
-    @staticmethod
-    def exit_ip() -> str:
-        try:
-            probe = subprocess.run(
-                ["curl", "-s", "--max-time", "10", "https://api.ipify.org"],
-                capture_output=True, text=True, timeout=15,
-            )
-            return probe.stdout.strip() or "?"
-        except (subprocess.SubprocessError, OSError):
-            return "?"
+    # A fresh tunnel can take a few seconds for its first DNS answer; one 10 s
+    # try against one service skipped working locations. Try three services.
+    IP_PROBES = ("https://api.ipify.org", "https://ifconfig.me/ip", "https://icanhazip.com")
+    # curl exit codes worth naming when every probe fails.
+    CURL_ERRORS = {6: "DNS lookup failed", 7: "connection refused", 28: "timed out", 35: "TLS handshake failed"}
+
+    def exit_ip(self) -> str:
+        self.last_probe_error = ""
+        time.sleep(2)  # let the first handshake and DNS settle
+        for url in self.IP_PROBES:
+            try:
+                probe = subprocess.run(
+                    ["curl", "-s", "--max-time", "8", url],
+                    capture_output=True, text=True, timeout=12,
+                )
+            except (subprocess.SubprocessError, OSError):
+                continue
+            ip = probe.stdout.strip()
+            # A block page is HTML, not an address.
+            if probe.returncode == 0 and ip and len(ip) <= 45 and " " not in ip and "<" not in ip:
+                return ip
+            self.last_probe_error = self.CURL_ERRORS.get(probe.returncode, f"curl exit {probe.returncode}")
+        return "?"
 
 
 def run_chunk(chunk: int, sleep_seconds: float, workers: int) -> tuple[int, bool]:
