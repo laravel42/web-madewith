@@ -2,13 +2,12 @@
 import type { Theme } from "../config/domains";
 import { formatStars } from "../lib/catalog";
 import type { ProjectHealth } from "../lib/project-health";
-import { projectDisplayName } from "../lib/preview-text";
 
 /**
  * Health & momentum as a short paragraph of plain sentences (crawlable text with
  * internal links) for the left column, under Tags. Only facts the page doesn't
  * already show: activity status, rank in the gallery and in its category,
- * 30-day star growth, and alternatives. Stars/forks/issues live in the header,
+ * and 30-day star growth (alternatives are a sidebar box). Stars/forks/issues live in the header,
  * last commit, license and versions in the sidebar.
  */
 interface Props {
@@ -19,8 +18,7 @@ interface Props {
   dark?: boolean;
 }
 const { theme, health, name, accent, dark = false } = Astro.props;
-const base = `/${theme.slug}`;
-const { activity, rank, categoryRank, growth, alternatives } = health;
+const { activity, rank, categoryRank, growth } = health;
 const n = (v: number) => v.toLocaleString("en-US");
 // A grey brand accent (Express) would make the highlights dimmer than the body
 // text: fall back to the strong ink so ranks and links still stand out.
@@ -45,20 +43,6 @@ const growthText = growth
       by GitHub stars <span class="hm-muted">(top {rank.topPercent}%)</span>{categoryRank ? <>, and <strong>#{n(categoryRank.position)}</strong> of {n(categoryRank.of)} in <a href={categoryRank.href}>{categoryRank.label}</a>.</> : "."}
       {growthText && <> {growthText}</>}
     </p>
-    {alternatives.length > 0 && categoryRank && (
-      <>
-        <h3 class="hm-alt-title">Popular alternatives</h3>
-        <ul class="hm-alts">
-          {alternatives.map((p) => (
-            <li>
-              <a href={`${base}/project/${p.slug}/`}>{projectDisplayName(p)}</a>
-              <span class="hm-muted">★ {formatStars(p.stars)}</span>
-            </li>
-          ))}
-        </ul>
-        <a class="hm-all" href={categoryRank.href}>All {categoryRank.label} projects →</a>
-      </>
-    )}
   </div>
 </div>
 
@@ -67,12 +51,6 @@ const growthText = growth
   .hm-icon { flex: 0 0 auto; margin-top: 4px; color: var(--hm-accent); }
   .hm-body { min-width: 0; flex: 1; }
   .hm p { margin: 0; font-size: 16px; line-height: 1.7; }
-  .hm-alt-title { margin: 18px 0 8px; font-size: 19px; font-weight: 700; color: var(--hm-ink); }
-  .hm-alts { margin: 0; padding: 0 0 0 20px; font-size: 16px; line-height: 1.6; }
-  .hm-alts li { margin: 3px 0; }
-  .hm-alts li::marker { color: var(--hm-muted); }
-  .hm-alts .hm-muted { margin-left: 8px; font-size: 14px; font-variant-numeric: tabular-nums; }
-  .hm .hm-all { display: inline-block; margin-top: 10px; font-size: 14.5px; }
   .hm strong { color: var(--hm-accent); font-weight: 700; font-variant-numeric: tabular-nums; }
   .hm-muted { color: var(--hm-muted); }
   .hm a { color: var(--hm-accent); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
