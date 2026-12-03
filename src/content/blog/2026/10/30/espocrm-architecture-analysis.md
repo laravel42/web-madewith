@@ -3,8 +3,8 @@ title: "EspoCRM architecture analysis: modular PHP CRM with SPA frontend"
 description: "An evidence-grounded architecture analysis of EspoCRM (espocrm/espocrm): modules, extension points, scaling boundaries, and what public repo metadata does and doesn't reveal."
 excerpt: "A technical analysis of EspoCRM's architecture based on the public repository (espocrm/espocrm). Includes modules, extension points, operational implications, scaling boundaries, and explicit inferences and limitations."
 slug: "espocrm-architecture-analysis"
-date: "2026-07-21"
-updated: "2026-07-21"
+date: "2026-10-30"
+updated: "2026-10-30"
 author: "MWW Editorial Team"
 category: "Architecture Analysis"
 primaryTechnology: "EspoCRM"
@@ -30,7 +30,7 @@ openGraph:
   description: "An evidence-grounded architecture analysis of EspoCRM (espocrm/espocrm): modules, extension points, scaling boundaries, and what public repo metadata does and doesn't reveal."
   image: "/assets/2026/07/21/architecture-analysis-espocrm-36-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"EspoCRM architecture analysis: modular PHP CRM with SPA frontend\",\"description\":\"An evidence-grounded architecture analysis of EspoCRM (espocrm/espocrm): modules, extension points, scaling boundaries, and what public repo metadata does and doesn't reveal.\",\"datePublished\":\"2026-07-21\",\"dateModified\":\"2026-07-21\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/espocrm-architecture-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/21/architecture-analysis-espocrm-36-cover.jpg\",\"keywords\":[\"EspoCRM\",\"CRM / ERP\",\"Architecture Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"EspoCRM\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"EspoCRM architecture analysis: modular PHP CRM with SPA frontend\",\"description\":\"An evidence-grounded architecture analysis of EspoCRM (espocrm/espocrm): modules, extension points, scaling boundaries, and what public repo metadata does and doesn't reveal.\",\"datePublished\":\"2026-10-30\",\"dateModified\":\"2026-10-30\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/espocrm-architecture-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/21/architecture-analysis-espocrm-36-cover.jpg\",\"keywords\":[\"EspoCRM\",\"CRM / ERP\",\"Architecture Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"EspoCRM\"}]}"
 ---
 ![EspoCRM cover image](/assets/2026/07/21/architecture-analysis-espocrm-36-cover.jpg)
 
@@ -336,7 +336,7 @@ Article schema (JSON-LD)
     "name": "MadeWithWhat",
     "url": "https://madewithwhat.net"
   },
-  "datePublished": "2026-07-21",
+  "datePublished": "2026-10-30",
   "url": "https://madewithwhat.net/espocrm-architecture-analysis"
 }
 ```

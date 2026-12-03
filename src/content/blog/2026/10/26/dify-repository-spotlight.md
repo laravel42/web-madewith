@@ -3,8 +3,8 @@ title: "Dify repository spotlight — agentic LLM platform"
 description: "A technical profile of the langgenius/dify repository: purpose, maintenance signals, architecture inferences, strengths, limitations, and an adoption checklist."
 excerpt: "A rigorous, evidence-grounded profile of langgenius/dify (Dify): what it is, how it’s maintained, architectural inferences, strengths and limits, and a practical adoption checklist."
 slug: "dify-repository-spotlight"
-date: "2026-07-20"
-updated: "2026-07-20"
+date: "2026-10-26"
+updated: "2026-10-26"
 author: "MWW Editorial Team"
 category: "Repository Spotlight"
 primaryTechnology: "Dify"
@@ -30,7 +30,7 @@ openGraph:
   description: "A technical profile of the langgenius/dify repository: purpose, maintenance signals, architecture inferences, strengths, limitations, and an adoption checklist."
   image: "/assets/2026/07/20/repository-spotlight-dify-37-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Dify repository spotlight — agentic LLM platform\",\"description\":\"A technical profile of the langgenius/dify repository: purpose, maintenance signals, architecture inferences, strengths, limitations, and an adoption checklist.\",\"datePublished\":\"2026-07-20\",\"dateModified\":\"2026-07-20\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/dify-repository-spotlight\",\"image\":\"https://madewithwhat.net/assets/2026/07/20/repository-spotlight-dify-37-cover.jpg\",\"keywords\":[\"Dify\",\"AI / LLM\",\"Repository Spotlight\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Dify\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Dify repository spotlight — agentic LLM platform\",\"description\":\"A technical profile of the langgenius/dify repository: purpose, maintenance signals, architecture inferences, strengths, limitations, and an adoption checklist.\",\"datePublished\":\"2026-10-26\",\"dateModified\":\"2026-10-26\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/dify-repository-spotlight\",\"image\":\"https://madewithwhat.net/assets/2026/07/20/repository-spotlight-dify-37-cover.jpg\",\"keywords\":[\"Dify\",\"AI / LLM\",\"Repository Spotlight\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Dify\"}]}"
 ---
 ![Dify repository cover](/assets/2026/07/20/repository-spotlight-dify-37-cover.jpg)
 
@@ -326,7 +326,7 @@ Open Graph:
   "author": {"@type": "Organization", "name": "MadeWithWhat"},
   "publisher": {"@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net"},
   "mainEntityOfPage": "https://madewithwhat.net/dify-repository-spotlight",
-  "datePublished": "2026-07-20",
+  "datePublished": "2026-10-26",
   "dateModified": "2026-07-13"
 }
 </script>

@@ -3,8 +3,8 @@ title: "Astro vs Laravel — Which framework fits your project?"
 description: "Compare Astro and Laravel for real projects: decision matrix, trade-offs, migration notes, workload-fit and recommendations based on repository facts and documentation. (Data."
 excerpt: "A pragmatic comparison of Astro (content-focused, TypeScript) and Laravel (full-stack PHP) with a decision matrix, migration guidance, and recommendations for four project profiles."
 slug: "astro-vs-laravel"
-date: "2026-07-13"
-updated: "2026-07-13"
+date: "2026-10-18"
+updated: "2026-10-18"
 author: "MWW Editorial Team"
 category: "Comparison"
 primaryTechnology: "Astro"
@@ -32,7 +32,7 @@ openGraph:
   description: "Compare Astro and Laravel for real projects: decision matrix, trade-offs, migration notes, workload-fit and recommendations based on repository facts and documentation. (Data."
   image: "/assets/2026/07/13/comparison-astro-laravel-21-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Astro vs Laravel — Which framework fits your project?\",\"description\":\"Compare Astro and Laravel for real projects: decision matrix, trade-offs, migration notes, workload-fit and recommendations based on repository facts and documentation. (Data.\",\"datePublished\":\"2026-07-13\",\"dateModified\":\"2026-07-13\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/astro-vs-laravel\",\"image\":\"https://madewithwhat.net/assets/2026/07/13/comparison-astro-laravel-21-cover.jpg\",\"keywords\":[\"Astro\",\"Frameworks\",\"Comparison\",\"Laravel\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Astro\"},{\"@type\":\"Thing\",\"name\":\"Laravel\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Astro vs Laravel — Which framework fits your project?\",\"description\":\"Compare Astro and Laravel for real projects: decision matrix, trade-offs, migration notes, workload-fit and recommendations based on repository facts and documentation. (Data.\",\"datePublished\":\"2026-10-18\",\"dateModified\":\"2026-10-18\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/astro-vs-laravel\",\"image\":\"https://madewithwhat.net/assets/2026/07/13/comparison-astro-laravel-21-cover.jpg\",\"keywords\":[\"Astro\",\"Frameworks\",\"Comparison\",\"Laravel\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Astro\"},{\"@type\":\"Thing\",\"name\":\"Laravel\"}]}"
 ---
 # Astro vs Laravel — Which framework fits your project?
 
@@ -287,8 +287,8 @@ Article schema (JSON-LD minimal):
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Astro vs Laravel — Which framework fits your project?",
-  "datePublished": "2026-07-13",
-  "dateModified": "2026-07-13",
+  "datePublished": "2026-10-18",
+  "dateModified": "2026-10-18",
   "publisher": { "@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net" }
 }
 

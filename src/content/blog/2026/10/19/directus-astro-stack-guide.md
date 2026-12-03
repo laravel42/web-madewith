@@ -3,8 +3,8 @@ title: "Directus + Astro: Headless CMS to Fast Frontend"
 description: "How to pair Directus (SQL-backed headless CMS) with Astro (content-first web framework): architecture, data flow, integration boundaries, deployment, observability, and a."
 excerpt: "A practical stack guide showing how Directus (SQL-backed headless CMS) and Astro (content-focused web framework) integrate, plus architecture, deployment, observability, and a staged implementation plan."
 slug: "directus-astro-stack-guide"
-date: "2026-07-14"
-updated: "2026-07-14"
+date: "2026-10-19"
+updated: "2026-10-19"
 author: "MWW Editorial Team"
 category: "Stack Guide"
 primaryTechnology: "Directus"
@@ -33,7 +33,7 @@ openGraph:
   description: "How to pair Directus (SQL-backed headless CMS) with Astro (content-first web framework): architecture, data flow, integration boundaries, deployment, observability, and a."
   image: "/assets/2026/07/14/stack-guide-directus-astro-25-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Directus + Astro: Headless CMS to Fast Frontend\",\"description\":\"How to pair Directus (SQL-backed headless CMS) with Astro (content-first web framework): architecture, data flow, integration boundaries, deployment, observability, and a.\",\"datePublished\":\"2026-07-14\",\"dateModified\":\"2026-07-14\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/directus-astro-stack-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/14/stack-guide-directus-astro-25-cover.jpg\",\"keywords\":[\"Directus\",\"CMS\",\"Stack Guide\",\"Astro\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Directus\"},{\"@type\":\"Thing\",\"name\":\"Astro\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Directus + Astro: Headless CMS to Fast Frontend\",\"description\":\"How to pair Directus (SQL-backed headless CMS) with Astro (content-first web framework): architecture, data flow, integration boundaries, deployment, observability, and a.\",\"datePublished\":\"2026-10-19\",\"dateModified\":\"2026-10-19\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/directus-astro-stack-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/14/stack-guide-directus-astro-25-cover.jpg\",\"keywords\":[\"Directus\",\"CMS\",\"Stack Guide\",\"Astro\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Directus\"},{\"@type\":\"Thing\",\"name\":\"Astro\"}]}"
 ---
 ![Directus + Astro cover](/assets/2026/07/14/stack-guide-directus-astro-25-cover.jpg)
 
@@ -354,7 +354,7 @@ Article schema (JSON-LD) — minimal
   "description": "How to pair Directus (SQL-backed headless CMS) with Astro (content-first web framework): architecture, data flow, integration boundaries, deployment, observability, and a staged plan.",
   "author": { "@type": "Organization", "name": "MadeWithWhat" },
   "publisher": { "@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net" },
-  "datePublished": "2026-07-14",
+  "datePublished": "2026-10-19",
   "mainEntityOfPage": "https://madewithwhat.net/stack-guides/directus-astro-stack-guide"
 }
 ```

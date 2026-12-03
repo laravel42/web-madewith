@@ -3,8 +3,8 @@ title: "NLTK DNS-Rebinding SSRF: No Direct Impact on SvelteKit"
 description: "CVE-2026-12075 affects NLTK's pathsec filter in Python. SvelteKit applications are not directly vulnerable but may be impacted through Python data pipelines."
 excerpt: "A DNS-rebinding vulnerability in the Natural Language Toolkit (NLTK) allows SSRF attacks against internal services. SvelteKit itself is not affected, but review your Python-based data processing dependencies."
 slug: "nltk-dns-rebinding-ssrf-sveltekit-dependency-review"
-date: "2026-07-29"
-updated: "2026-07-29"
+date: "2026-11-22"
+updated: "2026-11-22"
 author: "MWW Editorial Team"
 category: "Security Alert"
 primaryTechnology: "SvelteKit"
@@ -32,7 +32,7 @@ openGraph:
   description: "CVE-2026-12075 affects NLTK's pathsec filter in Python. SvelteKit applications are not directly vulnerable but may be impacted through Python data pipelines."
   image: "/assets/2026/07/29/security-alert-sveltekit-4-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"NLTK DNS-Rebinding SSRF: No Direct Impact on SvelteKit\",\"description\":\"CVE-2026-12075 affects NLTK's pathsec filter in Python. SvelteKit applications are not directly vulnerable but may be impacted through Python data pipelines.\",\"datePublished\":\"2026-07-29\",\"dateModified\":\"2026-07-29\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/nltk-dns-rebinding-ssrf-sveltekit-dependency-review\",\"image\":\"https://madewithwhat.net/assets/2026/07/29/security-alert-sveltekit-4-cover.jpg\",\"keywords\":[\"SvelteKit\",\"Frameworks\",\"Security Alert\",\"GitHub\",\"Open Source\",\"CVE-2026-12075\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"SvelteKit\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"NLTK DNS-Rebinding SSRF: No Direct Impact on SvelteKit\",\"description\":\"CVE-2026-12075 affects NLTK's pathsec filter in Python. SvelteKit applications are not directly vulnerable but may be impacted through Python data pipelines.\",\"datePublished\":\"2026-11-22\",\"dateModified\":\"2026-11-22\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/nltk-dns-rebinding-ssrf-sveltekit-dependency-review\",\"image\":\"https://madewithwhat.net/assets/2026/07/29/security-alert-sveltekit-4-cover.jpg\",\"keywords\":[\"SvelteKit\",\"Frameworks\",\"Security Alert\",\"GitHub\",\"Open Source\",\"CVE-2026-12075\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"SvelteKit\"}]}"
 ---
 # NLTK DNS-Rebinding SSRF: No Direct Impact on SvelteKit
 

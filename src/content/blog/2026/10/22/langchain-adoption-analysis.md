@@ -3,8 +3,8 @@ title: "LangChain: Adoption analysis and engineering signals"
 description: "Evidence-focused adoption analysis of LangChain (langchain-ai/langchain). Repository snapshot, release activity, ecosystem signals, selection risks, and a practical."
 excerpt: "A practical, evidence-grounded assessment of LangChain (langchain-ai/langchain). Review of repository activity, release signals, ecosystem integrations, selection risks, and recommended next steps for engineering teams."
 slug: "langchain-adoption-analysis"
-date: "2026-07-16"
-updated: "2026-07-16"
+date: "2026-10-22"
+updated: "2026-10-22"
 author: "MWW Editorial Team"
 category: "Adoption Analysis"
 primaryTechnology: "LangChain"
@@ -30,7 +30,7 @@ openGraph:
   description: "Evidence-focused adoption analysis of LangChain (langchain-ai/langchain). Repository snapshot, release activity, ecosystem signals, selection risks, and a practical."
   image: "/assets/2026/07/16/adoption-analysis-langchain-28-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"LangChain: Adoption analysis and engineering signals\",\"description\":\"Evidence-focused adoption analysis of LangChain (langchain-ai/langchain). Repository snapshot, release activity, ecosystem signals, selection risks, and a practical.\",\"datePublished\":\"2026-07-16\",\"dateModified\":\"2026-07-16\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/langchain-adoption-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/16/adoption-analysis-langchain-28-cover.jpg\",\"keywords\":[\"LangChain\",\"AI / LLM\",\"Adoption Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"LangChain\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"LangChain: Adoption analysis and engineering signals\",\"description\":\"Evidence-focused adoption analysis of LangChain (langchain-ai/langchain). Repository snapshot, release activity, ecosystem signals, selection risks, and a practical.\",\"datePublished\":\"2026-10-22\",\"dateModified\":\"2026-10-22\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/langchain-adoption-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/16/adoption-analysis-langchain-28-cover.jpg\",\"keywords\":[\"LangChain\",\"AI / LLM\",\"Adoption Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"LangChain\"}]}"
 ---
 ![LangChain adoption analysis cover image](/assets/2026/07/16/adoption-analysis-langchain-28-cover.jpg)
 
@@ -324,7 +324,7 @@ Limitations
     "name": "MadeWithWhat",
     "url": "https://madewithwhat.net"
   },
-  "datePublished": "2026-07-16",
+  "datePublished": "2026-10-22",
   "dateModified": "2026-07-13"
 }
 ```

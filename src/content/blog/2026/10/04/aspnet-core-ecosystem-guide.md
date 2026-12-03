@@ -3,8 +3,8 @@ title: "ASP.NET Core Ecosystem Guide: Architecture & Packages"
 description: "Navigate the ASP.NET Core ecosystem: core repository structure, NuGet packages, integration patterns, and practical selection criteria for .NET web applications."
 excerpt: "A comprehensive map of the ASP.NET Core ecosystem, covering the core repository architecture, package categories, integration patterns with EF Core and Razor, maintenance signals, and a practical workflow for discovering and evaluating community extensions."
 slug: "aspnet-core-ecosystem-guide"
-date: "2026-02-05"
-updated: "2026-02-05"
+date: "2026-10-04"
+updated: "2026-10-04"
 author: "MWW Editorial Team"
 category: "Ecosystem Guide"
 primaryTechnology: "ASP.NET Core"
@@ -31,7 +31,7 @@ openGraph:
   description: "Navigate the ASP.NET Core ecosystem: core repository structure, NuGet packages, integration patterns, and practical selection criteria for .NET web applications."
   image: "/assets/2026/02/05/ecosystem-guide-aspnetcore-9-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"ASP.NET Core Ecosystem Guide: Architecture & Packages\",\"description\":\"Navigate the ASP.NET Core ecosystem: core repository structure, NuGet packages, integration patterns, and practical selection criteria for .NET web applications.\",\"datePublished\":\"2026-02-05\",\"dateModified\":\"2026-02-05\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/aspnet-core-ecosystem-guide\",\"image\":\"https://madewithwhat.net/assets/2026/02/05/ecosystem-guide-aspnetcore-9-cover.jpg\",\"keywords\":[\"ASP.NET Core\",\"Frameworks\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"ASP.NET Core\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"ASP.NET Core Ecosystem Guide: Architecture & Packages\",\"description\":\"Navigate the ASP.NET Core ecosystem: core repository structure, NuGet packages, integration patterns, and practical selection criteria for .NET web applications.\",\"datePublished\":\"2026-10-04\",\"dateModified\":\"2026-10-04\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/aspnet-core-ecosystem-guide\",\"image\":\"https://madewithwhat.net/assets/2026/02/05/ecosystem-guide-aspnetcore-9-cover.jpg\",\"keywords\":[\"ASP.NET Core\",\"Frameworks\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"ASP.NET Core\"}]}"
 ---
 # ASP.NET Core Ecosystem Guide: Architecture & Packages
 

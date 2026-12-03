@@ -3,8 +3,8 @@ title: "Ollama + Fastify — On‑Prem LLM API Stack Guide"
 description: "Design and deploy an on‑prem LLM API using Ollama for inference and Fastify as the Node.js API layer. Architecture, flow, deployment, security, observability, and an."
 excerpt: "A practical stack guide showing how to combine Ollama (local/model runtime) with Fastify (Node.js API) to run an on‑prem inference API. Includes architecture, flow, deployment topology, observability, security boundaries, and a staged rollout plan."
 slug: "ollama-fastify-stack-guide"
-date: "2026-07-24"
-updated: "2026-07-24"
+date: "2026-11-10"
+updated: "2026-11-10"
 author: "MWW Editorial Team"
 category: "Stack Guide"
 primaryTechnology: "Ollama"
@@ -32,7 +32,7 @@ openGraph:
   description: "Design and deploy an on‑prem LLM API using Ollama for inference and Fastify as the Node.js API layer. Architecture, flow, deployment, security, observability, and an."
   image: "/assets/2026/07/24/stack-guide-ollama-fastify-45-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Ollama + Fastify — On‑Prem LLM API Stack Guide\",\"description\":\"Design and deploy an on‑prem LLM API using Ollama for inference and Fastify as the Node.js API layer. Architecture, flow, deployment, security, observability, and an.\",\"datePublished\":\"2026-07-24\",\"dateModified\":\"2026-07-24\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/ollama-fastify-stack-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/24/stack-guide-ollama-fastify-45-cover.jpg\",\"keywords\":[\"Ollama\",\"AI / LLM\",\"Stack Guide\",\"Fastify\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Ollama\"},{\"@type\":\"Thing\",\"name\":\"Fastify\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Ollama + Fastify — On‑Prem LLM API Stack Guide\",\"description\":\"Design and deploy an on‑prem LLM API using Ollama for inference and Fastify as the Node.js API layer. Architecture, flow, deployment, security, observability, and an.\",\"datePublished\":\"2026-11-10\",\"dateModified\":\"2026-11-10\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/ollama-fastify-stack-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/24/stack-guide-ollama-fastify-45-cover.jpg\",\"keywords\":[\"Ollama\",\"AI / LLM\",\"Stack Guide\",\"Fastify\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Ollama\"},{\"@type\":\"Thing\",\"name\":\"Fastify\"}]}"
 ---
 ![Ollama + Fastify cover image](/assets/2026/07/24/stack-guide-ollama-fastify-45-cover.jpg)
 

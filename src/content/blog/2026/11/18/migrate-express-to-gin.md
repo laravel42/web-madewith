@@ -3,8 +3,8 @@ title: "Migrate from Express to Gin: Decision & Execution Guide"
 description: "A practical decision and execution guide to migrate an HTTP service from Express (Node.js) to Gin (Go), covering suitability, inventory, risks, phased plan, tests, and."
 excerpt: "Concrete guidance to decide whether to move a Node/Express codebase to Gin (Go) and how to execute that migration in phases with tests, data/API considerations, and rollback gates."
 slug: "migrate-express-to-gin"
-date: "2026-07-27"
-updated: "2026-07-27"
+date: "2026-11-18"
+updated: "2026-11-18"
 author: "MWW Editorial Team"
 category: "Migration Guide"
 primaryTechnology: "Express"
@@ -31,7 +31,7 @@ openGraph:
   description: "A practical decision and execution guide to migrate an HTTP service from Express (Node.js) to Gin (Go), covering suitability, inventory, risks, phased plan, tests, and."
   image: "/assets/2026/07/27/migration-guide-express-gin-49-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Migrate from Express to Gin: Decision & Execution Guide\",\"description\":\"A practical decision and execution guide to migrate an HTTP service from Express (Node.js) to Gin (Go), covering suitability, inventory, risks, phased plan, tests, and.\",\"datePublished\":\"2026-07-27\",\"dateModified\":\"2026-07-27\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/migrate-express-to-gin\",\"image\":\"https://madewithwhat.net/assets/2026/07/27/migration-guide-express-gin-49-cover.jpg\",\"keywords\":[\"Express\",\"Backend\",\"Migration Guide\",\"Gin\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Express\"},{\"@type\":\"Thing\",\"name\":\"Gin\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Migrate from Express to Gin: Decision & Execution Guide\",\"description\":\"A practical decision and execution guide to migrate an HTTP service from Express (Node.js) to Gin (Go), covering suitability, inventory, risks, phased plan, tests, and.\",\"datePublished\":\"2026-11-18\",\"dateModified\":\"2026-11-18\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/migrate-express-to-gin\",\"image\":\"https://madewithwhat.net/assets/2026/07/27/migration-guide-express-gin-49-cover.jpg\",\"keywords\":[\"Express\",\"Backend\",\"Migration Guide\",\"Gin\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Express\"},{\"@type\":\"Thing\",\"name\":\"Gin\"}]}"
 ---
 ![Express–Gin migration cover](/assets/2026/07/27/migration-guide-express-gin-49-cover.jpg)
 
@@ -415,7 +415,7 @@ Article schema (JSON-LD):
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Migrate from Express to Gin: Decision & Execution Guide",
-  "datePublished": "2026-07-27",
+  "datePublished": "2026-11-18",
   "dateModified": "2026-07-13T02:29:03Z",
   "author": {"@type": "Organization", "name": "MadeWithWhat"},
   "publisher": {"@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net"},

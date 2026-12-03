@@ -3,8 +3,8 @@ title: "Migrating from Dolibarr to Odoo: A Technical Guide"
 description: "A comprehensive migration guide covering assessment, data transfer, API compatibility, phased execution, and rollback planning for Dolibarr to Odoo transitions."
 excerpt: "This migration guide provides a structured approach to evaluating and executing a transition from Dolibarr to Odoo, including data inventory, compatibility analysis, phased migration strategies, and scenarios where migration may not be justified."
 slug: "migrate-dolibarr-to-odoo"
-date: "2026-08-02"
-updated: "2026-08-02"
+date: "2026-11-26"
+updated: "2026-11-26"
 author: "MWW Editorial Team"
 category: "Migration Guide"
 primaryTechnology: "Dolibarr"
@@ -33,7 +33,7 @@ openGraph:
   description: "A comprehensive migration guide covering assessment, data transfer, API compatibility, phased execution, and rollback planning for Dolibarr to Odoo transitions."
   image: "/assets/2026/08/02/migration-guide-dolibarr-odoo-19-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Migrating from Dolibarr to Odoo: A Technical Guide\",\"description\":\"A comprehensive migration guide covering assessment, data transfer, API compatibility, phased execution, and rollback planning for Dolibarr to Odoo transitions.\",\"datePublished\":\"2026-08-02\",\"dateModified\":\"2026-08-02\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/migrate-dolibarr-to-odoo\",\"image\":\"https://madewithwhat.net/assets/2026/08/02/migration-guide-dolibarr-odoo-19-cover.jpg\",\"keywords\":[\"Dolibarr\",\"CRM / ERP\",\"Migration Guide\",\"Odoo\",\"Open Source\",\"GitHub\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Dolibarr\"},{\"@type\":\"Thing\",\"name\":\"Odoo\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Migrating from Dolibarr to Odoo: A Technical Guide\",\"description\":\"A comprehensive migration guide covering assessment, data transfer, API compatibility, phased execution, and rollback planning for Dolibarr to Odoo transitions.\",\"datePublished\":\"2026-11-26\",\"dateModified\":\"2026-11-26\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/migrate-dolibarr-to-odoo\",\"image\":\"https://madewithwhat.net/assets/2026/08/02/migration-guide-dolibarr-odoo-19-cover.jpg\",\"keywords\":[\"Dolibarr\",\"CRM / ERP\",\"Migration Guide\",\"Odoo\",\"Open Source\",\"GitHub\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Dolibarr\"},{\"@type\":\"Thing\",\"name\":\"Odoo\"}]}"
 ---
 # Migrating from Dolibarr to Odoo: A Technical Guide
 

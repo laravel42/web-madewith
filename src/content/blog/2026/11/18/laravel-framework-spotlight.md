@@ -3,8 +3,8 @@ title: "Laravel (laravel/framework) — Repository Spotlight"
 description: "Profile of laravel/framework: active maintenance, release details, architectural notes (inferred), strengths, limitations, and a practical checklist for evaluating and."
 excerpt: "A practical, evidence-based profile of the laravel/framework GitHub repository: purpose, maintenance signals, release behavior, strengths, limitations, and a checklist for responsible adoption."
 slug: "laravel-framework-spotlight"
-date: "2026-07-27"
-updated: "2026-07-27"
+date: "2026-11-18"
+updated: "2026-11-18"
 author: "MWW Editorial Team"
 category: "Repository Spotlight"
 primaryTechnology: "Laravel"
@@ -29,7 +29,7 @@ openGraph:
   description: "Profile of laravel/framework: active maintenance, release details, architectural notes (inferred), strengths, limitations, and a practical checklist for evaluating and."
   image: "/assets/2026/07/27/repository-spotlight-laravel-47-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Laravel (laravel/framework) — Repository Spotlight\",\"description\":\"Profile of laravel/framework: active maintenance, release details, architectural notes (inferred), strengths, limitations, and a practical checklist for evaluating and.\",\"datePublished\":\"2026-07-27\",\"dateModified\":\"2026-07-27\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/laravel-framework-spotlight\",\"image\":\"https://madewithwhat.net/assets/2026/07/27/repository-spotlight-laravel-47-cover.jpg\",\"keywords\":[\"Laravel\",\"Frameworks\",\"Repository Spotlight\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Laravel\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Laravel (laravel/framework) — Repository Spotlight\",\"description\":\"Profile of laravel/framework: active maintenance, release details, architectural notes (inferred), strengths, limitations, and a practical checklist for evaluating and.\",\"datePublished\":\"2026-11-18\",\"dateModified\":\"2026-11-18\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/laravel-framework-spotlight\",\"image\":\"https://madewithwhat.net/assets/2026/07/27/repository-spotlight-laravel-47-cover.jpg\",\"keywords\":[\"Laravel\",\"Frameworks\",\"Repository Spotlight\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Laravel\"}]}"
 ---
 Meta
 
@@ -49,7 +49,7 @@ Schema (article JSON-LD)
   "headline": "Laravel (laravel/framework) — Repository Spotlight",
   "author": { "@type": "Organization", "name": "MadeWithWhat" },
   "publisher": { "@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net" },
-  "datePublished": "2026-07-27T00:00:00Z",
+  "datePublished": "2026-11-18",
   "dateModified": "2026-07-13T02:26:45Z",
   "mainEntityOfPage": "https://madewithwhat.net/laravel-framework-spotlight",
   "image": "/assets/2026/07/27/repository-spotlight-laravel-47-cover.jpg"

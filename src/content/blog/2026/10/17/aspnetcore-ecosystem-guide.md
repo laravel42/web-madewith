@@ -3,8 +3,8 @@ title: "ASP.NET Core Ecosystem Guide: Core Repo & Integration"
 description: "A technical ecosystem map for ASP.NET Core (dotnet/aspnetcore): core repo metadata, project categories, integration patterns, evaluation and maintenance signals, licensing."
 excerpt: "A concise, evidence-grounded ecosystem guide for ASP.NET Core (dotnet/aspnetcore). Includes repo metadata, integration patterns, evaluation criteria, maintenance signals, licensing notes, and a practical discovery workflow."
 slug: "aspnetcore-ecosystem-guide"
-date: "2026-07-12"
-updated: "2026-07-12"
+date: "2026-10-17"
+updated: "2026-10-17"
 author: "MWW Editorial Team"
 category: "Ecosystem Guide"
 primaryTechnology: "ASP.NET Core"
@@ -30,7 +30,7 @@ openGraph:
   description: "A technical ecosystem map for ASP.NET Core (dotnet/aspnetcore): core repo metadata, project categories, integration patterns, evaluation and maintenance signals, licensing."
   image: "/assets/2026/07/12/ecosystem-guide-aspnetcore-22-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"ASP.NET Core Ecosystem Guide: Core Repo & Integration\",\"description\":\"A technical ecosystem map for ASP.NET Core (dotnet/aspnetcore): core repo metadata, project categories, integration patterns, evaluation and maintenance signals, licensing.\",\"datePublished\":\"2026-07-12\",\"dateModified\":\"2026-07-12\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/aspnetcore-ecosystem-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/12/ecosystem-guide-aspnetcore-22-cover.jpg\",\"keywords\":[\"ASP.NET Core\",\"Frameworks\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"ASP.NET Core\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"ASP.NET Core Ecosystem Guide: Core Repo & Integration\",\"description\":\"A technical ecosystem map for ASP.NET Core (dotnet/aspnetcore): core repo metadata, project categories, integration patterns, evaluation and maintenance signals, licensing.\",\"datePublished\":\"2026-10-17\",\"dateModified\":\"2026-10-17\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/aspnetcore-ecosystem-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/12/ecosystem-guide-aspnetcore-22-cover.jpg\",\"keywords\":[\"ASP.NET Core\",\"Frameworks\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"ASP.NET Core\"}]}"
 ---
 ![ASP.NET Core cover image](/assets/2026/07/12/ecosystem-guide-aspnetcore-22-cover.jpg)
 
@@ -283,7 +283,7 @@ Canonical URL: https://madewithwhat.net/aspnetcore-ecosystem-guide
   "url": "https://madewithwhat.net/aspnetcore-ecosystem-guide",
   "author": { "@type": "Organization", "name": "MadeWithWhat" },
   "publisher": { "@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net" },
-  "datePublished": "2026-07-12",
+  "datePublished": "2026-10-17",
   "dateModified": "2026-07-13T01:53:24.170481+00:00"
 }
 </script>

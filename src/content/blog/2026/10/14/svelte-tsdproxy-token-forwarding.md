@@ -3,8 +3,8 @@ title: "Svelte: tsdproxy token-forwarding advisory (GHSA)"
 description: "Svelte projects are not directly affected. This alert explains the GHSA for tsdproxy token-forwarding, dependency relevance, verification steps, and actions for maintainers."
 excerpt: "A critical GHSA (GHSA-g936-7jqj-mwv8) describes tsdproxy forwarding an internal auth token to proxied backends allowing management API escalation. Svelte itself is not named; this briefing explains infrastructure impact, dependency-chain relevance, verification examples, and an incident-response checklist."
 slug: "svelte-tsdproxy-token-forwarding"
-date: "2026-07-08"
-updated: "2026-07-08"
+date: "2026-10-14"
+updated: "2026-10-14"
 author: "MWW Editorial Team"
 category: "Security Alert"
 primaryTechnology: "Svelte"
@@ -30,7 +30,7 @@ openGraph:
   description: "Svelte projects are not directly affected. This alert explains the GHSA for tsdproxy token-forwarding, dependency relevance, verification steps, and actions for maintainers."
   image: "/assets/2026/07/08/security-alert-svelte-14-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Svelte: tsdproxy token-forwarding advisory (GHSA)\",\"description\":\"Svelte projects are not directly affected. This alert explains the GHSA for tsdproxy token-forwarding, dependency relevance, verification steps, and actions for maintainers.\",\"datePublished\":\"2026-07-08\",\"dateModified\":\"2026-07-08\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/svelte-tsdproxy-token-forwarding\",\"image\":\"https://madewithwhat.net/assets/2026/07/08/security-alert-svelte-14-cover.jpg\",\"keywords\":[\"Svelte\",\"Frontend\",\"Security Alert\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Svelte\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Svelte: tsdproxy token-forwarding advisory (GHSA)\",\"description\":\"Svelte projects are not directly affected. This alert explains the GHSA for tsdproxy token-forwarding, dependency relevance, verification steps, and actions for maintainers.\",\"datePublished\":\"2026-10-14\",\"dateModified\":\"2026-10-14\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/svelte-tsdproxy-token-forwarding\",\"image\":\"https://madewithwhat.net/assets/2026/07/08/security-alert-svelte-14-cover.jpg\",\"keywords\":[\"Svelte\",\"Frontend\",\"Security Alert\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Svelte\"}]}"
 ---
 Executive summary
 
@@ -303,7 +303,7 @@ Article schema (JSON-LD):
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Svelte: tsdproxy token-forwarding advisory (GHSA)",
-  "datePublished": "2026-07-08",
+  "datePublished": "2026-10-14",
   "dateModified": "2026-07-13T01:39:21Z",
   "mainEntityOfPage": "https://madewithwhat.net/svelte-tsdproxy-token-forwarding",
   "author": {

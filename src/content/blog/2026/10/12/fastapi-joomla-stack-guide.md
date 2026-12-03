@@ -3,8 +3,8 @@ title: "FastAPI + Joomla: Headless CMS and API Stack Guide"
 description: "Design and deploy a coherent stack using FastAPI as an API layer with Joomla as the editorial CMS. Architecture, flow, security, observability, and a staged rollout plan."
 excerpt: "A practical stack guide that pairs FastAPI (Python ASGI API) with Joomla (PHP CMS) to deliver a headless CMS + API architecture. Includes integration boundaries, data flow, deployment topology, observability and a staged implementation plan."
 slug: "fastapi-joomla-stack-guide"
-date: "2026-07-07"
-updated: "2026-07-07"
+date: "2026-10-12"
+updated: "2026-10-12"
 author: "MWW Editorial Team"
 category: "Stack Guide"
 primaryTechnology: "FastAPI"
@@ -32,7 +32,7 @@ openGraph:
   description: "Design and deploy a coherent stack using FastAPI as an API layer with Joomla as the editorial CMS. Architecture, flow, security, observability, and a staged rollout plan."
   image: "/assets/2026/07/07/stack-guide-fastapi-joomla-15-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"FastAPI + Joomla: Headless CMS and API Stack Guide\",\"description\":\"Design and deploy a coherent stack using FastAPI as an API layer with Joomla as the editorial CMS. Architecture, flow, security, observability, and a staged rollout plan.\",\"datePublished\":\"2026-07-07\",\"dateModified\":\"2026-07-07\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/fastapi-joomla-stack-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/07/stack-guide-fastapi-joomla-15-cover.jpg\",\"keywords\":[\"FastAPI\",\"Backend\",\"Stack Guide\",\"Joomla\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"FastAPI\"},{\"@type\":\"Thing\",\"name\":\"Joomla\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"FastAPI + Joomla: Headless CMS and API Stack Guide\",\"description\":\"Design and deploy a coherent stack using FastAPI as an API layer with Joomla as the editorial CMS. Architecture, flow, security, observability, and a staged rollout plan.\",\"datePublished\":\"2026-10-12\",\"dateModified\":\"2026-10-12\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/fastapi-joomla-stack-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/07/stack-guide-fastapi-joomla-15-cover.jpg\",\"keywords\":[\"FastAPI\",\"Backend\",\"Stack Guide\",\"Joomla\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"FastAPI\"},{\"@type\":\"Thing\",\"name\":\"Joomla\"}]}"
 ---
 ![FastAPI + Joomla cover](/assets/2026/07/07/stack-guide-fastapi-joomla-15-cover.jpg)
 

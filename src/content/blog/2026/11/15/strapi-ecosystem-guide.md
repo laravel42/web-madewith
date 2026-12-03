@@ -3,8 +3,8 @@ title: "Strapi Ecosystem Guide: Core, Integrations, and Evaluation"
 description: "A practical ecosystem map for Strapi: core repo, integration patterns, evaluation criteria, maintenance signals, licensing, and a discovery workflow."
 excerpt: "A technical ecosystem guide to Strapi that maps the core repository, categories of projects around it, integration patterns, evaluation criteria, maintenance signals, licensing considerations, and a practical discovery workflow."
 slug: "strapi-ecosystem-guide"
-date: "2026-07-25"
-updated: "2026-07-25"
+date: "2026-11-15"
+updated: "2026-11-15"
 author: "MWW Editorial Team"
 category: "Ecosystem Guide"
 primaryTechnology: "Strapi"
@@ -29,7 +29,7 @@ openGraph:
   description: "A practical ecosystem map for Strapi: core repo, integration patterns, evaluation criteria, maintenance signals, licensing, and a discovery workflow."
   image: "/assets/2026/07/25/ecosystem-guide-strapi-42-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Strapi Ecosystem Guide: Core, Integrations, and Evaluation\",\"description\":\"A practical ecosystem map for Strapi: core repo, integration patterns, evaluation criteria, maintenance signals, licensing, and a discovery workflow.\",\"datePublished\":\"2026-07-25\",\"dateModified\":\"2026-07-25\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/strapi-ecosystem-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/25/ecosystem-guide-strapi-42-cover.jpg\",\"keywords\":[\"Strapi\",\"CMS\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Strapi\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Strapi Ecosystem Guide: Core, Integrations, and Evaluation\",\"description\":\"A practical ecosystem map for Strapi: core repo, integration patterns, evaluation criteria, maintenance signals, licensing, and a discovery workflow.\",\"datePublished\":\"2026-11-15\",\"dateModified\":\"2026-11-15\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/strapi-ecosystem-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/25/ecosystem-guide-strapi-42-cover.jpg\",\"keywords\":[\"Strapi\",\"CMS\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Strapi\"}]}"
 ---
 # Strapi Ecosystem Guide: Core, Integrations, and Evaluation
 
@@ -302,7 +302,7 @@ Article schema (JSON-LD)
     "name": "MadeWithWhat",
     "url": "https://madewithwhat.net"
   },
-  "datePublished": "2026-07-25",
+  "datePublished": "2026-11-15",
   "dateModified": "2026-07-13",
   "mainEntityOfPage": "https://madewithwhat.net/strapi-ecosystem-guide"
 }

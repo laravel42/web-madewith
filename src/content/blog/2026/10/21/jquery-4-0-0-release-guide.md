@@ -3,8 +3,8 @@ title: "jQuery 4.0.0 released — upgrade guide & risk analysis"
 description: "jQuery 4.0.0 is released. This analysis summarizes changes, who should care, upgrade risks, test and rollback plans, and outstanding questions with evidence."
 excerpt: "A technical analysis of jQuery 4.0.0 (tag 4.0.0). What changed, who needs to act, how to test and roll back, and what the release notes leave unclear."
 slug: "jquery-4-0-0-release-guide"
-date: "2026-07-15"
-updated: "2026-07-15"
+date: "2026-10-21"
+updated: "2026-10-21"
 author: "MWW Editorial Team"
 category: "Release News"
 primaryTechnology: "jQuery"
@@ -30,7 +30,7 @@ openGraph:
   description: "jQuery 4.0.0 is released. This analysis summarizes changes, who should care, upgrade risks, test and rollback plans, and outstanding questions with evidence."
   image: "/assets/2026/07/15/release-news-jquery-23-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"jQuery 4.0.0 released — upgrade guide & risk analysis\",\"description\":\"jQuery 4.0.0 is released. This analysis summarizes changes, who should care, upgrade risks, test and rollback plans, and outstanding questions with evidence.\",\"datePublished\":\"2026-07-15\",\"dateModified\":\"2026-07-15\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/jquery-4-0-0-release-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/15/release-news-jquery-23-cover.jpg\",\"keywords\":[\"jQuery\",\"Frontend\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"jQuery\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"jQuery 4.0.0 released — upgrade guide & risk analysis\",\"description\":\"jQuery 4.0.0 is released. This analysis summarizes changes, who should care, upgrade risks, test and rollback plans, and outstanding questions with evidence.\",\"datePublished\":\"2026-10-21\",\"dateModified\":\"2026-10-21\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/jquery-4-0-0-release-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/15/release-news-jquery-23-cover.jpg\",\"keywords\":[\"jQuery\",\"Frontend\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"jQuery\"}]}"
 ---
 ![jQuery 4.0.0 cover image](/assets/2026/07/15/release-news-jquery-23-cover.jpg)
 
@@ -279,7 +279,7 @@ These are factual observations about what the release notes do not contain; they
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "jQuery 4.0.0 released — upgrade guide & risk analysis",
-  "datePublished": "2026-07-15",
+  "datePublished": "2026-10-21",
   "author": {"@type": "Organization", "name": "MadeWithWhat"},
   "publisher": {"@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net"},
   "mainEntityOfPage": "https://madewithwhat.net/jquery-4-0-0-release-guide",

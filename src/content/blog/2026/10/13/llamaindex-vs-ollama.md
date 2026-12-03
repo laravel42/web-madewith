@@ -3,8 +3,8 @@ title: "LlamaIndex vs Ollama: choosing for LLM projects"
 description: "Compare LlamaIndex and Ollama for real projects: integration, deployment, workloads, migration, and clear recommendations for four project profiles."
 excerpt: "A practical comparison between LlamaIndex (a Python data/agent framework) and Ollama (a local/model runtime and manager). Includes decision matrices, workload fit, migration notes, and recommended pairings for four project types."
 slug: "llamaindex-vs-ollama"
-date: "2026-07-08"
-updated: "2026-07-08"
+date: "2026-10-13"
+updated: "2026-10-13"
 author: "MWW Editorial Team"
 category: "Comparison"
 primaryTechnology: "LlamaIndex"
@@ -32,7 +32,7 @@ openGraph:
   description: "Compare LlamaIndex and Ollama for real projects: integration, deployment, workloads, migration, and clear recommendations for four project profiles."
   image: "/assets/2026/07/08/comparison-llamaindex-ollama-11-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"LlamaIndex vs Ollama: choosing for LLM projects\",\"description\":\"Compare LlamaIndex and Ollama for real projects: integration, deployment, workloads, migration, and clear recommendations for four project profiles.\",\"datePublished\":\"2026-07-08\",\"dateModified\":\"2026-07-08\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/llamaindex-vs-ollama\",\"image\":\"https://madewithwhat.net/assets/2026/07/08/comparison-llamaindex-ollama-11-cover.jpg\",\"keywords\":[\"LlamaIndex\",\"AI / LLM\",\"Comparison\",\"Ollama\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"LlamaIndex\"},{\"@type\":\"Thing\",\"name\":\"Ollama\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"LlamaIndex vs Ollama: choosing for LLM projects\",\"description\":\"Compare LlamaIndex and Ollama for real projects: integration, deployment, workloads, migration, and clear recommendations for four project profiles.\",\"datePublished\":\"2026-10-13\",\"dateModified\":\"2026-10-13\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/llamaindex-vs-ollama\",\"image\":\"https://madewithwhat.net/assets/2026/07/08/comparison-llamaindex-ollama-11-cover.jpg\",\"keywords\":[\"LlamaIndex\",\"AI / LLM\",\"Comparison\",\"Ollama\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"LlamaIndex\"},{\"@type\":\"Thing\",\"name\":\"Ollama\"}]}"
 ---
 Executive answer
 
@@ -280,7 +280,7 @@ A: The official repositories contain installation and quickstart instructions: L
   "headline": "LlamaIndex vs Ollama: choosing for LLM projects",
   "description": "Compare LlamaIndex and Ollama for real projects: integration, deployment, workloads, migration, and clear recommendations for four project profiles.",
   "author": {"@type": "Organization", "name": "MadeWithWhat"},
-  "datePublished": "2026-07-08",
+  "datePublished": "2026-10-13",
   "dateModified": "2026-07-13",
   "mainEntityOfPage": {
     "@type": "WebPage",

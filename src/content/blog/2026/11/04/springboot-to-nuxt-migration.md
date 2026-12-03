@@ -3,8 +3,8 @@ title: "Migration Guide: Spring Boot to Nuxt (Decision & Execution)"
 description: "Decision and execution guide for migrating between Spring Boot and Nuxt. Includes suitability, inventory, risks, phased plan, tests, data concerns, rollback gates."
 excerpt: "A practical decision and execution guide for migrating UI or service responsibilities between Spring Boot and Nuxt, with phased plan, tests, and rollback gates."
 slug: "springboot-to-nuxt-migration"
-date: "2026-07-22"
-updated: "2026-07-22"
+date: "2026-11-04"
+updated: "2026-11-04"
 author: "MWW Editorial Team"
 category: "Migration Guide"
 primaryTechnology: "Spring Boot"
@@ -31,7 +31,7 @@ openGraph:
   description: "Decision and execution guide for migrating between Spring Boot and Nuxt. Includes suitability, inventory, risks, phased plan, tests, data concerns, rollback gates."
   image: "/assets/2026/07/22/migration-guide-springboot-nuxt-39-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Migration Guide: Spring Boot to Nuxt (Decision & Execution)\",\"description\":\"Decision and execution guide for migrating between Spring Boot and Nuxt. Includes suitability, inventory, risks, phased plan, tests, data concerns, rollback gates.\",\"datePublished\":\"2026-07-22\",\"dateModified\":\"2026-07-22\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/springboot-to-nuxt-migration\",\"image\":\"https://madewithwhat.net/assets/2026/07/22/migration-guide-springboot-nuxt-39-cover.jpg\",\"keywords\":[\"Spring Boot\",\"Frameworks\",\"Migration Guide\",\"Nuxt\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Spring Boot\"},{\"@type\":\"Thing\",\"name\":\"Nuxt\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Migration Guide: Spring Boot to Nuxt (Decision & Execution)\",\"description\":\"Decision and execution guide for migrating between Spring Boot and Nuxt. Includes suitability, inventory, risks, phased plan, tests, data concerns, rollback gates.\",\"datePublished\":\"2026-11-04\",\"dateModified\":\"2026-11-04\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/springboot-to-nuxt-migration\",\"image\":\"https://madewithwhat.net/assets/2026/07/22/migration-guide-springboot-nuxt-39-cover.jpg\",\"keywords\":[\"Spring Boot\",\"Frameworks\",\"Migration Guide\",\"Nuxt\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Spring Boot\"},{\"@type\":\"Thing\",\"name\":\"Nuxt\"}]}"
 ---
 ![Migration cover image](/assets/2026/07/22/migration-guide-springboot-nuxt-39-cover.jpg)
 

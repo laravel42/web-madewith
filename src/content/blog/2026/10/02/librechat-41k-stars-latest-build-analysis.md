@@ -3,8 +3,8 @@ title: "LibreChat Reaches 41.6K Stars: What's Inside the Latest Build"
 description: "Analysis of LibreChat's latest main branch capabilities, including agents, MCP integration, code interpreter, and deployment options for self-hosted AI chat."
 excerpt: "LibreChat has grown to 41,672 GitHub stars, positioning it as a leading self-hosted AI chat platform. This analysis examines the current main branch capabilities—agents, MCP support, code interpreter, multi-provider integration—and what teams need to know before deploying."
 slug: "librechat-41k-stars-latest-build-analysis"
-date: "2026-02-04"
-updated: "2026-02-04"
+date: "2026-10-02"
+updated: "2026-10-02"
 author: "MWW Editorial Team"
 category: "Release News"
 primaryTechnology: "LibreChat"
@@ -31,7 +31,7 @@ openGraph:
   description: "Analysis of LibreChat's latest main branch capabilities, including agents, MCP integration, code interpreter, and deployment options for self-hosted AI chat."
   image: "/assets/2026/02/04/release-news-librechat-2-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"LibreChat Reaches 41.6K Stars: What's Inside the Latest Build\",\"description\":\"Analysis of LibreChat's latest main branch capabilities, including agents, MCP integration, code interpreter, and deployment options for self-hosted AI chat.\",\"datePublished\":\"2026-02-04\",\"dateModified\":\"2026-02-04\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/librechat-41k-stars-latest-build-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/02/04/release-news-librechat-2-cover.jpg\",\"keywords\":[\"LibreChat\",\"AI / LLM\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"LibreChat\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"LibreChat Reaches 41.6K Stars: What's Inside the Latest Build\",\"description\":\"Analysis of LibreChat's latest main branch capabilities, including agents, MCP integration, code interpreter, and deployment options for self-hosted AI chat.\",\"datePublished\":\"2026-10-02\",\"dateModified\":\"2026-10-02\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/librechat-41k-stars-latest-build-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/02/04/release-news-librechat-2-cover.jpg\",\"keywords\":[\"LibreChat\",\"AI / LLM\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"LibreChat\"}]}"
 ---
 # LibreChat Reaches 41.6K Stars: What's Inside the Latest Build
 

@@ -3,8 +3,8 @@ title: "Angular vs Ionic: Choosing the Right Frontend Stack"
 description: "Compare Angular and Ionic for real projects: trade-offs, decision matrix, migration notes, workload fit and recommendations for four project profiles."
 excerpt: "A practical comparison of Angular (framework) and Ionic (UI toolkit) using repository facts, release notes, and workload-focused trade-offs to help architects choose the right stack."
 slug: "angular-vs-ionic"
-date: "2026-07-17"
-updated: "2026-07-17"
+date: "2026-10-23"
+updated: "2026-10-23"
 author: "MWW Editorial Team"
 category: "Comparison"
 primaryTechnology: "Angular"
@@ -32,7 +32,7 @@ openGraph:
   description: "Compare Angular and Ionic for real projects: trade-offs, decision matrix, migration notes, workload fit and recommendations for four project profiles."
   image: "/assets/2026/07/17/comparison-angular-ionic-31-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Angular vs Ionic: Choosing the Right Frontend Stack\",\"description\":\"Compare Angular and Ionic for real projects: trade-offs, decision matrix, migration notes, workload fit and recommendations for four project profiles.\",\"datePublished\":\"2026-07-17\",\"dateModified\":\"2026-07-17\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/angular-vs-ionic\",\"image\":\"https://madewithwhat.net/assets/2026/07/17/comparison-angular-ionic-31-cover.jpg\",\"keywords\":[\"Angular\",\"Frontend\",\"Comparison\",\"Ionic\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Angular\"},{\"@type\":\"Thing\",\"name\":\"Ionic\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Angular vs Ionic: Choosing the Right Frontend Stack\",\"description\":\"Compare Angular and Ionic for real projects: trade-offs, decision matrix, migration notes, workload fit and recommendations for four project profiles.\",\"datePublished\":\"2026-10-23\",\"dateModified\":\"2026-10-23\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/angular-vs-ionic\",\"image\":\"https://madewithwhat.net/assets/2026/07/17/comparison-angular-ionic-31-cover.jpg\",\"keywords\":[\"Angular\",\"Frontend\",\"Comparison\",\"Ionic\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Angular\"},{\"@type\":\"Thing\",\"name\":\"Ionic\"}]}"
 ---
 Executive answer
 

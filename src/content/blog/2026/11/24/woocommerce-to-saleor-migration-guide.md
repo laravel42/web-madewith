@@ -3,8 +3,8 @@ title: "WooCommerce to Saleor Migration Guide: Assess & Execute"
 description: "Decision framework and phased migration plan for moving from WooCommerce to Saleor. Covers suitability, compatibility risks, data strategy, and rollback gates."
 excerpt: "A technical migration guide for teams evaluating or executing a transition from WooCommerce to Saleor, including architectural assessment, data migration strategy, rollback gates, and cases where migration may not be justified."
 slug: "woocommerce-to-saleor-migration-guide"
-date: "2026-07-31"
-updated: "2026-07-31"
+date: "2026-11-24"
+updated: "2026-11-24"
 author: "MWW Editorial Team"
 category: "Migration Guide"
 primaryTechnology: "WooCommerce"
@@ -33,7 +33,7 @@ openGraph:
   description: "Decision framework and phased migration plan for moving from WooCommerce to Saleor. Covers suitability, compatibility risks, data strategy, and rollback gates."
   image: "/assets/2026/07/31/migration-guide-woocommerce-saleor-9-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"WooCommerce to Saleor Migration Guide: Assess & Execute\",\"description\":\"Decision framework and phased migration plan for moving from WooCommerce to Saleor. Covers suitability, compatibility risks, data strategy, and rollback gates.\",\"datePublished\":\"2026-07-31\",\"dateModified\":\"2026-07-31\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/woocommerce-to-saleor-migration-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/31/migration-guide-woocommerce-saleor-9-cover.jpg\",\"keywords\":[\"WooCommerce\",\"Commerce\",\"Migration Guide\",\"Saleor\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"WooCommerce\"},{\"@type\":\"Thing\",\"name\":\"Saleor\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"WooCommerce to Saleor Migration Guide: Assess & Execute\",\"description\":\"Decision framework and phased migration plan for moving from WooCommerce to Saleor. Covers suitability, compatibility risks, data strategy, and rollback gates.\",\"datePublished\":\"2026-11-24\",\"dateModified\":\"2026-11-24\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/woocommerce-to-saleor-migration-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/31/migration-guide-woocommerce-saleor-9-cover.jpg\",\"keywords\":[\"WooCommerce\",\"Commerce\",\"Migration Guide\",\"Saleor\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"WooCommerce\"},{\"@type\":\"Thing\",\"name\":\"Saleor\"}]}"
 ---
 # WooCommerce to Saleor Migration Guide: Assess & Execute
 

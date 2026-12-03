@@ -3,8 +3,8 @@ title: "Fastify (fastify/fastify): Repository Spotlight & Health"
 description: "Technical profile of the fastify/fastify GitHub repository: purpose, maintenance signals, health, strengths, limitations, and a responsible adoption checklist."
 excerpt: "A rigorous repository profile of fastify/fastify (Fastify). Covers purpose, maintenance signals, repository health, strengths, limitations, evaluation checklist and an adoption path based on repository evidence."
 slug: "fastify-repository-spotlight"
-date: "2026-07-04"
-updated: "2026-07-04"
+date: "2026-10-11"
+updated: "2026-10-11"
 author: "MWW Editorial Team"
 category: "Repository Spotlight"
 primaryTechnology: "Fastify"
@@ -29,7 +29,7 @@ openGraph:
   description: "Technical profile of the fastify/fastify GitHub repository: purpose, maintenance signals, health, strengths, limitations, and a responsible adoption checklist."
   image: "/assets/2026/07/04/repository-spotlight-fastify-7-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Fastify (fastify/fastify): Repository Spotlight & Health\",\"description\":\"Technical profile of the fastify/fastify GitHub repository: purpose, maintenance signals, health, strengths, limitations, and a responsible adoption checklist.\",\"datePublished\":\"2026-07-04\",\"dateModified\":\"2026-07-04\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/fastify-repository-spotlight\",\"image\":\"https://madewithwhat.net/assets/2026/07/04/repository-spotlight-fastify-7-cover.jpg\",\"keywords\":[\"Fastify\",\"Backend\",\"Repository Spotlight\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Fastify\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Fastify (fastify/fastify): Repository Spotlight & Health\",\"description\":\"Technical profile of the fastify/fastify GitHub repository: purpose, maintenance signals, health, strengths, limitations, and a responsible adoption checklist.\",\"datePublished\":\"2026-10-11\",\"dateModified\":\"2026-10-11\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/fastify-repository-spotlight\",\"image\":\"https://madewithwhat.net/assets/2026/07/04/repository-spotlight-fastify-7-cover.jpg\",\"keywords\":[\"Fastify\",\"Backend\",\"Repository Spotlight\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Fastify\"}]}"
 ---
 ![Fastify repository cover](/assets/2026/07/04/repository-spotlight-fastify-7-cover.jpg)
 
@@ -347,7 +347,7 @@ Article schema (JSON-LD recommended fields)
     "name": "MadeWithWhat",
     "url": "https://madewithwhat.net"
   },
-  "datePublished": "2026-07-04",
+  "datePublished": "2026-10-11",
   "dateModified": "2026-07-13T01:30:17Z",
   "mainEntityOfPage": "https://madewithwhat.net/fastify-repository-spotlight"
 }

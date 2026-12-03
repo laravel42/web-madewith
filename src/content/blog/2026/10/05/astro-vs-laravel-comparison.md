@@ -3,8 +3,8 @@ title: "Astro vs Laravel: Choosing Between Static-First and Full-Stack"
 description: "Compare Astro and Laravel for real projects. Decision matrix, workload fit analysis, and migration guidance for content sites, apps, and hybrid architectures."
 excerpt: "Astro and Laravel serve fundamentally different architectural philosophies—one optimizes for content delivery with minimal JavaScript, the other provides a batteries-included server framework for dynamic applications. This comparison analyzes both for four project profiles."
 slug: "astro-vs-laravel-comparison"
-date: "2026-02-05"
-updated: "2026-02-05"
+date: "2026-10-05"
+updated: "2026-10-05"
 author: "MWW Editorial Team"
 category: "Comparison"
 primaryTechnology: "Astro"
@@ -33,7 +33,7 @@ openGraph:
   description: "Compare Astro and Laravel for real projects. Decision matrix, workload fit analysis, and migration guidance for content sites, apps, and hybrid architectures."
   image: "/assets/2026/02/05/comparison-astro-laravel-8-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Astro vs Laravel: Choosing Between Static-First and Full-Stack\",\"description\":\"Compare Astro and Laravel for real projects. Decision matrix, workload fit analysis, and migration guidance for content sites, apps, and hybrid architectures.\",\"datePublished\":\"2026-02-05\",\"dateModified\":\"2026-02-05\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/astro-vs-laravel-comparison\",\"image\":\"https://madewithwhat.net/assets/2026/02/05/comparison-astro-laravel-8-cover.jpg\",\"keywords\":[\"Astro\",\"Frameworks\",\"Comparison\",\"Laravel\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Astro\"},{\"@type\":\"Thing\",\"name\":\"Laravel\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Astro vs Laravel: Choosing Between Static-First and Full-Stack\",\"description\":\"Compare Astro and Laravel for real projects. Decision matrix, workload fit analysis, and migration guidance for content sites, apps, and hybrid architectures.\",\"datePublished\":\"2026-10-05\",\"dateModified\":\"2026-10-05\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/astro-vs-laravel-comparison\",\"image\":\"https://madewithwhat.net/assets/2026/02/05/comparison-astro-laravel-8-cover.jpg\",\"keywords\":[\"Astro\",\"Frameworks\",\"Comparison\",\"Laravel\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Astro\"},{\"@type\":\"Thing\",\"name\":\"Laravel\"}]}"
 ---
 Astro and Laravel operate in different architectural universes. [Astro](https://github.com/withastro/astro) (61,547 GitHub stars as of August 2026) is a TypeScript-based build tool optimized for content-driven websites, shipping zero JavaScript by default and supporting partial hydration through its islands architecture. [Laravel](https://github.com/laravel/framework) (34,846 stars) is a mature PHP framework designed for full-stack web applications with expressive syntax, robust ORM, authentication scaffolding, and real-time capabilities. Comparing them requires understanding not just features but architectural intent: Astro prioritizes static output and content workflows, while Laravel excels at database-driven, interactive applications with server-side logic.
 

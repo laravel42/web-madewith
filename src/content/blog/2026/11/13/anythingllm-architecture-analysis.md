@@ -3,8 +3,8 @@ title: "AnythingLLM architecture: modules, extension points, and ops"
 description: "An evidence-grounded architecture analysis of Mintplex-Labs/anything-llm: modules, extension points, deployment patterns, scaling boundaries, and what the repo metadata does."
 excerpt: "A technical architecture review of AnythingLLM (Mintplex-Labs/anything-llm) that maps modules to runtime roles, extension points, operational implications, scaling boundaries, and repository evidence."
 slug: "anythingllm-architecture-analysis"
-date: "2026-07-25"
-updated: "2026-07-25"
+date: "2026-11-13"
+updated: "2026-11-13"
 author: "MWW Editorial Team"
 category: "Architecture Analysis"
 primaryTechnology: "AnythingLLM"
@@ -30,7 +30,7 @@ openGraph:
   description: "An evidence-grounded architecture analysis of Mintplex-Labs/anything-llm: modules, extension points, deployment patterns, scaling boundaries, and what the repo metadata does."
   image: "/assets/2026/07/25/architecture-analysis-anythingllm-46-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"AnythingLLM architecture: modules, extension points, and ops\",\"description\":\"An evidence-grounded architecture analysis of Mintplex-Labs/anything-llm: modules, extension points, deployment patterns, scaling boundaries, and what the repo metadata does.\",\"datePublished\":\"2026-07-25\",\"dateModified\":\"2026-07-25\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/anythingllm-architecture-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/25/architecture-analysis-anythingllm-46-cover.jpg\",\"keywords\":[\"AnythingLLM\",\"AI / LLM\",\"Architecture Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"AnythingLLM\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"AnythingLLM architecture: modules, extension points, and ops\",\"description\":\"An evidence-grounded architecture analysis of Mintplex-Labs/anything-llm: modules, extension points, deployment patterns, scaling boundaries, and what the repo metadata does.\",\"datePublished\":\"2026-11-13\",\"dateModified\":\"2026-11-13\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/anythingllm-architecture-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/25/architecture-analysis-anythingllm-46-cover.jpg\",\"keywords\":[\"AnythingLLM\",\"AI / LLM\",\"Architecture Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"AnythingLLM\"}]}"
 ---
 ![AnythingLLM cover]( /assets/2026/07/25/architecture-analysis-anythingllm-46-cover.jpg )
 
@@ -329,7 +329,7 @@ Article schema (JSON-LD)
   "headline": "AnythingLLM architecture: modules, extension points, and ops",
   "author": {"@type": "Organization", "name": "MadeWithWhat"},
   "publisher": {"@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net"},
-  "datePublished": "2026-07-25",
+  "datePublished": "2026-11-13",
   "dateModified": "2026-07-13",
   "mainEntityOfPage": "https://madewithwhat.net/anythingllm-architecture-analysis",
   "description": "An evidence-grounded architecture analysis of Mintplex-Labs/anything-llm: modules, extension points, deployment patterns, and what cannot be concluded from public metadata."

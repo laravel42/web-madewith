@@ -3,8 +3,8 @@ title: "Open WebUI Performance Checklist: Engineering Guide"
 description: "Practical performance engineering checklist for Open WebUI: measurement design, representative workloads, profiling, caching, I/O, concurrency, CI checks, and common."
 excerpt: "A practical performance checklist for teams running Open WebUI—how to measure, profile, and scale while avoiding common benchmarking traps."
 slug: "open-webui-performance-checklist"
-date: "2026-07-11"
-updated: "2026-07-11"
+date: "2026-10-16"
+updated: "2026-10-16"
 author: "MWW Editorial Team"
 category: "Performance Checklist"
 primaryTechnology: "Open WebUI"
@@ -29,7 +29,7 @@ openGraph:
   description: "Practical performance engineering checklist for Open WebUI: measurement design, representative workloads, profiling, caching, I/O, concurrency, CI checks, and common."
   image: "/assets/2026/07/11/performance-checklist-openwebui-20-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Open WebUI Performance Checklist: Engineering Guide\",\"description\":\"Practical performance engineering checklist for Open WebUI: measurement design, representative workloads, profiling, caching, I/O, concurrency, CI checks, and common.\",\"datePublished\":\"2026-07-11\",\"dateModified\":\"2026-07-11\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/open-webui-performance-checklist\",\"image\":\"https://madewithwhat.net/assets/2026/07/11/performance-checklist-openwebui-20-cover.jpg\",\"keywords\":[\"Open WebUI\",\"AI / LLM\",\"Performance Checklist\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Open WebUI\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Open WebUI Performance Checklist: Engineering Guide\",\"description\":\"Practical performance engineering checklist for Open WebUI: measurement design, representative workloads, profiling, caching, I/O, concurrency, CI checks, and common.\",\"datePublished\":\"2026-10-16\",\"dateModified\":\"2026-10-16\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/open-webui-performance-checklist\",\"image\":\"https://madewithwhat.net/assets/2026/07/11/performance-checklist-openwebui-20-cover.jpg\",\"keywords\":[\"Open WebUI\",\"AI / LLM\",\"Performance Checklist\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Open WebUI\"}]}"
 ---
 Open WebUI is an extensible self-hosted AI interface with local and remote model support, RAG, multiple vector backends, and production deployment options. This checklist focuses on how to measure and engineer performance for Open WebUI deployments, mapping common LLM-webui interactions to measurable goals and practical controls. (Primary sources: the Open WebUI repository and the v0.10.2 release notes.)
 
@@ -361,7 +361,7 @@ Article schema (JSON-LD placeholder):
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Open WebUI Performance Checklist: Engineering Guide",
-  "datePublished": "2026-07-11",
+  "datePublished": "2026-10-16",
   "dateModified": "2026-07-13",
   "author": {"@type": "Organization", "name": "MadeWithWhat"},
   "publisher": {"@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net"},

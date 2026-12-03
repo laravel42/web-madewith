@@ -3,8 +3,8 @@ title: "Twenty CRM Ecosystem Guide: Architecture & Extensions"
 description: "Deep ecosystem map of Twenty's open-source CRM: app architecture, extension patterns, monorepo structure, deployment options, and version control workflows."
 excerpt: "Twenty is an open-source CRM designed for technical teams to build, version, and extend like application code. This guide maps the monorepo structure, app development patterns, deployment strategies, and integration pathways for the TypeScript-based platform."
 slug: "twenty-crm-ecosystem-guide"
-date: "2026-02-04"
-updated: "2026-02-04"
+date: "2026-10-04"
+updated: "2026-10-04"
 author: "MWW Editorial Team"
 category: "Ecosystem Guide"
 primaryTechnology: "Twenty"
@@ -31,7 +31,7 @@ openGraph:
   description: "Deep ecosystem map of Twenty's open-source CRM: app architecture, extension patterns, monorepo structure, deployment options, and version control workflows."
   image: "/assets/2026/02/04/ecosystem-guide-twenty-1-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Twenty CRM Ecosystem Guide: Architecture & Extensions\",\"description\":\"Deep ecosystem map of Twenty's open-source CRM: app architecture, extension patterns, monorepo structure, deployment options, and version control workflows.\",\"datePublished\":\"2026-02-04\",\"dateModified\":\"2026-02-04\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/twenty-crm-ecosystem-guide\",\"image\":\"https://madewithwhat.net/assets/2026/02/04/ecosystem-guide-twenty-1-cover.jpg\",\"keywords\":[\"Twenty\",\"CRM / ERP\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Twenty\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Twenty CRM Ecosystem Guide: Architecture & Extensions\",\"description\":\"Deep ecosystem map of Twenty's open-source CRM: app architecture, extension patterns, monorepo structure, deployment options, and version control workflows.\",\"datePublished\":\"2026-10-04\",\"dateModified\":\"2026-10-04\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/twenty-crm-ecosystem-guide\",\"image\":\"https://madewithwhat.net/assets/2026/02/04/ecosystem-guide-twenty-1-cover.jpg\",\"keywords\":[\"Twenty\",\"CRM / ERP\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Twenty\"}]}"
 ---
 Twenty positions itself as "the open alternative to Salesforce, designed for AI"—a code-first CRM that technical teams define, version, and deploy as part of their application stack. Rather than configuring forms through a web UI, teams scaffold "apps" using a CLI, define objects and fields in TypeScript, and publish versioned packages to cloud or self-hosted workspaces. As of February 2026, the [Twenty repository](https://github.com/twentyhq/twenty) has attracted 54,286 stars, 8,349 forks, and 147 open issues, signaling strong developer interest in a programmable alternative to legacy SaaS CRM platforms.
 

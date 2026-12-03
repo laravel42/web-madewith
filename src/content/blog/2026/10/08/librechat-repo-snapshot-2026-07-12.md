@@ -3,8 +3,8 @@ title: "LibreChat — repository snapshot analysis (2026-07-12)"
 description: "Repo snapshot analysis of LibreChat (pushed_at 2026-07-12). What the repository state means for upgrades, who should care, test and rollback plans, and remaining questions."
 excerpt: "LibreChat has no formal release tag as of the latest push (2026-07-12). This article analyzes repository evidence, who should upgrade, risks, test and rollback plans, and unanswered questions."
 slug: "librechat-repo-snapshot-2026-07-12"
-date: "2026-07-02"
-updated: "2026-07-02"
+date: "2026-10-08"
+updated: "2026-10-08"
 author: "MWW Editorial Team"
 category: "Release News"
 primaryTechnology: "LibreChat"
@@ -29,7 +29,7 @@ openGraph:
   description: "Repo snapshot analysis of LibreChat (pushed_at 2026-07-12). What the repository state means for upgrades, who should care, test and rollback plans, and remaining questions."
   image: "/assets/2026/07/02/release-news-librechat-3-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"LibreChat — repository snapshot analysis (2026-07-12)\",\"description\":\"Repo snapshot analysis of LibreChat (pushed_at 2026-07-12). What the repository state means for upgrades, who should care, test and rollback plans, and remaining questions.\",\"datePublished\":\"2026-07-02\",\"dateModified\":\"2026-07-02\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/librechat-repo-snapshot-2026-07-12\",\"image\":\"https://madewithwhat.net/assets/2026/07/02/release-news-librechat-3-cover.jpg\",\"keywords\":[\"LibreChat\",\"AI / LLM\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"LibreChat\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"LibreChat — repository snapshot analysis (2026-07-12)\",\"description\":\"Repo snapshot analysis of LibreChat (pushed_at 2026-07-12). What the repository state means for upgrades, who should care, test and rollback plans, and remaining questions.\",\"datePublished\":\"2026-10-08\",\"dateModified\":\"2026-10-08\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/librechat-repo-snapshot-2026-07-12\",\"image\":\"https://madewithwhat.net/assets/2026/07/02/release-news-librechat-3-cover.jpg\",\"keywords\":[\"LibreChat\",\"AI / LLM\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"LibreChat\"}]}"
 ---
 ![LibreChat cover image](/assets/2026/07/02/release-news-librechat-3-cover.jpg)
 
@@ -310,7 +310,7 @@ Article metadata for SEO and indexing
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "LibreChat — repository snapshot analysis (2026-07-12)",
-  "datePublished": "2026-07-02",
+  "datePublished": "2026-10-08",
   "dateModified": "2026-07-13T01:18:34Z",
   "author": {"@type": "Organization", "name": "MadeWithWhat"},
   "publisher": {"@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net"},

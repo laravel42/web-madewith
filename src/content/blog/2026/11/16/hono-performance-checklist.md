@@ -3,8 +3,8 @@ title: "Hono Performance Checklist: Practical Guide for Engineers"
 description: "Practical Hono performance checklist: measurement design, representative workloads, profiling, caching, concurrency, DB/network boundaries, CI regression checks, and."
 excerpt: "A pragmatic engineering checklist for measuring, profiling, and improving Hono-based services across runtimes. Includes workload design, profiling locations, caching strategies, CI checks, and common benchmarking pitfalls."
 slug: "hono-performance-checklist"
-date: "2026-07-26"
-updated: "2026-07-26"
+date: "2026-11-16"
+updated: "2026-11-16"
 author: "MWW Editorial Team"
 category: "Performance Checklist"
 primaryTechnology: "Hono"
@@ -30,7 +30,7 @@ openGraph:
   description: "Practical Hono performance checklist: measurement design, representative workloads, profiling, caching, concurrency, DB/network boundaries, CI regression checks, and."
   image: "/assets/2026/07/26/performance-checklist-hono-50-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Hono Performance Checklist: Practical Guide for Engineers\",\"description\":\"Practical Hono performance checklist: measurement design, representative workloads, profiling, caching, concurrency, DB/network boundaries, CI regression checks, and.\",\"datePublished\":\"2026-07-26\",\"dateModified\":\"2026-07-26\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/hono-performance-checklist\",\"image\":\"https://madewithwhat.net/assets/2026/07/26/performance-checklist-hono-50-cover.jpg\",\"keywords\":[\"Hono\",\"Backend\",\"Performance Checklist\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Hono\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Hono Performance Checklist: Practical Guide for Engineers\",\"description\":\"Practical Hono performance checklist: measurement design, representative workloads, profiling, caching, concurrency, DB/network boundaries, CI regression checks, and.\",\"datePublished\":\"2026-11-16\",\"dateModified\":\"2026-11-16\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/hono-performance-checklist\",\"image\":\"https://madewithwhat.net/assets/2026/07/26/performance-checklist-hono-50-cover.jpg\",\"keywords\":[\"Hono\",\"Backend\",\"Performance Checklist\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Hono\"}]}"
 ---
 Executive answer
 

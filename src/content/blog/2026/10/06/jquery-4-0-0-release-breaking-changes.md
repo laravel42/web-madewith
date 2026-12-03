@@ -3,8 +3,8 @@ title: "jQuery 4.0.0 Release: Breaking Changes and Modern Standards"
 description: "jQuery 4.0.0 drops legacy browser support, migrates to ES modules, removes deprecated APIs, and modernizes AJAX handling. Review upgrade requirements."
 excerpt: "jQuery 4.0.0 marks a major milestone with ES module migration, removal of Internet Explorer support, deprecated API cleanup, and significant AJAX security improvements. The release eliminates support for IE <11, iOS <11, and Firefox <65 while introducing new features like TrustedHTML support and improved custom CSS property handling."
 slug: "jquery-4-0-0-release-breaking-changes"
-date: "2026-02-05"
-updated: "2026-02-05"
+date: "2026-10-06"
+updated: "2026-10-06"
 author: "MWW Editorial Team"
 category: "Release News"
 primaryTechnology: "jQuery"
@@ -33,7 +33,7 @@ openGraph:
   description: "jQuery 4.0.0 drops legacy browser support, migrates to ES modules, removes deprecated APIs, and modernizes AJAX handling. Review upgrade requirements."
   image: "/assets/2026/02/05/release-news-jquery-10-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"jQuery 4.0.0 Release: Breaking Changes and Modern Standards\",\"description\":\"jQuery 4.0.0 drops legacy browser support, migrates to ES modules, removes deprecated APIs, and modernizes AJAX handling. Review upgrade requirements.\",\"datePublished\":\"2026-02-05\",\"dateModified\":\"2026-02-05\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/jquery-4-0-0-release-breaking-changes\",\"image\":\"https://madewithwhat.net/assets/2026/02/05/release-news-jquery-10-cover.jpg\",\"keywords\":[\"jQuery\",\"Frontend\",\"Release News\",\"GitHub\",\"Open Source\",\"JavaScript\",\"Breaking Changes\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"jQuery\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"jQuery 4.0.0 Release: Breaking Changes and Modern Standards\",\"description\":\"jQuery 4.0.0 drops legacy browser support, migrates to ES modules, removes deprecated APIs, and modernizes AJAX handling. Review upgrade requirements.\",\"datePublished\":\"2026-10-06\",\"dateModified\":\"2026-10-06\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/jquery-4-0-0-release-breaking-changes\",\"image\":\"https://madewithwhat.net/assets/2026/02/05/release-news-jquery-10-cover.jpg\",\"keywords\":[\"jQuery\",\"Frontend\",\"Release News\",\"GitHub\",\"Open Source\",\"JavaScript\",\"Breaking Changes\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"jQuery\"}]}"
 ---
 # jQuery 4.0.0 Release: Breaking Changes and Modern Standards
 

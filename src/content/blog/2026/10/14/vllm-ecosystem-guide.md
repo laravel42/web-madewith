@@ -3,8 +3,8 @@ title: "vLLM ecosystem guide: architecture, integrations, evaluation"
 description: "Technical ecosystem guide to vLLM: core repository, integration patterns, evaluation criteria, maintenance signals, licensing, and a practical discovery workflow with."
 excerpt: "A practical, evidence-grounded ecosystem map for vLLM covering the core repository, integration patterns, evaluation criteria, maintenance signals, licensing, and a discovery workflow."
 slug: "vllm-ecosystem-guide"
-date: "2026-07-09"
-updated: "2026-07-09"
+date: "2026-10-14"
+updated: "2026-10-14"
 author: "MWW Editorial Team"
 category: "Ecosystem Guide"
 primaryTechnology: "vLLM"
@@ -32,7 +32,7 @@ openGraph:
   description: "Technical ecosystem guide to vLLM: core repository, integration patterns, evaluation criteria, maintenance signals, licensing, and a practical discovery workflow with."
   image: "/assets/2026/07/09/ecosystem-guide-vllm-12-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"vLLM ecosystem guide: architecture, integrations, evaluation\",\"description\":\"Technical ecosystem guide to vLLM: core repository, integration patterns, evaluation criteria, maintenance signals, licensing, and a practical discovery workflow with.\",\"datePublished\":\"2026-07-09\",\"dateModified\":\"2026-07-09\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/vllm-ecosystem-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/09/ecosystem-guide-vllm-12-cover.jpg\",\"keywords\":[\"vLLM\",\"AI / LLM\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"vLLM\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"vLLM ecosystem guide: architecture, integrations, evaluation\",\"description\":\"Technical ecosystem guide to vLLM: core repository, integration patterns, evaluation criteria, maintenance signals, licensing, and a practical discovery workflow with.\",\"datePublished\":\"2026-10-14\",\"dateModified\":\"2026-10-14\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/vllm-ecosystem-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/09/ecosystem-guide-vllm-12-cover.jpg\",\"keywords\":[\"vLLM\",\"AI / LLM\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"vLLM\"}]}"
 ---
 ![vLLM cover image](/assets/2026/07/09/ecosystem-guide-vllm-12-cover.jpg)
 

@@ -3,8 +3,8 @@ title: "Django Repository Activity: February 2026 Development Snapshot"
 description: "Technical analysis of Django's development state as of February 2026, including repository metrics, open issues, contribution patterns, and upgrade considerations."
 excerpt: "With 88,318 GitHub stars and 449 open issues, Django continues active development into 2026. This technical snapshot examines the framework's repository health, recent commit activity, and what developers should monitor before upgrading."
 slug: "django-february-2026-development-snapshot"
-date: "2026-08-01"
-updated: "2026-08-01"
+date: "2026-11-25"
+updated: "2026-11-25"
 author: "MWW Editorial Team"
 category: "Release News"
 primaryTechnology: "Django"
@@ -31,7 +31,7 @@ openGraph:
   description: "Technical analysis of Django's development state as of February 2026, including repository metrics, open issues, contribution patterns, and upgrade considerations."
   image: "/assets/2026/08/01/release-news-django-13-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Django Repository Activity: February 2026 Development Snapshot\",\"description\":\"Technical analysis of Django's development state as of February 2026, including repository metrics, open issues, contribution patterns, and upgrade considerations.\",\"datePublished\":\"2026-08-01\",\"dateModified\":\"2026-08-01\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/django-february-2026-development-snapshot\",\"image\":\"https://madewithwhat.net/assets/2026/08/01/release-news-django-13-cover.jpg\",\"keywords\":[\"Django\",\"Frameworks\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Django\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Django Repository Activity: February 2026 Development Snapshot\",\"description\":\"Technical analysis of Django's development state as of February 2026, including repository metrics, open issues, contribution patterns, and upgrade considerations.\",\"datePublished\":\"2026-11-25\",\"dateModified\":\"2026-11-25\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/django-february-2026-development-snapshot\",\"image\":\"https://madewithwhat.net/assets/2026/08/01/release-news-django-13-cover.jpg\",\"keywords\":[\"Django\",\"Frameworks\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Django\"}]}"
 ---
 # Django Repository Activity: February 2026 Development Snapshot
 

@@ -3,8 +3,8 @@ title: "Twenty CRM Ecosystem Guide: map, integrations, and risk"
 description: "Comprehensive ecosystem map for Twenty (twentyhq/twenty): core repo, integration patterns, evaluation criteria, license notes, maintenance signals, and discovery workflow."
 excerpt: "A practical ecosystem guide to Twenty (twentyhq/twenty): repository anatomy, integration patterns, evaluation checklist, licensing considerations, and a discovery workflow for engineering teams."
 slug: "twenty-ecosystem-guide"
-date: "2026-07-03"
-updated: "2026-07-03"
+date: "2026-10-10"
+updated: "2026-10-10"
 author: "MWW Editorial Team"
 category: "Ecosystem Guide"
 primaryTechnology: "Twenty"
@@ -30,7 +30,7 @@ openGraph:
   description: "Comprehensive ecosystem map for Twenty (twentyhq/twenty): core repo, integration patterns, evaluation criteria, license notes, maintenance signals, and discovery workflow."
   image: "/assets/2026/07/03/ecosystem-guide-twenty-2-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Twenty CRM Ecosystem Guide: map, integrations, and risk\",\"description\":\"Comprehensive ecosystem map for Twenty (twentyhq/twenty): core repo, integration patterns, evaluation criteria, license notes, maintenance signals, and discovery workflow.\",\"datePublished\":\"2026-07-03\",\"dateModified\":\"2026-07-03\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/twenty-ecosystem-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/03/ecosystem-guide-twenty-2-cover.jpg\",\"keywords\":[\"Twenty\",\"CRM / ERP\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Twenty\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Twenty CRM Ecosystem Guide: map, integrations, and risk\",\"description\":\"Comprehensive ecosystem map for Twenty (twentyhq/twenty): core repo, integration patterns, evaluation criteria, license notes, maintenance signals, and discovery workflow.\",\"datePublished\":\"2026-10-10\",\"dateModified\":\"2026-10-10\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/twenty-ecosystem-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/03/ecosystem-guide-twenty-2-cover.jpg\",\"keywords\":[\"Twenty\",\"CRM / ERP\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Twenty\"}]}"
 ---
 ![Twenty CRM cover image](/assets/2026/07/03/ecosystem-guide-twenty-2-cover.jpg)
 

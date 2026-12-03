@@ -3,8 +3,8 @@ title: "Medusa vs Magento: headless vs classic commerce comparison"
 description: "Compare Medusa and Magento using repository facts, architecture inferences, trade-offs, migration notes and concrete recommendations for four project profiles."
 excerpt: "A focused, evidence-grounded comparison of Medusa (TypeScript, modular commerce) and Magento (PHP, Adobe-maintained) to help architects pick the right platform for their project needs."
 slug: "comparison-medusa-magento"
-date: "2026-07-01"
-updated: "2026-07-01"
+date: "2026-10-07"
+updated: "2026-10-07"
 author: "MWW Editorial Team"
 category: "Comparison"
 primaryTechnology: "Medusa"
@@ -31,7 +31,7 @@ openGraph:
   description: "Compare Medusa and Magento using repository facts, architecture inferences, trade-offs, migration notes and concrete recommendations for four project profiles."
   image: "/assets/2026/07/01/comparison-medusa-magento-1-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Medusa vs Magento: headless vs classic commerce comparison\",\"description\":\"Compare Medusa and Magento using repository facts, architecture inferences, trade-offs, migration notes and concrete recommendations for four project profiles.\",\"datePublished\":\"2026-07-01\",\"dateModified\":\"2026-07-01\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/comparison-medusa-magento\",\"image\":\"https://madewithwhat.net/assets/2026/07/01/comparison-medusa-magento-1-cover.jpg\",\"keywords\":[\"Medusa\",\"Commerce\",\"Comparison\",\"Magento\",\"Open Source\",\"GitHub\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Medusa\"},{\"@type\":\"Thing\",\"name\":\"Magento\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Medusa vs Magento: headless vs classic commerce comparison\",\"description\":\"Compare Medusa and Magento using repository facts, architecture inferences, trade-offs, migration notes and concrete recommendations for four project profiles.\",\"datePublished\":\"2026-10-07\",\"dateModified\":\"2026-10-07\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/comparison-medusa-magento\",\"image\":\"https://madewithwhat.net/assets/2026/07/01/comparison-medusa-magento-1-cover.jpg\",\"keywords\":[\"Medusa\",\"Commerce\",\"Comparison\",\"Magento\",\"Open Source\",\"GitHub\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Medusa\"},{\"@type\":\"Thing\",\"name\":\"Magento\"}]}"
 ---
 ![Medusa vs Magento cover](/assets/2026/07/01/comparison-medusa-magento-1-cover.jpg)
 

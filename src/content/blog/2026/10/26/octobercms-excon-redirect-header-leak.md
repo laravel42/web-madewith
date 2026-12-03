@@ -3,8 +3,8 @@ title: "October CMS: Security Briefing — Excon Redirect Header Leak"
 description: "Security briefing on GHSA-48rx / CVE-2026-54171 (Excon redirect header leakage). Advises maintainers about dependency-chain exposure and mitigations."
 excerpt: "A medium-severity Ruby Excon vulnerability (CVE-2026-54171) can leak headers when following redirects. This advisory explains scope, dependency-chain relevance to October CMS, verification steps, and recommended actions."
 slug: "octobercms-excon-redirect-header-leak"
-date: "2026-07-19"
-updated: "2026-07-19"
+date: "2026-10-26"
+updated: "2026-10-26"
 author: "MWW Editorial Team"
 category: "Security Alert"
 primaryTechnology: "October CMS"
@@ -31,7 +31,7 @@ openGraph:
   description: "Security briefing on GHSA-48rx / CVE-2026-54171 (Excon redirect header leakage). Advises maintainers about dependency-chain exposure and mitigations."
   image: "/assets/2026/07/19/security-alert-octobercms-34-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"October CMS: Security Briefing — Excon Redirect Header Leak\",\"description\":\"Security briefing on GHSA-48rx / CVE-2026-54171 (Excon redirect header leakage). Advises maintainers about dependency-chain exposure and mitigations.\",\"datePublished\":\"2026-07-19\",\"dateModified\":\"2026-07-19\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/octobercms-excon-redirect-header-leak\",\"image\":\"https://madewithwhat.net/assets/2026/07/19/security-alert-octobercms-34-cover.jpg\",\"keywords\":[\"October CMS\",\"CMS\",\"Security Alert\",\"GitHub\",\"Open Source\",\"CVE-2026-54171\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"October CMS\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"October CMS: Security Briefing — Excon Redirect Header Leak\",\"description\":\"Security briefing on GHSA-48rx / CVE-2026-54171 (Excon redirect header leakage). Advises maintainers about dependency-chain exposure and mitigations.\",\"datePublished\":\"2026-10-26\",\"dateModified\":\"2026-10-26\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/octobercms-excon-redirect-header-leak\",\"image\":\"https://madewithwhat.net/assets/2026/07/19/security-alert-octobercms-34-cover.jpg\",\"keywords\":[\"October CMS\",\"CMS\",\"Security Alert\",\"GitHub\",\"Open Source\",\"CVE-2026-54171\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"October CMS\"}]}"
 ---
 Executive summary
 
@@ -61,7 +61,7 @@ Article schema (JSON-LD)
   "@type": "Article",
   "headline": "October CMS: Security Briefing — Excon Redirect Header Leak",
   "author": {"@type": "Organization", "name": "MadeWithWhat"},
-  "datePublished": "2026-07-19",
+  "datePublished": "2026-10-26",
   "dateModified": "2026-07-13T02:09:18Z",
   "mainEntityOfPage": "https://madewithwhat.net/octobercms-excon-redirect-header-leak"
 }

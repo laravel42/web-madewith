@@ -3,8 +3,8 @@ title: "NestJS Ecosystem Guide — Core Repo, Patterns & Evaluation"
 description: "Technical ecosystem map for NestJS: core repo anatomy, integration patterns, evaluation criteria, licensing, and a practical discovery workflow."
 excerpt: "A practical, evidence-based ecosystem guide for NestJS covering the core repository, integration patterns, evaluation checklist, maintenance signals, licensing, and a discovery workflow."
 slug: "nestjs-ecosystem-guide"
-date: "2026-07-19"
-updated: "2026-07-19"
+date: "2026-10-25"
+updated: "2026-10-25"
 author: "MWW Editorial Team"
 category: "Ecosystem Guide"
 primaryTechnology: "NestJS"
@@ -29,7 +29,7 @@ openGraph:
   description: "Technical ecosystem map for NestJS: core repo anatomy, integration patterns, evaluation criteria, licensing, and a practical discovery workflow."
   image: "/assets/2026/07/19/ecosystem-guide-nestjs-32-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"NestJS Ecosystem Guide — Core Repo, Patterns & Evaluation\",\"description\":\"Technical ecosystem map for NestJS: core repo anatomy, integration patterns, evaluation criteria, licensing, and a practical discovery workflow.\",\"datePublished\":\"2026-07-19\",\"dateModified\":\"2026-07-19\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/nestjs-ecosystem-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/19/ecosystem-guide-nestjs-32-cover.jpg\",\"keywords\":[\"NestJS\",\"Backend\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"NestJS\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"NestJS Ecosystem Guide — Core Repo, Patterns & Evaluation\",\"description\":\"Technical ecosystem map for NestJS: core repo anatomy, integration patterns, evaluation criteria, licensing, and a practical discovery workflow.\",\"datePublished\":\"2026-10-25\",\"dateModified\":\"2026-10-25\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/nestjs-ecosystem-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/19/ecosystem-guide-nestjs-32-cover.jpg\",\"keywords\":[\"NestJS\",\"Backend\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"NestJS\"}]}"
 ---
 # NestJS Ecosystem Guide — Core Repo, Patterns & Evaluation
 
@@ -289,7 +289,7 @@ Article schema (JSON-LD snippet for reference)
   "description": "Technical ecosystem map for NestJS: core repo anatomy, integration patterns, evaluation criteria, licensing, and a practical discovery workflow.",
   "author": { "@type": "Organization", "name": "MadeWithWhat" },
   "publisher": { "@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net" },
-  "datePublished": "2026-07-19",
+  "datePublished": "2026-10-25",
   "dateModified": "2026-07-13"
 }
 ```

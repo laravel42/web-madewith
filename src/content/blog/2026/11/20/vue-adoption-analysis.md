@@ -3,8 +3,8 @@ title: "Vue.js adoption analysis — signals from vuejs/core"
 description: "Evidence-grounded adoption analysis of Vue.js (vuejs/core): repository activity, releases, issues, license, and recommended evidence to collect before adoption."
 excerpt: "An evidence-first assessment of adoption signals for Vue.js (vuejs/core). Reviews repository health, release activity, issue posture, license, ecosystem indicators, selection risks, and recommended next-step evidence to collect."
 slug: "vue-adoption-analysis"
-date: "2026-07-28"
-updated: "2026-07-28"
+date: "2026-11-20"
+updated: "2026-11-20"
 author: "MWW Editorial Team"
 category: "Adoption Analysis"
 primaryTechnology: "Vue.js"
@@ -30,7 +30,7 @@ openGraph:
   description: "Evidence-grounded adoption analysis of Vue.js (vuejs/core): repository activity, releases, issues, license, and recommended evidence to collect before adoption."
   image: "/assets/2026/07/28/adoption-analysis-vue-48-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Vue.js adoption analysis — signals from vuejs/core\",\"description\":\"Evidence-grounded adoption analysis of Vue.js (vuejs/core): repository activity, releases, issues, license, and recommended evidence to collect before adoption.\",\"datePublished\":\"2026-07-28\",\"dateModified\":\"2026-07-28\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/vue-adoption-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/28/adoption-analysis-vue-48-cover.jpg\",\"keywords\":[\"Vue.js\",\"Frontend\",\"Adoption Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Vue.js\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Vue.js adoption analysis — signals from vuejs/core\",\"description\":\"Evidence-grounded adoption analysis of Vue.js (vuejs/core): repository activity, releases, issues, license, and recommended evidence to collect before adoption.\",\"datePublished\":\"2026-11-20\",\"dateModified\":\"2026-11-20\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/vue-adoption-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/28/adoption-analysis-vue-48-cover.jpg\",\"keywords\":[\"Vue.js\",\"Frontend\",\"Adoption Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Vue.js\"}]}"
 ---
 ![Vue.js adoption analysis cover image](/assets/2026/07/28/adoption-analysis-vue-48-cover.jpg)
 
@@ -328,6 +328,6 @@ Article schema (JSON-LD snippet for reference):
   "author": {"@type": "Organization", "name": "MadeWithWhat"},
   "publisher": {"@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net"},
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://madewithwhat.net/vue-adoption-analysis"},
-  "datePublished": "2026-07-28",
+  "datePublished": "2026-11-20",
   "dateModified": "2026-07-13"
 }

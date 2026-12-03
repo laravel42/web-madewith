@@ -3,8 +3,8 @@ title: "Django repository snapshot — pushed 2026-07-10 (analysis)"
 description: "Repository snapshot and upgrade guidance for Django based on the GitHub state pushed 2026-07-10. What changed, who should care, and an action checklist."
 excerpt: "An evidence-grounded analysis of the django/django repository state as of the push on 2026-07-10. What we can and cannot conclude from the metadata, who should act, upgrade risk, tests, rollback steps, and remaining questions."
 slug: "django-repo-snapshot-pushed-2026-07-10"
-date: "2026-07-07"
-updated: "2026-07-07"
+date: "2026-10-12"
+updated: "2026-10-12"
 author: "MWW Editorial Team"
 category: "Release News"
 primaryTechnology: "Django"
@@ -29,7 +29,7 @@ openGraph:
   description: "Repository snapshot and upgrade guidance for Django based on the GitHub state pushed 2026-07-10. What changed, who should care, and an action checklist."
   image: "/assets/2026/07/07/release-news-django-13-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Django repository snapshot — pushed 2026-07-10 (analysis)\",\"description\":\"Repository snapshot and upgrade guidance for Django based on the GitHub state pushed 2026-07-10. What changed, who should care, and an action checklist.\",\"datePublished\":\"2026-07-07\",\"dateModified\":\"2026-07-07\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/django-repo-snapshot-pushed-2026-07-10\",\"image\":\"https://madewithwhat.net/assets/2026/07/07/release-news-django-13-cover.jpg\",\"keywords\":[\"Django\",\"Frameworks\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Django\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Django repository snapshot — pushed 2026-07-10 (analysis)\",\"description\":\"Repository snapshot and upgrade guidance for Django based on the GitHub state pushed 2026-07-10. What changed, who should care, and an action checklist.\",\"datePublished\":\"2026-10-12\",\"dateModified\":\"2026-10-12\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/django-repo-snapshot-pushed-2026-07-10\",\"image\":\"https://madewithwhat.net/assets/2026/07/07/release-news-django-13-cover.jpg\",\"keywords\":[\"Django\",\"Frameworks\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Django\"}]}"
 ---
 ![Django repository cover](/assets/2026/07/07/release-news-django-13-cover.jpg)
 
@@ -317,7 +317,7 @@ Article schema (JSON-LD) suggestion:
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Django repository snapshot — pushed 2026-07-10 (analysis)",
-  "datePublished": "2026-07-07",
+  "datePublished": "2026-10-12",
   "dateModified": "2026-07-13T01:38:04Z",
   "author": {
     "@type": "Organization",

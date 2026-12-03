@@ -3,8 +3,8 @@ title: "LibreChat Analysis: Self-Hosted AI Platform Status Report"
 description: "Technical analysis of LibreChat's architecture, feature set, and deployment readiness for engineering teams evaluating self-hosted AI chat platforms."
 excerpt: "A comprehensive technical review of LibreChat, the MIT-licensed self-hosted AI chat platform supporting multi-provider integration, agents, MCP, and enterprise authentication. Includes deployment considerations, architectural patterns, and feature maturity assessment."
 slug: "librechat-self-hosted-ai-platform-analysis"
-date: "2026-07-28"
-updated: "2026-07-28"
+date: "2026-11-20"
+updated: "2026-11-20"
 author: "MWW Editorial Team"
 category: "Release News"
 primaryTechnology: "LibreChat"
@@ -31,7 +31,7 @@ openGraph:
   description: "Technical analysis of LibreChat's architecture, feature set, and deployment readiness for engineering teams evaluating self-hosted AI chat platforms."
   image: "/assets/2026/07/28/release-news-librechat-3-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"LibreChat Analysis: Self-Hosted AI Platform Status Report\",\"description\":\"Technical analysis of LibreChat's architecture, feature set, and deployment readiness for engineering teams evaluating self-hosted AI chat platforms.\",\"datePublished\":\"2026-07-28\",\"dateModified\":\"2026-07-28\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/librechat-self-hosted-ai-platform-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/28/release-news-librechat-3-cover.jpg\",\"keywords\":[\"LibreChat\",\"AI / LLM\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"LibreChat\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"LibreChat Analysis: Self-Hosted AI Platform Status Report\",\"description\":\"Technical analysis of LibreChat's architecture, feature set, and deployment readiness for engineering teams evaluating self-hosted AI chat platforms.\",\"datePublished\":\"2026-11-20\",\"dateModified\":\"2026-11-20\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/librechat-self-hosted-ai-platform-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/28/release-news-librechat-3-cover.jpg\",\"keywords\":[\"LibreChat\",\"AI / LLM\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"LibreChat\"}]}"
 ---
 ![LibreChat self-hosted AI chat platform architecture and features](/assets/2026/07/28/release-news-librechat-3-cover.jpg)
 

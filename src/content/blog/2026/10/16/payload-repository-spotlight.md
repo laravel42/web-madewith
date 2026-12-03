@@ -3,8 +3,8 @@ title: "Payload CMS (payload): GitHub Repository Spotlight"
 description: "A rigorous profile of the payloadcms/payload repository: purpose, maintenance signals, health, strengths, limitations, and a responsible adoption checklist."
 excerpt: "Deep repository profile of Payload CMS (payload) covering purpose, maintenance signals, health, intended users, evidence-backed strengths and limitations, and a safe adoption checklist."
 slug: "payload-repository-spotlight"
-date: "2026-07-11"
-updated: "2026-07-11"
+date: "2026-10-16"
+updated: "2026-10-16"
 author: "MWW Editorial Team"
 category: "Repository Spotlight"
 primaryTechnology: "Payload CMS"
@@ -30,7 +30,7 @@ openGraph:
   description: "A rigorous profile of the payloadcms/payload repository: purpose, maintenance signals, health, strengths, limitations, and a responsible adoption checklist."
   image: "/assets/2026/07/11/repository-spotlight-payload-17-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Payload CMS (payload): GitHub Repository Spotlight\",\"description\":\"A rigorous profile of the payloadcms/payload repository: purpose, maintenance signals, health, strengths, limitations, and a responsible adoption checklist.\",\"datePublished\":\"2026-07-11\",\"dateModified\":\"2026-07-11\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/payload-repository-spotlight\",\"image\":\"https://madewithwhat.net/assets/2026/07/11/repository-spotlight-payload-17-cover.jpg\",\"keywords\":[\"Payload CMS\",\"CMS\",\"Repository Spotlight\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Payload CMS\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Payload CMS (payload): GitHub Repository Spotlight\",\"description\":\"A rigorous profile of the payloadcms/payload repository: purpose, maintenance signals, health, strengths, limitations, and a responsible adoption checklist.\",\"datePublished\":\"2026-10-16\",\"dateModified\":\"2026-10-16\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/payload-repository-spotlight\",\"image\":\"https://madewithwhat.net/assets/2026/07/11/repository-spotlight-payload-17-cover.jpg\",\"keywords\":[\"Payload CMS\",\"CMS\",\"Repository Spotlight\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Payload CMS\"}]}"
 ---
 ![Payload CMS admin interface cover image](/assets/2026/07/11/repository-spotlight-payload-17-cover.jpg)
 
@@ -340,7 +340,7 @@ Article schema (JSON-LD, minimal, derived from repository metadata and this prof
   "@type": "Article",
   "headline": "Payload CMS (payload): GitHub Repository Spotlight",
   "author": {"@type": "Organization", "name": "MadeWithWhat"},
-  "datePublished": "2026-07-11",
+  "datePublished": "2026-10-16",
   "dateModified": "2026-07-12",
   "publisher": {"@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net"},
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://github.com/payloadcms/payload"}

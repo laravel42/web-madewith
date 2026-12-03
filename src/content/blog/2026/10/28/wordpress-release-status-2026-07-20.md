@@ -3,8 +3,8 @@ title: "WordPress release evidence — 2026-07-20 status report"
 description: "Analysis of WordPress repository evidence as of 2026-07-13. No formal release tag found; guidance, upgrade risk, test & rollback plans for engineers and site owners."
 excerpt: "A technical review of the WordPress/WordPress Git mirror as of 2026-07-13, focusing on release evidence related to 2026-07-20. Includes upgrade risk, test plan, rollback plan, and unanswered questions."
 slug: "wordpress-release-status-2026-07-20"
-date: "2026-07-20"
-updated: "2026-07-20"
+date: "2026-10-28"
+updated: "2026-10-28"
 author: "MWW Editorial Team"
 category: "Release News"
 primaryTechnology: "WordPress"
@@ -29,7 +29,7 @@ openGraph:
   description: "Analysis of WordPress repository evidence as of 2026-07-13. No formal release tag found; guidance, upgrade risk, test & rollback plans for engineers and site owners."
   image: "/assets/2026/07/20/release-news-wordpress-33-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"WordPress release evidence — 2026-07-20 status report\",\"description\":\"Analysis of WordPress repository evidence as of 2026-07-13. No formal release tag found; guidance, upgrade risk, test & rollback plans for engineers and site owners.\",\"datePublished\":\"2026-07-20\",\"dateModified\":\"2026-07-20\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/wordpress-release-status-2026-07-20\",\"image\":\"https://madewithwhat.net/assets/2026/07/20/release-news-wordpress-33-cover.jpg\",\"keywords\":[\"WordPress\",\"CMS\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"WordPress\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"WordPress release evidence — 2026-07-20 status report\",\"description\":\"Analysis of WordPress repository evidence as of 2026-07-13. No formal release tag found; guidance, upgrade risk, test & rollback plans for engineers and site owners.\",\"datePublished\":\"2026-10-28\",\"dateModified\":\"2026-10-28\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/wordpress-release-status-2026-07-20\",\"image\":\"https://madewithwhat.net/assets/2026/07/20/release-news-wordpress-33-cover.jpg\",\"keywords\":[\"WordPress\",\"CMS\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"WordPress\"}]}"
 ---
 ![WordPress release cover](/assets/2026/07/20/release-news-wordpress-33-cover.jpg)
 
@@ -314,7 +314,7 @@ A: Verify your environment meets the README's minimum/recommended runtimes, crea
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "WordPress release evidence — 2026-07-20 status report",
-  "datePublished": "2026-07-20",
+  "datePublished": "2026-10-28",
   "dateModified": "2026-07-13T02:08:12Z",
   "author": {
     "@type": "Organization",

@@ -3,8 +3,8 @@ title: "Ghost CMS Adoption Analysis: Repository Signals and Risk"
 description: "Analysis of Ghost CMS adoption signals through repository activity, release patterns, ecosystem maturity, and selection risks for publishing platforms."
 excerpt: "A technical assessment of Ghost CMS adoption signals, examining repository health, release cadence, ecosystem maturity, and what engineering teams should evaluate before selecting this Node.js publishing platform."
 slug: "ghost-cms-adoption-analysis"
-date: "2026-07-30"
-updated: "2026-07-30"
+date: "2026-11-22"
+updated: "2026-11-22"
 author: "MWW Editorial Team"
 category: "Adoption Analysis"
 primaryTechnology: "Ghost"
@@ -31,7 +31,7 @@ openGraph:
   description: "Analysis of Ghost CMS adoption signals through repository activity, release patterns, ecosystem maturity, and selection risks for publishing platforms."
   image: "/assets/2026/07/30/adoption-analysis-ghost-8-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Ghost CMS Adoption Analysis: Repository Signals and Risk\",\"description\":\"Analysis of Ghost CMS adoption signals through repository activity, release patterns, ecosystem maturity, and selection risks for publishing platforms.\",\"datePublished\":\"2026-07-30\",\"dateModified\":\"2026-07-30\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/ghost-cms-adoption-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/30/adoption-analysis-ghost-8-cover.jpg\",\"keywords\":[\"Ghost\",\"CMS\",\"Adoption Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Ghost\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Ghost CMS Adoption Analysis: Repository Signals and Risk\",\"description\":\"Analysis of Ghost CMS adoption signals through repository activity, release patterns, ecosystem maturity, and selection risks for publishing platforms.\",\"datePublished\":\"2026-11-22\",\"dateModified\":\"2026-11-22\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/ghost-cms-adoption-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/30/adoption-analysis-ghost-8-cover.jpg\",\"keywords\":[\"Ghost\",\"CMS\",\"Adoption Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Ghost\"}]}"
 ---
 # Ghost CMS Adoption Analysis: Repository Signals and Risk
 

@@ -3,8 +3,8 @@ title: "Ionic Framework Architecture: Web Component Design Analysis"
 description: "Architectural analysis of Ionic's Web Component core, framework adapters, monorepo structure, and scaling boundaries based on repository evidence."
 excerpt: "A technical breakdown of Ionic's architecture, examining how its Web Component foundation enables cross-framework integration, the role of Stencil in component authoring, monorepo organization, and operational trade-offs for cross-platform UI development."
 slug: "ionic-framework-architecture-analysis"
-date: "2026-07-31"
-updated: "2026-07-31"
+date: "2026-11-23"
+updated: "2026-11-23"
 author: "MWW Editorial Team"
 category: "Architecture Analysis"
 primaryTechnology: "Ionic"
@@ -31,7 +31,7 @@ openGraph:
   description: "Architectural analysis of Ionic's Web Component core, framework adapters, monorepo structure, and scaling boundaries based on repository evidence."
   image: "/assets/2026/07/31/architecture-analysis-ionic-6-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Ionic Framework Architecture: Web Component Design Analysis\",\"description\":\"Architectural analysis of Ionic's Web Component core, framework adapters, monorepo structure, and scaling boundaries based on repository evidence.\",\"datePublished\":\"2026-07-31\",\"dateModified\":\"2026-07-31\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/ionic-framework-architecture-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/31/architecture-analysis-ionic-6-cover.jpg\",\"keywords\":[\"Ionic\",\"Frontend\",\"Architecture Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Ionic\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Ionic Framework Architecture: Web Component Design Analysis\",\"description\":\"Architectural analysis of Ionic's Web Component core, framework adapters, monorepo structure, and scaling boundaries based on repository evidence.\",\"datePublished\":\"2026-11-23\",\"dateModified\":\"2026-11-23\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/ionic-framework-architecture-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/31/architecture-analysis-ionic-6-cover.jpg\",\"keywords\":[\"Ionic\",\"Frontend\",\"Architecture Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Ionic\"}]}"
 ---
 # Ionic Framework Architecture: Web Component Design Analysis
 

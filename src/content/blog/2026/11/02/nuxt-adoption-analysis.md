@@ -3,8 +3,8 @@ title: "Nuxt adoption analysis: repository and ecosystem signals"
 description: "Evidence-grounded adoption analysis of Nuxt's GitHub repository, release cadence, issue load, license, and ecosystem signals with recommended evidence to collect."
 excerpt: "Technical adoption assessment of Nuxt (nuxt/nuxt). Repository snapshot, release cadence, issue and contribution signals, license and ecosystem considerations, selection risks, and a checklist of further evidence your team should gather."
 slug: "nuxt-adoption-analysis"
-date: "2026-07-21"
-updated: "2026-07-21"
+date: "2026-11-02"
+updated: "2026-11-02"
 author: "MWW Editorial Team"
 category: "Adoption Analysis"
 primaryTechnology: "Nuxt"
@@ -30,7 +30,7 @@ openGraph:
   description: "Evidence-grounded adoption analysis of Nuxt's GitHub repository, release cadence, issue load, license, and ecosystem signals with recommended evidence to collect."
   image: "/assets/2026/07/21/adoption-analysis-nuxt-38-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Nuxt adoption analysis: repository and ecosystem signals\",\"description\":\"Evidence-grounded adoption analysis of Nuxt's GitHub repository, release cadence, issue load, license, and ecosystem signals with recommended evidence to collect.\",\"datePublished\":\"2026-07-21\",\"dateModified\":\"2026-07-21\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/nuxt-adoption-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/21/adoption-analysis-nuxt-38-cover.jpg\",\"keywords\":[\"Nuxt\",\"Frameworks\",\"Adoption Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Nuxt\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Nuxt adoption analysis: repository and ecosystem signals\",\"description\":\"Evidence-grounded adoption analysis of Nuxt's GitHub repository, release cadence, issue load, license, and ecosystem signals with recommended evidence to collect.\",\"datePublished\":\"2026-11-02\",\"dateModified\":\"2026-11-02\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/nuxt-adoption-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/21/adoption-analysis-nuxt-38-cover.jpg\",\"keywords\":[\"Nuxt\",\"Frameworks\",\"Adoption Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Nuxt\"}]}"
 ---
 ![Nuxt adoption analysis cover](/assets/2026/07/21/adoption-analysis-nuxt-38-cover.jpg)
 
@@ -295,7 +295,7 @@ Article schema (JSON-LD)
   "description": "Evidence-grounded adoption analysis of Nuxt's GitHub repo, release cadence, issue load, license, and ecosystem signals. What teams must verify before adopting.",
   "author": { "@type": "Organization", "name": "MadeWithWhat" },
   "publisher": { "@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net" },
-  "datePublished": "2026-07-21",
+  "datePublished": "2026-11-02",
   "dateModified": "2026-07-13T02:13:43Z",
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://madewithwhat.net/nuxt-adoption-analysis" },
   "image": ["https://madewithwhat.net/assets/2026/07/21/adoption-analysis-nuxt-38-cover.jpg"]

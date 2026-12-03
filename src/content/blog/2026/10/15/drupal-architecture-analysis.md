@@ -3,8 +3,8 @@ title: "Drupal core architecture — drupal/drupal analysis"
 description: "Architecture analysis of the drupal/drupal GitHub mirror: repository structure, extension points, scaling implications, and limits of public metadata. (Data: 2026-07-13)"
 excerpt: "A focused architecture analysis of the drupal/drupal GitHub mirror: repository evidence, core components, extension points, operational implications, scaling boundaries, and what public metadata does not reveal."
 slug: "drupal-architecture-analysis"
-date: "2026-07-10"
-updated: "2026-07-10"
+date: "2026-10-15"
+updated: "2026-10-15"
 author: "MWW Editorial Team"
 category: "Architecture Analysis"
 primaryTechnology: "Drupal"
@@ -29,7 +29,7 @@ openGraph:
   description: "Architecture analysis of the drupal/drupal GitHub mirror: repository structure, extension points, scaling implications, and limits of public metadata. (Data: 2026-07-13)"
   image: "/assets/2026/07/10/architecture-analysis-drupal-16-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Drupal core architecture — drupal/drupal analysis\",\"description\":\"Architecture analysis of the drupal/drupal GitHub mirror: repository structure, extension points, scaling implications, and limits of public metadata. (Data: 2026-07-13)\",\"datePublished\":\"2026-07-10\",\"dateModified\":\"2026-07-10\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/drupal-architecture-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/10/architecture-analysis-drupal-16-cover.jpg\",\"keywords\":[\"Drupal\",\"CMS\",\"Architecture Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Drupal\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Drupal core architecture — drupal/drupal analysis\",\"description\":\"Architecture analysis of the drupal/drupal GitHub mirror: repository structure, extension points, scaling implications, and limits of public metadata. (Data: 2026-07-13)\",\"datePublished\":\"2026-10-15\",\"dateModified\":\"2026-10-15\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/drupal-architecture-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/10/architecture-analysis-drupal-16-cover.jpg\",\"keywords\":[\"Drupal\",\"CMS\",\"Architecture Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Drupal\"}]}"
 ---
 <!-- Canonical, Open Graph, and Article Schema (required fields for SEO and indexing) -->
 <link rel="canonical" href="https://madewithwhat.net/drupal-architecture-analysis" />
@@ -46,7 +46,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
   "description": "Repository-backed architecture analysis of the drupal/drupal GitHub mirror with operational implications and limits of public metadata.",
   "author": {"@type": "Organization", "name": "MadeWithWhat"},
   "publisher": {"@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net"},
-  "datePublished": "2026-07-10",
+  "datePublished": "2026-10-15",
   "dateModified": "2026-07-13"
 }
 </script>

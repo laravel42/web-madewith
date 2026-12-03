@@ -3,8 +3,8 @@ title: "Magento 2.4.9 (2026-05-12) — upgrade guidance & notes"
 description: "Magento 2.4.9 was published 2026-05-12. This analysis summarizes available evidence, upgrade risks, test and rollback plans, and unanswered questions for maintainers and."
 excerpt: "Magento Open Source release 2.4.9 (published 2026-05-12) is listed in the official repository with minimal release notes. This article examines the available evidence, who should care, recommended tests, upgrade and rollback plans, and remaining questions."
 slug: "magento-2-4-9-release-analysis"
-date: "2026-07-23"
-updated: "2026-07-23"
+date: "2026-11-09"
+updated: "2026-11-09"
 author: "MWW Editorial Team"
 category: "Release News"
 primaryTechnology: "Magento"
@@ -29,7 +29,7 @@ openGraph:
   description: "Magento 2.4.9 was published 2026-05-12. This analysis summarizes available evidence, upgrade risks, test and rollback plans, and unanswered questions for maintainers and."
   image: "/assets/2026/07/23/release-news-magento-43-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Magento 2.4.9 (2026-05-12) — upgrade guidance & notes\",\"description\":\"Magento 2.4.9 was published 2026-05-12. This analysis summarizes available evidence, upgrade risks, test and rollback plans, and unanswered questions for maintainers and.\",\"datePublished\":\"2026-07-23\",\"dateModified\":\"2026-07-23\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/magento-2-4-9-release-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/23/release-news-magento-43-cover.jpg\",\"keywords\":[\"Magento\",\"Commerce\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Magento\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Magento 2.4.9 (2026-05-12) — upgrade guidance & notes\",\"description\":\"Magento 2.4.9 was published 2026-05-12. This analysis summarizes available evidence, upgrade risks, test and rollback plans, and unanswered questions for maintainers and.\",\"datePublished\":\"2026-11-09\",\"dateModified\":\"2026-11-09\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/magento-2-4-9-release-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/23/release-news-magento-43-cover.jpg\",\"keywords\":[\"Magento\",\"Commerce\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Magento\"}]}"
 ---
 ![Magento release cover image](/assets/2026/07/23/release-news-magento-43-cover.jpg)
 

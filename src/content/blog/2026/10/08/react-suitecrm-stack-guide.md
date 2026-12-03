@@ -3,8 +3,8 @@ title: "React + SuiteCRM Stack Guide: Architecture and Integration"
 description: "How to pair React frontends with SuiteCRM backends: architecture, data flow, deployment, observability, security, and a staged implementation plan."
 excerpt: "A practical stack guide for integrating React frontends with SuiteCRM (PHP) backends. Includes architecture, deployment topology, observability, security boundaries, and a staged rollout plan."
 slug: "react-suitecrm-stack-guide"
-date: "2026-07-02"
-updated: "2026-07-02"
+date: "2026-10-08"
+updated: "2026-10-08"
 author: "MWW Editorial Team"
 category: "Stack Guide"
 primaryTechnology: "React"
@@ -31,7 +31,7 @@ openGraph:
   description: "How to pair React frontends with SuiteCRM backends: architecture, data flow, deployment, observability, security, and a staged implementation plan."
   image: "/assets/2026/07/02/stack-guide-react-suitecrm-5-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"React + SuiteCRM Stack Guide: Architecture and Integration\",\"description\":\"How to pair React frontends with SuiteCRM backends: architecture, data flow, deployment, observability, security, and a staged implementation plan.\",\"datePublished\":\"2026-07-02\",\"dateModified\":\"2026-07-02\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/react-suitecrm-stack-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/02/stack-guide-react-suitecrm-5-cover.jpg\",\"keywords\":[\"React\",\"Frontend\",\"Stack Guide\",\"SuiteCRM\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"React\"},{\"@type\":\"Thing\",\"name\":\"SuiteCRM\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"React + SuiteCRM Stack Guide: Architecture and Integration\",\"description\":\"How to pair React frontends with SuiteCRM backends: architecture, data flow, deployment, observability, security, and a staged implementation plan.\",\"datePublished\":\"2026-10-08\",\"dateModified\":\"2026-10-08\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/react-suitecrm-stack-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/02/stack-guide-react-suitecrm-5-cover.jpg\",\"keywords\":[\"React\",\"Frontend\",\"Stack Guide\",\"SuiteCRM\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"React\"},{\"@type\":\"Thing\",\"name\":\"SuiteCRM\"}]}"
 ---
 ![React + SuiteCRM cover image](/assets/2026/07/02/stack-guide-react-suitecrm-5-cover.jpg)
 
@@ -327,7 +327,7 @@ Article schema (JSON-LD example for CMS insertion):
     "name": "MadeWithWhat",
     "url": "https://madewithwhat.net"
   },
-  "datePublished": "2026-07-02",
+  "datePublished": "2026-10-08",
   "dateModified": "2026-07-13"
 }
 ```

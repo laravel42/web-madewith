@@ -3,8 +3,8 @@ title: "Drupal Core Architecture: Modules, Hooks, and Scale"
 description: "Technical analysis of Drupal's modular architecture, extension points, operational patterns, and scaling boundaries from repository structure."
 excerpt: "A deep technical examination of Drupal's module system, hook architecture, configuration management, and deployment patterns based on repository evidence and structural analysis."
 slug: "drupal-core-architecture-analysis"
-date: "2026-02-05"
-updated: "2026-02-05"
+date: "2026-10-06"
+updated: "2026-10-06"
 author: "MWW Editorial Team"
 category: "Architecture Analysis"
 primaryTechnology: "Drupal"
@@ -31,7 +31,7 @@ openGraph:
   description: "Technical analysis of Drupal's modular architecture, extension points, operational patterns, and scaling boundaries from repository structure."
   image: "/assets/2026/02/05/architecture-analysis-drupal-6-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Drupal Core Architecture: Modules, Hooks, and Scale\",\"description\":\"Technical analysis of Drupal's modular architecture, extension points, operational patterns, and scaling boundaries from repository structure.\",\"datePublished\":\"2026-02-05\",\"dateModified\":\"2026-02-05\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/drupal-core-architecture-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/02/05/architecture-analysis-drupal-6-cover.jpg\",\"keywords\":[\"Drupal\",\"CMS\",\"Architecture Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Drupal\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Drupal Core Architecture: Modules, Hooks, and Scale\",\"description\":\"Technical analysis of Drupal's modular architecture, extension points, operational patterns, and scaling boundaries from repository structure.\",\"datePublished\":\"2026-10-06\",\"dateModified\":\"2026-10-06\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/drupal-core-architecture-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/02/05/architecture-analysis-drupal-6-cover.jpg\",\"keywords\":[\"Drupal\",\"CMS\",\"Architecture Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Drupal\"}]}"
 ---
 # Drupal Core Architecture: Modules, Hooks, and Scale
 

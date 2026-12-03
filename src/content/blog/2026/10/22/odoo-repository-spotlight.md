@@ -3,8 +3,8 @@ title: "Odoo (odoo/odoo) — Repository Spotlight for ERP/CRM"
 description: "A technical repository profile of odoo/odoo: purpose, maintenance signals, health, strengths, limitations, evaluation checklist, and a responsible adoption path."
 excerpt: "A rigorous technical profile of the odoo/odoo GitHub repository: what it contains, how actively it is maintained, observable strengths and limitations, and a practical checklist for adoption."
 slug: "odoo-repository-spotlight"
-date: "2026-07-16"
-updated: "2026-07-16"
+date: "2026-10-22"
+updated: "2026-10-22"
 author: "MWW Editorial Team"
 category: "Repository Spotlight"
 primaryTechnology: "Odoo"
@@ -29,7 +29,7 @@ openGraph:
   description: "A technical repository profile of odoo/odoo: purpose, maintenance signals, health, strengths, limitations, evaluation checklist, and a responsible adoption path."
   image: "/assets/2026/07/16/repository-spotlight-odoo-27-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Odoo (odoo/odoo) — Repository Spotlight for ERP/CRM\",\"description\":\"A technical repository profile of odoo/odoo: purpose, maintenance signals, health, strengths, limitations, evaluation checklist, and a responsible adoption path.\",\"datePublished\":\"2026-07-16\",\"dateModified\":\"2026-07-16\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/odoo-repository-spotlight\",\"image\":\"https://madewithwhat.net/assets/2026/07/16/repository-spotlight-odoo-27-cover.jpg\",\"keywords\":[\"Odoo\",\"CRM / ERP\",\"Repository Spotlight\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Odoo\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Odoo (odoo/odoo) — Repository Spotlight for ERP/CRM\",\"description\":\"A technical repository profile of odoo/odoo: purpose, maintenance signals, health, strengths, limitations, evaluation checklist, and a responsible adoption path.\",\"datePublished\":\"2026-10-22\",\"dateModified\":\"2026-10-22\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/odoo-repository-spotlight\",\"image\":\"https://madewithwhat.net/assets/2026/07/16/repository-spotlight-odoo-27-cover.jpg\",\"keywords\":[\"Odoo\",\"CRM / ERP\",\"Repository Spotlight\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Odoo\"}]}"
 ---
 ![Odoo repository cover](/assets/2026/07/16/repository-spotlight-odoo-27-cover.jpg)
 
@@ -311,7 +311,7 @@ Article schema (JSON-LD minimal):
   "@type": "TechArticle",
   "headline": "Odoo (odoo/odoo) — Repository Spotlight for ERP/CRM",
   "author": {"@type": "Organization","name": "MadeWithWhat"},
-  "datePublished": "2026-07-16",
+  "datePublished": "2026-10-22",
   "dateModified": "2026-07-13T01:59:15Z",
   "mainEntityOfPage": "https://madewithwhat.net/odoo-repository-spotlight"
 }

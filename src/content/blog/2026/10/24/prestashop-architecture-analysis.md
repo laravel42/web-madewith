@@ -3,8 +3,8 @@ title: "PrestaShop architecture analysis and scale review"
 description: "An evidence-based architecture analysis of the PrestaShop GitHub repo: modules, extension points, deploy paths, scaling boundaries, and limits of public metadata."
 excerpt: "Architecture analysis of the PrestaShop repository: component layout, extension points, deployment hints, scaling implications, and what public metadata cannot tell you."
 slug: "prestashop-architecture-analysis"
-date: "2026-07-17"
-updated: "2026-07-17"
+date: "2026-10-24"
+updated: "2026-10-24"
 author: "MWW Editorial Team"
 category: "Architecture Analysis"
 primaryTechnology: "PrestaShop"
@@ -30,7 +30,7 @@ openGraph:
   description: "An evidence-based architecture analysis of the PrestaShop GitHub repo: modules, extension points, deploy paths, scaling boundaries, and limits of public metadata."
   image: "/assets/2026/07/17/architecture-analysis-prestashop-26-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"PrestaShop architecture analysis and scale review\",\"description\":\"An evidence-based architecture analysis of the PrestaShop GitHub repo: modules, extension points, deploy paths, scaling boundaries, and limits of public metadata.\",\"datePublished\":\"2026-07-17\",\"dateModified\":\"2026-07-17\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/prestashop-architecture-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/17/architecture-analysis-prestashop-26-cover.jpg\",\"keywords\":[\"PrestaShop\",\"Commerce\",\"Architecture Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"PrestaShop\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"PrestaShop architecture analysis and scale review\",\"description\":\"An evidence-based architecture analysis of the PrestaShop GitHub repo: modules, extension points, deploy paths, scaling boundaries, and limits of public metadata.\",\"datePublished\":\"2026-10-24\",\"dateModified\":\"2026-10-24\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/prestashop-architecture-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/17/architecture-analysis-prestashop-26-cover.jpg\",\"keywords\":[\"PrestaShop\",\"Commerce\",\"Architecture Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"PrestaShop\"}]}"
 ---
 ![PrestaShop architecture cover](/assets/2026/07/17/architecture-analysis-prestashop-26-cover.jpg)
 

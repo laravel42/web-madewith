@@ -3,8 +3,8 @@ title: "Django Repository Snapshot: 88,350 Stars and Active Development"
 description: "Examining Django's current development state in early 2026: 444 open issues, recent commits, and what the repository metrics mean for production teams."
 excerpt: "With 88,350 GitHub stars and commits pushed through August 2026, Django continues active development. This analysis examines the framework's current repository state, outstanding issues, and what engineering teams should monitor when planning upgrades."
 slug: "django-repository-snapshot-february-2026"
-date: "2026-02-04"
-updated: "2026-02-04"
+date: "2026-10-01"
+updated: "2026-10-01"
 author: "MWW Editorial Team"
 category: "Release News"
 primaryTechnology: "Django"
@@ -30,7 +30,7 @@ openGraph:
   description: "Examining Django's current development state in early 2026: 444 open issues, recent commits, and what the repository metrics mean for production teams."
   image: "/assets/2026/02/04/release-news-django-4-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Django Repository Snapshot: 88,350 Stars and Active Development\",\"description\":\"Examining Django's current development state in early 2026: 444 open issues, recent commits, and what the repository metrics mean for production teams.\",\"datePublished\":\"2026-02-04\",\"dateModified\":\"2026-02-04\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/django-repository-snapshot-february-2026\",\"image\":\"https://madewithwhat.net/assets/2026/02/04/release-news-django-4-cover.jpg\",\"keywords\":[\"Django\",\"Frameworks\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Django\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Django Repository Snapshot: 88,350 Stars and Active Development\",\"description\":\"Examining Django's current development state in early 2026: 444 open issues, recent commits, and what the repository metrics mean for production teams.\",\"datePublished\":\"2026-10-01\",\"dateModified\":\"2026-10-01\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/django-repository-snapshot-february-2026\",\"image\":\"https://madewithwhat.net/assets/2026/02/04/release-news-django-4-cover.jpg\",\"keywords\":[\"Django\",\"Frameworks\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Django\"}]}"
 ---
 ![Django framework repository overview showing active development metrics](//assets/2026/02/04/release-news-django-4-cover.jpg)
 

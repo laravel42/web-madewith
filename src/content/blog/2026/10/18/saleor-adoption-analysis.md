@@ -3,8 +3,8 @@ title: "Saleor adoption analysis: signals and selection checklist"
 description: "An evidence-grounded assessment of Saleor's repository signals — activity, releases, issues, license, ecosystem indicators — and what teams should verify before adopting."
 excerpt: "A technical adoption analysis of Saleor (saleor/saleor) focused on repository signals, release cadence, issue load, license, ecosystem signals, selection risks and actionable evidence teams should collect."
 slug: "saleor-adoption-analysis"
-date: "2026-07-12"
-updated: "2026-07-12"
+date: "2026-10-18"
+updated: "2026-10-18"
 author: "MWW Editorial Team"
 category: "Adoption Analysis"
 primaryTechnology: "Saleor"
@@ -30,7 +30,7 @@ openGraph:
   description: "An evidence-grounded assessment of Saleor's repository signals — activity, releases, issues, license, ecosystem indicators — and what teams should verify before adopting."
   image: "/assets/2026/07/12/adoption-analysis-saleor-18-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Saleor adoption analysis: signals and selection checklist\",\"description\":\"An evidence-grounded assessment of Saleor's repository signals — activity, releases, issues, license, ecosystem indicators — and what teams should verify before adopting.\",\"datePublished\":\"2026-07-12\",\"dateModified\":\"2026-07-12\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/saleor-adoption-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/12/adoption-analysis-saleor-18-cover.jpg\",\"keywords\":[\"Saleor\",\"Commerce\",\"Adoption Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Saleor\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Saleor adoption analysis: signals and selection checklist\",\"description\":\"An evidence-grounded assessment of Saleor's repository signals — activity, releases, issues, license, ecosystem indicators — and what teams should verify before adopting.\",\"datePublished\":\"2026-10-18\",\"dateModified\":\"2026-10-18\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/saleor-adoption-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/12/adoption-analysis-saleor-18-cover.jpg\",\"keywords\":[\"Saleor\",\"Commerce\",\"Adoption Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Saleor\"}]}"
 ---
 Executive summary
 
@@ -334,7 +334,7 @@ Limitations
   "description": "An evidence-grounded assessment of Saleor's repository signals — activity, releases, issues, license, ecosystem signals — and what teams should verify before adopting.",
   "author": {"@type": "Organization", "name": "MadeWithWhat"},
   "publisher": {"@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net"},
-  "datePublished": "2026-07-12",
+  "datePublished": "2026-10-18",
   "dateModified": "2026-07-13T01:46:59Z",
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://madewithwhat.net/article/saleor-adoption-analysis"}
 }

@@ -3,8 +3,8 @@ title: "Bagisto + SuiteCRM: An eCommerce + CRM Stack Guide"
 description: "How to combine Bagisto (Laravel) and SuiteCRM into a coherent eCommerce+CRM stack: architecture, data flow, security, observability, deployment and a staged rollout plan."
 excerpt: "Technical guidance for integrating Bagisto (Laravel-based eCommerce) with SuiteCRM to form a production-ready commerce + CRM stack, including architecture, data flow, deployment topology, observability, security boundaries, and a staged implementation plan."
 slug: "bagisto-suitecrm-stack-guide"
-date: "2026-07-18"
-updated: "2026-07-18"
+date: "2026-10-24"
+updated: "2026-10-24"
 author: "MWW Editorial Team"
 category: "Stack Guide"
 primaryTechnology: "Bagisto"
@@ -31,7 +31,7 @@ openGraph:
   description: "How to combine Bagisto (Laravel) and SuiteCRM into a coherent eCommerce+CRM stack: architecture, data flow, security, observability, deployment and a staged rollout plan."
   image: "/assets/2026/07/18/stack-guide-bagisto-suitecrm-35-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Bagisto + SuiteCRM: An eCommerce + CRM Stack Guide\",\"description\":\"How to combine Bagisto (Laravel) and SuiteCRM into a coherent eCommerce+CRM stack: architecture, data flow, security, observability, deployment and a staged rollout plan.\",\"datePublished\":\"2026-07-18\",\"dateModified\":\"2026-07-18\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/bagisto-suitecrm-stack-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/18/stack-guide-bagisto-suitecrm-35-cover.jpg\",\"keywords\":[\"Bagisto\",\"Commerce\",\"Stack Guide\",\"SuiteCRM\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Bagisto\"},{\"@type\":\"Thing\",\"name\":\"SuiteCRM\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Bagisto + SuiteCRM: An eCommerce + CRM Stack Guide\",\"description\":\"How to combine Bagisto (Laravel) and SuiteCRM into a coherent eCommerce+CRM stack: architecture, data flow, security, observability, deployment and a staged rollout plan.\",\"datePublished\":\"2026-10-24\",\"dateModified\":\"2026-10-24\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/bagisto-suitecrm-stack-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/18/stack-guide-bagisto-suitecrm-35-cover.jpg\",\"keywords\":[\"Bagisto\",\"Commerce\",\"Stack Guide\",\"SuiteCRM\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Bagisto\"},{\"@type\":\"Thing\",\"name\":\"SuiteCRM\"}]}"
 ---
 # Bagisto + SuiteCRM: an implementation and integration stack guide
 

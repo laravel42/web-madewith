@@ -3,8 +3,8 @@ title: "OpenCart guidance for Clauster GHSA auth advisory"
 description: "Guidance for OpenCart maintainers about the Clauster GHSA: checks, mitigations, and incident-response steps. OpenCart is not named in the advisory. Data retrieved 2026-07-13."
 excerpt: "A GitHub security advisory (GHSA-h4g2-xfmw-q2c9) describes an auth misconfiguration in the Python 'clauster' package. This briefing explains facts, whether OpenCart is affected, dependency-chain relevance, verification steps, and actions for maintainers."
 slug: "opencart-clauster-advisory-guidance"
-date: "2026-07-24"
-updated: "2026-07-24"
+date: "2026-11-11"
+updated: "2026-11-11"
 author: "MWW Editorial Team"
 category: "Security Alert"
 primaryTechnology: "OpenCart"
@@ -29,7 +29,7 @@ openGraph:
   description: "Guidance for OpenCart maintainers about the Clauster GHSA: checks, mitigations, and incident-response steps. OpenCart is not named in the advisory. Data retrieved 2026-07-13."
   image: "/assets/2026/07/24/security-alert-opencart-44-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"OpenCart guidance for Clauster GHSA auth advisory\",\"description\":\"Guidance for OpenCart maintainers about the Clauster GHSA: checks, mitigations, and incident-response steps. OpenCart is not named in the advisory. Data retrieved 2026-07-13.\",\"datePublished\":\"2026-07-24\",\"dateModified\":\"2026-07-24\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/opencart-clauster-advisory-guidance\",\"image\":\"https://madewithwhat.net/assets/2026/07/24/security-alert-opencart-44-cover.jpg\",\"keywords\":[\"OpenCart\",\"Commerce\",\"Security Alert\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"OpenCart\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"OpenCart guidance for Clauster GHSA auth advisory\",\"description\":\"Guidance for OpenCart maintainers about the Clauster GHSA: checks, mitigations, and incident-response steps. OpenCart is not named in the advisory. Data retrieved 2026-07-13.\",\"datePublished\":\"2026-11-11\",\"dateModified\":\"2026-11-11\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/opencart-clauster-advisory-guidance\",\"image\":\"https://madewithwhat.net/assets/2026/07/24/security-alert-opencart-44-cover.jpg\",\"keywords\":[\"OpenCart\",\"Commerce\",\"Security Alert\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"OpenCart\"}]}"
 ---
 ![OpenCart security cover image](/assets/2026/07/24/security-alert-opencart-44-cover.jpg)
 

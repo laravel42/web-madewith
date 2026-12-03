@@ -3,8 +3,8 @@ title: "ERPNext Performance Checklist & Engineering Guide"
 description: "Practical ERPNext performance checklist: measurement design, representative workloads, profiling, caching, I/O, concurrency, CI regression checks, and benchmarking pitfalls."
 excerpt: "A hands-on performance engineering checklist for ERPNext deployments covering measurement design, representative workloads, profiling guidance, cache and I/O strategies, concurrency boundaries, CI regression checks, and common misleading benchmark patterns."
 slug: "erpnext-performance-checklist"
-date: "2026-07-04"
-updated: "2026-07-04"
+date: "2026-10-10"
+updated: "2026-10-10"
 author: "MWW Editorial Team"
 category: "Performance Checklist"
 primaryTechnology: "ERPNext"
@@ -30,7 +30,7 @@ openGraph:
   description: "Practical ERPNext performance checklist: measurement design, representative workloads, profiling, caching, I/O, concurrency, CI regression checks, and benchmarking pitfalls."
   image: "/assets/2026/07/04/performance-checklist-erpnext-10-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"ERPNext Performance Checklist & Engineering Guide\",\"description\":\"Practical ERPNext performance checklist: measurement design, representative workloads, profiling, caching, I/O, concurrency, CI regression checks, and benchmarking pitfalls.\",\"datePublished\":\"2026-07-04\",\"dateModified\":\"2026-07-04\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/erpnext-performance-checklist\",\"image\":\"https://madewithwhat.net/assets/2026/07/04/performance-checklist-erpnext-10-cover.jpg\",\"keywords\":[\"ERPNext\",\"CRM / ERP\",\"Performance Checklist\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"ERPNext\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"ERPNext Performance Checklist & Engineering Guide\",\"description\":\"Practical ERPNext performance checklist: measurement design, representative workloads, profiling, caching, I/O, concurrency, CI regression checks, and benchmarking pitfalls.\",\"datePublished\":\"2026-10-10\",\"dateModified\":\"2026-10-10\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/erpnext-performance-checklist\",\"image\":\"https://madewithwhat.net/assets/2026/07/04/performance-checklist-erpnext-10-cover.jpg\",\"keywords\":[\"ERPNext\",\"CRM / ERP\",\"Performance Checklist\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"ERPNext\"}]}"
 ---
 ![ERPNext performance cover image](/assets/2026/07/04/performance-checklist-erpnext-10-cover.jpg)
 
@@ -315,7 +315,7 @@ Article schema (JSON-LD)
   "description": "Practical ERPNext performance checklist: measurement design, representative workloads, profiling, caching, I/O, concurrency, CI regression checks, and benchmark pitfalls.",
   "author": {"@type": "Organization", "name": "MadeWithWhat"},
   "publisher": {"@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net"},
-  "datePublished": "2026-07-04",
+  "datePublished": "2026-10-10",
   "dateModified": "2026-07-13",
   "mainEntityOfPage": "https://madewithwhat.net/erpnext-performance-checklist"
 }

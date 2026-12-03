@@ -3,8 +3,8 @@ title: "Migrating Haystack to vLLM: decision & execution guide"
 description: "A practical migration decision and execution guide for adopting vLLM as the model-serving backend for Haystack pipelines. Planning, risks, tests, and rollback gates."
 excerpt: "Step-by-step migration guidance to adopt vLLM as the inference/serving backend for Haystack orchestration. Includes suitability, inventory, phased plan, tests, data/API considerations, and rollback gates."
 slug: "haystack-to-vllm-migration-guide"
-date: "2026-07-15"
-updated: "2026-07-15"
+date: "2026-10-20"
+updated: "2026-10-20"
 author: "MWW Editorial Team"
 category: "Migration Guide"
 primaryTechnology: "Haystack"
@@ -32,7 +32,7 @@ openGraph:
   description: "A practical migration decision and execution guide for adopting vLLM as the model-serving backend for Haystack pipelines. Planning, risks, tests, and rollback gates."
   image: "/assets/2026/07/15/migration-guide-haystack-vllm-29-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Migrating Haystack to vLLM: decision & execution guide\",\"description\":\"A practical migration decision and execution guide for adopting vLLM as the model-serving backend for Haystack pipelines. Planning, risks, tests, and rollback gates.\",\"datePublished\":\"2026-07-15\",\"dateModified\":\"2026-07-15\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/haystack-to-vllm-migration-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/15/migration-guide-haystack-vllm-29-cover.jpg\",\"keywords\":[\"Haystack\",\"AI / LLM\",\"Migration Guide\",\"vLLM\",\"Open Source\",\"GitHub\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Haystack\"},{\"@type\":\"Thing\",\"name\":\"vLLM\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Migrating Haystack to vLLM: decision & execution guide\",\"description\":\"A practical migration decision and execution guide for adopting vLLM as the model-serving backend for Haystack pipelines. Planning, risks, tests, and rollback gates.\",\"datePublished\":\"2026-10-20\",\"dateModified\":\"2026-10-20\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/haystack-to-vllm-migration-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/15/migration-guide-haystack-vllm-29-cover.jpg\",\"keywords\":[\"Haystack\",\"AI / LLM\",\"Migration Guide\",\"vLLM\",\"Open Source\",\"GitHub\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Haystack\"},{\"@type\":\"Thing\",\"name\":\"vLLM\"}]}"
 ---
 ![Migration cover showing Haystack and vLLM logos](/assets/2026/07/15/migration-guide-haystack-vllm-29-cover.jpg)
 

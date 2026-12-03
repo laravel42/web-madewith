@@ -3,8 +3,8 @@ title: "Gin vs NestJS: Choosing the Right Backend (Go vs Node/TS)"
 description: "Compare Gin (Go) and NestJS (Node/TypeScript) for real projects: decision matrix, trade-offs, migration notes, and recommendations for four project profiles."
 excerpt: "A practical, evidence-grounded comparison of Gin (Go) and NestJS (Node/TypeScript) with decision matrices, migration considerations, and concrete recommendations for four project types."
 slug: "gin-vs-nestjs"
-date: "2026-07-23"
-updated: "2026-07-23"
+date: "2026-11-08"
+updated: "2026-11-08"
 author: "MWW Editorial Team"
 category: "Comparison"
 primaryTechnology: "Gin"
@@ -33,7 +33,7 @@ openGraph:
   description: "Compare Gin (Go) and NestJS (Node/TypeScript) for real projects: decision matrix, trade-offs, migration notes, and recommendations for four project profiles."
   image: "/assets/2026/07/23/comparison-gin-nestjs-41-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Gin vs NestJS: Choosing the Right Backend (Go vs Node/TS)\",\"description\":\"Compare Gin (Go) and NestJS (Node/TypeScript) for real projects: decision matrix, trade-offs, migration notes, and recommendations for four project profiles.\",\"datePublished\":\"2026-07-23\",\"dateModified\":\"2026-07-23\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/gin-vs-nestjs\",\"image\":\"https://madewithwhat.net/assets/2026/07/23/comparison-gin-nestjs-41-cover.jpg\",\"keywords\":[\"Gin\",\"Backend\",\"Comparison\",\"NestJS\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Gin\"},{\"@type\":\"Thing\",\"name\":\"NestJS\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Gin vs NestJS: Choosing the Right Backend (Go vs Node/TS)\",\"description\":\"Compare Gin (Go) and NestJS (Node/TypeScript) for real projects: decision matrix, trade-offs, migration notes, and recommendations for four project profiles.\",\"datePublished\":\"2026-11-08\",\"dateModified\":\"2026-11-08\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/gin-vs-nestjs\",\"image\":\"https://madewithwhat.net/assets/2026/07/23/comparison-gin-nestjs-41-cover.jpg\",\"keywords\":[\"Gin\",\"Backend\",\"Comparison\",\"NestJS\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Gin\"},{\"@type\":\"Thing\",\"name\":\"NestJS\"}]}"
 ---
 ![Cover image comparing Gin and NestJS](/assets/2026/07/23/comparison-gin-nestjs-41-cover.jpg)
 
@@ -315,7 +315,7 @@ flowchart TD
   "headline": "Gin vs NestJS: Choosing the Right Backend (Go vs Node/TS)",
   "description": "Compare Gin (Go) and NestJS (Node/TypeScript) for real projects: decision matrix, trade-offs, migration notes, and recommendations.",
   "author": {"@type": "Organization", "name": "MadeWithWhat"},
-  "datePublished": "2026-07-23",
+  "datePublished": "2026-11-08",
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://madewithwhat.net/gin-vs-nestjs"}
 }
 ```
