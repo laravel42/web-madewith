@@ -9,6 +9,8 @@ export interface CategoryDef {
   keywords: string[];
   /** Catch-all ("Other"): listed on the browse screen, never offered as a filter chip or submit choice. */
   hidden?: boolean;
+  /** Plural noun for page titles: "admin dashboards", "self-hostable apps". */
+  noun: string;
 }
 
 export const CATEGORY_DEFS = raw.categories as CategoryDef[];

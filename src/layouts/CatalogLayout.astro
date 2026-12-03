@@ -20,12 +20,14 @@ interface Props {
   noindex?: boolean;
   /** Absolute OG image URL; defaults to the domain's generated card. */
   ogImage?: string;
+  /** Canonical path when this page duplicates another (a repo listed in several galleries). */
+  canonicalPath?: string;
 }
 
-const { theme, title, description, active = "", noindex = false, ogImage } = Astro.props;
+const { theme, title, description, active = "", noindex = false, ogImage, canonicalPath } = Astro.props;
 const seoTitle = title ?? theme.seoTitle;
 const seoDescription = description ?? theme.seoDescription;
-const canonical = canonicalUrl(theme, Astro.url.pathname, Astro.site!.href);
+const canonical = canonicalUrl(theme, canonicalPath ?? Astro.url.pathname, Astro.site!.href);
 const base = `/${theme.slug}`;
 const ogImageUrl = ogImage ?? new URL(`${base}/og.png`, Astro.site!.href).href;
 // Wrapper class + tokens live in lib/theme-tokens.ts — the author page applies

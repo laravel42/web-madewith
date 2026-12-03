@@ -1,5 +1,9 @@
 ---
 import type { Theme } from "../config/domains";
+import { categoryHref } from "../lib/category-pages";
+import { canonicalProjectPath, otherListings } from "../lib/project-canonical";
+import BadgeSnippet from "./BadgeSnippet.astro";
+import { renderArticle } from "../lib/markdown";
 import type { Project } from "../lib/catalog";
 import { readableOn, readableOnDark, readableOnLight, readableOnSurfaceDark, tint } from "../config/accessible-color";
 import { formatStars, timeAgo } from "../lib/catalog";
@@ -18,7 +22,13 @@ const displayName = projectDisplayName(project);
 const displayDesc = projectDisplayLong(project, "long1");
 const displayLong1 = projectDisplayLong(project, "long1");
 // The discovery worker's Markdown README, when this project has one.
+const descriptionHtml = project.descriptionMd ? renderArticle(project.descriptionMd) : "";
+// The same repo in other galleries (a Nuxt app is also listed under Vue).
+const alsoIn = otherListings(project, theme.slug);
+// The badge always links to the canonical copy of this page.
+const canonicalPageUrl = new URL(canonicalProjectPath(project, theme.slug), Astro.site!).href;
 const relatedCards = related.map((p) => ({ project: p, name: projectDisplayName(p) }));
+const categoryLink = categoryHref(theme.slug, project.category);
 // Owners with projects in more than one gallery get a network-wide page; the
 // in-gallery `?author=` filter can only ever show this gallery's share of them.
 const authorLink = hasAuthorPage(project.author)
@@ -98,7 +108,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
     </a>
     <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:30px; flex-wrap:wrap;">
       <div style="flex:1; min-width:300px;">
-        <span style={`font-size:11px; color:${muted};`}>[{project.category}]</span>
+        <a href={categoryLink} style={`font-size:11px; color:${muted}; text-decoration:none;`}>[{project.category}]</a>
         <h1 class="disp" style="font-size:40px; font-weight:700; letter-spacing:-0.02em; margin:10px 0 0; line-height:1.12; color:#f1f6f2;"><svg width="0.78em" height="0.78em" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="vertical-align:-0.04em; margin-right:.3em; flex:none;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>{displayName} <span style={`font-size:.55em; font-weight:400; color:${muted}; letter-spacing:0;`}>by <a href={authorLink} class="filter-link" style="color:inherit;">{project.author}</a></span></h1>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:10px;">
@@ -166,6 +176,19 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
       </div>
     </div>
 
+    {descriptionHtml && (
+      <section style="margin-top:44px;">
+        <h2 class="disp" style="font-size:21px; font-weight:600; color:#f1f6f2; margin:0 0 14px;"># about</h2>
+        <div class="project-readme is-terminal" set:html={descriptionHtml} />
+      </section>
+    )}
+    {alsoIn.length > 0 && (
+      <p style={`font-size:13px; color:${muted}; margin:28px 0 0;`}>
+        also listed in {alsoIn.map((g, i) => <>{i > 0 && " · "}<a href={g.href} class="filter-link" style="color:#c7d0ca;">{g.techName}</a></>)}
+      </p>
+    )}
+    <BadgeSnippet pageUrl={canonicalPageUrl} dark />
+
     <h2 class="disp" style="font-size:21px; font-weight:600; color:#f1f6f2; margin:44px 0 18px;">more {theme.techName} repos</h2>
     <div class="mw-grid3" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px;">
       {relatedCards.map(({ project: p }, i) => (
@@ -180,7 +203,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
     </a>
     <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:30px; flex-wrap:wrap;">
       <div style="flex:1; min-width:300px;">
-        <span style={`font-size:11px; font-weight:600; color:${pillInk}; background:${soft}; padding:3px 9px; border-radius:20px;`}>{project.category}</span>
+        <a href={categoryLink} style={`font-size:11px; font-weight:600; color:${pillInk}; background:${soft}; padding:3px 9px; border-radius:20px; text-decoration:none;`}>{project.category}</a>
         <h1 class="disp" style="font-size:42px; font-weight:800; letter-spacing:-0.03em; margin:14px 0 0; line-height:1.12;"><svg width="0.78em" height="0.78em" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="vertical-align:-0.04em; margin-right:.3em; flex:none;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>{displayName} <span style={`font-size:.5em; font-weight:500; color:${pageMuted}; letter-spacing:-0.01em;`}>by <a href={authorLink} class="filter-link" style="color:inherit;">{project.author}</a></span></h1>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:10px;">
@@ -250,6 +273,19 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
         )}
       </div>
     </div>
+
+    {descriptionHtml && (
+      <section style="margin-top:44px;">
+        <h2 class="disp" style="font-size:22px; font-weight:700; margin:0 0 14px;">About this project</h2>
+        <div class="project-readme" style={`--readme-body:${pageMuted};`} set:html={descriptionHtml} />
+      </section>
+    )}
+    {alsoIn.length > 0 && (
+      <p style={`font-size:14px; color:${pageMuted}; margin:28px 0 0;`}>
+        Also listed in {alsoIn.map((g, i) => <>{i > 0 && " · "}<a href={g.href} class="filter-link" style="font-weight:600;">{g.techName}</a></>)}
+      </p>
+    )}
+    <BadgeSnippet pageUrl={canonicalPageUrl} dark={darkShell} />
 
     <h2 class="disp" style="font-size:22px; font-weight:700; margin:44px 0 18px;">More {theme.techName} projects</h2>
     <div class="mw-grid3" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px;">

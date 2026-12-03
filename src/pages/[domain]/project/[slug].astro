@@ -4,6 +4,7 @@ import { DOMAINS, type Theme } from "../../../config/domains";
 import { getCatalog, relatedProjects, type Project } from "../../../lib/catalog";
 import { projectDisplayName, projectMetaDescription, projectPreviewExcerpt, projectTitleName } from "../../../lib/preview-text";
 import { canonicalUrl } from "../../../config/domain-settings";
+import { canonicalProjectPath } from "../../../lib/project-canonical";
 import CatalogLayout from "../../../layouts/CatalogLayout.astro";
 import ProjectDetail from "../../../components/ProjectDetail.astro";
 
@@ -26,7 +27,9 @@ const title = `${projectTitleName(project, data.projects)} — Made with ${theme
 const description = projectMetaDescription(project, theme.techName);
 
 const site = Astro.site!.href;
-const canonical = canonicalUrl(theme, Astro.url.pathname, site);
+// A repo listed in several galleries has one canonical page (see lib/repo-galleries.mjs).
+const canonicalPath = canonicalProjectPath(project, theme.slug);
+const canonical = canonicalUrl(theme, canonicalPath, site);
 const galleryUrl = canonicalUrl(theme, `/${theme.slug}/`, site);
 const jsonLd = {
   "@context": "https://schema.org",
@@ -54,7 +57,7 @@ const jsonLd = {
   ],
 };
 ---
-<CatalogLayout theme={theme} active="" title={title} description={description}>
+<CatalogLayout theme={theme} active="" title={title} description={description} canonicalPath={canonicalPath}>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={safeJsonForScript(jsonLd)} />
   </Fragment>

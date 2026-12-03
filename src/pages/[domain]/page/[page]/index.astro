@@ -1,0 +1,39 @@
+---
+import { DOMAINS, getResolvedTheme } from "../../../../config/domains";
+import { getCatalog, rankedProjects } from "../../../../lib/catalog";
+import { GALLERY_PAGE_SIZE, galleryPageCount } from "../../../../lib/gallery-pages";
+import CatalogLayout from "../../../../layouts/CatalogLayout.astro";
+import ProjectGrid from "../../../../components/ProjectGrid.astro";
+
+// /<tech>/page/N/ — static, crawlable slices of a gallery (page 1 is the gallery itself).
+export function getStaticPaths() {
+  return DOMAINS.flatMap((theme) => {
+    const pages = galleryPageCount(getCatalog(theme.slug).projects.length);
+    return Array.from({ length: Math.max(0, pages - 1) }, (_, i) => ({
+      params: { domain: theme.slug, page: String(i + 2) },
+      props: { themeSlug: theme.slug, page: i + 2, pages },
+    }));
+  });
+}
+
+const { themeSlug, page, pages } = Astro.props as { themeSlug: string; page: number; pages: number };
+const theme = getResolvedTheme(themeSlug);
+const all = rankedProjects(getCatalog(theme.slug));
+const start = (page - 1) * GALLERY_PAGE_SIZE;
+const slice = all.slice(start, start + GALLERY_PAGE_SIZE);
+const title = `${theme.seoTitle} — page ${page} of ${pages}`;
+const description = `Open-source projects built with ${theme.techName}, ranked by GitHub stars: #${start + 1}–${start + slice.length} of ${all.length.toLocaleString("en-US")}.`;
+const muted = theme.darkShell ? "#9aa69e" : "#5c665f";
+const terminal = theme.variant === "terminal";
+---
+<CatalogLayout theme={theme} active="" title={title} description={description}>
+  <div class="shell-pad-x" style="max-width:1200px; margin:0 auto; padding:44px 32px 0;">
+    <nav aria-label="Breadcrumb" style={`font-size:13px; color:${muted}; margin-bottom:14px;`}>
+      <a href={`/${theme.slug}/`} style="color:inherit; text-decoration:none;">{terminal ? "~" : "Home"}</a>&nbsp;/&nbsp;Page {page}
+    </nav>
+    <h1 class="disp" style={`font-size:clamp(26px, 4vw, 36px); font-weight:800; letter-spacing:-0.02em; margin:0;${terminal ? " color:#f1f6f2;" : ""}`}>
+      Made with {theme.techName}: projects {start + 1}–{start + slice.length}
+    </h1>
+  </div>
+  <ProjectGrid theme={theme} projects={slice} total={slice.length} rankOffset={start} staticPager={{ current: page, count: pages }} interactive={false} />
+</CatalogLayout>

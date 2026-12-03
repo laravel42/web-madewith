@@ -1,6 +1,33 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+import fs from "node:fs";
+import { multiGalleryRepos } from "./src/lib/repo-galleries.mjs";
+
+// Sitemap data straight from the published catalogs: lastmod per page, and the
+// non-canonical copies of repos listed in several galleries (their pages point
+// a canonical link at the primary gallery, so they stay out of the sitemap).
+const galleries = JSON.parse(fs.readFileSync(new URL("./src/config/domain-catalog.json", import.meta.url), "utf8"))
+  .map((d) => {
+    const file = new URL(`./src/data/${d.slug}.json`, import.meta.url);
+    if (!fs.existsSync(file)) return null;
+    const data = JSON.parse(fs.readFileSync(file, "utf8"));
+    return { slug: d.slug, techName: d.techName, scrapedAt: data.scrapedAt, projects: data.projects ?? [] };
+  })
+  .filter(Boolean);
+const multi = multiGalleryRepos(galleries);
+const galleryLastmod = new Map(galleries.map((g) => [g.slug, g.scrapedAt]));
+const projectLastmod = new Map();
+const duplicatePaths = new Set();
+for (const g of galleries) {
+  for (const p of g.projects) {
+    const path = `/${g.slug}/project/${p.slug}/`;
+    projectLastmod.set(path, p.pushedAt || p.addedAt || g.scrapedAt);
+    const entry = multi.get((p.fullName || "").toLowerCase());
+    if (entry && entry.primary !== g.slug) duplicatePaths.add(path);
+  }
+}
+const validDate = (v) => (v && !Number.isNaN(Date.parse(v)) ? new Date(v).toISOString() : undefined);
 
 // The catalog is a network of per-technology showcase galleries, all served from
 // madewithwhat.net under /<slug>/ from this one build.
@@ -20,9 +47,19 @@ export default defineConfig({
       // Keep the index clean: no admin UI, no thin utility pages (newsletter /
       // submit / llm), and no generated OG image endpoints.
       filter: (page) =>
-        !/\/admin(\/|$)/.test(page) &&
+        !/^\/admin(\/|$)/.test(new URL(page).pathname) &&
         !/\/(newsletter|submit|llm)\/?$/.test(page) &&
-        !/\/og\.png$/.test(page),
+        !/\/og\.png$/.test(page) &&
+        !/^\/[^/]+\/cards\/$/.test(new URL(page).pathname) &&
+        !duplicatePaths.has(new URL(page).pathname),
+      serialize(item) {
+        const path = new URL(item.url).pathname;
+        const gallery = path.split("/")[1];
+        const lastmod = projectLastmod.get(path) ?? (galleryLastmod.has(gallery) ? galleryLastmod.get(gallery) : undefined);
+        const iso = validDate(lastmod);
+        if (iso) item.lastmod = iso;
+        return item;
+      },
     }),
   ],
   trailingSlash: "always",
