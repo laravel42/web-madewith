@@ -150,16 +150,16 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
           <HealthBox theme={theme} health={health} name={displayName} stars={project.stars} accent={accentText} dark />
         </div>
         <BadgeSnippet pageUrl={canonicalPageUrl} accent={accentText} radius="10px" dark />
+      </div>
+      <div>
         {project.stack.length > 0 && (
-          <div style="margin-top:34px;">
-            <h2 class="disp" style="font-size:22px; font-weight:600; color:#f1f6f2; margin:0 0 14px;"># tags</h2>
+          <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:15px; margin-bottom:16px;">
+            <h3 style={`font-size:12px; font-weight:400; color:${muted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 12px;`}>tags</h3>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               {project.stack.map((s) => <a href={`${base}/?tag=${encodeURIComponent(s)}`} class="tag-link" style={`font-size:11px; font-weight:600; color:${tagInk}; background:${tagBg}; border:1px solid color-mix(in srgb, ${accentText} 42%, #0c0f0e); padding:4px 10px; border-radius:999px;`}>{s}</a>)}
             </div>
           </div>
         )}
-      </div>
-      <div>
         <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:15px;">
           <h3 style={`font-size:12px; font-weight:400; color:${muted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 16px;`}>languages</h3>
           <div style="display:flex; height:8px; border-radius:6px; overflow:hidden; margin-bottom:16px; background:#0e120f;">
@@ -261,16 +261,16 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
           <HealthBox theme={theme} health={health} name={displayName} stars={project.stars} accent={readableOnLight(chipColor)} />
         </div>
         <BadgeSnippet pageUrl={canonicalPageUrl} accent={readableOnLight(chipColor)} radius={radius} />
+      </div>
+      <div>
         {project.stack.length > 0 && (
-          <div style="margin-top:34px;">
-            <h2 class="disp" style="font-size:22px; font-weight:700; margin:0 0 14px;">Tags</h2>
+          <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:16px; margin-bottom:16px;`}>
+            <h3 style={`font-size:13px; font-weight:700; color:${cardMuted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 12px;`}>Tags</h3>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               {project.stack.map((s) => <a href={`${base}/?tag=${encodeURIComponent(s)}`} class="tag-link" style={`font-size:12px; font-weight:600; color:${chipInk}; background:${chipBg}; border:1px solid color-mix(in srgb, ${chipColor} 30%, #fff); padding:4px 10px; border-radius:999px;`}>{s}</a>)}
             </div>
           </div>
         )}
-      </div>
-      <div>
         <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:16px;`}>
           <h3 style={`font-size:13px; font-weight:700; color:${cardMuted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 16px;`}>Languages</h3>
           <div style="display:flex; height:8px; border-radius:6px; overflow:hidden; margin-bottom:16px;">
