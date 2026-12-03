@@ -1,4 +1,4 @@
-import { CATEGORY_META, CATEGORY_ORDER } from "../config/categories";
+import { CATEGORY_META, CATEGORY_ORDER, PICKABLE_CATEGORIES } from "../config/categories";
 import { similarProjects as rankBySimilarity } from "./similarity";
 
 export interface Lang { name: string; pct: number; }
@@ -45,6 +45,12 @@ export interface Project {
   contributors?: number;
   /** GitHub "Used by" (dependents). No API exposes it; not collected yet. */
   usedBy?: number;
+  /**
+   * Registry packages confirmed to belong to this repo (e.g. the npm package
+   * whose `repository` points here). Not collected yet; until it is, the
+   * install widget shows only commands that can't name the wrong package.
+   */
+  packages?: { ecosystem: string; name: string }[];
 }
 
 export interface CatalogData {
@@ -60,12 +66,44 @@ const files = import.meta.glob<CatalogData>("../data/*.json", { eager: true, imp
 const BY_SLUG: Record<string, CatalogData> = {};
 for (const path in files) {
   const data = files[path];
+  // src/data also holds non-catalog JSON (e.g. video-descriptions.json).
+  if (!data?.slug || !Array.isArray(data.projects)) continue;
+  uniqueSlugs(data.projects);
   BY_SLUG[data.slug] = data;
+}
+
+function slugPart(value: string | undefined | null): string {
+  return (value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
+/**
+ * Give every project in a gallery a distinct URL slug, in place. Slugs come from
+ * the bare repo name, so `angular/components` and `TwicPics/components` both
+ * want `components` and only one page used to be built. The most-starred repo
+ * keeps the short slug; later ones become `repo-owner` (then `repo-owner-2`),
+ * the scheme the live site already serves (e.g. /vue/project/vue-video-wunci/).
+ * Mirrors `unique_slugs` in workers/projects/madewith_scraper/normalize.py.
+ */
+function uniqueSlugs(projects: Project[]): void {
+  const order = projects
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => b.p.stars - a.p.stars || a.i - b.i);
+  const taken = new Set<string>();
+  for (const { p } of order) {
+    let slug = p.slug;
+    if (taken.has(slug)) {
+      slug = [slug, slugPart(p.author)].filter(Boolean).join("-");
+      const base = slug;
+      for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
+      p.slug = slug;
+    }
+    taken.add(slug);
+  }
 }
 
 export function getCatalog(slug: string): CatalogData {
   const data = BY_SLUG[slug];
-  if (!data) throw new Error(`No scraped data for "${slug}". Run: npm run scrape`);
+  if (!data) throw new Error(`No scraped data for "${slug}". Run: bun run add:projects`);
   return data;
 }
 
@@ -135,7 +173,9 @@ export interface CategoryFilter {
 
 /** Top category pills for the hero filter row on a domain gallery. */
 export function topCategoryFilters(data: CatalogData, limit = 5, visibleCategories?: string[] | null): CategoryFilter[] {
-  const cards = categoryCards(data).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+  const cards = categoryCards(data)
+    .filter((c) => PICKABLE_CATEGORIES.includes(c.label))
+    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
   if (visibleCategories && visibleCategories.length > 0) {
     const order = new Map(visibleCategories.map((l, i) => [l, i]));
     return cards

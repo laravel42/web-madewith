@@ -18,19 +18,19 @@ const isEditorial = theme.editorial && isNext;
 const links = isTerminal
   ? [
       { href: `${base}/`, label: "--projects", key: "", icon: "projects" as const },
-      { href: `${base}/categories`, label: "--categories", key: "categories", icon: "categories" as const },
+      { href: `${base}/categories/`, label: "--categories", key: "categories", icon: "categories" as const },
     ]
   : isNext || isBannerHeader
     ? [
         { href: `${base}/`, label: "Gallery", key: "", icon: "gallery" as const },
-        { href: `${base}/categories`, label: "Categories", key: "categories", icon: "categories" as const },
+        { href: `${base}/categories/`, label: "Categories", key: "categories", icon: "categories" as const },
       ]
     : [
         { href: `${base}/`, label: "Projects", key: "", icon: "projects" as const },
-        { href: `${base}/categories`, label: "Categories", key: "categories", icon: "categories" as const },
+        { href: `${base}/categories/`, label: "Categories", key: "categories", icon: "categories" as const },
       ];
 
-const submitHref = `${base}/submit`;
+const submitHref = `${base}/submit/`;
 const submitLabel = isTerminal ? "+ submit" : isNext || isBannerHeader ? "Submit ↗" : "Submit a project";
 // Bright accents stay vivid on solid chips; darken for text on light headers.
 const brandTextAccent = isEditorial

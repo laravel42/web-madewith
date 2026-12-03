@@ -1,4 +1,5 @@
 ---
+import { safeJsonForScript } from "../../lib/json-script";
 /**
  * Network-wide author page — every catalogued repo by one GitHub owner, across
  * all galleries. The per-gallery `?author=` filter only searches its own
@@ -59,7 +60,7 @@ const jsonLd = {
 };
 ---
 <NetworkLayout title={seoTitle} description={seoDescription} image={author.avatar} ogType="profile">
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" slot="head" set:html={safeJsonForScript(jsonLd)} />
   <main>
     <div class="wrap">
       <div class="hero">

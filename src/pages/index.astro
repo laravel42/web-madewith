@@ -1,4 +1,5 @@
 ---
+import { safeJsonForScript } from "../lib/json-script";
 import { GROUP_META, getResolvedTheme, networkCardBlurb, networkMetaFor, NETWORK_DOMAINS, type DomainGroup } from "../config/domains";
 import { getCatalog } from "../lib/catalog";
 import { expandForMarquee, marqueeDuration } from "../lib/marquee-rows";
@@ -17,7 +18,6 @@ function siteCard(slug: string) {
   return {
     slug: d.slug,
     techName: d.techName,
-    domain: d.domain,
     href: `/${d.slug}/`,
     count: data.projects.length,
     blurb: networkCardBlurb(d),
@@ -115,7 +115,7 @@ const FONT_HREF =
     <meta name="twitter:description" content={seoDescription} />
     <meta name="twitter:image" content={ogCard} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={safeJsonForScript(jsonLd)} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -274,7 +274,6 @@ const FONT_HREF =
               <NetworkCard
                 href={s.href}
                 techName={s.techName}
-                domain={s.domain}
                 count={s.count}
                 blurb={s.blurb}
                 accent={s.accent}
@@ -298,7 +297,6 @@ const FONT_HREF =
                         <NetworkCard
                           href={s.href}
                           techName={s.techName}
-                          domain={s.domain}
                           count={s.count}
                           blurb={s.blurb}
                           accent={s.accent}
@@ -314,7 +312,6 @@ const FONT_HREF =
                         <NetworkCard
                           href={s.href}
                           techName={s.techName}
-                          domain={s.domain}
                           count={s.count}
                           blurb={s.blurb}
                           accent={s.accent}

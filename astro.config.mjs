@@ -25,6 +25,7 @@ export default defineConfig({
         !/\/og\.png$/.test(page),
     }),
   ],
+  trailingSlash: "always",
   build: { format: "directory" },
   devToolbar: { enabled: false },
   vite: {

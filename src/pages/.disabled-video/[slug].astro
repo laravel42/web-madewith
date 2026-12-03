@@ -1,4 +1,5 @@
 ---
+import { safeJsonForScript } from "../../lib/json-script";
 import NetworkLayout from "../../layouts/NetworkLayout.astro";
 import { allVideoCards, getVideoDetail, isoDuration } from "../../lib/video-view";
 import { getTranscript } from "../../lib/transcripts";
@@ -66,7 +67,7 @@ const jsonLd = {
 ---
 <NetworkLayout title={title} description={description} active="video" image={item.thumbnail} ogType="video.other">
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={safeJsonForScript(jsonLd)} />
   </Fragment>
 
   <main class="vd">

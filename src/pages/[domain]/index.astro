@@ -1,4 +1,5 @@
 ---
+import { safeJsonForScript } from "../../lib/json-script";
 import { DOMAINS, getResolvedTheme, type Theme } from "../../config/domains";
 import { getCatalog, rankedProjects, formatGalleryTotal, topCategoryFilters } from "../../lib/catalog";
 import { projectDisplayName } from "../../lib/preview-text";
@@ -56,7 +57,7 @@ const jsonLd = {
 ---
 <CatalogLayout theme={theme} active="">
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={safeJsonForScript(jsonLd)} />
   </Fragment>
   <Hero theme={theme} total={total} categories={categories} />
   <ProjectGrid theme={theme} projects={projects} />

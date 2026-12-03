@@ -33,7 +33,7 @@ export interface ProjectSubmitInput {
 
 export interface ProjectSubmitResult {
   ok: true;
-  id: number;
+  id: string;
   status: "pending";
 }
 
@@ -64,12 +64,12 @@ export async function submitProject(input: ProjectSubmitInput): Promise<ProjectS
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
   });
-  const data = (await res.json().catch(() => ({}))) as { error?: string; id?: number; status?: string };
+  const data = (await res.json().catch(() => ({}))) as { error?: string; id?: string; status?: string };
   if (!res.ok) throw new Error(data.error || `Submission failed (${res.status})`);
 
   return {
     ok: true,
-    id: typeof data.id === "number" ? data.id : 0,
+    id: typeof data.id === "string" ? data.id : "",
     status: "pending",
   };
 }
