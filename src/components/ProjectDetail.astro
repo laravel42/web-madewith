@@ -31,6 +31,8 @@ const descriptionHtml = project.descriptionMd ? renderArticle(project.descriptio
 const alsoIn = otherListings(project, theme.slug);
 // Computed facts (activity, rank, license, alternatives): no LLM, unique per page.
 const health = projectHealth(project, getCatalog(theme.slug), theme.slug);
+// A real SPDX id gets a link to the gallery filtered by it; "—" or empty does not.
+const hasLicense = !!project.license && !/^(—|-|NOASSERTION)$/.test(project.license.trim());
 // The badge always links to the canonical copy of this page.
 const canonicalPageUrl = new URL(canonicalProjectPath(project, theme.slug), Astro.site!).href;
 const relatedCards = related.map((p) => ({ project: p, name: projectDisplayName(p) }));
@@ -176,8 +178,13 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
             </div>
           ))}
           <div style={`border-top:1px solid #1c211e; margin-top:14px; padding-top:14px; display:flex; justify-content:space-between; font-size:12.5px;`}><span style={`color:${muted};`}>last commit</span><span style="color:#c7d0ca;">{timeAgo(project.pushedAt) || project.updated}</span></div>
-          <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-top:9px;"><span style={`color:${muted};`}>license</span><a href={`${base}/?license=${encodeURIComponent(project.license)}`} class="filter-link" style="color:#c7d0ca;">{project.license}</a></div>
-          <div style={`font-size:11.5px; color:${muted}; line-height:1.45; margin-top:5px;`}>{health.license.summary}</div>
+        </div>
+        <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:15px; margin-top:16px;">
+          <h3 style={`font-size:12px; font-weight:400; color:${muted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 10px;`}>license</h3>
+          {hasLicense
+            ? <a href={`${base}/?license=${encodeURIComponent(project.license)}`} class="filter-link" style={`font-size:14px; font-weight:600; color:${accentText};`}>{health.license.name}</a>
+            : <span style="font-size:14px; font-weight:600; color:#f1f6f2;">{health.license.name}</span>}
+          <p style="font-size:12.5px; color:#c7d0ca; line-height:1.5; margin:6px 0 0;">{health.license.summary}</p>
         </div>
         {versions.length > 0 && (
           <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:13px 15px; margin-top:16px;">
@@ -281,8 +288,13 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
             </div>
           ))}
           <div style="border-top:1px solid #f0f2f0; margin-top:14px; padding-top:14px; display:flex; justify-content:space-between; font-size:13.5px;"><span style={`color:${cardMuted};`}>Last updated</span><span style="font-weight:600;">{timeAgo(project.pushedAt) || project.updated}</span></div>
-          <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-top:9px;"><span style={`color:${cardMuted};`}>License</span><a href={`${base}/?license=${encodeURIComponent(project.license)}`} class="filter-link" style="font-weight:600; color:inherit;">{project.license}</a></div>
-          <div style={`font-size:12.5px; color:${cardMuted}; line-height:1.45; margin-top:5px;`}>{health.license.summary}</div>
+        </div>
+        <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:16px; margin-top:16px;`}>
+          <h3 style={`font-size:13px; font-weight:700; color:${cardMuted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 10px;`}>License</h3>
+          {hasLicense
+            ? <a href={`${base}/?license=${encodeURIComponent(project.license)}`} class="filter-link" style="font-size:15px; font-weight:700; color:inherit;">{health.license.name}</a>
+            : <span style="font-size:15px; font-weight:700;">{health.license.name}</span>}
+          <p style="font-size:13.5px; color:#3a443f; line-height:1.5; margin:6px 0 0;">{health.license.summary}</p>
         </div>
         {versions.length > 0 && (
           <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:13px 16px; margin-top:16px;`}>
