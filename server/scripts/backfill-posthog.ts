@@ -6,8 +6,8 @@
  *
  * Dry-run by default (prints what it would send). Pass --send to capture.
  * Run ONCE per environment, on the box holding that environment's DATABASE_URL:
- *   pnpm --dir server backfill:posthog          # dry run
- *   pnpm --dir server backfill:posthog --send   # actually send
+ *   bun run --cwd=server backfill:posthog          # dry run
+ *   bun run --cwd=server backfill:posthog --send   # actually send
  */
 import "../src/load-env";
 import { Pool } from "pg";

@@ -29,11 +29,11 @@ Prerequisites: AWS credentials in the shell (or `AWS_PROFILE`), and
 `cdk bootstrap` once per account/region if this account has never used CDK.
 
 ```bash
-pnpm install                    # installs infra/'s deps too (pnpm workspace)
-pnpm run infra:diff             # review the change set
-pnpm run infra:deploy           # creates the tables, both Lambdas, the HTTP API
-pnpm run infra:wire-cloudfront -- --dry-run   # preview the CloudFront change
-pnpm run infra:wire-cloudfront -- --apply     # add the /api/chat and /api/* behaviors
+bun install                    # installs infra/'s deps too (Bun workspace)
+bun run infra:diff             # review the change set
+bun run infra:deploy           # creates the tables, both Lambdas, the HTTP API
+bun run infra:wire-cloudfront -- --dry-run   # preview the CloudFront change
+bun run infra:wire-cloudfront -- --apply     # add the /api/chat and /api/* behaviors
 ```
 
 `infra:wire-cloudfront` reads the HTTP API and chat Function URL domains

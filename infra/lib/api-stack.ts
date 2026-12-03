@@ -31,10 +31,10 @@ export interface ApiStackProps extends StackProps {
   chatOriginSecret: string;
 }
 
-// Repo root also has a stray package-lock.json alongside pnpm-lock.yaml, which
-// confuses NodejsFunction's lockfile auto-detection — point it at the real one.
+// Point NodejsFunction at the repo-root Bun lockfile explicitly (the workspace
+// root, not infra/, is where auto-detection would otherwise have to search).
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const DEPS_LOCK_FILE_PATH = join(REPO_ROOT, "pnpm-lock.yaml");
+const DEPS_LOCK_FILE_PATH = join(REPO_ROOT, "bun.lock");
 
 export class ApiStack extends Stack {
   /** For wiring into CloudFront as a second origin (see infra/README.md). */

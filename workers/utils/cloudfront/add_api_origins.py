@@ -5,7 +5,7 @@ distribution as same-origin /api/* routes.
     workers/.venv/bin/python workers/utils/cloudfront/add_api_origins.py --dry-run
     workers/.venv/bin/python workers/utils/cloudfront/add_api_origins.py --apply
 
-Run this AFTER `pnpm --dir infra run deploy` — it reads the HTTP API and chat
+Run this AFTER `bun run --cwd=infra deploy` — it reads the HTTP API and chat
 Function URL domains from that stack's CloudFormation outputs, so the API
 must already exist.
 
@@ -64,7 +64,7 @@ def stack_outputs() -> dict[str, str]:
         capture_output=True, text=True, cwd=INFRA_DIR,
     )
     if result.returncode != 0:
-        print(f"ERROR: could not read MadeWithApiStack outputs — deploy it first (pnpm --dir infra run deploy)\n{result.stderr}",
+        print(f"ERROR: could not read MadeWithApiStack outputs — deploy it first (bun run --cwd=infra deploy)\n{result.stderr}",
               file=sys.stderr)
         sys.exit(1)
     stacks = json.loads(result.stdout)["Stacks"]

@@ -6,7 +6,7 @@
  * a per-tech brand accent (or a dark-theme grey) used as text on a surface it
  * was never measured against.
  *
- * Run after `pnpm build`:  node workers/utils/check-contrast.mjs
+ * Run after `bun run build`:  node workers/utils/check-contrast.mjs
  * Exits non-zero if any pair falls below its threshold.
  *
  * Scope, so the green tick is not read as more than it is: this only sees
