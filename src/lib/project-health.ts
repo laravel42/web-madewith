@@ -18,7 +18,8 @@ export interface ProjectHealth {
   growth: { delta: number; percent: number } | null;
   releases: { count: number; latest: { name: string; url: string } } | null;
   community: { forks?: number; issues?: number; watchers?: number } | null;
-  license: { name: string; summary: string; tone: ActivityTone };
+  /** `kind` is the one-word family shown on the badge: Permissive, Copyleft, … */
+  license: { name: string; kind: string; summary: string; tone: ActivityTone };
   alternatives: Project[];
   /** The projects ranked just above and below in the gallery (by stars). */
   neighbors: { above: Project | null; below: Project | null };
@@ -54,18 +55,18 @@ const PERMISSIVE = /^(MIT|MIT-0|Apache-2\.0|BSD-[0-4]-Clause(-Clear)?|ISC|0BSD|U
 function licenseOf(spdx: string | undefined): ProjectHealth["license"] {
   const id = (spdx || "").trim();
   if (!id || id === "—" || id === "-" || id === "NOASSERTION") {
-    return { name: "No license detected", summary: "Without a license the code is all rights reserved: check with the author before reusing it.", tone: "warn" };
+    return { name: "No license", kind: "All rights reserved", summary: "Without a license the code is all rights reserved: check with the author before reusing it.", tone: "warn" };
   }
-  if (PERMISSIVE.test(id)) return { name: id, summary: "Permissive: use, modify and ship it commercially, keeping the copyright notice.", tone: "good" };
-  if (/^AGPL/i.test(id)) return { name: id, summary: "Strong copyleft, also over a network: if you run a modified version as a service, you must publish your changes.", tone: "ok" };
+  if (PERMISSIVE.test(id)) return { name: id, kind: "Permissive", summary: "Permissive: use, modify and ship it commercially, keeping the copyright notice.", tone: "good" };
+  if (/^AGPL/i.test(id)) return { name: id, kind: "Network copyleft", summary: "Strong copyleft, also over a network: if you run a modified version as a service, you must publish your changes.", tone: "ok" };
   if (/^(L?GPL)/i.test(id)) {
     return /^LGPL/i.test(id)
-      ? { name: id, summary: "Weak copyleft: you can link it from closed-source code; changes to the library itself stay open.", tone: "ok" }
-      : { name: id, summary: "Copyleft: software you distribute with it must be released under the GPL too.", tone: "ok" };
+      ? { name: id, kind: "Weak copyleft", summary: "Weak copyleft: you can link it from closed-source code; changes to the library itself stay open.", tone: "ok" }
+      : { name: id, kind: "Copyleft", summary: "Copyleft: software you distribute with it must be released under the GPL too.", tone: "ok" };
   }
-  if (/^(MPL|EPL|EUPL)/i.test(id)) return { name: id, summary: "File-level copyleft: changed files stay open; the rest of your code can use any license.", tone: "ok" };
-  if (/^CC-BY/i.test(id)) return { name: id, summary: "Creative Commons: free to reuse with attribution, but not designed for software.", tone: "ok" };
-  return { name: id, summary: "Check the license terms on GitHub before reusing the code.", tone: "ok" };
+  if (/^(MPL|EPL|EUPL)/i.test(id)) return { name: id, kind: "File-level copyleft", summary: "File-level copyleft: changed files stay open; the rest of your code can use any license.", tone: "ok" };
+  if (/^CC-BY/i.test(id)) return { name: id, kind: "Attribution", summary: "Creative Commons: free to reuse with attribution, but not designed for software.", tone: "ok" };
+  return { name: id, kind: "Custom terms", summary: "Check the license terms on GitHub before reusing the code.", tone: "ok" };
 }
 
 interface GalleryIndex {

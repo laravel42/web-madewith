@@ -33,6 +33,17 @@ const alsoIn = otherListings(project, theme.slug);
 const health = projectHealth(project, getCatalog(theme.slug), theme.slug);
 // A real SPDX id gets a link to the gallery filtered by it; "—" or empty does not.
 const hasLicense = !!project.license && !/^(—|-|NOASSERTION)$/.test(project.license.trim());
+// License badge colours by family: green permissive, amber copyleft/other, red none.
+const LICENSE_TONES = {
+  light: { good: ["#166534", "#e8f6ec", "#bfe5cb"], ok: ["#92400e", "#fdf3e2", "#f4d9a8"], warn: ["#991b1b", "#fdecec", "#f5c2c2"] },
+  dark: { good: ["#4ade80", "rgba(74,222,128,.1)", "rgba(74,222,128,.35)"], ok: ["#fbbf24", "rgba(251,191,36,.1)", "rgba(251,191,36,.35)"], warn: ["#f87171", "rgba(248,113,113,.1)", "rgba(248,113,113,.35)"] },
+} as const;
+const licenseBadge = (dark: boolean) => {
+  const [ink, bg, line] = LICENSE_TONES[dark ? "dark" : "light"][health.license.tone];
+  return { ink, style: `display:inline-flex; align-items:center; font-size:13px; font-weight:700; color:${ink}; background:${bg}; border:1px solid ${line}; padding:3px 10px; border-radius:999px; text-decoration:none;` };
+};
+const badgeT = licenseBadge(true);
+const badgeL = licenseBadge(false);
 // The badge always links to the canonical copy of this page.
 const canonicalPageUrl = new URL(canonicalProjectPath(project, theme.slug), Astro.site!).href;
 const relatedCards = related.map((p) => ({ project: p, name: projectDisplayName(p) }));
@@ -189,10 +200,13 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
         </div>
         <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:15px; margin-top:16px;">
           <h3 style={`font-size:12px; font-weight:400; color:${muted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 10px;`}>license</h3>
-          {hasLicense
-            ? <a href={`${base}/?license=${encodeURIComponent(project.license)}`} class="filter-link" style={`font-size:14px; font-weight:600; color:${accentText};`}>{health.license.name}</a>
-            : <span style="font-size:14px; font-weight:600; color:#f1f6f2;">{health.license.name}</span>}
-          <p style="font-size:12.5px; color:#c7d0ca; line-height:1.5; margin:6px 0 0;">{health.license.summary}</p>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            {hasLicense
+              ? <a href={`${base}/?license=${encodeURIComponent(project.license)}`} style={badgeT.style}>{health.license.name}</a>
+              : <span style={badgeT.style}>{health.license.name}</span>}
+            <span style={`font-size:12px; font-weight:600; color:${badgeT.ink};`}>{health.license.kind}</span>
+          </div>
+          <p style="font-size:12.5px; color:#c7d0ca; line-height:1.5; margin:10px 0 0;">{health.license.summary}</p>
         </div>
       </div>
     </div>
@@ -299,10 +313,13 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
         </div>
         <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:16px; margin-top:16px;`}>
           <h3 style={`font-size:13px; font-weight:700; color:${cardMuted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 10px;`}>License</h3>
-          {hasLicense
-            ? <a href={`${base}/?license=${encodeURIComponent(project.license)}`} class="filter-link" style="font-size:15px; font-weight:700; color:inherit;">{health.license.name}</a>
-            : <span style="font-size:15px; font-weight:700;">{health.license.name}</span>}
-          <p style="font-size:13.5px; color:#3a443f; line-height:1.5; margin:6px 0 0;">{health.license.summary}</p>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            {hasLicense
+              ? <a href={`${base}/?license=${encodeURIComponent(project.license)}`} style={badgeL.style}>{health.license.name}</a>
+              : <span style={badgeL.style}>{health.license.name}</span>}
+            <span style={`font-size:13px; font-weight:600; color:${badgeL.ink};`}>{health.license.kind}</span>
+          </div>
+          <p style="font-size:13.5px; color:#3a443f; line-height:1.5; margin:10px 0 0;">{health.license.summary}</p>
         </div>
       </div>
     </div>
