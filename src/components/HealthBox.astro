@@ -67,11 +67,11 @@ const link = (p: { slug: string }) => `${base}/project/${p.slug}/`;
     {(neighbors.above || neighbors.below) && (
       <p>
         {neighbors.above && neighbors.below && <>
-          In the {theme.techName} ranking it sits between <a href={link(neighbors.above)}>{projectDisplayName(neighbors.above)}</a> <span class="hm-muted">(#{n(rank.position - 1)}, ★ {formatStars(neighbors.above.stars)})</span>{" "}
-          and <a href={link(neighbors.below)}>{projectDisplayName(neighbors.below)}</a> <span class="hm-muted">(#{n(rank.position + 1)}, ★ {formatStars(neighbors.below.stars)})</span>.
+          In the {theme.techName} ranking it sits between <a href={link(neighbors.above)}>{projectDisplayName(neighbors.above)}</a> <span class="hm-muted">(#{n(rank.position - 1)}, <span class="star" aria-hidden="true">★</span> {formatStars(neighbors.above.stars)})</span>{" "}
+          and <a href={link(neighbors.below)}>{projectDisplayName(neighbors.below)}</a> <span class="hm-muted">(#{n(rank.position + 1)}, <span class="star" aria-hidden="true">★</span> {formatStars(neighbors.below.stars)})</span>.
         </>}
         {!neighbors.above && neighbors.below && <>
-          It is the most-starred {theme.techName} project in the gallery, ahead of <a href={link(neighbors.below)}>{projectDisplayName(neighbors.below)}</a> <span class="hm-muted">(★ {formatStars(neighbors.below.stars)})</span>.
+          It is the most-starred {theme.techName} project in the gallery, ahead of <a href={link(neighbors.below)}>{projectDisplayName(neighbors.below)}</a> <span class="hm-muted">(<span class="star" aria-hidden="true">★</span> {formatStars(neighbors.below.stars)})</span>.
         </>}
         {neighbors.above && !neighbors.below && <>
           It comes right after <a href={link(neighbors.above)}>{projectDisplayName(neighbors.above)}</a> <span class="hm-muted">(#{n(rank.position - 1)})</span> in the {theme.techName} ranking.
@@ -102,6 +102,7 @@ const link = (p: { slug: string }) => `${base}/project/${p.slug}/`;
   .hm p + p { margin-top: 10px; }
   .hm strong { color: var(--hm-accent); font-weight: 700; font-variant-numeric: tabular-nums; }
   .hm-muted { color: var(--hm-muted); }
+  .hm .star { color: #e3a008; }
   .hm a { color: var(--hm-accent); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
   .hm a:hover { text-decoration-color: currentColor; }
   @media (max-width: 520px) { .hm-icon { display: none; } }

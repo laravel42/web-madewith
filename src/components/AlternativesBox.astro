@@ -44,7 +44,7 @@ const items = alternatives.map((p) => ({
         <li>
           <div class="alt-head">
             <a href={it.href}>{it.name}</a>
-            <span class="alt-stars">★ {it.stars}</span>
+            <span class="alt-stars"><span class="star" aria-hidden="true">★</span> {it.stars}</span>
           </div>
           <p>{it.desc}</p>
         </li>
@@ -70,6 +70,7 @@ const items = alternatives.map((p) => ({
   .alt-head a { font-size: 16px; font-weight: 700; color: var(--alt-hi); text-decoration: none; overflow-wrap: anywhere; }
   .alt-head a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .alt-stars { flex: 0 0 auto; font-size: 14px; color: var(--alt-muted); font-variant-numeric: tabular-nums; }
+  .alt .star { color: #e3a008; }
   .alt-list p { margin: 4px 0 0; font-size: 15px; line-height: 1.55; }
   .alt-all { display: inline-block; margin-top: 12px; font-size: 14.5px; font-weight: 600; color: var(--alt-muted); text-decoration: none; }
   .alt-all:hover { color: var(--alt-ink); text-decoration: underline; text-underline-offset: 3px; }
