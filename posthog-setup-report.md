@@ -43,11 +43,11 @@ We've built some insights and a dashboard for you to keep an eye on user behavio
 
 ## Verify before merging
 
-- [ ] Run a full production build (`pnpm build`) and fix any lint or type errors introduced by the generated code.
+- [ ] Run a full production build (`bun run build`) and fix any lint or type errors introduced by the generated code.
 - [ ] Run the test suite — call sites that were rewritten or instrumented may need updated mocks or fixtures.
 - [ ] Add `PUBLIC_POSTHOG_PROJECT_TOKEN` and `PUBLIC_POSTHOG_HOST` to any CI/CD environment secrets or deployment platform config (Ploi, Vercel, etc.) so the production build includes the token.
 - [ ] Wire source-map upload (`posthog-cli sourcemap` or your bundler's upload step) into CI so production stack traces de-minify in PostHog error tracking.
-- [ ] This project contains data sources PostHog can import (PostgreSQL, OpenAI, OpenRouter). Run `npx @posthog/wizard warehouse` to connect them to PostHog's data warehouse.
+- [ ] This project contains data sources PostHog can import (PostgreSQL, OpenAI, OpenRouter). Run `bunx @posthog/wizard warehouse` to connect them to PostHog's data warehouse.
 
 ### Agent skill
 

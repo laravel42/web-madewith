@@ -19,7 +19,7 @@ interface Props {
 }
 const { theme, project, rank, priority = false, cover = true } = Astro.props;
 const base = `/${theme.slug}`;
-const href = `${base}/project/${project.slug}`;
+const href = `${base}/project/${project.slug}/`;
 const initial = (project.author || "").charAt(0).toUpperCase();
 const displayDesc = projectDisplayLong(project, "long1");
 // Last commit on the default branch → compact time-ago. Older publishes only

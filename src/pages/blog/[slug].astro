@@ -1,4 +1,5 @@
 ---
+import { safeJsonForScript } from "../../lib/json-script";
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import BlogArticleView from "../../components/blog/BlogArticleView.astro";
 import { blogTechFor } from "../../lib/blog-tech";
@@ -30,7 +31,8 @@ const fallbackJsonLd = {
   keywords: article.tags.join(", "),
   mainEntityOfPage: canonicalUrl,
 };
-const jsonLdScript = article.jsonLd ?? JSON.stringify(fallbackJsonLd);
+// `<` only occurs inside JSON strings, so escaping it keeps pre-serialised JSON-LD valid.
+const jsonLdScript = article.jsonLd ? article.jsonLd.replace(/</g, "\\u003c") : safeJsonForScript(fallbackJsonLd);
 const ogImage = article.image ? new URL(article.image, Astro.site ?? Astro.url).href : undefined;
 ---
 <BlogLayout title={displayTitle} description={displayDescription} active="blog" accent={tech.accent} headerCta={{ href: tech.galleryHref, label: "Gallery ↗" }} ogType="article" canonical={canonicalUrl} image={ogImage}>

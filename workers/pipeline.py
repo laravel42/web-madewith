@@ -4,8 +4,17 @@
 Every underlying step is idempotent (finished work is skipped), so every command
 here is safe to re-run and resumes where the last run stopped.
 
+The three everyday commands (also `bun run add:projects|add:videos|add:posts`):
+
+    python workers/pipeline.py add:projects  crawl GitHub → publish → describe new projects (LLM) → publish
+    python workers/pipeline.py add:videos    find videos → transcribe → summarise/chapters → publish
+    python workers/pipeline.py add:posts     write BLOG_COUNT new articles → hydrate → audit
+
+Lower-level steps, for surgical runs:
+
     python workers/pipeline.py status     queue counts (DB) + local coverage
     python workers/pipeline.py projects   crawl GitHub → Postgres → src/data/*.json
+    python workers/pipeline.py projects:recategorize   re-run the category classifier over src/data (no DB)
     python workers/pipeline.py videos     crawl → transcribe → enrich → rewrite → publish
     python workers/pipeline.py github:discover / github:import   (scheduled GitHub service)
     python workers/pipeline.py blog       generate → prune assets → hydrate → audit
@@ -53,6 +62,11 @@ VPN_DIR = Path(os.getenv("VPN_DIR", str(Path.home() / "vpn-wg")))
 LIMIT = os.getenv("LIMIT", "1000")
 WORKER_COUNT = os.getenv("WORKERS", "8")
 BLOG_COUNT = os.getenv("BLOG_COUNT", "10")
+# add:projects bounds: crawl time (the crawl resumes where it stopped) and how
+# many newly added repos get an LLM-written description per run.
+CRAWL_HOURS = os.getenv("CRAWL_HOURS", "4")
+ENRICH_LIMIT = os.getenv("ENRICH_LIMIT", "25")
+ENRICH_SINCE_DAYS = os.getenv("ENRICH_SINCE_DAYS", "14")
 BLOG_CONCURRENCY = os.getenv("BLOG_CONCURRENCY", "3")
 
 BLOCK_EXIT = 75  # transcriber's "this IP is flagged" signal
@@ -167,6 +181,41 @@ def cmd_projects_publish() -> None:
 
 def cmd_projects() -> None:
     cmd_projects_scrape()
+    cmd_projects_publish()
+
+
+def cmd_projects_recategorize() -> None:
+    step("Re-categorise published projects with shared/classify-signals.json")
+    if py(PROJECTS / "recategorize.py") != 0:
+        die("recategorize failed")
+
+
+def cmd_add_projects() -> None:
+    """Crawl GitHub for new repos, describe the newest ones, publish.
+
+    The crawl is time-boxed (CRAWL_HOURS) and resumes on the next run; the
+    description step is capped at ENRICH_LIMIT repos so the LLM bill per run is
+    bounded. Repos it doesn't reach still publish with their GitHub text and get
+    described on a later run.
+    """
+    need_venv()
+    step(f"1/4 Crawl GitHub for new repositories (up to {CRAWL_HOURS}h, resumes next run)")
+    timeout = str(int(float(CRAWL_HOURS) * 3600))
+    if run([SCRAPY, "crawl", "github", "-s", f"CLOSESPIDER_TIMEOUT={timeout}"], cwd=PROJECTS) != 0:
+        die("project crawl failed")
+
+    # Publish before describing: the publisher decides what reaches a gallery
+    # (noise filter, cross-domain eviction), and only those projects are worth
+    # an LLM call. Descriptions then go out with a second, cheap publish.
+    step("2/4 Publish")
+    cmd_projects_publish()
+
+    step(f"3/4 Describe up to {ENRICH_LIMIT} newly published projects (last {ENRICH_SINCE_DAYS} days)")
+    if py(PROJECTS / "discovery_worker.py", "--pending", ENRICH_LIMIT, "--since-days", ENRICH_SINCE_DAYS) != 0:
+        warn("no project could be described this run — check the LLM settings in .env")
+        return
+
+    step("4/4 Publish the new descriptions")
     cmd_projects_publish()
 
 
@@ -348,7 +397,7 @@ def blog_audit() -> bool:
 
 def cmd_build() -> None:
     step("Site build (prebuild hydrates projects, videos, and blog)")
-    if run(["pnpm", "build"]) != 0:
+    if run(["bun", "run", "build"]) != 0:
         die("build failed")
 
 
@@ -407,10 +456,14 @@ def cmd_deploy() -> None:
 # --------------------------------------------------------------------------- dispatch
 
 COMMANDS = {
+    "add:projects": cmd_add_projects,
+    "add:videos": cmd_videos,
+    "add:posts": cmd_blog,
     "status": cmd_status,
     "projects": cmd_projects,
     "projects:scrape": cmd_projects_scrape,
     "projects:publish": cmd_projects_publish,
+    "projects:recategorize": cmd_projects_recategorize,
     "github:discover": cmd_github_discover,
     "github:import": cmd_github_import,
     "videos": cmd_videos,

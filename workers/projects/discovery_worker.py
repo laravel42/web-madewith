@@ -201,6 +201,50 @@ def has_description(conn, full_name: str) -> bool:
     return bool(row and row.get("gd"))
 
 
+def pending_repos(conn, since_days: int, limit: int) -> list[tuple[str, str]]:
+    """Recently published projects that still have no generated description.
+
+    Candidates come from the published galleries (src/data/<slug>.json), not
+    the raw crawl: the publisher filters noise and evicts cross-domain repos, so
+    only what actually reached a gallery is worth an LLM call. `addedAt` there
+    is when a project first entered its gallery.
+
+    Returns (full_name, catalog_slug) pairs, most-starred first, so a bounded
+    run spends the LLM budget on the projects people are most likely to open.
+    """
+    cutoff = datetime.now(UTC).timestamp() - since_days * 86400
+    candidates: dict[str, tuple[str, int]] = {}
+    for domain in load_domains():
+        path = REPO_ROOT / "src" / "data" / f"{domain['slug']}.json"
+        if not path.exists():
+            continue
+        for p in json.loads(path.read_text(encoding="utf-8")).get("projects") or []:
+            added = p.get("addedAt")
+            if not added or not p.get("fullName"):
+                continue
+            try:
+                ts = datetime.fromisoformat(added.replace("Z", "+00:00")).timestamp()
+            except ValueError:
+                continue
+            key = p["fullName"].lower()
+            if ts >= cutoff and (key not in candidates or p.get("stars", 0) > candidates[key][1]):
+                candidates[key] = (domain["slug"], int(p.get("stars") or 0))
+    if not candidates:
+        return []
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT full_name FROM repositories
+            WHERE lower(full_name) = ANY(%s)
+              AND (metadata::jsonb -> 'generated_description') IS NULL
+            """,
+            (list(candidates),),
+        )
+        todo = [row["full_name"] for row in cur.fetchall()]
+    todo.sort(key=lambda name: candidates[name.lower()][1], reverse=True)
+    return [(name, candidates[name.lower()][0]) for name in todo[:limit]]
+
+
 def pick_candidate(domain: dict[str, Any], token: str, conn) -> dict[str, Any] | None:
     known = known_full_names(conn, domain["slug"])
     excluded = {e.lower() for e in domain["scrape"].get("exclude", [])}
@@ -852,6 +896,11 @@ def main() -> int:
                         help="Skip rewriting src/data/<slug>.json after storing. Never builds or deploys either way.")
     parser.add_argument("--repo", default=None,
                         help="Regenerate one existing repo (owner/name) instead of discovering a new one. Implies --once.")
+    parser.add_argument("--pending", type=int, default=None, metavar="N",
+                        help="Describe up to N recently crawled repos that have no description yet, then exit. "
+                             "Used by `bun run add:projects`; never publishes.")
+    parser.add_argument("--since-days", type=int, default=14,
+                        help="With --pending: only repos discovered in the last N days (default 14).")
     args = parser.parse_args()
 
     github_token = os.getenv("GITHUB_TOKEN")
@@ -877,6 +926,30 @@ def main() -> int:
         args.once = True
     conn = db.connect()
     log.info("project discovery worker starting (model=%s via %s)", LLM_MODEL, LLM_BASE_URL)
+
+    if args.pending is not None:
+        # Bounded batch: describe what the crawl just added, then stop. Unlike
+        # the endless loop, failures count toward the exit code so the caller
+        # can tell a broken run from a clean one.
+        try:
+            todo = pending_repos(conn, args.since_days, args.pending)
+            log.info("describing %d recently added repo(s) (limit %d, last %d days)",
+                     len(todo), args.pending, args.since_days)
+            failed = 0
+            for i, (full_name, slug) in enumerate(todo, 1):
+                log.info("── %d/%d %s (%s)", i, len(todo), full_name, slug)
+                try:
+                    run_one_cycle(github_token=github_token, client=client, conn=conn, domains=domains,
+                                  forced_domain_slug=slug, dry_run=args.dry_run,
+                                  target_repo=full_name, publish=False)
+                except Exception:
+                    failed += 1
+                    log.error("failed on %s:\n%s", full_name, traceback.format_exc())
+                    conn.rollback()
+            log.info("done: %d described, %d failed", len(todo) - failed, failed)
+            return 1 if failed and failed == len(todo) else 0
+        finally:
+            conn.close()
 
     try:
         while True:

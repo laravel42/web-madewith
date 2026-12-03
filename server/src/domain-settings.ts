@@ -6,7 +6,6 @@ export interface DomainSettingsPayload {
   heroTitle?: string | null;
   heroHeadline?: string | null;
   tagline?: string | null;
-  domain?: string | null;
   pageUrl?: string | null;
   seoTitle?: string | null;
   seoDescription?: string | null;
@@ -75,13 +74,18 @@ const BESPOKE_BASELINE: Record<string, DomainSettingsPayload> = {
   },
 };
 
-function genericBaseline(techName: string, domain: string): DomainSettingsPayload {
+const SITE_ORIGIN = (process.env.SITE_ORIGIN || "https://madewithwhat.net").replace(/\/+$/, "");
+
+function galleryUrl(slug: string): string {
+  return `${SITE_ORIGIN}/${slug}/`;
+}
+
+function genericBaseline(techName: string, slug: string): DomainSettingsPayload {
   return {
     eyebrow: `The ${techName} showcase`,
     heroTitle: `Discover the best projects built with ${techName}`,
     tagline: "A hand-curated, daily-updated gallery of open-source projects. Browse {total} repos, ranked by GitHub stars.",
-    domain,
-    pageUrl: `https://${domain}/`,
+    pageUrl: galleryUrl(slug),
     seoTitle: `Made with ${techName} — the showcase of projects built with ${techName}`,
     seoDescription: `A curated, daily-updated gallery of the best open-source projects built with ${techName}, ranked by GitHub stars. Discover dashboards, UI kits, e-commerce, blogs and dev tools.`,
   };
@@ -90,12 +94,11 @@ function genericBaseline(techName: string, domain: string): DomainSettingsPayloa
 export function baselineForSlug(slug: string): DomainSettingsPayload & { slug: string; techName: string } {
   const entry = catalog.find((d) => d.slug === slug);
   if (!entry) throw new Error(`unknown slug: ${slug}`);
-  const base = entry.bespoke && BESPOKE_BASELINE[slug] ? BESPOKE_BASELINE[slug] : genericBaseline(entry.techName, entry.domain);
+  const base = entry.bespoke && BESPOKE_BASELINE[slug] ? BESPOKE_BASELINE[slug] : genericBaseline(entry.techName, slug);
   return {
     slug,
     techName: entry.techName,
-    domain: entry.domain,
-    pageUrl: `https://${entry.domain}/`,
+    pageUrl: galleryUrl(slug),
     group: entry.group as DomainSettingsPayload["group"],
     visibleCategories: null,
     ...base,

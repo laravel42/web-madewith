@@ -10,7 +10,7 @@ under `src/data/` are publishing artifacts. The domain catalog is shared with
 the rest of the project at `src/config/domain-catalog.json`; relevance rules
 live in `src/config/video-relevance.json`.
 
-The repo-root `pnpm pipeline videos` aggregates the whole flow (transcribe →
+The repo-root `bun run pipeline videos` aggregates the whole flow (transcribe →
 enrich → rewrite descriptions → publish); the commands below are the
 individual steps.
 
@@ -49,8 +49,8 @@ Never put real credential values in documentation or logs.
 Discovery uses the YouTube Data API v3, then applies quality and relevance gates.
 
 ```bash
-pnpm youtube:scrape -- -a domains=laravel
-pnpm youtube:scrape -- -a domains=laravel -a refresh_days=0
+(cd workers/videos && ../.venv/bin/scrapy crawl youtube -a domains=laravel)
+(cd workers/videos && ../.venv/bin/scrapy crawl youtube -a domains=laravel -a refresh_days=0)
 # or directly:
 cd workers/videos && ../../workers/.venv/bin/scrapy crawl youtube -a domains=laravel
 ```
@@ -74,8 +74,8 @@ Tables written: `youtube_videos`, `youtube_search_runs`.
 ## Publishing video JSON
 
 ```bash
-pnpm youtube:publish            # all domains
-pnpm youtube:publish -- laravel # one slug
+bun run pipeline videos:publish            # all domains
+workers/.venv/bin/python workers/videos/publish_videos.py laravel # one slug
 ```
 
 `publish_videos.py` loads videos by technology, applies the relevance gate and

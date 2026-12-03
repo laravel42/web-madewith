@@ -137,7 +137,7 @@ export async function handleAdmin(req: Request, env: AppEnv, path: string): Prom
         const baseline = baselineForSlug(d.slug);
         const merged = mergeDomainSettings(baseline, ovMap.get(d.slug) ?? null);
         const published = await galleryProjectCount(store, d.slug);
-        return { slug: d.slug, techName: d.techName, group: merged.group ?? baseline.group, domain: merged.domain ?? baseline.domain, pageUrl: merged.pageUrl ?? baseline.pageUrl, published, hasOverrides: ovMap.has(d.slug) };
+        return { slug: d.slug, techName: d.techName, group: merged.group ?? baseline.group, pageUrl: merged.pageUrl ?? baseline.pageUrl, published, hasOverrides: ovMap.has(d.slug) };
       }));
       return json({ domains });
     }
@@ -182,7 +182,6 @@ export async function handleAdmin(req: Request, env: AppEnv, path: string): Prom
           heroTitle: strOrNull(body.heroTitle),
           heroHeadline: strOrNull(body.heroHeadline),
           tagline: strOrNull(body.tagline),
-          domain: strOrNull(body.domain),
           pageUrl: strOrNull(body.pageUrl),
           seoTitle: strOrNull(body.seoTitle),
           seoDescription: strOrNull(body.seoDescription),

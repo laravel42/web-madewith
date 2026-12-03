@@ -3,24 +3,27 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
+  "workspaces": [
+    "server",
+    "infra"
+  ],
   "description": "MadeWith… — a replicable, per-domain showcase catalog of open-source projects, fed by real GitHub data.",
   "engines": {
     "node": ">=26"
   },
   "scripts": {
-    "projects:scrape": "workers/.venv/bin/python workers/pipeline.py projects:scrape",
-    "projects:publish": "workers/.venv/bin/python workers/pipeline.py projects:publish",
-    "projects:status": "workers/.venv/bin/python workers/projects/status.py",
-    "github:discover": "workers/.venv/bin/python workers/github/scheduled.py discover",
-    "github:import": "workers/.venv/bin/python workers/github/scheduled.py import",
-    "github:cli": "workers/.venv/bin/madewith-github",
-    "youtube:scrape": "workers/.venv/bin/python workers/pipeline.py videos:scrape",
-    "youtube:publish": "workers/.venv/bin/python workers/pipeline.py videos:publish",
-    "blog:generate": "workers/.venv/bin/python workers/pipeline.py blog:generate",
-    "blog:hydrate": "workers/.venv/bin/python workers/pipeline.py blog:hydrate",
+    "setup:workers": "python3 -m venv workers/.venv && workers/.venv/bin/pip install -q -r workers/requirements.txt && workers/.venv/bin/pip install -q -e workers/github",
+    "db:init": "workers/db/local.sh init",
+    "db:start": "workers/db/local.sh start",
+    "db:stop": "workers/db/local.sh stop",
+    "db:status": "workers/db/local.sh status",
+    "db:migrate": "workers/.venv/bin/python workers/db/migrate.py",
+    "db:import": "workers/.venv/bin/python workers/db/import_json.py",
+    "add:projects": "workers/.venv/bin/python workers/pipeline.py add:projects",
+    "add:videos": "workers/.venv/bin/python workers/pipeline.py add:videos",
+    "add:posts": "workers/.venv/bin/python workers/pipeline.py add:posts",
+    "status": "workers/.venv/bin/python workers/pipeline.py status",
     "blog:test": "workers/.venv/bin/python workers/posts/tests/run.py",
-    "discovery:worker": "workers/.venv/bin/python workers/projects/discovery_worker.py",
-    "redeploy:worker": "workers/.venv/bin/python workers/utils/redeploy_worker.py",
     "pipeline": "workers/.venv/bin/python workers/pipeline.py",
     "dev": "astro dev",
     "predev": "node workers/utils/hydrate-blog.mjs",
@@ -29,13 +32,13 @@
     "preview": "astro preview",
     "astro": "astro",
     "deploy:s3": "workers/.venv/bin/python workers/utils/deploy_s3.py",
-    "server": "pnpm --dir server start",
-    "server:dev": "pnpm --dir server dev",
-    "server:refresh": "pnpm --dir server refresh",
-    "server:migrate": "pnpm --dir server migrate",
-    "infra:synth": "pnpm --dir infra run synth",
-    "infra:diff": "pnpm --dir infra run diff",
-    "infra:deploy": "pnpm --dir infra run deploy",
+    "server": "bun run --cwd=server start",
+    "server:dev": "bun run --cwd=server dev",
+    "server:refresh": "bun run --cwd=server refresh",
+    "server:migrate": "bun run --cwd=server migrate",
+    "infra:synth": "bun run --cwd=infra synth",
+    "infra:diff": "bun run --cwd=infra diff",
+    "infra:deploy": "bun run --cwd=infra deploy",
     "infra:wire-cloudfront": "workers/.venv/bin/python workers/utils/cloudfront/add_api_origins.py"
   },
   "dependencies": {
@@ -51,5 +54,9 @@
   "devDependencies": {
     "sharp": "^0.35.4"
   },
-  "packageManager": "pnpm@11.17.0"
+  "packageManager": "bun@1.4.4",
+  "trustedDependencies": [
+    "esbuild",
+    "sharp"
+  ]
 }

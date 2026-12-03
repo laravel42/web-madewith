@@ -241,4 +241,30 @@ def rank_and_keep(domain: dict, repos: list[dict], keep: int | None = None) -> l
     filtered.sort(key=lambda r: r.get("stargazers_count") or 0, reverse=True)
     if keep is not None:
         filtered = filtered[:keep]
-    return [normalise(r) for r in filtered]
+    return unique_slugs([normalise(r) for r in filtered])
+
+
+def _slug_part(value: str | None) -> str:
+    return re.sub(r"(^-|-$)", "", re.sub(r"[^a-z0-9]+", "-", (value or "").lower()))
+
+
+def unique_slugs(projects: list[dict]) -> list[dict]:
+    """Give every project in a gallery a distinct URL slug.
+
+    Slugs come from the bare repo name, so `angular/components` and
+    `TwicPics/components` both want `components`. `projects` is star-ranked, so
+    the most-starred repo keeps the short slug and later ones become
+    `repo-owner` (then `repo-owner-2`, …), matching the live URLs. Mirrored in src/lib/catalog.ts so
+    already-published JSON gets the same URLs.
+    """
+    taken: set[str] = set()
+    for p in projects:
+        slug = p["slug"]
+        if slug in taken:
+            slug = "-".join(x for x in (slug, _slug_part(p.get("author"))) if x)
+            base, n = slug, 2
+            while slug in taken:
+                slug, n = f"{base}-{n}", n + 1
+            p["slug"] = slug
+        taken.add(slug)
+    return projects

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Sync dist/ to S3 and invalidate Cloudflare for exactly what changed.
 
-    pnpm deploy:s3 --dry-run
-    pnpm deploy:s3
-    pnpm deploy:s3 --delete          # also remove stale remote keys
+    bun run deploy:s3 --dry-run
+    bun run deploy:s3
+    bun run deploy:s3 --delete          # also remove stale remote keys
 
 Uploads only files whose content differs, then purges the Cloudflare cache for
 the URLs those files serve — the upload plan is the invalidation list, so a
@@ -444,7 +444,7 @@ def main() -> int:
     args = parser.parse_args()
 
     if not args.dist.is_dir():
-        return fail(f"{args.dist} does not exist — run `pnpm build` first")
+        return fail(f"{args.dist} does not exist — run `bun run build` first")
     if args.concurrency < 1:
         return fail("--concurrency must be at least 1")
     prefix = f"{args.prefix.strip('/')}/" if args.prefix.strip("/") else ""

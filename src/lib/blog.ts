@@ -330,9 +330,7 @@ export function articleIndexItem(article: BlogArticle) {
   };
 }
 
-export function safeJsonForScript(data: unknown): string {
-  return JSON.stringify(data).replace(/</g, "\\u003c");
-}
+export { safeJsonForScript } from "./json-script";
 
 export function defaultArticleBody(techName: string): string {
   return [

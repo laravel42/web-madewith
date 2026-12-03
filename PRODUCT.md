@@ -15,8 +15,8 @@ curated, daily-updated catalog of the best open-source projects built with 69
 popular web technologies, indexed from real GitHub data and ranked by stars.**
 
 - Network hub: **https://madewithwhat.net**
-- Per-technology sites: **madewith‹tech›.com** (e.g. `madewithlaravel.com`,
-  `madewithnuxt.com`, `madewithreact.com`). One application serves the whole network.
+- Per-technology galleries: **madewithwhat.net/‹tech›/** (e.g. `/laravel/`, `/nuxt/`,
+  `/react/`). One application serves the whole network.
 - Tagline in use: *"open-source project galleries for every stack."*
 
 ---
@@ -187,7 +187,7 @@ To keep the assistant from over-promising:
   AI-generated chapters and transcripts.
 - **Can I follow updates?** Yes — RSS feeds for new projects, videos, and blog posts;
   plus a newsletter signup.
-- **Which technology do I want?** Point them to the matching `madewith‹tech›.com`, or the
+- **Which technology do I want?** Point them to the matching gallery at `madewithwhat.net/‹tech›/`, or the
   hub `madewithwhat.net` to browse the whole network.
 
 ---

@@ -159,12 +159,19 @@ const BUILDERS: Record<Ecosystem, (p: Project) => InstallManager[]> = {
 };
 
 /**
- * Package-manager tabs for a project. Empty when the ecosystem has no
- * derivable one-line install (Java/Kotlin coordinates, Elixir's mix.exs entry,
- * C/C++ builds) — the widget then shows the clone command alone rather than a
- * command that would not work.
+ * Package-manager tabs for a project.
+ *
+ * A registry name guessed from the repo name is often someone else's package
+ * (`plane` the TypeScript app is not `pip install plane`), so a command is
+ * shown only when it can't point at the wrong package:
+ *  - a registry package the pipeline confirmed belongs to this repo, or
+ *  - Go, whose module path is the repository URL itself.
+ * Otherwise the result is empty and the widget shows the clone command alone.
  */
 export function installManagers(project: Project, themeSlug: string): InstallManager[] {
   const eco = projectEcosystem(project, themeSlug);
-  return eco ? BUILDERS[eco](project) : [];
+  if (!eco) return [];
+  const verified = project.packages?.find((pkg) => pkg.ecosystem === eco && pkg.name.trim());
+  if (verified) return BUILDERS[eco]({ ...project, name: verified.name, fullName: verified.name });
+  return eco === "go" ? BUILDERS.go(project) : [];
 }

@@ -232,7 +232,7 @@ def main() -> int:
 
     print(f"\nDone in {time.time() - t0:.0f}s — rewritten={written} failed={failed} "
           f"map={len(existing)} entries → {OUT_PATH.relative_to(ROOT)}")
-    print("Re-run publish to apply: pnpm youtube:publish")
+    print("Re-run publish to apply: bun run pipeline videos:publish")
     return 1 if failed else 0
 
 

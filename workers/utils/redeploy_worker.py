@@ -9,7 +9,7 @@ database since the last run:
 
     1. projects:publish — regenerate src/data/*.json from Postgres, which is
        where discovery_worker.py's LLM-written descriptions live.
-    2. pnpm build       — render the static site.
+    2. bun run build       — render the static site.
     3. deploy_s3.py     — upload only the changed files, then invalidate the
        CDN for exactly those URLs.
 
@@ -72,8 +72,8 @@ def run_once(*, skip_publish: bool) -> None:
         log.info("[1/3] publish: regenerating src/data/*.json from Postgres...")
         run_step([str(VENV_PYTHON), "workers/pipeline.py", "projects:publish"], label="projects:publish")
 
-    log.info("[2/3] build: pnpm build...")
-    run_step(["pnpm", "build"], label="pnpm build")
+    log.info("[2/3] build: bun run build...")
+    run_step(["bun", "run", "build"], label="bun run build")
 
     log.info("[3/3] deploy: uploading changed files + invalidating CDN...")
     run_step([str(VENV_PYTHON), "workers/utils/deploy_s3.py"], label="deploy_s3.py")

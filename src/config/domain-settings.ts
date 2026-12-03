@@ -6,7 +6,6 @@ export interface DomainSettingsOverride {
   heroTitle?: string;
   heroHeadline?: string;
   tagline?: string;
-  domain?: string;
   pageUrl?: string;
   seoTitle?: string;
   seoDescription?: string;
@@ -38,7 +37,6 @@ export function applyThemeOverrides(theme: Theme, settings: DomainSettingsOverri
   if (settings.heroTitle) out.heroTitle = settings.heroTitle;
   if (settings.heroHeadline) out.heroHeadline = settings.heroHeadline;
   if (settings.tagline) out.tagline = settings.tagline;
-  if (settings.domain) out.domain = settings.domain;
   if (settings.seoTitle) out.seoTitle = settings.seoTitle;
   if (settings.seoDescription) out.seoDescription = settings.seoDescription;
   if (settings.pageUrl) (out as Theme & { pageUrl?: string }).pageUrl = settings.pageUrl;

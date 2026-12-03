@@ -8,14 +8,14 @@ The catalog currently covers **69 technologies** across frameworks, frontend, ba
 
 Requirements:
 
-- Node.js with **pnpm 11**
+- Node.js and **Bun** (package manager and script runner)
 - Python 3.11+
 - PostgreSQL
 - GitHub token for authenticated discovery
 - YouTube Data API key for video discovery
 
 ```bash
-pnpm install
+bun install
 
 cd scraper
 python3 -m venv .venv
@@ -26,22 +26,53 @@ cp .env.example .env
 # Fill in DATABASE_URL, GITHUB_TOKEN, YOUTUBE_API_KEY, and OPENROUTER_API_KEY
 # (LLM enrichment/descriptions; OPENAI_API_KEY works as the OpenAI-direct alternative).
 
-pnpm dev                    # http://localhost:4321
-pnpm run build              # canonical full validation → dist/
+bun run dev                    # http://localhost:4321
+bun run build              # canonical full validation → dist/
 ```
 
-> `pnpm run build` is the canonical end-to-end check. Its `prebuild` runs `workers/utils/pull-data.mjs` (with the cross-domain scrub and `addedAt` stamping) and `workers/utils/hydrate-blog.mjs` before Astro compiles the static site.
+> `bun run build` is the canonical end-to-end check. Its `prebuild` runs `workers/utils/pull-data.mjs` (with the cross-domain scrub and `addedAt` stamping) and `workers/utils/hydrate-blog.mjs` before Astro compiles the static site.
 
-### One-command operations
+### Adding content
 
-`pnpm pipeline` aggregates the day-to-day flows; every step is idempotent, so each command resumes where the last run stopped:
+First time on a machine:
 
 ```bash
-pnpm pipeline status     # DB queue counts + local coverage
-pnpm pipeline videos     # transcribe → enrich → rewrite descriptions → publish video JSON
-pnpm pipeline projects   # publish project catalogs (scrub + addedAt included)
-pnpm pipeline build      # full site build
-pnpm pipeline ship       # videos + build + commit src/data + push
+bun install && bun run setup:workers   # JS deps + workers/.venv
+cp .env.example .env                    # then fill in GITHUB_TOKEN, LLM and YouTube keys
+bun run db:init                         # private Postgres on :5433, writes DATABASE_URL into .env
+bun run db:migrate                      # schema (workers/db/schema.sql + video migrations) + technologies
+bun run db:import                       # rebuild projects + videos from the published src/data JSON
+```
+
+The database is a private Postgres cluster in `~/.local/share/madewith/pgdata`; it doesn't start on boot, so run `bun run db:start` after a restart (`db:stop`, `db:status`). The published JSON is the durable copy of the catalog — `db:import` can always rebuild the database from it.
+
+Three commands, one per content type. Each is idempotent and resumes where the last run stopped; run `bun run build` (and deploy) afterwards to put the results live.
+
+```bash
+bun run add:projects   # crawl GitHub → write AI descriptions for new repos → publish src/data/*.json
+bun run add:videos     # find YouTube tutorials → transcribe → summary + chapters → publish
+bun run add:posts      # write new blog articles → hydrate src/content/blog → audit
+bun run status         # what's queued: DB counts + local coverage
+```
+
+| Command | Needs in `.env` | Tunables (env vars) |
+|---|---|---|
+| `add:projects` | `DATABASE_URL`, `GITHUB_TOKEN`, `LLM_API_KEY` + `LLM_BASE_URL` (or `OPENAI_API_KEY`) | `CRAWL_HOURS` (4) caps the crawl; `ENRICH_LIMIT` (25) caps LLM descriptions per run; `ENRICH_SINCE_DAYS` (14) |
+| `add:videos` | `DATABASE_URL`, `YOUTUBE_API_KEY`, LLM key | `LIMIT` (1000), `WORKERS` (8), `VPN_DIR` (~/vpn-wg) for IP rotation |
+| `add:posts` | LLM key (`OPENROUTER_API_KEY` or `OPENAI_API_KEY`) | `BLOG_COUNT` (10), `BLOG_CONCURRENCY` (3) |
+
+`add:posts` bills an LLM for `BLOG_COUNT` brand-new articles on every run, so run it when you want more articles rather than on a schedule.
+
+### Individual steps
+
+`bun run pipeline <step>` runs one stage on its own (`bun run pipeline` lists them all):
+
+```bash
+bun run pipeline projects:scrape    # GitHub crawl only
+bun run pipeline projects:publish   # Postgres → src/data/*.json (scrub + addedAt included)
+bun run pipeline videos:publish     # transcribe → enrich → rewrite → publish, no new discovery
+bun run pipeline blog:hydrate       # re-hydrate existing articles
+bun run pipeline build              # full site build
 ```
 
 ## Current data flow
@@ -79,10 +110,10 @@ DATABASE_URL=
 Run discovery and publishing from the repository root:
 
 ```bash
-pnpm projects:scrape                          # all catalog domains
-pnpm projects:scrape -- -a domains=laravel   # one domain
-pnpm projects:status                  # inspect shard progress
-pnpm projects:publish                 # PostgreSQL → src/data/*.json
+bun run pipeline projects:scrape                          # all catalog domains
+(cd workers/projects && ../.venv/bin/scrapy crawl github -a domains=laravel)   # one domain
+workers/.venv/bin/python workers/projects/status.py                  # inspect shard progress
+bun run pipeline projects:publish                 # PostgreSQL → src/data/*.json
 ```
 
 The Scrapy pipeline writes repository metadata, topics, languages, technology links, metric snapshots, and daily star snapshots to the existing PostgreSQL schema. Raw GitHub search-result metadata is preserved so the publisher can reconstruct the generated JSON shape.
@@ -106,13 +137,13 @@ See [`workers/projects/README.md`](workers/projects/README.md) for schema behavi
 Discover and publish curated English tutorial videos:
 
 ```bash
-pnpm youtube:scrape -- -a domains=laravel
-pnpm youtube:publish -- laravel
+(cd workers/videos && ../.venv/bin/scrapy crawl youtube -a domains=laravel)
+workers/.venv/bin/python workers/videos/publish_videos.py laravel
 ```
 
 Video metadata is stored in `youtube_videos` and published to `src/data/videos/<slug>.json`. `/video/` and `/video/<generated-slug>/` render the catalog and individual video pages.
 
-Fetch raw caption segments for discovered videos, then structure them with AI (or run everything via `pnpm pipeline videos`):
+Fetch raw caption segments for discovered videos, then structure them with AI (or run everything via `bun run pipeline videos`):
 
 ```bash
 workers/videos/transcribe_rotate.py ~/vpn-wg 100 1 2       # bulk fetch with VPN location rotation
@@ -178,9 +209,9 @@ Generated JSON can change substantially after a scrape or publish run. Review so
 4. Run discovery for the slug, publish JSON, and build:
 
 ```bash
-pnpm projects:scrape -- -a domains=<slug>
-pnpm projects:publish -- <slug>
-pnpm run build
+(cd workers/projects && ../.venv/bin/scrapy crawl github -a domains=<slug>)
+workers/.venv/bin/python workers/projects/publish.py <slug>
+bun run build
 ```
 
 ## Validation
@@ -189,12 +220,12 @@ pnpm run build
 workers/.venv/bin/python workers/projects/tests/test_categorize_laravel.py
 node workers/utils/pull-data.mjs
 node workers/utils/hydrate-blog.mjs
-pnpm run build
+bun run build
 ```
 
 - `node workers/utils/pull-data.mjs` validates PostgreSQL → project/video JSON hydration.
 - `node workers/utils/hydrate-blog.mjs` validates editorial hydration; “workers/posts/output/articles not found” is a successful fallback to committed blog content.
-- `pnpm run build` validates the complete hydration and Astro generation pipeline.
+- `bun run build` validates the complete hydration and Astro generation pipeline.
 
 ## Optional Cloudflare backend
 
@@ -211,10 +242,10 @@ See [`worker/README.md`](worker/README.md), [`docs/data-pipeline.md`](docs/data-
 ## Deploy to S3 + CDN invalidation
 
 ```bash
-pnpm build
-pnpm deploy:s3 --dry-run    # plan only: what uploads, what gets purged
-pnpm deploy:s3                 # upload changed files, purge their URLs
-pnpm deploy:s3 --delete     # also remove remote keys no longer in dist/
+bun run build
+bun run deploy:s3 --dry-run    # plan only: what uploads, what gets purged
+bun run deploy:s3                 # upload changed files, purge their URLs
+bun run deploy:s3 --delete     # also remove remote keys no longer in dist/
 ```
 
 Uploads only files whose content differs (one bucket LIST plus a local

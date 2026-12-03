@@ -27,7 +27,6 @@ export interface NetworkSiteMeta {
 export interface Theme {
   slug: string;
   techName: string;
-  domain: string;
   group: DomainGroup;
   accent: string;
   accentInk: string;
@@ -74,7 +73,6 @@ export interface Theme {
 export interface CatalogEntry {
   slug: string;
   techName: string;
-  domain: string;
   group: DomainGroup;
   bespoke: boolean;
   scrape: { query: string; minStars: number; exclude: string[] };
@@ -193,7 +191,6 @@ function genericTheme(entry: CatalogEntry): Theme {
   return {
     slug: entry.slug,
     techName: entry.techName,
-    domain: entry.domain,
     group: entry.group,
     accent,
     accentInk: "#ffffff",
@@ -220,7 +217,7 @@ function genericTheme(entry: CatalogEntry): Theme {
 }
 
 /** Bespoke themes — existing domains with unique identity. */
-const BESPOKE_THEMES: Record<string, Omit<Theme, "slug" | "techName" | "domain" | "group">> = {
+const BESPOKE_THEMES: Record<string, Omit<Theme, "slug" | "techName" | "group">> = {
   nuxt: {
     accent: "#00DC82", accentInk: "#04231a", variant: "light", editorial: false, heroId: "nuxt",
     dispFont: "'Sora', sans-serif", bodyFont: "'Hanken Grotesk', sans-serif", fontHref: FONTS.nuxt, radius: 14,
@@ -286,7 +283,7 @@ const BESPOKE_THEMES: Record<string, Omit<Theme, "slug" | "techName" | "domain" 
 
 function buildTheme(entry: CatalogEntry): Theme {
   const base = entry.bespoke && BESPOKE_THEMES[entry.slug]
-    ? { slug: entry.slug, techName: entry.techName, domain: entry.domain, group: entry.group, ...BESPOKE_THEMES[entry.slug] }
+    ? { slug: entry.slug, techName: entry.techName, group: entry.group, ...BESPOKE_THEMES[entry.slug] }
     : genericTheme(entry);
   return applyEngineTokens(base);
 }
@@ -296,7 +293,7 @@ export const DOMAINS: Theme[] = DOMAIN_CATALOG.map(buildTheme);
 export const DOMAIN_MAP: Record<string, Theme> = Object.fromEntries(DOMAINS.map((d) => [d.slug, d]));
 
 /**
- * Temporary: hide generic madewith*.com (non-bespoke) galleries from the
+ * Temporary: hide generic (non-bespoke) galleries from the
  * public network hub. Flip to false to restore them on the homepage / llms.txt.
  * Individual /[domain]/ routes stay buildable.
  */

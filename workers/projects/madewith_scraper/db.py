@@ -686,7 +686,7 @@ _PUBLISH_COLUMNS = """
     r.homepage_url, r.repository_url, r.license_spdx, r.pushed_at, r.primary_language, r.fork, r.archived,
     COALESCE((SELECT array_agg(tp.topic) FROM repository_topics tp WHERE tp.repository_id = r.id), '{}') AS topics,
     COALESCE((SELECT json_agg(json_build_object('name', l.language, 'pct', l.percentage, 'size', l.bytes)
-              ORDER BY l.bytes DESC NULLS LAST) FROM repository_languages l WHERE l.repository_id = r.id), '[]') AS langs,
+              ORDER BY l.bytes DESC NULLS LAST, l.percentage DESC NULLS LAST) FROM repository_languages l WHERE l.repository_id = r.id), '[]') AS langs,
     -- Forks and open issues are captured at scrape time but used to stop here;
     -- the detail hero renders them beside the star count. Each column takes its
     -- most recent NON-ZERO snapshot: not every scrape path fills these in, and

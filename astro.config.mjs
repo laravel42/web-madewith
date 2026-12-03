@@ -2,9 +2,8 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
-// The catalog is a network of per-technology showcase sites. In production each
-// domain (madewithnuxt.com, madewithnode.com, …) is deployed from this one repo;
-// here they share a build under /<slug> so the whole network is browsable at once.
+// The catalog is a network of per-technology showcase galleries, all served from
+// madewithwhat.net under /<slug>/ from this one build.
 // Local dev proxies the API paths to the Node app (server/). In production
 // nginx does the same reverse-proxy in front of the built static site.
 const apiServerUrl = process.env.API_SERVER_URL || "http://127.0.0.1:8787";
@@ -26,6 +25,7 @@ export default defineConfig({
         !/\/og\.png$/.test(page),
     }),
   ],
+  trailingSlash: "always",
   build: { format: "directory" },
   devToolbar: { enabled: false },
   vite: {
