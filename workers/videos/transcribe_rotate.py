@@ -25,7 +25,11 @@ from __future__ import annotations
 
 import argparse
 import atexit
+import fcntl
 import os
+import queue
+import signal
+import threading
 import shutil
 import subprocess
 import sys
@@ -40,6 +44,12 @@ BLOCK_EXIT = 75          # transcribe_youtube.py's "this IP is flagged" signal
 MAX_PASSES = 3           # full cycles through every location before giving up
 QUEUE_EMPTY_MARKER = "Processing 0 videos"
 CHUNK_GAP_SECONDS = 3
+# A chunk that prints nothing for this long is stuck on a dead connection (a
+# tunnel that came up but passes no traffic): end it and rotate.
+STALL_SECONDS = int(os.getenv("TRANSCRIBE_STALL_SECONDS", "180"))
+# One run at a time: two runs bring up two tunnels that fight over the same
+# routing table, so neither passes traffic and both hang.
+LOCK_PATH = Path(os.getenv("XDG_RUNTIME_DIR", "/tmp")) / "madewith-transcribe-rotate.lock"
 
 _active_config: Path | None = None
 
@@ -93,7 +103,14 @@ class Vpn:
             print(f"wg-quick up failed for {config.name} — skipping location", file=sys.stderr)
             return False
         _active_config = config
-        print(f"\n=== location {config.stem} — exit IP {self.exit_ip()} ===", flush=True)
+        ip = self.exit_ip()
+        print(f"\n=== location {config.stem} — exit IP {ip} ===", flush=True)
+        if ip == "?":
+            # Up but not passing traffic (bad key, blocked endpoint, routing
+            # clash): transcribing through it would just hang.
+            print(f"{config.stem}: no internet through this tunnel — skipping location", file=sys.stderr)
+            self.down()
+            return False
         return True
 
     @staticmethod
@@ -125,7 +142,25 @@ def run_chunk(chunk: int, sleep_seconds: float, workers: int) -> tuple[int, bool
     )
     queue_empty = False
     assert process.stdout is not None
-    for line in process.stdout:
+    lines: queue.Queue[str | None] = queue.Queue()
+
+    def pump() -> None:
+        for line in process.stdout:  # type: ignore[union-attr]
+            lines.put(line)
+        lines.put(None)
+
+    threading.Thread(target=pump, daemon=True).start()
+    while True:
+        try:
+            line = lines.get(timeout=STALL_SECONDS)
+        except queue.Empty:
+            print(f"\nNo output for {STALL_SECONDS}s — connection looks dead; ending this chunk and rotating.",
+                  file=sys.stderr, flush=True)
+            process.kill()
+            process.wait()
+            return BLOCK_EXIT, False
+        if line is None:
+            break
         sys.stdout.write(line)
         sys.stdout.flush()
         if QUEUE_EMPTY_MARKER in line:
@@ -148,10 +183,20 @@ def main() -> int:
         die(f"No .conf files in {args.conf_dir}")
     wg_quick = shutil.which("wg-quick")
     if not wg_quick:
-        die("wg-quick not found — brew install wireguard-tools")
+        die("wg-quick not found — brew install wireguard-tools, or dnf/apt install wireguard-tools")
+
+    lock = open(LOCK_PATH, "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        die("Another transcription run is already active (only one VPN tunnel at a time). "
+            "Wait for it, or stop it with Ctrl-C.")
 
     vpn = Vpn(wg_quick, find_modern_bash())
     atexit.register(vpn.down)
+    # `kill`/`pkill` sends SIGTERM, which skips atexit by default and left the
+    # tunnel up; turn it into a normal exit so the tunnel comes down.
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
 
     print(
         f"{len(configs)} location(s), chunk={args.chunk}, "
