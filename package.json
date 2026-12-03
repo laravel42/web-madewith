@@ -12,6 +12,13 @@
     "node": ">=26"
   },
   "scripts": {
+    "setup:workers": "python3 -m venv workers/.venv && workers/.venv/bin/pip install -q -r workers/requirements.txt && workers/.venv/bin/pip install -q -e workers/github",
+    "db:init": "workers/db/local.sh init",
+    "db:start": "workers/db/local.sh start",
+    "db:stop": "workers/db/local.sh stop",
+    "db:status": "workers/db/local.sh status",
+    "db:migrate": "workers/.venv/bin/python workers/db/migrate.py",
+    "db:import": "workers/.venv/bin/python workers/db/import_json.py",
     "add:projects": "workers/.venv/bin/python workers/pipeline.py add:projects",
     "add:videos": "workers/.venv/bin/python workers/pipeline.py add:videos",
     "add:posts": "workers/.venv/bin/python workers/pipeline.py add:posts",
