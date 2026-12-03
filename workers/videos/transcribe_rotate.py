@@ -83,6 +83,46 @@ class Vpn:
     def __init__(self, wg_quick: str, bash: str) -> None:
         self.wg_quick = wg_quick
         self.bash = bash
+        self.wg = shutil.which("wg")
+        # Why the last up() failed: "handshake" (the server never answered) or
+        # "traffic" (it answered, but nothing gets through). See up().
+        self.last_failure = ""
+
+    @staticmethod
+    def _quiet(*cmd: str) -> subprocess.CompletedProcess:
+        return subprocess.run(list(cmd), capture_output=True, text=True)
+
+    def clean_stale(self, stems: list[str]) -> None:
+        """Remove what a killed run leaves behind: tunnel interfaces still up
+        (half torn down, without an address) and wg-quick's policy-routing
+        rules pointing at now-empty tables. Left in place, a new tunnel reuses
+        the same table number and its traffic is steered into the dead ones."""
+        stale = [s for s in stems if self._quiet("ip", "link", "show", "dev", s).returncode == 0]
+        for name in stale:
+            print(f"Removing leftover tunnel interface {name}")
+            subprocess.run(["sudo", "ip", "link", "delete", "dev", name], check=False)
+        # Any other WireGuard tunnel still up (not one of ours) keeps its rules.
+        other_wg_up = bool(self._quiet("ip", "-br", "link", "show", "type", "wireguard").stdout.strip())
+        for family in ("-4", "-6"):
+            rules = self._quiet("ip", family, "rule", "show").stdout.splitlines()
+            for line in rules:
+                pref, _, rule = line.partition(":")
+                rule = rule.strip()
+                table = rule.rsplit("lookup ", 1)[-1] if "lookup " in rule else ""
+                orphan_fwmark = "fwmark" in rule and table.isdigit() and 51820 <= int(table) < 51900 \
+                    and not self._quiet("ip", family, "route", "show", "table", table).stdout.strip()
+                # wg-quick's "main suppress_prefixlength 0" rule: only meaningful
+                # while a tunnel is up.
+                orphan_suppress = "suppress_prefixlength 0" in rule and not other_wg_up
+                if orphan_fwmark or orphan_suppress:
+                    subprocess.run(["sudo", "ip", family, "rule", "del", "pref", pref.strip()], check=False)
+
+    def handshake_seen(self, iface: str) -> bool:
+        if not self.wg:
+            return True  # can't tell: don't blame the key
+        out = subprocess.run(["sudo", self.wg, "show", iface, "latest-handshakes"],
+                             capture_output=True, text=True).stdout.split()
+        return len(out) >= 2 and out[1] != "0"
 
     def _run(self, *args: str, quiet: bool = False) -> int:
         stream = subprocess.DEVNULL if quiet else None
@@ -106,11 +146,18 @@ class Vpn:
         ip = self.exit_ip()
         print(f"\n=== location {config.stem} — exit IP {ip} ===", flush=True)
         if ip == "?":
-            # Up but not passing traffic (bad key, blocked endpoint, routing
-            # clash): transcribing through it would just hang.
-            print(f"{config.stem}: no internet through this tunnel — skipping location", file=sys.stderr)
+            # Up but not passing traffic: transcribing through it would just hang.
+            if self.handshake_seen(config.stem):
+                self.last_failure = "traffic"
+                why = "the server answered, but no traffic gets through (routing or DNS clash)"
+            else:
+                self.last_failure = "handshake"
+                why = ("no handshake with the server: the key was not accepted "
+                       "(expired or removed in the Surfshark dashboard?) or UDP 51820 is blocked on this network")
+            print(f"{config.stem}: no internet through this tunnel — {why} — skipping location", file=sys.stderr)
             self.down()
             return False
+        self.last_failure = ""
         return True
 
     @staticmethod
@@ -202,6 +249,8 @@ def main() -> int:
     # tunnel up; turn it into a normal exit so the tunnel comes down.
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
 
+    vpn.clean_stale([c.stem for c in configs])
+
     print(
         f"{len(configs)} location(s), chunk={args.chunk}, "
         f"sleep={args.sleep}s, workers={args.workers}"
@@ -210,10 +259,23 @@ def main() -> int:
     came_up = False
     index = 0
     passes = 0
+    no_handshake = 0
     try:
         while passes < MAX_PASSES:
             config = configs[index % len(configs)]
-            if vpn.up(config):
+            if not vpn.up(config):
+                # Every location failing the handshake is one problem (the key
+                # or the network), not 20 bad servers: say so instead of looping.
+                no_handshake = no_handshake + 1 if vpn.last_failure == "handshake" else 0
+                if no_handshake >= min(len(configs), 5):
+                    die(
+                        f"{no_handshake} locations in a row never completed a WireGuard handshake. "
+                        "Check the key pair in the Surfshark dashboard (VPN → Manual setup → WireGuard: "
+                        "is the public key still listed and not expired?), and whether this network "
+                        "blocks UDP port 51820."
+                    )
+            else:
+                no_handshake = 0
                 came_up = True
                 # Keep feeding this location chunks until it burns or the
                 # queue drains.
