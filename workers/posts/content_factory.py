@@ -654,6 +654,36 @@ def covered_topics(conn: sqlite3.Connection) -> set[tuple[str, str, str]]:
     return {key for row in rows if (key := topic_key(row[0], row[1], row[2]))}
 
 
+_VERSION = re.compile(r"\bv?(\d+(?:[.\-]\d+){1,3})\b")
+
+
+def _versions(text: str) -> set[str]:
+    return {m.replace("-", ".") for m in _VERSION.findall(text or "")}
+
+
+def covered_releases(conn: sqlite3.Connection) -> dict[str, set[str]]:
+    """Technology key → release versions an existing release-news article covers
+    ("LibreChat v0.8.9 Release Analysis" → {"0.8.9"})."""
+    out: dict[str, set[str]] = defaultdict(set)
+    rows = conn.execute(
+        "SELECT article_type, primary_tech, title, substr(body, 1, 3000) FROM articles "
+        "WHERE status IN ('published', 'imported')"
+    ).fetchall()
+    for kind, primary, title, head in rows:
+        if _TYPE_BY_LABEL.get((kind or "").lower(), (kind or "").lower()) == "release-news":
+            out[_tech_key(primary)] |= _versions(f"{title} {head}")
+    return out
+
+
+def covered_advisories(conn: sqlite3.Connection) -> set[str]:
+    """GHSA and CVE ids any existing article already covers."""
+    ids: set[str] = set()
+    for (text,) in conn.execute("SELECT title || ' ' || body FROM articles WHERE status IN ('published', 'imported')"):
+        ids |= set(re.findall(r"GHSA(?:-[0-9a-z]{4}){3}", text or "", re.I))
+        ids |= {c.upper() for c in re.findall(r"CVE-\d{4}-\d{4,7}", text or "", re.I)}
+    return ids
+
+
 def category_members(category: str) -> list[str]:
     return [key for key, data in TECHNOLOGIES.items() if data["category"] == category]
 
@@ -733,7 +763,9 @@ def job_for_slot(
         article_type=article_type,
         primary_key=primary,
         secondary_key=secondary,
-        publication_date=(start_date + timedelta(days=position // ARTICLES_PER_DATE)).isoformat(),
+        # Never in the future: a batch bigger than one day's slots piles onto today.
+        publication_date=min(start_date + timedelta(days=position // ARTICLES_PER_DATE),
+                             max(start_date, date.today())).isoformat(),
         sequence=slot + 1,
     )
 
@@ -757,8 +789,11 @@ def choose_advisory(
         *(alias.lower() for alias in tech.get("aliases", [])),
     }
 
+    def used(advisory: Advisory) -> bool:
+        return advisory.ghsa_id in used_ids or bool(advisory.cve_id and advisory.cve_id in used_ids)
+
     for advisory in advisories:
-        if advisory.ghsa_id in used_ids:
+        if used(advisory):
             continue
         haystack = " ".join(
             [
@@ -775,7 +810,7 @@ def choose_advisory(
     # A generic advisory is still usable for a dependency-security workflow article,
     # but it must not be represented as a vulnerability in the primary technology.
     for advisory in advisories:
-        if advisory.ghsa_id not in used_ids:
+        if not used(advisory):
             used_ids.add(advisory.ghsa_id)
             return advisory
     return None
@@ -2273,6 +2308,9 @@ def main() -> None:
     imported = import_existing_articles(conn)
     if resume:
         first_date, date_offset = next_archive_slot(conn, default_date)
+        # New articles are dated today, not back-filled after an older archive.
+        if first_date < date.today():
+            first_date, date_offset = date.today(), 0
 
     covered = covered_topics(conn)
     jobs = make_jobs(args.count, first_date, args.seed, date_offset, covered)
@@ -2317,7 +2355,11 @@ def main() -> None:
     # Advisories back one article format in ten, so fetching them for every
     # batch spends a GitHub call (and 100 advisory bodies) most runs never use.
     advisories: list[Advisory] = []
-    used_advisories: set[str] = set()
+    # Seeded from what is already written, so a later run can't cover the same
+    # advisory (two SvelteKit CVE-2026-66062 alerts) or release (two LibreChat
+    # v0.8.9 analyses) again.
+    used_advisories: set[str] = covered_advisories(conn)
+    released = covered_releases(conn)
 
     def advisory_for(job: ArticleJob) -> Advisory | None:
         nonlocal advisories
@@ -2331,10 +2373,20 @@ def main() -> None:
     signatures = iter_signatures(args.seed, covered)
 
     def prepare(slot: int) -> Candidate:
-        job = job_for_slot(next(signatures), slot, first_date, date_offset)
-        ensure_repo(job.primary_key)
-        if job.secondary_key:
-            ensure_repo(job.secondary_key)
+        while True:
+            job = job_for_slot(next(signatures), slot, first_date, date_offset)
+            ensure_repo(job.primary_key)
+            if job.secondary_key:
+                ensure_repo(job.secondary_key)
+            if job.article_type == "release-news":
+                release = repos[job.primary_key].latest_release or {}
+                tag = _versions(str(release.get("tag_name") or ""))
+                if tag and tag & released[job.primary_key]:
+                    print(f"  skip {TECHNOLOGIES[job.primary_key]['name']} release news: "
+                          f"{release.get('tag_name')} is already covered")
+                    continue
+                released[job.primary_key] |= tag
+            break
         advisory = advisory_for(job)
         image_paths, cover_path, data_path = image_paths_for_job(job)
         label = f"{TECHNOLOGIES[job.primary_key]['name']} / {job.article_type}"
