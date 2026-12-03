@@ -2,23 +2,29 @@
 import type { Theme } from "../config/domains";
 import { formatStars } from "../lib/catalog";
 import type { ProjectHealth } from "../lib/project-health";
+import { projectDisplayName } from "../lib/preview-text";
 
 /**
  * Health & momentum as a short paragraph of plain sentences (crawlable text with
  * internal links) for the left column, under Tags. Only facts the page doesn't
  * already show: activity status, rank in the gallery and in its category,
- * and 30-day star growth (alternatives are a sidebar box). Stars/forks/issues live in the header,
+ * 30-day star growth, the projects ranked next to it, its share of the
+ * category's stars, and forks/issues per star against the gallery median
+ * (alternatives are a sidebar box). Stars/forks/issues live in the header,
  * last commit, license and versions in the sidebar.
  */
 interface Props {
+  /** The project's star count, for thresholds on the derived remarks. */
+  stars: number;
   theme: Theme; health: ProjectHealth; name: string;
   /** Ink for ranks, links and the icon, readable on the card's background. */
   accent: string;
   /** Terminal card (#101410) instead of a white one. */
   dark?: boolean;
 }
-const { theme, health, name, accent, dark = false } = Astro.props;
-const { activity, rank, categoryRank, growth } = health;
+const { theme, health, name, accent, stars: starsOf, dark = false } = Astro.props;
+const { activity, rank, categoryRank, growth, neighbors, categoryShare, engagement } = health;
+const base = `/${theme.slug}`;
 const n = (v: number) => v.toLocaleString("en-US");
 // A grey brand accent (Express) would make the highlights dimmer than the body
 // text: fall back to the strong ink so ranks and links still stand out.
@@ -34,6 +40,20 @@ const growthText = growth
     ? `It gained ${formatStars(growth.delta)} stars in the last 30 days (+${growth.percent}%).`
     : `It lost ${formatStars(-growth.delta)} stars in the last 30 days.`
   : "";
+
+// "8.0" → "8", "8.5" stays.
+const dec = (v: number) => String(Math.round(v * 10) / 10);
+// Compare a ratio with the gallery median: ±20% counts as "in line".
+const vs = (v: number, m: number, more: string, fewer: string) =>
+  v > m * 1.2 ? more : v < m * 0.8 ? fewer : "in line with";
+const forksCmp = engagement ? vs(engagement.forksPer100, engagement.forksMedian, "more than", "fewer than") : "";
+const issuesCmp = engagement?.issuesPer100 != null ? vs(engagement.issuesPer100, engagement.issuesMedian, "more than", "fewer than") : "";
+// The fork remark only means something once a project has a real audience.
+const forkNote = engagement && forksCmp === "more than" && starsOf >= 1000 ? " People often fork it to customize or self-host it." : "";
+const leader = categoryRank?.position === 1;
+// Under 1% of a category's stars is noise, not a fact worth a sentence.
+const share = categoryShare != null && categoryShare >= 1 ? categoryShare : null;
+const link = (p: { slug: string }) => `${base}/project/${p.slug}/`;
 ---
 <div class="hm" style={`--hm-title:${dark ? "#f1f6f2" : "#16201b"}; --hm-ink:${dark ? "#c7d0ca" : "#3a443f"}; --hm-muted:${dark ? "#a8b2ab" : "#5c665f"}; --hm-accent:${hi};`}>
   <svg class="hm-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"></polyline><polyline points="14 7 21 7 21 14"></polyline></svg>
@@ -41,9 +61,35 @@ const growthText = growth
     <h2 class="hm-title">Health &amp; momentum</h2>
     <p>
       {name} {status && <>{status} and </>}ranks <strong>#{n(rank.position)}</strong> of {n(rank.of)} {theme.techName} projects
-      by GitHub stars <span class="hm-muted">(top {rank.topPercent}%)</span>{categoryRank ? <>, and <strong>#{n(categoryRank.position)}</strong> of {n(categoryRank.of)} in <a href={categoryRank.href}>{categoryRank.label}</a>.</> : "."}
+      by GitHub stars{rank.topPercent <= 50 && <> <span class="hm-muted">(top {rank.topPercent}%)</span></>}{categoryRank ? <>, and <strong>#{n(categoryRank.position)}</strong> of {n(categoryRank.of)} in <a href={categoryRank.href}>{categoryRank.label}</a>.</> : "."}
       {growthText && <> {growthText}</>}
     </p>
+    {(neighbors.above || neighbors.below) && (
+      <p>
+        {neighbors.above && neighbors.below && <>
+          In the {theme.techName} ranking it sits between <a href={link(neighbors.above)}>{projectDisplayName(neighbors.above)}</a> <span class="hm-muted">(#{n(rank.position - 1)}, ★ {formatStars(neighbors.above.stars)})</span>{" "}
+          and <a href={link(neighbors.below)}>{projectDisplayName(neighbors.below)}</a> <span class="hm-muted">(#{n(rank.position + 1)}, ★ {formatStars(neighbors.below.stars)})</span>.
+        </>}
+        {!neighbors.above && neighbors.below && <>
+          It is the most-starred {theme.techName} project in the gallery, ahead of <a href={link(neighbors.below)}>{projectDisplayName(neighbors.below)}</a> <span class="hm-muted">(★ {formatStars(neighbors.below.stars)})</span>.
+        </>}
+        {neighbors.above && !neighbors.below && <>
+          It comes right after <a href={link(neighbors.above)}>{projectDisplayName(neighbors.above)}</a> <span class="hm-muted">(#{n(rank.position - 1)})</span> in the {theme.techName} ranking.
+        </>}
+        {share != null && categoryRank && <>
+          {" "}{leader ? <>As the leader of {categoryRank.label}, it</> : "It"} holds <strong>{dec(share)}%</strong> of all the stars in that category.
+        </>}
+      </p>
+    )}
+    {engagement && (
+      <p>
+        For every 100 stars it has <strong>{dec(engagement.forksPer100)}</strong> forks, {forksCmp} the typical {theme.techName} project <span class="hm-muted">({dec(engagement.forksMedian)})</span>
+        {engagement.issuesPer100 != null
+          ? <>, and <strong>{dec(engagement.issuesPer100)}</strong> open issues, {issuesCmp} typical <span class="hm-muted">({dec(engagement.issuesMedian)})</span>.</>
+          : "."}
+        {forkNote}
+      </p>
+    )}
   </div>
 </div>
 
@@ -53,6 +99,7 @@ const growthText = growth
   .hm-body { min-width: 0; flex: 1; }
   .hm-title { margin: 0 0 6px; font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--hm-title); }
   .hm p { margin: 0; font-size: 16px; line-height: 1.7; }
+  .hm p + p { margin-top: 10px; }
   .hm strong { color: var(--hm-accent); font-weight: 700; font-variant-numeric: tabular-nums; }
   .hm-muted { color: var(--hm-muted); }
   .hm a { color: var(--hm-accent); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }

@@ -147,7 +147,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
           <InstallBox theme={theme} project={project} />
         </div>
         <div style="margin-top:34px; background:#101410; border:1px solid #1f2622; border-radius:10px; padding:18px 20px;">
-          <HealthBox theme={theme} health={health} name={displayName} accent={accentText} dark />
+          <HealthBox theme={theme} health={health} name={displayName} stars={project.stars} accent={accentText} dark />
         </div>
         <BadgeSnippet pageUrl={canonicalPageUrl} accent={accentText} radius="10px" dark />
         {project.stack.length > 0 && (
@@ -258,7 +258,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
           <InstallBox theme={theme} project={project} />
         </div>
         <div style={`margin-top:34px; background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:20px 22px;`}>
-          <HealthBox theme={theme} health={health} name={displayName} accent={readableOnLight(chipColor)} />
+          <HealthBox theme={theme} health={health} name={displayName} stars={project.stars} accent={readableOnLight(chipColor)} />
         </div>
         <BadgeSnippet pageUrl={canonicalPageUrl} accent={readableOnLight(chipColor)} radius={radius} />
         {project.stack.length > 0 && (

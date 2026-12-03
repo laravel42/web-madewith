@@ -20,6 +20,18 @@ export interface ProjectHealth {
   community: { forks?: number; issues?: number; watchers?: number } | null;
   license: { name: string; summary: string; tone: ActivityTone };
   alternatives: Project[];
+  /** The projects ranked just above and below in the gallery (by stars). */
+  neighbors: { above: Project | null; below: Project | null };
+  /** Share of all stars in its category, in percent (null when it has no category page). */
+  categoryShare: number | null;
+  /**
+   * Forks and open issues per 100 stars, next to the gallery's median of the same
+   * ratio, so the page can say "more forked than most". Null when the scrape has no forks.
+   */
+  engagement: {
+    forksPer100: number; forksMedian: number;
+    issuesPer100: number | null; issuesMedian: number;
+  } | null;
 }
 
 const DAY = 86_400_000;
@@ -58,8 +70,19 @@ function licenseOf(spdx: string | undefined): ProjectHealth["license"] {
 
 interface GalleryIndex {
   byStars: Map<string, number>;
+  sorted: Project[];
   byCategory: Map<string, Project[]>;
   total: number;
+  forksMedian: number;
+  issuesMedian: number;
+}
+
+const per100 = (n: number, stars: number) => (n / stars) * 100;
+function median(xs: number[]): number {
+  if (!xs.length) return 0;
+  const s = [...xs].sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 }
 const indexCache = new WeakMap<CatalogData, GalleryIndex>();
 
@@ -74,7 +97,13 @@ function galleryIndex(data: CatalogData): GalleryIndex {
     if (list) list.push(p);
     else byCategory.set(p.category, [p]);
   }
-  const index = { byStars, byCategory, total: sorted.length };
+  // Ratios are noisy on tiny repos: the medians only count projects with 100+ stars.
+  const sized = sorted.filter((p) => p.stars >= 100);
+  const index = {
+    byStars, sorted, byCategory, total: sorted.length,
+    forksMedian: median(sized.filter((p) => p.forks).map((p) => per100(p.forks!, p.stars))),
+    issuesMedian: median(sized.filter((p) => p.forks).map((p) => per100(p.issues ?? 0, p.stars))),
+  };
   indexCache.set(data, index);
   return index;
 }
@@ -105,5 +134,20 @@ export function projectHealth(project: Project, data: CatalogData, themeSlug: st
     community: community.forks || community.issues || community.watchers ? community : null,
     license: licenseOf(project.license),
     alternatives: inCategory.filter((p) => p.fullName.toLowerCase() !== key && project.category !== "Other").slice(0, 3),
+    neighbors: { above: index.sorted[position - 2] ?? null, below: index.sorted[position] ?? null },
+    categoryShare: (() => {
+      if (catPosition <= 0 || inCategory.length < 2 || project.category === "Other") return null;
+      const total = inCategory.reduce((sum, p) => sum + p.stars, 0);
+      return total > 0 ? Math.round((project.stars / total) * 1000) / 10 : null;
+    })(),
+    engagement:
+      project.forks && project.stars >= 100 && index.forksMedian > 0
+        ? {
+            forksPer100: Math.round(per100(project.forks, project.stars) * 10) / 10,
+            forksMedian: Math.round(index.forksMedian * 10) / 10,
+            issuesPer100: typeof project.issues === "number" ? Math.round(per100(project.issues, project.stars) * 10) / 10 : null,
+            issuesMedian: Math.round(index.issuesMedian * 10) / 10,
+          }
+        : null,
   };
 }
