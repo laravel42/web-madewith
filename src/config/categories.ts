@@ -7,6 +7,8 @@ export interface CategoryDef {
   color: string;
   bg: string;
   keywords: string[];
+  /** Catch-all ("Other"): listed on the browse screen, never offered as a filter chip or submit choice. */
+  hidden?: boolean;
 }
 
 export const CATEGORY_DEFS = raw.categories as CategoryDef[];
@@ -37,6 +39,9 @@ export const CATEGORY_META: Record<
 );
 
 export const CATEGORY_ORDER = CATEGORY_DEFS.map((c) => c.label);
+
+/** Categories a person can pick or filter by — everything except the catch-all. */
+export const PICKABLE_CATEGORIES = CATEGORY_DEFS.filter((c) => !c.hidden).map((c) => c.label);
 
 /** Tag filter order (categories prefixed with the "All" pill). */
 export const TAG_ORDER = ["All", ...CATEGORY_ORDER];
