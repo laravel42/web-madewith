@@ -2,11 +2,32 @@
 import type { Theme } from "../config/domains";
 import type { Project } from "../lib/catalog";
 import ProjectCard from "./ProjectCard.astro";
+import { galleryPageHref, pagerNumbers } from "../lib/gallery-pages";
 import "../styles/marquee-rows.css";
 
-interface Props { theme: Theme; projects: Project[]; }
-const { theme, projects } = Astro.props;
-const n = projects.length;
+interface Props {
+  theme: Theme;
+  /** Cards rendered into this page's HTML. */
+  projects: Project[];
+  /** Size of the whole set when `projects` is only its first slice (galleries). */
+  total?: number;
+  /** Fragment with every card, fetched on first search/sort/filter/page past the slice. */
+  moreUrl?: string;
+  /** Rank shown on the first card minus one (static /page/N/ pages). */
+  rankOffset?: number;
+  /** Crawlable page links; hidden once the interactive pager takes over. */
+  staticPager?: { current: number; count: number };
+  /** false: plain list, no client-side engine (static /page/N/ pages). */
+  interactive?: boolean;
+}
+const { theme, projects, total, moreUrl, rankOffset = 0, staticPager, interactive = true } = Astro.props;
+const n = total ?? projects.length;
+const gridRole = interactive ? "grid" : "static-grid";
+const rankOf = (i: number) => {
+  const r = i + 1 + rankOffset;
+  return (r < 10 ? "0" : "") + r;
+};
+const pagerNums = staticPager ? pagerNumbers(staticPager.current, staticPager.count) : [];
 const countFormat = theme.variant === "terminal" ? "terminal" : "minimal";
 const countInitial = countFormat === "terminal" ? `// ${n} result${n === 1 ? "" : "s"}` : `${n} project${n === 1 ? "" : "s"}`;
 
@@ -21,22 +42,50 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
 {theme.editorial ? (
   <div class="shell-pad-x mw-project-grid mw-full-bleed" style={`max-width:1200px; margin:0 auto; padding:${gridPadTop} 32px 80px; background:${theme.bg};`}>
     <div data-role="count" data-format="minimal" style={`font-size:13px; color:${muted}; margin:18px 0;`}>{countInitial}</div>
-    <div data-role="grid" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;">
-      {projects.map((p, i) => <ProjectCard theme={theme} project={p} rank={(i < 9 ? "0" : "") + (i + 1)} priority={i < 3} />)}
+    <div data-role={gridRole} data-total={n} data-more={moreUrl} style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;">
+      {projects.map((p, i) => <ProjectCard theme={theme} project={p} rank={rankOf(i)} priority={i < 3 && rankOffset === 0} />)}
       <div data-role="empty" hidden style={`grid-column:1 / -1; padding:60px 20px; text-align:center; color:${muted}; font-size:15px; border-right:1px solid #e8e8e8; border-bottom:1px solid #e8e8e8;`}>No projects match your search.</div>
     </div>
     <div class="grid-slideshow" data-role="project-marquee"></div>
     <div data-role="pager" class="pager" hidden></div>
+    {staticPager && staticPager.count > 1 && (
+      <nav data-role="static-pager" class="pager" aria-label="Gallery pages">
+        {staticPager.current > 1 && <a class="pager-btn" href={galleryPageHref(theme.slug, staticPager.current - 1)} rel="prev">‹</a>}
+        {pagerNums.map((num, i) => (
+          <>
+            {i > 0 && num - pagerNums[i - 1] > 1 && <span class="pager-gap">…</span>}
+            {num === staticPager.current
+              ? <span class="pager-btn is-active" aria-current="page">{num}</span>
+              : <a class="pager-btn" href={galleryPageHref(theme.slug, num)}>{num}</a>}
+          </>
+        ))}
+        {staticPager.current < staticPager.count && <a class="pager-btn" href={galleryPageHref(theme.slug, staticPager.current + 1)} rel="next">›</a>}
+      </nav>
+    )}
   </div>
 ) : (
   <div class="shell-pad-x mw-project-grid mw-full-bleed" style={`max-width:1200px; margin:0 auto; padding:${gridPadTop} 32px 80px; background:${theme.bg};`}>
     <div data-role="count" data-format={countFormat} style={`font-size:${theme.variant === "terminal" ? "12px" : "13px"}; color:${muted}; margin-bottom:${theme.variant === "terminal" ? "16px" : "18px"};`}>{countInitial}</div>
-    <div data-role="grid" style={`display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:${theme.variant === "terminal" ? "18px" : "24px"};`}>
-      {projects.map((p, i) => <ProjectCard theme={theme} project={p} rank={(i < 9 ? "0" : "") + (i + 1)} priority={i < 3} />)}
+    <div data-role={gridRole} data-total={n} data-more={moreUrl} style={`display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:${theme.variant === "terminal" ? "18px" : "24px"};`}>
+      {projects.map((p, i) => <ProjectCard theme={theme} project={p} rank={rankOf(i)} priority={i < 3 && rankOffset === 0} />)}
       <div data-role="empty" hidden style={`grid-column:1 / -1; padding:60px 20px; text-align:center; color:${muted}; font-size:15px;`}>No projects match your search.</div>
     </div>
     <div class="grid-slideshow" data-role="project-marquee"></div>
     <div data-role="pager" class="pager" hidden></div>
+    {staticPager && staticPager.count > 1 && (
+      <nav data-role="static-pager" class="pager" aria-label="Gallery pages">
+        {staticPager.current > 1 && <a class="pager-btn" href={galleryPageHref(theme.slug, staticPager.current - 1)} rel="prev">‹</a>}
+        {pagerNums.map((num, i) => (
+          <>
+            {i > 0 && num - pagerNums[i - 1] > 1 && <span class="pager-gap">…</span>}
+            {num === staticPager.current
+              ? <span class="pager-btn is-active" aria-current="page">{num}</span>
+              : <a class="pager-btn" href={galleryPageHref(theme.slug, num)}>{num}</a>}
+          </>
+        ))}
+        {staticPager.current < staticPager.count && <a class="pager-btn" href={galleryPageHref(theme.slug, staticPager.current + 1)} rel="next">›</a>}
+      </nav>
+    )}
   </div>
 )}
 
@@ -50,7 +99,7 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
     const grid = document.querySelector<HTMLElement>('[data-role="grid"]');
     if (!grid || grid.dataset.catalogInitialized) return;
     grid.dataset.catalogInitialized = "true";
-    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-role="card"]'));
+    let cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-role="card"]'));
     const empty = grid.querySelector<HTMLElement>('[data-role="empty"]');
     const marqueeHost = document.querySelector<HTMLElement>('[data-role="project-marquee"]');
     const search = document.querySelector<HTMLInputElement>('[data-role="search"]');
@@ -60,6 +109,37 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
     const count = document.querySelector<HTMLElement>('[data-role="count"]');
     const pager = document.querySelector<HTMLElement>('[data-role="pager"]');
     const PER_PAGE = 24;
+
+    // Galleries ship only their first slice of cards; the rest sit in a fragment
+    // (data-more) that is fetched once, the first time search, sort, a filter or
+    // a page past the slice needs them. Crawlers and no-JS visitors use the
+    // static /page/N/ links instead, hidden here.
+    const fullTotal = Number(grid.dataset.total || cards.length);
+    const moreUrl = grid.dataset.more;
+    document.querySelector<HTMLElement>('[data-role="static-pager"]')?.setAttribute("hidden", "");
+    const allLoaded = () => !moreUrl || cards.length >= fullTotal;
+    let loading: Promise<void> | null = null;
+    function ensureAll(): Promise<void> {
+      if (allLoaded()) return Promise.resolve();
+      loading ??= fetch(moreUrl!)
+        .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
+        .then((html) => {
+          const fresh = Array.from(
+            new DOMParser().parseFromString(html, "text/html").querySelectorAll<HTMLElement>('[data-role="card"]'),
+          );
+          if (fresh.length <= cards.length) return;
+          for (const c of cards) c.remove();
+          for (const c of fresh) grid!.insertBefore(document.adoptNode(c), empty);
+          cards = fresh;
+        })
+        .catch(() => { loading = null; }); // keep the slice; a later interaction retries
+      return loading;
+    }
+    /** Run now on what's loaded, then again once the full set arrives. */
+    function applyAll() {
+      apply();
+      if (!allLoaded()) ensureAll().then(apply);
+    }
     const mobile = window.matchMedia("(max-width: 560px)");
     let destroyMarquee = () => {};
 
@@ -123,7 +203,8 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
 
     function goTo(p: number) {
       page = p;
-      apply();
+      if ((p - 1) * PER_PAGE >= cards.length && !allLoaded()) ensureAll().then(apply);
+      else apply();
       count?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
@@ -171,7 +252,8 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
 
       // filter → the full matching set (across all pages), in sorted order
       const matched = ordered.filter((c) => matchActive(c) && (!query || hayOf(c).includes(query)));
-      const total = matched.length;
+      // Unfiltered and not fully loaded yet: count and page the whole gallery.
+      const total = allLoaded() || query || active.type !== "all" ? matched.length : fullTotal;
       const pages = Math.max(1, Math.ceil(total / PER_PAGE));
       page = Math.min(Math.max(1, page), pages);
 
@@ -201,14 +283,15 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
       syncMarquee();
     }
 
-    search?.addEventListener("input", () => { query = search.value.trim().toLowerCase(); page = 1; apply(); });
+    search?.addEventListener("input", () => { query = search.value.trim().toLowerCase(); page = 1; applyAll(); });
+    search?.addEventListener("focus", () => { ensureAll(); }, { once: true });
 
     sortBtn?.addEventListener("click", () => {
       const i = SORT_CYCLE.indexOf(sort);
       sort = SORT_CYCLE[(i + 1) % SORT_CYCLE.length];
       if (sortLabel) sortLabel.textContent = sortLabelText(sort);
       page = 1;
-      apply();
+      applyAll();
     });
 
     for (const tag of tags) {
@@ -220,12 +303,14 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
         syncPills();
         syncURL();
         page = 1;
-        apply();
+        applyAll();
       });
     }
 
     mobile.addEventListener("change", syncMarquee);
-    apply();
+    // A deep-linked filter (?tag=, ?author=, …) needs the whole set.
+    if (active.type !== "all") applyAll();
+    else apply();
   }
   initCatalog();
   document.addEventListener("astro:page-load", initCatalog);

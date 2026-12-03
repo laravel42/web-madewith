@@ -1,0 +1,31 @@
+---
+import { DOMAINS, getResolvedTheme } from "../../../config/domains";
+import { getCatalog, rankedProjects } from "../../../lib/catalog";
+import { GALLERY_PAGE_SIZE } from "../../../lib/gallery-pages";
+import ProjectCard from "../../../components/ProjectCard.astro";
+
+// Every card of a gallery as one fragment. Not a page for people or search
+// engines: the gallery's search/sort/filter engine fetches it on first use and
+// moves the cards into its grid (styles come from the gallery page, which
+// renders the same ProjectCard component).
+export function getStaticPaths() {
+  return DOMAINS.filter((theme) => getCatalog(theme.slug).projects.length > GALLERY_PAGE_SIZE).map((theme) => ({
+    params: { domain: theme.slug },
+    props: { themeSlug: theme.slug },
+  }));
+}
+
+const { themeSlug } = Astro.props as { themeSlug: string };
+const theme = getResolvedTheme(themeSlug);
+const projects = rankedProjects(getCatalog(theme.slug));
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{theme.techName} cards</title>
+  </head>
+  <body>
+    {projects.map((p, i) => <ProjectCard theme={theme} project={p} rank={(i < 9 ? "0" : "") + (i + 1)} />)}
+  </body>
+</html>

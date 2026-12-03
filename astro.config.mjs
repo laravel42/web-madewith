@@ -50,6 +50,7 @@ export default defineConfig({
         !/^\/admin(\/|$)/.test(new URL(page).pathname) &&
         !/\/(newsletter|submit|llm)\/?$/.test(page) &&
         !/\/og\.png$/.test(page) &&
+        !/^\/[^/]+\/cards\/$/.test(new URL(page).pathname) &&
         !duplicatePaths.has(new URL(page).pathname),
       serialize(item) {
         const path = new URL(item.url).pathname;
