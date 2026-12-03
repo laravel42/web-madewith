@@ -1,200 +1,121 @@
 ---
 import type { Theme } from "../config/domains";
-import { readableOn, readableOnSurfaceDark, tint } from "../config/accessible-color";
 import { formatStars } from "../lib/catalog";
 import type { ActivityTone, ProjectHealth } from "../lib/project-health";
 import { projectDisplayName } from "../lib/preview-text";
 
+/**
+ * Health & momentum as one compact strip of key numbers (GitHub-header style),
+ * with the license and alternatives on a single line underneath.
+ */
 interface Props { theme: Theme; health: ProjectHealth; dark?: boolean; }
 const { theme, health, dark = false } = Astro.props;
 const base = `/${theme.slug}`;
 const { activity, rank, categoryRank, growth, releases, community, license, alternatives } = health;
 
-// Surfaces: a faint wash of the gallery's accent so the box belongs to its theme.
-const shell = dark ? "#0c0f0e" : "#ffffff";
-const surface = dark ? tint(theme.accent, 7, "#0f1311") : tint(theme.accent, 4, "#ffffff");
-const tile = dark ? "#121715" : "#ffffff";
-const border = dark ? "#232a26" : tint(theme.accent, 14, "#e6ebe8");
 const ink = dark ? "#eef3ef" : "#16201b";
 const muted = dark ? "#a3ada6" : "#5c665f";
-const accentInk = dark ? readableOnSurfaceDark(theme.accent, tile) : readableOn(theme.accent, tile);
-const radius = Math.min(theme.radius, 16);
-
-const TONES: Record<ActivityTone, { fg: string; bg: string }> = dark
-  ? { good: { fg: "#4ade80", bg: "rgba(74,222,128,.12)" }, ok: { fg: "#fbbf24", bg: "rgba(251,191,36,.12)" }, warn: { fg: "#f87171", bg: "rgba(248,113,113,.12)" } }
-  : { good: { fg: "#15803d", bg: "#dcfce7" }, ok: { fg: "#a16207", bg: "#fef3c7" }, warn: { fg: "#b91c1c", bg: "#fee2e2" } };
+const border = dark ? "#262d29" : "#e3e8e5";
+const bg = dark ? "rgba(255,255,255,.03)" : "#ffffff";
+const tone: Record<ActivityTone, string> = dark
+  ? { good: "#4ade80", ok: "#fbbf24", warn: "#f87171" }
+  : { good: "#16a34a", ok: "#b45309", warn: "#dc2626" };
 const n = (v: number) => v.toLocaleString("en-US");
-// Bar for "top X%": a top-1% project fills it, the median half of it.
-const topFill = Math.max(4, Math.min(100, 100 - rank.topPercent + 1));
-const heading = theme.variant === "terminal" ? "health & momentum" : "Health & momentum";
-// Monorepo tags carry the package name ("shadcn@4.21.0", "@scope/pkg@0.3.1"):
-// the tile shows the version, the full tag is in the tooltip.
+// Monorepo tags carry the package name ("shadcn@4.21.0"): show the version.
 const releaseName = releases?.latest.name ?? "";
 const releaseShort = releaseName.lastIndexOf("@") > 0 ? releaseName.slice(releaseName.lastIndexOf("@") + 1) : releaseName;
+const activityShort = activity ? { good: "Active", ok: "Maintained", warn: "Inactive" }[activity.tone] : "";
 ---
-<section class="hb" aria-labelledby="hb-title"
-  style={`--hb-surface:${surface}; --hb-tile:${tile}; --hb-border:${border}; --hb-ink:${ink}; --hb-muted:${muted}; --hb-accent:${accentInk}; --hb-accent-raw:${theme.accent}; --hb-radius:${radius}px; --hb-shell:${shell};`}>
-  <header class="hb-head">
-    <div class="hb-title-wrap">
-      <span class="hb-icon" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 12h4l2.5-6 5 12L17 12h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-      <h2 id="hb-title" class="disp hb-title">{heading}</h2>
-    </div>
+<section class="hs" aria-labelledby="hs-title"
+  style={`--hs-ink:${ink}; --hs-muted:${muted}; --hs-border:${border}; --hs-bg:${bg}; --hs-radius:${Math.min(theme.radius, 12)}px;`}>
+  <h2 id="hs-title" class="hs-title">Health &amp; momentum</h2>
+
+  <div class="hs-strip">
     {activity && (
-      <span class="hb-pill" style={`color:${TONES[activity.tone].fg}; background:${TONES[activity.tone].bg};`}>
-        <span class="hb-dot" style={`background:${TONES[activity.tone].fg};`}></span>{activity.label}
-      </span>
+      <div class="hs-cell" title={activity.detail}>
+        <span class="hs-dot" style={`background:${tone[activity.tone]};`}></span>
+        <strong>{activityShort}</strong><span class="hs-sub">{activity.short === "today" ? "today" : `${activity.short} ago`}</span>
+      </div>
     )}
-  </header>
-
-  <div class="hb-grid">
-    <div class="hb-tile">
-      <span class="hb-label">Popularity</span>
-      <span class="hb-value">#{n(rank.position)}</span>
-      <span class="hb-caption">of {n(rank.of)} {theme.techName} projects</span>
-      <span class="hb-bar" role="img" aria-label={`Top ${rank.topPercent}% by GitHub stars`}><span style={`width:${topFill}%;`}></span></span>
-      <span class="hb-caption hb-strong">Top {rank.topPercent}%</span>
+    <div class="hs-cell" title={`#${n(rank.position)} of ${n(rank.of)} ${theme.techName} projects by GitHub stars`}>
+      <strong>#{n(rank.position)}</strong><span class="hs-sub">{theme.techName} · top {rank.topPercent}%</span>
     </div>
-
     {categoryRank && (
-      <a class="hb-tile hb-link" href={categoryRank.href}>
-        <span class="hb-label">In {categoryRank.label}</span>
-        <span class="hb-value">#{n(categoryRank.position)}</span>
-        <span class="hb-caption">of {n(categoryRank.of)} {categoryRank.label.toLowerCase()} projects</span>
-        <span class="hb-more">See the category →</span>
+      <a class="hs-cell hs-link" href={categoryRank.href} title={`#${n(categoryRank.position)} of ${n(categoryRank.of)} in ${categoryRank.label}`}>
+        <strong>#{n(categoryRank.position)}</strong><span class="hs-sub">{categoryRank.label}</span>
       </a>
     )}
-
-    {activity && (
-      <div class="hb-tile">
-        <span class="hb-label">Last commit</span>
-        <span class="hb-value" style={`color:${TONES[activity.tone].fg};`}>{activity.short}</span>
-        <span class="hb-caption">{activity.detail}</span>
-      </div>
-    )}
-
     {growth && (
-      <div class="hb-tile">
-        <span class="hb-label">Momentum · 30 days</span>
-        <span class="hb-value" style={`color:${growth.delta > 0 ? TONES.good.fg : TONES.warn.fg};`}>{growth.delta > 0 ? "+" : ""}{formatStars(growth.delta)} ★</span>
-        <span class="hb-caption">{growth.delta > 0 ? "+" : ""}{growth.percent}% stars</span>
+      <div class="hs-cell" title={`${growth.percent}% stars in the last 30 days`}>
+        <strong style={`color:${growth.delta > 0 ? tone.good : tone.warn};`}>{growth.delta > 0 ? "+" : ""}{formatStars(growth.delta)}</strong><span class="hs-sub">★ 30 days</span>
       </div>
     )}
-
     {releases && (
-      <a class="hb-tile hb-link" href={releases.latest.url} target="_blank" rel="noopener">
-        <span class="hb-label">Latest release</span>
-        <span class="hb-value hb-mono hb-ellipsis" title={releaseName}>{releaseShort}</span>
-        <span class="hb-caption">{releases.count > 1 ? `${releases.count} recent releases` : "on GitHub"} ↗</span>
+      <a class="hs-cell hs-link" href={releases.latest.url} target="_blank" rel="noopener" title={releaseName}>
+        <strong class="hs-mono">{releaseShort}</strong><span class="hs-sub">latest</span>
       </a>
     )}
-
-    {community && (
-      <div class="hb-tile">
-        <span class="hb-label">Community</span>
-        <div class="hb-stats">
-          {community.forks && <span><strong>{formatStars(community.forks)}</strong> forks</span>}
-          {community.issues && <span><strong>{formatStars(community.issues)}</strong> open issues</span>}
-          {community.watchers && <span><strong>{formatStars(community.watchers)}</strong> watchers</span>}
-        </div>
+    {community?.forks && (
+      <div class="hs-cell">
+        <strong>{formatStars(community.forks)}</strong><span class="hs-sub">forks</span>
+      </div>
+    )}
+    {community?.issues && (
+      <div class="hs-cell">
+        <strong>{formatStars(community.issues)}</strong><span class="hs-sub">issues</span>
       </div>
     )}
   </div>
 
-  <div class="hb-license">
-    <span class="hb-badge" style={`color:${TONES[license.tone].fg}; background:${TONES[license.tone].bg};`}>{license.name}</span>
-    <span class="hb-license-text">{license.summary}</span>
-  </div>
-
+  <p class="hs-line">
+    <span class="hs-badge" style={`color:${tone[license.tone]}; border-color:${tone[license.tone]};`}>{license.name}</span>
+    <span>{license.summary}</span>
+  </p>
   {alternatives.length > 0 && categoryRank && (
-    <div class="hb-alts">
-      <span class="hb-label">Alternatives</span>
-      <div class="hb-chips">
-        {alternatives.map((p) => (
-          <a class="hb-chip" href={`${base}/project/${p.slug}/`}>
-            <span class="hb-chip-name">{projectDisplayName(p)}</span>
-            <span class="hb-chip-stars">★ {formatStars(p.stars)}</span>
-          </a>
-        ))}
-        <a class="hb-chip hb-chip-all" href={categoryRank.href}>All {categoryRank.label} →</a>
-      </div>
-    </div>
+    <p class="hs-line">
+      <span class="hs-key">Alternatives:</span>
+      {alternatives.map((p, i) => <>{i > 0 && <span class="hs-sep">·</span>}<a href={`${base}/project/${p.slug}/`}>{projectDisplayName(p)}</a></>)}
+      <span class="hs-sep">·</span><a class="hs-muted-link" href={categoryRank.href}>all {categoryRank.label}</a>
+    </p>
   )}
 </section>
 
 <style>
-  .hb {
-    margin-top: 44px;
-    padding: 22px;
-    border: 1px solid var(--hb-border);
-    border-radius: var(--hb-radius);
-    background: var(--hb-surface);
-    color: var(--hb-ink);
-    position: relative;
+  .hs { margin-top: 36px; color: var(--hs-ink); }
+  .hs-title {
+    margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+    color: var(--hs-muted);
+  }
+  .hs-strip {
+    display: flex; flex-wrap: wrap;
+    border: 1px solid var(--hs-border); border-radius: var(--hs-radius); background: var(--hs-bg);
     overflow: hidden;
   }
-  /* accent hairline across the top edge */
-  .hb::before {
-    content: "";
-    position: absolute; inset: 0 0 auto 0; height: 3px;
-    background: linear-gradient(90deg, var(--hb-accent-raw), transparent 85%);
-  }
-  .hb-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-  .hb-title-wrap { display: flex; align-items: center; gap: 10px; }
-  .hb-icon {
-    width: 32px; height: 32px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
-    color: var(--hb-accent); background: var(--hb-tile); border: 1px solid var(--hb-border);
-  }
-  .hb-title { font-size: 19px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
-  .hb-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px; }
-  .hb-dot { width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 20%, transparent); }
-
-  .hb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-  .hb-tile {
-    display: flex; flex-direction: column; gap: 3px; min-width: 0;
-    padding: 14px 15px; border-radius: calc(var(--hb-radius) - 4px);
-    background: var(--hb-tile); border: 1px solid var(--hb-border);
+  .hs-cell {
+    display: flex; align-items: baseline; gap: 6px; flex: 1 1 auto;
+    padding: 11px 16px; font-size: 14px; white-space: nowrap;
+    border-left: 1px solid var(--hs-border); margin-left: -1px;
     color: inherit; text-decoration: none;
   }
-  .hb-link { transition: border-color .15s, transform .15s; }
-  .hb-link:hover { border-color: var(--hb-accent); transform: translateY(-1px); }
-  .hb-link:focus-visible { outline: 2px solid var(--hb-accent); outline-offset: 2px; }
-  .hb-label { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--hb-muted); }
-  .hb-value { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-top: 2px; overflow-wrap: anywhere; }
-  .hb-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal; }
-  .hb-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 20px; font-weight: 700; }
-  .hb-caption { font-size: 13px; color: var(--hb-muted); line-height: 1.4; }
-  .hb-strong { color: var(--hb-accent); font-weight: 700; }
-  .hb-more { font-size: 12.5px; font-weight: 600; color: var(--hb-accent); margin-top: auto; padding-top: 6px; }
-  .hb-bar { display: block; height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--hb-muted) 18%, transparent); margin-top: 8px; overflow: hidden; }
-  .hb-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--hb-accent-raw); }
-  .hb-stats { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; font-size: 13.5px; color: var(--hb-muted); }
-  .hb-stats strong { color: var(--hb-ink); font-size: 16px; margin-right: 3px; }
+  .hs-cell strong { font-size: 15.5px; font-weight: 750; }
+  .hs-sub { color: var(--hs-muted); font-size: 13px; }
+  .hs-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px !important; }
+  .hs-dot { width: 8px; height: 8px; border-radius: 50%; align-self: center; }
+  .hs-link:hover strong, .hs-link:hover .hs-sub { text-decoration: underline; text-underline-offset: 3px; }
+  .hs-link:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 
-  .hb-license {
-    display: flex; align-items: flex-start; gap: 12px; margin-top: 10px; padding: 12px 15px;
-    border-radius: calc(var(--hb-radius) - 4px); background: var(--hb-tile); border: 1px solid var(--hb-border);
+  .hs-line { margin: 10px 2px 0; font-size: 13.5px; line-height: 1.5; color: var(--hs-muted); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
+  .hs-line a { color: var(--hs-ink); font-weight: 600; text-decoration: none; }
+  .hs-line a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .hs-line .hs-muted-link { color: var(--hs-muted); font-weight: 500; }
+  .hs-key { color: var(--hs-ink); font-weight: 600; }
+  .hs-sep { opacity: .5; }
+  .hs-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700;
+    padding: 1px 7px; border: 1px solid; border-radius: 5px;
   }
-  .hb-badge { flex: none; font-size: 12.5px; font-weight: 800; padding: 3px 10px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .hb-license-text { font-size: 14px; line-height: 1.5; }
-
-  .hb-alts { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
-  .hb-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .hb-chip {
-    display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
-    background: var(--hb-tile); border: 1px solid var(--hb-border); color: inherit; text-decoration: none; font-size: 13.5px;
-    transition: border-color .15s;
-  }
-  .hb-chip:hover { border-color: var(--hb-accent); }
-  .hb-chip-name { font-weight: 700; }
-  .hb-chip-stars { color: var(--hb-muted); font-size: 12.5px; }
-  .hb-chip-all { color: var(--hb-accent); font-weight: 600; }
 
   @media (max-width: 560px) {
-    .hb { padding: 16px; }
-    .hb-grid { grid-template-columns: 1fr 1fr; }
-    .hb-value { font-size: 22px; }
-    .hb-license { flex-direction: column; gap: 8px; }
+    .hs-cell { flex: 1 1 45%; padding: 10px 12px; border-top: 1px solid var(--hs-border); margin-top: -1px; }
   }
 </style>
