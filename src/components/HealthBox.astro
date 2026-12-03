@@ -39,21 +39,40 @@ const growthText = growth
 ---
 <div class="hm" style={`--hm-ink:${dark ? "#c7d0ca" : "#3a443f"}; --hm-muted:${dark ? "#a8b2ab" : "#5c665f"}; --hm-accent:${hi};`}>
   <svg class="hm-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"></polyline><polyline points="14 7 21 7 21 14"></polyline></svg>
-  <p>
-    {name} {status && <>{status} and </>}ranks <strong>#{n(rank.position)}</strong> of {n(rank.of)} {theme.techName} projects
-    by GitHub stars <span class="hm-muted">(top {rank.topPercent}%)</span>{categoryRank ? <>, and <strong>#{n(categoryRank.position)}</strong> of {n(categoryRank.of)} in <a href={categoryRank.href}>{categoryRank.label}</a>.</> : "."}
-    {growthText && <> {growthText}</>}
+  <div class="hm-body">
+    <p>
+      {name} {status && <>{status} and </>}ranks <strong>#{n(rank.position)}</strong> of {n(rank.of)} {theme.techName} projects
+      by GitHub stars <span class="hm-muted">(top {rank.topPercent}%)</span>{categoryRank ? <>, and <strong>#{n(categoryRank.position)}</strong> of {n(categoryRank.of)} in <a href={categoryRank.href}>{categoryRank.label}</a>.</> : "."}
+      {growthText && <> {growthText}</>}
+    </p>
     {alternatives.length > 0 && categoryRank && (
-      <> Popular alternatives: {alternatives.map((p, i) => <>{i > 0 && (i === alternatives.length - 1 ? " and " : ", ")}<a href={`${base}/project/${p.slug}/`}>{projectDisplayName(p)}</a></>)},
-      or browse <a href={categoryRank.href}>all {categoryRank.label} projects</a>.</>
+      <>
+        <h3 class="hm-alt-title">Popular alternatives</h3>
+        <ul class="hm-alts">
+          {alternatives.map((p) => (
+            <li>
+              <a href={`${base}/project/${p.slug}/`}>{projectDisplayName(p)}</a>
+              <span class="hm-muted">★ {formatStars(p.stars)}</span>
+            </li>
+          ))}
+        </ul>
+        <a class="hm-all" href={categoryRank.href}>All {categoryRank.label} projects →</a>
+      </>
     )}
-  </p>
+  </div>
 </div>
 
 <style>
   .hm { display: flex; gap: 16px; align-items: flex-start; color: var(--hm-ink); }
   .hm-icon { flex: 0 0 auto; margin-top: 4px; color: var(--hm-accent); }
+  .hm-body { min-width: 0; flex: 1; }
   .hm p { margin: 0; font-size: 16px; line-height: 1.7; }
+  .hm-alt-title { margin: 16px 0 8px; font-size: 16px; font-weight: 600; color: var(--hm-ink); }
+  .hm-alts { margin: 0; padding: 0 0 0 20px; font-size: 16px; line-height: 1.6; }
+  .hm-alts li { margin: 3px 0; }
+  .hm-alts li::marker { color: var(--hm-muted); }
+  .hm-alts .hm-muted { margin-left: 8px; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .hm .hm-all { display: inline-block; margin-top: 10px; font-size: 14.5px; }
   .hm strong { color: var(--hm-accent); font-weight: 700; font-variant-numeric: tabular-nums; }
   .hm-muted { color: var(--hm-muted); }
   .hm a { color: var(--hm-accent); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
