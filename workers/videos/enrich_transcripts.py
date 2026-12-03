@@ -408,6 +408,11 @@ def main() -> int:
     # OPENAI_BASE_URL (e.g. left over from routing some other tool through
     # OpenRouter) must not silently win over it.
     load_dotenv(ROOT / ".env", override=True)
+    # Project-wide local server (LLM_BASE_URL/LLM_MODEL in .env) unless a flag says otherwise.
+    if not args.base_url and os.getenv("LLM_BASE_URL"):
+        args.base_url = os.environ["LLM_BASE_URL"]
+        if not args.model and os.getenv("LLM_MODEL"):
+            args.model = os.environ["LLM_MODEL"]
     input_dir, out_dir = Path(args.input), Path(args.out)
     raw_files = sorted(input_dir.glob("*.json"))
     if args.video_id:

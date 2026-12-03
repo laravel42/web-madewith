@@ -58,15 +58,18 @@ bun run status         # what's queued: DB counts + local coverage
 | Command | Needs in `.env` | Tunables (env vars) |
 |---|---|---|
 | `add:projects` | `DATABASE_URL`, `GITHUB_TOKEN`, `LLM_API_KEY` + `LLM_BASE_URL` (or `OPENAI_API_KEY`) | `CRAWL_HOURS` (4) caps the crawl; `ENRICH_LIMIT` (25) caps LLM descriptions per run; `ENRICH_SINCE_DAYS` (14) |
-| `add:videos` | `DATABASE_URL`, `YOUTUBE_API_KEY`, LLM key (or a local LLM, below) | `LIMIT` (1000), `WORKERS` (8), `VPN_DIR` (~/vpn-wg) for IP rotation; `VIDEO_LLM_URL` + `VIDEO_LLM_MODEL` to summarise on a local server |
+| `add:videos` | `DATABASE_URL`, `YOUTUBE_API_KEY`, LLM key (or a local LLM, below) | `LIMIT` (1000), `WORKERS` (8), `VPN_DIR` (~/vpn-wg) for IP rotation; `VIDEO_LLM_URL` + `VIDEO_LLM_MODEL` (or the project-wide `LLM_BASE_URL`) for a local server |
 | `add:posts` | LLM key (`OPENROUTER_API_KEY` or `OPENAI_API_KEY`) | `BLOG_COUNT` (10), `BLOG_CONCURRENCY` (3) |
 
 `add:posts` bills an LLM for `BLOG_COUNT` brand-new articles on every run, so run it when you want more articles rather than on a schedule.
 
-Video summaries can run on a local OpenAI-compatible server instead of a paid API — e.g. LM Studio:
-`VIDEO_LLM_URL=http://localhost:1234/v1` and `VIDEO_LLM_MODEL=openai/gpt-oss-20b` in `.env`. Load the model
-with a context length of at least 16k (32k for long videos); LM Studio's 8k default overflows on longer
-transcripts. Transcription itself fetches YouTube's captions and can't move to a local model.
+Every pipeline LLM step — project descriptions, video summaries and description rewrites, blog
+articles — can run on a local OpenAI-compatible server instead of a paid API. For LM Studio, set in `.env`:
+`LLM_BASE_URL=http://localhost:1234/v1`, `LLM_MODEL=openai/gpt-oss-20b`, `LLM_API_KEY=lm-studio`, and load
+the model with a 32768 context length (the 8k default overflows on long transcripts and articles).
+Step-level settings still win (`FACTORY_BASE_URL`/`FACTORY_MODEL` for the blog, `VIDEO_LLM_URL`/`VIDEO_LLM_MODEL`
+for videos). Video transcription itself fetches YouTube's captions, and the site's chat widget runs on AWS,
+so neither uses the local model.
 
 ### Individual steps
 

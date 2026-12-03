@@ -58,6 +58,15 @@ POSTS = WORKERS_DIR / "posts"
 GITHUB = WORKERS_DIR / "github"
 UTILS = WORKERS_DIR / "utils"
 
+# Settings below (VIDEO_LLM_*, LLM_*, CRAWL_HOURS, ...) may live in the repo
+# .env; shell exports still win. Without this they were only seen when exported.
+try:
+    from dotenv import load_dotenv
+
+    load_dotenv(ROOT / ".env", override=False)
+except ImportError:  # outside workers/.venv; subcommands check need_venv()
+    pass
+
 VPN_DIR = Path(os.getenv("VPN_DIR", str(Path.home() / "vpn-wg")))
 LIMIT = os.getenv("LIMIT", "1000")
 WORKER_COUNT = os.getenv("WORKERS", "8")
@@ -70,8 +79,8 @@ ENRICH_SINCE_DAYS = os.getenv("ENRICH_SINCE_DAYS", "14")
 # Video summaries on a local OpenAI-compatible server (LM Studio, Ollama, vLLM)
 # instead of OpenAI/OpenRouter, e.g. VIDEO_LLM_URL=http://localhost:1234/v1 and
 # VIDEO_LLM_MODEL=openai/gpt-oss-20b. Unset: the hosted default.
-VIDEO_LLM_URL = os.getenv("VIDEO_LLM_URL", "")
-VIDEO_LLM_MODEL = os.getenv("VIDEO_LLM_MODEL", "")
+VIDEO_LLM_URL = os.getenv("VIDEO_LLM_URL") or os.getenv("LLM_BASE_URL", "")
+VIDEO_LLM_MODEL = os.getenv("VIDEO_LLM_MODEL") or os.getenv("LLM_MODEL", "")
 
 
 def video_llm_args() -> list[str]:

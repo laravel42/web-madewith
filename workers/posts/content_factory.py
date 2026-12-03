@@ -88,8 +88,12 @@ SITE_BLOG_DIR = _site_blog if _site_blog.is_absolute() else BASE_DIR / _site_blo
 # openai SDK only consults that env var when base_url is omitted. Model
 # precedence: FACTORY_MODEL > backend default (gpt-5-mini on OpenAI;
 # Sonnet 4.5 on OpenRouter for long-form editorial quality).
+# LLM_BASE_URL (+ LLM_MODEL) in the repo .env points every pipeline step at one
+# OpenAI-compatible server, e.g. LM Studio at http://localhost:1234/v1.
 if os.getenv("FACTORY_BASE_URL"):
     LLM_BASE_URL = os.environ["FACTORY_BASE_URL"]
+elif os.getenv("LLM_BASE_URL"):
+    LLM_BASE_URL = os.environ["LLM_BASE_URL"]
 elif os.getenv("OPENAI_API_KEY"):
     LLM_BASE_URL = "https://api.openai.com/v1"
 elif os.getenv("OPENROUTER_API_KEY"):
@@ -97,8 +101,11 @@ elif os.getenv("OPENROUTER_API_KEY"):
 else:
     LLM_BASE_URL = "https://api.openai.com/v1"
 LLM_USE_CHAT = "api.openai.com" not in LLM_BASE_URL
+LLM_IS_LOCAL = any(h in LLM_BASE_URL for h in ("localhost", "127.0.0.1", "0.0.0.0"))
 if os.getenv("FACTORY_MODEL"):
     LLM_MODEL = os.environ["FACTORY_MODEL"]
+elif os.getenv("LLM_MODEL") and LLM_BASE_URL == os.getenv("LLM_BASE_URL"):
+    LLM_MODEL = os.environ["LLM_MODEL"]
 elif "openrouter" in LLM_BASE_URL:
     LLM_MODEL = "anthropic/claude-sonnet-4.5"
 else:
@@ -1001,6 +1008,30 @@ def is_fatal_llm_error(exc: Exception) -> bool:
     return status in {400, 401, 403, 404}
 
 
+# LM Studio only accepts response_format json_schema / text. After the first
+# rejection, every later request in the run sends json_schema directly; the
+# schema requires the article fields the validator checks.
+_JSON_SCHEMA_ONLY = False
+
+
+def _json_format() -> dict[str, Any]:
+    if not _JSON_SCHEMA_ONLY:
+        return {"type": "json_object"}
+    return {"type": "json_schema", "json_schema": {"name": "article", "schema": {
+        "type": "object", "required": sorted(REQUIRED_ARTICLE_FIELDS)}}}
+
+
+def _switch_to_json_schema(exc: Exception, kwargs: dict[str, Any]) -> bool:
+    global _JSON_SCHEMA_ONLY
+    detail = f"{exc} {getattr(exc, 'body', '')} {getattr(getattr(exc, 'response', None), 'text', '')}"
+    if _JSON_SCHEMA_ONLY or kwargs.get("response_format", {}).get("type") != "json_object" or "response_format" not in detail:
+        return False
+    _JSON_SCHEMA_ONLY = True
+    kwargs["response_format"] = _json_format()
+    print("  ↻ server rejected json_object; using json_schema from now on")
+    return True
+
+
 def openai_generate(client: OpenAI, prompt: str) -> dict[str, Any]:
     for attempt in range(LLM_MAX_RETRIES):
         try:
@@ -1015,8 +1046,13 @@ def openai_generate(client: OpenAI, prompt: str) -> dict[str, Any]:
                 if not LLM_MODEL.startswith("anthropic/"):
                     # Constrained JSON where the provider supports it; Claude
                     # relies on the prompt contract + the validation/retry loop.
-                    kwargs["response_format"] = {"type": "json_object"}
-                response = client.chat.completions.create(**kwargs)
+                    kwargs["response_format"] = _json_format()
+                try:
+                    response = client.chat.completions.create(**kwargs)
+                except Exception as exc:  # noqa: BLE001
+                    if not _switch_to_json_schema(exc, kwargs):
+                        raise
+                    response = client.chat.completions.create(**kwargs)
                 record_usage(response)
                 if response.choices[0].finish_reason == "length":
                     raise ValueError(f"Article output cut off at max_tokens={LLM_MAX_TOKENS}")
@@ -2154,7 +2190,10 @@ def main() -> None:
     github_token = os.getenv("GITHUB_TOKEN")
     # Prefer the key matching the endpoint (mirrors workers/videos/enrich_transcripts.py):
     # both keys can coexist in .env without hijacking each other's runs.
-    if "openrouter" in LLM_BASE_URL:
+    if LLM_IS_LOCAL:
+        # A local server ignores the key; don't send a real one there.
+        llm_key = os.getenv("LLM_API_KEY") or "local"
+    elif "openrouter" in LLM_BASE_URL:
         llm_key = os.getenv("OPENROUTER_API_KEY") or os.getenv("OPENAI_API_KEY")
     else:
         llm_key = os.getenv("OPENAI_API_KEY") or os.getenv("OPENROUTER_API_KEY")

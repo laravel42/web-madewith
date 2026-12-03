@@ -138,6 +138,11 @@ def main() -> int:
                         help="Rewrite even videos already in the map or enriched")
     parser.add_argument("--dry-run", action="store_true", help="List candidates without calling the LLM")
     args = parser.parse_args()
+    # Project-wide local server (LLM_BASE_URL/LLM_MODEL in .env) unless a flag says otherwise.
+    if not args.base_url and os.getenv("LLM_BASE_URL"):
+        args.base_url = os.environ["LLM_BASE_URL"]
+        if not args.model and os.getenv("LLM_MODEL"):
+            args.model = os.environ["LLM_MODEL"]
 
     openrouter_key = os.getenv("OPENROUTER_API_KEY")
     openai_key = os.getenv("OPENAI_API_KEY")
