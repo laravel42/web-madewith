@@ -12,7 +12,6 @@ import type { Project } from "../lib/catalog";
 import { readableOn, readableOnDark, readableOnLight, readableOnSurfaceDark, tint } from "../config/accessible-color";
 import { formatStars, timeAgo } from "../lib/catalog";
 import { projectDisplayLong, projectDisplayName } from "../lib/preview-text";
-import InstallBox from "./InstallBox.astro";
 import { authorHref, hasAuthorPage } from "../lib/authors";
 import ProjectCard from "./ProjectCard.astro";
 
@@ -156,11 +155,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
 
     <div class="mw-split" style="display:grid; grid-template-columns:minmax(0,2.25fr) minmax(0,1fr); gap:40px; margin-top:30px; padding-top:30px; border-top:1px solid #1f2622;">
       <div>
-        <div style="--install-fz:11px;">
-          <h2 class="disp" style="font-size:22px; font-weight:600; color:#f1f6f2; margin:0 0 14px;"># install</h2>
-          <InstallBox theme={theme} project={project} />
-        </div>
-        <div style="margin-top:34px; background:#101410; border:1px solid #1f2622; border-radius:10px; padding:18px 20px;">
+        <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:18px 20px;">
           <HealthBox theme={theme} health={health} name={displayName} stars={project.stars} accent={accentText} dark />
         </div>
         {health.alternatives.length > 0 && health.categoryRank && (
@@ -269,11 +264,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
 
     <div class="mw-split" style="display:grid; grid-template-columns:minmax(0,2.25fr) minmax(0,1fr); gap:40px; margin-top:30px; padding-top:30px; border-top:1px solid #eef0ef;">
       <div>
-        <div style="--install-fz:12px;">
-          <h2 class="disp" style="font-size:22px; font-weight:700; margin:0 0 14px;">Install</h2>
-          <InstallBox theme={theme} project={project} />
-        </div>
-        <div style={`margin-top:34px; background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:20px 22px;`}>
+        <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:20px 22px;`}>
           <HealthBox theme={theme} health={health} name={displayName} stars={project.stars} accent={readableOnLight(chipColor)} />
         </div>
         {health.alternatives.length > 0 && health.categoryRank && (
