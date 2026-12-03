@@ -67,6 +67,8 @@ const headerStats = ([
   .filter((s) => typeof s.v === "number" && s.v > 0)
   .map((s) => ({ ...s, value: formatStars(s.v as number) }));
 // Clock glyph for the related cards' scraped-date time-ago (matches the gallery cards).
+// Last commit on the default branch, shown after the header stats.
+const updatedAgo = timeAgo(project.pushedAt) || project.updated;
 const clockPath = "M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm7-3.25v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5a.75.75 0 0 1 1.5 0Z";
 const isTerminal = theme.variant === "terminal";
 const editorial = theme.editorial;
@@ -149,6 +151,12 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
           <span style="color:#e8efe9;">{s.value}</span> {s.label}
         </div>
       ))}
+      {updatedAgo && (
+        <div style={`display:flex; align-items:center; gap:6px; font-size:14px; color:${muted};`}>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d={clockPath} /></svg>
+          updated <span style="color:#e8efe9;">{updatedAgo}</span>
+        </div>
+      )}
     </div>
 
     <div class="mw-split" style="display:grid; grid-template-columns:minmax(0,2.25fr) minmax(0,1fr); gap:40px; margin-top:30px; padding-top:30px; border-top:1px solid #1f2622;">
@@ -189,7 +197,6 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
               <span style={`color:${muted};`}>{l.pct}%</span>
             </div>
           ))}
-          <div style={`border-top:1px solid #1c211e; margin-top:14px; padding-top:14px; display:flex; justify-content:space-between; font-size:12.5px;`}><span style={`color:${muted};`}>last commit</span><span style="color:#c7d0ca;">{timeAgo(project.pushedAt) || project.updated}</span></div>
         </div>
         <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:15px; margin-top:16px;">
           <h3 style={`font-size:12px; font-weight:400; color:${muted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 10px;`}>license</h3>
@@ -253,6 +260,12 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
           <span style={`font-weight:700; color:${pageStrong};`}>{s.value}</span> {s.label}
         </div>
       ))}
+      {updatedAgo && (
+        <div style={`display:flex; align-items:center; gap:6px; font-size:15px; color:${pageMuted};`}>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d={clockPath} /></svg>
+          Updated <span style={`font-weight:700; color:${pageStrong};`}>{updatedAgo}</span>
+        </div>
+      )}
     </div>
 
     <div class="mw-split" style="display:grid; grid-template-columns:minmax(0,2.25fr) minmax(0,1fr); gap:40px; margin-top:30px; padding-top:30px; border-top:1px solid #eef0ef;">
@@ -293,7 +306,6 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
               <span style={`color:${cardMuted};`}>{l.pct}%</span>
             </div>
           ))}
-          <div style="border-top:1px solid #f0f2f0; margin-top:14px; padding-top:14px; display:flex; justify-content:space-between; font-size:13.5px;"><span style={`color:${cardMuted};`}>Last updated</span><span style="font-weight:600;">{timeAgo(project.pushedAt) || project.updated}</span></div>
         </div>
         <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:16px; margin-top:16px;`}>
           <h3 style={`font-size:13px; font-weight:700; color:${cardMuted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 10px;`}>License</h3>
