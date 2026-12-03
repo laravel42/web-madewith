@@ -11,7 +11,7 @@ import { projectDisplayName } from "../lib/preview-text";
  * 30-day star growth, and alternatives. Stars/forks/issues live in the header,
  * last commit, license and versions in the sidebar.
  */
-interface Props { theme: Theme; health: ProjectHealth; name: string; dark?: boolean; }
+interface Props { theme: Theme; health: ProjectHealth; name: string; /** Terminal card (#101410) instead of a white one. */ dark?: boolean; }
 const { theme, health, name, dark = false } = Astro.props;
 const base = `/${theme.slug}`;
 const { activity, rank, categoryRank, growth, alternatives } = health;
@@ -37,7 +37,7 @@ const growthText = growth
 </p>
 
 <style>
-  .hm { margin: 0; font-size: 15px; line-height: 1.7; color: var(--hm-ink); max-width: 68ch; }
+  .hm { margin: 0; font-size: 14px; line-height: 1.65; color: var(--hm-ink); }
   .hm strong { color: var(--hm-strong); font-weight: 700; }
   .hm a { color: var(--hm-strong); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
   .hm a:hover { text-decoration-color: currentColor; }
