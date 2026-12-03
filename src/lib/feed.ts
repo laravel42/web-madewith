@@ -88,7 +88,6 @@ export function buildLlmsTxt(theme: Theme, data: CatalogData, site: URL, limit =
     "## About",
     "",
     `- Gallery: ${base}`,
-    `- Domain: ${theme.domain}`,
     `- Projects indexed: ${data.projects.length.toLocaleString()}`,
     `- Data source: GitHub (refreshed daily)`,
     `- Last scraped: ${data.scrapedAt}`,
@@ -268,7 +267,7 @@ export function buildNetworkLlmsTxt(site: URL, topLimit = 30, perDomainLimit = 5
       const resolved = getResolvedTheme(theme.slug);
       const data = getCatalog(resolved.slug);
       const url = catalogUrl(site, resolved.slug);
-      galleryLines.push(`- [Made with ${resolved.techName}](${url}): ${data.projects.length.toLocaleString()} projects · ${resolved.domain}`);
+      galleryLines.push(`- [Made with ${resolved.techName}](${url}): ${data.projects.length.toLocaleString()} projects`);
     }
     galleryLines.push("");
   }

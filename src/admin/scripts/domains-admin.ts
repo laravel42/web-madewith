@@ -99,7 +99,6 @@ export async function initDomainEditPage(slug: string) {
     (document.getElementById("f-heroHeadline") as HTMLInputElement).value = String(m.heroHeadline ?? "");
     (document.getElementById("f-tagline") as HTMLTextAreaElement).value = String(m.tagline ?? "");
     (document.getElementById("f-group") as HTMLSelectElement).value = String(m.group ?? "frameworks");
-    (document.getElementById("f-domain") as HTMLInputElement).value = String(m.domain ?? "");
     (document.getElementById("f-pageUrl") as HTMLInputElement).value = String(m.pageUrl ?? "");
     (document.getElementById("f-seoTitle") as HTMLInputElement).value = String(m.seoTitle ?? "");
     (document.getElementById("f-seoDescription") as HTMLTextAreaElement).value = String(m.seoDescription ?? "");
@@ -134,7 +133,6 @@ export async function initDomainEditPage(slug: string) {
         heroHeadline: field("f-heroHeadline") || null,
         tagline: field("f-tagline"),
         group: (document.getElementById("f-group") as HTMLSelectElement).value,
-        domain: field("f-domain"),
         pageUrl: field("f-pageUrl"),
         seoTitle: field("f-seoTitle"),
         seoDescription: field("f-seoDescription"),

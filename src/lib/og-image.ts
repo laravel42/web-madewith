@@ -17,7 +17,7 @@ export interface OgImageOptions {
   ink?: string;
   /** Single glyph shown in the brand chip (defaults to first letter of title). */
   glyph?: string;
-  /** Footer domain label, e.g. "madewithnuxt.com". */
+  /** Footer domain label, e.g. "madewithwhat.net/nuxt". */
   domain?: string;
 }
 

@@ -21,7 +21,7 @@ export const GET: APIRoute = async ({ props }) => {
     bg: "#12161a",
     ink: "#ffffff",
     glyph: theme.techName.charAt(0),
-    domain: theme.domain,
+    domain: `madewithwhat.net/${theme.slug}`,
   });
   return new Response(new Uint8Array(png), {
     headers: {
