@@ -35,9 +35,10 @@ const growthText = growth
     : `It lost ${formatStars(-growth.delta)} stars in the last 30 days.`
   : "";
 ---
-<div class="hm" style={`--hm-ink:${dark ? "#c7d0ca" : "#3a443f"}; --hm-muted:${dark ? "#a8b2ab" : "#5c665f"}; --hm-accent:${hi};`}>
+<div class="hm" style={`--hm-title:${dark ? "#f1f6f2" : "#16201b"}; --hm-ink:${dark ? "#c7d0ca" : "#3a443f"}; --hm-muted:${dark ? "#a8b2ab" : "#5c665f"}; --hm-accent:${hi};`}>
   <svg class="hm-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"></polyline><polyline points="14 7 21 7 21 14"></polyline></svg>
   <div class="hm-body">
+    <h2 class="hm-title">Health &amp; momentum</h2>
     <p>
       {name} {status && <>{status} and </>}ranks <strong>#{n(rank.position)}</strong> of {n(rank.of)} {theme.techName} projects
       by GitHub stars <span class="hm-muted">(top {rank.topPercent}%)</span>{categoryRank ? <>, and <strong>#{n(categoryRank.position)}</strong> of {n(categoryRank.of)} in <a href={categoryRank.href}>{categoryRank.label}</a>.</> : "."}
@@ -48,8 +49,9 @@ const growthText = growth
 
 <style>
   .hm { display: flex; gap: 16px; align-items: flex-start; color: var(--hm-ink); }
-  .hm-icon { flex: 0 0 auto; margin-top: 4px; color: var(--hm-accent); }
+  .hm-icon { flex: 0 0 auto; margin-top: 2px; color: var(--hm-accent); }
   .hm-body { min-width: 0; flex: 1; }
+  .hm-title { margin: 0 0 6px; font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--hm-title); }
   .hm p { margin: 0; font-size: 16px; line-height: 1.7; }
   .hm strong { color: var(--hm-accent); font-weight: 700; font-variant-numeric: tabular-nums; }
   .hm-muted { color: var(--hm-muted); }
