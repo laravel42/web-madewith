@@ -1,0 +1,91 @@
+---
+import type { Theme } from "../config/domains";
+import { formatStars } from "../lib/catalog";
+import type { ActivityTone, ProjectHealth } from "../lib/project-health";
+import { projectDisplayName } from "../lib/preview-text";
+
+interface Props { theme: Theme; health: ProjectHealth; dark?: boolean; }
+const { theme, health, dark = false } = Astro.props;
+const base = `/${theme.slug}`;
+
+const ink = dark ? "#e8efe9" : "#16201b";
+const muted = dark ? "#a8b2ab" : "#5c665f";
+const border = dark ? "#232a26" : "#e3e8e5";
+const bg = dark ? "#0f1311" : "#ffffff";
+const tone: Record<ActivityTone, string> = dark
+  ? { good: "#4ade80", ok: "#fbbf24", warn: "#f87171" }
+  : { good: "#16a34a", ok: "#b45309", warn: "#dc2626" };
+const n = (v: number) => v.toLocaleString("en-US");
+const title = theme.variant === "terminal" ? "# health & momentum" : "Health & momentum";
+const { activity, rank, categoryRank, growth, releases, community, license, alternatives } = health;
+---
+<section class="health-box" aria-labelledby="health-title"
+  style={`margin-top:44px; border:1px solid ${border}; border-radius:${Math.min(theme.radius, 14)}px; background:${bg}; color:${ink}; padding:22px 24px;`}>
+  <h2 id="health-title" class="disp" style="font-size:20px; font-weight:700; margin:0 0 16px;">{title}</h2>
+  <dl class="health-grid">
+    {activity && (
+      <div>
+        <dt style={`color:${muted};`}>Activity</dt>
+        <dd><span class="dot" style={`background:${tone[activity.tone]};`}></span><strong>{activity.label}</strong> · {activity.detail}</dd>
+      </div>
+    )}
+    <div>
+      <dt style={`color:${muted};`}>Popularity</dt>
+      <dd>
+        <strong>#{n(rank.position)}</strong> of {n(rank.of)} {theme.techName} projects (top {rank.topPercent}%)
+        {categoryRank && <> · <a href={categoryRank.href} style="color:inherit;"><strong>#{n(categoryRank.position)}</strong> of {n(categoryRank.of)} in {categoryRank.label}</a></>}
+      </dd>
+    </div>
+    {growth && (
+      <div>
+        <dt style={`color:${muted};`}>Momentum</dt>
+        <dd>
+          <span class="dot" style={`background:${growth.delta > 0 ? tone.good : tone.warn};`}></span>
+          <strong>{growth.delta > 0 ? "+" : ""}{n(growth.delta)} stars</strong> in the last 30 days ({growth.delta > 0 ? "+" : ""}{growth.percent}%)
+        </dd>
+      </div>
+    )}
+    {releases && (
+      <div>
+        <dt style={`color:${muted};`}>Releases</dt>
+        <dd>Latest <a href={releases.latest.url} target="_blank" rel="noopener" style="color:inherit;"><strong>{releases.latest.name}</strong></a>{releases.count > 1 && <> · {releases.count} recent releases</>}</dd>
+      </div>
+    )}
+    {community && (
+      <div>
+        <dt style={`color:${muted};`}>Community</dt>
+        <dd>
+          {[
+            community.forks && `${formatStars(community.forks)} forks`,
+            community.issues && `${formatStars(community.issues)} open issues`,
+            community.watchers && `${formatStars(community.watchers)} watchers`,
+          ].filter(Boolean).join(" · ")}
+        </dd>
+      </div>
+    )}
+    <div>
+      <dt style={`color:${muted};`}>License</dt>
+      <dd><span class="dot" style={`background:${tone[license.tone]};`}></span><strong>{license.name}</strong>: {license.summary}</dd>
+    </div>
+    {alternatives.length > 0 && categoryRank && (
+      <div>
+        <dt style={`color:${muted};`}>Alternatives</dt>
+        <dd>
+          {alternatives.map((p, i) => <>{i > 0 && " · "}<a href={`${base}/project/${p.slug}/`} style="color:inherit; font-weight:600;">{projectDisplayName(p)}</a> <span style={`color:${muted};`}>({formatStars(p.stars)} ★)</span></>)}
+          {" · "}<a href={categoryRank.href} style={`color:${muted};`}>all {categoryRank.label} →</a>
+        </dd>
+      </div>
+    )}
+  </dl>
+</section>
+
+<style>
+  .health-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0; }
+  .health-grid > div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; align-items: baseline; font-size: 14.5px; line-height: 1.55; }
+  .health-grid dt { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .health-grid dd { margin: 0; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
+  @media (max-width: 560px) {
+    .health-grid > div { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>

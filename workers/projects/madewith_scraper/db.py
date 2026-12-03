@@ -701,7 +701,12 @@ _PUBLISH_COLUMNS = """
       'watchers', (SELECT m.watchers FROM repository_metrics m
                     WHERE m.repository_id = r.id AND m.watchers > 0
                     ORDER BY m.captured_at DESC LIMIT 1)
-    ) AS metrics
+    ) AS metrics,
+    -- Stars gained since the newest snapshot at least 30 days old; NULL until
+    -- 30 days of daily snapshots exist (the Health & momentum box hides it).
+    r.stars - (SELECT s.stars FROM repository_star_snapshots s
+               WHERE s.repository_id = r.id AND s.snapshot_date <= CURRENT_DATE - 30
+               ORDER BY s.snapshot_date DESC LIMIT 1) AS stars_delta_30d
 """
 
 
@@ -764,6 +769,8 @@ def _row_to_raw(row: dict) -> dict | None:
         raw["_generated_description"] = meta["generated_description"]
     if meta and meta.get("generated_abstract"):
         raw["_generated_abstract"] = meta["generated_abstract"]
+    if row.get("stars_delta_30d") is not None:
+        raw["_stars_delta_30d"] = int(row["stars_delta_30d"])
     # Latest repository_metrics snapshot (see _PUBLISH_COLUMNS). Only fills gaps:
     # a legacy `raw` payload that already carries the counts keeps its own.
     metrics = row.get("metrics")

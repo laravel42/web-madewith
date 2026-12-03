@@ -3,6 +3,9 @@ import type { Theme } from "../config/domains";
 import { categoryHref } from "../lib/category-pages";
 import { canonicalProjectPath, otherListings } from "../lib/project-canonical";
 import BadgeSnippet from "./BadgeSnippet.astro";
+import HealthBox from "./HealthBox.astro";
+import { projectHealth } from "../lib/project-health";
+import { getCatalog } from "../lib/catalog";
 import { renderArticle } from "../lib/markdown";
 import type { Project } from "../lib/catalog";
 import { readableOn, readableOnDark, readableOnLight, readableOnSurfaceDark, tint } from "../config/accessible-color";
@@ -25,6 +28,8 @@ const displayLong1 = projectDisplayLong(project, "long1");
 const descriptionHtml = project.descriptionMd ? renderArticle(project.descriptionMd) : "";
 // The same repo in other galleries (a Nuxt app is also listed under Vue).
 const alsoIn = otherListings(project, theme.slug);
+// Computed facts (activity, rank, license, alternatives): no LLM, unique per page.
+const health = projectHealth(project, getCatalog(theme.slug), theme.slug);
 // The badge always links to the canonical copy of this page.
 const canonicalPageUrl = new URL(canonicalProjectPath(project, theme.slug), Astro.site!).href;
 const relatedCards = related.map((p) => ({ project: p, name: projectDisplayName(p) }));
@@ -176,6 +181,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
       </div>
     </div>
 
+    <HealthBox theme={theme} health={health} dark />
     {descriptionHtml && (
       <section style="margin-top:44px;">
         <h2 class="disp" style="font-size:21px; font-weight:600; color:#f1f6f2; margin:0 0 14px;"># about</h2>
@@ -274,6 +280,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
       </div>
     </div>
 
+    <HealthBox theme={theme} health={health} dark={darkShell} />
     {descriptionHtml && (
       <section style="margin-top:44px;">
         <h2 class="disp" style="font-size:22px; font-weight:700; margin:0 0 14px;">About this project</h2>

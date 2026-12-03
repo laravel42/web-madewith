@@ -233,6 +233,7 @@ def normalise(repo: dict) -> dict:
         **({"forks": int(repo["forks_count"])} if (repo.get("forks_count") or 0) > 0 else {}),
         **({"issues": int(repo["open_issues"])} if (repo.get("open_issues") or 0) > 0 else {}),
         **({"watchers": int(repo["subscribers_count"])} if (repo.get("subscribers_count") or 0) > 0 else {}),
+        **({"starsDelta30d": int(repo["_stars_delta_30d"])} if repo.get("_stars_delta_30d") is not None else {}),
     }
 
 

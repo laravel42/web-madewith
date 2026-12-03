@@ -51,6 +51,8 @@ export interface Project {
    * install widget shows only commands that can't name the wrong package.
    */
   packages?: { ecosystem: string; name: string }[];
+  /** Stars gained over the last 30 days, from the publisher's daily star snapshots (absent until 30 days of history exist). */
+  starsDelta30d?: number;
 }
 
 export interface CatalogData {
