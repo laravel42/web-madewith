@@ -121,6 +121,11 @@ const terminal = theme.variant === "terminal";
 const muted = theme.darkShell ? "#9aa69e" : "#5c665f";
 const chipBorder = theme.darkShell ? "#2a312d" : "#e0e5e2";
 const accentInk = terminal || theme.darkShell ? meta.inkDark : meta.ink;
+// Fact chip colours: one hue per kind of fact, lighter on dark shells.
+const darkChips = terminal || theme.darkShell;
+const factColors = darkChips
+  ? { lang: "#7cb2ff", license: "#5fd38d", active: "#f5b84a" }
+  : { lang: "#2563eb", license: "#15803d", active: "#b45309" };
 ---
 <CatalogLayout theme={theme} active="categories" title={title} description={description}>
   <Fragment slot="head">
@@ -141,12 +146,30 @@ const accentInk = terminal || theme.darkShell ? meta.inkDark : meta.ink;
     </div>
     <p style={`font-size:17px; line-height:1.55; color:${muted}; max-width:720px; margin:14px 0 0;`}>{lead}</p>
     <ul class="cat-facts" style={`--fact-border:${chipBorder}; --fact-ink:${accentInk};`}>
-      <li>{count > listed.length
-        ? <a href={allHref}><strong>{facts.total}</strong> projects · see all</a>
-        : <><strong>{facts.total}</strong> {count === 1 ? "project" : "projects"}</>}</li>
-      {facts.langs.length > 0 && <li>Mostly <strong>{facts.langs.join(" & ")}</strong></li>}
-      {facts.permissive && <li><strong>{facts.permissive}</strong> permissive license</li>}
-      {facts.active && <li><strong>{facts.active}</strong> updated this year</li>}
+      <li style={`--fact-c:${accentInk};`}>
+        <svg class="fact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
+        {count > listed.length
+          ? <a href={allHref}><strong>{facts.total}</strong> projects · see all</a>
+          : <span><strong>{facts.total}</strong> {count === 1 ? "project" : "projects"}</span>}
+      </li>
+      {facts.langs.length > 0 && (
+        <li style={`--fact-c:${factColors.lang};`}>
+          <svg class="fact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></svg>
+          <span>Mostly <strong>{facts.langs.join(" & ")}</strong></span>
+        </li>
+      )}
+      {facts.permissive && (
+        <li style={`--fact-c:${factColors.license};`}>
+          <svg class="fact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M5 21h14"/><path d="M4 7h16"/><path d="m4 7-3 7a3 3 0 0 0 6 0L4 7Z"/><path d="m20 7-3 7a3 3 0 0 0 6 0l-3-7Z"/></svg>
+          <span><strong>{facts.permissive}</strong> permissive license</span>
+        </li>
+      )}
+      {facts.active && (
+        <li style={`--fact-c:${factColors.active};`}>
+          <svg class="fact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+          <span><strong>{facts.active}</strong> updated this year</span>
+        </li>
+      )}
     </ul>
   </div>
 
@@ -193,7 +216,13 @@ const accentInk = terminal || theme.darkShell ? meta.inkDark : meta.ink;
 
 <style>
   .cat-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 18px 0 0; }
-  .cat-facts li { font-size: 13.5px; line-height: 1.4; padding: 6px 12px; border: 1px solid var(--fact-border); border-radius: 999px; }
+  .cat-facts li {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13.5px; line-height: 1.4; padding: 6px 13px 6px 10px; border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--fact-c, var(--fact-border)) 55%, transparent);
+    background: color-mix(in srgb, var(--fact-c, transparent) 7%, transparent);
+  }
+  .cat-facts .fact-icon { width: 16px; height: 16px; flex: none; fill: none; stroke: var(--fact-c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .cat-facts strong { font-weight: 700; }
   .cat-facts a { color: var(--fact-ink); font-weight: 600; text-decoration: none; }
   .cat-facts a:hover { text-decoration: underline; text-underline-offset: 3px; }
