@@ -32,7 +32,7 @@ workers/posts/output/ is gitignored, so src/content/blog + public/assets are the
 only durable copy of generated articles — `ship` commits both.
 
 Tunables (env vars): VPN_DIR (default ~/vpn-wg), LIMIT (1000), WORKERS (8),
-BLOG_COUNT (10), BLOG_CONCURRENCY (3), DEPLOY_TARGET (user@host, required for
+BLOG_COUNT (10), VIDEO_LIMIT (all pending), NEW_PROJECTS_LIMIT (no cap), BLOG_CONCURRENCY (3), DEPLOY_TARGET (user@host, required for
 deploy), DEPLOY_PATH (default /home/ploi/madewithwhat.net; the nginx root must
 be $DEPLOY_PATH/current).
 """
@@ -71,6 +71,8 @@ VPN_DIR = Path(os.getenv("VPN_DIR", str(Path.home() / "vpn-wg")))
 LIMIT = os.getenv("LIMIT", "1000")
 WORKER_COUNT = os.getenv("WORKERS", "8")
 BLOG_COUNT = os.getenv("BLOG_COUNT", "10")
+# Videos transcribed + enriched per add:videos run (unset: every pending one).
+VIDEO_LIMIT = os.getenv("VIDEO_LIMIT", "")
 # add:projects bounds: crawl time (the crawl resumes where it stopped) and how
 # many newly added repos get an LLM-written description per run.
 CRAWL_HOURS = os.getenv("CRAWL_HOURS", "4")
@@ -276,10 +278,11 @@ def cmd_videos_publish() -> None:
 
     step("1/4 Transcribe pending videos")
     if list(VPN_DIR.glob("*.conf")):
-        code = py(VIDEOS / "transcribe_rotate.py", str(VPN_DIR), "--chunk", "100", "--workers", "2")
+        code = py(VIDEOS / "transcribe_rotate.py", str(VPN_DIR), "--chunk", "100", "--workers", "2",
+                  *(["--limit", VIDEO_LIMIT] if VIDEO_LIMIT else []))
     else:
         print(f"(no VPN configs in {VPN_DIR} — running without rotation)")
-        code = py(VIDEOS / "transcribe_youtube.py", "--limit", LIMIT, "--workers", "2")
+        code = py(VIDEOS / "transcribe_youtube.py", "--limit", VIDEO_LIMIT or LIMIT, "--workers", "2")
     if code == BLOCK_EXIT:
         warn("transcription stopped on IP blocks — continuing with what was fetched; re-run later for the rest")
     elif code != 0:
@@ -288,12 +291,12 @@ def cmd_videos_publish() -> None:
     step("2/4 Enrich transcripts (chapters, summary, SEO)" + (f" via {VIDEO_LLM_URL}" if VIDEO_LLM_URL else ""))
     # A local server runs one model on one GPU: parallel requests only queue up.
     workers = "1" if VIDEO_LLM_URL and "WORKERS" not in os.environ else WORKER_COUNT
-    if py(VIDEOS / "enrich_transcripts.py", "--limit", LIMIT, "--workers", workers,
+    if py(VIDEOS / "enrich_transcripts.py", "--limit", VIDEO_LIMIT or LIMIT, "--workers", workers,
           "--max-output-tokens", "32000", *video_llm_args()) != 0:
         warn("some enrichments failed — they retry automatically on the next run")
 
     step("3/4 Rewrite descriptions for non-enriched videos")
-    if py(VIDEOS / "rewrite_descriptions.py", "--limit", LIMIT, *video_llm_args()) != 0:
+    if py(VIDEOS / "rewrite_descriptions.py", "--limit", VIDEO_LIMIT or LIMIT, *video_llm_args()) != 0:
         warn("some description rewrites failed — they retry automatically on the next run")
 
     step("4/4 Publish video JSON")

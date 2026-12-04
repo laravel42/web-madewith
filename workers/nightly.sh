@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# Nightly content run, started by cron (see the crontab line below):
+#   50 new projects → 10 blog articles → 10 transcribed videos
+#   → commit the new content (locally, never pushed) → production build → S3 deploy.
+#
+#   0 2 * * * /home/secret/Code/MadeWith/workers/nightly.sh
+#
+# Needs, without anyone at the keyboard:
+#   - LM Studio's local server on http://localhost:1234 (LM Studio → Developer →
+#     "Start server", and enable starting it on login). Models load on demand.
+#   - The passwordless VPN rule: run once `sudo workers/videos/install-vpn-sudoers.sh`.
+#   - AWS keys in .env (deploy_s3.py reads them).
+#
+# Each run logs to workers/logs/nightly/<date>.log (gitignored). A step that
+# fails is logged and the run moves on, but nothing is deployed unless the
+# build succeeds. Counts are overridable: NIGHTLY_PROJECTS, NIGHTLY_POSTS,
+# NIGHTLY_VIDEOS, NIGHTLY_CRAWL_HOURS, NIGHTLY_DEPLOY=0 to skip the deploy.
+set -uo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+# cron starts with a bare PATH: add bun, node, LM Studio and the system tools.
+export PATH="$HOME/.bun/bin:$HOME/.local/share/mise/shims:$HOME/.lmstudio/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
+export PYTHONUNBUFFERED=1
+
+PROJECTS="${NIGHTLY_PROJECTS:-50}"
+POSTS="${NIGHTLY_POSTS:-10}"
+VIDEOS="${NIGHTLY_VIDEOS:-10}"
+CRAWL_HOURS="${NIGHTLY_CRAWL_HOURS:-2}"
+DEPLOY="${NIGHTLY_DEPLOY:-1}"
+LLM_URL="${LLM_BASE_URL:-http://localhost:1234/v1}"
+
+LOG_DIR="$ROOT/workers/logs/nightly"
+mkdir -p "$LOG_DIR"
+LOG="$LOG_DIR/$(date +%F).log"
+exec >>"$LOG" 2>&1
+
+# One run at a time (a slow night must not overlap the next).
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/madewith-nightly.lock"
+if ! flock -n 9; then
+  echo "$(date '+%F %T') another nightly run is still going — skipping"
+  exit 0
+fi
+
+failures=()
+section() { printf '\n==== %s  %s ====\n' "$(date '+%F %T')" "$*"; }
+run_step() {  # run_step <label> <command...>
+  local label="$1"; shift
+  section "$label"
+  local rc=0
+  "$@" || rc=$?
+  if (( rc != 0 )); then
+    echo "!! $label failed (exit $rc)"
+    failures+=("$label")
+    return 1
+  fi
+}
+
+section "nightly start: $PROJECTS projects, $POSTS posts, $VIDEOS videos"
+
+# --- prerequisites ---------------------------------------------------------
+run_step "start Postgres" bun run db:start || true
+
+if ! curl -sf --max-time 5 "$LLM_URL/models" >/dev/null; then
+  # The lms CLI can start the server when it is paired with the app.
+  lms server start >/dev/null 2>&1 || true
+  sleep 5
+fi
+if ! curl -sf --max-time 5 "$LLM_URL/models" >/dev/null; then
+  echo "!! LM Studio server not reachable at $LLM_URL — every step needs it; stopping."
+  echo "   Open LM Studio → Developer → Start server (and enable it on login)."
+  exit 1
+fi
+
+# --- content -----------------------------------------------------------------
+run_step "add:projects" env NEW_PROJECTS_LIMIT="$PROJECTS" ENRICH_LIMIT="$PROJECTS" \
+  CRAWL_HOURS="$CRAWL_HOURS" bun run add:projects
+run_step "add:posts" env BLOG_COUNT="$POSTS" bun run add:posts
+run_step "add:videos" env VIDEO_LIMIT="$VIDEOS" bun run add:videos </dev/null
+
+# --- commit the content (only content paths; your other work is untouched) ---
+CONTENT=(src/data src/content/blog public/assets)
+section "commit content"
+git add -- "${CONTENT[@]}"
+if git diff --cached --quiet -- "${CONTENT[@]}"; then
+  echo "nothing new to commit"
+else
+  # --only commits just these paths, even if something else is staged.
+  git commit --only -q -m "content: nightly update $(date +%F)" -- "${CONTENT[@]}" \
+    && git log --oneline -1 || failures+=("commit")
+fi
+
+# --- build and deploy --------------------------------------------------------
+if run_step "build" bun run build; then
+  if [[ "$DEPLOY" == 1 ]]; then
+    run_step "deploy" bun run deploy:s3 --delete || true
+  else
+    echo "deploy skipped (NIGHTLY_DEPLOY=$DEPLOY)"
+  fi
+else
+  echo "!! build failed — nothing deployed; the live site keeps yesterday's version"
+fi
+
+section "nightly done"
+if (( ${#failures[@]} )); then
+  echo "steps with problems: ${failures[*]}"
+  exit 1
+fi
+echo "all steps OK"

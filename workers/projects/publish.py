@@ -22,6 +22,43 @@ DATA_DIR = ROOT / "src" / "data"
 # Keep every ranked project by default; SCRAPE_KEEP can still impose a cap.
 _KEEP_ENV = __import__("os").environ.get("SCRAPE_KEEP")
 KEEP = int(_KEEP_ENV) if _KEEP_ENV else None
+# NEW_PROJECTS_LIMIT caps how many projects not yet on the site one publish may
+# add, across all galleries (the nightly job sets 50). The most-starred go
+# first; the rest stay in Postgres and are picked up by the next runs.
+_NEW_ENV = __import__("os").environ.get("NEW_PROJECTS_LIMIT")
+NEW_LIMIT = int(_NEW_ENV) if _NEW_ENV else None
+
+
+def _published_names(out: Path) -> set[str]:
+    try:
+        previous = json.loads(out.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return set()
+    return {(p.get("fullName") or "").lower() for p in previous.get("projects", [])}
+
+
+def _allowed_new(domains: list[dict], conn) -> tuple[dict[str, list[dict]], set[str] | None]:
+    """Load every domain's repos once and, under NEW_LIMIT, choose which new
+    projects may go live this run. Returns (repos by slug, the full names that
+    may be published: everything already live plus this run's new picks; None
+    for no cap)."""
+    repos_by_slug = {d["slug"]: db.load_repos_for_slug(conn, d["slug"]) for d in domains}
+    if NEW_LIMIT is None:
+        return repos_by_slug, None
+    # "New" means new to the site: a repo already live in another gallery
+    # costs nothing (and the cross-domain scrub decides where it belongs).
+    live_anywhere = set().union(*(_published_names(f) for f in DATA_DIR.glob("*.json")))
+    candidates: dict[str, int] = {}
+    for domain in domains:
+        slug = domain["slug"]
+        for p in rank_and_keep(domain, repos_by_slug[slug], KEEP):
+            name = (p.get("fullName") or "").lower()
+            if name and name not in live_anywhere:
+                candidates[name] = max(candidates.get(name, 0), p.get("stars") or 0)
+    ranked = sorted(candidates, key=lambda n: candidates[n], reverse=True)
+    allowed = set(ranked[:NEW_LIMIT])
+    print(f"New projects: {len(candidates)} waiting, adding {len(allowed)} (NEW_PROJECTS_LIMIT={NEW_LIMIT})")
+    return repos_by_slug, allowed | live_anywhere
 
 
 def main() -> None:
@@ -38,15 +75,21 @@ def main() -> None:
     published = 0
     try:
         DATA_DIR.mkdir(parents=True, exist_ok=True)
+        repos_by_slug, allowed = _allowed_new(domains, conn)
         for domain in domains:
             slug = domain["slug"]
-            repos = db.load_repos_for_slug(conn, slug)
+            all_repos = repos = repos_by_slug[slug]
+            if allowed is not None:
+                # Hold back new repos over the nightly budget before ranking, so
+                # slugs are assigned only among what actually goes live.
+                repos = [r for r in repos if (r.get("full_name") or "").lower() in allowed]
             projects = rank_and_keep(domain, repos, KEEP)
             if not projects:
                 print(f"• {slug:<14} no projects")
                 continue
 
-            total = max(len(projects), len(repos))
+            # Held-back repos still count towards the gallery's repo total.
+            total = max(len(projects), len(all_repos))
             out = DATA_DIR / f"{slug}.json"
             # scrapedAt only advances when projects/totalRepos actually changed —
             # otherwise every no-op publish (e.g. a build with no fresh GitHub

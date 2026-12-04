@@ -28,6 +28,7 @@ import atexit
 import fcntl
 import os
 import queue
+import re
 import signal
 import threading
 import shutil
@@ -88,20 +89,44 @@ class Vpn:
         # "traffic" (it answered, but nothing gets through). See up().
         self.last_failure = ""
         self.last_probe_error = ""
+        # Passwordless mode (install-vpn-sudoers.sh): the configs live in
+        # /etc/wireguard, owned by root, and sudo allows exactly
+        # "wg-quick up|down <name>" and "wg show <name> latest-handshakes".
+        # Tunnels are then addressed by name and sudo never prompts, so the
+        # nightly cron job can rotate. Otherwise: config paths and a prompt.
+        self.system = False
+
+    def detect_system_mode(self, stems: list[str]) -> None:
+        if stems and sys.platform.startswith("linux"):
+            probe = self._quiet("sudo", "-n", "-l", self.wg_quick, "up", stems[0])
+            self.system = probe.returncode == 0
+        if self.system:
+            print("VPN: passwordless mode (/etc/wireguard + sudoers rule)")
+        elif not sys.stdin.isatty():
+            die("No terminal to type the sudo password and no passwordless VPN rule — "
+                "run once: sudo workers/videos/install-vpn-sudoers.sh")
+
+    def _target(self, config: Path) -> str:
+        return config.stem if self.system else str(config)
 
     @staticmethod
     def _quiet(*cmd: str) -> subprocess.CompletedProcess:
         return subprocess.run(list(cmd), capture_output=True, text=True)
 
-    def clean_stale(self, stems: list[str]) -> None:
+    def clean_stale(self, configs: list[Path]) -> None:
         """Remove what a killed run leaves behind: tunnel interfaces still up
         (half torn down, without an address) and wg-quick's policy-routing
         rules pointing at now-empty tables. Left in place, a new tunnel reuses
         the same table number and its traffic is steered into the dead ones."""
-        stale = [s for s in stems if self._quiet("ip", "link", "show", "dev", s).returncode == 0]
-        for name in stale:
-            print(f"Removing leftover tunnel interface {name}")
-            subprocess.run(["sudo", "ip", "link", "delete", "dev", name], check=False)
+        stale = [c for c in configs if self._quiet("ip", "link", "show", "dev", c.stem).returncode == 0]
+        for config in stale:
+            print(f"Removing leftover tunnel interface {config.stem}")
+            # wg-quick down removes the interface and its own routing rules;
+            # it is also all the passwordless sudo rule allows.
+            if self._run("down", self._target(config), quiet=True) != 0 and not self.system:
+                subprocess.run(["sudo", "ip", "link", "delete", "dev", config.stem], check=False)
+        if self.system:
+            return  # orphan rules are harmless and need a broader sudo rule
         # Any other WireGuard tunnel still up (not one of ours) keeps its rules.
         other_wg_up = bool(self._quiet("ip", "-br", "link", "show", "type", "wireguard").stdout.strip())
         for family in ("-4", "-6"):
@@ -121,26 +146,27 @@ class Vpn:
     def handshake_seen(self, iface: str) -> bool:
         if not self.wg:
             return True  # can't tell: don't blame the key
-        out = subprocess.run(["sudo", self.wg, "show", iface, "latest-handshakes"],
+        out = subprocess.run(["sudo", *(["-n"] if self.system else []), self.wg, "show", iface, "latest-handshakes"],
                              capture_output=True, text=True).stdout.split()
         return len(out) >= 2 and out[1] != "0"
 
     def _run(self, *args: str, quiet: bool = False) -> int:
         stream = subprocess.DEVNULL if quiet else None
-        return subprocess.run(
-            ["sudo", self.bash, self.wg_quick, *args], stdout=stream, stderr=stream
-        ).returncode
+        # The sudoers rule names wg-quick itself, so call it directly (no bash
+        # wrapper, which only macOS's bash 3 needs) and never prompt.
+        cmd = ["sudo", "-n", self.wg_quick, *args] if self.system else ["sudo", self.bash, self.wg_quick, *args]
+        return subprocess.run(cmd, stdout=stream, stderr=stream).returncode
 
     def down(self) -> None:
         global _active_config
         if _active_config is not None:
-            self._run("down", str(_active_config), quiet=True)
+            self._run("down", self._target(_active_config), quiet=True)
             _active_config = None
 
     def up(self, config: Path) -> bool:
         global _active_config
         self.down()
-        if self._run("up", str(config)) != 0:
+        if self._run("up", self._target(config)) != 0:
             print(f"wg-quick up failed for {config.name} — skipping location", file=sys.stderr)
             return False
         _active_config = config
@@ -187,8 +213,12 @@ class Vpn:
         return "?"
 
 
-def run_chunk(chunk: int, sleep_seconds: float, workers: int) -> tuple[int, bool]:
-    """Stream one transcription chunk, returning (exit code, queue emptied).
+_FETCHED = re.compile(r"fetched=(\d+)")
+
+
+def run_chunk(chunk: int, sleep_seconds: float, workers: int) -> tuple[int, bool, int]:
+    """Stream one transcription chunk, returning (exit code, queue emptied,
+    videos fetched).
 
     Output is echoed live and scanned at the same time — the shell version
     piped through `tee` for exactly this reason.
@@ -207,6 +237,7 @@ def run_chunk(chunk: int, sleep_seconds: float, workers: int) -> tuple[int, bool
         env={**os.environ, "PYTHONUNBUFFERED": "1"},
     )
     queue_empty = False
+    fetched = 0
     assert process.stdout is not None
     lines: queue.Queue[str | None] = queue.Queue()
 
@@ -224,14 +255,16 @@ def run_chunk(chunk: int, sleep_seconds: float, workers: int) -> tuple[int, bool
                   file=sys.stderr, flush=True)
             process.kill()
             process.wait()
-            return BLOCK_EXIT, False
+            return BLOCK_EXIT, False, fetched
         if line is None:
             break
         sys.stdout.write(line)
         sys.stdout.flush()
         if QUEUE_EMPTY_MARKER in line:
             queue_empty = True
-    return process.wait(), queue_empty
+        if (m := _FETCHED.search(line)):
+            fetched += int(m.group(1))
+    return process.wait(), queue_empty, fetched
 
 
 def main() -> int:
@@ -240,6 +273,8 @@ def main() -> int:
     parser.add_argument("--chunk", type=int, default=100, help="Videos per chunk (default 100).")
     parser.add_argument("--sleep", type=float, default=1.0, help="Seconds between fetches (default 1).")
     parser.add_argument("--workers", type=int, default=2, help="Concurrent fetchers per location (default 2).")
+    parser.add_argument("--limit", type=int, default=0,
+                        help="Stop after this many videos are fetched in total (default 0: until the queue is empty).")
     args = parser.parse_args()
 
     if not TRANSCRIBER.exists():
@@ -264,7 +299,8 @@ def main() -> int:
     # tunnel up; turn it into a normal exit so the tunnel comes down.
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
 
-    vpn.clean_stale([c.stem for c in configs])
+    vpn.detect_system_mode([c.stem for c in configs])
+    vpn.clean_stale(configs)
 
     print(
         f"{len(configs)} location(s), chunk={args.chunk}, "
@@ -275,6 +311,7 @@ def main() -> int:
     index = 0
     passes = 0
     no_handshake = 0
+    total = 0
     try:
         while passes < MAX_PASSES:
             config = configs[index % len(configs)]
@@ -295,9 +332,14 @@ def main() -> int:
                 # Keep feeding this location chunks until it burns or the
                 # queue drains.
                 while True:
-                    code, queue_empty = run_chunk(args.chunk, args.sleep, args.workers)
+                    size = min(args.chunk, args.limit - total) if args.limit else args.chunk
+                    code, queue_empty, fetched = run_chunk(size, args.sleep, args.workers)
+                    total += fetched
                     if queue_empty:
                         print("\nQueue empty — all pending videos transcribed.")
+                        return 0
+                    if args.limit and total >= args.limit:
+                        print(f"\nReached --limit {args.limit}: {total} video(s) transcribed this run.")
                         return 0
                     if code == BLOCK_EXIT:
                         print("Location burned — rotating.")
