@@ -157,6 +157,18 @@ const wrapperStyle = themeWrapperStyle(theme);
         margin-left: 5px; letter-spacing: .01em; white-space: nowrap;
       }
       .v-terminal .active-tag { border-radius: 5px; }
+      /* Removable filter chip: [ Libraries ✕ ]. */
+      .active-tag:has(.active-tag-clear) { display: inline-flex; align-items: center; gap: 6px; padding-right: 3px; }
+      .active-tag-clear {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 20px; height: 20px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+        color: inherit; background: color-mix(in srgb, currentColor 16%, transparent);
+        transition: background-color .15s ease, transform .15s ease;
+      }
+      .active-tag-clear svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+      .active-tag-clear:hover { background: color-mix(in srgb, currentColor 32%, transparent); transform: scale(1.08); }
+      .active-tag-clear:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+      .v-terminal .active-tag-clear { border-radius: 4px; }
 
       /* clickable "Tags" chips on the detail page → filtered gallery */
       .tag-link { cursor: pointer; text-decoration: none; transition: transform .12s ease, box-shadow .12s ease, filter .12s ease; }
@@ -300,8 +312,6 @@ const wrapperStyle = themeWrapperStyle(theme);
       .list-head-sort { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--lh-ink); }
       .list-head-sort svg { width: 18px; height: 18px; fill: none; stroke: var(--accent-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
       .list-head-count { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; color: var(--lh-muted); }
-      .list-head-clear { margin-left: 8px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--lh-border); background: transparent; color: var(--lh-muted); font: inherit; font-size: 12.5px; cursor: pointer; }
-      .list-head-clear:hover { color: var(--lh-ink); border-color: var(--lh-muted); }
       /* ---- responsive: collapse the fixed 3-up grids + stack the detail
          split. Inline grid-template-columns needs !important to be overridden. */
       @media (max-width: 900px) {

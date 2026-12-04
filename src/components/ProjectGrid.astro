@@ -299,14 +299,16 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
           count.append(fmt === "terminal" ? ` · ${pre} ` : ` ${pre} `);
           const chip = document.createElement("span");
           chip.className = "active-tag";
-          chip.textContent = active.value;
+          chip.append(document.createTextNode(active.value));
           count.append(chip);
-          // One click back to the whole gallery.
+          // The chip is removable: its ✕ returns to the whole gallery.
           const clear = document.createElement("button");
           clear.type = "button";
-          clear.className = "list-head-clear";
-          clear.textContent = "× Clear";
+          clear.className = "active-tag-clear";
+          clear.title = "Clear filter";
           clear.setAttribute("aria-label", `Clear the ${active.value} filter`);
+          clear.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+          chip.append(clear);
           clear.addEventListener("click", () => {
             active = { type: "all", value: "All" };
             syncPills();
@@ -314,7 +316,6 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
             page = 1;
             applyAll();
           });
-          count.append(clear);
         }
       }
 
