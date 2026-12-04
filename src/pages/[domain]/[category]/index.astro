@@ -120,6 +120,8 @@ const chipBorder = theme.darkShell ? "#2a312d" : "#e0e5e2";
 const accentInk = terminal || theme.darkShell ? meta.inkDark : meta.ink;
 // Fact chip colours: one hue per kind of fact, lighter on dark shells.
 const darkChips = terminal || theme.darkShell;
+// Boxes for the "more categories" / "other stacks" grids.
+const boxBg = terminal ? "#101410" : theme.darkShell ? "#0d0d0d" : "#ffffff";
 const factColors = darkChips
   ? { lang: "#7cb2ff", license: "#5fd38d", active: "#f5b84a" }
   : { lang: "#2563eb", license: "#15803d", active: "#b45309" };
@@ -200,12 +202,20 @@ const factColors = darkChips
     {siblings.length > 0 && (
       <section style="margin-bottom:34px;">
         <h2 class="disp" style={`font-size:20px; font-weight:700; margin:0 0 14px;${terminal ? " color:#f1f6f2;" : ""}`}>More {theme.techName} categories</h2>
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          {siblings.map((c) => (
-            <a class="cat-chip" href={`${base}/${c.slug}/`} style={`--chip-accent:${accentInk}; font-size:13.5px; padding:7px 13px; border-radius:999px; border:1px solid ${chipBorder}; text-decoration:none; color:inherit;`}>
-              {c.label} <span style={`color:${muted};`}>{c.count}</span>
-            </a>
-          ))}
+        <div class="cat-boxes" style={`--box-border:${chipBorder}; --box-muted:${muted}; --box-bg:${boxBg};`}>
+          {siblings.map((c) => {
+            const m = CATEGORY_META[c.label];
+            const ink = terminal || theme.darkShell ? m.inkDark : m.ink;
+            return (
+              <a class="cat-box" href={`${base}/${c.slug}/`} style={`--box-accent:${m.color}; --box-ink:${ink};`}>
+                <span class="cat-box-icon" aria-hidden="true"><Glyph name={c.label} size={18} color={ink} /></span>
+                <span class="cat-box-text">
+                  <span class="cat-box-name">{c.label}</span>
+                  <span class="cat-box-count">{c.count.toLocaleString("en-US")} {c.count === 1 ? "project" : "projects"}</span>
+                </span>
+              </a>
+            );
+          })}
         </div>
       </section>
     )}
@@ -213,10 +223,14 @@ const factColors = darkChips
     {otherStacks.length > 0 && (
       <section>
         <h2 class="disp" style={`font-size:20px; font-weight:700; margin:0 0 14px;${terminal ? " color:#f1f6f2;" : ""}`}>Open-source {noun} in other stacks</h2>
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <div class="cat-boxes" style={`--box-border:${chipBorder}; --box-muted:${muted}; --box-bg:${boxBg};`}>
           {otherStacks.map(({ d, page }) => (
-            <a class="cat-chip" href={`/${d.slug}/${page.slug}/`} style={`--chip-accent:${accentInk}; font-size:13.5px; padding:7px 13px; border-radius:999px; border:1px solid ${chipBorder}; text-decoration:none; color:inherit;`}>
-              {d.techName} <span style={`color:${muted};`}>{page.count}</span>
+            <a class="cat-box" href={`/${d.slug}/${page.slug}/`} style={`--box-accent:${d.accent}; --box-ink:${terminal || theme.darkShell ? "#f1f6f2" : "#16201b"};`}>
+              <span class="cat-box-logo" aria-hidden="true" style={`background:${d.accent}; color:${d.accentInk};`}>{d.techName.charAt(0).toUpperCase()}</span>
+              <span class="cat-box-text">
+                <span class="cat-box-name">{d.techName}</span>
+                <span class="cat-box-count">{page.count.toLocaleString("en-US")} {page.count === 1 ? "project" : "projects"}</span>
+              </span>
             </a>
           ))}
         </div>
@@ -237,12 +251,6 @@ const factColors = darkChips
   .cat-facts strong { font-weight: 700; }
   .cat-facts a { color: var(--fact-ink); font-weight: 600; text-decoration: none; }
   .cat-facts a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  /* Category / other-stack pills: border and text take the category colour,
-     with a light tint and a 1px lift, so they read as links. */
-  .cat-chip { display: inline-flex; align-items: center; gap: 4px; transition: border-color .15s ease, background-color .15s ease, color .15s ease, transform .15s ease; }
-  .cat-chip:hover { border-color: var(--chip-accent) !important; color: var(--chip-accent) !important; background-color: color-mix(in srgb, var(--chip-accent) 9%, transparent); transform: translateY(-1px); }
-  .cat-chip:focus-visible { outline: 2px solid var(--chip-accent); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { .cat-chip { transition: none; } .cat-chip:hover { transform: none; } }
   /* List header: how the list is ordered on the left, how much of it is shown
      (and the way to the rest) on the right. */
   .cat-listhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 30px 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--lh-border); font-size: 14px; }
@@ -253,6 +261,26 @@ const factColors = darkChips
   .cat-listhead-sep { margin: 0 8px; opacity: .6; }
   .cat-listhead-count a { color: var(--lh-accent); font-weight: 700; text-decoration: none; }
   .cat-listhead-count a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  /* "More categories" / "other stacks": a grid of small boxes, each with an
+     icon (category glyph or the gallery's letter mark), name and count. */
+  .cat-boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+  .cat-box {
+    display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 12px 14px;
+    border: 1px solid var(--box-border); border-radius: 12px; background: var(--box-bg);
+    box-shadow: inset 3px 0 0 var(--box-accent);
+    color: inherit; text-decoration: none;
+    transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+  }
+  .cat-box:hover { border-color: var(--box-accent); transform: translateY(-1px); box-shadow: inset 3px 0 0 var(--box-accent), 0 6px 16px color-mix(in srgb, var(--box-accent) 14%, transparent); }
+  .cat-box:focus-visible { outline: 2px solid var(--box-accent); outline-offset: 2px; }
+  .cat-box-icon, .cat-box-logo { flex: none; width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; }
+  .cat-box-icon { background: color-mix(in srgb, var(--box-accent) 14%, transparent); }
+  .cat-box-logo { font-weight: 800; font-size: 15px; }
+  .cat-box-text { display: flex; flex-direction: column; min-width: 0; }
+  .cat-box-name { font-size: 14.5px; font-weight: 700; color: var(--box-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cat-box-count { font-size: 12.5px; color: var(--box-muted); }
+  @media (max-width: 560px) { .cat-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .cat-box { transition: none; } .cat-box:hover { transform: none; } }
   .cat-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin: 8px 0 44px; padding: 22px 24px; border: 1px solid var(--more-border); border-radius: 14px; }
   .cat-more-title { margin: 0; font-size: 17px; font-weight: 700; }
   .cat-more-note { margin: 4px 0 0; font-size: 14px; color: var(--more-muted); }

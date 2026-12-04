@@ -296,11 +296,11 @@ const wrapperStyle = themeWrapperStyle(theme);
       /* ---- responsive: collapse the fixed 3-up grids + stack the detail
          split. Inline grid-template-columns needs !important to be overridden. */
       @media (max-width: 900px) {
-        [data-role="grid"], .mw-grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+        [data-role="grid"], [data-role="static-grid"], .mw-grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
         .mw-split { grid-template-columns: 1fr !important; gap: 32px !important; }
       }
       @media (max-width: 600px) {
-        [data-role="grid"], .mw-grid3 { grid-template-columns: 1fr !important; }
+        [data-role="grid"], [data-role="static-grid"], .mw-grid3 { grid-template-columns: 1fr !important; }
       }
     </style>
     <slot name="head" />
