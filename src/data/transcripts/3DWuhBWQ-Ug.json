@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 3,
+  "videoId": "3DWuhBWQ-Ug",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial walks through building a complete client website and custom CMS dashboard using Cloud Code, Vercel, Clerk, Supabase, Untitled UI, Magic Path, and Arval for SEO content creation. It covers folder setup, AI‑powered design generation, component library integration, preview deployment, authentication, database provisioning, admin panel construction, and upselling strategies—all with step‑by‑step commands and practical tips for a production‑ready site.",
+  "chapters": [
+    {
+      "title": "Introduction & Folder Setup",
+      "description": "Setting up the project directory and initial client brief.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-folder-setup"
+    },
+    {
+      "title": "Design Brief & Prompt Creation",
+      "description": "Crafting a design brief and prompt for AI generation.",
+      "startTime": 60.5,
+      "endTime": 150.0,
+      "slug": "design-brief-prompt-creation"
+    },
+    {
+      "title": "AI Design Generation & Refinement",
+      "description": "Generating initial design and refining with components.",
+      "startTime": 150.0,
+      "endTime": 360.5,
+      "slug": "ai-design-generation-refinement"
+    },
+    {
+      "title": "Logo Redesign & UI Enhancements",
+      "description": "Using AI to redesign logo and integrate with components.",
+      "startTime": 360.5,
+      "endTime": 480.0,
+      "slug": "logo-redesign-ui-enhancements"
+    },
+    {
+      "title": "Design Variants & Preview Deployment",
+      "description": "Creating multiple design variants and publishing preview links.",
+      "startTime": 480.0,
+      "endTime": 600.5,
+      "slug": "design-variants-preview-deployment"
+    },
+    {
+      "title": "Site Structure & Page Creation",
+      "description": "Building actual pages based on the chosen design.",
+      "startTime": 600.5,
+      "endTime": 720.0,
+      "slug": "site-structure-page-creation"
+    },
+    {
+      "title": "Custom CMS Dashboard Architecture",
+      "description": "Planning admin routes, authentication, and data schema.",
+      "startTime": 720.0,
+      "endTime": 840.5,
+      "slug": "custom-cms-dashboard-architecture"
+    },
+    {
+      "title": "Clerk & Supabase Integration",
+      "description": "Provisioning services via Vercel Marketplace and setting env variables.",
+      "startTime": 840.5,
+      "endTime": 960.0,
+      "slug": "clerk-supabase-integration"
+    },
+    {
+      "title": "Admin Panel Functionality",
+      "description": "Editing pages, SEO meta, blog posts via CMS.",
+      "startTime": 960.0,
+      "endTime": 1084.48,
+      "slug": "admin-panel-functionality"
+    }
+  ],
+  "summary": "## Key Concepts\n\n- **Project Initialization**\n  - Create a fresh folder.\n  - Open in Cloud Desktop.\n  - Set up client brief and design prompt.\n- **AI Design Generation**\n  - Use ChatGPT to produce landing page, hero section, cards, services.\n  - Leverage image prompts for logos and assets.\n  - Integrate Untitled UI components via copy‑paste.\n- **Preview Deployment**\n  - Generate multiple design variants.\n  - Publish each variant as a Vercel preview link.\n- **Site Structure**\n  - Build pages: Home, About, Projects, Publications, Contact, Studio.\n  - Use existing assets and copy from current site.\n- **Custom CMS Dashboard**\n  - Create admin routes with Clerk authentication.\n  - Store content in Supabase (Postgres).\n  - Manage images, text, SEO meta via rich‑text editor.\n- **Authentication & Database**\n  - Install Clerk and Supabase through Vercel Marketplace.\n  - Add environment variables: `POSTGRES_URL`, `POSTGRES_DB_URL`, `SB_SECRET_KEY`.\n- **SEO Upsell with Arval**\n  - Create blog/journal section.\n  - Generate keyword lists, titles, images via AI.\n  - Export or publish posts to live site.\n- **Tools & Extensions**\n  - Magic Path for layout variations.\n  - Impeccable for design commands.\n\n> [!TIP] Keep the CMS lightweight: no multi‑role workflows, only draft state for blog posts.\n\n> [!IMPORTANT] Secure your Supabase keys and Clerk secrets in `.env` before deploying.",
+  "transcription": "## Introduction & Folder Setup\n\nEveryone, so in today's video I'm going to be showing you guys how to design, build, host, and hand off a website to a client that you built in Cloud Code. This will include a custom CMS that you've built for them to manage their assets and content, live domain with live tracking analytics. I'm going to show you how you can build and manage your own custom CMS system where you or your client can manage the assets of the project or the content, and at the end show you a special way of how you can upsell your client with a special SEO service that will eventually get them a lot of traffic in the near future. So guys, without further ado, let's go ahead and get started.\n\nBy the way, before we get started, I'd love to invite you all to my Discord community, the Creator Network. We get together every single weekday to talk about different tools, different topics. And so if you guys are interested in joining that conversation, link is down in the description below.\n\nAnd before you begin anything, before you begin the design process or anything at all ready, you want to start off with a brand new fresh folder. This is where everything will go. This is where your assets will go. This is where your site will go. Everything really is going to be stored in this folder.\n\nSo you want to build a folder from scratch and you want to store it somewhere where you know where it is at all times. And then you want to open up the Cloud Desktop app. You can either do it via cursor and open the Cloud extension. I'm doing it via the Cloud Desktop app. I feel like it also works really well from here, so why not? And what you can do is you can go over here, click on this, and open a folder.\n\nSo you want to open that folder that you just created. And then when you click on open, you should see it down here. All right, so let's say that this is our client. It's you know, an architecture firm in Miami. They have different properties, different things that they've designed in different locations like Puerto Rico, Cayman Islands.\n\n## Design Brief & Prompt Creation\n\nThey have a very simple landing page. They have an about us section, projects, publications, FTP access, which obviously I don't have access to. And interestingly enough, they don't have like a blog page that talks about different topics that you know, brings them to their website. But let's say that this client needs a new website. So we're going to go ahead and try to do that.\n\nAnd we can start by saying this, like hey, we need to redesign this website. They told me that they need something more aesthetic and matches their own work. They also would like subtle scroll animations if possible, and view the attached image as reference. So for example, your client or the person that wants to redesign this, or if you want to redesign a website yourself, you have an initial starting point as a reference for design inspo. You can add that here in this chat.\n\nAnd then we can say, let's maintain a light mode. Don't make the header text too large. Use sans serif fonts, but avoid common fonts like Roboto or Inter, and avoid gradients at all costs. And also very important, we want to start small. We don't want to build something extremely crazy like the whole website.\n\nCan you please help me build out the initial landing page before building out the whole site? And last but not least, use the current website's assets, images, logo, and copy.\n\n## AI Design Generation & Refinement\n\nWe get our design. We have the same logo. We have a nice hero section, text over here on the right, the two call to actions here, work and the studio. We have our different projects over here. Using the same images from the actual website, which is crazy. We just get this in one shot.\n\nThis is insane. And again, combining like the style with that image reference that that the client gave me. So you can see over here on the left, we have like this big hero section. And we have these cards over here that we can kind of sort through. And we have this over here, this down here. So we can kind of see what it built over here.\n\nWe also get the cards over here. We get this text with like these bold highlights. We have these images over here that look very nice. We have the different steps. And then we have like this kind of not an FAQ section, but more showing the different services that they provide. Each service has their own image.\n\nAnd then we have the recent projects, which again, we still have to build out these project pages. At the end, we have the footer with their actual real information. And I'm very satisfied with this initial version.\n\nAnother way of doing it is by using a component library like Untitled UI. So you can go to their website and look at their different React components. They have avatars, badges, check boxes, drop downs. It's easy to install in Cloud Code. Just copy the snippet.\n\nWe can create a second variant of this design in a new branch and use this component library.\n\n## Logo Redesign & UI Enhancements\n\nI go to the website, copy this image, then go into ChatGPT and paste in the image. I say redesign the logo to match the design style of their new website. The new logo should be black and not look too different. Using ChatGPT's images 2.0.\n\nWe get a new logo right off the bat. Download it and add the file here. Generate the second variant using Untitled UI, replace the old logo. We combine design with those UI components from Untitled UI. New buttons, colors match brand. We can ask Cloud Code to remove white background.\n\n## Design Variants & Preview Deployment\n\nWe create a third design using the same components but an entirely new layout. Ask it to be creative, add Bento grid, use other Untitled UI components.\n\nThen push these three variants to different preview links using Vercel. Click submit, Cloud Code uses Vercel CLI, generates preview URLs like site redesign.jellybean.vercel.app, tattoo.coral.new.vercel.app.\n\n## Site Structure & Page Creation\n\nAfter the client chooses a design, we need to create all existing pages: Home, About, Projects, Publications, Contact, Studio.\n\nUse same copy and images from current site. For each page, use Untitled UI components for layout, text, buttons.\n\n## Custom CMS Dashboard Architecture\n\nWe want a CMS dashboard with an admin slug so the client can edit content without code. Use Clerk for auth, Supabase for storage.\n\nNo multiple user roles, no approval workflows, only draft state for blog posts.\n\n## Clerk & Supabase Integration\n\nInstall Clerk and Supabase from Vercel marketplace. Link existing Supabase account, create application name.\n\nSet environment variables: POSTGRES_URL, POSTGRES_DB_URL, SB_SECRET_KEY. Apply SQL in Supabase editor.\n\n## Admin Panel Functionality\n\nLog in via Clerk, edit text on Home, Studio, Services sections.\n\nSEO: edit meta title, description, open graph image per page.\n\nBlog/journal section: create, draft, publish posts. Use Arval for SEO article generation. Generate keyword lists, titles, images, internal links. Export or publish to live site."
+}

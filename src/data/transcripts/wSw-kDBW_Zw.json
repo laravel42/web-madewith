@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "videoId": "wSw-kDBW_Zw",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "The tutorial walks developers through configuring Visual Studio Code for Symfony 6 development, covering installation of the editor, theme and UI tweaks, essential PHP extensions (IntelliSense, phpDoc, namespace resolver), Twig and HTML/JS snippet support, Symfony‑specific completions, visual enhancements like icons and bracket coloring, and live emit features.",
+  "chapters": [
+    {
+      "title": "Introduction & VS Code Download",
+      "description": "Overview of the video purpose and how to download Visual Studio Code for macOS.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-vs-code-download"
+    },
+    {
+      "title": "VS Code Interface Overview",
+      "description": "Opening VS Code and describing its basic layout on macOS.",
+      "startTime": 60.5,
+      "endTime": 120.0,
+      "slug": "vs-code-interface-overview"
+    },
+    {
+      "title": "Installing a Theme Extension",
+      "description": "Adding the Material Theme to change editor appearance.",
+      "startTime": 120.0,
+      "endTime": 200.0,
+      "slug": "installing-a-theme-extension"
+    },
+    {
+      "title": "Setting Up PHP IntelliSense",
+      "description": "Installing the PHP IntelliSense extension for code completion.",
+      "startTime": 200.0,
+      "endTime": 300.0,
+      "slug": "setting-up-php-intellisense"
+    },
+    {
+      "title": "Generating PHPDoc Blocks",
+      "description": "Using phpdoc extension to add documentation comments.",
+      "startTime": 300.0,
+      "endTime": 400.0,
+      "slug": "generating-phpdoc-blocks"
+    },
+    {
+      "title": "Namespace Resolver for Imports",
+      "description": "Installing and using the namespace resolver extension.",
+      "startTime": 400.0,
+      "endTime": 500.0,
+      "slug": "namespace-resolver-for-imports"
+    },
+    {
+      "title": "Twig & Front‑End Snippets",
+      "description": "Adding HTML, JavaScript, and Twig snippets for template development.",
+      "startTime": 500.0,
+      "endTime": 600.0,
+      "slug": "twig-frontend-snippets"
+    },
+    {
+      "title": "Symfony‑Specific VS Code Tools",
+      "description": "Installing extensions that provide Symfony service completion and debugging.",
+      "startTime": 600.0,
+      "endTime": 679.399,
+      "slug": "symfonyspecific-vs-code-tools"
+    }
+  ],
+  "summary": "## Key Concepts\n> **VS Code Installation** – Download from [code.visualstudio.com](https://code.visualstudio.com/) and install for your OS.\n\n> **Theme & UI** – Use *Material Theme* (Community Material Darker High Contrast) to customize editor appearance.\n\n> **PHP Extensions**\n- `php-intellisense` – Auto‑completion, parameter help, references.\n- `phpdoc` – Quick generation of PHPDoc blocks for functions and classes.\n- `php namespace resolver` – Resolve and auto‑import namespaces in `use` statements.\n\n> **Twig & Front‑End Snippets**\n- `html snippets`, `javascript snippets` – Boilerplate code for HTML/JS.\n- `symfony code snippets` – Over 100 Symfony specific snippets, including Twig support.\n- `twig` + `quick language 2` – Syntax highlighting, formatting, and IntelliSense for Twig files.\n\n> **Visual Enhancements**\n- `vscode great icons` – File type icons in explorer.\n- `bracket pair colorizer` – Color‑coded matching brackets for readability.\n- `emmet live` – Dynamic Emmet expansion while typing.\n\n> **Symfony Specific Tooling**\n- `symfony for vs code` – Auto‑completion of Symfony services and container.\n\n> **Project Setup Workflow**\n1. Open project folder in VS Code.\n2. Install extensions sequentially as shown.\n3. Observe IntelliSense in controller files, auto‑import namespaces, and PHPDoc generation.\n4. Use Twig snippets in template files.\n5. Enjoy improved navigation and code quality.\n\n> **Takeaways**\n- A curated set of extensions dramatically speeds up Symfony development.\n- Consistent theme and icons improve focus and file recognition.\n- Namespace resolver and PHPDoc reduce boilerplate.\n- Twig and Emmet snippets accelerate template creation.\n\n> [!NOTE] The same steps apply on Windows/Linux with minor UI differences.",
+  "transcription": "## Introduction & VS Code Download\n\nWhat's up developers and welcome back to a new video where we're going to set up our Visual Studio Code to get the most out of our Symfony experience.\n\nQuick pause: do you want to support the channel? If you want me to keep creating content, you can support the channel on Patreon right now. There you'll get benefits such as a private Discord group where you can share your coding issues and other developers will help you out if you're interested to join. The link will be in the description below.\n\nOnce you want to work with a framework like Symfony, you need to make sure that you set up your code editor in the right way. In this tutorial we're going to use Visual Studio Code since it's free and it's super easy to add extensions, which makes your experience a lot better.\n\n## VS Code Interface Overview\n\nI'm on a Mac right now and I won't be creating a video on how you can set up Visual Studio Code on Windows or Linux because honestly it's the exact same software system but the buttons might be in another place.\n\nAt the moment I'm on codes.visualstudio.com which is the official website of Visual Studio Code. You'll see that I have a call to action button right here where I can download Visual Studio Code for Mac. That button will change based on the operating system you're using; if you have Windows it will probably say something along the lines of 'Download it for Windows'. Once you click on download, make sure that you install it and I'll see you back once it's done.\n\nAll right, as you can see right now I've got Visual Studio Code open and the interface looks pretty straightforward. My colors might be different than yours but they can be changed with an extension.\n\n## Installing a Theme Extension\n\nSo first things first, let's install an extension that will change the interface of our code editor. When you want to install an extension you need to access the extensions market which can be done through the sidebar right here where you need to click on the four squares.\n\nRight here you will probably see some extensions that I have installed that you don't have, which is alright because I've deleted all my Symfony and PHP related extensions so we can download them together now. The first extension we're going to install is called 'Community Material Theme' by the Community Material Team. It's an extension that allows you to change the colors of your interface.\n\nLet me make my panel a little bit smaller. All right, I've already got it installed, so let me actually uninstall it all right it changed the interface. Click on Install and the drop‑down menu has appeared with some themes that you can choose from. I personally like to work with the Community Material Team Darker High Contrast because it doesn't hurt my eyes that much.\n\n## Setting Up PHP IntelliSense\n\nI want to start off with PHP extensions because Symfony is obviously based on PHP, so we need to make sure that we've got our PHP extensions set up correctly. I'm also going to open a Symfony test project so once we install an extension I can show you what the extension allows you to do.\n\nLet's open a folder. It's on my desktop workspace and it's a Symfony course name. The second extension we're going to install is called 'PHP IntelliSense' created by Ben Milburn. Let's click on Install; this extension boosts your productivity because it does code completion, parameter help, find references, simple searches, and way more.\n\nAs you can see it has been installed so let me navigate to the explorer and I've got a data movies controller file. So let me open it—you probably don't have it, so don't worry about it. Now let's scroll down to right below our public function index and what we can do right now is to write down pub and you can already see that it recognizes what we want to write down which is public, so it gives us an opportunity to auto complete the text. Let's hit enter and as you can see public has been printed out.\n\n## Generating PHPDoc Blocks\n\nNow let me remove it, save it, open the extensions market again. The next extension is called 'phpdoc space comment' created by a Rex She. Let's install it and specifically in Symfony you'll be needing to add PHPDoc blocks. This extension allows you to automatically create them for a function, variable, or class.\n\nLet me navigate back to the code and let's open the movies controller again and scroll up. Right here we have a public function index. Now let's select it—including the route—and what we can do next is right click on it and we can add PHPDoc blocks but it also has a shortcut which is way easier. Let's escape it, press the shift button command button with the i. If you're not familiar with PHP docs this might look like a comment section but it's a bit different when it comes to Symfony because we've just added PHPDoc blocks which you'll get to understand better later on.\n\n## Namespace Resolver for Imports\n\nLet's open the extensions market again, let's add the next one called 'PHP Namespace Resolver'. Honestly this is a pretty cool one because it allows us to resolve namespaces and add them inside the use statement of our file. It's the first one created by Mahadi Hassan.\n\nLet's install it. Let's open our movies controller again. If we scroll up you'll see that we have a couple use statements right here. What we're doing is basically pulling in the Response class, the Route class, and the AbstractController class—all being used inside the class that we have as well as you can see movies controller is extending the AbstractController which is coming from this line of code.\n\nNow let's delete the AbstractController use statement and it's throwing us an error right here. So what we can do is remove it and write down abstract controller, and right here you can see that we can pull it in and it's also pulling in the use statement. Let's click on it and as you can see the use statement of our abstract controller is back.\n\n## Twig & Front‑End Snippets\n\nSymfony is a framework that uses HTML but inside a template engine called Twig so let's focus on some extensions that we can use for our front‑end components.\n\nThe first one is a simple one which you probably have installed called 'HTML snippets'. This extension allows you to add full HTML snippets. It's the first one created by Mohammed Abu Saeed. Let's install it—I'm not going to show this one because it kind of speaks for itself—you can't make HTML snippets.\n\nNow let's do the same thing for our JavaScript. Search for JavaScript; it's the first one created by Charalampos Carrepds. I'm not sure if I'm pronouncing your name right now, but just like the HTML snippets it allows you to add code snippets for JavaScript and ES6 syntax.\n\nWhen working with the Twig templating engine we need to make sure that we add the extension called 'Symfony Code Snippets'. Scroll down because I can't see it all right. It's this one created by Nadim Updoe. Let's install it and what this extension allows us to do is use more than 100 Symfony code snippets. As you can see it also supports Twig.\n\nLet me show it to you. Let me go back to my code and I have a templates folder where I store views. Open the base.html.twig and don't worry we will be learning all these words file names later on—I just want to show you what it does so just bear with me.\n\nIf we then go, let's say inside our body write down block and hit tab, you'll see that a Twig block has been created for us which is incredible because this is so much work to write yourself.\n\n## Symfony‑Specific VS Code Tools\n\nNow let's open the extensions market again. There's a pretty fun extension called 'Symfony for VS Code'. It's the first one and I completely forgot to uninstall it, but this extension helps you develop your project much faster because it provides auto completion of your Symfony container.\n\nI can't really test this out right now, so let's search for another one called 'Twig'—it's the first one created by what we do. And as you can see in the left panel let's actually install it; you'll see that we have a lot more Twig options in the market. So let's also install Quick Language 2 and this one which is Twig language. These extensions help you with syntax highlighting, snippets, formatting, hovering, and IntelliSense."
+}

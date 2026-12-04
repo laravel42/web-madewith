@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 3,
+  "videoId": "xruhkOWZ6fU",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This guide demonstrates how to configure AnythingLLM to work directly with a local folder, enabling AI models—including small local ones—to read, analyze, rename, and edit files such as images, PDFs, Markdown, and CSVs. It walks through setting file‑system permissions, adding a folder to the workspace, querying access, and performing practical tasks like image recognition and document modification, highlighting tool‑calling nuances for lightweight local models.",
+  "chapters": [
+    {
+      "title": "Introduction to AnythingLLM as a Local AI Workbench",
+      "description": "Overview of using AnythingLLM instead of cloud services and the need to work with local folders.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-to-anythingllm-as-a-local-ai-workbench"
+    },
+    {
+      "title": "Preparing Your Folder for AI Access",
+      "description": "Selecting and preparing the target folder on your computer.",
+      "startTime": 60.5,
+      "endTime": 107.0,
+      "slug": "preparing-your-folder-for-ai-access"
+    },
+    {
+      "title": "Enabling File System Permissions",
+      "description": "Configuring agent skills for file system access.",
+      "startTime": 107.0,
+      "endTime": 151.5,
+      "slug": "enabling-file-system-permissions"
+    },
+    {
+      "title": "Adding a Folder to Permissions",
+      "description": "Granting the AI access to the specific folder.",
+      "startTime": 151.5,
+      "endTime": 184.0,
+      "slug": "adding-a-folder-to-permissions"
+    },
+    {
+      "title": "Restarting AnythingLLM for Permissions to Take Effect",
+      "description": "Ensuring the AI recognizes the new permissions.",
+      "startTime": 184.0,
+      "endTime": 218.5,
+      "slug": "restarting-anythingllm-for-permissions-to-take-effect"
+    },
+    {
+      "title": "Creating a New Workspace",
+      "description": "Setting up a workspace dedicated to the target folder.",
+      "startTime": 218.5,
+      "endTime": 256.0,
+      "slug": "creating-a-new-workspace"
+    },
+    {
+      "title": "Checking Folder Access via Prompt",
+      "description": "Querying the model about folder access using the path.",
+      "startTime": 256.0,
+      "endTime": 303.5,
+      "slug": "checking-folder-access-via-prompt"
+    },
+    {
+      "title": "Verifying File Discovery",
+      "description": "Model lists files found in the folder.",
+      "startTime": 303.5,
+      "endTime": 336.0,
+      "slug": "verifying-file-discovery"
+    },
+    {
+      "title": "Deep Dive into Subfolder Contents",
+      "description": "Checking contents of a nested documents folder.",
+      "startTime": 336.0,
+      "endTime": 369.5,
+      "slug": "deep-dive-into-subfolder-contents"
+    },
+    {
+      "title": "Image Analysis and Renaming",
+      "description": "Using vision to analyze an image and rename it.",
+      "startTime": 369.5,
+      "endTime": 452.0,
+      "slug": "image-analysis-and-renaming"
+    },
+    {
+      "title": "Executing Rename via Move",
+      "description": "Using the move tool to rename an image file.",
+      "startTime": 452.0,
+      "endTime": 511.5,
+      "slug": "executing-rename-via-move"
+    },
+    {
+      "title": "Editing a Markdown Document",
+      "description": "Removing a table of contents from a markdown file.",
+      "startTime": 511.5,
+      "endTime": 599.0,
+      "slug": "editing-a-markdown-document"
+    },
+    {
+      "title": "Wrapping Up and Future Improvements",
+      "description": "Summarizing capabilities and hinting at UI improvements.",
+      "startTime": 599.0,
+      "endTime": 691.44,
+      "slug": "wrapping-up-and-future-improvements"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!NOTE]\n> AnythingLLM can act as a local AI replacement for cloud services.\n\n### Setting Up File System Access\n- **Navigate to Settings → Agent Skills → File System Access**\n- Enable permissions: read, write, modify files and folders.\n- Add the desired folder via **Permissions ➜ + ➜ Select Folder**.\n- Restart AnythingLLM if permissions aren’t applied immediately.\n\n### Working with a Folder\n- Create a new workspace dedicated to that folder.\n- Query the AI for folder access using the full path.\n- Use local models (e.g., LM Studio 3.5‑9B) via the model picker.\n\n### File Operations\n- **Read & Analyze**: Ask the model to describe an image; it can read from disk but may need explicit instruction to use vision tools.\n- **Rename / Move**: The UI supports moving files, which effectively renames them when target path is identical.\n- **Edit Documents**: Provide full file path and name; instruct the AI to remove sections (e.g., Table of Contents) from Markdown.\n\n### Common Issues & Tips\n> [!TIP]\n> Small local models often need explicit prompts about file locations and tool usage.\n> \n> [!IMPORTANT]\n> Always double‑check the file path; mis‑specified paths can cause the model to access unrelated directories.\n\n## Takeaways\n- AnythingLLM can treat a local folder as its workspace once permissions are set.\n- Local AI models, even small ones, can read, analyze, rename, and edit files when guided properly.\n- Tool‑calling precision is crucial: specify file paths and names explicitly.\n- Future updates may streamline the UI for folder management.",
+  "transcription": "## Introduction to AnythingLLM as a Local AI Workbench\n\nOkay, so this is anything LM and you can use this app as a sort of replacement for cloud co‑work or maybe chat GPT code X and basically yes, you can use some local air models that working on a particular folder or files, but the problem is it is not exactly clear on how you can add a folder as a project or workspace in anything LM. You can always create a new workspace and then you can upload a document, but it is for uploading or providing context or files, whereas providing or choosing a particular folder is not exactly straightforward, but there is actually a way to add a folder that you can start working with the eye inside of anything LM.\n\n## Preparing Your Folder for AI Access\n\nNow, for this demo, I have this folder called my stuff. It is located in the downloads folder on my computer and there are some images and other documents in this folder, so I'm going to basically make AI models in anything LM to be able to start working or see or even modify the items inside of this folder.\n\n## Enabling File System Permissions\n\nRight here, you want to navigate to settings and then go to agent skills and you can see that there is a section called file system access. You can open it. Just make sure that it is enabled and also you might want to provide permissions for things that you want AI to do like you want perhaps let AI to read the documents, see the images or search for some files and maybe depending on your task, you might want to let AI to modify or do something or make some changes in that folder or files. So, in this case, I just enabled all of the permissions and after that, you can navigate to the permissions menu.\n\n## Adding a Folder to Permissions\n\nSo, you want to click the plus button and after that select the location of the folder that you want to start working inside of anything LM. I'm going to select that folder called my stuff and then click select folder. And there you go.\n\n## Restarting AnythingLLM for Permissions to Take Effect\n\nNormally after this you can start working or creating a workspace and in you can just focus on that folder. But for my testing, it is better to just close the app and also you might want to check the system tray because for some reason it is not actually the AI model that I use for some reason not able to access that folder even though I just gave it the permission to access that folder. So in that case you might want to restart the program and then try it again.\n\n## Creating a New Workspace\n\nI'm going to launch anything LM and let's see if we can start working in that folder that I just gave to AI. Okay. Now, I will let's say start a new workspace. I'm going to call this one perhaps my new workspace.\n\n## Checking Folder Access via Prompt\n\nRight here basically you want to tell AI if it can or say ask AI if it can access this folder. So, for the my stuff folder right here, I'm going to right click and then copy the address or the path of that folder and then you can ask AI question maybe like, \"Can you access this folder?\" And then for the model, I will actually use the model local model via LM Studio. I'll use when 3.5 with 9 billion parameters.\n\n## Verifying File Discovery\n\nOkay, it found 16 items and they are indeed 16 items. There are 15 images and one extra documents folder inside of it. So yeah, it was able to access all the files inside of this folder.\n\n## Deep Dive into Subfolder Contents\n\nNow I'm going to ask simple question like, \"Can you access the documents inside of that folder?\" The folder there is called documents. So when dealing with a local and small AI model, you might want to be more specific. Okay, so there are three documents, PDF, markdown, and CSV, and that is correct because inside of that documents folder, there are three items.\n\n## Image Analysis and Renaming\n\nOkay, so I will ask AI if it can maybe rename a file. So, there there is this picture of a car and I want to see if AI can analyze the image, the look of the image, and then rename that based on the scene. And the model I'm using right now has the image or vision capabilities, so it should not be a problem. But let's give it a shot. So I'm going to specify the name of the file. Can you see this image? ... The image shows a Ford Capri, yellow and orange body with a black hood.\n\n## Executing Rename via Move\n\nNow let's see if it can make some modification. Okay, based on your new knowledge, I want you to rename that file. ... In editing LM, there is no capability for renaming files, but what it can do is moving the file. So, it is moving the file into the same location, but it can actually rename the file.\n\n## Editing a Markdown Document\n\nSo I have a document. I have three documents. Uh let's say I want to modify the markdown file. So, let me just give you the preview of the file. ... Let's remove the table of contents section of this document. I'm going to ask AI to do that. ... It has successfully removed the table of contents from the EV charging guide.md.\n\n## Wrapping Up and Future Improvements\n\nSo we can confirm that yes, you can definitely work on a particular folder. And inside a folder, you can let AI to make changes of your file. You can use it for renaming video files, image files, editing your documents, and even doing some lightweight coding tasks. And again, you can even use a local AI model. Although, you have to provide the location of the file and also the name of the file. And sometimes you have to nudge AI a little bit to the correct direction, so it can actually use the appropriate tool calling and eventually finish the job."
+}

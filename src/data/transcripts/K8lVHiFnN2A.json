@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 3,
+  "videoId": "K8lVHiFnN2A",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This guide shows how to run Claude Code for free on your own computer by leveraging local AI models via Ollama, a Free LLM API aggregator, or the Open Code open‑source agent. It covers installing Ollama, selecting an appropriate model based on RAM, pointing Claude Code at that model, and demonstrates a practical example of building a calculator app. Alternatives are explored: stacking free tiers with a single endpoint for broader model choice, or using Open Code to bypass setup hassles while still accessing many free models.",
+  "chapters": [
+    {
+      "title": "Introduction & Overview",
+      "description": "Sets up the problem of paid Claude Code and previews free alternatives.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-overview"
+    },
+    {
+      "title": "Claude Code Architecture",
+      "description": "Explains the distinction between the AI model and the harness.",
+      "startTime": 60.5,
+      "endTime": 120.0,
+      "slug": "claude-code-architecture"
+    },
+    {
+      "title": "Why Ollama Works",
+      "description": "Describes how Ollama enables local model hosting and Claude compatibility.",
+      "startTime": 120.0,
+      "endTime": 180.0,
+      "slug": "why-ollama-works"
+    },
+    {
+      "title": "Installing Ollama",
+      "description": "Walks through downloading and launching Ollama.",
+      "startTime": 180.0,
+      "endTime": 240.0,
+      "slug": "installing-ollama"
+    },
+    {
+      "title": "Choosing a Local Model",
+      "description": "Shows how to pick a model based on RAM and Mac specifics.",
+      "startTime": 240.0,
+      "endTime": 300.0,
+      "slug": "choosing-a-local-model"
+    },
+    {
+      "title": "Downloading the Model",
+      "description": "Demonstrates initiating the download via Ollama.",
+      "startTime": 300.0,
+      "endTime": 360.0,
+      "slug": "downloading-the-model"
+    },
+    {
+      "title": "Pointing Claude Code at the Local Model",
+      "description": "Shows two methods: via desktop app or terminal command.",
+      "startTime": 360.0,
+      "endTime": 420.0,
+      "slug": "pointing-claude-code-at-the-local-model"
+    },
+    {
+      "title": "Testing the Local Setup",
+      "description": "Runs a calculator example to verify functionality.",
+      "startTime": 420.0,
+      "endTime": 480.0,
+      "slug": "testing-the-local-setup"
+    },
+    {
+      "title": "Alternative 1 – Free LLM API",
+      "description": "Explains aggregating free tiers behind one endpoint.",
+      "startTime": 480.0,
+      "endTime": 600.0,
+      "slug": "alternative-1-free-llm-api"
+    },
+    {
+      "title": "Alternative 2 – Open Code",
+      "description": "Shows the simplest setup with an open‑source agent.",
+      "startTime": 600.0,
+      "endTime": 738.68,
+      "slug": "alternative-2-open-code"
+    }
+  ],
+  "summary": "## Key Concepts\n\n- **Claude Code** – A coding agent built on Anthropic’s Fable, Opus, Sonnet family of models.\n- **Brain vs Tool** – The *brain* is the AI model; the *tool* is the Claude Code harness that runs on any brain you provide.\n- **Ollama** – Local runtime for LLMs that now speaks Claude’s language, enabling zero‑cost local execution.\n- **Model selection** – Choose based on available RAM:\n  - 8–16 GB: Gemma 4 12B\n  - 18–32 GB: Qwen 3 Coder\n  - 64+ GB: GPT‑OSS 120\n  > [!NOTE] For Macs, pick a model roughly half the unified memory.\n- **Free LLM API** – Aggregates free tiers from Google AI Studio, Grok, Mistral, etc., exposing them through a single endpoint. Requires Docker and API keys but offers more model variety.\n- **Open Code** – An open‑source coding agent that runs on any model without the setup complexity of Claude Code; it comes pre‑bundled with free models.\n- **Trade‑offs**\n  - *Local*: Private, no external calls, slower prompts if hardware limited.\n  - *Free LLM API*: Faster, more models, but data leaves your machine.\n  - *Open Code*: Simplest setup, still free, but not Claude Code itself.\n- **Practical demo** – Build a simple calculator app to test performance and output.\n\n> [!TIP] Keep the provided link with commands handy; it contains all necessary install steps and API keys.\n\n## Takeaways\n- You can own a Claude‑style coding agent for free by running a local model or aggregating free tiers.\n- Model choice hinges on your machine’s RAM; use the shared list in the description to pick the right one.\n- Docker is required for the Free LLM API approach, while Open Code offers an instant drop‑in replacement.\n- Each method balances privacy, speed, and model variety differently—choose based on what matters most to you.",
+  "transcription": "## Introduction & Overview\n\nClaude Code is the most powerful coding agent in the world, but it costs a fortune. You pay every month and once you hit your limit mid‑task, it just stops. You can either pay more or wait. The good news: you can now run Claude Code completely free on a model that lives on your own machine. This isn’t a knockoff; it’s the same Claude Code wrapped around an open‑source brain.\n\n## Claude Code Architecture\n\nClaude Code is really two separate things in one. There’s the AI model, aka the brain that does the thinking—Fable, Opus, Sonnet from Anthropic—and then there’s the tool wrapped around it, Claude Code itself. Some call it the agent harness. When you pay for Anthropic, you’re paying for the brain, not the tool. The tool runs on whatever brain you point it at.\n\n## Why Ollama Works\n\nThe key that makes this possible is Ollama. It runs AI models locally, right on your machine, and recently it started speaking Claude Code’s own language. So the two connect directly with nothing in between them.\n\n## Installing Ollama\n\nFirst you install Ollama and give it a model to run. Go to the Ollama site, click Get Started, copy the install command for your OS, open Terminal, paste that command, hit enter. It downloads Ollama. Once done, type `ollama` or launch the app from your Applications folder.\n\n## Choosing a Local Model\n\nDownload a local model. Which one depends on how much RAM you have. Check your machine’s memory: 8–16 GB → Gemma 4 12B; 18–32 GB → Qwen 3 Coder; 64+ GB → GPT‑OSS 120. On Macs, pick a model about half your unified memory—so with 18 GB you’d choose Gemma 4 12B.\n\n## Downloading the Model\n\nWith Ollama running, click Apps in the app and select your model to start downloading. For me I already had it installed, so it was ready immediately.\n\n## Pointing Claude Code at the Local Model\n\nOpen Ollama, click Apps. Two ways to run Claude Code: 1) connect it to the Claude Code desktop app so it opens with your chosen model; 2) click Claude Code in other apps, copy a command into your clipboard, paste into Terminal, and launch. The command is `ollama launch claude` followed by the model name.\n\n## Testing the Local Setup\n\nAsk Claude Code to create a calculator app. Because I’m using Gemma 4 12B, it takes some time to finish. Once done, test 2+2 → 4, 8×8 → 64, etc., confirming the local model works.\n\n## Alternative 1 – Free LLM API\n\nAnother way is the Free LLM API. It stacks free tiers from Google AI Studio, Grok, Mistral, and more behind a single endpoint. You bring your own API keys; they stay encrypted on your machine. It offers more model choice but isn’t private.\n\n## Alternative 2 – Open Code\n\nThe easiest method is to install Open Code, a free open‑source coding agent that runs on any model from day one. No setup tricks; just download and pick a model. It behaves like Claude Code but skips the heavy configuration."
+}

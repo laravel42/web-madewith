@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 3,
+  "videoId": "LnwQYsG0N-g",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This video guides experienced NestJS developers through advanced concepts that elevate application design and performance: building hybrid HTTP/microservice applications, creating and customizing dynamic modules, mastering lifecycle hooks for startup and graceful shutdown, managing provider scopes (singleton, request, transient), and crafting powerful custom decorators. By applying these techniques you’ll achieve modularity, efficient resource handling, and flexible routing in production‑grade NestJS projects.",
+  "chapters": [
+    {
+      "title": "Introduction & Overview",
+      "description": "Sets the stage for advanced NestJS techniques and outlines what will be covered.",
+      "startTime": 0.0,
+      "endTime": 30.5,
+      "slug": "introduction-overview"
+    },
+    {
+      "title": "Hybrid HTTP & Microservice Applications",
+      "description": "Explains how to combine HTTP servers with microservices using `connectMicroservice`.",
+      "startTime": 30.5,
+      "endTime": 90.0,
+      "slug": "hybrid-http-microservice-applications"
+    },
+    {
+      "title": "Dynamic Modules and Customization",
+      "description": "Shows how to build and use dynamic modules with configurable options.",
+      "startTime": 90.0,
+      "endTime": 210.0,
+      "slug": "dynamic-modules-and-customization"
+    },
+    {
+      "title": "Lifecycle Hooks – Startup and Shutdown",
+      "description": "Demonstrates how to run code during app initialization and graceful termination.",
+      "startTime": 210.0,
+      "endTime": 360.0,
+      "slug": "lifecycle-hooks-startup-and-shutdown"
+    },
+    {
+      "title": "Provider Scopes – Singleton, Request, Transient",
+      "description": "Explains how provider scopes affect instance creation and lifecycle.",
+      "startTime": 360.0,
+      "endTime": 480.0,
+      "slug": "provider-scopes-singleton-request-transient"
+    },
+    {
+      "title": "Custom Decorators with Metadata",
+      "description": "Shows how to build parameter, method, and class decorators using Nest helpers.",
+      "startTime": 480.0,
+      "endTime": 599.0,
+      "slug": "custom-decorators-with-metadata"
+    },
+    {
+      "title": "Closing Remarks & Next Steps",
+      "description": "Wraps up the video and points to further learning resources.",
+      "startTime": 599.0,
+      "endTime": 798.839,
+      "slug": "closing-remarks-next-steps"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!IMPORTANT]\n> Mastering advanced NestJS patterns unlocks scalability, maintainability, and performance.\n\n### 1. Hybrid Applications\n- **`app.connectMicroservice()`** registers microservices with a chosen transport (TCP, Redis, NATS).\n- **`app.startAllMicroservices()`** starts them before HTTP server.\n- **`app.listen()`** begins listening for HTTP requests.\n- Useful for exposing both internal microservices and public HTTP APIs.\n\n### 2. Dynamic Modules\n- Static `register()` method returns a *dynamic module* object.\n- Includes `providers`, `controllers`, `exports`, `imports`, and mandatory `module` property.\n- Accepts options to customize behavior (e.g., mock services, language pairs).\n- Enables feature‑flagging, multi‑tenant setups, and runtime configuration.\n\n### 3. Lifecycle Hooks\n| Phase | Hook | Usage |\n|-------|------|-------|\n| Startup | `OnModuleInit` | Initialize DB connections, load configs. |\n| Startup | `OnApplicationBootstrap` | Run after all modules initialized. |\n| Shutdown | `OnModuleDestroy` | Clean up before module is destroyed. |\n| Shutdown | `BeforeApplicationShutdown` | Trigger on termination signal. |\n| Shutdown | `OnApplicationShutdown` | Final cleanup after server stops. |\n\n> [!TIP]\n> Implement hooks in services, controllers, or modules to centralize side‑effects.\n\n### 4. Provider Scopes\n- **Singleton (default)** – one instance shared across the app.\n- **Request** – new instance per HTTP request; discarded afterward.\n- **Transient** – new instance each injection; useful for stateful services per consumer.\n- Set scope via `@Injectable({ scope: Scope.REQUEST })` or `Scope.TRANSIENT`.\n\n### 5. Custom Decorators\n- Use Nest’s helper functions (`createParamDecorator`, `SetMetadata`) to build parameter, method, or class decorators.\n- Example: a decorator that marks a route as deprecated and dynamically changes its path.\n- Leverage metadata in pipes, guards, interceptors for conditional logic.\n- Enables clean separation of concerns and reusable annotations across the codebase.\n\n### 6. Practical Takeaways\n> [!NOTE]\n> - Keep microservice and HTTP listeners separate to avoid port conflicts.\n> - Register dynamic modules early to expose configuration options.\n> - Always pair shutdown hooks with resource cleanup to prevent leaks.\n> - Choose provider scope based on request sensitivity and memory footprint.\n> - Custom decorators can reduce boilerplate and enforce conventions.",
+  "transcription": "## Introduction & Overview\n\nYou’ll stay stuck as a junior NestJS developer unless you understand the advanced concepts. But today, I’ll break down five powerful techniques that I’ve used in real projects as a NestJS developer. I’ll show how to fully customize behavior of your NestJS classes, use multiple protocols in the same application, and take full control of the dependency injection system.\n\n## Hybrid HTTP & Microservice Applications\n\nI’m 100% sure you already know how to create a NestJS application that handles HTTP requests. You might also know how to create a microservice that uses Redis, TCP or other protocols. What if you wanted an application that handles both HTTP and microservice requests? Create a hybrid application: start with your root module, then call `app.connectMicroservice()` with transport options for each protocol. You can connect more than one microservice. After connecting them all, call `app.startAllMicroservices()` to start the servers, then `app.listen()` to start the HTTP server. Now you have a hybrid application that handles both protocols.\n\n## Dynamic Modules and Customization\n\nA static module is like an ice cream shop that only sells vanilla; it offers no choice. A dynamic module lets consumers choose toppings—customize behavior via options. Create a module decorated with `@Module`, add a static `register()` method that returns a dynamic module object. The returned object mirrors the `@Module` metadata: providers, controllers, imports, exports, and must include the `module` property set to the class name. Call `MyModule.register({ useMock: true, fromLanguage: 'en', toLanguage: 'es' })`. In your root module, import the dynamic module returned by this call. The options let you switch between a mock service or real translation logic, and customize language pairs.\n\n## Lifecycle Hooks – Startup and Shutdown\n\nDuring startup, NestJS creates instances of modules, controllers, and providers, builds a dependency graph, starts the server, and begins listening. During shutdown, it stops the server, then exits. To run custom code in these phases, implement lifecycle hooks: `OnModuleInit`, `OnApplicationBootstrap` for startup; `OnModuleDestroy`, `BeforeApplicationShutdown`, `OnApplicationShutdown` for shutdown. Place these interfaces on services, modules, or controllers. Hooks run from the bottom of the dependency tree upwards, allowing you to initialize databases, subscribe to streams, or clean up resources like open connections.\n\n## Provider Scopes – Singleton, Request, Transient\n\nBy default, providers are singletons—one instance reused everywhere. To create a new instance per request, use `@Injectable({ scope: Scope.REQUEST })`; Nest will instantiate it for each HTTP request and discard it afterward. For a new instance every injection, use `Scope.TRANSIENT`. This is useful when different parts of the app need isolated instances or for multi‑tenant scenarios where each tenant requires its own provider.\n\n## Custom Decorators with Metadata\n\nNode.js lets you create custom parameter decorators via `createParamDecorator`. You can also use `SetMetadata` or the reflector to add metadata to classes and methods. This metadata can be read in pipes, guards, or interceptors for conditional logic. For more control, write your own TypeScript decorator—for example, a decorator that marks a route as deprecated and dynamically changes its URL. Custom decorators let you totally customize behavior of NestJS classes and methods.\n\n## Closing Remarks & Next Steps\n\nKnowing all these advanced concepts is valuable only if you understand the software architecture behind NestJS. Check out my course on building production‑grade NestJS applications for deeper patterns, and watch the next video where I explain the underlying architecture and why it’s so powerful."
+}

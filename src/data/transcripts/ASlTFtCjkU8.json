@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 3,
+  "videoId": "ASlTFtCjkU8",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "A comprehensive guide on implementing infinite scrolling and dynamic filters in a Next.js + React Query application built atop an October CMS backend. The video walks through choosing a tech stack, critiquing traditional pagination, setting up React Query for data fetching, caching, and validation, configuring useInfiniteQuery with tag-based filtering, handling API pagination via Laravel-powered endpoints, and rendering results with intersection observers for seamless UX.",
+  "chapters": [
+    {
+      "title": "Project Overview & Tech Stack",
+      "description": "Introduces the site’s architecture, backend CMS choice, and frontend framework.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "project-overview-tech-stack"
+    },
+    {
+      "title": "From Pagination to Infinite Scroll",
+      "description": "Critiques traditional pagination and motivates infinite scrolling with filters.",
+      "startTime": 60.5,
+      "endTime": 120.5,
+      "slug": "from-pagination-to-infinite-scroll"
+    },
+    {
+      "title": "Setting Up React Query",
+      "description": "Installs React Query and initializes the query client.",
+      "startTime": 120.5,
+      "endTime": 180.5,
+      "slug": "setting-up-react-query"
+    },
+    {
+      "title": "Using useInfiniteQuery",
+      "description": "Shows how to configure the hook for infinite scrolling and filtering.",
+      "startTime": 180.5,
+      "endTime": 240.5,
+      "slug": "using-useinfinitequery"
+    },
+    {
+      "title": "Fetching Logic & Pagination",
+      "description": "Details the API request construction and next‑page calculation.",
+      "startTime": 240.5,
+      "endTime": 300.5,
+      "slug": "fetching-logic-pagination"
+    },
+    {
+      "title": "Rendering & Intersection Observer",
+      "description": "Implements UI rendering, loading states, and scroll detection.",
+      "startTime": 300.5,
+      "endTime": 360.5,
+      "slug": "rendering-intersection-observer"
+    },
+    {
+      "title": "Final Integration & Summary",
+      "description": "Wraps up the implementation and directs viewers to resources.",
+      "startTime": 360.5,
+      "endTime": 642.68,
+      "slug": "final-integration-summary"
+    }
+  ],
+  "summary": "## Key Concepts\n> **React Query** – Central library for data fetching, caching, and background updates.\n> \n> **useInfiniteQuery Hook** – Enables automatic pagination based on page parameters.\n> \n> **Intersection Observer** – Detects when the user scrolls near the bottom to trigger next page fetch.\n\n## Setup Steps\n- Install React Query: `npm install @tanstack/react-query`.\n- Create a `QueryClient` and wrap your app with `<QueryClientProvider>`.\n- Define an API helper (`getMoreVideos`) that accepts `page` and optional `tagIds`.\n\n## Hook Configuration\n- Pass `queryKey` as `[\"videos\", tagIds]` to group cache entries by selected tags.\n- Provide `fetchFn` returning the paginated data from October CMS.\n- Use `getNextPageParam` to calculate the next page or return `undefined` when finished.\n\n## Rendering Logic\n- Map over `data.pages` and each `page.data` array to render video cards.\n- Attach a ref (`ref={setNodeRef}`) to a sentinel div; when it enters the viewport, call `fetchNextPage()`.\n- Show loading indicators with `isFetchingNextPage` or `isLoading`.\n- Display an end‑of‑list message when `!hasNextPage && !isFetchingNextPage`.\n\n## Filtering\n- Use **React Select** to choose tags; store selected IDs in state.\n- Update the `queryKey` and refetch via React Query when tag selection changes.\n- Build request URL: `/api/videos?page=${page}&tagIds=${joinedTags}`.\n\n> [!NOTE] October CMS’s Laravel backend simplifies paginated API creation with a single route parameter.\n\n## Takeaways\n- Infinite scroll feels natural and keeps users engaged without pagination controls.\n- Combining filtering with infinite scrolling requires re‑querying when filter state changes.\n- React Query handles cache invalidation, background refetches, and optimistic updates out of the box.\n\n> [!TIP] Keep the first page of data server‑rendered in Next.js for better SEO; pass it as `initialData` to `useInfiniteQuery`.",
+  "transcription": "## Project Overview & Tech Stack\n\nI’m currently working on new sites for Watch and Learn. The first MFVP is already done and should be live soon once I decide what I’ll use for hosting the front end of the site. The stack that I’m using for the site is October CMS for the backend, and of course for the front end it’s Next.js with TypeScript and Tailwind CSS that uses just‑in‑time compilation, which turned out to be a really nice way of building the front end.\n\nThe reason I’m using October CMS for the back end is that my site has been running on October for a few years now and all my videos and data are there. I don’t want to waste time transferring all of that data to another CMS because October is doing the job it needs to do just fine. Also, since October is made with Laravel it makes it pretty easy to create your own APIs that you can connect to with something like Next.js, React, and so on.\n\n## From Pagination to Infinite Scroll\n\nSo I was thinking about how to make pagination for all videos page. Currently it looks like this: a classical pagination that you need to click on to get to the next set of items and so on. In my opinion, this is not a very good pattern because normal pagination gives you redundant info. What I mean by that is that the page of a list doesn’t actually mean anything to the user; the user won’t know what to expect on the second page or the tenth page and so on. It’s better to serve a list users can scroll through without any required interaction. This pattern appears on many apps like Facebook, Instagram, YouTube, etc., and if you include filters with infinite scrolling, it makes a nice combo because when the user actually filters something they’ll have a general idea of what to expect in terms of content that will be returned.\n\n## Setting Up React Query\n\nYou would of course first need to install React Query with `npm install @tanstack/react-query`. Next you’ll need to new up a query client in your app.js or app.tsx file if you are using TypeScript, which I am on this site, and then wrap your components with `<QueryClientProvider>` to which you will pass the query client as a prop. With that we’re done setting up React Query on our site.\n\n## Using useInfiniteQuery\n\nIn this page I’m grabbing the data or videos and also text so that I can filter my list by tag. The tutorials I’m calling data for now, usually you would use `useQuery` to interact with your data coming from the API. But in this case I want to enable infinite scrolling and I will have to use another hook called `useInfiniteQuery`. To do that I’ll need to format my data a bit differently. I add my data to pages array in an object that is going to be called videos, and I’m also going to set the page params array to be null because useInfiniteQuery expects the data to be formatted that way so it can provide you with a nice infinite scrolling functionality.\n\n## Fetching Logic & Pagination\n\nNow I need to set up the get more videos method. It’s only a few lines long: I send the page param, which defaults to one because when you load the page you would always be on the first page of the return data, and also I’m sending in query key that I use to filter the videos by tag. Then I get those tag ids and join them so I can filter the videos by multiple tags. If I'm getting the text from the user input then I go into this conditional and send the request to my API which will hit the tags API route and return all the videos that are tagged by the chosen tags, returned paginated just like we do for the initial videos.\n\n## Rendering & Intersection Observer\n\nI map through pages and then I map through every page that has been loaded and show my content. In my case I’m using a video card component to which I pass a key and the whole video object. I reference a div with the ref so that I can follow its position on the page, and when its position is near the viewport it will trigger fetchNextPage method that is going to be called with useIntersectionObserver hook. I also use `isFetchingNextPage` variable to show loading more text if the new data is being fetched. If the videos are loading for the first time with `isLoading`, I’m showing a nice loading video block, and lastly I use `hasNextPage` and `isLoading` variables to check if the user has scrolled through all the tutorials.\n\n## Final Integration & Summary\n\nAnd that is it, this is how you would enable infinite scrolling and filtering for your app. So anyway guys, this has been it for this video. Everything I did here will be available for you on GitHub; the link will be in the description below, and as always thank you guys for watching and I’ll see you in the next one."
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 3,
+  "videoId": "woL0YlCqO64",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial guides developers through integrating Owl Carousel into a website using jQuery, covering CDN setup, HTML structure, image placement, and extensive configuration options such as navigation, dots, responsiveness, breakpoints, autoplay, stage padding, loop behavior, and margin adjustments. It demonstrates practical code snippets and live browser updates to illustrate how each setting affects the carousel’s appearance and functionality.",
+  "chapters": [
+    {
+      "title": "Introduction & Folder Setup",
+      "description": "Rajan welcomes viewers and shows the project folder structure before starting the tutorial.",
+      "startTime": 0.0,
+      "endTime": 30.0,
+      "slug": "introduction-folder-setup"
+    },
+    {
+      "title": "Importing CDN Resources",
+      "description": "Adding the necessary CSS and JS CDN links for Owl Carousel and jQuery.",
+      "startTime": 30.0,
+      "endTime": 120.0,
+      "slug": "importing-cdn-resources"
+    },
+    {
+      "title": "Copying Demo Code",
+      "description": "Fetching Owl Carousel demo HTML and JavaScript from the official site.",
+      "startTime": 120.0,
+      "endTime": 180.0,
+      "slug": "copying-demo-code"
+    },
+    {
+      "title": "Setting Up Images",
+      "description": "Replacing placeholder numbers with actual images and adjusting markup.",
+      "startTime": 180.0,
+      "endTime": 240.0,
+      "slug": "setting-up-images"
+    },
+    {
+      "title": "Navigation & Dots Options",
+      "description": "Toggling navigation arrows and pagination dots.",
+      "startTime": 240.0,
+      "endTime": 300.0,
+      "slug": "navigation-dots-options"
+    },
+    {
+      "title": "Responsive Settings",
+      "description": "Configuring how many items display at different screen widths.",
+      "startTime": 300.0,
+      "endTime": 420.0,
+      "slug": "responsive-settings"
+    },
+    {
+      "title": "Adding Custom Breakpoints",
+      "description": "Extending the responsive object with additional screen size rules.",
+      "startTime": 420.0,
+      "endTime": 480.0,
+      "slug": "adding-custom-breakpoints"
+    },
+    {
+      "title": "Autoplay Configuration",
+      "description": "Enabling automatic sliding and adjusting its timing.",
+      "startTime": 480.0,
+      "endTime": 540.0,
+      "slug": "autoplay-configuration"
+    },
+    {
+      "title": "Stage Padding & Looping",
+      "description": "Adding visual padding and controlling infinite scrolling behavior.",
+      "startTime": 540.0,
+      "endTime": 600.0,
+      "slug": "stage-padding-looping"
+    },
+    {
+      "title": "Margin Adjustment & Wrap‑up",
+      "description": "Fine‑tuning spacing between items and concluding the tutorial.",
+      "startTime": 600.0,
+      "endTime": 719.693,
+      "slug": "margin-adjustment-wrapup"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!IMPORTANT]\n> **Owl Carousel** is a jQuery plugin that creates responsive sliders.\n\n### Setup & Dependencies\n- Add CDN links in order: `owl.carousel.min.css`, `owl.theme.default.min.css`, `jquery.min.js`, `owl.carousel.min.js`.\n- Ensure the CSS files are placed in `<head>`, JS before closing `</body>`.\n\n### HTML Structure\n```html\n<div class=\"owl-carousel\">\n  <div class=\"item\"><img src=\"images/1.jpg\" alt=\"\"></div>\n  <!-- repeat for each image -->\n</div>\n```\n- Each slide is a `.item` containing an `<img>`.\n\n### Initializing the Carousel\n```js\n$('.owl-carousel').owlCarousel({\n  items:5,\n  nav:true,\n  dots:true\n});\n```\n\n### Common Options\n| Option | Description |\n|--------|-------------|\n| `nav` | Show/hide left‑right arrows. |\n| `dots` | Show/hide pagination dots. |\n| `responsive` | Object defining `items` per breakpoint (e.g., `{0:{items:1},600:{items:3},1000:{items:5}}`). |\n| `autoplay` | Boolean to auto‑slide. |\n| `autoplayTimeout` | Milliseconds between slides. |\n| `stagePadding` | Adds padding on carousel sides, revealing partial next/prev items. |\n| `loop` | Whether the slider wraps around after the last item. |\n| `margin` | Space in pixels between each slide. |\n\n### Practical Adjustments\n- Remove arrows: `nav:false`.\n- Remove dots: `dots:false`.\n- Change responsive breakpoints by editing the `responsive` object.\n- Enable autoplay with `autoplay:true` and set timing via `autoplayTimeout`.\n- Add stage padding: `stagePadding:50`.\n- Toggle infinite loop: `loop:true/false`.\n- Adjust spacing: `margin:20`.\n\n> [!TIP]\n> Test changes live in the browser after each save to see immediate results.\n\n### Takeaways\n- Owl Carousel is highly configurable; tweak options to fit design needs.\n- Remember order of CDN imports: CSS first, then jQuery, finally plugin JS.\n- Responsive settings let you control how many items show at various screen widths.\n- Autoplay and loop features enhance user engagement but may need fine‑tuning for usability.",
+  "transcription": "## Introduction & Folder Setup\n\nHello friends, my name is Rajan. In this video, I will show you how we can use Owl Carousel on our website. So guys, if you like my videos, please like my videos, subscribe to my channel, and share my videos with your friends. Guys, you can also follow me on Instagram. I will provide the link to my Instagram ID in the description of this video. So, let’s start this video, guys. So, you can see. I have opened the HTML file here. I will show you the folder structure here. I have created a folder on the desktop named Owl Carousel. Inside the Owl Carousel folder, I have created an HTML file which I have opened in Sublime Text. And this is our images folder which contains our images. I will close this.\n\n## Importing CDN Resources\n\nSo, to use Owl Carousel, we need to open this website cdnjs.com and search for 'owl' here and click on it. And from here, I will copy the min.js cdn. I will copy it and paste it here before the closing body tag. And I will click here. I will click on styling and from here I will copy the min.css link. I will place it inside the head tag after the title tag. After adding the min.css link, I will add the default min.css link here, copy. Paste, and after this, we will search for jQuery here and click on it, and from here I will copy jQuery min.js. I will copy it and here. I will paste it. We have used four CDNs here. You can see owl.carousel.min.css. owl.theme.default.min.css. And this is our jQuery CDN jquery.min.js. And this is our owl.carousel.js CDN owl.carousel.min.js. So, in total, we have used four CDNs here.\n\n## Copying Demo Code\n\nSo, after adding the CDNs, we need to search for Owl Carousel on Google and open this website, and here we need to click on Demos. After clicking on Demos, we need to click on Basics here. After clicking on Basics, I will copy its HTML code from here and paste it inside the body tag. I will save it and go here and copy this JS code and place it inside the script tag here. I will save it. I will open it in the browser.\n\n## Setting Up Images\n\nYou can see that our carousel is working here. So, you can see where it says 1 2 3 4 5. I will use an image here. So I will remove this. And I will also remove the H4 from here. Inside the item, I will use an image tag. These are our images. Inside the images folder, the image name is 1.jpg. We have a total of six images. So I will copy this and paste it five more times. 1, 2, 3, 4, 5 and here I will change the image names. Two, three, four, five, six. Save, go to the browser and refresh; you can see. Our slider is working here and the images have arrived as well.\n\n## Navigation & Dots Options\n\nSo guys, we can remove these arrows here. We can remove these dots. There are many things we can change according to our requirements. So I will show you how to do it practically. So I will remove the arrows from here. So I will set nav to false here. Save, refresh. You will see here that the arrows have been removed. Now we will remove the dots from here. Dots false, save, refresh; the dots have also been removed.\n\n## Responsive Settings\n\nYou can see five images are being shown for us. 1, 2, 3, 4, 5, we can also decrease or increase this. Here in responsive, within 1000, the items are five. So when our screen resolution is 1000 or above 1000, five items will be shown here. I will change this to three here. Save, refresh. You can see here that three images are being shown now. We can also set this to one here. Save, refresh. You can see only one image is being shown here now. I will set it back to five here. Refresh. So you can change it according to your requirements. And this carousel of ours is responsive. I will show you in responsive mode here. It will run five at 1920 too because the items at 1000 and above are five. So at 1000 resolution or above, it will stay five because we have given five in the code here. So here I set it to 1000, at 1000 there are five. As soon as I set it to 999, you will see that three have appeared because for 600 and above there are three items, that is why three are showing here. So as soon as I go below 600, one image will show here. See, at 599, one image is showing here because at zero, items are set to one.\n\n## Adding Custom Breakpoints\n\nYou can also add more breakpoints here as you like. I will show you how to do it here. I will copy this. Add a comma and paste it here. And instead of 000, I will put 1400 here. For 1400, I will set it to three. Save, go to the browser and refresh. I will type 1400 here. So you can see that at 1400, three images are showing, and above 1400. Look at this. As soon as I set it to 1399, five images will show here. Look at this.\n\n## Autoplay Configuration\n\nWe can do even more things here. Like, I will show you how to use autoplay here. Autoplay true, save, refresh; now you will see it will slide automatically here. Look, we can also control its timing. So I will copy this here. Paste. Timeout 1000, 1000 means 1 second, save, refresh; see, its timing is now 1 second. We can increase or decrease it according to our requirements.\n\n## Stage Padding & Looping\n\nI will show you how to use another option. Stage padding 50 Save, refresh. You can see what output is coming from stage padding here. On both sides, the next and previous images are already slightly visible. So here, I will explain the meaning of loop to you. Loop is true here. If I set it to false. And here, I will set autoplay to false for now. Save. Refresh. You will see that we have six images. 1, 2, 3, 4, 5 and 6. Beyond this, it is not going back to the first image. Because I have set the loop to false here. What will happen by setting the loop to true? I will show you here. Refresh, there are five images here. Look, our image is repeating here. So our slider here will keep running because the loop is set to true here.\n\n## Margin Adjustment & Wrap‑up\n\nWe can also adjust the margins here as we like. I will set it to 20 for you here. Refresh and you will see the margin has increased. So guys, that’s all for this video. Thanks for watching our video. Please like my video. Subscribe to my channel. Bye-bye. Take care."
+}

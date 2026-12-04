@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 3,
+  "videoId": "4RMzl8k6dXg",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "NestJS Swagger Guide explains how to integrate OpenAPI documentation into a NestJS e‑commerce backend, covering installation, configuration with DocumentBuilder, automatic route scanning, custom schemas, API tags, operation details, response handling, authentication headers, and advanced decorators. The video demonstrates practical code snippets, best practices, and version‑specific features for clear, maintainable API docs.",
+  "chapters": [
+    {
+      "title": "Introduction & Importance of API Docs",
+      "description": "Outlines why API documentation matters as teams grow.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-importance-of-api-docs"
+    },
+    {
+      "title": "OpenAPI & Swagger Overview",
+      "description": "Defines OpenAPI and introduces Swagger tools.",
+      "startTime": 60.5,
+      "endTime": 119.0,
+      "slug": "openapi-swagger-overview"
+    },
+    {
+      "title": "Project Setup & Installation",
+      "description": "Shows how to install NestJS Swagger and initial configuration.",
+      "startTime": 119.0,
+      "endTime": 179.0,
+      "slug": "project-setup-installation"
+    },
+    {
+      "title": "Creating a Document Builder",
+      "description": "Builds the OpenAPI config with title, description, version.",
+      "startTime": 179.0,
+      "endTime": 239.5,
+      "slug": "creating-a-document-builder"
+    },
+    {
+      "title": "Generating & Serving Docs",
+      "description": "Creates the Swagger document and serves it on /api.",
+      "startTime": 239.5,
+      "endTime": 299.0,
+      "slug": "generating-serving-docs"
+    },
+    {
+      "title": "Viewing Generated Docs",
+      "description": "Explains automatic endpoint listing in Swagger UI.",
+      "startTime": 299.0,
+      "endTime": 359.5,
+      "slug": "viewing-generated-docs"
+    },
+    {
+      "title": "Understanding Automatic Scanning",
+      "description": "Describes how Swagger infers controller names and sections.",
+      "startTime": 359.5,
+      "endTime": 419.0,
+      "slug": "understanding-automatic-scanning"
+    },
+    {
+      "title": "Customizing Section Names (Newer Versions)",
+      "description": "Shows how controller names map to sections without tags.",
+      "startTime": 419.0,
+      "endTime": 479.5,
+      "slug": "customizing-section-names-newer-versions"
+    },
+    {
+      "title": "Adding Example Payloads & Descriptions",
+      "description": "Uses @ApiProperty to enrich DTO schemas.",
+      "startTime": 479.5,
+      "endTime": 539.0,
+      "slug": "adding-example-payloads-descriptions"
+    },
+    {
+      "title": "Optional Fields & Custom Examples",
+      "description": "Demonstrates optional fields and explicit examples.",
+      "startTime": 539.0,
+      "endTime": 599.5,
+      "slug": "optional-fields-custom-examples"
+    },
+    {
+      "title": "Operation Summaries & Responses",
+      "description": "Shows @ApiOperation and various response decorators.",
+      "startTime": 599.5,
+      "endTime": 659.0,
+      "slug": "operation-summaries-responses"
+    },
+    {
+      "title": "Convenience Response Decorators",
+      "description": "Explains @ApiCreatedResponse, @ApiOkResponse, etc.",
+      "startTime": 659.0,
+      "endTime": 719.5,
+      "slug": "convenience-response-decorators"
+    },
+    {
+      "title": "Documenting Get All Products Response",
+      "description": "Shows array responses and route parameters.",
+      "startTime": 719.5,
+      "endTime": 779.0,
+      "slug": "documenting-get-all-products-response"
+    },
+    {
+      "title": "Protecting Endpoints with Bearer Auth",
+      "description": "Adds @ApiBearerAuth and builder token support.",
+      "startTime": 779.0,
+      "endTime": 839.5,
+      "slug": "protecting-endpoints-with-bearer-auth"
+    },
+    {
+      "title": "Testing Auth in Swagger UI",
+      "description": "Shows how to authorize and test protected routes.",
+      "startTime": 839.5,
+      "endTime": 899.0,
+      "slug": "testing-auth-in-swagger-ui"
+    },
+    {
+      "title": "Advanced Decorators & Guard Integration",
+      "description": "Mentions forbidden responses and real guard usage.",
+      "startTime": 899.0,
+      "endTime": 899.839,
+      "slug": "advanced-decorators-guard-integration"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!TIP] **OpenAPI & Swagger** – OpenAPI is the industry standard for describing REST APIs; Swagger tools generate interactive docs from NestJS decorators.\n\n### Setup\n- Install `@nestjs/swagger` via npm. \n- Import `SwaggerModule` and `DocumentBuilder` in `main.ts`. \n- Build a document: set **title**, **description**, **version**.\n- Create the Swagger document with `createDocument(app, config)`.\n- Serve docs at `/api` using `setup()`.\n\n### Automatic Scanning\n- Controllers and routes are auto‑documented based on decorators. \n- Newer Swagger versions infer section names from controller classes; older versions require `@ApiTags()`.\n\n### Schemas & DTOs\n- Use `@ApiProperty()` to expose fields in request/response bodies. \n- Provide **description**, **example**, and optionality (`required: false` or `@ApiPropertyOptional()`).\n- Mark arrays with `isArray: true` or wrap type in brackets.\n\n### Operations & Responses\n- Decorate routes with `@ApiOperation({ summary })` for concise docs. \n- Specify responses: `@ApiResponse({ status, description, type })`. \n- Shorthand decorators: `@ApiCreatedResponse()`, `@ApiOkResponse()`, `@ApiBadRequestResponse()`.\n\n### Authentication\n- Add bearer token support via `addBearerAuth()` in the builder. \n- Use `@ApiBearerAuth()` on protected controllers or routes. \n- The Swagger UI shows a lock icon and an **Authorize** button.\n\n### Advanced Decorators\n- `@ApiForbiddenResponse()`, custom error DTOs, and guard integration for real‑world security.\n\n> [!NOTE] **Version Awareness** – New features like auto‑section names are only in recent Swagger releases; older projects may need explicit tags.\n\n## Takeaways\n1. Install and configure `@nestjs/swagger` early.\n2. Annotate DTOs with `@ApiProperty()` for clear payload schemas.\n3. Use operation and response decorators to document HTTP verbs accurately.\n4. Enable bearer auth in the builder to protect endpoints in Swagger UI.\n5. Keep documentation synchronized with code by leveraging automatic scanning.",
+  "transcription": "## Introduction & Importance of API Docs\n\nIn this video we are going to cover a very important topic in backend development which is API documentation. As your team grows and your application grows it becomes very important to actually keep track of the different endpoints that you have so that your team members or other developers know how to interact with your backend, which endpoints they can call, what payloads they should send and what different responses they should expect.\n\n## OpenAPI & Swagger Overview\n\nNow when it comes to documenting your APIs there's actually an industry standard called Open API which is the specification that needs to be followed and it doesn't really care about the framework that you are using or the programming language that you are using. This is the standard and you will often hear something called Swagger, Swagger is basically the set of tools that you are going to be using to build your documentation based on that Open API specification.\n\n## Project Setup & Installation\n\nSo let's see how we can use Swagger in NestJS to create and document our APIs. I have here a backend application of an e-commerce app so let's say we have three different modules of orders and products and each has a controller with some endpoints such as login, register, create order, get all orders and the same thing for products: CRUD operations on products. Let's see now how we can use Swagger to actually document this application and show everything. The first step is to install NestJS Swagger so let's do that. After this is done we need to go to our main.ts and make the proper setup for our Swagger documentation.\n\n## Creating a Document Builder\n\nSo the first step is to create our configuration to do that we can use the DocumentBuilder class so all we have to do is just instantiate a new instance of that class and then here we can change some method to provide some information about our document such as the title, the description, the version and then finally we call build. And if you take a look at DocumentBuilder we can see that we have a lot of other methods so we can provide more information and we can chain all of those together just like we did here.\n\n## Generating & Serving Docs\n\nNow the next step is to create our Swagger document and we can easily do that by using the Swagger module from NestJS Swagger and calling the createDocument method which will take the app instance, which is our NestJS application instance right here, and then of course the configuration that we just created with DocumentBuilder. Now if we take a look at document it is an OpenAPI object. We still have one more thing to do which is setting it up so we can simply say SwaggerModule.setup and then here we specify the path of our documentation and then the app instance again and the document that we just created.\n\n## Viewing Generated Docs\n\nLet's go ahead and run our server and now if you open localhost 3000/api we can see that we got some automatically generated documentation /api again because in the setup here we specified API as our path it could have been anything else. And if you take a look we can see that we have three different sections: products, orders, and authentication. We have some endpoints under each for example getProducts, postProducts for the create endpoint and so on those were automatically scanned and generated by Swagger.\n\n## Understanding Automatic Scanning\n\nSo basically Swagger took a look we have three different modules we have orders of products we have different controllers it went through our controllers for example o here and then it went through our route handler it took a look we have post here /login, post/register so it went ahead and created those different endpoints based on those decorators. However if you take a look at our schemas here for example createProductDto, createOrderRequestDto they are empty so if I was to make a request to create products it tells us that the request body is required but it doesn't actually show us what payload we should be sending even though in our code we are specifying the body as createProductDto and we do have some fields here we still need to add some more information so that Swagger can actually scan those properly and show us the proper schema.\n\n## Customizing Section Names (Newer Versions)\n\nBut before doing that you might be wondering how come Swagger was able to automatically scan the names of those sections so for example how did it know we had an O and orders and products? By the way this is one of the new features from the latest Swagger versions. Beforeward we didn't have that so in older versions it would actually create one single section called default and then it would throw all the different endpoints together under that default section. So now the way it works is Swagger takes a look at our controller name here so for example OController if you take a look the section is O however if it was something else let's say it was authentication for example let's save that and then refresh the page if you take a look here it is now authentication.\n\n## Adding Example Payloads & Descriptions\n\nLet's go back and open up the products endpoint again like we said we don't have an example value here our schema is empty and the response doesn't even show anything so let's go ahead and make this more useful by adding some decorators it's pretty easy all we have to do is just add the ApiProperty decorator which is from NestJS Swagger and this is going to read the type that we pass in here to TypeScript so we can set the properties and we can also pass a lot of different configurations here. So for example we can set a description, the name of the product and then now after saving if you go back and refresh as you can see now we have an example value and then the schema here is filled.\n\n## Optional Fields & Custom Examples\n\nNow let's assume the price was not required for some reason we can also add required false if we save we take a look at our schema now only name has this asterisk, price doesn't really have it marking it as optional. Instead of actually adding this required fals we can use something else other than API property optional which is also the same as saying required false.\n\n## Operation Summaries & Responses\n\nFor example on top of my create product route handler I added another decorator called ApiOperation as well it's from nestjs Swagger if you notice all the different decorators from NestJS Swagger start with API such as API tags, API operation, API property, property optional and so on and we can use or pass some different parameters here such as summary so I set this to be used to create a new product. Now finally let's see how we can also specify the response to this specific route handler now here we have many different options we could say ApiResponse which takes some parameters such as status for example we could say 201 meaning created and then we could for example give it a description meaning that if you get this response it would mean that the product got created.\n\n## Convenience Response Decorators\n\nSo let's say you don't want to always have to set up the status to a one for your created APIs you could actually use API created response and then here you could just set the description and the type no need to set the status anymore as you can see automatically it set the codes to 201. We also have different other API response types such as API okay response meaning status 200, we might have API bad request in case we have some errors thrown from this API for example I used API bad request response here with a description of bad payload scent meaning that we would throw a 400 error whenever the payload being sent is in the wrong format.\n\n## Documenting Get All Products Response\n\nLet's do a small exercise and document our get all products response so I have here a get product response dto first step is we have to add the API properties for our response and then of course we can like we said before add some Fe or parameters and then in our controller we now need to specify the response we said we have many different decorators for that for the get we can use API okay response which would return status 200 and then here let's specify the type of the response which is get product response dto and since this is an array we should specify isArray true for it to be shown as an array in the response or if you don't want to do that we can remove isArray through and then just add the brackets to this type specifying that this is an array.\n\n## Protecting Endpoints with Bearer Auth\n\nWhat if we actually needed to protect those APIs inside of the products controller so we would need a bearer token let's say to actually call them we can use the API bearer auth decorator and for that to work we should go to main.ts and here to document builder we should also chain add bearer token and now since products controller has this API bearer it means those APIs are protected and need a valid token to be accessed.\n\n## Testing Auth in Swagger UI\n\nWe can see that only for the product section we have this lock icon we don't have it for orders or authentication meaning that to access those routes we would need a valid token of course we could click on authorize here and we would paste our token here usually and then press on authorize so we can see that now we have a token used here and we can try out those examples. Of course I can put any token now and then execute it will still work because I'm not actually using a proper guard here.\n\n## Advanced Decorators & Guard Integration\n\nIn your real applications or real projects you would be using a guard here and then you would have some guard that will check if that token is actually valid if it isn't it would throw an error and of course you also have a decorator for that for example API forbidden response and then you could add whatever description or type of the response that you're going to get."
+}

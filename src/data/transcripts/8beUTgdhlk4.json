@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 3,
+  "videoId": "8beUTgdhlk4",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "Payload CMS is an open‑source, Next.js‑compatible backend that lets developers manage users, media, collections and more with zero cost. This guide walks through installing MongoDB locally, creating a Payload project with pnpx, configuring the database URI, running the dev server, and using the admin panel to create users and media. It also covers how to add new collection types via the source folder, deploy options (Vercel, Netlify, VPS), and highlights features like multi‑tenancy, localization, access control and white labeling.",
+  "chapters": [
+    {
+      "title": "Introduction & Goals",
+      "description": "Overview of Payload CMS and the tutorial’s objectives.",
+      "startTime": 0.0,
+      "endTime": 70.5,
+      "slug": "introduction-goals"
+    },
+    {
+      "title": "Finding the Source",
+      "description": "Locating Payload CMS’s website and GitHub repo.",
+      "startTime": 70.5,
+      "endTime": 130.0,
+      "slug": "finding-the-source"
+    },
+    {
+      "title": "Prerequisite: MongoDB",
+      "description": "Installing MongoDB locally before Payload.",
+      "startTime": 130.0,
+      "endTime": 250.0,
+      "slug": "prerequisite-mongodb"
+    },
+    {
+      "title": "Setting Up a Payload Project",
+      "description": "Creating a new Payload app via pnpx.",
+      "startTime": 250.0,
+      "endTime": 400.0,
+      "slug": "setting-up-a-payload-project"
+    },
+    {
+      "title": "Choosing a Database",
+      "description": "Selecting MongoDB during project creation.",
+      "startTime": 400.0,
+      "endTime": 520.0,
+      "slug": "choosing-a-database"
+    },
+    {
+      "title": "Finishing Installation",
+      "description": "Completing dependency installation.",
+      "startTime": 520.0,
+      "endTime": 590.0,
+      "slug": "finishing-installation"
+    },
+    {
+      "title": "Running the Development Server",
+      "description": "Starting Payload locally with pnpm.",
+      "startTime": 590.0,
+      "endTime": 650.0,
+      "slug": "running-the-development-server"
+    },
+    {
+      "title": "Creating Your First User",
+      "description": "Using the admin UI to add an admin account.",
+      "startTime": 650.0,
+      "endTime": 720.0,
+      "slug": "creating-your-first-user"
+    },
+    {
+      "title": "Managing Media",
+      "description": "Uploading files via the admin panel.",
+      "startTime": 720.0,
+      "endTime": 780.0,
+      "slug": "managing-media"
+    },
+    {
+      "title": "Exploring Collections",
+      "description": "Understanding built‑in and custom collection types.",
+      "startTime": 780.0,
+      "endTime": 900.0,
+      "slug": "exploring-collections"
+    },
+    {
+      "title": "Adding a New Collection via Cursor",
+      "description": "Using VS Code’s AI assistant to scaffold collections.",
+      "startTime": 900.0,
+      "endTime": 1020.0,
+      "slug": "adding-a-new-collection-via-cursor"
+    },
+    {
+      "title": "Deploying Payload",
+      "description": "Options for hosting the CMS.",
+      "startTime": 1020.0,
+      "endTime": 1120.0,
+      "slug": "deploying-payload"
+    },
+    {
+      "title": "Advanced Features Overview",
+      "description": "Highlighting multi‑tenancy, localization, access control.",
+      "startTime": 1120.0,
+      "endTime": 1180.0,
+      "slug": "advanced-features-overview"
+    },
+    {
+      "title": "Wrap‑Up & Resources",
+      "description": "Closing remarks and next steps.",
+      "startTime": 1180.0,
+      "endTime": 1189.84,
+      "slug": "wrapup-resources"
+    }
+  ],
+  "summary": "## Key Concepts\n> **Payload CMS** – A zero‑cost, open‑source headless CMS built for Next.js.\n\n### Installation & Setup\n- Install **MongoDB** locally (Windows/Mac) and start the service.\n- Create a Payload project with `pnpx create payload app@latest`.\n- Choose **MongoDB** as the database; provide a local or Atlas URI.\n- Run `pnpm dev` to launch the server on `localhost:3000`.\n\n### Admin Panel\n- Access via `/admin`.\n- Create users, upload media, and manage collections.\n- Built‑in **user**, **media**, and **collection** types; extend by adding files in `src/collections`.\n\n### Adding Collections\n- Each collection is a JS file exporting a schema.\n- Fields can be arrays, blocks, code, numbers, etc.\n- Use the admin UI to create entries for new collections.\n\n### Deployment Options\n- Deploy on **Vercel**, **Netlify**, or any VPS.\n- No API key required; just set environment variables (e.g., `PAYLOAD_DATABASE_URL`).\n- Zero hosting cost for the CMS itself.\n\n### Advanced Features\n> [!TIP] **Multi‑tenancy** – Manage multiple sites from one instance.\n> [!NOTE] **Localization** – Add translated fields per locale.\n> [!IMPORTANT] **Access Control** – Define permissions per role or user.\n\n### Resources\n- Payload CMS documentation: https://payloadcms.com/docs\n- MongoDB Atlas free tier for cloud databases.\n- Vercel/Netlify for serverless deployment.",
+  "transcription": "## Introduction & Goals\n\nIf you're developing a full stack Next.js application and you are looking for a CMS that can manage almost every single possible thing related to your Next.js application—users, admins, file management, media—you need a powerful tool. Payload CMS is an open‑source solution that does just that, free of charge. In this video I’ll give you a detailed step‑by‑step guide on how to set up Payload locally, install prerequisites, configure MongoDB, and start developing right away.\n\n## Finding the Source\n\nGo to Google and search for Payload CMS; open payloadcms.com. Navigate to the Documentation tab or click the GitHub icon on the site. From there you’ll see the instructions for installing the framework.\n\n## Prerequisite: MongoDB\n\nBecause Payload uses MongoDB, download it from mongodb.com. Choose your OS (Windows or Mac), click the download button, run the installer with default settings, and ensure the service starts on your machine.\n\n## Setting Up a Payload Project\n\nOpen your terminal (PowerShell, CMD, Terminal, or VS Code’s integrated shell). Run `pnpx create payload app@latest`. Copy the command exactly as shown in the docs to avoid errors. When prompted, name the project (e.g., \"payload-test-5\") and choose a blank template.\n\n## Choosing a Database\n\nDuring setup you’ll be asked for a database. Pick MongoDB, then provide the local URI (`mongodb://localhost:27017/payload`). If you prefer Atlas, create a free cluster and copy its connection string.\n\n## Finishing Installation\n\nThe installer will install dependencies; this may take a while. Once finished, it generates a `.env` file with the database URL and a payload secret key.\n\n## Running the Development Server\n\nNavigate into your project folder (`cd payload-test-5`). Run `pnpm dev`. The server starts on localhost:3000. Open a browser and go to http://localhost:3000/admin to access the admin panel.\n\n## Creating Your First User\n\nOn the /admin page, click \"Create first user\". Enter a username and password; this sets up your initial admin credentials. Once logged in, you can manage users, media, and collections.\n\n## Managing Media\n\nIn the admin sidebar, click Media. You can upload images or other assets directly; Payload stores them on your local machine or any configured storage provider.\n\n## Exploring Collections\n\nPayload ships with user, media, and collection types by default. In the source folder (`src/collections`) you can add new JS files to define additional schemas—fields like arrays, blocks, code, numbers, etc.\n\n## Adding a New Collection via Cursor\n\nYou can ask the cursor AI to add a new collection type; it will generate the file and schema for you, making it quick to extend your data model.\n\n## Deploying Payload\n\nPayload can be deployed anywhere: Vercel, Netlify, a VPS, or even AWS. Set the `PAYLOAD_DATABASE_URL` env variable to your cluster’s URI and deploy; no extra cost is required.\n\n## Advanced Features Overview\n\nPayload supports multi‑tenant setups, locale‑specific fields, white labeling, and fine‑grained access control—ideal for complex applications.\n\n## Wrap‑Up & Resources\n\nThat’s the full setup. For more details visit payloadcms.com/docs, explore templates, or reach out if you need help building your project."
+}

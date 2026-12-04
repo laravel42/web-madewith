@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 3,
+  "videoId": "J4pdHM-oG-s",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This video explains how to use Next.js 13.2’s new API route handlers inside the app directory, detailing folder structure, HTTP method handling, automatic options, and returning responses with Response or NextResponse. It covers creating nested routes, dynamic routing with parameters, and using TypeScript safely, giving viewers a clear path to build scalable APIs in modern Next.js.",
+  "chapters": [
+    {
+      "title": "Introduction to API Routes in Next.js 13.2",
+      "description": "Explains the shift from pages/api to app/api and introduces route handlers.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-to-api-routes-in-next-js-13-2"
+    },
+    {
+      "title": "Setting Up Route Handlers",
+      "description": "Shows how to structure folders and files for route handlers.",
+      "startTime": 60.5,
+      "endTime": 139.0,
+      "slug": "setting-up-route-handlers"
+    },
+    {
+      "title": "Testing Basic Routes",
+      "description": "Demonstrates accessing simple GET routes via the browser.",
+      "startTime": 139.0,
+      "endTime": 214.5,
+      "slug": "testing-basic-routes"
+    },
+    {
+      "title": "Returning Responses and JSON",
+      "description": "Explains using Response and NextResponse for output.",
+      "startTime": 214.5,
+      "endTime": 320.0,
+      "slug": "returning-responses-and-json"
+    },
+    {
+      "title": "Dynamic Routing with Parameters",
+      "description": "Shows how to create dynamic segments and access params.",
+      "startTime": 320.0,
+      "endTime": 452.5,
+      "slug": "dynamic-routing-with-parameters"
+    },
+    {
+      "title": "Wrapping Up and Resources",
+      "description": "Summarizes key points and directs viewers to documentation.",
+      "startTime": 452.5,
+      "endTime": 651.8,
+      "slug": "wrapping-up-and-resources"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!TIP] The **app directory** now supports API routes directly via the `api` folder.\n\n### Folder Structure\n- `app/api/` contains all API route folders.\n- Inside each route folder, create a `route.ts` (or `route.js`) file for handler functions.\n\n### HTTP Methods\n| Method | Function Name |\n|--------|---------------|\n| GET    | `GET`         |\n| POST   | `POST`        |\n| PUT    | `PUT`         |\n| DELETE | `DELETE`      |\n| PATCH  | `PATCH`       |\n| HEAD   | `HEAD`        |\n\n> [!NOTE] If you omit a method, Next.js auto‑generates OPTIONS and restricts to the defined methods.\n\n### Returning Responses\n- Use **Response**: `return new Response('text')`.\n- For JSON: `return Response.json({ key: 'value' })` (TypeScript may error).\n- Prefer **NextResponse** for typed JSON: `import { NextResponse } from 'next/server';\n  return NextResponse.json({ key: 'value' });`\n\n### Nested Routes\nCreate subfolders inside a route folder to add deeper paths.\nExample: `app/api/hello/route.ts` → `/api/hello`.\n\n### Dynamic Routing\n- Use brackets or array syntax for parameters.\n  - `[id]` or `[...ids]` for single/multiple values.\n- Access params in the handler via `{ params }` argument.\n  ```ts\n  export async function GET({ params }) {\n    const { id, ids } = params;\n    return NextResponse.json({ id, ids });\n  }\n  ```\n\n> [!IMPORTANT] Dynamic segments must be named and placed inside the route folder structure.\n\n### TypeScript Notes\n- `Response.json` may throw type errors; switch to `NextResponse.json`.\n- Import from `'next/server'` when using NextResponse.\n\n### Practical Tips\n- Keep API logic concise; let middleware handle authentication if needed.\n- Test routes locally with `npm run dev` and navigate to `/api/...` paths.\n\n> [!NOTE] The video demonstrates a basic “hello” route, a nested “goodbye” route, and dynamic ID handling as practical examples.",
+  "transcription": "## Introduction to API Routes in Next.js 13.2\n\nIf you're using Next JS 13 after February 23rd, 2023 and you create a next app you may notice that something is missing. Before February 23rd if you created a new Next 13 app over here there would have been a Pages directory with an API folder inside of it. That's because when Next JS 13 first came out there was not a system for handling your API routes within the new app directory. You still had to handle your API routing within the Pages directory, but Next.js just came out with Next.js 13.2 and onward your API is now officially kept within the new app directory. You'll notice whenever you create a new Next 13 app now there is an API directory within the app directory.\n\n## Setting Up Route Handlers\n\nYou'll see there's a new API folder in the root of the app. This new route handler system will only work in the app directory, so it's very important if you want to use route handlers that you use the new app directory with Next 13. Within whatever API route you want to create you need to create a folder called route. If you're using TypeScript you would say route.ts; if you're using JavaScript you would say route.js. I'm using TypeScript so I'm going to say route.ts and I'm going to go ahead and come here to the hello route, copy this and paste it into my goodbye route and I'll just change this to say goodbye Next JS.\n\n## Testing Basic Routes\n\nI've started the project up. If you want to get to this hello route, go slash API slash hello. It returns \"hello Next JS\". Let's try going to goodbye: slash API slash goodbye and there's our \"goodbye Next JS.\" You can even have nested routes. Within here I'm gonna say goodbye, maybe I'll say hello again, create a route.ts file, copy one of the routes over here, rename it hello‑dash. To get that route you would say API AI slash hello slash hello‑dash. It returns that GET response.\n\n## Returning Responses and JSON\n\nThere's something built into the handlers called response, and to return something you just say return new response. Inside your braces is where you return a response. If you want to return a JSON object, use response.json. For TypeScript this shows an error because response.json is valid native but types currently show an error. Use nextresponse.json instead. Import the object nextresponse from next slash server and then you can take out this new and that should work.\n\n## Dynamic Routing with Parameters\n\nTo pass an ID of 27 or a string like hello, use dynamic routing. Create a folder named [id] or [...ids] inside the route folder. Now if I go to this hello‑again URL it says page not found because it's looking for an ID parameter. Pass /27 and it works again. In the GET request you put a comma and then an object where your props go; there's a prop called params. You can console log params and see { id: \"27\" }. To pass multiple IDs rename the folder to [...ids] and you'll get { ids: [\"27\", \"36\"] }.\n\n## Wrapping Up and Resources\n\nThose are the basics on how to get started with route handlers. I'll put these links in the description below. If you want to learn more about route handlers you can go to the documentation in the description below; I'll have a quick reference to the various route handler methods that are supported. I may come out with a more detailed video soon showing dynamic route handlers and parameters. This video is meant to be a very basic introduction to route handlers. If you'd like me to make a more detailed video, let me know in the comments below."
+}

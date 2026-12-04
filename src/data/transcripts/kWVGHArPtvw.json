@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 3,
+  "videoId": "kWVGHArPtvw",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This guide walks through installing Frappe Bench on Ubuntu 20.04, covering system updates, Python and Git setup, MariaDB configuration with Unicode support, Redis, Node.js, npm, wkhtmltopdf, and the full suite of bench commands for managing sites, apps, and servers. It provides clear, step‑by‑step instructions ideal for developers new to Frappe or those looking to standardize their local development environment.",
+  "chapters": [
+    {
+      "title": "Introduction and Environment Setup",
+      "description": "Overview of the video and preparation for installing Frappe Bench on Ubuntu 20.04.",
+      "startTime": 0.0,
+      "endTime": 60.0,
+      "slug": "introduction-and-environment-setup"
+    },
+    {
+      "title": "System Update and Prerequisite Packages",
+      "description": "Updating the system and installing core packages such as git, python‑dev, pip, virtualenv, MariaDB, Redis, Node.js, npm, and wkhtmltopdf.",
+      "startTime": 60.0,
+      "endTime": 120.0,
+      "slug": "system-update-and-prerequisite-packages"
+    },
+    {
+      "title": "MariaDB Installation and Configuration",
+      "description": "Installing MariaDB 10.3, setting the root password, and configuring Unicode support.",
+      "startTime": 120.0,
+      "endTime": 180.0,
+      "slug": "mariadb-installation-and-configuration"
+    },
+    {
+      "title": "Redis Server Setup",
+      "description": "Installing and starting Redis, the in‑memory data store used by Frappe.",
+      "startTime": 180.0,
+      "endTime": 240.0,
+      "slug": "redis-server-setup"
+    },
+    {
+      "title": "Node.js, npm, and wkhtmltopdf Installation",
+      "description": "Installing JavaScript runtime, package manager, and the HTML‑to‑PDF converter required by Frappe.",
+      "startTime": 240.0,
+      "endTime": 300.0,
+      "slug": "node-js-npm-and-wkhtmltopdf-installation"
+    },
+    {
+      "title": "Frappe Bench Installation",
+      "description": "Installing the bench command‑line tool via pip and verifying its version.",
+      "startTime": 300.0,
+      "endTime": 360.0,
+      "slug": "frappe-bench-installation"
+    },
+    {
+      "title": "Overview of Bench Commands – Basics",
+      "description": "Explaining core bench commands for initializing benches and sites.",
+      "startTime": 360.0,
+      "endTime": 420.0,
+      "slug": "overview-of-bench-commands-basics"
+    },
+    {
+      "title": "Application Management Commands",
+      "description": "Creating, cloning, installing, and uninstalling Frappe applications on sites.",
+      "startTime": 420.0,
+      "endTime": 480.0,
+      "slug": "application-management-commands"
+    },
+    {
+      "title": "Site Configuration and Maintenance",
+      "description": "Managing site settings, backups, migrations, and cache clearing.",
+      "startTime": 480.0,
+      "endTime": 540.0,
+      "slug": "site-configuration-and-maintenance"
+    },
+    {
+      "title": "Running and Managing the Development Server",
+      "description": "Starting, restarting, and accessing the Frappe development environment.",
+      "startTime": 540.0,
+      "endTime": 600.0,
+      "slug": "running-and-managing-the-development-server"
+    },
+    {
+      "title": "Advanced Bench Operations",
+      "description": "Switching sites, dropping sites, and accessing MariaDB console via bench.",
+      "startTime": 600.0,
+      "endTime": 660.0,
+      "slug": "advanced-bench-operations"
+    },
+    {
+      "title": "Wrap‑Up and Next Steps",
+      "description": "Summarizing what was covered and previewing future lessons.",
+      "startTime": 660.0,
+      "endTime": 838.94,
+      "slug": "wrapup-and-next-steps"
+    }
+  ],
+  "summary": "## Key Concepts\n> **Frappe Bench** – a CLI tool that manages multi‑tenant Frappe applications.\n\n### Prerequisites\n- Ubuntu 20.04 LTS\n- System update: `sudo apt-get update && sudo apt-get upgrade`\n- Python 3.8 (pre‑installed on 20.04)\n- Git, python‑dev, pip, virtualenv\n- MariaDB 10.3 (with root password set during install)\n- Redis Server\n- Node.js & npm\n- wkhtmltopdf for HTML‑to‑PDF conversion\n\n### MariaDB Unicode Setup\n1. Edit `/etc/mysql/mariadb.conf.d/50-server.cnf`:\n   ```ini\n   [mysqld]\n   character-set-server = utf8mb4\n   collation-server = utf8mb4_unicode_ci\n   init_connect='SET NAMES utf8mb4'\n   ```\n2. Restart MariaDB: `sudo systemctl restart mariadb`.\n\n### Bench Installation\n```bash\nsudo pip3 install frappe-bench\n```\nCheck with `bench version`.\n\n### Common Bench Commands\n| Command | Purpose |\n|---------|---------|\n| `bench init <dir>` | Create a new bench instance |\n| `bench new-site <site>` | Create a new site |\n| `bench new-app <appname>` | Scaffold a new Frappe app |\n| `bench get-app <repo> [--branch]` | Clone an existing app |\n| `bench install-app <app>` | Install an app on the current site |\n| `bench start` | Launch dev server |\n| `bench restart` | Restart bench services |\n| `bench backup` | Backup site database |\n| `bench migrate` | Apply database migrations |\n| `bench clear-cache` | Flush all caches |\n\n> [!NOTE]  When creating a new site, you must supply the MariaDB root password.\n\n### Development Workflow\n1. Create bench: `bench init frappe-bench`\n2. Go to bench dir: `cd frappe-bench`\n3. New site: `bench new-site mysite.local`\n4. Clone app: `bench get-app https://github.com/frappe/erpnext.git`\n5. Install app: `bench --site mysite.local install-app erpnext`\n6. Start server: `bench start`.\n\n> [!TIP]  Use `bench use <site>` to switch between sites before running commands that act on a specific site.\n\n### Troubleshooting\n- If MariaDB root password is forgotten, reset with `sudo mysql_secure_installation` and update bench config.\n- Ensure Redis is running: `sudo systemctl status redis-server`.\n- For wkhtmltopdf errors, install dependencies: `sudo apt-get install libxrender1 libfontconfig1`.\n\n> [!IMPORTANT]  Keep your bench updated with `bench update` to stay current with Frappe releases.",
+  "transcription": "## Introduction and Environment Setup\n\nI’m using Ubuntu 20.04 in a virtual machine to install Frappe Bench. I’ve created an installation guide in my GitHub repository; you can find the link below this video.\n\n## System Update and Prerequisite Packages\n\nOpen a terminal with Ctrl + Alt + T. Update the package list: `sudo apt-get update` then upgrade packages: `sudo apt-get upgrade`. Install Git: `sudo apt-get install git`. Check Python 3: run `python3 -V`; Ubuntu 20.04 already includes Python 3.8.10. Install python‑dev and pip: `sudo apt-get install python3-dev python3-pip`. Create a virtual environment with `pip3 install virtualenv`.\n\n## MariaDB Installation and Configuration\n\nInstall MariaDB: `sudo apt-get install mariadb-server`. During installation you’ll be prompted for a root password; set it and repeat to confirm. After installation, edit `/etc/mysql/mariadb.conf.d/50-server.cnf` to add:\n```\n[mysqld]\ncharacter-set-server = utf8mb4\ncollation-server = utf8mb4_unicode_ci\ninit_connect='SET NAMES utf8mb4'\n```\nRestart MariaDB: `sudo systemctl restart mariadb`.\n\n## Redis Server Setup\n\nInstall Redis with `sudo apt-get install redis-server`. Verify it’s running using `sudo systemctl status redis-server`. No additional configuration is needed for local development.\n\n## Node.js, npm, and wkhtmltopdf Installation\n\nInstall Node.js: `sudo apt-get install nodejs`. Install npm: `sudo apt-get install npm`. For PDF conversion, install wkhtmltopdf: `sudo apt-get install wkhtmltopdf` and confirm with `wkhtmltopdf --version`.\n\n## Frappe Bench Installation\n\nInstall Bench: `sudo pip3 install frappe-bench`. After installation, check the version with `bench version`, which should output 5.6.0.\n\n## Overview of Bench Commands – Basics\n\nBench is a CLI tool to manage Frappe applications and sites. To create a new bench: `bench init <directory>`. To create a site inside that bench: `bench new-site <sitename>`. Bench also provides commands like `bench version` to see the installed version, `bench help` for a list of commands, and `bench restart` to restart services.\n\n## Application Management Commands\n\nCreate an app: `bench new-app <appname>`. Clone from GitHub: `bench get-app https://github.com/frappe/erpnext.git --branch master`. Install the app on a site: `bench --site <sitename> install-app <appname>`. Uninstall with `bench --site <sitename> uninstall-app <appname>`.\n\n## Site Configuration and Maintenance\n\nSet a configuration key: `bench set-config <key> <value>`. For example enable developer mode with `bench set-config developer_mode 1`. Backup a site: `bench backup`. Run database migrations: `bench migrate`. Clear caches: `bench clear-cache`.\n\n## Running and Managing the Development Server\n\nStart the bench services with `bench start`. This launches a local web server and worker processes. To stop them, use `Ctrl + C` in the terminal or run `bench restart` to reload configurations.\n\n## Advanced Bench Operations\n\nSelect a site for subsequent commands: `bench use <sitename>`. Remove a site: `bench drop-site <sitename>`. Access the database console from a site context: `bench mysql <sitename>`.\n\n## Wrap‑Up and Next Steps\n\nThat concludes this lecture on installing Frappe Bench and using its basic commands. In the next session we’ll dive deeper into custom app development, deployment strategies, and advanced configuration options."
+}

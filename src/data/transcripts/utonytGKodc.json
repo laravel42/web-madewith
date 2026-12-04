@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 3,
+  "videoId": "utonytGKodc",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "A practical guide to building a sticky navigation bar using plain JavaScript, jQuery, and CSS. The tutorial explains the concept of sticky headers, outlines the required ingredients—event handling, position toggling, and dynamic class management—and walks through code that tracks scroll position, applies fixed positioning at the right threshold, and prevents content jump by inserting placeholder wrappers. It also covers cross‑browser width handling and responsive margin adjustments for a smooth, user‑friendly experience.",
+  "chapters": [
+    {
+      "title": "Introduction & Concept Overview",
+      "description": "The instructor explains what a sticky navigation is, why it’s useful, and previews the finished product.",
+      "startTime": 0.0,
+      "endTime": 70.5,
+      "slug": "introduction-concept-overview"
+    },
+    {
+      "title": "Project Setup & Ingredient Breakdown",
+      "description": "Overview of the needed tools: JavaScript, CSS, jQuery and their roles in creating sticky navigation.",
+      "startTime": 70.5,
+      "endTime": 140.0,
+      "slug": "project-setup-ingredient-breakdown"
+    },
+    {
+      "title": "Calculating Positions & Scroll Handling",
+      "description": "Shows how to compute the nav offset and track scroll position using jQuery.",
+      "startTime": 140.0,
+      "endTime": 260.0,
+      "slug": "calculating-positions-scroll-handling"
+    },
+    {
+      "title": "Conditional Class Toggling & Basic Fixed Positioning",
+      "description": "Adds or removes the `.fixed` class based on scroll position and defines its CSS.",
+      "startTime": 260.0,
+      "endTime": 380.0,
+      "slug": "conditional-class-toggling-basic-fixed-positioning"
+    },
+    {
+      "title": "Preventing Layout Jump with Placeholders",
+      "description": "Wraps the nav in a placeholder to maintain page flow and removes jumping.",
+      "startTime": 380.0,
+      "endTime": 520.0,
+      "slug": "preventing-layout-jump-with-placeholders"
+    },
+    {
+      "title": "Ensuring Full Width & Responsive Design",
+      "description": "Adjusts CSS for full width, adds inner wrappers for max‑width and padding.",
+      "startTime": 520.0,
+      "endTime": 650.0,
+      "slug": "ensuring-full-width-responsive-design"
+    },
+    {
+      "title": "Wrap‑Up & Recap",
+      "description": "Summarizes key takeaways and closes the lesson.",
+      "startTime": 650.0,
+      "endTime": 788.92,
+      "slug": "wrapup-recap"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!NOTE]  A sticky navigation stays visible when users scroll past it.\n\n### Core Components\n- **JavaScript** – Handles scroll events and toggles classes.\n- **jQuery** – Simplifies DOM selection and event binding.\n- **CSS** – Defines the `.fixed` class for `position: fixed` and manages width/margins.\n\n### Implementation Steps\n1. **Determine Nav Offset**\n   ```js\n   const navOffset = $('nav').offset().top;\n   ```\n2. **Track Scroll Position** – Recalculate on every scroll.\n3. **Conditional Logic** – Add `.fixed` when `scrollTop >= navOffset`; remove otherwise.\n4. **Prevent Layout Jump** – Wrap `<nav>` in a placeholder div with the same height and margin.\n5. **Full‑Width Fix** – Set `.fixed { width: 100%; }` to cover the viewport.\n6. **Responsive Styling** – Use an inner wrapper (`.nav-inner`) for max‑width and centering; adjust background color when fixed.\n7. **Optional Margins** – Add a third inner wrapper for consistent side padding on small screens.\n\n### Common Pitfalls\n- **Jumping Content** – Occurs because `position: fixed` removes the element from flow.\n- **Width Shrink‑Wrap** – Fixed elements default to content width; explicitly set `width: 100%`.\n- **Missing Scroll Update** – Must recalc scroll position inside the scroll handler, not just on load.\n\n### Takeaways\n- Keep logic simple: track offset, compare with scrollTop, toggle class.\n- Use placeholder wrappers to preserve layout flow.\n- Manage width and margins in CSS to maintain design consistency across devices.",
+  "transcription": "## Introduction & Concept Overview\n\nHello everyone. In this lesson we are going to learn how to create a sticky navigation. Let’s take a look at the finished product. We can see that there’s a navigation bar. And if we scroll just a bit, it scrolls with the page as you would expect. It is positioned in a standard fashion. But if we scroll to the point that it would normally scroll out of view, we can see that it locks or sticks to the top of the screen. If we scroll back to the very top of the page, it reverts back to standard positioning once again. This feature is useful for long layouts where you want users to have quick access to vital links even near the bottom of your page.\n\n## Project Setup & Ingredient Breakdown\n\nNow that we’ve explained what a sticky navigation is and why it might be useful, let’s learn how to code it. We’ll use three ingredients: 1) JavaScript for event handling – detecting when the user scrolls; 2) CSS to adjust positioning to activate fixed placement; and 3) another bit of JavaScript for adding and removing that fixed positioning at just the right moments. I’ll review our existing code: a `<nav>` element with an unordered list, some basic CSS for colors and size, and an empty JavaScript file that uses jQuery.\n\n## Calculating Positions & Scroll Handling\n\nWe need to keep track of where the navigation sits when it’s in its normal state, how far down we’ve scrolled, and update that value on every scroll event. First, let’s get the top offset of the nav: `const navOffset = $('nav').offset().top;`. We can alert this value to confirm it returns 182 pixels. Next, we need a variable for the current scroll position: `let scrollPosition = $(window).scrollTop();`. To keep this up to date, wrap the assignment inside `$(window).on('scroll', function() { ... });`. Inside that handler, output the value into a temporary `<div class=\"status\">` so we can see it updating live.\n\n## Conditional Class Toggling & Basic Fixed Positioning\n\nNow that we have a continuously updated `scrollPosition`, compare it to `navOffset`. If `scrollPosition >= navOffset`, add the class `fixed` to `<nav>`; otherwise remove it. In CSS, define `.fixed { position: fixed; top: 0; }`. After refreshing, scrolling past the threshold locks the navigation at the top. However, we observe a jumpy behavior as content shifts when the nav becomes fixed.\n\n## Preventing Layout Jump with Placeholders\n\nThe jump occurs because `position: fixed` removes the element from the normal flow, so content below tries to fill its space. To solve this, wrap `<nav>` with a new div `.nav-placeholder`, set its height to match the nav’s height using jQuery, and copy the bottom margin into the wrapper. This keeps the vertical space occupied even when the nav becomes fixed, eliminating any jump in the surrounding content.\n\n## Ensuring Full Width & Responsive Design\n\nWhen sticky, the nav no longer takes up the full page width because fixed elements shrink-wrap. Add `width: 100%;` to `.fixed`. For responsive design, wrap the nav’s inner content in a `.nav-inner` div, set `max-width: 700px; margin: 0 auto; left: 0;`, and give it a transparent background that changes to light blue when fixed. If the viewport is narrower than 700px, add another wrapper `.nav-innermost` with horizontal padding of 20 pixels so the sticky bar retains side margins on all screen sizes.\n\n## Wrap‑Up & Recap\n\nThat concludes the lesson. We learned that the JavaScript logic is simple: track scroll position, toggle a class on every scroll event, and use CSS to manage fixed positioning. We also addressed layout jumps with placeholders and ensured responsive full‑width styling with inner wrappers. Thank you for watching; I hope you feel you learned something and stay tuned for more web development tutorials. Thanks. Bye."
+}

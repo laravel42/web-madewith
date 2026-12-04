@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 3,
+  "videoId": "knEgbNvZncA",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial walks through building a simple RESTful API with NestJS, covering how to generate modules, controllers, and services using the CLI, set up dependency injection, create CRUD endpoints, mock data for testing, and run the application locally. It demonstrates practical steps for beginners to structure a NestJS project, use decorators, inject services into controllers, and validate routes via Postman.",
+  "chapters": [
+    {
+      "title": "Introduction & API Outline",
+      "description": "Overview of the Car Manager API and its endpoints.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-api-outline"
+    },
+    {
+      "title": "Generating Modules, Controllers, Services with Nest CLI",
+      "description": "Using the NestJS CLI to scaffold project structure.",
+      "startTime": 60.5,
+      "endTime": 180.0,
+      "slug": "generating-modules-controllers-services-with-nest-cli"
+    },
+    {
+      "title": "Configuring Car Module",
+      "description": "Setting up imports, controllers, providers in the car module.",
+      "startTime": 180.0,
+      "endTime": 300.0,
+      "slug": "configuring-car-module"
+    },
+    {
+      "title": "Injecting Service into Controller",
+      "description": "Constructor injection of CarService in CarController.",
+      "startTime": 300.0,
+      "endTime": 480.0,
+      "slug": "injecting-service-into-controller"
+    },
+    {
+      "title": "Creating Get Cars Endpoint",
+      "description": "Defining GET /car route and its handler.",
+      "startTime": 480.0,
+      "endTime": 720.0,
+      "slug": "creating-get-cars-endpoint"
+    },
+    {
+      "title": "Mock Data and Service Logic",
+      "description": "Adding mock data file and using it in service.",
+      "startTime": 720.0,
+      "endTime": 900.0,
+      "slug": "mock-data-and-service-logic"
+    },
+    {
+      "title": "Testing the Endpoint",
+      "description": "Running the server and verifying GET /car.",
+      "startTime": 900.0,
+      "endTime": 1125.96,
+      "slug": "testing-the-endpoint"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!NOTE]\n> This guide assumes you have Node.js and npm installed.\n\n### Project Setup & CLI\n- **NestJS CLI**: `nest g module`, `nest g controller`, `nest g service` generate boilerplate files automatically.\n- Generated modules import their controllers and providers.\n- Unused main app controller/service can be removed to keep the project focused.\n\n### Dependency Injection\n- Add `@Injectable()` to services so NestJS can inject them.\n- Inject a service into a controller via constructor: `constructor(private readonly carService: CarService) {}`.\n\n### Controllers & Routes\n- Use `@Controller('car')` to set the base path.\n- Decorate methods with HTTP verbs (`@Get()`, `@Post()`, etc.).\n- Example: `@Get()` on a method named `getCars()` handles GET `/car`.\n\n### Service Methods\n- Define business logic in services. Return mock data or interact with databases.\n- Example service method:\n  ```ts\n  @Injectable()\n  export class CarService {\n    private cars = MOCK_CARS;\n    getCars(): Car[] { return this.cars; }\n  }\n  ```\n\n### Mock Data\n- Create a separate `mock.ts` file exporting an array of objects.\n- Import the mock into the service and expose it via a method.\n\n### Testing Endpoints\n- Run with `npm start` and use Postman or curl to hit `GET http://localhost:3000/car`.\n- Verify that the response matches the mock data.\n\n> [!TIP]\n> Use TypeScript interfaces for your data models to improve type safety.\n\n### Project Structure Overview\n```\nsrc/\n ├─ app.module.ts          # imports CarModule\n ├─ car/\n │   ├─ car.controller.ts\n │   ├─ car.service.ts\n │   └─ mock.ts\n```",
+  "transcription": "## Introduction & API Outline\n\nHey guys, welcome once again. Till now we have seen how we can create our first NestJS project and we have seen a broad overview of our NestJS project. Now we want to add some end points to our REST API. So my plan is let me show you the API documentation which I want to implement. Our API name will be Car Manager API, which will be able to add a car or read all the car information or read full data of an individual car, delete a car, update a single car and these are the routes or endpoints which I have defined: get cars route, post car, get car by ID, put car by ID, delete car by ID. This is what we are going to do.\n\n## Generating Modules, Controllers, Services with Nest CLI\n\nBecause we have already downloaded the NestJS CLI we are going to use the nest g CLI to create our module, service and controller. The good thing about Nest CLI is we can create our module or service or controller automatically so you don't need to write your modules or classes or TypeScript files from scratch. We are going to generate a module, a controller and the service for the car. As you can see these were the files automatically generated for us. We will remove all these default files once we have generated our car module, controller, and service.\n\n## Configuring Car Module\n\nWhen NestJS creates a module or controller or a service it creates a folder with the same name. We have created the car module, and inside this we have the car.module.ts file. Add the @Module decorator on top of your class. Inside this module we import CarService and CarController. Under controllers we list all the controllers (just one: CarController). Under providers we list all services (CarService). Then export this module so it can be imported in AppModule.\n\n## Injecting Service into Controller\n\nFirst thing we need to add to the controller is the service. Import CarService from './car.service'. In the constructor: `constructor(private readonly carService: CarService) {}`. Make sure CarService has @Injectable() decorator so Nest can recognize it as injectable.\n\n## Creating Get Cars Endpoint\n\nCreate a method in the controller named getCars(). Decorate with `@Get()` (import from @nestjs/common). Inside, call `return this.carService.getCars();`. In CarService create public async getCars(): Car[] { return this.cars; }.\n\n## Mock Data and Service Logic\n\nCreate a new file cars.mock.ts. Export const CARS: Car[] = [/* dummy objects */]; In CarService, import { CARS } from './cars.mock'; private readonly cars = CARS; Then return this.cars in getCars(). This provides mock data for the endpoint.\n\n## Testing the Endpoint\n\nRun `npm start` to launch the application on port 3000. Open Postman or a browser, send GET request to http://localhost:3000/car. You should receive the mock car data returned by the service. This completes the first endpoint. Next video will cover the remaining routes."
+}

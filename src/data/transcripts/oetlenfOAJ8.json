@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 3,
+  "videoId": "oetlenfOAJ8",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This guide explains how to manage payment entries in ERPNext, covering the fundamentals of payment types, bank accounts, and modes of payment, as well as step‑by‑step instructions for creating payments from scratch, linked invoices, and advance payments on sales or purchase orders. It demonstrates configuring prerequisites, handling multi‑currency transactions, applying write‑offs and deductions, and using built‑in templates for taxes and charges to keep accounting records accurate and compliant.",
+  "chapters": [
+    {
+      "title": "Introduction to Payment Entries",
+      "description": "Overview of what payment entries are and their role in ERPNext accounting.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-to-payment-entries"
+    },
+    {
+      "title": "Setting Up Bank Accounts",
+      "description": "Creating and managing bank accounts for accurate transaction recording.",
+      "startTime": 60.5,
+      "endTime": 120.0,
+      "slug": "setting-up-bank-accounts"
+    },
+    {
+      "title": "Configuring Modes of Payment",
+      "description": "Defining payment methods and setting default accounts for each.",
+      "startTime": 120.0,
+      "endTime": 180.0,
+      "slug": "configuring-modes-of-payment"
+    },
+    {
+      "title": "Creating a Payment Entry from Scratch – Receive",
+      "description": "Step‑by‑step creation of a receive payment entry linked to a customer.",
+      "startTime": 180.0,
+      "endTime": 240.0,
+      "slug": "creating-a-payment-entry-from-scratch-receive"
+    },
+    {
+      "title": "Pay and Internal Transfer Payment Types",
+      "description": "Creating pay or internal transfer entries with appropriate fields.",
+      "startTime": 240.0,
+      "endTime": 300.0,
+      "slug": "pay-and-internal-transfer-payment-types"
+    },
+    {
+      "title": "Payment Entry via Sales Invoice",
+      "description": "Linking a payment directly from a sales invoice.",
+      "startTime": 300.0,
+      "endTime": 360.0,
+      "slug": "payment-entry-via-sales-invoice"
+    },
+    {
+      "title": "Payment Entry via Purchase Invoice",
+      "description": "Creating a pay payment from a purchase invoice.",
+      "startTime": 360.0,
+      "endTime": 420.0,
+      "slug": "payment-entry-via-purchase-invoice"
+    },
+    {
+      "title": "Recording Advance Payments on Orders",
+      "description": "Using sales or purchase orders to create advance payments.",
+      "startTime": 420.0,
+      "endTime": 480.0,
+      "slug": "recording-advance-payments-on-orders"
+    },
+    {
+      "title": "Linking Advances to New Invoices",
+      "description": "Applying recorded advances when creating new invoices.",
+      "startTime": 480.0,
+      "endTime": 540.0,
+      "slug": "linking-advances-to-new-invoices"
+    },
+    {
+      "title": "Conclusion and Next Steps",
+      "description": "Wrapping up the chapter and previewing upcoming content.",
+      "startTime": 540.0,
+      "endTime": 864.199,
+      "slug": "conclusion-and-next-steps"
+    }
+  ],
+  "summary": "## Key Concepts\n> **Payment Entry** – A record of any financial transaction tied to documents like invoices or internal expenses.\n\n### Prerequisites\n- **Bank Accounts** – Create company and party accounts; mark as default if needed.\n- **Modes of Payment** – Define cash, check, bank transfer, etc., with optional default accounts.\n\n### Creating a Payment Entry from Scratch\n1. Choose *Payment Type* (Receive/Pay/Internal Transfer).\n2. Select *Mode of Payment* to auto‑populate account and currency.\n3. Specify the party type and details.\n4. Enter amount, reference documents, and handle write‑offs or deductions if necessary.\n5. Add transaction ID and submit.\n\n### Using Existing Documents\n- **Sales Invoice** – Open invoice → *Create* → *Payment*; fields auto‑populate.\n- **Purchase Invoice** – Similar flow with *Pay* as payment type.\n\n### Advanced Payments\n- Record as an advance when no invoice is linked.\n- Create from a submitted Sales or Purchase Order via the *Create Payment* button; advance amount updates order.\n- Link later invoices to the advance using the *Get Advances Received* button.\n\n> [!TIP] When linking multiple invoices, use **Get Outstanding Invoices** to auto‑fetch balances.\n\n> [!IMPORTANT] Always verify currency and exchange rates when dealing with multi‑currency payments to avoid write‑off errors.\n\n### Internal Transfers\n- Select *Internal Transfer* payment type; specify from/to accounts, amount, and transaction details before submission.",
+  "transcription": "## Introduction to Payment Entries\n\nHi everyone welcome to Frappe School my name is Lynette Sharon this is the first chapter in our advanced accounting course. In this chapter we will discuss payment entries and the various ways you can create them in ERP Next. By the end of this chapter you will know what payment entries are, learn how to create payment entries with and without invoices, and learn how to create advanced payments without invoices. First let's understand what payment entries are. Payment entries are records of transactions made against documents like purchase or sales invoice, sales orders or even internal expense claims. They are used to keep a record of outgoing, incoming and internal payment transactions. There are different types and modes of payment in each transaction. It is important to make sure each detail is recorded accurately. Payment entries reflect various other document types such as sales and purchase invoices and can be linked seamlessly. Let's see payment entries in action in ERP Next.\n\n## Setting Up Bank Accounts\n\nBefore we learn how to create payment entries we must understand certain prerequisites that are needed in order to create it. The first one is a bank account. In ERP Next bank accounts can be created for companies as well as other parties like customers, suppliers etc. This lets us record all the bank transactions correctly for accuracy in accounting. We can find the list of bank accounts in the accounting module or by searching in the awesome bar. Here we can see a list of all existing registered bank accounts and create a new one here. Click on bank account. Once we do we can add an account name, bank name, account type and use these check boxes to select if this bank account is a company account and if it is to be used as a default account as well. We can add additional details to the bank account like party details, account details, website and integration details. Once we have added all the necessary details we can save this bank account.\n\n## Configuring Modes of Payment\n\nOnce we have added bank accounts we need to set up different modes of payment in the system. In any sales or purchase transactions there can be various modes of payment such as cash, check, bank transfer and more. In ERP Next we can create different modes of payment and set default payment accounts for each so that this information can be automatically pulled whenever a mode of payment is linked in records and transactions such as payment entries. We can find the mode of payment list in the accounting module and we can even navigate to it using the awesome bar. Here we can see a list of pre-existing modes of payment in the system like cash, bank draft, wire transfer, credit card and check. In each we can add a default payment account. For example if we open cash we can select default account and add it to the accounts table. We can do the same for other modes of payment as well.\n\n## Creating a Payment Entry from Scratch – Receive\n\nNow that we have set up all our prerequisites let's first see how we can create a payment entry from scratch. To navigate to the list of payment entries we can go to shortcuts in the accounting module or use the awesome bar. Here we can see a list of all previously created payment entries and create a new one using the add payment entry button. When we open a new payment entry we will have to first select a payment type. The payment type defines whether a payment is being made to a certain party, received from a certain party or if this payment entry is a record of internal transfer. If we choose payment type as receive then we can select a mode of payment that the transaction will be conducted through. For example let's pick cash. Since we've already assigned a default account for this mode of payment the account and the currency will be automatically added in the account section below. Next we will need to mention a party type that is who the payment is coming from. Suppose the payment is coming from a customer we can pick customer in this field. Once we do we will need to name the specific customer and add their contact details. In the account section we will already have default accounts fetched from the mode of payment master. The section will also show any balance amounts from the sender's side. In the amount section we can mention the specific amount that is to be received and consequently add the reference sales invoice or any other documents to link it to this payment entry. If this payment entry has multiple invoices linked to it we can use the get outstanding invoice button to get all the outstanding invoices for this customer. If there are no invoices linked to this payment entry this will be recorded as an advanced payment against the customer. We will look into advance payments in more details later in this video as well.\n\n## Pay and Internal Transfer Payment Types\n\nOnce we submit the outstanding amounts will be updated in the invoice linked to this payment entry. We saw how to create a payment entry with receive as the payment type let's take a look at if we choose pay or internal transfer as the payment type. Open a new payment type for example if we want to send a payment to an employee we will select pay, add the details of the employee, amount details tax details and any other fields necessary before saving and submitting the document. Similarly when we need to record an internal transfer between two accounts we can select the payment type as internal transfer and add the from and to accounts, amount paid and transaction details before saving and submitting the document.\n\n## Payment Entry via Sales Invoice\n\nLet's now see how we can create a payment entry using a sales invoice. We can navigate to the sales invoice list from either the accounting module or the awesome bar. Once created we can use the create button at the top of the document, pick payment to create a new payment entry linked to this sales invoice. Once opened we can see that the customer details are automatically fetched from the sales invoice that is linked. The payment type shows receive as well. We need to add the transaction id details and then save and submit this payment entry.\n\n## Payment Entry via Purchase Invoice\n\nTo create a payment entry from a purchase invoice we need to first open the purchase invoice list. We can find the purchase invoice list in the accounting module or easily navigate to it using the awesome bar. Similar to sales invoice when we create a payment entry from a purchase invoice we can do it using create button at the top of the document, to pick payment to create a new payment entry linked to this purchase invoice. Once opened we can see that the payment type is automatically set to pay. Party details account and amounts are fetched from the invoice details. We will need to add transaction details and then we are all set to save and submit this payment entry.\n\n## Recording Advance Payments on Orders\n\nNext let's explore how we can record advance payments against sales orders and purchase orders as mentioned earlier. If you are creating a payment entry from scratch and not linking a sales or purchase invoice to it then the ERP Next system automatically records it as an advance payment to parties like customer or a supplier. There is another way to record advanced payments from any particular sales or purchase order. Let's have a look at a sales order first. When we open a submitted sales order we can see an option to create a payment entry using the create button at the top of the document. Once a payment entry is submitted we can see the advance amount updated in the sales order linked to the payment entry.\n\n## Linking Advances to New Invoices\n\nOnce opened we can see all the details pulled from the sales order into the payment entry. We can set and check the accounts and then save and submit the payment entry. This is now recorded as an advance payment against the customer. If at a later time an invoice is to be created we can link it to this transaction record as well. Let's create a new sales invoice. If we select a party and scroll down to the advance payment section we can use the get advances received button to get all the advance payments made to the party selected. Once fetched the invoice amount will be updated automatically and the invoice will be linked to the payment entry showing the advance.\n\n## Conclusion and Next Steps\n\nThis brings us to the end of the first chapter in our advanced accounting course. I hope this helped you understand how to use ERP Next to record payment entries for incoming, outgoing and internal transactions. You can read more about ERP Next on docs.erpnext.com. In the next chapter we will discuss payment terms. Thank you."
+}

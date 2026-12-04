@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 3,
+  "videoId": "i1-5eahxrgo",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "In this NestJS tutorial you learn how to secure user passwords by hashing with BCrypt, including installing the library, creating a reusable hash utility, integrating it into user creation and login flows, and comparing hashed passwords during authentication—all while avoiding mutation pitfalls and ensuring best practices for password storage.",
+  "chapters": [
+    {
+      "title": "Introduction & Why Hashing Matters",
+      "description": "Explains the importance of hashing passwords instead of storing them in plain text.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-why-hashing-matters"
+    },
+    {
+      "title": "Installing BCrypt and Types",
+      "description": "Installs the bcrypt package and its TypeScript types.",
+      "startTime": 60.5,
+      "endTime": 140.0,
+      "slug": "installing-bcrypt-and-types"
+    },
+    {
+      "title": "Creating a Utility for Hashing",
+      "description": "Builds a reusable function to hash passwords with a salt.",
+      "startTime": 140.0,
+      "endTime": 300.0,
+      "slug": "creating-a-utility-for-hashing"
+    },
+    {
+      "title": "Integrating Hashing into User Creation",
+      "description": "Shows how to hash passwords before saving users in the database.",
+      "startTime": 300.0,
+      "endTime": 480.0,
+      "slug": "integrating-hashing-into-user-creation"
+    },
+    {
+      "title": "Comparing Passwords During Login",
+      "description": "Adds a comparison function and uses it in authentication.",
+      "startTime": 480.0,
+      "endTime": 660.0,
+      "slug": "comparing-passwords-during-login"
+    },
+    {
+      "title": "Testing and Wrap‑Up",
+      "description": "Demonstrates creating a user, logging in, handling wrong passwords, and summarizes key points.",
+      "startTime": 660.0,
+      "endTime": 694.44,
+      "slug": "testing-and-wrapup"
+    }
+  ],
+  "summary": "## Key Concepts\n> **Password Hashing** – irreversible transformation of plaintext to secure representation.\n> **BCrypt Library** – Node package used for hashing and comparison.\n\n### Installation\n- `yarn add bcrypt` and type definitions if needed.\n\n### Utility Function\n- Create a `utils/bcrypt.ts` with an async `encodePassword(password: string)` that returns the hashed value using a salt (default 10).\n- Optionally generate a random salt with `bcrypt.genSaltSync(10)`.\n\n### Integrating in User Service\n- In `createUser()` before persisting, override the DTO password:\n```ts\nconst { password, ...rest } = createUserDto;\nconst hashed = await encodePassword(password);\nreturn this.userRepository.save({ ...rest, password: hashed });\n```\n- Avoid mutating the original DTO to keep immutability.\n\n### Authentication Comparison\n- Export `comparePasswords(raw: string, hash: string)` using `bcrypt.compareSync`.\n- In AuthService’s validate method:\n```ts\nconst match = comparePasswords(password, user.password);\nif (!match) return null;\nreturn user;\n```\n\n> **NOTE** – Use synchronous comparison only if performance impact is negligible; otherwise use async version.\n\n### Testing Flow\n- Create a new user → password stored hashed.\n- Login with correct credentials → 201 Created.\n- Wrong password → 401 Unauthorized and log message.\n\n> [!TIP] Keep the salt rounds configurable to balance security and performance.\n\n## Takeaways\n- Never store plaintext passwords.\n- Hash before saving; compare during login.\n- Keep utilities modular for reuse across services.",
+  "transcription": "## Introduction & Why Hashing Matters\n\nAll right guys, so in this video I'm going to show you how we can encrypt or not encrypt or hash our passwords. Password hashing is very common—you want to do this because you don't want to save raw passwords in your database. It's very important that you hash every single one of your passwords. One thing to note with hashing is that once you hash something you cannot get the value of the hash back. That's very different from encryption, where you can decrypt it using a key.\n\n## Installing BCrypt and Types\n\nSo what we'll do is we're going to go ahead and install a package called bcrypt. I'll do that real quick: `yarn add bcrypt` and then let's install that. Okay so that should install bcrypt for us, and then we'll also install the types as well: `@types/bcrypt`. That should do the trick.\n\n## Creating a Utility for Hashing\n\nAll right, now that we have installed bcrypt all we got to do is create a function that's going to take care of hashing everything for us. I'll just create a folder called utils and then a file called `bcrypt.ts`. Import bcrypt from the package. We'll also mention bcrypt.js as an alternative but stick with bcrypt. The function `encodePassword(password: string)` will use a salt value—I'll hardcode 10 for demonstration—and return `bcrypt.hashSync(password, salt)`. If you want to generate a random salt, you can do `const salt = await bcrypt.genSalt(10);`.\n\n## Integrating Hashing into User Creation\n\nIn our user controller we reuse the create endpoint, but before we save the user to the database we want to make sure we actually hash the password. In the UserService’s `createUser()` method, right before calling the repository, we'll destructure the DTO: `const { password, ...rest } = createUserDto;`. Then call `const hashed = await encodePassword(password);` and finally save `{ ...rest, password: hashed }`. I avoided mutating the original DTO to keep immutability.\n\n## Comparing Passwords During Login\n\nNow that every time we create a new user the password is hashed, when we log in we need to compare. In `bcrypt.ts` export a function `comparePasswords(raw: string, hash: string)` that returns `bcrypt.compareSync(raw, hash)`. In AuthService’s validate method, after finding the user by username, call `const match = comparePasswords(password, user.password);`. If not matched return null; otherwise return the user. This replaces the earlier plain comparison.\n\n## Testing and Wrap‑Up\n\nWe just created a new account—password is now hashed—and when we log in with the correct password we get 201 Created. If we pass a wrong password it returns 401 Unauthorized and logs 'passwords do not match'. So every time we create an account our passwords are hashed, and during login we compare the hash. That covers hashing passwords with BCrypt in NestJS."
+}

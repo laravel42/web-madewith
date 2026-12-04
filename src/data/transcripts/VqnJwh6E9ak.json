@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 3,
+  "videoId": "VqnJwh6E9ak",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "Vue Image Upload Made Easy demonstrates how to build a simple file upload interface in Vue.js, covering file selection, event handling, data binding, and sending FormData via Axios to a Firebase Cloud Function backend. The tutorial walks through setting up a new Vue CLI project, adding hidden input fields with refs for custom buttons, tracking upload progress, and viewing the uploaded image stored in Firebase Storage—offering clear code snippets, best‑practice tips, and practical debugging insights.",
+  "chapters": [
+    {
+      "title": "Vue Project Setup",
+      "description": "Initializing a new Vue CLI app and preparing App.vue for file upload demo.",
+      "startTime": 0.0,
+      "endTime": 26.5,
+      "slug": "vue-project-setup"
+    },
+    {
+      "title": "Adding File Input",
+      "description": "Creating an `<input type=\"file\">` and wiring its change event.",
+      "startTime": 26.5,
+      "endTime": 58.0,
+      "slug": "adding-file-input"
+    },
+    {
+      "title": "Capturing Selected File",
+      "description": "Storing the chosen file into component data.",
+      "startTime": 58.0,
+      "endTime": 115.0,
+      "slug": "capturing-selected-file"
+    },
+    {
+      "title": "Upload Button & Axios Setup",
+      "description": "Adding an upload button, installing Axios, and preparing POST request.",
+      "startTime": 115.0,
+      "endTime": 170.5,
+      "slug": "upload-button-axios-setup"
+    },
+    {
+      "title": "Preparing FormData",
+      "description": "Creating FormData object and appending file.",
+      "startTime": 170.5,
+      "endTime": 210.0,
+      "slug": "preparing-formdata"
+    },
+    {
+      "title": "Sending Request & Handling Response",
+      "description": "Executing Axios POST, logging success response.",
+      "startTime": 210.0,
+      "endTime": 257.5,
+      "slug": "sending-request-handling-response"
+    },
+    {
+      "title": "Upload Progress Feedback",
+      "description": "Using Axios onUploadProgress to display percentage.",
+      "startTime": 257.5,
+      "endTime": 310.0,
+      "slug": "upload-progress-feedback"
+    },
+    {
+      "title": "Custom File Picker Button",
+      "description": "Hiding native input, using refs to trigger click.",
+      "startTime": 310.0,
+      "endTime": 365.5,
+      "slug": "custom-file-picker-button"
+    },
+    {
+      "title": "Wrap‑Up",
+      "description": "Final remarks, encouragement to experiment further.",
+      "startTime": 365.5,
+      "endTime": 595.64,
+      "slug": "wrapup"
+    }
+  ],
+  "summary": "## Key Concepts\n> **Vue CLI Setup** – Create a new Vue app with webpack template; clean App.vue for focus.\n> **File Input Handling** – Use `<input type=\"file\">` with `@change` to capture selected file.\n> **Storing File in Data** – Store the chosen file in component data (`selectedFile`).\n> **FormData Construction** – Create a new `FormData()` object, append the file and its name.\n> **Axios POST Request** – Install Axios (`npm i -D axios`), import it, and send a POST with FormData to Firebase endpoint.\n> **Progress Tracking** – Pass an `onUploadProgress` callback in Axios config to log percentage.\n> **Hidden Input & Ref Trigger** – Hide file input (`display:none`) and trigger it via `$refs.fileInput.click()` from a custom button.\n> **Firebase Cloud Function** – Endpoint accepts multipart/form-data, stores image in Firebase Storage.\n\n## Takeaways\n- Keep UI minimal: only one div for clarity.\n- Use `@change` to log event object; access `event.target.files[0]`.\n- Axios returns a Promise; chain `.then()` for response handling.\n- For large files, show progress to improve UX.\n- Ref approach allows custom styled buttons without showing native file picker.\n\n## Tips\n> [!TIP] Use `Math.round((loaded / total) * 100)` to get integer percentages.\n> [!NOTE] Firebase functions project may need recreation if deleted; follow referenced tutorial for setup.\n> [!IMPORTANT] Ensure CORS is configured on the Cloud Function to accept requests from your dev server.",
+  "transcription": "## Vue Project Setup\n\nWelcome to this video great to have you here. In this video I want to show you how you can upload files from within your view application so how you can allow the user to select a file and then ship it to some restful api endpoint you got somewhere. Let's dive right into it. Of course to demonstrate file upload we need a view application, so I created a new one with the vue cli. I used the webpack template and didn't change anything now in this application we by default get this app.vue file where we simply got router installed load this hello world page and this is the page I'll work in. So I'll simply clean everything in there so that I just have this div and you could change the styling and everything but I don't care I want to quickly add my file input field, add a button that allows me to upload it and show you how to upload a file.\n\n## Adding File Input\n\nLet's start simple though let's start by adding an input field of type file which is a default html element nothing viewers about it the vue part is that I will now add an event listener add change that will trigger whenever the user selects a new file and then I want to execute let's say on file selected this method. Now I will have to add this in my vue instance in this component here so I'll add the methods object onFileSelected and there I will actually get my event and let's for now simply log it to the console to see what's inside of it.\n\n## Capturing Selected File\n\nIf i now save everything and i go back to my app we can ignore that warning with the extra space that's missing and simply choose a file here if i click this and add a file you see an event as output down there and this file here is actually holding the normal event object with the target which is the file input but we got one useful property the files property which is an array of all the files that the user chose you could add a multi-select tool here too here i only got one file so it's the first element in this array. And that is the file we can upload so the goal is to then store that file right. In my data object here I'll replace message with selectedFile and initially that's null. In onFileSelected though I'll set this selectedFile equal to event.target.files[0] there this is the file the user selected now we stored it here but we want to upload it right.\n\n## Upload Button & Axios Setup\n\nNow for that I will add a button where i will say upload and where i will add a click listener to execute onUpload or whatever name you want to give to this method so I'll then add my onUpload method here which takes no arguments and here i now want to send an http request to some api endpoint that accepts the file we could send the file in both a binary format or as i will do it as part of form data which is a javascript object meant to mix normal fields and files and pack it all into one request body and send it to the backend. Now you might have your own backend i will use a function of firebase cloud function i built in this video link is also in the video description. This firebase cloud function accepts foreign data and stores a file on the firebase cloud storage so that is what i will use and for that i will access my firebase console of that project.\n\n## Preparing FormData\n\nI need to install a special package for this i will use npm for that npm i -D axios access is a third‑party package not related to vue which simply makes it easy for us to send ajax requests that's the idea behind axios thereafter I'll restart my development server and now I can simply import axios from axios in this view component here. Now with that imported I want to use it here in the upload onUpload function i can use the post method to send a post request and here i first of all need to specify the url which is the url i just copied the second part then is that i will need set the data i want to send and as i said i want to send form data because this is the format my backend here expects so I'll create a new constant fd initialize a new form that object form data is a default javascript object we don't need to import or install that and then i can call append to append a new piece of data to that form data object. I'll give it a name of image name is up to you and the value will be this selectedFile so the file the user picked which we then stored and i'll also keep the file name I'll take it from this selectedFile there will be a name property which is the original file name with that we get the form data prepared.\n\n## Sending Request & Handling Response\n\nWe can now simply add it as a second argument here and then chain up then call because axios will return a promise and there we should eventually get a response which i’ll simply log to the console. If i save this and we reload our application if i now choose my file here and i clear the console and then hit upload it takes a while but then we should see a response here it is status code 200 looks good data holds it worked that is the response my firebase backend gives me if it worked and if we visit the storage on my firebase backend i indeed see the file and another file because of another cloud function which automatically transformed that file but this is now working this is the file i picked and i uploaded.\n\n## Upload Progress Feedback\n\nNow that's great but let's enhance this let's say we want to see the progress whilst this is uploading especially useful for bigger files of course axios makes this easy we can pass a third argument to the post method this is an argument where we can configure this request by passing a javascript object and there we can add the onUploadProgress event handler so to say here we simply store a function where we get the upload event and now we can simply console.log upload progress and the upload event has two important fields the first one is the loaded field this is holding a number in bytes how much we upload it we can divide this by the second important field upload event total that is the total amount we want to upload so by dividing loaded by total we get the percentage essentially now we can use math round on that but not on that like this but instead let's multiply it by 100 to get a full integer and i will then simply append percent at the end now this should also give me percentages whilst it's uploading the file let's try this out.\n\n## Custom File Picker Button\n\nSo that's pretty cool and this is how easy it is to upload a file now when everything you sometimes want to do is you want to hide that input element and instead have some button where you maybe say pick file and that button should then trigger this input. You can do this by first of all setting the style and set display to none here to not show this input and now we want to basically proxy a click on this button to this input here now this is done relatively easy we can use a feature by vue.js called refs we can add the ref key here and assign this a name by which we then can access this element like fileInput and then on the button we can add a click listener and set this equal to dollar sign refs which is an object in which vue manages all the refs you set up with the ref key and then file input and now i can simply execute click here to proxy my click on that button to that input as if the user had directly clicked on it. Now if i save this i clear the console and i click on pick file i open that file picker through that button and i can still upload that file just as before and this is actually it this is how easy we can implement all kinds of things related to file upload in a vue app so i hope this was helpful it helps you with your next project.\n\n## Wrap‑Up\n\nWould be awesome to welcome you to future videos have a great time bye"
+}

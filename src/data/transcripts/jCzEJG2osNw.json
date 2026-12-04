@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "videoId": "jCzEJG2osNw",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This guide dives deep into SvelteKit layout mechanics—starting with the fundamentals of creating a root layout, adding shared navigation and styling via Tailwind CSS, and then advancing through nested layouts for grouped sections like settings or dashboards. It explains how to expose data from a layout’s load function to all child pages, demonstrates grouping routes with parentheses to separate authenticated and public areas, and shows techniques for breaking out of layout hierarchies using the @ syntax.",
+  "chapters": [
+    {
+      "title": "Introduction & Root Layout Basics",
+      "description": "Overview of SvelteKit layouts and creating a global root layout with Tailwind CSS.",
+      "startTime": 0.0,
+      "endTime": 120.0,
+      "slug": "introduction-root-layout-basics"
+    },
+    {
+      "title": "Adding Global Styles with Tailwind",
+      "description": "Injecting Tailwind CSS into the root layout to style all pages.",
+      "startTime": 120.0,
+      "endTime": 240.0,
+      "slug": "adding-global-styles-with-tailwind"
+    },
+    {
+      "title": "Using Layouts for Navigation",
+      "description": "Implementing a shared navbar that persists across pages.",
+      "startTime": 240.0,
+      "endTime": 360.0,
+      "slug": "using-layouts-for-navigation"
+    },
+    {
+      "title": "Passing Data from Layouts",
+      "description": "Using load functions to share data across pages.",
+      "startTime": 360.0,
+      "endTime": 480.0,
+      "slug": "passing-data-from-layouts"
+    },
+    {
+      "title": "Nested Layouts Example",
+      "description": "Creating a settings section with its own sidebar layout.",
+      "startTime": 480.0,
+      "endTime": 720.0,
+      "slug": "nested-layouts-example"
+    },
+    {
+      "title": "Implementing a Sidebar with Daisy UI",
+      "description": "Adding a drawer component inside the nested layout.",
+      "startTime": 720.0,
+      "endTime": 840.0,
+      "slug": "implementing-a-sidebar-with-daisy-ui"
+    },
+    {
+      "title": "Grouping Routes with Parentheses",
+      "description": "Using parentheses to separate authenticated routes from public ones.",
+      "startTime": 840.0,
+      "endTime": 960.0,
+      "slug": "grouping-routes-with-parentheses"
+    },
+    {
+      "title": "Breaking Out of Layout Hierarchy",
+      "description": "Using @ to skip parent layouts for specific pages.",
+      "startTime": 960.0,
+      "endTime": 1066.0,
+      "slug": "breaking-out-of-layout-hierarchy"
+    }
+  ],
+  "summary": "## Key Concepts\n\n- **Layouts**: Create `+layout.svelte` files to wrap page content with shared markup (e.g., navbars, footers). Must contain a `<slot />`.\n- **Root Layout**: Placed in `src/routes/+layout.svelte`; applies globally. Ideal for global styles like Tailwind CSS imports.\n- **Load Functions**: Add `+layout.js`/`+layout.server.js` to expose data (e.g., user info) to all nested pages via the `data` prop.\n- **Nested Layouts**: Place a layout inside a sub‑folder (`settings/+layout.svelte`) to share UI across that branch only. Inherits from parent layouts unless overridden.\n- **Layout Groups**: Wrap a folder name in parentheses (e.g., `(auth)/+layout.svelte`) to group routes without affecting the URL. Useful for separating authenticated vs public areas.\n- **Breaking Out of Layouts**: Prefix a page file with `@` (`page@.svelte`, `page@.js`) to skip parent layouts, optionally specifying which layout to inherit from (e.g., `page@.svelte` inherits only the root layout).\n- **Practical Example**:\n  - Root layout includes Tailwind CSS and a navbar.\n  - Settings folder has its own layout with a sidebar.\n  - Auth group contains login/register pages with a distinct layout lacking the navbar.\n  - `profile@.svelte` removes the sidebar while keeping the navbar; `page@.svelte` removes both.\n- **Tips**:\n  > [!TIP] Use the `@` syntax to create “bare” pages that need no surrounding UI.\n  > [!NOTE] Every layout file must export a `<slot />`; otherwise child content won’t render.\n  > [!IMPORTANT] When using load functions in layouts, data is automatically available in all nested page components via the `data` prop.\n\nBy mastering these concepts, developers can architect SvelteKit applications with clear separation of concerns, reusable UI layers, and precise control over which routes see which layouts.",
+  "transcription": "## Introduction & Root Layout Basics\n\nHey what's going on everyone my name is Hunter and welcome to a brand new SvelteKit video in this video we're going to be learning about layouts in SvelteKit and we're going to start off by looking at the basics of layouts and then we're going to move on to nested layouts and then two more advanced concepts like layout groupings so as always let's go ahead and take a look at the documentation to see what they have to say about layouts in SvelteKit so we can see here that upon navigation existing page.svelte components will be destroyed and a new one will take its place but in many apps there are elements such as the navigation or footers that should be visible on every single page so instead of having to repeat your navbar in every single page you can place it in a layout so then it describes how to create a layout so you probably know that a layout is named +layout.svelte and the default layout is used if you don't bring your own looks like this so it just has the slot tags and they know here that you can add whatever markup and styles and behavior that you'd like inside of the layout the only requirement is that it contains a slot for the page content so you can see here in the example they have a nav bar and they add slot here and Slot is where your page content goes.\n\n## Adding Global Styles with Tailwind\n\nNow let's go ahead and take a look at a few examples and to make things easier I went ahead and set up a skeleton project with Tailwind CSS and Daisy UI for quick styling but as you can see here all we have is a +page.svelte for the home page and then an about page with an H1 tag in it if you go to our app here it's not running yet let me run that you can see that we just have home and we have about so one of the first things that we can do and like I said I already loaded Tailwind CSS to the application I've installed it and added all the proper configurations but I need to get this CSS passed to my application so one of the easiest ways to do that is using a layout and more importantly the root layout so I can come into routes and create a layout.svelte and then at the top inside of script tags I can import the app.css and you can see here that our about page has been cleared right and that's because we don't have a slot tag yet in our layout so we need to add that slot tag which is a requirement so we can add it like this and now you can see we actually have some of the default Tailwind Styles applied to our home page and our about page right.\n\n## Using Layouts for Navigation\n\nSo let's go ahead and take a look at probably one of the most common use cases for a layout and that's going to be you know navigation so since I'm using Daisy UI I'm going to make things easy here and just copy and paste in an app bar and this will some of these components will come into more use here in a bit we get to a sidebar and things like that so I'm going to go ahead and grab this nav bar with menu and sub menu I'm not going to use the submenu but we'll just copy all of this over so inside of our layout we'll copy this and it's going to yell at me because I don't have hrefs inside my links so let's go ahead and do that okay so I went ahead and removed some of the things we weren't going to need as well as just fixed up some of the styling a bit inside of our nav bar and you can see that it's now displaying on the home page and if we go to the about page clicking this link here we can see that the layout still persists even on the about page and it doesn't really matter as to where the slot is placed like we can place the slot above the nav bar for example when it would become a footer or we could simply you know add a footer down here and just say let's just say put a P tag here and say copyright 2022 All Rights Reserved and you can see that this is also going to persist on every single page right essentially the basics of a layout layouts also have layout.js or layout.server.js which function the same way as a plus page .server or plus page.js file and I can show you what that's going to do so we can do at layout.js and it also exports the load function and we can just Define something here let's just Define a user say name is Hunter email is and then let's return the user now the cool thing about layouts is that this data prop is going to be accessible in every single page underneath this layout.\n\n## Passing Data from Layouts\n\nso inside of page.svelte we can come here and we can put in some script tags and say export let data and then instead of just saying home we can also add a P tag that says welcome data .user.name that should say welcome Hunter you can see now this is passed here we also have access to it in the about page as well so we can just say data dot whoops let me actually add the script tags here we could say about how many go about it says about Hunter right so whatever is returned from the load function in the layout.js is accessible to every page that falls under that layout or every page is covered by that layout.\n\n## Nested Layouts Example\n\nNow we've covered some of the basics of a layout let's go ahead and move on to nested layouts so if you read here in the documentation it says layouts can be nested suppose we don't have a single settings page but instead have nested Pages like settings profile and settings notifications with a shared submenu now we can create a layout that only applies to pages below settings while inheriting the root layout at the top level nav. I will create a couple different routes here and I'm going to use the Svelte for VS code extension to easily generate some of these routes so inside of my routes folder I'm going to right click on it and click on sveltekit files and then create a route and I'm going to name this settings and then I want to have a page.svelte as well as a layout.svelte. Inside of settings I can actually right click this do the same thing again I'm going to create one called profile and this one's just going to have the page.svelte in it. And then I'll create one called appearance and I'll have a page that's svelte in that one as well so our goal here is to implement a nested layout so that only on these settings pages we are going to have that sidebar.\n\n## Implementing a Sidebar with Daisy UI\n\nI'm going to go into Daisy UI and let's grab a sidebar so I think it's called a drawer and if we look here we can see that there's a drawer for mobile and a fixed sidebar for desktop so we'll just take this here and paste it into our layout and if we just click save as it is right now you will see that we have the sidebar but our content is down here. Let's put the slot in there because that's where the page content goes.\n\n## Grouping Routes with Parentheses\n\nNow let's talk about layout grouping so let's read the documentation first um and to get there you actually have to search the documentation you can type Advanced layouts and it will bring you to this page we can see here that by default the layout hierarchy mirrors the route hierarchy in some cases that might not be what you want and then talks about a group so perhaps you have some routes that are app routes that should have one layout and others should have another layout right you can group them in a directory whose name is wrapped in parentheses which does not affect the URL path name of the routes inside of them.\n\n## Breaking Out of Layout Hierarchy\n\nSo now that we've covered the basics of layouts we've covered nested layouts and we've covered grouping or layout groups I guess you could call them we're now going to talk about how you can break out of some of those nested layouts right because we look at our app folder we didn't really have a choice when it came to the settings pages like let's just say for example that we want this profile page here to not have this sidebar right for whatever reason we don't want this profile page when someone clicks on this we don't want this page to have this sidebar. We can actually break out of layouts and if we look at the docs here we can see that says plus page @ and you can see that some routes of your app I need to break out of the layout hierarchy so we can add the @ sign here and assign it to a specific layout out."
+}

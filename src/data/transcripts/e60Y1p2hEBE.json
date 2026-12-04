@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "videoId": "e60Y1p2hEBE",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "NestJS validation enables developers to enforce data integrity on every request type—body, query, params, and headers—by leveraging global pipes, DTOs, and class‑validator decorators. This tutorial walks through setting up a global ValidationPipe, transforming primitives, stripping unwanted properties with whitelist, and using DTO classes for structured validation of user input such as email, password, and IDs.",
+  "chapters": [
+    {
+      "title": "Introduction & Validation Overview",
+      "description": "Explains what validation is and why it matters in a NestJS app.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-validation-overview"
+    },
+    {
+      "title": "Request Flow & DTO Mapping",
+      "description": "Shows how incoming data is mapped to DTOs before business logic runs.",
+      "startTime": 60.5,
+      "endTime": 121.0,
+      "slug": "request-flow-dto-mapping"
+    },
+    {
+      "title": "Setting Up Global ValidationPipe",
+      "description": "Configures NestJS to use validation globally in main.ts.",
+      "startTime": 121.0,
+      "endTime": 180.5,
+      "slug": "setting-up-global-validationpipe"
+    },
+    {
+      "title": "Testing Parameter & Query Validation",
+      "description": "Demonstrates how parameters and queries are validated and transformed.",
+      "startTime": 180.5,
+      "endTime": 260.0,
+      "slug": "testing-parameter-query-validation"
+    },
+    {
+      "title": "Using DTOs for Body Validation",
+      "description": "Creates a DTO class and shows how body data is validated.",
+      "startTime": 260.0,
+      "endTime": 360.5,
+      "slug": "using-dtos-for-body-validation"
+    },
+    {
+      "title": "Handling Extra Properties & Whitelist",
+      "description": "Shows how to strip or reject properties not defined in the DTO.",
+      "startTime": 360.5,
+      "endTime": 440.0,
+      "slug": "handling-extra-properties-whitelist"
+    },
+    {
+      "title": "Cache & Rebuild Tips",
+      "description": "Addresses common issues with stale validations due to caching.",
+      "startTime": 440.0,
+      "endTime": 520.5,
+      "slug": "cache-rebuild-tips"
+    },
+    {
+      "title": "Wrap‑Up & Best Practices",
+      "description": "Summarizes validation benefits and encourages questions.",
+      "startTime": 520.5,
+      "endTime": 896.199,
+      "slug": "wrapup-best-practices"
+    }
+  ],
+  "summary": "## Key Concepts\n\n- **ValidationPipe** – Global pipe that checks incoming request data against DTOs.\n- **DTO (Data Transfer Object)** – Class decorated with *class‑validator* to define expected shape.\n- **Transform property** – Automatically casts primitives (e.g., string → number).\n- **Whitelist property** – Strips any fields not defined in the DTO, throwing an error if extra data is sent.\n- **Error handling** – Disable detailed validation errors in production for security.\n\n> [!TIP] Use `@IsEmail()`, `@IsString()`, `@IsInt()` etc. to enforce field types.\n\n> [!NOTE] DTOs are only objects; validation logic lives in decorators and pipes.\n\n> [!IMPORTANT] Remember to clear the NestJS cache (`dist` folder) when adding new validations; otherwise changes may not take effect.",
+  "transcription": "## Introduction & Validation Overview\n\nHello guys, my name is Vlad and welcome to this tutorial where we are going to learn about the validations in NestJS.\n\nWhat are validations? Validations are just some logic that you run on the data that your server receives from the client. For example, if you want to create a user and that user needs to have an email, a password, maybe an ID—validations will allow you to throw an error and validate the inputs that the user sends to your server before you run any more complex logic.\n\nIt's just a straightforward way to do it. Let's see how it works.\n\n## Request Flow & DTO Mapping\n\nYou have your request coming from the client to your server. If you want to create a user with an ID, email, and password, what if the email or password is missing? Running that data directly into your service might cause errors. So it's good practice to validate this data before executing any logic.\n\nThe high‑level concept: data from the client goes through validation logic; if something is incorrect, it throws an error. Then the data can be mapped—e.g., for a POST request—to a DTO (Data Transfer Object), which is just an object that maps the incoming data to itself.\n\n## Setting Up Global ValidationPipe\n\nIn my project starter, I’m using a global pipe with `ValidationPipe`. This allows me to use validation pipes and logic throughout my controllers.\n\nI have a controller with some routes. Validation will allow you to validate the inputs that the user sends to your server—whether it's a param, query, or body.\n\n## Testing Parameter & Query Validation\n\nI’m calling a route with an ID parameter. I log the ID and its type—expecting a string. If I change it to a number and restart, it's still a string because HTTP always sends query/param values as strings.\n\nTo convert that string to a number, you can use `ParseIntPipe`. Alternatively, enable `transform: true` in the ValidationPipe so it automatically casts primitives based on the DTO's type.\n\n## Using DTOs for Body Validation\n\nI created a DTO named `PostRouteDto` in a folder, exported it with barrel export. The DTO is a class (not an interface) because interfaces don’t support runtime validation.\n\nUsing class‑validator decorators: `@IsInt()`, `@IsEmail()`, `@IsString()` to indicate expected property types.\n\nWhen I send a POST request with JSON, it maps to the DTO. If I provide an incorrect type (e.g., string for ID), validation throws an error: \"id must be a number\".\n\n## Handling Extra Properties & Whitelist\n\nDTOs allow any JavaScript object, so if I send an extra field like `type: 'admin'`, it will still log because JavaScript is dynamic.\n\nTo avoid that, add options to the global ValidationPipe:\n- `transform: true` – casts primitives.\n- `whitelist: true` – strips any properties not defined in the DTO. If you send an unknown property, NestJS throws an error or removes it depending on `forbidNonWhitelisted`.\n\nIn production, I disable detailed error messages to avoid leaking validation details.\n\n## Cache & Rebuild Tips\n\nSometimes adding new validations doesn’t take effect because the `dist` folder is cached. Delete it and rerun NestJS to regenerate updated values.\n\n## Wrap‑Up & Best Practices\n\nSo that’s all about validations in a way—the main purpose is to validate the input that the user sends to your server in an elegant way, without writing verbose logic like `if (!dto.id) throw new Error(...)`. Use validation pipes and DTOs for clean, maintainable code. If you have any questions, drop them in the comments below."
+}

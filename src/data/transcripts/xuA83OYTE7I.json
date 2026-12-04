@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "videoId": "xuA83OYTE7I",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "Dom demonstrates how to build a custom page pre‑loader using only HTML, CSS and vanilla JavaScript. The tutorial walks through adding large image assets, styling thumbnail placeholders, creating a full‑screen loader overlay with a centered GIF, applying Flexbox for centering, defining keyframe fade‑out animations, and finally wiring the animation to trigger on window load—all without jQuery or external libraries.",
+  "chapters": [
+    {
+      "title": "Introduction & Image Setup",
+      "description": "Dom introduces the project and sets up large image assets as thumbnails.",
+      "startTime": 0.0,
+      "endTime": 33.5,
+      "slug": "introduction-image-setup"
+    },
+    {
+      "title": "Thumbnail Styling",
+      "description": "Adding basic CSS styles to thumbnail images.",
+      "startTime": 33.5,
+      "endTime": 55.0,
+      "slug": "thumbnail-styling"
+    },
+    {
+      "title": "Loader Positioning",
+      "description": "Positioning the loader overlay with CSS.",
+      "startTime": 55.0,
+      "endTime": 94.5,
+      "slug": "loader-positioning"
+    },
+    {
+      "title": "Centering the GIF",
+      "description": "Using Flexbox to center the loading image inside the overlay.",
+      "startTime": 94.5,
+      "endTime": 120.0,
+      "slug": "centering-the-gif"
+    },
+    {
+      "title": "Fade‑Out Keyframes",
+      "description": "Defining keyframe animation for fading out the loader.",
+      "startTime": 120.0,
+      "endTime": 155.0,
+      "slug": "fadeout-keyframes"
+    },
+    {
+      "title": "Adding Animation Class",
+      "description": "Applying the fade‑out animation via a new CSS class.",
+      "startTime": 155.0,
+      "endTime": 190.5,
+      "slug": "adding-animation-class"
+    },
+    {
+      "title": "JavaScript Hook",
+      "description": "Using window load event to trigger loader removal.",
+      "startTime": 190.5,
+      "endTime": 242.0,
+      "slug": "javascript-hook"
+    },
+    {
+      "title": "Testing & Final Result",
+      "description": "Force reload to observe loader during slow asset load.",
+      "startTime": 242.0,
+      "endTime": 590.0,
+      "slug": "testing-final-result"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!TIP] **Project Setup** – Start with a clean HTML file, include your large image assets, and add simple thumbnail styles.\n\n### Loader Structure\n- Create a `<div class=\"loader\">` containing an `<img src=\"loading.gif\" alt=\"Loading…\">`.\n- Position the loader fixed at top‑left with `width:100%; height:100%` to cover the viewport.\n- Use `z-index:99` so it stays above all content.\n\n### Centering the GIF\n- Apply Flexbox on `.loader`: `display:flex; justify-content:center; align-items:center;`.\n- Adjust inner image width (e.g., `width:100px`) and set loader background to match page.\n\n### Fade‑Out Animation\n- Define `@keyframes fadeOut`: at 0% `opacity:1; visibility:visible`; at 100% `opacity:0; visibility:hidden`.\n- Add `.hidden` class with `animation:fadeOut 1s forwards` to trigger the fade.\n\n### JavaScript Hook\n- Use `window.addEventListener('load', function(){ ... })`.\n- Select the loader via `document.querySelector('.loader')` and append `hidden` to its `className`.\n\n> [!NOTE] **Testing** – Force reload in Chrome DevTools (Disable cache, throttle to 3G) to observe loader during slow asset load.\n\n### Final Result\n- On page load the loader fades out after all assets finish loading, revealing fully functional content.",
+  "transcription": "## Introduction & Image Setup\n\nHey guys, how you going? My name is Dom. And today I want to show you how to make this custom page loader using HTML, CSS, and JavaScript. It’s actually quite straightforward. If I refresh this page here we get a full white background, a loading GIF. When the page is done loading it fades out and now the page is fully usable. These images here are quite a large file size which is why I chose them for this example. Let’s see how it actually works.\n\nInside your code editor here you want to first have some images or some content to load behind the scenes. I’ve got these images here: image 1, image 2, and image 3. I’m going to import these right now so I’ll say any image, give it a source of image1.jpg and a class of thumb. Do the same thing for these other two.\n\nI’ll save this one, go in the browser and refresh. We’ll see how we go.\n\n## Thumbnail Styling\n\nAll right, perfect. So for the actual loader part, let’s represent this loader on the screen by using a div class. In the body I’m going to make a new div and give it a class of loader. Inside this div I’ll add that loading GIF inside. It’s right here: loading.gif. I’ll just say image source loading.gif and give us some alt text of loading…\n\nIf I save this one, go in the browser refresh we should see that loading GIF on top. All right but we want obviously that right there so to achieve that we need to first stop by working on the loader class.\n\n## Loader Positioning\n\nIn your CSS make a new rule for .loader. All right now the position property for this loader will be fixed so it can be on top of everything else and when you scroll down the actual loader won’t move as you scroll down. Also give it a z-index of 99 to ensure it’s on top of everything else. With these two properties here the loader is now on top of everything else and it’s not going to scroll down as you scroll down with the mouse.\n\nFrom here we’re going to say top:0; left:0 so that makes sure the loader is starting at the top left corner of the window. For the width and height of this loader, go say 100% for both. Also for the background color for now we’re going to make it red just to see how it looks. Save this one, refresh and we see a big red box.\n\n## Centering the GIF\n\nFor the loading GIF we’re going to make it centered. To do this we can use the Flexbox display on this loader so we’ll say display: flex; save, refresh and we get this right here.\n\nTo center it we can use justify-content property and this will center it horizontally. To center it vertically we use align-items property and make that center. Also I’m going to add some width to this loader to make it a bit smaller so I’ll say width: 100px; also make this background white to match the page.\n\n## Fade‑Out Keyframes\n\nTo make it actually fade away we can use a keyframes animation. We’ll define this one down here so we say @keyframes fadeOut. By default in this loader the opacity and visibility CSS properties are going to be 1 and visible respectively. For this keyframes animation we’re simply saying at 100% we want the opacity to be zero and visibility hidden. So by default at 0% it’s one and visible, we say at 100% make it not visible.\n\n## Adding Animation Class\n\nNow to actually make that animation happen we can add a new class to this loader class so we’re going to say .loader.hidden. All right, animation: fadeOut 1s; also we’ll use the animation-fill-mode property here and give it the value of forwards. That makes sure that once this animation is done these two properties stick.\n\n## JavaScript Hook\n\nNow using JavaScript we’re going to apply the hidden class to this loader when the page loads. For the JavaScript part make this back to just simply .loader. For the JavaScript we can add a simple event listener so we say window.addEventListener('load', function() { ... });\n\nThis function here is going to first get a reference to the loader div. I’ll define a new constant: const loader = document.querySelector('.loader'); If I log out loader, I’ll see it in the console. Then we simply say loader.className += ' hidden'; That will add hidden to the class list and trigger the animation.\n\n## Testing & Final Result\n\nNow I’ll save this one, go on the browser refresh all right. Inside your Chrome tools go to Network and you want to select obviously disable cache so it has to force reload everything and also you can even make the throttle to 3G to make the images load slower. If we try again we should see the design fix. Refresh, boom there we go perfect. And that is how you can make your own custom page loader using pure HTML, CSS and JavaScript."
+}

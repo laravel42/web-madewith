@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 3,
+  "videoId": "lJOZiRoZNJw",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "Build a local RAG chatbot using Flowise and Ollama’s new Llama 3.2 model. The tutorial covers installing Ollama, downloading the lightweight text‑only Llama 3.2 and Nomic embed text models, setting up Flowise with Node.js, creating a document store, chunking PDFs/CSV files, configuring embeddings with Olama embeddings, upserting data into a Fias vector store, and assembling a conversational retrieval chain with memory and retriever nodes.",
+  "chapters": [
+    {
+      "title": "Introduction and Llama 3.2 Overview",
+      "description": "Explains new Llama 3.2 models and their features.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-and-llama-3-2-overview"
+    },
+    {
+      "title": "Installing Ollama and Llama 3.2",
+      "description": "Downloads and runs Ollama, installs the 3B Llama model.",
+      "startTime": 60.5,
+      "endTime": 140.0,
+      "slug": "installing-ollama-and-llama-3-2"
+    },
+    {
+      "title": "Downloading Nomic Embed Text",
+      "description": "Installs the embedding model used for vectorization.",
+      "startTime": 140.0,
+      "endTime": 210.5,
+      "slug": "downloading-nomic-embed-text"
+    },
+    {
+      "title": "Setting Up Flowise",
+      "description": "Installs Flowise via Node.js and starts the local server.",
+      "startTime": 210.5,
+      "endTime": 310.0,
+      "slug": "setting-up-flowise"
+    },
+    {
+      "title": "Creating the Document Store",
+      "description": "Builds a custom knowledge base and uploads files.",
+      "startTime": 310.0,
+      "endTime": 420.5,
+      "slug": "creating-the-document-store"
+    },
+    {
+      "title": "Loading Documents into Chunks",
+      "description": "Adds Word and CSV files with chunking settings.",
+      "startTime": 420.5,
+      "endTime": 520.0,
+      "slug": "loading-documents-into-chunks"
+    },
+    {
+      "title": "Upserting into Vector Store",
+      "description": "Configures embeddings and stores chunks locally.",
+      "startTime": 520.0,
+      "endTime": 630.5,
+      "slug": "upserting-into-vector-store"
+    },
+    {
+      "title": "Testing Retrieval",
+      "description": "Shows retrieval results before building chatbot.",
+      "startTime": 630.5,
+      "endTime": 680.0,
+      "slug": "testing-retrieval"
+    },
+    {
+      "title": "Building the RAG Chatbot",
+      "description": "Creates chatflow with conversational retrieval chain.",
+      "startTime": 680.0,
+      "endTime": 709.616,
+      "slug": "building-the-rag-chatbot"
+    }
+  ],
+  "summary": "## Key Concepts\n> **Llama 3.2** – Meta’s latest LLM family including 1B/3B text models with 128k token context.\n> **Ollama** – Local inference engine for downloading and running LLMs.\n> **Flowise** – Drag‑and‑drop open‑source platform for building AI apps.\n> **Document Store** – Central place to upload PDFs, DOCX, CSV etc.\n> **Text Splitters** – Recursive character splitter (chunk size 500 chars, overlap 20) to reduce token usage.\n> **Embeddings** – Nomic embed text model via Olama embeddings for vectorization.\n> **Vector Store** – Fias used as the local database for similarity search.\n> **Conversational Retrieval Chain** – Combines chat model, memory buffer and retriever.\n> **Upsert Config** – Loads document chunks into the vector store.\n\n### Setup Steps\n- Install Node.js → `npx flow‑wise` to install Flowise.\n- Run Ollama (`olama`) and download Llama 3.2 (3B) and Nomic embed text.\n- In Flowise, create a document store, upload files, preview chunks, split, process.\n- Configure upsert: choose Olama embeddings, model name, Fias vector store path, save & upsert.\n- Build chatflow: add conversational retrieval chain, chat‑Olama node, buffer memory, document store retriever. Connect nodes.\n- Test by querying knowledge base (e.g., menu specials). Adjust documents via the store and re‑upsert.\n\n> [!TIP] Use **buffer memory** to maintain context across turns.\n> [!NOTE] The entire stack runs locally; no cloud costs.\n> [!IMPORTANT] After modifying the document store, always click *Upsert Config* to refresh embeddings.",
+  "transcription": "## Introduction and Llama 3.2 Overview\n\nHey guys, I actually have an exciting tutorial for you today. We're going to create a free, local rag chatbot using the brand new llama 3.2 model, which was just released by Meta. But before we jump in, let me quickly break down what makes llama 3.2 so exciting.\nIt includes both vision capable models, like the 11 billion and 90 billion parameter models, as well as lightweight text-only models, like the 1 billion and 3 billion parameter models.\nThe smaller models can run on edge and mobile devices, opening up new possibilities for on-device AI. And these smaller models also have a massive context length of 128,000 tokens, which is perfect for creating a powerful, local chatbot that can chat with your own documents.\nYou'll learn how to download and run the model locally using llama, and will then use the amazing open source platform, FlowWise, to build out our chatbot. By the end of the video, you'll have your very own AI assistant that can access and understand your personal knowledge base.\n\n## Installing Ollama and Llama 3.2\n\nLet's get started. The first thing we want to do is download and run llama 3.2 on our own machines. For that, we will be using olama. So go over to olama.com, then download olama for your operating system. And after that, simply run the file that you just downloaded to install olama.\nYou can then go ahead and open up the command prompt or terminal, and simply enter olama. And if you install the llama correctly, you should receive a response similar to this.\nNow that we've installed olama, we can go ahead and download llama 3.2. So back on the olama website, we can simply search for the model in the search bar by typing llama 3.2. I'll select the first result. And on this page, we actually get access to the 3 billion parameter model and the 1 billion parameter model.\nLet's select the 3 billion parameter model, and let's copy this run command over here. And back in our terminal, let's paste in that command and press enter. This will now go ahead and download the llama 3.2 model. But since I've already downloaded it, it's instantly taken me to this prompt to send a message to the LLM. I'll just send something like hello. And if you get a response back, it means the model was downloaded successfully.\n\n## Downloading Nomic Embed Text\n\nWe can exit out of this by entering front slash by. We will create our chatbot in a minute, but I first want to download one more model, which we will use later on in this video.\nSo back in our llama, search for nomic embed text. We will use this as our embedding's model later on in this video. But for now, simply copy this command and run it in the terminal.\n\n## Setting Up Flowise\n\nNow that we have both llama 3.2 and our embedding model downloaded, we can move on to Flow-wise. If you would like to learn more about using llama, I actually do have a dedicated video, which I'll link to in the description of this video.\nIf you're new to Flow-wise, it's a free open source platform that makes it super simple to create AI applications using a drag and drop interface.\nSetting up Flow-wise is super simple. We only have one dependency. Go over to nodejs.org and then download Node.js. You can also go ahead and install Node after the file was downloaded.\nThen all you have to do is open up your command prompt or terminal again and run npx flow-wise and press enter. You will now be asked if you want to install the Flow-wise package. Simply press Y and enter. And this will take about a minute to install.\nNow in order to run Flow-wise, going forward, all you have to enter is npx flow-wise start. You will now be able to access Flow-wise by going to localhost 3000.\n\n## Creating the Document Store\n\nThe first thing I'm going to do is to enable dark mode, as I don't like blinding my audience.\nWe can use Flow-wise to create all sorts of AI applications, from simple chatbots to advanced multi-agent flows. And I have several videos on my channel going through many different use cases of Flow-wise.\nBut what we want to do is create a chatbot that can answer questions based on a custom knowledge base. In order to set up this custom knowledge base, we can simply go to Document Stores, and let's create a new document store. And let's give our document store a name. I'll call mine something like custom knowledge base, and I'll hit add to create this document store.\nLet's now open up this document store. We can use these document stores to easily manage our knowledge base by adding and removing data sources. Let me show you an example of this.\nIn this folder, I have two documents, a Word document and a CSV file. This is just a simple Q&A document for a fictitious restaurant. We also have the CSV file, which contains the menu items and their prices.\nSo let's say that I wanted to upload these two documents to my knowledge base, so that my chatbot can answer questions from these documents.\n\n## Loading Documents into Chunks\n\nLet's start with the Word document. I'll click on add document loader, and here we have many different types of document loaders. We could extract information from air table, confluence, web scrapers, etc.\nWhat I want is this docx file. Then I'll select that Word document on my PC, and if I click on preview chunks, we will now get one chunk back, which contains all the text in that document.\nBut this is not ideal. These documents can be massive, and it's good practice to break this document up into smaller chunks. So to split the document, we can simply go down to text splitters, and within this drop down, let's select recursive character text splitter.\nWe can now set the chunk size to something like 500 characters, and I'll set the chunk overlap to something like 20. Now when we run preview, we can see that we now get 10 chunks back, and these are more bite sized pieces of text from our document. Lastly, I'll click on process to finish loading this document.\nI'll add another document loader for that CSV file. In this list, I'll select CSV file. Let's select it from my PC. I'll leave all the default values as the CSV file will automatically create a unique chunk for each record in the CSV file. Lastly, I'll click on process.\n\n## Upserting into Vector Store\n\nAll we have to do now is load these data sources into a vector database. Our chatbot will effectively reach out to the vector database to retrieve the most relevant documents related to the user's query.\nSo to do that, we can click on \"upsert config\", and the first step is to select the embedding's model. We will be using \"Olama embeddings\". Now we just have to specify the model name, and as a reminder, we downloaded this \"Nomic embed chat\" model to perform the embeddings for us.\nSo back in Flow-wise, we can simply enter \"Nomic embed text\" as the model name. I'll leave the rest of these fields on their default values, and now we just have to select a vector store, and we will be using \"Fias\" in this tutorial.\nNow all we have to do is provide a path where this \"Fias\" database will be created. I've simply created this \"Vector\" folder on my machine, and I'll paste the path to that folder in this field.\nWe can now save our config, and finally, we can click on upsert, and this will now grab all the documents from our document store and load them into our database.\n\n## Testing Retrieval\n\nAnd in fact, if I go back to this folder, we can now see this \"Fias index\" was created in this folder.\nNow if we wanted to, we could even test this retrieval, and if I enter something like \"What are the current specials?\" This will simulate the retrieval process that our chatbot would execute, and we can see that the four most relevant documents were returned from our document store.\n\n## Building the RAG Chatbot\n\nRight, so now that we've created our document store and uploaded our documents into a vector index, we can now go ahead and create our rag chatbot.\nLet's go to chatflows, let's click on add new, and let's keep our chatflow in name by saving the chatflow, and let's call it \"myragchatbot\". Let's save this, and let's start by adding a new node to the canvas, and let's go to chains, and let's add the conversational retrieval chain.\nThat was a mouthful. But this basically means that we can have a back and forth conversation with our chatbot, which also includes memory, so that the chatbot can recall information from the conversation history.\nWe can also attach a vector store retriever, and that will allow this QA chain to reach out to a vector database to retrieve information related to the user's question."
+}

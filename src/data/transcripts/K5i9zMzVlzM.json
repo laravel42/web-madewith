@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 3,
+  "videoId": "K5i9zMzVlzM",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This video explains the Shadow DOM, its purpose for encapsulation in web development, how to attach a shadow tree using vanilla JavaScript, and compares the differences between vanilla Web Components and Lightning Web Components. It covers key concepts such as open versus closed mode, querying inside shadows, CSS isolation, event boundaries, browser support nuances, and practical demos that illustrate these ideas.",
+  "chapters": [
+    {
+      "title": "Introduction & Goals",
+      "description": "Alba introduces herself, the video’s purpose, and outlines key topics.",
+      "startTime": 0.0,
+      "endTime": 25.5,
+      "slug": "introduction-goals"
+    },
+    {
+      "title": "What Is Shadow DOM?",
+      "description": "Definition and basic concept of Shadow DOM.",
+      "startTime": 25.5,
+      "endTime": 49.0,
+      "slug": "what-is-shadow-dom"
+    },
+    {
+      "title": "Encapsulation Explained",
+      "description": "How Shadow DOM creates boundaries and encapsulates styles/events.",
+      "startTime": 49.0,
+      "endTime": 78.5,
+      "slug": "encapsulation-explained"
+    },
+    {
+      "title": "Attaching a Shadow Tree (Vanilla)",
+      "description": "Step‑by‑step code for creating a host element and attaching an open shadow.",
+      "startTime": 78.5,
+      "endTime": 110.0,
+      "slug": "attaching-a-shadow-tree-vanilla"
+    },
+    {
+      "title": "Manipulating Shadow Content",
+      "description": "Adding elements inside the shadow root and querying them.",
+      "startTime": 110.0,
+      "endTime": 147.5,
+      "slug": "manipulating-shadow-content"
+    },
+    {
+      "title": "Live Demo – Light vs Shadow",
+      "description": "Demonstration of a page with both light‑DOM and shadow‑dom headings.",
+      "startTime": 147.5,
+      "endTime": 190.0,
+      "slug": "live-demo-light-vs-shadow"
+    },
+    {
+      "title": "CSS Isolation Test",
+      "description": "Showing how styles don’t affect shadow content.",
+      "startTime": 190.0,
+      "endTime": 225.5,
+      "slug": "css-isolation-test"
+    },
+    {
+      "title": "Querying Elements – Light vs Shadow",
+      "description": "Comparing querySelectorAll results for light and shadow elements.",
+      "startTime": 225.5,
+      "endTime": 270.0,
+      "slug": "querying-elements-light-vs-shadow"
+    },
+    {
+      "title": "Vanilla vs Lightning Web Components",
+      "description": "Contrast of Shadow DOM handling in vanilla and LWC.",
+      "startTime": 270.0,
+      "endTime": 320.5,
+      "slug": "vanilla-vs-lightning-web-components"
+    },
+    {
+      "title": "Browser Support & Polyfills",
+      "description": "Notes on native support and synthetic polyfill usage.",
+      "startTime": 320.5,
+      "endTime": 360.0,
+      "slug": "browser-support-polyfills"
+    },
+    {
+      "title": "Debugging Shadow Boundaries",
+      "description": "How to view shadow boundaries in DevTools.",
+      "startTime": 360.0,
+      "endTime": 385.5,
+      "slug": "debugging-shadow-boundaries"
+    },
+    {
+      "title": "Wrap‑Up & Takeaways",
+      "description": "Summary of key points and final remarks.",
+      "startTime": 385.5,
+      "endTime": 514.05,
+      "slug": "wrapup-takeaways"
+    }
+  ],
+  "summary": "## Shadow DOM Overview\n> **Shadow DOM** is a web API that lets you attach a hidden DOM tree to an element, creating an encapsulated boundary.\n\n### Encapsulation Benefits\n- Styles defined in the main document do not leak into the shadow tree.\n- Events fired inside the shadow tree stay contained unless explicitly dispatched outward.\n\n## Attaching Shadow Trees with Vanilla JS\n1. Select or create a host element.\n2. Call `attachShadow({mode: 'open' | 'closed'})` on it.\n3. Manipulate the resulting `shadowRoot` (e.g., set `innerHTML`).\n4. Append the host to the document.\n\n> **TIP**: Use `mode: 'open'` if you need to query the shadow content from outside.\n\n## Querying Inside Shadows\n- With an open shadow, access elements via `host.shadowRoot.querySelector(...)`.\n- Closed shadows are inaccessible from the outside; only internal code can interact.\n\n## CSS Isolation Demo\n- Styling all `h1` tags in the main document affects only light‑DOM headings.\n- Shadow‑dom headings remain unaffected unless styled within the shadow tree.\n\n## Web Components vs Lightning Web Components (LWC)\n| Feature | Vanilla Web Component | LWC |\n|---------|-----------------------|-----|\n| Shadow creation | `attachShadow` in constructor | Implicit, handled by framework |\n| Access to shadow root | `.shadowRoot` | `.template` property used instead |\n| Browser support | Depends on native Shadow DOM | Uses synthetic polyfill for older browsers |\n\n> **NOTE**: Some browsers (e.g., Edge) lack full native Shadow DOM support; LWCs use a polyfill until the native API is universally available.\n\n## Debugging Shadow Boundaries\n- In Chrome DevTools, enable *Show Shadow DOM* to visualize boundaries.\n- Inspect elements to confirm `shadowRoot` presence.\n\n> **IMPORTANT**: Without enabling this view, shadow boundaries are invisible in the Elements panel.\n\n## Takeaways\n- Every LWC automatically gets a shadow tree, ensuring style and event encapsulation.\n- Open shadows allow external scripts to query internal elements; closed shadows keep them private.\n- Understanding these mechanics is essential for building robust, reusable web components.",
+  "transcription": "## Introduction & Goals\n\nHello, my name is Alba Rivas. I am a developer Evangelist at Salesforce, and these are my contact details in case you want to contact me later.\n\nToday we’re going to see what Shadow DOM is. I’m going to explain how to attach a Shadow DOM tree using vanilla JavaScript, and finally we’ll look at the differences between using a Shadow DOM in vanilla Web Components and Lightning Web Components.\n\n## What Is Shadow DOM?\n\nSo what is Shadow DOM? Well, Shadow DOM is a web API that allows you to attach a hidden DOM to a DOM element of your choice.\n\nLet’s say we have this DOM here and we want to attach a shadow tree to the div contents and to the span contents. You can do that by using the Shadow DOM API.\n\n## Encapsulation Explained\n\nIf you create a Shadow DOM then a shadow boundary is going to be created, enclosing the contents of each shadow tree.\n\nThat provides encapsulation: CSS styles applied to the document do not leak into the shadow boundary, and events fired from inner elements don’t escape unless configured.\n\n## Attaching a Shadow Tree (Vanilla)\n\nFirst let’s see how to attach a Shadow DOM tree using vanilla JavaScript. This is very simple.\n\nYou have to create or retrieve an HTML element you want to attach the shadow tree to, then use `attachShadow` with either open or closed mode.\n\nIf it’s open we can query inner elements from outside; if not, we can’t.\n\n## Manipulating Shadow Content\n\nOnce you have the shadow tree, you can start adding elements. For example, here we add an `h1` using `innerHTML`.\n\nBecause it’s open, you can query inside via the `shadowRoot` property, like `host.shadowRoot.querySelector(...)`.\n\n## Live Demo – Light vs Shadow\n\nFor this demo I created an HTML page with an `h1` in the light DOM, then a script that creates a div, attaches a shadow to it, adds another `h1`, and appends the div to the body.\n\nIn Chrome inspector you’ll see the shadow root marked clearly.\n\n## CSS Isolation Test\n\nUncomment this CSS style property and save. We try to style all `h1`s that belong to the document. The first one gets styled because it’s in the main document, but the second one is inside the Shadow DOM tree, so it remains unstyled.\n\nThat demonstrates encapsulation.\n\n## Querying Elements – Light vs Shadow\n\nWe run `document.querySelectorAll('h1')` to get all h1s in the document. After refreshing, only one is returned – the light‑DOM one.\n\nBecause we used an open shadow, there’s a trick: use `host.shadowRoot.querySelectorAll('h1')` to get the inner ones.\n\n## Vanilla vs Lightning Web Components\n\nIn vanilla Web Components you attach the shadow in the constructor with `attachShadow`, then later query via `shadowRoot`.\n\nIn Lightning Web Components, extending `LightningElement` automatically attaches a Shadow DOM tree for you. Each LWC has encapsulation by default.\n\nThe main difference: instead of using `.shadowRoot`, LWCs use the `.template` property.\n\n## Browser Support & Polyfills\n\nSome browsers, like Edge, don’t yet support native Shadow DOM. On the Salesforce platform, LWCs use a synthetic polyfill instead of the native one.\n\nThe goal is for this polyfill to be removed once all browsers support it natively.\n\n## Debugging Shadow Boundaries\n\nIn Chrome developer tools you can activate the option to show Shadow DOM boundaries. This makes the boundary visible, which doesn’t appear by default.\n\n## Wrap‑Up & Takeaways\n\nWhat have we seen today? Each Lightning Web Component has a Shadow DOM tree attached by default, providing encapsulation.\n\nYour CSS styles won’t leak into LWCs, and your events won’t escape the shadow boundary by default.\n\nThank you so much and I hope that you enjoyed the video. Thanks for watching! If you learned something, be sure to like this video. If you want more content like this, click subscribe and hit the bell to get notifications."
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "videoId": "Y54pMkQk2uM",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This guide explains how to run on‑premises large language models (LLMs) using two main tools—Ollama for rapid experimentation and vLLM for production‑grade serving—along with Light LLM as a routing layer. It covers when each tool fits in the development lifecycle, their performance trade‑offs, GPU resource utilization, and how to scale from prototype to enterprise with 45 Drives hardware, Proxmox, Ceph, and high‑availability strategies.",
+  "chapters": [
+    {
+      "title": "Introduction & Context",
+      "description": "Sets the stage for on‑prem LLM deployment and outlines the two main tools discussed.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-context"
+    },
+    {
+      "title": "45 Drives Product Landscape",
+      "description": "Overview of 45 Drives’ hardware, storage, virtualization, and AI‑optimized servers.",
+      "startTime": 60.5,
+      "endTime": 124.0,
+      "slug": "45-drives-product-landscape"
+    },
+    {
+      "title": "Defining the Problem Space",
+      "description": "Clarifies what it means to host an LLM locally and why on‑prem matters.",
+      "startTime": 124.0,
+      "endTime": 174.5,
+      "slug": "defining-the-problem-space"
+    },
+    {
+      "title": "Introducing Ollama",
+      "description": "Explains Ollama’s purpose, quick model pulls, and integration with Open Web UI.",
+      "startTime": 174.5,
+      "endTime": 262.0,
+      "slug": "introducing-ollama"
+    },
+    {
+      "title": "Ollama in Practice",
+      "description": "Shows how Ollama pulls models, hot‑swaps them, and supports quick chat interfaces.",
+      "startTime": 262.0,
+      "endTime": 333.5,
+      "slug": "ollama-in-practice"
+    },
+    {
+      "title": "Limitations of Ollama",
+      "description": "Highlights performance drawbacks when moving from dev to production.",
+      "startTime": 333.5,
+      "endTime": 378.0,
+      "slug": "limitations-of-ollama"
+    },
+    {
+      "title": "Introducing vLLM",
+      "description": "Describes vLLM’s focus on serving, single‑model instances, and concurrency.",
+      "startTime": 378.0,
+      "endTime": 455.5,
+      "slug": "introducing-vllm"
+    },
+    {
+      "title": "vLLM Performance Features",
+      "description": "Details GPU optimizations such as FP8, fused kernels, CUDA graphs, and tensor parallelism.",
+      "startTime": 455.5,
+      "endTime": 511.48,
+      "slug": "vllm-performance-features"
+    }
+  ],
+  "summary": "## Key Concepts\n> **Ollama** – a lightweight wrapper that pulls LLMs, hot‑swaps models, and integrates with Open Web UI for quick prototyping.\n> \n> **vLLM** – a serving engine optimized for concurrency, CUDA graphs, tensor parallelism, and full GPU utilization; hosts one model per instance.\n> \n> **Light LLM** – a front‑end proxy that routes requests to vLLM instances, enabling rate limiting, key management, load balancing, and high availability.\n\n### When to Use Each Tool\n- **Development / Proof of Concept**: Ollama + Open Web UI for instant chat interfaces.\n- **Production Serving**: vLLM with Light LLM to expose stable APIs, manage multiple models, and scale.\n\n### Performance Highlights\n- Ollama offers rapid iteration but batches one request at a time; limited concurrency.\n- vLLM can handle many concurrent users, supports FP8, fused kernels, and CUDA graphs for peak throughput.\n\n> [!TIP] Use Proxmox to virtualize GPU servers and Ceph for shared storage when scaling beyond a single host.\n\n### Scaling Strategy\n1. Prototype on a single VM with Ollama.\n2. Deploy vLLM in containers or VMs, each hosting one model.\n3. Place Light LLM in front to route traffic, enforce quotas, and provide HA.\n4. Add more GPU nodes (e.g., 45 Drives VM8) as demand grows; connect via Ceph for shared data and Proxmox for clustering.\n\n> [!NOTE] Avoid “prototype‑to‑production” jumps without a defined routing layer—this leads to performance bottlenecks.\n\n### Takeaways\n- Ollama is ideal for quick model trials.\n- vLLM excels in high‑throughput production environments.\n- Light LLM adds essential operational controls and scaling features.\n- Combine with 45 Drives hardware, Proxmox, and Ceph to build a resilient on‑prem AI stack.",
+  "transcription": "## Introduction & Context\n\nHello everybody. Welcome back to another tech tip here at 45 Drives. And today we're going to talk about AI—no, but specifically what we're going to talk about is what options you have if you want to run local LLMs. In particular, we're going to go talk about two different options and when it's right to use one or the other. There's a lot of ways to skin this cat right now, but we wanted to focus on these two. So, let's get into it.\n\n## 45 Drives Product Landscape\n\nOkay, so here at 45 Drives we have a multitude of different products—our storage products, our virtualization products, and we have some line of servers in developing new servers that are optimized for use in AI development, running AI, and everything like that. But what does that mean? Running AI, developing AI, it's a broad term. There's a lot of pieces to it. And I'm not going to begin to explain it all in this video. It's all well, complicated.\n\n## Defining the Problem Space\n\nSo, what I want to talk about today is kind of the first part, hosting the brain, the LLMs. You want to run a local LLM and converse with it if you will. Or you want to use it and you want to connect it to other tools you've made. You don't necessarily want to use something up in the cloud. You want it on premises, you want to use it yourself.\n\n## Introducing Ollama\n\nThere are two in particular I want to talk about right now: Ollama and vLLM. But generally I wanted to stay high‑level... Let's talk about what each of them kind of does first. So, before I dive into exactly what Ollama does, what vLLM does, generally they kind of do the same thing, but the devil's in the details... The way to think about it is a llama's great for finding the right model versus vllm is great for serving the right model.\n\n## Ollama in Practice\n\nA llama is great for getting something working very quickly. It's just a single command to pull a different model down. You can link that up with another tool called Open Web UI and get a chat box into it right away. It does all the hard part for you—pulls models, works on a wide range of hardware, hot‑swaps models automatically.\n\n## Limitations of Ollama\n\nBut there is some performance drawbacks to it that a lot of people... when it works for them in dev mode and then they try to move it out to other people and get the full use of their GPU.\n\n## Introducing vLLM\n\nWhere a llama can kind of be like an all‑in‑one tool if you will. It makes it really easy... A single vllm instance hosts one model at a time... You get the full use of the enterprise ready cards, it's better at concurrency.\n\n## vLLM Performance Features\n\nYou can get better features of it like the floating point eight, you can get fused kernels, you get CUDA graphs, you get tensor parallelism. It gives a lot more out of the hardware."
+}

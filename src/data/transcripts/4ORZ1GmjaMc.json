@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 3,
+  "videoId": "4ORZ1GmjaMc",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This React tutorial explains how component state differs from props, illustrating the concepts with a hands‑on example in class components. Viewers learn to create and initialize state, render it, bind event handlers, and update UI using setState. The video covers key React patterns, best practices for managing internal data, and contrasts hooks versus traditional class syntax, providing a solid foundation for building dynamic interfaces.",
+  "chapters": [
+    {
+      "title": "Introduction to Props vs State",
+      "description": "Revisits props and introduces state as the second way to influence rendering.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-to-props-vs-state"
+    },
+    {
+      "title": "Comparing Props and State",
+      "description": "Explains differences between immutable props and mutable internal state.",
+      "startTime": 60.5,
+      "endTime": 121.0,
+      "slug": "comparing-props-and-state"
+    },
+    {
+      "title": "Setting Up a Class Component Example",
+      "description": "Creates a Message component that will later use state.",
+      "startTime": 121.0,
+      "endTime": 180.5,
+      "slug": "setting-up-a-class-component-example"
+    },
+    {
+      "title": "Introducing Component State",
+      "description": "Adds state to the class component and binds it in render.",
+      "startTime": 180.5,
+      "endTime": 252.0,
+      "slug": "introducing-component-state"
+    },
+    {
+      "title": "Handling Click Events and setState",
+      "description": "Adds onClick handler to update state via setState.",
+      "startTime": 252.0,
+      "endTime": 330.5,
+      "slug": "handling-click-events-and-setstate"
+    },
+    {
+      "title": "Wrap‑Up and Next Steps",
+      "description": "Summarizes key takeaways and previews future content.",
+      "startTime": 330.5,
+      "endTime": 638.1,
+      "slug": "wrapup-and-next-steps"
+    }
+  ],
+  "summary": "## Key Concepts\n- **Props vs State**: Props are immutable, passed from parent to child; state is mutable, owned by the component.\n- **Accessing Data**:\n  - Functional components: `props` parameter, `useState` hook.\n  - Class components: `this.props`, `this.state`.\n- **Initializing State in Classes**:\n  ```js\n  constructor(props) {\n    super(props);\n    this.state = { message: 'Welcome visitor' };\n  }\n  ```\n- **Rendering State**: Use `{this.state.message}` inside JSX.\n- **Event Handling**:\n  - Add `onClick={this.changeMessage}` to a button.\n  - Define handler:\n    ```js\n    changeMessage = () => {\n      this.setState({ message: 'Thank you for subscribing' });\n    };\n    ```\n- **setState**: Asynchronous update of state object; triggers re‑render.\n> [!NOTE]\n> In class components, `this.state` is a plain JavaScript object. Mutating it directly (e.g., `this.state.message = '…'`) will not trigger a render.\n> \n> [!TIP]\n> Always use `setState` to modify state; consider functional updates if new state depends on previous state.\n> \n> [!IMPORTANT]\n> The component must return a single root element. Wrap JSX in parentheses and an enclosing `<div>` or fragment (`<>…</>`).",
+  "transcription": "## Introduction to Props vs State\n\nIn this video let's learn about component state in React as we have seen so far every React component returns JSX which describes the user interface and in the last video we saw that it is possible to influence what is rendered on the screen using props. As it turns out there is a second way to influence what is rendered on the screen and that is the state of the component.\n\nLet’s quickly review what we've learned about props and make a comparison by learning about state. After that, let’s dive into an example to get a better understanding of how state works in React components.\n\n## Comparing Props and State\n\nFirst the comparison: props get passed to the component whereas state is managed within the component. The analogy for this would be function parameters against variables declared within the function body. Because a parent usually passes down the props to the child component, props are immutable; the parent owns them and cannot be changed by the children. State on the other hand is managed within the component and hence the component has full control to change it.\n\nIn functional components props can be accessed using the props parameter and in class components via this.props. State can be accessed using the useState hook in functional components and this.state in class components.\n\n## Setting Up a Class Component Example\n\nWith this understanding let’s take a look at an example on how state can be used in class components. I’m going to go back to Ria's code and create a new file called message.js within the components folder. I’ll copy‑paste the code from Welcome, change the class name to Message, export it as default, and return the text ‘Welcome visitor’.\n\nI’ll include the component in App.js and import Message. When you view the browser you should see the text ‘Welcome visitor’. Now we need a subscribe button below that text which, when clicked, changes the displayed text from ‘Welcome visitor’ to ‘Thank you for subscribing’.\n\n## Introducing Component State\n\nTo achieve this we need to use component state. First, create a state object and initialize it inside the constructor: call super(), then set this.state = {}. We’ll add a property called message with value ‘Welcome visitor’. In render, instead of this.props.message we now use this.state.message within curly braces.\n\nAfter adding the button element, wrap the JSX in parentheses and an enclosing div because React requires a single root element.\n\n## Handling Click Events and setState\n\nAdd the onClick attribute to the button, camel‑casing it as onClick, and assign an arrow function that calls this.changeMessage.\n\nDefine changeMessage after the constructor: inside it call this.setState({ message: 'Thank you for subscribing' }). Save the file; clicking the subscribe button should now update the text.\n\nThis demonstrates that state is a private object maintained inside a component, can influence rendering, and can be changed within the component using setState.\n\n## Wrap‑Up and Next Steps\n\nThis example demonstrates what state is in React: an object privately maintained inside a component, influencing what is rendered in the browser, and changeable within the component. Now I hope you have a slightly better understanding of props, state, and how they're used in React. We also had a quick look at setState, which sets state in a class component. Though it looks straightforward there’s more to setState than we’ve seen; we’ll explore that in the next video.\n\nThank you guys for watching—don’t forget to subscribe and enable notifications. See you in the next one."
+}

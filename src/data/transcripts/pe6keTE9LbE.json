@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 3,
+  "videoId": "pe6keTE9LbE",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial explains how to fetch JSON data asynchronously in a web page using jQuery’s $.getJSON method without reloading the browser. It walks through creating a simple JSON file, structuring nested objects, writing a click‑event handler that requests the file, iterating over returned keys, and dynamically populating an unordered list with names. The video also covers running the example on a local server, updating data in the JSON file to see live changes, and hints at generating JSON from databases like MySQL or Oracle.",
+  "chapters": [
+    {
+      "title": "Introduction and Goal",
+      "description": "The presenter explains the purpose of fetching JSON data without refreshing the page using jQuery’s getJSON method.",
+      "startTime": 0.0,
+      "endTime": 12.5,
+      "slug": "introduction-and-goal"
+    },
+    {
+      "title": "Setting Up HTML and JSON File",
+      "description": "Creating an empty unordered list, a button, and writing a JSON file with two person objects.",
+      "startTime": 12.5,
+      "endTime": 41.0,
+      "slug": "setting-up-html-and-json-file"
+    },
+    {
+      "title": "Defining JSON Objects",
+      "description": "Describing how each top‑level key maps to an object containing name, age, and company fields.",
+      "startTime": 41.0,
+      "endTime": 71.5,
+      "slug": "defining-json-objects"
+    },
+    {
+      "title": "Reviewing JSON Structure",
+      "description": "Reiterating that P1 and P2 are keys with nested objects containing name, age, and company.",
+      "startTime": 71.5,
+      "endTime": 102.0,
+      "slug": "reviewing-json-structure"
+    },
+    {
+      "title": "Writing jQuery Click Handler",
+      "description": "Attaching a click event to the button that triggers an Ajax request.",
+      "startTime": 102.0,
+      "endTime": 129.5,
+      "slug": "writing-jquery-click-handler"
+    },
+    {
+      "title": "Using $.getJSON",
+      "description": "Explaining the parameters and callback that receives the parsed object.",
+      "startTime": 129.5,
+      "endTime": 160.0,
+      "slug": "using-getjson"
+    },
+    {
+      "title": "Iterating Over Returned Object",
+      "description": "Using $.each to loop through top‑level keys and extract values.",
+      "startTime": 160.0,
+      "endTime": 194.5,
+      "slug": "iterating-over-returned-object"
+    },
+    {
+      "title": "Appending Names to List",
+      "description": "Selecting the unordered list and appending each name as a list item.",
+      "startTime": 194.5,
+      "endTime": 228.0,
+      "slug": "appending-names-to-list"
+    },
+    {
+      "title": "Running on a Server",
+      "description": "Noting that local file access requires a server and showing how to serve files.",
+      "startTime": 228.0,
+      "endTime": 250.5,
+      "slug": "running-on-a-server"
+    },
+    {
+      "title": "Demonstrating Live Updates",
+      "description": "Adding another person to JSON, refreshing, and seeing new data appear after clicking the button.",
+      "startTime": 250.5,
+      "endTime": 290.0,
+      "slug": "demonstrating-live-updates"
+    },
+    {
+      "title": "Extending with Databases",
+      "description": "Mentioning that JSON can be generated from MySQL or Oracle and fetched similarly.",
+      "startTime": 290.0,
+      "endTime": 332.5,
+      "slug": "extending-with-databases"
+    },
+    {
+      "title": "Future Content Preview",
+      "description": "Teasing upcoming videos that will cover fetching JSON arrays and automatic data retrieval.",
+      "startTime": 332.5,
+      "endTime": 360.0,
+      "slug": "future-content-preview"
+    },
+    {
+      "title": "Call to Action",
+      "description": "Encouraging viewers to subscribe, share, and like the video.",
+      "startTime": 360.0,
+      "endTime": 552.12,
+      "slug": "call-to-action"
+    }
+  ],
+  "summary": "## Key Concepts\n> **JSON** – Lightweight data interchange format used for transmitting structured data.\n> **jQuery $.getJSON** – Convenience method that performs an Ajax GET request and parses JSON automatically.\n> **Callback Function** – Receives the parsed JSON object, enabling manipulation in JavaScript.\n> **$.each** – Iterates over objects or arrays; here used to traverse top‑level keys (P1, P2) and extract nested properties.\n> **DOM Manipulation** – `$('ul').append('<li>' + value.name + '</li>')` adds list items dynamically.\n\n### JSON Structure\n- Two top‑level keys: **P1**, **P2**.\n- Each key maps to an object with fields: `name`, `age`, `company`.\n\n### jQuery Flow\n1. Attach click handler to button.\n2. Call `$.getJSON('data.json', function(obj){ ... })`.\n3. Inside callback, use `$.each(obj, function(key, value){ ... })`.\n4. Append each person's name to the `<ul>`.\n\n### Running Locally\n- Files must be served via a web server (e.g., XAMPP, WAMP) because browsers block Ajax requests to local files for security reasons.\n\n> [!TIP] When updating `data.json`, refresh the page and click the button again; changes appear instantly without editing HTML or JS.\n\n### Extending Data\n- Add more person objects (e.g., P3) in JSON, then repeat the click action to see new entries.\n\n> [!NOTE] The example demonstrates static JSON but can be replaced with server‑generated JSON from databases like MySQL or Oracle for dynamic content.",
+  "transcription": "## Introduction and Goal\n\nToday let's see how to fetch JSON data\nusing jQuery without refreshing the web browser.\nBasically using the short end of Ajax method present inside the jQuery\nthat is get JSON method of jQuery.\n\n## Setting Up HTML and JSON File\n\nInside our HTML, we have an unordered\nlist without any list items and a\nbutton.\nWell, this editor doesn't allow me to write a JSON\nfile. So, I'll directly go to the folder\nand create a file.\nI got some weird extension here.\nOkay, that's okay. I'll name it data.json with an extension of json.\nI'll open the file in the editor.\nNow it has some junk data which I'll delete.\nI'll remove this and save it.\nCheck HTML file. We have our custom\nJS file and this is the JSON data starts\nwith a curly brace inside that I'll take a key I'll name it P1 it means person one.\n\n## Defining JSON Objects\n\ndetail inside this curly brace I'll have\nits value now the second object P2 actually P1 and P2 are keys.\nWhatever I write inside this curly brace are its individual values.\nSo inside this I'll take some key and values.\nAgain basically string data name is key colon Satish is its value.\nAge is key. Actually my age is 25. 25 is its value.\nCompany is key. Let me give it value as technoative.\nSimilarly, I'll write the information of person two.\nI'll copy and paste this and modify the actual data.\n\n## Reviewing JSON Structure\n\nSo these are the two objects present\ninside our JSON file.\nP1 and P2 are keys and whatever present inside these curly braces are its values.\nSo we have two objects P1 and P2 are\nkeys colon inside the curly brace we have its value with name age and company detail of the person online person.\n\n## Writing jQuery Click Handler\n\nSo let's see how we could fetch names of all the\npersons name of all the persons available inside our JSON data.\nThis is where I'll write my jQuery inside my have a button here for the click event I'll write the jQuery script.\nOnce the button has been clicked, call an anonymous function.\n\n## Using $.getJSON\n\nNow with this static method of jQuery that is\n$().getJSON which takes the first parameter as the URL of the JSON file.\nThe next parameter is the callback function.\nSo once we specify data.json, once this file has been passed that is this data will be returned back to the call back function and we could catch that data here with any variable name. It's an object basically. I'll call it OBJ.\n\n## Iterating Over Returned Object\n\nSince we have more than one object here with keys as P1 and P2, I will need to loop through the elements, loop through the objects.\nI'll take each first parameters. First parameter is the object which has been returned back.\nNext, an anonymous function. It's basically a call back function which will return key and value.\nTo keep these variable names meaningful, I'll just call it key and values.\n\n## Appending Names to List\n\nI'll select the ul the unordered list present in our index html and then append the list items.\nRemember plus is concatenation operator in jQuery.\nHere we are not interested in the keys but we are interested in the values.\nSo this is value. So I'll write value dot let me fetch the all names.\nI'll write value dot name.\n\n## Running on a Server\n\nSo these files are present on the hard disk that\nC/vamp/www/json.\nIf you open it directly things doesn't work to make it work switch on your vamp or put these files into a server and then open it.\n\n## Demonstrating Live Updates\n\nNow you need not touch any other file\nthan this JSON file.\nYou could modify, update or delete the data and it would be reflected on the web page without any need for modification to the HTML file and not even to the jQuery file.\nSo I'll add another person detail. Open the browser. Refresh it.\nNow click on the user.\n\n## Extending with Databases\n\nSo I could generate this JSON file from a database like MySQL or Oracle SQL engine.\nIt could generate this JSON data through these databases and it would be fetched by the jQuery script and displayed on the web page without the need for modification to any of the files.\n\n## Future Content Preview\n\nIn the next video we will show how to fetch the data JSON array from the JSON file and also we would show some functions which would fetch the data automatically without the user need to click the button.\n\n## Call to Action\n\nPlease keep subscribed to technotip.com and to our YouTube channel.\nAlso spread this video, share this videos on Facebook,\nGoogle+, LinkedIn, Twitter, etc.\nAnd please like it on YouTube."
+}

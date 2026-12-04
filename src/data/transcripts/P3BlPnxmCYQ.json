@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 3,
+  "videoId": "P3BlPnxmCYQ",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial demonstrates how to install and run Claude Code locally for free using the Moonshot Kimiko 2.6 model via OpenRouter, while avoiding costly cloud APIs. It walks through installing Cloud Code, configuring environment variables, obtaining an OpenRouter API key, setting up VS Code with the Claude extension, and testing the AI in a simple calculator example—showing practical steps for developers who want free, open‑source LLM integration.",
+  "chapters": [
+    {
+      "title": "Introduction & Motivation",
+      "description": "Explains why free open-source models are preferable to costly cloud APIs and introduces the main tools used.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-motivation"
+    },
+    {
+      "title": "Choosing the Model and Key Setup",
+      "description": "Details the selection of Kimiko 2.6 and how to obtain an OpenRouter API key.",
+      "startTime": 60.5,
+      "endTime": 150.0,
+      "slug": "choosing-the-model-and-key-setup"
+    },
+    {
+      "title": "Installing Cloud Code & Configuring PATH",
+      "description": "Walks through installing Cloud Code via PowerShell and adding its location to Windows environment variables.",
+      "startTime": 150.0,
+      "endTime": 240.0,
+      "slug": "installing-cloud-code-configuring-path"
+    },
+    {
+      "title": "Obtaining an OpenRouter API Key",
+      "description": "Shows how to generate a free API key on OpenRouter and cautions about security.",
+      "startTime": 240.0,
+      "endTime": 330.0,
+      "slug": "obtaining-an-openrouter-api-key"
+    },
+    {
+      "title": "Setting Up VS Code & Claude Extension",
+      "description": "Installs VS Code, Git Bash, Node.js, and the official Claude extension.",
+      "startTime": 330.0,
+      "endTime": 420.0,
+      "slug": "setting-up-vs-code-claude-extension"
+    },
+    {
+      "title": "Configuring Cloud Code with Claude",
+      "description": "Runs the single command to link Cloud Code with the chosen model and API key.",
+      "startTime": 420.0,
+      "endTime": 480.0,
+      "slug": "configuring-cloud-code-with-claude"
+    },
+    {
+      "title": "Testing and Switching Models",
+      "description": "Demonstrates initial response times, shows how to switch models like Gemma 4.31B.",
+      "startTime": 480.0,
+      "endTime": 521.44,
+      "slug": "testing-and-switching-models"
+    }
+  ],
+  "summary": "## Key Concepts\n> **OpenRouter** – Platform offering 300+ models, both paid and free. Use it to obtain an API key for Claude.\n\n> **Cloud Code** – CLI tool for interacting with Anthropic’s Claude models. Install via a single PowerShell command.\n\n> **Moonshot Kimiko 2.6** – Open‑source model that outperforms Cloud Opus on coding benchmarks; used here as the free LLM.\n\n> **Environment Variable Setup** – Add the Cloud Code binary path to Windows `PATH` so it can be called from any terminal.\n\n> **VS Code Extension** – Install the official Claude extension (Anthropic) for in‑editor prompts and responses.\n\n> **Testing Workflow** – Run a basic prompt (`Hello, I'm Claude…`) and then request code generation (e.g., a calculator). Observe response times: ~47 s on first run, ~7 s thereafter.\n\n> **Model Switching** – To use another model (e.g., Gemma 4.31B), copy its name from OpenRouter, replace the `--model` flag in the CLI command, and re‑run with the same API key.\n\n> **Security Note** – Keep your API key secret; never share it publicly.\n\n## Practical Steps\n- Install Cloud Code via PowerShell.\n- Locate `cloud.exe`, copy its path, and append to Windows `PATH`.\n- Sign up on OpenRouter, generate an API key, and copy it.\n- Download VS Code, Git Bash, Node.js.\n- Install the Claude extension in VS Code.\n- Run the single CLI command with your API key and chosen model.\n- Test prompts and code generation; verify output.\n\n> **TIP** – The first request incurs a longer warm‑up delay; subsequent requests are faster.",
+  "transcription": "## Introduction & Motivation\n\nCloud AI models are very expensive. If you have clicked on this video, it’s not clickbait; I’ll show a live example of setting Cloud Code up for free using an open‑source model. This won’t be local; we’ll use a free API from OpenRouter. The main reason to choose an open-source model is that cloud APIs are pricey—students or budget developers can try LLMs without spending money.\n\n## Choosing the Model and Key Setup\n\nThe model we’re using is Kimiko 2.6, one of the best open‑source models that outperforms Cloud Opus on coding benchmarks. For the API key we use OpenRouter—a site with over 300 models, paid and free. Before getting the key, let’s install Cloud Code.\n\n## Installing Cloud Code & Configuring PATH\n\nOpen PowerShell on Windows, paste the install link, and run it; it takes a couple of minutes. After installation locate `cloud.exe` in `C:\\Users\\admin\\.local\\bin`. Copy that path, open System Environment Variables, edit the `Path` variable, paste the copied location, and save. Verify with `cloud --version`, which should show 2.1.170.\n\n## Obtaining an OpenRouter API Key\n\nGo to the OpenRouter website, click “Get API key”. Create a new key, name it, and copy the key immediately; you can’t retrieve it again. Store it securely—never share it. I’ll delete mine after this video.\n\n## Setting Up VS Code & Claude Extension\n\nDownload VS Code from the official site. Install Git Bash for Windows and Node.js—useful later. Open VS Code, create a new folder, trust the authors when prompted. In Extensions search for ‘Claude’ (Anthropic) and install it; it should download in a few seconds.\n\n## Configuring Cloud Code with Claude\n\nOpen the terminal in VS Code, run the one‑line command that sets up Claude. Paste your OpenRouter key where prompted (the prompt says “Anthropic key”). Confirm using the yes option when asked to use the key for free. The model Moonshot Kimiko 2.6 is now available.\n\n## Testing and Switching Models\n\nTest the setup by asking “Hello, I’m Claude…” The first reply takes about 47 seconds; subsequent replies are around 7 seconds. To use another model, copy its name from OpenRouter (e.g., Gemma 4.31B), replace the `--model` flag in the CLI command, and re‑run with your API key. Verify by asking for code—for example, build me a calculator—and check that it generates functional code."
+}

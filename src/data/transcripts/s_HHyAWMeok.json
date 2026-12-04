@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 3,
+  "videoId": "s_HHyAWMeok",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "NestJS Tutorial #10 explores how to persist user data in a database using TypeORM, DTO validation, and Nest’s dependency injection. The video walks through setting up a POST route, crafting a CreateUserDto with class‑validator decorators, enabling ValidationPipe for request payload checks, injecting the User repository into the service, and calling create/save methods to store records. It also covers handling repository imports, error resolution, and basic uniqueness considerations—an essential guide for building robust NestJS CRUD operations.",
+  "chapters": [
+    {
+      "title": "Introduction & Overview",
+      "description": "Sets the stage for saving users to a database in NestJS.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-overview"
+    },
+    {
+      "title": "Defining the POST Route",
+      "description": "Creates a POST endpoint for user creation.",
+      "startTime": 60.5,
+      "endTime": 120.0,
+      "slug": "defining-the-post-route"
+    },
+    {
+      "title": "Creating the CreateUserDto",
+      "description": "Builds a DTO that represents the request payload.",
+      "startTime": 120.0,
+      "endTime": 180.0,
+      "slug": "creating-the-createuserdto"
+    },
+    {
+      "title": "Adding Validation Decorators",
+      "description": "Applies class-validator rules to each field.",
+      "startTime": 180.0,
+      "endTime": 240.0,
+      "slug": "adding-validation-decorators"
+    },
+    {
+      "title": "Enabling ValidationPipe",
+      "description": "Shows how to trigger validation on incoming requests.",
+      "startTime": 240.0,
+      "endTime": 300.0,
+      "slug": "enabling-validationpipe"
+    },
+    {
+      "title": "Injecting the User Repository",
+      "description": "Demonstrates repository injection in the service.",
+      "startTime": 300.0,
+      "endTime": 360.0,
+      "slug": "injecting-the-user-repository"
+    },
+    {
+      "title": "Resolving Import Errors",
+      "description": "Fixes duplicate identifier issues by importing correctly.",
+      "startTime": 360.0,
+      "endTime": 420.0,
+      "slug": "resolving-import-errors"
+    },
+    {
+      "title": "Creating and Saving the Entity",
+      "description": "Shows how to create an entity instance and persist it.",
+      "startTime": 420.0,
+      "endTime": 480.0,
+      "slug": "creating-and-saving-the-entity"
+    },
+    {
+      "title": "Returning the User from Controller",
+      "description": "Handles response back to client after saving.",
+      "startTime": 480.0,
+      "endTime": 540.0,
+      "slug": "returning-the-user-from-controller"
+    },
+    {
+      "title": "Handling Uniqueness & Business Logic",
+      "description": "Notes on adding uniqueness checks and custom logic.",
+      "startTime": 540.0,
+      "endTime": 600.0,
+      "slug": "handling-uniqueness-business-logic"
+    },
+    {
+      "title": "Recap of Repository Methods",
+      "description": "Summarizes key repository methods used.",
+      "startTime": 600.0,
+      "endTime": 660.0,
+      "slug": "recap-of-repository-methods"
+    },
+    {
+      "title": "Closing Remarks & Next Steps",
+      "description": "Wraps up the tutorial and encourages further learning.",
+      "startTime": 660.0,
+      "endTime": 720.0,
+      "slug": "closing-remarks-next-steps"
+    },
+    {
+      "title": "Final Outro",
+      "description": "Ends the video with final thanks.",
+      "startTime": 720.0,
+      "endTime": 888.36,
+      "slug": "final-outro"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!NOTE]\n> The video demonstrates a full flow from controller to database.\n\n### 1. **DTO Creation**\n- `CreateUserDto` defines payload shape: `username`, `password`, `email`. \n- Uses **class‑validator** decorators:\n  - `@IsNotEmpty()`\n  - `@MinLength(3)` for username\n  - `@MinLength(10)` for password\n  - `@IsEmail()` for email\n\n### 2. **Request Handling**\n- POST endpoint `/api/users/create` defined with `@Post('create')`. \n- Payload accessed via `@Body() createUserDto: CreateUserDto`. \n- Global validation enforced using `@UsePipes(new ValidationPipe())`.\n\n### 3. **Repository Injection**\n- In `UsersService`, inject the TypeORM repository:\n  ```ts\n  @InjectRepository(UserEntity)\n  private readonly userRepository: Repository<UserEntity>\n  ```\n- Ensure `UserEntity` is imported from `typeorm` and added to module imports via `TypeOrmModule.forFeature([UserEntity])`.\n\n### 4. **Persisting Data**\n- Service method `createUser(createUserDto)`:\n  1. Call `this.userRepository.create(createUserDto)` to build an entity instance.\n  2. Persist with `await this.userRepository.save(entity)`. \n- No need for `async` on controller if service handles async logic.\n\n### 5. **Error Handling & Validation**\n- ValidationPipe returns 400 with detailed messages when DTO rules fail.\n- Repository injection errors resolved by importing the entity into the module’s imports array.\n- Note: The example lacks unique constraints; real apps should check for existing usernames/emails before saving.\n\n### 6. **Controller–Service Interaction**\n- Controller calls `this.usersService.createUser(createUserDto)` and returns the resulting user entity.\n\n> [!TIP]\n> Add unique indexes in your database or perform manual checks to prevent duplicate users.\n\n### 7. **Conclusion**\n- The tutorial showcases a clean separation: controller handles HTTP, DTO validates input, service performs business logic and persistence via TypeORM repository.\n- This pattern scales well for larger NestJS applications.",
+  "transcription": "## Introduction & Overview\n\nAll right guys, so we’re back with another video. In this video I’m going to show you how we can actually save users to a database—really any type of data to a database. We’re going to be applying a lot of knowledge that we’ve learned from previous videos and putting it into practice here. It might seem verbose, but I want to demonstrate how everything comes together.\n\n## Defining the POST Route\n\nThe first thing we’ll do is set up a POST request because when it comes to creating records in the database or saving data, that should always be done using a POST request. We import the `@Post` decorator from `@nestjs/common` and label this route as `create`. So when we visit `/api/users/create`, we’re inside the users controller, which is part of the users module.\n\n## Creating the CreateUserDto\n\nWe’ll create a method called `createUser` and a new folder called `dto` inside the users module. Inside it, we’ll define a class `CreateUserDto`. This DTO is a schema for how our request payload will look: username, password, and email address. We’re following the entity we created earlier that had four fields; this DTO only includes the three we need to send.\n\n## Adding Validation Decorators\n\nWe use `class-validator` decorators: for username, `@IsNotEmpty()` and `@MinLength(3)`; for password, `@IsNotEmpty()` and `@MinLength(10)`; for email, `@IsNotEmpty()` and `@IsEmail()`. These ensure the payload meets our requirements before processing.\n\n## Enabling ValidationPipe\n\nIn Postman we switch to POST, set body to form-urlencoded. To invoke validation, we use `@UsePipes(new ValidationPipe())` on the controller method. This pipe will automatically validate the DTO and return 400 errors with messages if any rule fails.\n\n## Injecting the User Repository\n\nIn the users service we add a constructor that injects the repository: `@InjectRepository(UserEntity) private readonly userRepository: Repository<UserEntity>`. The repository comes from TypeORM and lets us interact with the database.\n\n## Resolving Import Errors\n\nWe renamed the import to `UserEntity` to avoid a duplicate identifier error. In the users module, we add `TypeOrmModule.forFeature([UserEntity])` to imports so Nest can resolve the repository dependency.\n\n## Creating and Saving the Entity\n\nThe service method `createUser(createUserDto)` calls `this.userRepository.create(createUserDto)` to build a new entity. Then we call `await this.userRepository.save(entity)`. The `create` method doesn’t save; it just creates the object. The `save` method actually persists it.\n\n## Returning the User from Controller\n\nThe controller calls `this.usersService.createUser(createUserDto)` and returns the resulting user entity. Because we’re using async/await in the service, the controller can simply return the promise.\n\n## Handling Uniqueness & Business Logic\n\nThe example doesn’t enforce unique constraints on username or email. In a real application you’d check if a user already exists before saving, or add database-level unique indexes.\n\n## Recap of Repository Methods\n\nWe used `create()` to build an entity instance and `save()` to persist it. These are core TypeORM repository methods for CRUD operations.\n\n## Closing Remarks & Next Steps\n\nThat’s pretty much how you save records to a database in NestJS: create an entity, inject its repository, call `create` and `save`. If you liked this video, leave a like, comment with suggestions, and subscribe. See you next time.\n\n## Final Outro\n\nThanks for watching. Feel free to subscribe and see you in my next video. Peace out."
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "videoId": "IWyUUrvmb2A",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This concise guide explains how to use LlamaIndex—an open‑source framework for turning enterprise data into AI agents and RAG applications—in under fifteen minutes. It covers the platform’s core products: document parsing (Llama Pass), structured extraction (Llama Extract), knowledge management via Llama Cloud, and the Agent Framework for building multi‑agent workflows.",
+  "chapters": [
+    {
+      "title": "Introduction & Product Overview",
+      "description": "Sets context for LlamaIndex’s evolution and core offerings.",
+      "startTime": 0.0,
+      "endTime": 70.0,
+      "slug": "introduction-product-overview"
+    },
+    {
+      "title": "Llama Pass Demo",
+      "description": "Hands‑on demonstration of passing a PDF through Llama Cloud.",
+      "startTime": 70.0,
+      "endTime": 150.5,
+      "slug": "llama-pass-demo"
+    },
+    {
+      "title": "Agent Framework Overview",
+      "description": "Explains how to install and start using the open‑source agent framework.",
+      "startTime": 150.5,
+      "endTime": 260.0,
+      "slug": "agent-framework-overview"
+    },
+    {
+      "title": "High‑Level Concepts",
+      "description": "Introduces LLM augmentation, prompting, routing, and other agent concepts.",
+      "startTime": 260.0,
+      "endTime": 410.5,
+      "slug": "highlevel-concepts"
+    },
+    {
+      "title": "Starter Example – Function Agent",
+      "description": "Builds a simple function agent that multiplies two numbers.",
+      "startTime": 410.5,
+      "endTime": 520.0,
+      "slug": "starter-example-function-agent"
+    },
+    {
+      "title": "RAG Pipeline Demo",
+      "description": "Shows how to build a retrieval‑augmented generation pipeline over PDFs.",
+      "startTime": 520.0,
+      "endTime": 680.5,
+      "slug": "rag-pipeline-demo"
+    },
+    {
+      "title": "Llama Hub & Contributions",
+      "description": "Explains how to use Llama Hub for multimodal models and contributions.",
+      "startTime": 680.5,
+      "endTime": 806.0,
+      "slug": "llama-hub-contributions"
+    },
+    {
+      "title": "Wrap‑Up & Summary",
+      "description": "Recaps all topics covered in the video.",
+      "startTime": 806.0,
+      "endTime": 946.12,
+      "slug": "wrapup-summary"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!IMPORTANT]\n> *LlamaIndex* is an open‑source framework that transforms unstructured data into AI‑ready formats and enables the creation of intelligent agents.\n\n### Core Products\n- **Llama Pass** – Parses PDFs, XML, etc., into LLM‑friendly text or JSON.\n- **Llama Extract** – Schema‑driven extraction of structured data from documents.\n- **Llama Cloud** – Managed cloud platform for non‑technical users.\n- **Agent Framework** – Orchestrates multi‑agent workflows with memory, routing, and reflection.\n\n### Technical Stack\n- Python (pip install `llama-index`, optional `llama-index-core`, `openai`, etc.)\n- OpenAI API (e.g., GPT‑4‑mini)\n- Optional multimodel support via Llama Hub.\n\n### Workflow Overview\n1. **Install & Setup** – `pip install llama-index` and set `OPENAI_API_KEY`.\n2. **Create a Function Agent** – Define tools, system prompt, and run queries.\n3. **Add Context** – Pass contextual information to the agent for stateful interactions.\n4. **Build RAG Pipeline**\n   - Load documents with `DirectoryReader`.\n   - Create an index: `VectorStoreIndex.from_documents(documents)`.\n   - Convert index to a query engine.\n   - Define a search tool that calls the query engine asynchronously.\n   - Run agent queries against the data.\n\n### Code Highlights\n```python\nfrom llama_index import GPTSimpleVectorIndex, DirectoryReader, AgentExecutor, FunctionAgent\n\n# Load documents\ndocuments = DirectoryReader(\"data\").load_data()\nindex = VectorStoreIndex.from_documents(documents)\nquery_engine = index.as_query_engine()\n\n# Define search tool\nasync def search_docs(query: str) -> str:\n    return await query_engine.aquery(query)\n\nagent = FunctionAgent(\n    tools=[search_docs],\n    llm=OpenAI(model_name=\"gpt-4o-mini\"),\n    system_prompt=\"You are a helpful assistant that can search documents.\"\n)\n```\n\n### Common Pitfalls\n> [!WARNING]\n> * Ensure the OpenAI key is correctly set in `os.environ` before running notebooks.\n> * When using async tools, remember to await them or use `asyncio.run()`.\n\n### Contribution Path\n- Explore integrations on **Llama Hub**.\n- Install via `pip install llama-index-multimodel-huggingface` for multimodal models.\n- Contribute new connectors; the community actively maintains the hub.\n\n> [!TIP]\n> For quick demos, use the Llama Cloud UI to experiment with Pass, Extract, and Index without coding.",
+  "transcription": "## Introduction & Product Overview\n\nThis video is a crash course on Llama Index. You may be saying, \"Lama index has been around for a while, so why are you actually doing a video on Llama Index?\" If you look at the Llama Index website just a year ago, the tagline was *turn your enterprise data into production ready LLM application*. But now it says *redefine document workflows with AI agents* and they have pivoted to categories like document passing, data extraction, knowledge management, and agent framework. The open‑source llama index framework resides here. We’ll start by looking at the product offering itself.\n\nWe have document parsing—called Llama Pass. It transforms unstructured data into LLM‑optimized formats: tables, charts, images, flow diagrams become clean text or JSON for LLM applications. For example, a PDF financial report becomes a structured table. Llama Pass supports many file types—PDF, XML, EPUB—and offers fast and premium modes. You can output in JSON or Markdown.\n\nNext is data extraction—Llama Extract—which lets you define a schema and pull structured data from invoices, contracts, PDFs with high accuracy. Define fields, upload the document, and get a JSON result.\n\nThird is knowledge management via Llama Cloud: secure, AI‑augmented agents that make any unstructured data LLM‑ready in one place.\n\nFinally, the Agent Framework orchestrates multi‑agent applications over data.\n\nThat’s the overview; now let’s dive into each component.\n\n## Llama Pass Demo\n\nLet’s play around with pass to begin with. The recommended setting is this default. On the right, we can add a file for passing—upload or provide a URL. I’ll drag and drop Apple’s latest 144 filing, a two‑page PDF. It uploads; I click pass. Once finished parsing, I see options: text, JSON, etc. If happy with JSON, download it. Llama Cloud is great for non‑technical users; for those who want to code, there’s the agent framework.\n\n## Agent Framework Overview\n\nThe agent framework is where you orchestrate and deploy multi‑agent applications over data. On GitHub, it’s MIT licensed. Install via `pip install llama-index` or split packages: `llama-index-core`, `llama-index-llms-openai`, etc. Documentation covers introduction, use cases, getting started, cloud, community, related projects. Ensure Python is installed; for JavaScript, there’s a TypeScript package. Once installed, write the five‑line demo to get started.\n\n## High‑Level Concepts\n\nTo build agents, you need to understand key concepts:\n- **Agentic application**: an LLM that makes decisions or interacts with the world.\n- **LLM augmentation**: adding function calls, memory, dynamic prompts.\n- **Prompt chaining**: using output of one call as input to another.\n- **Routing**: moving to the next step based on context.\n- **Parallelism**: executing multiple steps simultaneously.\n- **Orchestration**: hierarchical LLMs controlling lower‑level actions.\n- **Reflection**: LLM validates or refines previous outputs.\n\nAgents combine LLMs with tools and memory. Retrieval Augmented Generation is another use case—building workflows that query data.\n\n## Starter Example – Function Agent\n\nI’ll create a virtual environment named llama_index, activate it, and set the OpenAI API key via `OPENAI_API_KEY`. Launch JupyterLab and install `llama-index` and `openai==1.83.0`. Import classes. Define a function agent: tool is multiply, LLM is GPT‑4‑mini, system prompt says \"you’re a helpful assistant that can multiply two numbers.\" Run `agent.run(\"what is 3 * 5\")` to get the result. Then add context by setting `ctx = \"context of agent\"`. Running again shows it remembers the name.\n\n## RAG Pipeline Demo\n\nCreate a folder `data`, download Polars essays, and load them with `DirectoryReader`. Create an index: `VectorStoreIndex.from_documents(documents)`. Convert to query engine. Define async search tool that calls `query_engine.aquery(query)` and returns the response string. Build a function agent with this tool, GPT‑4‑mini, system prompt about searching documents. Run agent on query \"what did the author do in college\". The answer pulls from the essay: art school, painting department, etc. This demonstrates a simple RAG pipeline—all agent‑based.\n\n## Llama Hub & Contributions\n\nThe Llama Hub lists all integrations from contributors. For example, install `llama-index-multimodel-huggingface`, set your Hugging Face API key, import the class, create a model instance, pass an image to get a description. Many contributions exist; you can build and contribute your own integration. Llama Index is open source.\n\n## Wrap‑Up & Summary\n\nTo recap: we started with Llama Pass for document parsing, then Llama Extract for schema extraction, saw Llama Cloud for non‑technical data management, explored the Agent Framework for building workflows and RAG pipelines, and mentioned Llama Hub for contributions. I hope this helps you get started quickly with Llama Index. See you in the next video."
+}

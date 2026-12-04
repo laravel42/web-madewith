@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "videoId": "ofwoJPjXspM",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This NestJS tutorial demonstrates how to protect sensitive user data by excluding passwords from API responses using class-transformer’s @Exclude decorator, plainToClass mapping, and the ClassSerializerInterceptor. It walks through creating a dedicated Users module, defining services with mock data, injecting providers via tokens, constructing DTOs, and applying serialization techniques for both list and single‑user endpoints—ensuring best security practices in NestJS applications.",
+  "chapters": [
+    {
+      "title": "Setting Up a Dedicated Users Module",
+      "description": "Introduce the new Users module, controller, and service structure separate from customers.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "setting-up-a-dedicated-users-module"
+    },
+    {
+      "title": "Mocking User Data in the Service",
+      "description": "Define an interface, create mock user array, and expose retrieval methods.",
+      "startTime": 60.5,
+      "endTime": 151.2,
+      "slug": "mocking-user-data-in-the-service"
+    },
+    {
+      "title": "Injecting the Service into the Controller",
+      "description": "Show provider token usage and dependency injection in NestJS.",
+      "startTime": 151.2,
+      "endTime": 247.8,
+      "slug": "injecting-the-service-into-the-controller"
+    },
+    {
+      "title": "Problem with Exposing Passwords",
+      "description": "Identify why passwords are still being sent back in responses.",
+      "startTime": 247.8,
+      "endTime": 292.5,
+      "slug": "problem-with-exposing-passwords"
+    },
+    {
+      "title": "Using class‑transformer Exclude Decorator",
+      "description": "Create a DTO class with @Exclude on the password field.",
+      "startTime": 292.5,
+      "endTime": 383.2,
+      "slug": "using-classtransformer-exclude-decorator"
+    },
+    {
+      "title": "Applying ClassSerializerInterceptor",
+      "description": "Show how to use NestJS interceptor for automatic serialization.",
+      "startTime": 383.2,
+      "endTime": 475.5,
+      "slug": "applying-classserializerinterceptor"
+    },
+    {
+      "title": "Testing Individual User Endpoint",
+      "description": "Demonstrate fetching by username and handling not found errors.",
+      "startTime": 475.5,
+      "endTime": 590.7,
+      "slug": "testing-individual-user-endpoint"
+    },
+    {
+      "title": "Final Thoughts and Security Best Practices",
+      "description": "Wrap up, emphasize importance of excluding sensitive data.",
+      "startTime": 590.7,
+      "endTime": 775.88,
+      "slug": "final-thoughts-and-security-best-practices"
+    }
+  ],
+  "summary": "## Key Concepts\n> **Exclude Sensitive Data** – Use `@Exclude()` from *class-transformer* to hide fields like passwords.\n> \n> **DTO vs Interface** – Switch from a plain interface to a class when you need decorators.\n> \n> **plainToClass Mapping** – Convert raw objects into DTO instances before sending responses.\n> \n> **ClassSerializerInterceptor** – Global or method‑level interceptor that automatically serializes return values.\n> \n> **Provider Tokens** – Register services with unique tokens (`provide: UserService`) and inject them via `@Inject()`.\n> \n> **Error Handling** – Throw `HttpException` for not found users.\n\n## Implementation Steps\n- Create a separate **UsersModule** with its own controller and service.\n- Define mock user data in the service (`private users: User[]`).\n- Use a class (`SerializedUser`) decorated with `@Exclude()` to represent the response shape.\n- In the controller, map each raw user to `SerializedUser` using `plainToClass(SerializedUser, user)`.\n- Apply `@UseInterceptors(ClassSerializerInterceptor)` on routes that return DTOs.\n- Return either a new `SerializedUser` instance or rely on the interceptor for serialization.\n\n> [!NOTE]\n> If you return plain JavaScript objects instead of class instances, the interceptor will not apply decorators—always use `plainToClass` or instantiate the DTO.\n\n## Security Takeaways\n- Never expose raw passwords or hashed values in API responses.\n- Excluding fields at serialization time keeps data handling DRY and consistent.\n- Use NestJS interceptors to centralize response shaping across many endpoints.",
+  "transcription": "## Setting Up a Dedicated Users Module\n\nAll right so in this video we're going to follow up with using some of the cool features that are part of class‑transformer as well as class‑validator. For example we have a user entity that might contain a password. Obviously passwords are sensitive, but let’s say that user password is part of that user entity.\n\nNow let's say we need to send the user back to the front end or the requester. We obviously want to make sure that we're not sending the actual password because if we do that it can be very problematic even if you're just sending the hash you don't want to do that.\n\nSo what we're going to do is set up another controller and show how we can exclude certain properties from being sent back from the NestJS API. Let me go ahead and create another module, an SG module, and I'll call this Users. We'll create our own controllers for this module as well.\n\nWe have a separate users module so that users can be different from customers because a user can have a customer profile. It’s a good way to separate these concerns. Let's create the controller inside users, a new folder click controllers and that'll be generated over there inside the users folder. Pretty much we're following the same structure with the customers module.\n\nAnd we'll also run `nest g service users/services` to get a service.\n\n## Mocking User Data in the Service\n\nInside the service class we’ll just create fake users for now. I'll go ahead and create a folder called types and call this file `user.ts`. Export interface User with username string and password string.\n\nNow in the service, private users: User[]; We'll initialize it with some mock data: { username: 'anson', password: 'handsome' }, { username: 'danny', password: 'danny' }, { username: 'derek', password: 'derek' }, and { username: 'samantha', password: 'something' }.\n\nCreate a function `getUsers()` that returns this.users, and another `getUserByUsername(username: string)` that uses `this.users.find(u => u.username === username)`.\n\n## Injecting the Service into the Controller\n\nNow let’s set up the controller. We have a GET request for `/users`. We'll inject our UsersService into this controller.\n\nInstead of directly listing it, we’ll provide tokens: inside providers use `{ provide: UserService, useClass: UsersService }` so that we can inject via `@Inject(UserService) private readonly userService: UsersService`.\n\nNow the GET endpoint returns `this.userService.getUsers()`.\n\n## Problem with Exposing Passwords\n\nIf we call `/api/users`, it gives us the password, which is obviously bad because we don't want the password to be displayed. We need to omit that from the actual response. This process is called serialization and involves sanitizing or transforming data so sensitive details like passwords aren't sent back.\n\n## Using class‑transformer Exclude Decorator\n\nWe want to use the class-transformer package. There’s an `@Exclude()` decorator that we can put on properties we don't want serialized.\n\nWe'll create an index.ts inside a new folder and define a class `SerializedUser`. It will have username: string; and password with `@Exclude()` above it.\n\nImport `Exclude` from 'class-transformer'.\n\nNow in the controller, we can map each user to this DTO using `plainToClass(SerializedUser, user)`.\n\n## Applying ClassSerializerInterceptor\n\nEven after mapping with plainToClass, we still might get the password if we return a plain object. To ensure proper serialization, apply `@UseInterceptors(ClassSerializerInterceptor)` from @nestjs/common on the controller or specific methods.\n\nWhen this interceptor is active and we return an instance of SerializedUser, the @Exclude decorator will hide the password field.\n\nWe can also manually instantiate new `SerializedUser` passing a partial object: constructor(private readonly data: Partial<SerializedUser>) { Object.assign(this, data); }.\n\n## Testing Individual User Endpoint\n\nAdd a GET `/users/:username` route. Parameter is string username. Return `this.userService.getUserByUsername(username)`.\n\nIf the user exists, map to SerializedUser; otherwise throw new HttpException('Username not found', HttpStatus.NOT_FOUND).\n\nTest with `/api/users/anson`; without interceptor it returns password, but with interceptor it omits it.\n\n## Final Thoughts and Security Best Practices\n\nThat’s basically how you serialize data in NestJS to exclude sensitive fields like passwords or SSNs from responses. It’s best practice not to send any sensitive details back to the client.\n\nUse class-transformer and the ClassSerializerInterceptor as recommended by NestJS documentation. If you return plain JavaScript objects instead of DTO instances, the interceptor won’t apply decorators, so always use `plainToClass` or instantiate the DTO.\n\nThanks for watching, hope this was helpful. See you in the next video!"
+}

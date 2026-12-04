@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "videoId": "QZpZ1zRcR6c",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial walks through creating a fly‑in text animation with HTML, CSS and jQuery. It covers setting up a simple list of letters, styling them with absolute positioning and transforms, using opacity transitions, nth‑child selectors for random placement, and JavaScript to trigger the effect after page load. The result is an eye‑catching welcome message that demonstrates practical use of CSS3 animations, selector techniques, and lightweight jQuery timing.",
+  "chapters": [
+    {
+      "title": "Introduction & Project Overview",
+      "description": "The presenter introduces the fly‑in text animation project and mentions a Udemy course link for deeper learning.",
+      "startTime": 0.0,
+      "endTime": 30.5,
+      "slug": "introduction-project-overview"
+    },
+    {
+      "title": "Demo Preview",
+      "description": "The instructor shows the finished animation by refreshing the page and explaining its visual effect.",
+      "startTime": 30.5,
+      "endTime": 59.0,
+      "slug": "demo-preview"
+    },
+    {
+      "title": "HTML Structure",
+      "description": "Setting up the basic HTML with an ordered list for each letter and appropriate classes.",
+      "startTime": 59.0,
+      "endTime": 118.5,
+      "slug": "html-structure"
+    },
+    {
+      "title": "CSS Reset & Body Styles",
+      "description": "Resetting margins/paddings and styling the body background.",
+      "startTime": 118.5,
+      "endTime": 170.0,
+      "slug": "css-reset-body-styles"
+    },
+    {
+      "title": "Flying Text Container Styling",
+      "description": "Centering the text container with absolute positioning and transform.",
+      "startTime": 170.0,
+      "endTime": 240.5,
+      "slug": "flying-text-container-styling"
+    },
+    {
+      "title": "Letter Styling & Hidden Class",
+      "description": "Styling individual letters, handling last-child spacing, and setting initial hidden opacity.",
+      "startTime": 240.5,
+      "endTime": 330.0,
+      "slug": "letter-styling-hidden-class"
+    },
+    {
+      "title": "nth‑Child Transforms",
+      "description": "Applying random transforms to each letter using nth-child selectors.",
+      "startTime": 330.0,
+      "endTime": 460.0,
+      "slug": "nthchild-transforms"
+    },
+    {
+      "title": "JavaScript Trigger",
+      "description": "Using jQuery to remove the hidden class after a timeout when the page loads.",
+      "startTime": 460.0,
+      "endTime": 678.519,
+      "slug": "javascript-trigger"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!TIP]\n> Use **`opacity: 0`** on hidden elements so they fade in smoothly when the class is removed.\n>\n> [!NOTE]\n> The `transform: translate()` values can be randomized to create dynamic entrance paths for each letter.\n>\n> [!IMPORTANT]\n> Include vendor prefixes (e.g., `-webkit-transform`) if targeting older browsers.\n\n## HTML Structure\n* Ordered list (`<ol>`) with a class like **`.flyin-text`**.\n* Each `<li>` contains one character of the word to animate.\n* A wrapper `<ul>` gets a class **`.hidden`** that toggles visibility.\n\n## CSS Styling\n* **Reset**: `margin: 0; padding: 0; list-style: none;` on body and lists.\n* Positioning: `.flyin-text` uses `position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);` to center.\n* Letter styling: `display: inline-block; color: #fff; font-family: Open Sans, Arial, sans-serif; font-weight: 600; font-size: 4rem; margin-right: 50px;`.\n* Last letter removes right margin with `li:last-child {margin-right:0;}`.\n* Hidden state: `.hidden {opacity: 0; transition: all 2.5s ease;}`.\n\n## nth‑Child Transforms\nApply random offsets to each letter:\n```\n.flying-text li:nth-child(1) {transform: translate(-200px, -200px);}\n.flying-text li:nth-child(2) {transform: translate(-150px, 80px);}\n...etc.\n``` \n> [!TIP]\n> Keep the transform values in a separate stylesheet or JS object for easier tweaking.\n\n## JavaScript Trigger\n* Use jQuery’s `$(function(){})` to run on DOM ready.\n* Set a timeout (`setTimeout`) of 500 ms before removing `.hidden`:\n```\n$('.flyin-text').removeClass('hidden');\n``` \n> [!NOTE]\n> Adjust the timeout value to sync with page load times or other animations.",
+  "transcription": "## Introduction & Project Overview\n\nHey guys and girls, before watching this tutorial please do check out my Udemy course on designing and coding a responsive website using HTML 5 and CSS 3. This is a great little project to work on for beginners and also for the pros. I have provided you with a link in the description with a great discount as you see here, okay thank you.\n\n## Demo Preview\n\nHello everybody and welcome to this tutorial today I'm going to show you how to make a fly‑in text animation and let me first show you what I mean by it so let me refresh the page and have a look at it. At these letters, we have a nice welcome effect on our web page and this could be very useful if you want to have some kind of animation once users enter your page.\n\n## HTML Structure\n\nI'm starting with a blank HTML document as usual and let's start with our HTML itself so I'm going to place an ordered list and give it a class first class will be fly in and fly in text sorry and also we'll have a class of hidden and we're going to toggle this class to make that animation. Here we will have list items and each of these list items will have a letter from the text, so we had a text welcome, first one is W then we have an e and we have seven letters in total.\n\n## CSS Reset & Body Styles\n\nI'm going to make a basic reset, set our margins and paddings to zero. I'm also targeting body as you saw we had a background color and we had a black background color.\n\n## Flying Text Container Styling\n\nLet's target our flying text fly in text for it first of all, let's get rid of those bullet points so list-style will be none then we're going to set the position to absolute and now we're going to vertically and horizontally center align the text. I'm not going to explain it in detail but if you want to know how it's done then you can head to my previous video or tutorial. Left and up position to 50% and transform it translate on the X axis as well as on the Y axis of minus 50%.\n\n## Letter Styling & Hidden Class\n\nTarget our list items for them first of all let's display them as an inline block elements so there are line next to each other. Set the font color to white FFF. The letters are next to each other, set a margin right to 50 pixels to give it some breathing room, change the font family to Open Sans, Arial as a fallback, give it a font weight and increase the font size to 4rem. For the last child we set the margin right to zero. If the UL has a class of hidden we set opacity to zero so by default they won't be visible. We also need transitions for all properties over 2.5 seconds ease.\n\n## nth‑Child Transforms\n\nTarget each of those letters so we can again highlight this rule and we're going to use the nth-child for these ones. For the first child, transform by minus 200 pixels on X and Y. Copy this rule six more times with different values: second letter -150px X, 80px Y; third -100px X, 150px Y; fourth -200px X, ... etc to create a random arrangement.\n\n## JavaScript Trigger\n\nHere all already have jQuery installed and we're going to place in an anonymous function so it will fire once the web page is loaded. First we set a timeout function that waits half a second and then removes that hidden class, which triggers the animation. Target our fly-in text and remove the hidden class after 500 milliseconds."
+}

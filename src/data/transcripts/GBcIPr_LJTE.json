@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 3,
+  "videoId": "GBcIPr_LJTE",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This weekly roundup explores a spectrum of open‑source GitHub projects that span AI agents, reverse engineering tools, home automation, self‑hosted chat interfaces, and more. Highlights include Ghidra for software analysis, Home Assistant for local privacy‑first smart‑home control, LibreChat as a multi‑provider chatbot front‑end, and Coder for cloud dev environments with integrated AI coding assistants.",
+  "chapters": [
+    {
+      "title": "Introduction & Announcement",
+      "description": "The host opens with a brief intro to weekly GitHub updates and announces a new YouTube channel.",
+      "startTime": 0.0,
+      "endTime": 54.0,
+      "slug": "introduction-announcement"
+    },
+    {
+      "title": "Browser Skill",
+      "description": "An AI browser extension that lets agents use a logged‑in browser without interrupting the user.",
+      "startTime": 54.0,
+      "endTime": 121.5,
+      "slug": "browser-skill"
+    },
+    {
+      "title": "Ghidra",
+      "description": "NSA‑maintained reverse engineering suite with multi‑platform support.",
+      "startTime": 121.5,
+      "endTime": 199.0,
+      "slug": "ghidra"
+    },
+    {
+      "title": "Knowledgework Plugins",
+      "description": "Anthropic’s Claude plugins that specialize the model for specific domains.",
+      "startTime": 199.0,
+      "endTime": 278.5,
+      "slug": "knowledgework-plugins"
+    },
+    {
+      "title": "Zupervision",
+      "description": "Python CV toolkit with a unified detection API across models.",
+      "startTime": 278.5,
+      "endTime": 350.0,
+      "slug": "zupervision"
+    },
+    {
+      "title": "Evergazi",
+      "description": "All‑in‑one ERP/CRM/HRM platform.",
+      "startTime": 350.0,
+      "endTime": 425.5,
+      "slug": "evergazi"
+    },
+    {
+      "title": "Coder",
+      "description": "Self‑hosted cloud dev environments with AI coding agents.",
+      "startTime": 425.5,
+      "endTime": 501.0,
+      "slug": "coder"
+    },
+    {
+      "title": "Superpowers",
+      "description": "Skills framework that guides AI coding agents through spec creation.",
+      "startTime": 501.0,
+      "endTime": 568.5,
+      "slug": "superpowers"
+    },
+    {
+      "title": "Home Assistant",
+      "description": "Privacy‑first home automation platform.",
+      "startTime": 568.5,
+      "endTime": 643.0,
+      "slug": "home-assistant"
+    },
+    {
+      "title": "LibreChat",
+      "description": "Self-hosted chat interface that supports multiple AI providers.",
+      "startTime": 643.0,
+      "endTime": 713.5,
+      "slug": "librechat"
+    },
+    {
+      "title": "Agent Reach",
+      "description": "CLI that gives agents free web access across platforms.",
+      "startTime": 713.5,
+      "endTime": 787.0,
+      "slug": "agent-reach"
+    },
+    {
+      "title": "Awesome GPT Image 2",
+      "description": "Prompt library for OpenAI's image model.",
+      "startTime": 787.0,
+      "endTime": 847.079,
+      "slug": "awesome-gpt-image-2"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!NOTE]\n> The video showcases 20 distinct open‑source GitHub projects.\n\n### Project Overview\n- **Ghidra** – NSA‑maintained reverse engineering suite (Java). Supports disassembly, decompilation, and extensibility via Java/Python.\n- **Home Assistant** – Python‑based home automation; runs locally on Raspberry Pi or server. Integrates Zigbee, Z‑Wave, Matter, MQTT.\n- **LibreChat** – Self‑hosted chat GPT alternative with multi‑provider backend (OpenAI, Anthropic, Google, Azure, etc.). Offers agents, skills, and file search.\n- **Coder** – Self‑hosted cloud development environments; uses Terraform, Kubernetes, Docker. WireGuard tunnels keep workspaces secure.\n- **Zupervision** – Python CV toolkit providing a unified detection API that works with YOLO, SAM, Detectron2, and transformer models.\n- **EverGazi** – All‑in‑one ERP/CRM/HRM platform built on Angular/NestJS; self‑hosted via Kubernetes.\n- **Superpowers** – Skills framework for AI coding agents; produces specs before code generation.\n- **Browser Skill** – Enables logged‑in browser access for AI agents without interrupting user work.\n- **Knowledgework Plugins** – Anthropic’s Claude plugins to specialize the model for various domains (sales, finance, legal, etc.).\n- **Mundifflin** – Desktop app that coordinates multiple AI agents into a virtual office with long‑term memory and task routing.\n- **Minim** – Tiny LLM training framework (~64 M parameters) that can be trained on a CPU in ~2 hours.\n- **Dish Securo** – Privacy‑first personal finance manager; supports OFX, QIF, CAMT, CSV imports.\n- **Hister** – Local search engine indexing visited web pages and local files.\n- **Pig Rust** – Rust reimplementation of PostgreSQL that passes the full regression test suite.\n- **OpenBot** – Platform for AI co‑workers with isolated browsers, files, and audit logging.\n- **Open Compute** – Self‑hosted Cloudflare Workers runtime in a single Rust binary.\n- **Fuglerom** – Raspberry Pi e‑in frame that displays hand‑cut bird illustrations based on local audio detection.\n\n### Deployment & Architecture\n> [!TIP]\n> Many projects offer Docker images or Helm charts for quick deployment. Projects like Coder and EverGazi emphasize Kubernetes, while others run as simple Python scripts.\n\n### Security & Privacy\n- Local‑first models (Home Assistant, LibreChat, Hister) keep data on your hardware.\n- Secure tunneling (WireGuard in Coder) isolates workspaces from the host.\n- Auth tokens and credentials are stored locally; no external cloud provider is required unless you choose to.\n\n### Integration Points\n> [!IMPORTANT]\n> Projects often expose APIs or CLI tools that can be chained together:\n- Browser Skill + Agent Reach for web browsing.\n- LibreChat + MCP for multi‑model conversations.\n- Zupervision + custom CV models for image analysis pipelines.\n\n### Takeaways\n- Open source offers robust, extensible solutions across domains.\n- Self‑hosting reduces reliance on third‑party services and enhances privacy.\n- Many projects are actively maintained; check the repository activity before production use.",
+  "transcription": "## Introduction & Announcement\n\nEvery week, developers release new open‑source projects on GitHub, and this is our weekly GitHub project update video covering the best of them. Top trending open‑source GitHub projects. This week, you'll discover useful and trending developer tools from self‑hosted platforms to AI agent skills. Without wasting time, let's get started.\n\nBefore we jump into today's project updates, here's a quick announcement for everyone. We've launched a brand new YouTube channel called AI Agent Studio dedicated entirely to AI Agent projects, tutorials, and tools. So, if you're interested in staying up to date with the latest AI agent open source projects, learning how to build your own agents, or exploring cutting‑edge agent frameworks, make sure to check it out.\n\nSubscribe now to get weekly videos, in‑depth guides, and real time project breakdowns. The link is right there in the description. Don't miss it.\n\n## Browser Skill\n\nProject number one, Browser Skill. Let agents use your logged‑in browser uninterrupted. Browser skill from 10 cent lets AI agents use your logged‑in browser without interrupting your work. Any shell capable agent, cursor, clawed code, codecs, and more. Drives it through the BSK CLI plus an extension with no model or framework lock‑in. Tasks run in a separate visible agent window so your browser stays free. To touch an open tab, the agent must borrow it and return it. It reuses your login and hands control back for captions.\n\n## Ghidra\n\nProject number two, Ghidra, the NSA's open‑source software reverse engineering framework. GIDRA is an open‑source software reverse engineering framework created and maintained by the NSA research directorate. It's a suite of tools for analyzing compiled code on Windows, Mac OS, and Linux. Disassembly, assembly, decompilation, graphing, and hundreds of capabilities across a range of processor instruction sets and executable formats. You can drive it interactively or automate it and extend it with your own components in Java or Python. Written in Java, it's built for large team‑based analysis.\n\n## Knowledgework Plugins\n\nProject number three, Knowledgework Plugins. Ro specialist plugins for Claude Co‑work and Code. Knowledgework Plugins is Anthropic's open-source repository of plugins that turn Claude into a specialist for your role. Built for Claude Co‑work and Claude Code. It ships 11 plugins for productivity, sales, support, product, marketing, data analysis, operations, finance, legal, and more. Each bundling/comands and skills that encode that field's workflows. Every plug‑in works from the context you give and gets stronger when you connect tools like Slack, Notion, Jira, and Snowflake over MCP.\n\n## Zupervision\n\nProject number four, Zupervision model agnostic Python toolkit for computer vision. Zupervision is an open‑source Python library from Rooflow for building computer vision applications. It's a model‑agnostic toolkit centered on a unified detections API with converters for outputs from Ultralytics YOLO, Rooflow inference, hugging face transformers, SAM, Detectron 2, and vision language models so you can swap models without rewriting your code. It annotates images and video, tracks objects, counts detections inside zones, and loads, splits, and evaluates data sets with customizable annotators for boxes, masks, and labels.\n\n## Evergazi\n\nProject number five, Evergazi Open Business Management Platform, ERP, CRM, HRM, PM. Evergazi is an open-source business management platform that bundles ERP, CRM, HRM, recruiting, ATS, and project management. It handles work and project tracking, time tracking with screenshots and activity monitoring, invoicing and team management, so a company runs on one system instead of separate tools. You reach it through a web app or desktop apps for Windows, Mac OS, and Linux backed by Postgres. Built with Angular and NestJS, it self-hosts on Kubernetes.\n\n## Coder\n\nProject number six, Coder, self-hosted cloud dev environments and AI coding agents. Coder is an open-source self-hosted platform for cloud development environments and AI coding agents. You define workspaces in Terraform as EC2 VMs, Kubernetes pods, or Docker containers connected over a secure WireGuard tunnel with idle workspaces shutting down to save cost. It runs AI agents on your infrastructure, keeping credentials out of workspaces and tying every action to a user, while an AI gateway centralizes governance, cost tracking, and audit logging.\n\n## Superpowers\n\nProject number seven, Superpowers. Skills framework and dev methodology for coding agents. Superpowers is an open-source skills framework and software development methodology for AI coding agents. Instead of jumping straight into code, it steps back, teases a spec from the conversation, and shows it to you in short, readable chunks for approval before building.\n\n## Home Assistant\n\nProject number eight, Home Assistant Local First. Privacy focused open-source home automation. Home Assistant is open‑source home automation that puts local control and privacy first. This is its core, a Python application you run on your own hardware, often a Raspberry Pi or a home server to connect thousands of smart home devices and services across ecosystems like Zigbee, Z‑Wave, Matter, and MQTT.\n\n## LibreChat\n\nProject number nine, Libra chat. Self-hostable chat GPT alternative for any AI provider. Libra chat is an open-source self-hostable chat GPT alternative with one interface for many AI providers. OpenAI, Anthropic, Google, Azure, AWS Bedrock, Grock, Mistl, Deepseek, Open Router, and any OpenAI compatible endpoint.\n\n## Agent Reach\n\nProject number ten, BAN's Agent Reach. Give your agent free web access across platforms. Agent Reach is an open-source CLI that gives your AI agent eyes to read and search Twitter, Reddit, GitHub, Billy, Shiao Hong, Shu, video sites, and any web page with no API fees.\n\n## Awesome GPT Image 2\n\nProject number eleven, Awesome GPT image 2. Prompt as code template library and skill for GPT image 2. Awesome GPT image 2 is an open-source prompt as code library of prompts and templates for OpenAI's GPT image 2 model."
+}

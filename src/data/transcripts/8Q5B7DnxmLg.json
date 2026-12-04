@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "videoId": "8Q5B7DnxmLg",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial walks through installing ERPNext on Docker for both Windows and Linux, detailing how to download the compose file, understand its services and volumes, run docker‑compose commands, inspect containers, access MariaDB inside a container, view site configuration, and manage containers’ lifecycle.",
+  "chapters": [
+    {
+      "title": "Downloading the Compose File",
+      "description": "How to obtain the docker‑compose YAML from GitHub or direct download.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "downloading-the-compose-file"
+    },
+    {
+      "title": "Preparing the Environment",
+      "description": "Setting up Docker environment and navigating to the project folder.",
+      "startTime": 60.5,
+      "endTime": 120.0,
+      "slug": "preparing-the-environment"
+    },
+    {
+      "title": "Understanding the Compose File",
+      "description": "Explaining services, volumes, and image configurations.",
+      "startTime": 120.0,
+      "endTime": 240.0,
+      "slug": "understanding-the-compose-file"
+    },
+    {
+      "title": "Running Docker Compose",
+      "description": "Executing docker‑compose up and watching container creation.",
+      "startTime": 240.0,
+      "endTime": 360.0,
+      "slug": "running-docker-compose"
+    },
+    {
+      "title": "Container Lifecycle and Configuration",
+      "description": "How configurator and create_site containers finish their job.",
+      "startTime": 360.0,
+      "endTime": 480.0,
+      "slug": "container-lifecycle-and-configuration"
+    },
+    {
+      "title": "Inspecting Running Containers",
+      "description": "Using docker ps and Docker Desktop to view active services.",
+      "startTime": 480.0,
+      "endTime": 600.0,
+      "slug": "inspecting-running-containers"
+    },
+    {
+      "title": "Accessing MariaDB Inside a Container",
+      "description": "Connecting to the database container and running SQL commands.",
+      "startTime": 600.0,
+      "endTime": 720.0,
+      "slug": "accessing-mariadb-inside-a-container"
+    },
+    {
+      "title": "Viewing Site Configuration",
+      "description": "Examining configuration files for database credentials and paths.",
+      "startTime": 720.0,
+      "endTime": 760.68,
+      "slug": "viewing-site-configuration"
+    }
+  ],
+  "summary": "## Key Concepts\n> **Docker Compose** – orchestrates multi‑container setups via a single YAML file.\n\n> **Services & Volumes** – ERPNext runs as `backend`, `frontend`, `configurator`, `create_site`; volumes store DB data, logs, cache, and site files.\n\n> **MariaDB Container** – holds the database; accessed with `docker exec -it <container_id> bash` then MySQL client commands.\n\n> **Configuration Files** – `site‑name.conf.json` contains DB credentials; default passwords are `admin` for both DB and site.\n\n> **Container Lifecycle** – `configurator` and `create_site` run once to set up the stack, then exit. Stopping/starting the stack preserves data via volumes.\n\n> **Dependency Order** – Front‑end depends on back‑end; stopping back‑end brings down the site.\n\n> **Backup & Restore** – Plan for future videos: use Docker volume snapshots or container backups to migrate without reconfiguring.\n\n> **Performance Notes** – Separate containers isolate services, simplify scaling, and improve maintainability.\n\n> > [!TIP] Use `docker compose up -d` for detached mode; `docker compose down --volumes` removes all data.\n\n> > [!NOTE] The default user credentials are insecure for production; change them before deployment.\n\n> > [!IMPORTANT] Ensure Docker Desktop has enough resources (CPU, memory) allocated to run ERPNext smoothly.",
+  "transcription": "## Downloading the Compose File\n\nI have already made a video on ERPNext installation on Windows using Docker and most of you have asked various questions, so I thought that I should be answering them in this updated video. First step here is to download the docker compose file; you can directly download it from here and it will open a raw file of this which is available on GitHub user content or you can click on file on GitHub. This file will be available here; you can of course download it here and get started. I have already downloaded and it is available in C:\\data\\Docker\\frappe, so this PWD.yml file is downloaded here and all the information is provided here in the link. It is available on C:\\Docker\\frappe and pw.\n\n## Preparing the Environment\n\nWhat we need to do is that once this file is available we need to run this command on any Docker environment, whether Linux or Windows. For the sake of this tutorial I'll be using PowerShell; you can use a terminal in a Linux environment also. I’ll simply go here: CD C:\\data\\Docker\\frappe; it all depends where you have stored it. So as I mentioned that I have stored it here; it could be any path for you. Let me show you my Docker environment. Here you can see in Docker there is no container right now, there is no volume right now; there are these images of frappe because these images were already downloaded and I don't want to download them again. I want to show you the content of this yaml file so that you understand it better.\n\n## Understanding the Compose File\n\nI’ll be just opening this in Visual Studio Code. These are all the services: there is a back‑end container which will be created; then there is configurator, create site will be created as a service, and then there is DB which will be created as a service. These volumes also will be created: DB data, redis cache, site data. All these containers will be created and one network will be created. If I go to DB, you will see that DB will be using the image of MariaDB 10.6; localhost and password will be admin. So this is how it will be configured. You can see that it will be using the latest image of ERPNext version 15.4. These images are having predefined configuration; you don't need to do any configuration here.\n\n## Running Docker Compose\n\nNow I’ll run this command: Docker compose -p PWD -f pw.yml up. It will show me all the commands before running that I’ll just open this containers here right now; there is no container, so it will start creating the container. I’ll press enter and it will show me everything what is happening right now. So I’ll be able to see what is being created; all the logs will be available. Here you can see that it has started creating the containers: there are 10 of 11 containers and right now there is one container configurator which has stopped because it created the configuration and it stopped, and right now there is one more which is create site. It is creating the site; at the moment it will create the site front‑end completely then it will also stop.\n\n## Container Lifecycle and Configuration\n\nI can see here that it is installing ERPNext and it is doing everything by itself; we are not touching anything. So we'll be waiting for this to be completed because it will install the frappe, it will install the ERPNext as an app and where it has been defined if I open that file in Visual Studio again in configurator it has created the configuration of the database. In create site you can see here it had to wait for the DB container to start and redis container to start. It created the bench new site admin password is admin, dbot password is admin, and then it installed the application ERPNext and it created the site as front‑end.\n\n## Inspecting Running Containers\n\nIf I go to the stack I can just run this stack again so all the containers will start again automatically. These two containers will exit again because they have done their job. If I try to access this I'll be going here to localhost callon 880 you can see here that ERPNext is already running and now your question was what is the user ID and password. So we saw in the configuration file also the password for the site is admin.\n\n## Accessing MariaDB Inside a Container\n\nIn Docker Desktop I can click on Terminal and run all these commands here. For example, MySQL -p it will ask for the password; password is admin. I can again log into the terminal directly from here. So I can exit this and show you the docker ps which will give me list of all the containers. Create site has created the site which is called front‑end and front‑end is also the container name, so we’ll see this PWD_front‑end-1.\n\n## Viewing Site Configuration\n\nNow I can cat the configuration file to show you what is the content here. This is the configuration of the DB server and default site is front‑end; location of redis cache is here. If I show you the site which is there, so site name is front‑end, you can see here site configuration."
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 3,
+  "videoId": "5-zgASQKkKQ",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This video introduces DsPy, a Python framework that turns language‑model pipelines into programmable, optimizable systems. It explains how to define language models, signatures, modules, data handling, metrics and optimizers, then walks through building a multihop question‑answering pipeline, compiling it for performance, and comparing compiled vs uncompiled results. The tutorial equips viewers with the fundamentals of DsPy’s architecture, practical code snippets, and best practices for prompt and weight optimization.",
+  "chapters": [
+    {
+      "title": "Introduction & Motivation",
+      "description": "Overview of DsPy, why it’s needed compared to LangChain or LlamaIndex.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-motivation"
+    },
+    {
+      "title": "What is DsPy?",
+      "description": "Definition of DsPy as a prompt‑and‑weight optimizer for LLM pipelines.",
+      "startTime": 60.5,
+      "endTime": 140.0,
+      "slug": "what-is-dspy"
+    },
+    {
+      "title": "DsPy Architecture",
+      "description": "How DsPy separates flow from parameters and introduces optimizers.",
+      "startTime": 140.0,
+      "endTime": 220.0,
+      "slug": "dspy-architecture"
+    },
+    {
+      "title": "Programming in DSP vs PyTorch",
+      "description": "Analogy between defining neural networks in PyTorch and programs in DSP.",
+      "startTime": 220.0,
+      "endTime": 300.0,
+      "slug": "programming-in-dsp-vs-pytorch"
+    },
+    {
+      "title": "Core Building Blocks",
+      "description": "Language models, signatures, modules, data, metrics, optimizers.",
+      "startTime": 300.0,
+      "endTime": 520.0,
+      "slug": "core-building-blocks"
+    },
+    {
+      "title": "Setting Up a Language Model",
+      "description": "Configuring OpenAI or local models in DSP.",
+      "startTime": 520.0,
+      "endTime": 640.0,
+      "slug": "setting-up-a-language-model"
+    },
+    {
+      "title": "Defining Signatures",
+      "description": "Using signatures for prompt abstraction.",
+      "startTime": 640.0,
+      "endTime": 720.0,
+      "slug": "defining-signatures"
+    },
+    {
+      "title": "Implementing Modules",
+      "description": "Creating custom modules like Chain of Thought.",
+      "startTime": 720.0,
+      "endTime": 840.0,
+      "slug": "implementing-modules"
+    },
+    {
+      "title": "Building a Multihop Q&A Pipeline",
+      "description": "Putting modules together into a pipeline.",
+      "startTime": 840.0,
+      "endTime": 1000.0,
+      "slug": "building-a-multihop-q-a-pipeline"
+    },
+    {
+      "title": "Optimizing with Teleprompters",
+      "description": "Using bootstrapped few‑shot optimizers to tune the pipeline.",
+      "startTime": 1000.0,
+      "endTime": 1120.0,
+      "slug": "optimizing-with-teleprompters"
+    },
+    {
+      "title": "Saving and Loading Pipelines",
+      "description": "Persisting optimized programs for reuse.",
+      "startTime": 1120.0,
+      "endTime": 1175.0,
+      "slug": "saving-and-loading-pipelines"
+    }
+  ],
+  "summary": "## Key Concepts\n\n- **DsPy Overview** – A framework that separates *flow* from *parameters* (prompts/weights) and introduces optimizers.\n- **Building Blocks**\n  - **Language Models** – Configure with `ds.configure(lm=\"gpt3-turbo\")` or local models via `dsp.do_local(\"model-name\")`.\n  - **Signatures** – Declarative input‑output spec (`question > answer`). Handles prompt generation internally.\n  - **Modules** – Encapsulate prompting logic (e.g., Chain of Thought, Predict). Implemented by inheriting `ds.Module` with `__init__` and `forward`.\n  - **Data** – Use `dsp.do_example(question=\"...\")` to create datasets; supports inputs, intermediate labels, final labels.\n  - **Metrics** – Functions returning scores (accuracy, exact match). Built‑ins: `answer_exact_match`, `answer_passage_match`.\n  - **Optimizers** – Tune prompts or weights. Algorithms: bootstrap few‑shot, random search, finetune, etc.\n- **Pipeline Example** – Multihop Q&A built with modules, compiled via an optimizer for speed and quality improvement.\n- **Compilation vs Runtime** – Compiled pipelines are faster and can be saved/loaded (`program.save`, `program.load`).\n\n> [!TIP]  Use small datasets (5‑10 examples) to start; scale up as you learn the optimizer choices.\n> \n> [!NOTE]  Optimizers automatically handle both prompt tuning and weight adjustment based on your metric.\n> \n> [!IMPORTANT]  Always provide a clear signature; DsPy handles the rest, eliminating manual prompt engineering.",
+  "transcription": "## Introduction & Motivation\n\nHello world, so in this video I'm going to give an overview of the DSP framework and motivate as to why we need another framework while we have frameworks like LangChain and LlamaIndex. I'm going to start with an overview of the different building blocks of the DSi framework such as the signature modules language model and optimizers etc and I'm going to end the video by implementing a quick pipeline for multihop question answering which is slightly more complicated compared to a normal question answering Pipeline and we're going to compile it in order to optimize the pipeline and finally I'm going to show the difference between the compiled and the uncompiled version. Hopefully by the end of this video you'll have a better understanding of how to use DSP in order to build efficient pipelines and how to improve your pipeline whenever you use dsy rather than just implementing with any other framework and just letting it run without optimizing it.\n\n## What is DsPy?\n\nSo what is DSP? DSP is a framework for algorithmically optimizing your language model prompts and the weights. These days we even though the language models are quite sophisticated we cannot escape building a pipeline for example if we can easily have a retrieval system that goes with a language model and we can have more than one database from which we retrieve the documents and we can also have multiple language models each specialized in different tasks. In order to deal with this complex pipeline we generally have to break down the problem into different steps and then we need to prompt your language model until each of the step works in isolation. Basically if you have two language models then you will have to prompt engineer each of the language models separately and putting them together is completely another story.\n\n## DsPy Architecture\n\nDSP does two things. First, it separates the flow of your program from the parameters – which are the language model prompts and the weights. Second, DSP introduces optimizers so these optimizers can be used to tune both the prompt and the weight so that we actually don't have to worry about prompt engineering at all. DSP converts the training of the end‑to‑end pipeline into a programming problem rather than a prompt engineering problem.\n\n## Programming in DSP vs PyTorch\n\nIn PyTorch, you typically have an init where we define the different layers like convolution and linear layers, and then a forward function that takes input X and passes it through all the layers. Similarly in DSP, to define a program you need to inherit from the ds.Module and each module has a unit function. We pass parameters like retriever or Chain of Thought inside that and then when we are given an input—for example in a question answering system—the question is passed to the forward function and processed through all these components until we get the output.\n\n## Core Building Blocks\n\nThe main building blocks are language models, signature modules, data, metrics, and optimizers. Language models are where you define the LLM you’ll use. Signatures declare input‑output behavior like question > answer or sentence > sentiment. Modules abstract prompting logic; for example Chain of Thought is a module that adds reasoning steps to the prompt. Data handling uses dsp.do_example to create datasets with inputs, intermediate labels, and final labels. Metrics are functions that score outputs against expected results, e.g., exact match or accuracy. Optimizers tune prompts or weights using algorithms like bootstrap few‑shot or finetune.\n\n## Setting Up a Language Model\n\nIf you want to use an OpenAI model, you do dsp.do_openai and provide the model name. Then configure with ds.configure(lm=\"gpt3-turbo\") to tell DSP which model to use. For a local model like llama, you do dsp.do_local(\"model-name\"). If the model isn’t downloaded locally, run amr.run latest or amr.run mistal latest to pull it.\n\n## Defining Signatures\n\nA signature is a declarative specification of input‑output behavior. For question answering you write question > answer; for sentiment classification sentence > sentiment. In DSP, you pass the signature to dsp.predict and it handles prompt construction automatically.\n\n## Implementing Modules\n\nTo implement a module, inherit from ds.Module, define __init__ where you process the signature, and forward where you pass data through. For Chain of Thought, add \"step by step\" to the output fields so the model generates reasoning steps.\n\n## Building a Multihop Q&A Pipeline\n\nYou create a class that inherits from ds.Module, compose your retriever, chain of thought, and predictor modules. The forward method chains these components so the input question is retrieved, reasoned over, and answered.\n\n## Optimizing with Teleprompters\n\nImport the optimizer from dsp.prompt_module, define a config based on your compute resources, create an instance passing the config and metric. Compile the program with teleprompter.compile(program, training_set). This is equivalent to training in PyTorch.\n\n## Saving and Loading Pipelines\n\nAfter compilation you can save the program with program.save(\"path/to/file\") and later load it with Program().load(\"path/to/file\"). This allows you to deploy the optimized pipeline without retraining."
+}

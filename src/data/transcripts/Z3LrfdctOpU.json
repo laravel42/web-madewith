@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 3,
+  "videoId": "Z3LrfdctOpU",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This video walks through building a GPT‑powered recommendation app with SvelteKit, Tailwind CSS, and Vercel Edge Functions. It covers setting up the UI, managing reactive state in Svelte, constructing prompts for OpenAI’s gpt‑3 model, and streaming responses via Vercel Edge to deliver instant feedback. Viewers learn how to integrate OpenAI, deploy edge functions, and create a responsive front‑end that displays recommendations as they stream.",
+  "chapters": [
+    {
+      "title": "Introduction & Project Overview",
+      "description": "Overview of the GPT recommendation app, tech stack, and demo walk‑through.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-project-overview"
+    },
+    {
+      "title": "UI Structure & Tailwind Styling",
+      "description": "Explains HTML layout, form controls, and Tailwind usage.",
+      "startTime": 60.5,
+      "endTime": 121.0,
+      "slug": "ui-structure-tailwind-styling"
+    },
+    {
+      "title": "State Variables & Reactive Bindings",
+      "description": "Details the Svelte state used for categories, descriptors, and API responses.",
+      "startTime": 121.0,
+      "endTime": 181.5,
+      "slug": "state-variables-reactive-bindings"
+    },
+    {
+      "title": "Search Function Logic",
+      "description": "Shows how the search button triggers an API call and manages state.",
+      "startTime": 181.5,
+      "endTime": 242.0,
+      "slug": "search-function-logic"
+    },
+    {
+      "title": "Edge Function Endpoint",
+      "description": "Explores the SvelteKit endpoint that streams data from OpenAI.",
+      "startTime": 242.0,
+      "endTime": 302.5,
+      "slug": "edge-function-endpoint"
+    },
+    {
+      "title": "Streaming & State Update",
+      "description": "Handles incoming chunks, updates state, and parses recommendations.",
+      "startTime": 302.5,
+      "endTime": 363.0,
+      "slug": "streaming-state-update"
+    },
+    {
+      "title": "Rendering Recommendations",
+      "description": "Shows how the UI displays partial and full recommendations.",
+      "startTime": 363.0,
+      "endTime": 423.5,
+      "slug": "rendering-recommendations"
+    },
+    {
+      "title": "Deploying with Vercel Edge",
+      "description": "Configures SvelteKit for edge deployment and deploys to Vercel.",
+      "startTime": 423.5,
+      "endTime": 484.0,
+      "slug": "deploying-with-vercel-edge"
+    },
+    {
+      "title": "Wrap‑up & Resources",
+      "description": "Summarizes key points and provides links.",
+      "startTime": 484.0,
+      "endTime": 570.0,
+      "slug": "wrapup-resources"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!TIP] **SvelteKit Reactive State** – Use `$:` blocks to react to changes in `searchResponse` and update the UI automatically.\n> [!IMPORTANT] **Edge Functions for Streaming** – Enable streaming by setting `streamed: true` in OpenAI payload; Vercel Edge functions deliver data chunk‑by‑chunk.\n\n## Architecture\n- **Front‑end**: Tailwind‑styled form, reactive variables (`cinemaType`, `selectedCategories`, `specificDescriptors`).\n- **Back‑end**: SvelteKit endpoint `/api/get-recommendations` calls OpenAI.\n- **Deployment**: Vercel with adapter‑edge, `adapter-auto` replaced by `adapter-edge`.\n\n## Prompt Construction\n```js\nconst prompt = `Give me five ${cinemaType} recommendations that match these categories: ${selectedCategories.join(', ')}. ${specificDescriptors}`;\n```\n- Includes data format instructions for a numbered list with title and description.\n\n## Streaming Logic\n1. Call endpoint with `streamed:true`.\n2. Receive chunks; append to `searchResponse` string.\n3. Split by double newlines to form `recommendations` array.\n4. Render partial or complete items as cards.\n\n## UI Flow\n- **Dropdown** selects TV show/movie/none.\n- **Checkboxes** list 50 categories.\n- **Textarea** for custom descriptors.\n- **Button** triggers `search()`; disables while loading.\n\n> [!NOTE] **Loading & Error States** – Show spinner or error message when API fails.\n\n## Deployment Steps\n1. Install `@sveltejs/adapter-edge`.\n2. Set `edge: true` in `svelte.config.js`.\n3. Deploy to Vercel; functions auto‑convert to Edge.\n\n## Resources\n- GitHub repo link provided.\n- Vercel template link for instant clone and deploy.",
+  "transcription": "## Introduction & Project Overview\n\nToday let’s build an OpenAI application using SvelteKit and Vercel Edge Functions. I’ll reference a project I recently built so you can see an example of how to create your own GPT‑3 application.\n\nFirst, let’s take a quick look at the app we’ll be working with. It recommends shows or movies based on criteria the user inputs. You can select whether you want a show, movie, or both; choose some categories that interest you and add as detailed a description as you like. For example, we might say it must have at least two seasons and be on Netflix.\n\nWhen we click the button, GPT‑3 generates five recommendations based on our criteria.\n\n## UI Structure & Tailwind Styling\n\nOpen the code to see how it works. We’re using Tailwind for styling. At the top is the header with the title. Below that is a dropdown to select the media type we’re looking for next, followed by checkboxes generated from an array of 50 categories. There’s also a textarea for any specific instructions. Finally, the “Curate My List” button calls our search function when clicked.\n\nEach field in this form is bound to a reactive value: the textarea is bound to `specificDescriptors`. We’ll discuss these variables shortly.\n\n## State Variables & Reactive Bindings\n\nWe have our category types array of 50 items. Reactive state includes `cinemaType` bound to the dropdown (default TV show), `selectedCategories` bound to checkboxes, `specificDescriptors` bound to the textarea, and `searchResponse`, a string that will hold the raw API response. We also track `loading` and `error`. The final array, `recommendations`, will contain the five parsed recommendations.\n\n## Search Function Logic\n\nThe `search()` function runs when the user clicks “Curate My List.” If `loading` is true, we return early to prevent spamming. We reset `recommendations`, `searchResponse`, and any previous stream, then set `loading` to true.\n\nWe construct a prompt based on the fields: something like \"Give me five TV show recommendations that match these categories: X, Y, Z with this description…\". The prompt also tells GPT‑3 to return a numbered list with title and description.\n\n## Edge Function Endpoint\n\nThe `/api/get-recommendations` Edge function receives the prompt, builds a payload for GPT‑3 with `streamed: true`, and calls the helper `openaiStream`. This opens a stream that returns chunks of text as they’re generated instead of waiting for the entire response.\n\nWe return each chunk to the client in real time.\n\n## Streaming & State Update\n\nBack on the front end, as we receive each chunk from the stream, we append it to `searchResponse`. The reactive `$:` block watches `searchResponse`; whenever a new chunk arrives, it splits the string by double newlines into individual recommendations and maps them into objects with `title` and `description`.\n\nIf a recommendation is still being streamed, its description remains incomplete; once the stream ends we have all five complete items.\n\n## Rendering Recommendations\n\nIn the HTML, we loop over `recommendations`. For each item, if it has a title and description, we render them in a card. If it’s incomplete (still streaming), we display the incoming text directly so the user sees progress.\n\nThis approach provides instant feedback rather than waiting for the entire API call to finish.\n\n## Deploying with Vercel Edge\n\nTo make our service functions become Edge Functions on Vercel, we need `adapter-edge` instead of the default `adapter-auto`. Install it, update `svelte.config.js`, and set `edge: true`. When deployed, Vercel automatically turns endpoints into edge‑optimized functions.\n\nThe result is a low‑latency stream from OpenAI to the browser.\n\n## Wrap‑up & Resources\n\nThat’s how you can use OpenAI with Vercel Edge functions in a SvelteKit application. Streaming data from an edge function creates a much better user experience because you don’t have to wait the extra seconds for the entire response.\n\nThe code is open source; I’ll link the GitHub repo below, and there’s also a Vercel template you can clone and deploy with one click."
+}

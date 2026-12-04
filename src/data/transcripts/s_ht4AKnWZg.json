@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 3,
+  "videoId": "s_ht4AKnWZg",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial guides developers through creating a RESTful API with Python’s Flask framework, covering both vanilla Flask techniques and the more structured Flask‑RESTful extension. It explains micro‑framework concepts, routing, HTTP verbs, JSON handling, response codes, and best practices for maintainable code. By comparing direct route decorators to resource classes, viewers learn how to scale from simple prototypes to cleaner, production‑ready APIs using Flask‑RESTful’s organized architecture.",
+  "chapters": [
+    {
+      "title": "Introduction to Flask and API Options",
+      "description": "Overview of Flask micro‑framework and the two approaches: vanilla Flask vs. Flask‑RESTful.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-to-flask-and-api-options"
+    },
+    {
+      "title": "What is Flask?",
+      "description": "Explanation of Flask as a micro‑framework and its core philosophy.",
+      "startTime": 60.5,
+      "endTime": 121.0,
+      "slug": "what-is-flask"
+    },
+    {
+      "title": "Setting Up the Environment",
+      "description": "Installing Flask and Flask‑RESTful via pip and Conda setup.",
+      "startTime": 121.0,
+      "endTime": 170.5,
+      "slug": "setting-up-the-environment"
+    },
+    {
+      "title": "Hello World with Vanilla Flask",
+      "description": "Creating a basic Flask app and running it.",
+      "startTime": 170.5,
+      "endTime": 232.0,
+      "slug": "hello-world-with-vanilla-flask"
+    },
+    {
+      "title": "Returning JSON Instead of HTML",
+      "description": "Converting plain text responses to JSON in vanilla Flask.",
+      "startTime": 232.0,
+      "endTime": 300.5,
+      "slug": "returning-json-instead-of-html"
+    },
+    {
+      "title": "Adding Multiple Routes and HTTP Methods",
+      "description": "Demonstrating GET parameters and POST handling in vanilla Flask.",
+      "startTime": 300.5,
+      "endTime": 385.0,
+      "slug": "adding-multiple-routes-and-http-methods"
+    },
+    {
+      "title": "Response Codes in Vanilla Flask",
+      "description": "Setting custom HTTP status codes for responses.",
+      "startTime": 385.0,
+      "endTime": 450.5,
+      "slug": "response-codes-in-vanilla-flask"
+    },
+    {
+      "title": "Recap of Vanilla Flask Approach",
+      "description": "Summarizing pros and cons of using plain Flask for APIs.",
+      "startTime": 450.5,
+      "endTime": 515.0,
+      "slug": "recap-of-vanilla-flask-approach"
+    },
+    {
+      "title": "Introducing Flask‑RESTful",
+      "description": "Overview of the Flask‑RESTful extension and its benefits.",
+      "startTime": 515.0,
+      "endTime": 580.5,
+      "slug": "introducing-flaskrestful"
+    },
+    {
+      "title": "Setting Up Flask‑RESTful",
+      "description": "Installing and importing the necessary modules.",
+      "startTime": 580.5,
+      "endTime": 640.0,
+      "slug": "setting-up-flaskrestful"
+    },
+    {
+      "title": "Defining Resources",
+      "description": "Creating a class that inherits from Resource to handle GET and POST.",
+      "startTime": 640.0,
+      "endTime": 720.5,
+      "slug": "defining-resources"
+    },
+    {
+      "title": "Running the Flask‑RESTful API",
+      "description": "Testing endpoints with curl and comparing outputs.",
+      "startTime": 720.5,
+      "endTime": 785.0,
+      "slug": "running-the-flaskrestful-api"
+    },
+    {
+      "title": "Comparing Code Structure",
+      "description": "Highlighting differences between vanilla Flask and Flask‑RESTful implementations.",
+      "startTime": 785.0,
+      "endTime": 845.5,
+      "slug": "comparing-code-structure"
+    },
+    {
+      "title": "Future Topics and Wrap‑Up",
+      "description": "Mentioning additional topics like error handling and authentication.",
+      "startTime": 845.5,
+      "endTime": 922.19,
+      "slug": "future-topics-and-wrapup"
+    }
+  ],
+  "summary": "## Key Concepts\n> **Micro‑framework** – Lightweight set of components that simplify web development.\n> \n> **Routing** – `@app.route` in vanilla Flask maps URLs to functions; in Flask‑RESTful use `Resource` classes and `api.add_resource()`.\n> \n> **HTTP verbs** – Demonstrated GET, POST (with optional methods list) and response status codes (200 default, 201 for created).\n> \n> **JSON responses** – Use `jsonify` or `return jsonify(...)` to send JSON with correct `Content-Type`.\n> \n> **Code maintainability** – Flask‑RESTful promotes separation of concerns: each resource handles its own HTTP methods, reducing clutter compared to many decorated functions.\n> \n> **Best practices** – Flask‑RESTful aligns with industry standards for REST APIs, encouraging clean structure and easier extension (e.g., authentication, error handling).",
+  "transcription": "## Introduction to Flask and API Options\n\nHi, in this video we’ll take a look at how you can build a REST API using Python and Flask. The video will specifically focus on two different approaches or options for building these REST APIs. Both will use Flask, but the first option uses vanilla Flask and the second uses a Flask extension called Flask‑RESTful.\n\n## What is Flask?\n\nIf you’re not familiar with Flask, it’s referred to as a micro framework for building web applications. The idea of a micro framework is that it provides a very basic set of components to help you build web applications, unlike a heavy or bloated framework.\n\n## Setting Up the Environment\n\nTo get started, you need to run `pip install flask`. For the second option, run `pip install flask-restful`. I’ve already done this in a Conda environment, but you can also use pip directly.\n\n## Hello World with Vanilla Flask\n\nHere’s a very basic Hello World Flask application. You can run it by typing `flask run` after exporting the environment variable or by running `python app.py`. The built‑in debugging server is handy for development.\n\n## Returning JSON Instead of HTML\n\nThe default response type is HTML, which isn’t ideal for a REST API. To return JSON, import `jsonify` from Flask and use it to convert your data into JSON format. The content‑type header will automatically be set to `application/json`.\n\n## Adding Multiple Routes and HTTP Methods\n\nYou can add more routes with the `@app.route()` decorator. For example, a route that accepts a value like `/multiply/<int:num>` or one that handles both GET and POST requests by specifying `methods=['GET', 'POST']`. Inside the function you can inspect `request.method` to branch logic.\n\n## Response Codes in Vanilla Flask\n\nThe default response code for a GET is 200. For POST, if you create something new, you might want to return 201. You can specify the status code by returning a tuple like `(jsonify(data), 201)`.\n\n## Recap of Vanilla Flask Approach\n\nUsing vanilla Flask is quick for small prototypes, but as your project grows the code can become harder to maintain. That’s where extensions like Flask‑RESTful come in.\n\n## Introducing Flask‑RESTful\n\nFlask‑RESTful is an extension that incorporates industry best practices for building REST APIs. It provides a `Resource` class to encapsulate routes and HTTP methods, leading to cleaner, more maintainable code.\n\n## Setting Up Flask‑RESTful\n\nFirst import `Flask` and `Api` from flask_restful. Create an instance of `Api` passing the Flask app, then add resources with `api.add_resource(ResourceClass, '/path')`.\n\n## Defining Resources\n\nDefine a class that extends `Resource`. Inside, implement methods like `get()` or `post()`, which Flask‑RESTful automatically maps to the corresponding HTTP verbs.\n\n## Running the Flask‑RESTful API\n\nWhen you call `/multiply/22` or POST to `/echo`, the responses are identical to the vanilla Flask version, but the code structure is cleaner.\n\n## Comparing Code Structure\n\nIn Flask‑RESTful you don’t decorate every function with routes; instead, resources are added once to the API. This separates concerns and makes the code easier to read.\n\n## Future Topics and Wrap‑Up\n\nWe haven’t covered exception handling, authentication, or other components typically required for a production API. This video is a starting point to help you on your journey to build REST APIs with Flask and Flask‑RESTful."
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 3,
+  "videoId": "xg2hQLAlKyI",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "Discover how to integrate ComfyUI with Open WebUI for local image generation, covering node‑based Stable Diffusion pipelines, model selection from CivitAI and IMGSIS, workflow export/import via JSON, port configuration, prompt handling, and practical examples of generating images on a 4090 GPU. The guide emphasizes setting up ComfyUI locally, connecting it to Open WebUI’s image generation engine, verifying server connections, and troubleshooting node mismatches for seamless, privacy‑preserving AI art creation.",
+  "chapters": [
+    {
+      "title": "Introduction and Overview",
+      "description": "Introduces the purpose of integrating ComfyUI with Open WebUI for local image generation.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-and-overview"
+    },
+    {
+      "title": "What Is ComfyUI?",
+      "description": "Explains ComfyUI as a node‑based framework for Stable Diffusion pipelines.",
+      "startTime": 60.5,
+      "endTime": 120.0,
+      "slug": "what-is-comfyui"
+    },
+    {
+      "title": "Downloading and Installing ComfyUI",
+      "description": "Walks through downloading ComfyUI for Windows, macOS, or Linux.",
+      "startTime": 120.0,
+      "endTime": 180.5,
+      "slug": "downloading-and-installing-comfyui"
+    },
+    {
+      "title": "Choosing and Downloading Models",
+      "description": "Shows how to select base models from CivitAI and IMGSIS.",
+      "startTime": 180.5,
+      "endTime": 240.0,
+      "slug": "choosing-and-downloading-models"
+    },
+    {
+      "title": "Exporting a Workflow as JSON",
+      "description": "Demonstrates exporting the default image generation workflow.",
+      "startTime": 240.0,
+      "endTime": 300.5,
+      "slug": "exporting-a-workflow-as-json"
+    },
+    {
+      "title": "Configuring Open WebUI for ComfyUI",
+      "description": "Details enabling image generation and setting the engine.",
+      "startTime": 300.5,
+      "endTime": 360.0,
+      "slug": "configuring-open-webui-for-comfyui"
+    },
+    {
+      "title": "Verifying Server Connection",
+      "description": "Shows how to confirm the correct port and connection status.",
+      "startTime": 360.0,
+      "endTime": 420.5,
+      "slug": "verifying-server-connection"
+    },
+    {
+      "title": "Uploading the Workflow JSON",
+      "description": "Guides uploading the exported JSON into Open WebUI.",
+      "startTime": 420.5,
+      "endTime": 480.0,
+      "slug": "uploading-the-workflow-json"
+    },
+    {
+      "title": "Ensuring Node Compatibility",
+      "description": "Explains checking that nodes match between ComfyUI and the uploaded JSON.",
+      "startTime": 480.0,
+      "endTime": 540.5,
+      "slug": "ensuring-node-compatibility"
+    },
+    {
+      "title": "Running a Test Generation",
+      "description": "Performs an image generation example using Open WebUI.",
+      "startTime": 540.5,
+      "endTime": 600.0,
+      "slug": "running-a-test-generation"
+    },
+    {
+      "title": "Adding Custom Workflows",
+      "description": "Shows how to import alternative workflows from external sources.",
+      "startTime": 600.0,
+      "endTime": 644.88,
+      "slug": "adding-custom-workflows"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!NOTE]\n> *ComfyUI* is a **node‑based framework** that runs Stable Diffusion pipelines locally.\n> \n> ### Setting up ComfyUI\n> - Download from the official site or GitHub for Windows, macOS, or Linux. \n> - Install and launch; it opens a node editor interface.\n> - Download a **base model** (e.g., RealVivit‑XL 5.0) from CivitAI or IMGSIS.\n> - Place the model files in the ComfyUI `models` folder.\n> \n> ### Choosing Models\n> - Use IMGSIS rankings to compare realism and quality.\n> - Inspect community prompts and results for desired style.\n> \n> ### Exporting a Workflow\n> - In ComfyUI, open the desired workflow (e.g., default image‑generation graph).\n> - Select **Export API**; download the JSON representation.\n> \n> ### Configuring Open WebUI\n> 1. **Enable Image Generation** in Admin → Settings → Images.\n> 2. Set **Image generation engine** to `ComfyUI`.\n> 3. Specify **Base URL** (e.g., `http://127.0.0.1:8000`).\n>    - Verify port by visiting `localhost:8000` or using `netstat -ano`.\n> 4. Upload the exported JSON workflow via Admin → Workflows.\n> 5. Ensure node names in the JSON match those in ComfyUI; if not, use ChatGPT to map them.\n> \n> ### Prompt Handling\n> - Positive prompt goes into the **Text** node (e.g., \"beautiful scenery nature glass bottle\").\n> - Negative prompt is added to a separate **Negative** node.\n> \n> ### Generating Images\n> - In Open WebUI, enter prompts and click **Run**; generation takes 3‑5 s on a 4090 GPU.\n> - Example: \"astronaut at a concert\" produces an image via the local ComfyUI workflow.\n> \n> ### Troubleshooting\n> > [!IMPORTANT]\n> > *If server connection is not verified, double‑check the port and base URL.*\n> > *Node mismatches will halt generation; export/import correctly or use ChatGPT to reconcile node names.*\n> \n> ### Extending Workflows\n> - Import alternative workflows from forums or GitHub.\n> - Export with API and upload as described.\n> \n> ## Takeaways\n> - Local image generation keeps data private and speeds up inference.\n> - ComfyUI’s node system offers granular control over pipelines.\n> - Open WebUI serves as a convenient web interface to trigger these local workflows.\n> \n> Feel free to comment for deeper dives into specific workflows or advanced settings.",
+  "transcription": "## Introduction and Overview\n\nHello everyone, this is Professor Patterns. In this video I’ll show you how to add ComfyUI to Open WebUI so that you can generate images locally using downloaded models on your computer.\n\n## What Is ComfyUI?\n\nComfyUI is an open‑source, node‑based framework that lets us run Stable Diffusion pipelines. You can use it for text‑to‑image, image‑to‑image, image‑to‑video—essentially any visual generation task.\n\n## Downloading and Installing ComfyUI\n\nIf you don’t have ComfyUI yet, go to comfy.org and choose your operating system—Windows, Mac, or a manual install for Linux. All the steps are in the GitHub repository. Once downloaded, launch it; the first interface will look like this node editor.\n\n## Choosing and Downloading Models\n\nYou need a base model. Find one on CivitAI—here I’m using RealVivit‑XL 5.0. On IMGSIS you can see rankings; compare images to pick the most realistic for your style. Download the model files and drop them into ComfyUI’s models folder.\n\n## Exporting a Workflow as JSON\n\nOpen the desired workflow in ComfyUI, then select Export API. This downloads a JSON file that represents your node graph—ready to upload into Open WebUI.\n\n## Configuring Open WebUI for ComfyUI\n\nIn Open WebUI, go to Admin → Settings → Images. Enable image generation if it’s not on. Change the engine from OpenAI to ComfyUI. Set the base URL—usually http://127.0.0.1:8000 for a local install.\n\n## Verifying Server Connection\n\nVisit localhost:8000 in your browser; you should see the same workflow interface as ComfyUI desktop. If that doesn’t work, open a command prompt and run netstat -ano to find which port ComfyUI is listening on. Enter that port in Open WebUI’s base URL.\n\n## Uploading the Workflow JSON\n\nBack in Admin, click to upload a workflow JSON file. Select the file you exported earlier—this adds the node graph to Open WebUI’s list of available workflows.\n\n## Ensuring Node Compatibility\n\nIf any nodes don’t match, the workflow won’t run. Use ChatGPT to compare your workflow nodes with the JSON structure or adjust the node names accordingly.\n\n## Running a Test Generation\n\nEnter a prompt—\"astronaut at a concert\"—and click Run. On my 4090 GPU it takes about 4‑5 seconds and generates the image through the ComfyUI workflow.\n\n## Adding Custom Workflows\n\nIf you want a different style, find a workflow online, export it with API, and upload it into Open WebUI just like before. The process remains the same."
+}

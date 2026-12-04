@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 3,
+  "videoId": "bdcgBKqzEko",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "NestJS Tutorial #14 teaches how to integrate Passport authentication with session management in a NestJS application, covering middleware setup, passport initialization, custom session serializers, local strategy, guard creation, route protection, and cookie handling. The video walks through adding Passport to main.ts, configuring the Auth module, implementing serialize/deserialize logic, building custom guards for login and authentication checks, testing routes, and explaining session persistence with cookies.",
+  "chapters": [
+    {
+      "title": "Setting Up Passport Middleware",
+      "description": "Initializing passport and session middleware in main.ts.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "setting-up-passport-middleware"
+    },
+    {
+      "title": "Configuring Auth Module for Sessions",
+      "description": "Registering Passport module with session support in auth.module.ts.",
+      "startTime": 60.5,
+      "endTime": 120.0,
+      "slug": "configuring-auth-module-for-sessions"
+    },
+    {
+      "title": "Testing Initial Login Without Serialization",
+      "description": "Attempting login without serialize/deserialize functions.",
+      "startTime": 120.0,
+      "endTime": 180.0,
+      "slug": "testing-initial-login-without-serialization"
+    },
+    {
+      "title": "Creating Session Serializer Class",
+      "description": "Defining a class extending PassportSerializer and injecting UserService.",
+      "startTime": 180.0,
+      "endTime": 240.0,
+      "slug": "creating-session-serializer-class"
+    },
+    {
+      "title": "Implementing serializeUser",
+      "description": "Defining how to store user data in session.",
+      "startTime": 240.0,
+      "endTime": 300.0,
+      "slug": "implementing-serializeuser"
+    },
+    {
+      "title": "Implementing deserializeUser",
+      "description": "Defining how to retrieve user from session data.",
+      "startTime": 300.0,
+      "endTime": 360.0,
+      "slug": "implementing-deserializeuser"
+    },
+    {
+      "title": "Registering Serializer Provider",
+      "description": "Adding SessionSerializer to providers array.",
+      "startTime": 360.0,
+      "endTime": 420.0,
+      "slug": "registering-serializer-provider"
+    },
+    {
+      "title": "Testing Serialization Flow",
+      "description": "Verifying serialize/deserialize during login.",
+      "startTime": 420.0,
+      "endTime": 480.0,
+      "slug": "testing-serialization-flow"
+    },
+    {
+      "title": "Custom LocalAuthGuard Creation",
+      "description": "Building a guard that extends AuthGuard('local').",
+      "startTime": 480.0,
+      "endTime": 540.0,
+      "slug": "custom-localauthguard-creation"
+    },
+    {
+      "title": "Applying Guard to Login Route",
+      "description": "Using LocalAuthGuard on controller login endpoint.",
+      "startTime": 540.0,
+      "endTime": 600.0,
+      "slug": "applying-guard-to-login-route"
+    },
+    {
+      "title": "Protecting Routes with AuthGuard",
+      "description": "Ensuring only authenticated users can access certain endpoints.",
+      "startTime": 600.0,
+      "endTime": 660.0,
+      "slug": "protecting-routes-with-authguard"
+    },
+    {
+      "title": "Creating Authentication Guard",
+      "description": "Guard that checks request.isAuthenticated() for protected routes.",
+      "startTime": 660.0,
+      "endTime": 720.0,
+      "slug": "creating-authentication-guard"
+    },
+    {
+      "title": "Testing Route Protection",
+      "description": "Demonstrating 403 response when not authenticated.",
+      "startTime": 720.0,
+      "endTime": 780.0,
+      "slug": "testing-route-protection"
+    },
+    {
+      "title": "Cookie Persistence and Expiry",
+      "description": "Showing how cookies are stored and expire after one minute.",
+      "startTime": 780.0,
+      "endTime": 840.0,
+      "slug": "cookie-persistence-and-expiry"
+    },
+    {
+      "title": "Planning Session Store Integration",
+      "description": "Discussing moving from memory store to persistent store like MySQL.",
+      "startTime": 840.0,
+      "endTime": 1195.16,
+      "slug": "planning-session-store-integration"
+    }
+  ],
+  "summary": "## Key Concepts\n- **Passport Initialization**: `app.use(passport.initialize());` and `app.use(passport.session());`\n- **Auth Module Configuration**: Register Passport module with `{ session: true }`.\n- **Session Serializer**: Extend `PassportSerializer`, inject `UserService`, implement `serializeUser(user, done)` and `deserializeUser(id, done)`.\n- **Local Strategy**: Validate credentials, call `this.authService.validateUser()`.\n- **Custom Guard (`LocalAuthGuard`)**: Extends `AuthGuard('local')`, overrides `canActivate` to invoke `login(request)` after successful authentication.\n- **Authentication Guard**: Checks `request.isAuthenticated()`, returns 403 if not authenticated.\n- **Route Protection**: Apply guards via `@UseGuards(LocalAuthGuard)` or `@UseGuards(AuthGuard)` on controller methods.\n- **Cookie Handling**: Passport stores session ID in a cookie; server validates it on each request.\n- **Session Persistence**: Default memory store loses sessions on restart; plan to use external store (e.g., MySQL) next episode.\n\n> [!TIP] Persisting sessions requires configuring a store like Redis or a database; otherwise sessions are lost when the app restarts.\n\n> [!NOTE] The custom `LocalAuthGuard` not only authenticates but also logs in the user, triggering serialization.\n\n> [!IMPORTANT] Ensure `serializeUser` returns a minimal identifier (e.g., user ID) to keep session payload small.",
+  "transcription": "## Setting Up Passport Middleware\n\nAll right guys so we're back with another video. In this video I'm going to show you how we can integrate Passport with sessions. The very first step is we obviously need to go into our main.ts file and we need to enable passport by simply importing the passport library. We also need to call app.use, then we need to call passport.initialize() and then we need to call app.use(passport.session()). These two things you need to do.\n\n## Configuring Auth Module for Sessions\n\nWe also additionally need to make sure we go into the auth module and inside this passport module we need to enable it with sessions because if we don't it's not going to actually work. What we'll do is simply call the register method and just say session.\n\n## Testing Initial Login Without Serialization\n\nNow that we have that let's see what happens if we actually try to log in. We should not get a cookie back and that's completely fine because the reason why that's not happening is because of a couple reasons one we haven't set up serialize and deserialize user functions yet.\n\n## Creating Session Serializer Class\n\nInside the auth module inside utils we're going to create a new file called session-serializer. We're going to create a class called SessionSerializer that extends PassportSerializer and we will inject the user service because that's what we need to get the user itself.\n\n## Implementing serializeUser\n\nIn the SessionSerializer class we implement serializeUser(user, done). We simply pass in the user and call done(null, user). This tells Passport how to serialize the user into the session.\n\n## Implementing deserializeUser\n\nFor deserializeUser we take the id that was stored in the session, find the user via UserService.findOne(id) and call done(null, user). If not found we call done(null, null).\n\n## Registering Serializer Provider\n\nWe go into auth.module.ts and add the session serializer as a provider so that Nest can inject it.\n\n## Testing Serialization Flow\n\nNow we test the flow. When we log in, Passport will call serializeUser and later deserializeUser to attach user to request.user.\n\n## Custom LocalAuthGuard Creation\n\nWe create localguard.ts, define class LocalAuthGuard extending AuthGuard('local'), override canActivate to call super.canActivate and then request.login(result) to log the user in.\n\n## Applying Guard to Login Route\n\nWe replace the default AuthGuard with our LocalAuthGuard so that it logs in the user and triggers serialization.\n\n## Protecting Routes with AuthGuard\n\nCreate an auth status route, use @UseGuards(LocalAuthGuard) to protect it. If not logged in we get 401 or 403.\n\n## Creating Authentication Guard\n\nWe build an authenticating guard that implements canActivate, retrieves the request and returns request.isAuthenticated(). Apply this to any route you want to protect.\n\n## Testing Route Protection\n\nWhen we hit a protected route without a session cookie, we get 403. After logging in, the same route returns 200.\n\n## Cookie Persistence and Expiry\n\nAfter login we have a cookie available for one minute. If we request with that cookie, server says user is authenticated; without it, we get unauthorized.\n\n## Planning Session Store Integration\n\nCurrently sessions are stored in memory so restarting the server logs us out. We'll next show how to set up a session store using a database."
+}
