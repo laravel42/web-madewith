@@ -82,7 +82,7 @@ CRAWL_HOURS = os.getenv("CRAWL_HOURS", "4")
 # the full CRAWL_HOURS.
 NEW_PROJECTS_TARGET = os.getenv("NEW_PROJECTS_TARGET", "")
 NEW_PROJECTS_CHECK_SECONDS = int(os.getenv("NEW_PROJECTS_CHECK_SECONDS", "120"))
-ENRICH_LIMIT = os.getenv("ENRICH_LIMIT", "25")
+ENRICH_LIMIT = os.getenv("ENRICH_LIMIT", "")  # empty: describe every new project
 ENRICH_SINCE_DAYS = os.getenv("ENRICH_SINCE_DAYS", "14")
 # Video summaries on a local OpenAI-compatible server (LM Studio, Ollama, vLLM)
 # instead of OpenAI/OpenRouter, e.g. VIDEO_LLM_URL=http://localhost:1234/v1 and
@@ -198,15 +198,26 @@ def cmd_projects_scrape() -> None:
 
 def cmd_projects_publish() -> None:
     need_venv()
+    # Which gallery each repo really belongs in, from its dependency manifests:
+    # fetch manifests for repos that don't have them yet, then move repos out of
+    # galleries they only carried the tag for (never leaving one without a gallery).
+    step("Check gallery membership (dependency manifests)")
+    if py(PROJECTS / "fetch_manifests.py", "--workers", "6") != 0:
+        warn("manifest fetch failed — membership checked on what is already stored")
+    if py(PROJECTS / "classify_tech.py", "--write") != 0:
+        warn("gallery classification failed — galleries published as discovered")
     step("Publish project catalogs (Postgres → src/data/*.json)")
     if py(PROJECTS / "publish.py") != 0:
         die("project publish failed")
-    # Post-publish guards: evict cross-domain contamination, then preserve or
-    # assign per-project addedAt (the feeds sort by it).
+    # Post-publish guards: evict cross-domain contamination, preserve or assign
+    # per-project addedAt (the feeds sort by it), and redirect the URLs of
+    # projects that changed gallery.
     if node(UTILS / "scrub-cross-domain.mjs") != 0:
         warn("cross-domain scrub failed — src/data may contain foreign projects")
     if node(UTILS / "stamp-added-at.mjs") != 0:
         warn("addedAt stamping failed — new projects may sort incorrectly")
+    if node(UTILS / "redirect-moved.mjs") != 0:
+        warn("redirect update failed — moved project URLs may 404")
 
 
 def cmd_projects() -> None:
@@ -221,32 +232,30 @@ def cmd_projects_recategorize() -> None:
 
 
 def cmd_add_projects() -> None:
-    """Crawl GitHub for new repos, describe the newest ones, publish.
+    """Crawl GitHub for new repos, describe every one that will be published,
+    then publish once.
 
-    The crawl is time-boxed (CRAWL_HOURS) and resumes on the next run; the
-    description step is capped at ENRICH_LIMIT repos so the LLM bill per run is
-    bounded. Repos it doesn't reach still publish with their GitHub text and get
-    described on a later run.
+    The crawl is time-boxed (CRAWL_HOURS) and stops early at NEW_PROJECTS_TARGET
+    new projects that pass the filters. The description step writes the About
+    text for exactly the repos the publish is about to add (publish.py
+    --list-new), so each new project goes live with its description in a single
+    publish. ENRICH_LIMIT, when set, caps the descriptions per run; the rest go
+    live with their GitHub text and the background writer catches up.
     """
     need_venv()
     target = f", or until {NEW_PROJECTS_TARGET} new projects pass the filters" if NEW_PROJECTS_TARGET else ""
-    step(f"1/4 Crawl GitHub for new repositories (up to {CRAWL_HOURS}h{target}, resumes next run)")
+    step(f"1/3 Crawl GitHub for new repositories (up to {CRAWL_HOURS}h{target}, resumes next run)")
     timeout = str(int(float(CRAWL_HOURS) * 3600))
     if crawl_until_target([SCRAPY, "crawl", "github", "-s", f"CLOSESPIDER_TIMEOUT={timeout}"]) != 0:
         die("project crawl failed")
 
-    # Publish before describing: the publisher decides what reaches a gallery
-    # (noise filter, cross-domain eviction), and only those projects are worth
-    # an LLM call. Descriptions then go out with a second, cheap publish.
-    step("2/4 Publish")
-    cmd_projects_publish()
+    cap = f" (at most {ENRICH_LIMIT})" if ENRICH_LIMIT else ""
+    step(f"2/3 Describe the new projects before they go live{cap}")
+    args = ["--new"] + (["--pending", ENRICH_LIMIT] if ENRICH_LIMIT else [])
+    if py(PROJECTS / "discovery_worker.py", *args) != 0:
+        warn("no new project could be described — they publish with their GitHub text; check LM Studio")
 
-    step(f"3/4 Describe up to {ENRICH_LIMIT} newly published projects (last {ENRICH_SINCE_DAYS} days)")
-    if py(PROJECTS / "discovery_worker.py", "--pending", ENRICH_LIMIT, "--since-days", ENRICH_SINCE_DAYS) != 0:
-        warn("no project could be described this run — check the LLM settings in .env")
-        return
-
-    step("4/4 Publish the new descriptions")
+    step("3/3 Publish")
     cmd_projects_publish()
 
 
