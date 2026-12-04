@@ -53,6 +53,39 @@ def describe(config: dict) -> None:
         )
 
 
+FUNCTION_SOURCE = Path(__file__).with_name("directory-index.js")
+
+
+def sync_function_code(cf, *, apply: bool) -> bool:
+    """Publish directory-index.js when the LIVE function's code differs.
+
+    Attaching the function (below) never updated its code, so an edit to the
+    .js file stayed undeployed. Returns True on failure."""
+    local = FUNCTION_SOURCE.read_text().strip()
+    try:
+        live = cf.get_function(Name=FUNCTION_NAME, Stage="LIVE")["FunctionCode"].read().decode().strip()
+    except ClientError:
+        live = None
+    if live == local:
+        print(f"function {FUNCTION_NAME}: LIVE code matches {FUNCTION_SOURCE.name}")
+        return False
+    print(f"function {FUNCTION_NAME}: LIVE code differs from {FUNCTION_SOURCE.name}"
+          + ("" if apply else " — would update and publish"))
+    if not apply:
+        return False
+    try:
+        dev = cf.describe_function(Name=FUNCTION_NAME, Stage="DEVELOPMENT")
+        updated = cf.update_function(Name=FUNCTION_NAME, IfMatch=dev["ETag"],
+                                     FunctionConfig=dev["FunctionSummary"]["FunctionConfig"],
+                                     FunctionCode=local.encode())
+        cf.publish_function(Name=FUNCTION_NAME, IfMatch=updated["ETag"])
+    except (BotoCoreError, ClientError) as exc:
+        print(f"ERROR: could not publish {FUNCTION_NAME}: {exc}", file=sys.stderr)
+        return True
+    print(f"function {FUNCTION_NAME}: published")
+    return False
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--distribution-id", default=None,
@@ -69,6 +102,8 @@ def main() -> int:
         return 1
 
     cf = boto3.client("cloudfront")
+    if sync_function_code(cf, apply=args.apply):
+        return 1
     try:
         published = cf.describe_function(Name=FUNCTION_NAME, Stage="LIVE")
         arn = published["FunctionSummary"]["FunctionMetadata"]["FunctionARN"]
