@@ -52,7 +52,86 @@ const facts = {
   categories: cats.length,
   top: top ? { name: projectDisplayName(top), href: `/${theme.slug}/project/${top.slug}/`, stars: formatStars(top.stars) } : null,
 };
+
+// ---- footer copy: written from this gallery's data, so every hub is unique ----
+// Segments render as text or links (never HTML), since names come from GitHub.
+type Seg = string | { text: string; href: string };
+const fmt = (v: number) => v.toLocaleString("en-US");
+const pctOf = (k: number) => `${Math.round((k / Math.max(galleryTotal, 1)) * 100)}%`;
+const projectLink = (p: (typeof byStars)[number]): Seg => ({ text: projectDisplayName(p), href: `/${theme.slug}/project/${p.slug}/` });
+const joinSegs = (parts: Seg[][]): Seg[] =>
+  parts.flatMap((segs, i) => [...(i === 0 ? [] : [i === parts.length - 1 ? " and " : ", "]), ...segs]);
+
+const langCount = new Map<string, number>();
+for (const p of data.projects) {
+  // Build files GitHub counts as "languages" say nothing about the stack.
+  const lang = p.langs?.find((l) => !/^(Dockerfile|Makefile|Shell|Batchfile|PowerShell|Procfile|Nix)$/i.test(l.name))?.name;
+  if (lang) langCount.set(lang, (langCount.get(lang) ?? 0) + 1);
+}
+// Main languages only: anything under 5% of the gallery is noise here.
+const topLangs = [...langCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).filter(([, k], i) => i === 0 || k / Math.max(galleryTotal, 1) >= 0.05);
+const PERMISSIVE = /^(MIT|MIT-0|Apache-2\.0|BSD-[0-4]-Clause|ISC|0BSD|Unlicense|CC0-1\.0|Zlib)$/i;
+const permissiveN = data.projects.filter((p) => PERMISSIVE.test((p.license || "").trim())).length;
+const yearAgo = Date.now() - 365 * 86400 * 1000;
+const monthAgo = Date.now() - 30 * 86400 * 1000;
+const activeN = data.projects.filter((p) => p.pushedAt && Date.parse(p.pushedAt) > yearAgo).length;
+const newN = data.projects.filter((p) => p.addedAt && Date.parse(p.addedAt) > monthAgo).length;
+const ranked = cats.filter((c) => c.label !== "Other");
+const big = ranked.slice(0, 3);
+const leaderOf = (label: string) => byStars.find((p) => p.category === label);
+
+const seo = {
+  heading: `About ${theme.techName} project categories`,
+  blocks: [
+    { title: "How projects are categorized", segs: [
+      `Made with ${theme.techName} is a gallery of ${fmt(galleryTotal)} open-source projects built with ${theme.techName}, found on GitHub and sorted into ${cats.length} ${cats.length === 1 ? "category" : "categories"}. `,
+      `Each project is placed in one category from its own description, GitHub topics and name: a storefront goes to E-commerce, a component library to UI Kits, a CLI or build plugin to DevTools. `,
+      `Projects that don't clearly fit one category are listed under Other.`,
+    ] as Seg[] },
+    { title: "Largest categories", segs: big.length > 0
+      ? ([
+          big.length > 1 ? `The largest categories are ` : `The largest category is `,
+          ...joinSegs(big.map((c) => [{ text: c.label, href: c.href }, ` (${fmt(c.count)} ${c.count === 1 ? "project" : "projects"})`])),
+          `. `,
+          ...big.flatMap((c, i) => {
+            const leader = leaderOf(c.label);
+            if (!leader) return [];
+            return i === 0
+              ? [`In ${c.label}, the most-starred project is `, projectLink(leader), ` with ${formatStars(leader.stars)} stars`, big.length > 1 ? "; " : ". "]
+              : [`in ${c.label} it is `, projectLink(leader), ` (${formatStars(leader.stars)})`, i === big.length - 1 ? ". " : "; "];
+          }),
+        ] as Seg[])
+      : [] },
+    { title: "By the numbers", segs: [
+      topLangs.length
+        ? `Most ${theme.techName} projects here are written in ${topLangs.map(([l, k]) => `${l} (${pctOf(k)})`).join(", ").replace(/, ([^,]*)$/, " and $1")}. `
+        : "",
+      `${pctOf(permissiveN)} use a permissive license such as MIT, Apache 2.0 or BSD, and ${pctOf(activeN)} received a commit in the past year.`,
+      newN > 0 ? ` ${fmt(newN)} ${newN === 1 ? "project was" : "projects were"} added in the last 30 days.` : "",
+    ] as Seg[] },
+    { title: "How the ranking works", segs: [
+      `Inside every category, projects are ranked by GitHub stars, and the gallery is refreshed daily with new repositories, star counts and release data. `,
+      `Open a category to see its full ranked list, or `,
+      { text: `browse all ${theme.techName} projects`, href: `/${theme.slug}/` },
+      `.`,
+    ] as Seg[] },
+  ].filter((b) => b.segs.some((s) => (typeof s === "string" ? s.trim() : s.text))),
+  faq: [
+    big[0] && {
+      q: `What is the largest ${theme.techName} project category?`,
+      a: `${big[0].label}, with ${fmt(big[0].count)} of the ${fmt(galleryTotal)} projects in the gallery${big[1] ? `, followed by ${big[1].label} (${fmt(big[1].count)})` : ""}.`,
+    },
+    top && {
+      q: `What is the most-starred open-source ${theme.techName} project?`,
+      a: `${projectDisplayName(top)}, with ${formatStars(top.stars)} GitHub stars, listed under ${top.category}.`,
+    },
+    {
+      q: `How can I add my ${theme.techName} project to this gallery?`,
+      a: `New repositories are found automatically every night. You can also submit yours from the Submit a project page; it is placed in a category from its description and topics.`,
+    },
+  ].filter(Boolean) as { q: string; a: string }[],
+};
 ---
 <CatalogLayout theme={theme} active="categories" title={title} description={description}>
-  <CategoryBrowse theme={theme} cats={cats} lead={lead} facts={facts} />
+  <CategoryBrowse theme={theme} cats={cats} lead={lead} facts={facts} seo={seo} />
 </CatalogLayout>

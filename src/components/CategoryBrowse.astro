@@ -20,8 +20,10 @@ interface Cat {
   leaders: Leader[];
 }
 interface Facts { projects: string; categories: number; top: { name: string; href: string; stars: string } | null; }
-interface Props { theme: Theme; cats: Cat[]; lead: string; facts: Facts; }
-const { theme, cats, lead, facts } = Astro.props;
+type Seg = string | { text: string; href: string };
+interface Seo { heading: string; blocks: { title: string; segs: Seg[] }[]; faq: { q: string; a: string }[]; }
+interface Props { theme: Theme; cats: Cat[]; lead: string; facts: Facts; /** Footer copy under the list (data-built, unique per gallery). */ seo?: Seo; }
+const { theme, cats, lead, facts, seo } = Astro.props;
 const base = `/${theme.slug}`;
 const terminal = theme.variant === "terminal";
 const n = (v: number) => v.toLocaleString("en-US");
@@ -86,6 +88,33 @@ const gitHubPath = "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.1
       );
     })}
   </ol>
+
+  {seo && (
+    <section class="cb-about" aria-labelledby="cb-about-title">
+      <h2 id="cb-about-title" class="disp">{seo.heading}</h2>
+      <div class="cb-about-grid">
+        {seo.blocks.map((block) => (
+          <div class="cb-about-block">
+            <h3>{block.title}</h3>
+            <p>{block.segs.map((seg) => (typeof seg === "string" ? seg : <a href={seg.href}>{seg.text}</a>))}</p>
+          </div>
+        ))}
+      </div>
+      {seo.faq.length > 0 && (
+        <>
+          <h3 class="cb-faq-title">Frequently asked questions</h3>
+          <div class="cb-faq">
+            {seo.faq.map((item, i) => (
+              <details open={i === 0}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </>
+      )}
+    </section>
+  )}
 </div>
 
 <style>
@@ -104,6 +133,36 @@ const gitHubPath = "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.1
   .cb-facts a { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
   .cb-facts a:hover { text-decoration-color: currentColor; }
   .cb-facts-muted { color: var(--cb-shell-muted); font-size: 12.5px; }
+
+  /* About + FAQ under the list: four short titled blocks, then a collapsible
+     FAQ (answers stay in the HTML, so they are still read by search engines). */
+  .cb-about { margin: 56px 0 0; padding-top: 36px; border-top: 1px solid color-mix(in srgb, var(--cb-shell-ink) 12%, transparent); }
+  .cb-about h2 { margin: 0 0 18px; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+  .cb-about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .cb-about-block {
+    padding: 18px 20px; border-radius: var(--cb-radius);
+    background: var(--cb-bg); color: var(--cb-ink); border: 1px solid var(--cb-rule);
+  }
+  .cb-about-block h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+  .cb-about-block p { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--cb-muted); }
+  .cb-about a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+  .cb-about-block a { color: var(--cb-ink); }
+  .cb-about a:hover { text-decoration-color: currentColor; }
+  .cb-faq-title { margin: 32px 0 12px; font-size: 18px; font-weight: 700; }
+  .cb-faq { max-width: 820px; border-top: 1px solid color-mix(in srgb, var(--cb-shell-ink) 12%, transparent); }
+  .cb-faq details { border-bottom: 1px solid color-mix(in srgb, var(--cb-shell-ink) 12%, transparent); }
+  .cb-faq summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 48px; padding: 12px 2px; cursor: pointer; list-style: none;
+    font-size: 15.5px; font-weight: 600;
+  }
+  .cb-faq summary::-webkit-details-marker { display: none; }
+  .cb-faq summary::after { content: "+"; flex: none; font-size: 20px; line-height: 1; color: var(--cb-shell-muted); transition: transform .15s ease; }
+  .cb-faq details[open] summary::after { transform: rotate(45deg); }
+  .cb-faq summary:hover { color: var(--cb-shell-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .cb-faq summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .cb-faq details p { margin: 0 0 16px; font-size: 15px; line-height: 1.65; color: var(--cb-shell-muted); max-width: 720px; }
+  @media (max-width: 720px) { .cb-about-grid { grid-template-columns: minmax(0, 1fr); } }
 
   .cb-list {
     list-style: none; margin: 32px 0 0; padding: 0;
