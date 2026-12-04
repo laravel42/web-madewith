@@ -48,18 +48,16 @@ for (let n = bySize.length; n >= 1; n--) {
   description = `Explore the ${theme.techName} ecosystem by category: ${names}${more}. Open-source projects ranked by GitHub stars.`;
   if (description.length <= 160) break;
 }
-// One intro paragraph from the data, above the list.
+// Subtitle: one short line on what the page is for, then scannable facts.
+// (The ranking itself is the list below, so the copy doesn't repeat it.)
 const top = byStars[0];
-const n = (v: number) => v.toLocaleString("en-US");
-const ranked = cats.filter((c) => c.label !== "Other");
-const intro = [
-  `${n(galleryTotal)} open-source ${theme.techName} projects in ${cats.length} ${cats.length === 1 ? "category" : "categories"}, ranked by GitHub stars and updated daily.`,
-  ranked.length > 1
-    ? `The largest are ${ranked.slice(0, 3).map((c) => `${c.label} (${n(c.count)})`).join(", ").replace(/, ([^,]*)$/, " and $1")}.`
-    : "",
-  top ? `The most-starred project is ${projectDisplayName(top)} (${formatStars(top.stars)} stars).` : "",
-].filter(Boolean).join(" ");
+const lead = `Find ${theme.techName} projects by what they do. Categories are ordered by size; open one to see its projects ranked by GitHub stars.`;
+const facts = {
+  projects: galleryTotal.toLocaleString("en-US"),
+  categories: cats.length,
+  top: top ? { name: projectDisplayName(top), href: `/${theme.slug}/project/${top.slug}/`, stars: formatStars(top.stars) } : null,
+};
 ---
 <CatalogLayout theme={theme} active="categories" title={title} description={description} noindex={thinHub}>
-  <CategoryBrowse theme={theme} cats={cats} intro={intro} />
+  <CategoryBrowse theme={theme} cats={cats} lead={lead} facts={facts} />
 </CatalogLayout>
