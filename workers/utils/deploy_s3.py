@@ -548,13 +548,14 @@ def main() -> int:
         return 1
 
     print("\ncdn:")
-    if run_cdn(args, purge_urls, purge_everything, dry_run=False):
-        # The upload already succeeded; only the edge cache is stale.
-        return 1
+    # The upload already succeeded; a failed purge only leaves an edge cache
+    # stale, so search engines are still told what changed.
+    cdn_failed = run_cdn(args, purge_urls, purge_everything, dry_run=False)
 
     print(
         f"\ndone: {human(len(plan.uploads))} uploaded, "
         f"{human(plan.unchanged)} unchanged, {human(len(plan.deletions))} deleted"
+        + (" — but a CDN purge failed (see above)" if cdn_failed else "")
     )
 
     if args.site_url and not args.no_notify:
@@ -563,7 +564,7 @@ def main() -> int:
         print("\nsearch engines:")
         for line in notify(args.site_url, [public_url(k, prefix, args.site_url) for k in changed_keys]):
             print(f"  {line}")
-    return 0
+    return 1 if cdn_failed else 0
 
 
 def run_cdn(
