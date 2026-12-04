@@ -801,6 +801,9 @@ def load_repos_for_slug(conn, slug: str) -> list[dict]:
             JOIN repository_technologies rt ON rt.repository_id = r.id
             JOIN technologies t ON t.id = rt.technology_id
             WHERE t.slug = %s
+              -- classify_tech.py --write marks repos that only carried the tag
+              -- (content lists, multi-framework tools, …) as rejected
+              AND rt.status IS DISTINCT FROM 'rejected'
             ORDER BY r.stars DESC NULLS LAST
             """,
             (tech_slug,),

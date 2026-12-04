@@ -40,8 +40,22 @@ const apiServerUrl = process.env.API_SERVER_URL || "http://127.0.0.1:8787";
 // static directories behind nginx in production).
 const apiProxyPaths = ["/admin/api", "/api", "/data", "/config"];
 
+// Project pages that moved gallery (workers/utils/redirect-moved.mjs): each old
+// address becomes a small redirect page, unless it is a live page again.
+const livePaths = new Set(galleries.flatMap((g) => g.projects.map((p) => `/${g.slug}/project/${p.slug}/`)));
+const redirectsFile = new URL("./src/data/redirects.json", import.meta.url);
+const movedRedirects = fs.existsSync(redirectsFile)
+  ? Object.fromEntries(
+      Object.entries(JSON.parse(fs.readFileSync(redirectsFile, "utf8")))
+        .filter(([from, e]) => !livePaths.has(from) && e.to && e.to !== from)
+        .map(([from, e]) => [from.replace(/\/$/, ""), { status: 301, destination: e.to }]),
+    )
+  : {};
+const redirectPaths = new Set(Object.keys(movedRedirects).map((k) => `${k}/`));
+
 export default defineConfig({
   site: "https://madewithwhat.net",
+  redirects: movedRedirects,
   integrations: [
     sitemap({
       // Keep the index clean: no admin UI, no thin utility pages (newsletter /
@@ -51,7 +65,8 @@ export default defineConfig({
         !/\/(newsletter|submit|llm)\/?$/.test(page) &&
         !/\/og\.png$/.test(page) &&
         !/^\/[^/]+\/cards\/$/.test(new URL(page).pathname) &&
-        !duplicatePaths.has(new URL(page).pathname),
+        !duplicatePaths.has(new URL(page).pathname) &&
+        !redirectPaths.has(new URL(page).pathname),
       serialize(item) {
         const path = new URL(item.url).pathname;
         const gallery = path.split("/")[1];

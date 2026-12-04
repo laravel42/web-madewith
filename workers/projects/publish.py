@@ -61,27 +61,41 @@ def _allowed_new(domains: list[dict], conn) -> tuple[dict[str, list[dict]], set[
     return repos_by_slug, allowed | live_anywhere
 
 
-def count_new_publishable() -> int:
-    """How many repos in Postgres would pass the filters and are not on the
-    site yet (in no gallery's JSON). Read-only: writes nothing. The pipeline
-    polls this to stop the GitHub crawl once enough new projects are found."""
+def new_publishable() -> dict[str, tuple[str, int]]:
+    """Repos in Postgres that would pass the filters and are not on the site
+    yet (in no gallery's JSON): full name → (gallery slug, stars), the gallery
+    being the one where it ranks with the most stars. Read-only."""
     live_anywhere = set().union(*(_published_names(f) for f in DATA_DIR.glob("*.json")))
     conn = db.connect()
     try:
-        found: set[str] = set()
+        found: dict[str, tuple[str, int]] = {}
         for domain in load_domains():
             for p in rank_and_keep(domain, db.load_repos_for_slug(conn, domain["slug"]), KEEP):
                 name = (p.get("fullName") or "").lower()
-                if name and name not in live_anywhere:
-                    found.add(name)
-        return len(found)
+                if name and name not in live_anywhere and name not in found:
+                    found[name] = (domain["slug"], int(p.get("stars") or 0))
+        return found
     finally:
         conn.close()
+
+
+def count_new_publishable() -> int:
+    """How many new repos the next publish would add. The pipeline polls this
+    to stop the GitHub crawl once enough new projects are found."""
+    return len(new_publishable())
 
 
 def main() -> None:
     if "--count-new" in sys.argv[1:]:
         print(count_new_publishable())
+        return
+    if "--list-new" in sys.argv[1:]:
+        # "owner/name<TAB>gallery" per line, most-starred first: what the next
+        # publish will add (discovery_worker.py --new describes them first).
+        ranked = sorted(new_publishable().items(), key=lambda kv: -kv[1][1])
+        # Under NEW_PROJECTS_LIMIT the publish adds the most-starred first: same cut.
+        for name, (slug, _) in ranked[:NEW_LIMIT] if NEW_LIMIT else ranked:
+            print(f"{name}\t{slug}")
         return
     filter_slugs = None
     args = [a for a in sys.argv[1:] if a != "--"]

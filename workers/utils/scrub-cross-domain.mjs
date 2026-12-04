@@ -51,6 +51,29 @@ function breadth(topics) {
   return slugs.filter((s) => t.has(s) || t.has(s + "js")).length;
 }
 
+// Verdicts from workers/projects/classify_tech.py (manifest-based, more precise
+// than these topic rules): a pair it verified, left uncertain or kept is not
+// evicted here. And no repo is ever taken out of its last gallery.
+const verdictPath = join(ROOT, "workers", "projects", ".gallery-verdicts.json");
+const verdicts = existsSync(verdictPath) ? JSON.parse(readFileSync(verdictPath, "utf8")) : {};
+const galleriesOf = new Map();
+for (const d of catalog) {
+  const path = join(ROOT, "src", "data", `${d.slug}.json`);
+  if (!existsSync(path)) continue;
+  for (const p of JSON.parse(readFileSync(path, "utf8")).projects ?? []) {
+    const k = (p.fullName ?? "").toLowerCase();
+    galleriesOf.set(k, (galleriesOf.get(k) ?? 0) + 1);
+  }
+}
+const protectedPair = (p, slug) => {
+  const k = (p.fullName ?? "").toLowerCase();
+  return verdicts[`${k}|${slug}`] !== undefined || (galleriesOf.get(k) ?? 0) <= 1;
+};
+const evict = (p) => {
+  const k = (p.fullName ?? "").toLowerCase();
+  galleriesOf.set(k, (galleriesOf.get(k) ?? 1) - 1);
+};
+
 let evicted = 0, kept = 0;
 for (const d of catalog) {
   const path = join(ROOT, "src", "data", `${d.slug}.json`);
@@ -60,6 +83,7 @@ for (const d of catalog) {
   const removed = [];
 
   data.projects = data.projects.filter((p) => {
+    if (protectedPair(p, d.slug)) { kept++; return true; }
     const topics = p.topics ?? [];
     const name = (p.name ?? "").toLowerCase();
     const primary = ((p.langs ?? [])[0]?.name ?? "").toLowerCase();
@@ -70,6 +94,7 @@ for (const d of catalog) {
     const tset = new Set(topics.map((t) => String(t).toLowerCase()));
     if (rival && tset.has(rival) && !tset.has(d.slug) && !name.includes(d.slug)) {
       removed.push(`${p.fullName} (rival:${rival})`);
+      evict(p);
       return false;
     }
 
@@ -78,6 +103,7 @@ for (const d of catalog) {
       const expected = families[d.slug] ?? [];
       if (family && expected.length && !expected.includes(family)) {
         removed.push(`${p.fullName} (broad:${breadth(topics)},lang:${primary})`);
+        evict(p);
         return false;
       }
     }
