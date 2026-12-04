@@ -4,14 +4,15 @@ import { formatStars, type Project } from "../lib/catalog";
 import { clipWords, projectDisplayName, projectPreviewExcerpt } from "../lib/preview-text";
 
 /**
- * "Popular alternatives" card for the left column: the top projects in the same
- * category, each with its stars and a one-line description, then a link to the
- * category page. Styled like the Health & momentum and badge cards.
+ * "Popular alternatives" card for the left column: the most similar projects in
+ * the gallery (see alternativesOf in project-health.ts), each with its stars and
+ * a one-line description, then a link to the category page. Styled like the Health & momentum and badge cards.
  */
 interface Props {
   theme: Theme;
   alternatives: Project[];
-  category: { label: string; href: string };
+  /** Its category page, for the closing link; none for "Other". */
+  category?: { label: string; href: string };
   /** Ink for the icon and project names, readable on the card's background. */
   accent: string;
   /** Terminal card (#101410) instead of a white one. */
@@ -50,7 +51,7 @@ const items = alternatives.map((p) => ({
         </li>
       ))}
     </ul>
-    <a class="alt-all" href={category.href}>All {category.label} projects →</a>
+    {category && <a class="alt-all" href={category.href}>All {category.label} projects →</a>}
   </div>
 </section>
 

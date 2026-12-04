@@ -20,6 +20,7 @@ export interface ProjectHealth {
   community: { forks?: number; issues?: number; watchers?: number } | null;
   /** `kind` is the one-word family shown on the badge: Permissive, Copyleft, … */
   license: { name: string; kind: string; summary: string; tone: ActivityTone };
+  /** The most similar projects in the gallery (topics, stack, description); may be empty. */
   alternatives: Project[];
   /** The projects ranked just above and below in the gallery (by stars). */
   neighbors: { above: Project | null; below: Project | null };
@@ -87,6 +88,119 @@ function median(xs: number[]): number {
 }
 const indexCache = new WeakMap<CatalogData, GalleryIndex>();
 
+// ---------------------------------------------------------------- alternatives
+//
+// "Popular alternatives" are the projects most like this one, not the top of
+// its category (a broad category like DevTools put axios next to Next.js).
+// Likeness is IDF-weighted overlap of GitHub topics + stack, with description
+// words at half weight; terms in over 20% of a gallery (its own name, "react",
+// language names) carry no signal and are dropped. At least one shared topic,
+// two shared terms, and a similarity of 0.10 are required, so a project with
+// no real look-alike shows no card rather than a random one.
+
+const GENERIC = new Set(
+  ("the and for with that this from your into over using based build built make made simple easy fast open " +
+   "source open-source free best more most very full what when will have about just like only also than then " +
+   "them they their which other there here these those such some any many each every both onto upon well good " +
+   "great new modern powerful lightweight tiny small minimal awesome project projects tool tools app apps " +
+   "application applications library libraries framework frameworks code written support supports features " +
+   "feature platform javascript typescript python php ruby golang go rust java kotlin html css node nodejs " +
+   "node.js js ts hacktoberfest").split(" "),
+);
+const MIN_SIMILARITY = 0.1;
+
+interface SimilarityIndex {
+  topics: Map<string, Set<string>>;
+  words: Map<string, Set<string>>;
+  idf: Map<string, number>;
+  byTopic: Map<string, Project[]>;
+}
+const simCache = new WeakMap<CatalogData, SimilarityIndex>();
+
+const term = (s: string) => s.trim().toLowerCase().replace(/[\s_]+/g, "-");
+function topicTerms(p: Project): Set<string> {
+  const out = new Set<string>();
+  for (const x of [...(p.topics ?? []), ...(p.stack ?? [])]) {
+    const t = term(x);
+    if (t && !GENERIC.has(t)) out.add(t);
+  }
+  return out;
+}
+function wordTerms(p: Project, topics: Set<string>): Set<string> {
+  const out = new Set<string>();
+  for (const m of (p.desc || "").toLowerCase().matchAll(/[a-z][a-z0-9.+#-]{3,}/g)) {
+    const w = m[0].replace(/^[.-]+|[.-]+$/g, "");
+    if (w && !GENERIC.has(w) && !topics.has(w)) out.add(w);
+  }
+  return out;
+}
+
+function similarityIndex(data: CatalogData): SimilarityIndex {
+  const cached = simCache.get(data);
+  if (cached) return cached;
+  const topics = new Map<string, Set<string>>();
+  const words = new Map<string, Set<string>>();
+  const df = new Map<string, number>();
+  for (const p of data.projects) {
+    const key = p.fullName.toLowerCase();
+    const t = topicTerms(p);
+    const w = wordTerms(p, t);
+    topics.set(key, t);
+    words.set(key, w);
+    for (const x of t) df.set(x, (df.get(x) ?? 0) + 1);
+    for (const x of w) df.set(x, (df.get(x) ?? 0) + 1);
+  }
+  const n = data.projects.length;
+  const idf = new Map<string, number>();
+  for (const [x, c] of df) if (c <= n * 0.2) idf.set(x, Math.log(n / c));
+  // Gallery-wide terms are dropped from every set (idf has no entry for them).
+  for (const set of [...topics.values(), ...words.values()]) for (const x of set) if (!idf.has(x)) set.delete(x);
+  const byTopic = new Map<string, Project[]>();
+  for (const p of data.projects) {
+    for (const x of topics.get(p.fullName.toLowerCase())!) {
+      const list = byTopic.get(x);
+      if (list) list.push(p);
+      else byTopic.set(x, [p]);
+    }
+  }
+  const index = { topics, words, idf, byTopic };
+  simCache.set(data, index);
+  return index;
+}
+
+function alternativesOf(project: Project, data: CatalogData, limit = 3): Project[] {
+  const { topics, words, idf, byTopic } = similarityIndex(data);
+  const key = project.fullName.toLowerCase();
+  const a = topics.get(key);
+  if (!a?.size) return [];
+  const aAll = new Set([...a, ...(words.get(key) ?? [])]);
+  // Alternatives should be in the same league: at least 0.5% of its stars.
+  const minStars = Math.max(100, project.stars * 0.005);
+  const seen = new Set<string>([key]);
+  const scored: { p: Project; score: number }[] = [];
+  for (const x of a) {
+    for (const q of byTopic.get(x) ?? []) {
+      const qKey = q.fullName.toLowerCase();
+      if (seen.has(qKey)) continue;
+      seen.add(qKey);
+      if (q.stars < minStars) continue;
+      const b = topics.get(qKey)!;
+      const bAll = new Set([...b, ...(words.get(qKey) ?? [])]);
+      // Description-only terms count half.
+      const weight = (t: string) => (idf.get(t) ?? 0) * (a.has(t) || b.has(t) ? 1 : 0.5);
+      let shared = 0, sharedCount = 0, union = 0;
+      for (const t of aAll) { union += weight(t); if (bAll.has(t)) { shared += weight(t); sharedCount++; } }
+      for (const t of bAll) if (!aAll.has(t)) union += weight(t);
+      if (sharedCount < 2 || union === 0) continue;
+      let sim = shared / union;
+      if (q.category === project.category) sim *= 1.15;
+      if (sim < MIN_SIMILARITY) continue;
+      scored.push({ p: q, score: sim * (1 + Math.log10(q.stars) / 4) });
+    }
+  }
+  return scored.sort((x, y) => y.score - x.score).slice(0, limit).map((s) => s.p);
+}
+
 function galleryIndex(data: CatalogData): GalleryIndex {
   const cached = indexCache.get(data);
   if (cached) return cached;
@@ -134,7 +248,7 @@ export function projectHealth(project: Project, data: CatalogData, themeSlug: st
     releases: versions.length ? { count: versions.length, latest: versions[0] } : null,
     community: community.forks || community.issues || community.watchers ? community : null,
     license: licenseOf(project.license),
-    alternatives: inCategory.filter((p) => p.fullName.toLowerCase() !== key && project.category !== "Other").slice(0, 3),
+    alternatives: alternativesOf(project, data),
     neighbors: { above: index.sorted[position - 2] ?? null, below: index.sorted[position] ?? null },
     categoryShare: (() => {
       if (catPosition <= 0 || inCategory.length < 2 || project.category === "Other") return null;
