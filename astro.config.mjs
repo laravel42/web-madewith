@@ -53,6 +53,24 @@ const movedRedirects = fs.existsSync(redirectsFile)
   : {};
 const redirectPaths = new Set(Object.keys(movedRedirects).map((k) => `${k}/`));
 
+// Author pages in the sitemap only for maintainers with 3+ projects: a one- or
+// two-project author page repeats project cards that have their own pages, and
+// listing all ~27,800 made them 40% of the sitemap (SEO audit, 2026-12-04).
+// Every author page stays live and linked from its projects.
+const MIN_AUTHOR_PROJECTS = 3;
+const authorRepos = new Map();
+for (const g of galleries) {
+  for (const p of g.projects) {
+    const login = (p.author || "").toLowerCase();
+    if (!login) continue;
+    if (!authorRepos.has(login)) authorRepos.set(login, new Set());
+    authorRepos.get(login).add((p.fullName || "").toLowerCase());
+  }
+}
+const sitemapAuthors = new Set(
+  [...authorRepos].filter(([, repos]) => repos.size >= MIN_AUTHOR_PROJECTS).map(([login]) => `/author/${encodeURIComponent(login)}/`),
+);
+
 export default defineConfig({
   site: "https://madewithwhat.net",
   redirects: movedRedirects,
@@ -66,7 +84,8 @@ export default defineConfig({
         !/\/og\.png$/.test(page) &&
         !/^\/[^/]+\/cards\/$/.test(new URL(page).pathname) &&
         !duplicatePaths.has(new URL(page).pathname) &&
-        !redirectPaths.has(new URL(page).pathname),
+        !redirectPaths.has(new URL(page).pathname) &&
+        (!new URL(page).pathname.startsWith("/author/") || sitemapAuthors.has(new URL(page).pathname)),
       serialize(item) {
         const path = new URL(item.url).pathname;
         const gallery = path.split("/")[1];
