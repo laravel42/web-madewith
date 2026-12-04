@@ -35,13 +35,13 @@ const codeBorder = isTerminal ? "#232a26" : "#e0e5e2";
 
   <div style={`margin-top:28px; display:flex; flex-wrap:wrap; gap:12px; font-size:${isTerminal ? "13px" : "14px"};`}>
     <a href={`${base}/llms.txt`} class="filter-link" style={`border:1px solid var(--accent-text); color:var(--accent-text); padding:9px 16px; border-radius:${isTerminal ? "6px" : `${theme.radius}px`}; text-decoration:none; font-weight:600;`}>llms.txt ↓</a>
-    <a href={`${base}/llms-full.txt`} class="filter-link" style={`border:1px solid ${codeBorder}; color:inherit; padding:9px 16px; border-radius:${isTerminal ? "6px" : `${theme.radius}px`}; text-decoration:none; font-weight:600;`} title={`All ${data.projects.length.toLocaleString()} projects by category`}>llms-full.txt ↓</a>
+    <a href={`${base}/llms-full.txt`} class="filter-link" style={`border:1px solid ${codeBorder}; color:inherit; padding:9px 16px; border-radius:${isTerminal ? "6px" : `${theme.radius}px`}; text-decoration:none; font-weight:600;`} title={`All ${data.projects.length.toLocaleString("en-US")} projects by category`}>llms-full.txt ↓</a>
     <a href={`${base}/rss.xml`} class="filter-link" style={`color:${faint}; padding:9px 0; text-decoration:none;`}>RSS feed</a>
   </div>
 
   <div style={`margin-top:28px; border:1px solid ${codeBorder}; border-radius:${isTerminal ? "10px" : `${theme.radius}px`}; background:${codeBg}; overflow:hidden;`}>
     <div style={`display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid ${codeBorder}; font-size:12px; color:${panelFaint};`}>
-      <span>{data.projects.length.toLocaleString()} projects · updated {new Date(data.scrapedAt).toLocaleDateString()}</span>
+      <span>{data.projects.length.toLocaleString("en-US")} projects · updated {new Date(data.scrapedAt).toLocaleDateString()}</span>
       <button type="button" data-role="copy-llms" style={`background:transparent; border:1px solid ${codeBorder}; color:inherit; padding:5px 12px; border-radius:6px; cursor:pointer; font-size:12px;`}>Copy</button>
     </div>
     <pre data-role="llms-body" style={`margin:0; padding:18px 16px 22px; font-size:13px; line-height:1.65; white-space:pre-wrap; word-break:break-word; color:${isTerminal ? "#c7d0ca" : "#3a443f"}; overflow-x:auto;`}>{llmsTxt}</pre>

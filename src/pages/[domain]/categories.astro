@@ -15,7 +15,13 @@ const data = getCatalog(theme.slug);
 const byStars = [...data.projects].sort((a, b) => b.stars - a.stars);
 const cats = categoryCards(data).map((c) => ({
   ...c,
-  leaders: byStars.filter((p) => p.category === c.label).slice(0, 2).map((p) => projectDisplayName(p)),
+  // Two of the top five by stars, preferring readable names over long slugs
+  // ("free-programming-books-zh_CN" broke the card onto two lines).
+  leaders: (() => {
+    const top = byStars.filter((p) => p.category === c.label).slice(0, 5).map((p) => projectDisplayName(p));
+    const short = top.filter((n) => n.length <= 22);
+    return (short.length >= 2 ? short : top).slice(0, 2);
+  })(),
 }));
 const total = formatGalleryTotal(data);
 // A gallery this small has little to say per category; the home lists every
@@ -39,12 +45,17 @@ for (let n = bySize.length; n >= 1; n--) {
 }
 // A few sentences from the data, so small hubs say more than a grid of labels.
 const top = byStars[0];
-const biggest = bySize.slice(0, 3).map((c) => `${c.label} (${c.count})`);
-const summary = top
-  ? `The ${theme.techName} gallery groups its ${total} projects into ${cats.length} categories. ` +
-    `The largest are ${biggest.length > 1 ? biggest.slice(0, -1).join(", ") + " and " + biggest[biggest.length - 1] : biggest[0]}. ` +
-    `The most-starred project overall is ${projectDisplayName(top)} (${formatStars(top.stars)} stars) in ${top.category}. ` +
-    `Each category page ranks its projects by GitHub stars and is refreshed daily.`
+const n = (v: number) => v.toLocaleString("en-US");
+const [first, ...rest] = bySize;
+const summary = top && first
+  ? [
+      rest.length
+        ? `${first.label} is the largest category, with ${n(first.count)} projects, followed by ` +
+          `${rest.slice(0, 2).map((c) => `${c.label} (${n(c.count)})`).join(" and ")}.`
+        : `All ${n(first.count)} projects are in ${first.label}.`,
+      `The most-starred ${theme.techName} project is ${projectDisplayName(top)}, with ${formatStars(top.stars)} GitHub stars, listed under ${top.category}.`,
+      `Every category ranks its projects by GitHub stars and is updated daily, so new and fast-growing projects show up on their own.`,
+    ]
   : undefined;
 ---
 <CatalogLayout theme={theme} active="categories" title={title} description={description} noindex={thinHub}>

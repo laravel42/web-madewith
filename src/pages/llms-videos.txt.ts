@@ -17,7 +17,7 @@ export const GET: APIRoute = ({ site }) => {
       const v = e.video;
       const link = new URL(`/video/${videoSlug(v)}/`, base).href;
       const desc = (videoDisplayDescription(v.description ?? "", v.title) || "").slice(0, 180);
-      return `- [${videoDisplayTitle(v.title, v.description ?? "")}](${link}): ${desc} (${e.techName}, ${v.duration}, ${v.views.toLocaleString()} views, by ${v.channel ?? "unknown"})`;
+      return `- [${videoDisplayTitle(v.title, v.description ?? "")}](${link}): ${desc} (${e.techName}, ${v.duration}, ${v.views.toLocaleString("en-US")} views, by ${v.channel ?? "unknown"})`;
     }),
   ];
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

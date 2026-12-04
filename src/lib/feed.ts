@@ -50,7 +50,7 @@ export function buildRssXml(theme: Theme, data: CatalogData, site: URL, limit = 
     .map((p) => {
       const link = projectUrl(site, theme.slug, p);
       const name = projectDisplayName(p);
-      const desc = `${projectPreviewExcerpt(p)} · ${p.stars.toLocaleString()} GitHub stars · by ${p.author}`;
+      const desc = `${projectPreviewExcerpt(p)} · ${p.stars.toLocaleString("en-US")} GitHub stars · by ${p.author}`;
       return `    <item>
       <title>${escapeXml(name)}</title>
       <link>${escapeXml(link)}</link>
@@ -88,7 +88,7 @@ export function buildLlmsTxt(theme: Theme, data: CatalogData, site: URL, limit =
     "## About",
     "",
     `- Gallery: ${base}`,
-    `- Projects indexed: ${data.projects.length.toLocaleString()}`,
+    `- Projects indexed: ${data.projects.length.toLocaleString("en-US")}`,
     `- Data source: GitHub (refreshed daily)`,
     `- Last scraped: ${data.scrapedAt}`,
     "",
@@ -96,12 +96,12 @@ export function buildLlmsTxt(theme: Theme, data: CatalogData, site: URL, limit =
     "",
     ...projects.map((p) => {
       const link = projectUrl(site, theme.slug, p);
-      return `- [${projectDisplayName(p)}](${link}): ${projectPreviewExcerpt(p)} (${p.stars.toLocaleString()} stars, ${p.category})`;
+      return `- [${projectDisplayName(p)}](${link}): ${projectPreviewExcerpt(p)} (${p.stars.toLocaleString("en-US")} stars, ${p.category})`;
     }),
     "",
     "## Useful links",
     "",
-    `- Full catalog, all ${data.projects.length.toLocaleString()} projects by category: ${new URL(`/${theme.slug}/llms-full.txt`, site).href}`,
+    `- Full catalog, all ${data.projects.length.toLocaleString("en-US")} projects by category: ${new URL(`/${theme.slug}/llms-full.txt`, site).href}`,
     `- RSS feed: ${new URL(`/${theme.slug}/rss.xml`, site).href}`,
     `- Submit a project: ${new URL(`/${theme.slug}/submit/`, site).href}`,
     `- Browse categories: ${new URL(`/${theme.slug}/categories/`, site).href}`,
@@ -141,17 +141,17 @@ export function buildLlmsFullTxt(theme: Theme, data: CatalogData, site: URL): st
     "",
     `- Gallery: ${base}`,
     `- Curated summary: ${new URL(`/${theme.slug}/llms.txt`, site).href}`,
-    `- Projects indexed: ${data.projects.length.toLocaleString()}`,
+    `- Projects indexed: ${data.projects.length.toLocaleString("en-US")}`,
     `- Data source: GitHub (refreshed daily)`,
     `- Last scraped: ${data.scrapedAt}`,
     "",
     ...categories.flatMap(([category, projects]) => [
-      `## ${category} (${projects.length.toLocaleString()})`,
+      `## ${category} (${projects.length.toLocaleString("en-US")})`,
       "",
       ...projects.map((p) => {
         const link = projectUrl(site, theme.slug, p);
         const license = p.license && p.license !== "—" ? `, ${p.license}` : "";
-        return `- [${projectDisplayName(p)}](${link}): ${projectPreviewExcerpt(p)} (${p.stars.toLocaleString()} stars${license})`;
+        return `- [${projectDisplayName(p)}](${link}): ${projectPreviewExcerpt(p)} (${p.stars.toLocaleString("en-US")} stars${license})`;
       }),
       "",
     ]),
@@ -226,7 +226,7 @@ export function buildProjectsRssXml(site: URL, limit = 100): string {
     .map(({ domainSlug, techName, project: p }) => {
       const link = projectUrl(site, domainSlug, p);
       const name = projectDisplayName(p);
-      const desc = `${projectPreviewExcerpt(p)} · ${p.stars.toLocaleString()} GitHub stars · by ${p.author}`;
+      const desc = `${projectPreviewExcerpt(p)} · ${p.stars.toLocaleString("en-US")} GitHub stars · by ${p.author}`;
       return `    <item>
       <title>${escapeXml(name)}</title>
       <link>${escapeXml(link)}</link>
@@ -267,7 +267,7 @@ export function buildNetworkLlmsTxt(site: URL, topLimit = 30, perDomainLimit = 5
       const resolved = getResolvedTheme(theme.slug);
       const data = getCatalog(resolved.slug);
       const url = catalogUrl(site, resolved.slug);
-      galleryLines.push(`- [Made with ${resolved.techName}](${url}): ${data.projects.length.toLocaleString()} projects`);
+      galleryLines.push(`- [Made with ${resolved.techName}](${url}): ${data.projects.length.toLocaleString("en-US")} projects`);
     }
     galleryLines.push("");
   }
@@ -285,7 +285,7 @@ export function buildNetworkLlmsTxt(site: URL, topLimit = 30, perDomainLimit = 5
     perDomainHighlights.push(`### Made with ${resolved.techName}`, "");
     for (const p of top) {
       const link = projectUrl(site, resolved.slug, p);
-      perDomainHighlights.push(`- [${projectDisplayName(p)}](${link}): ${projectPreviewExcerpt(p)} (${p.stars.toLocaleString()} stars)`);
+      perDomainHighlights.push(`- [${projectDisplayName(p)}](${link}): ${projectPreviewExcerpt(p)} (${p.stars.toLocaleString("en-US")} stars)`);
     }
     perDomainHighlights.push("");
   }
@@ -309,7 +309,7 @@ export function buildNetworkLlmsTxt(site: URL, topLimit = 30, perDomainLimit = 5
     "",
     ...topProjects.map(({ domainSlug, techName, project: p }) => {
       const link = projectUrl(site, domainSlug, p);
-      return `- [${projectDisplayName(p)}](${link}): ${projectPreviewExcerpt(p)} (${p.stars.toLocaleString()} stars, Made with ${techName})`;
+      return `- [${projectDisplayName(p)}](${link}): ${projectPreviewExcerpt(p)} (${p.stars.toLocaleString("en-US")} stars, Made with ${techName})`;
     }),
     "",
     "## Highlights by gallery",
@@ -388,7 +388,7 @@ export function buildVideosRssXml(site: URL, limit = 100): string {
   const items = videos
     .map(({ techName, video }: VideoEntry) => {
       const title = videoDisplayTitle(video.title, video.description, techName);
-      const desc = `${videoDisplayDescription(video.description, video.title).slice(0, 280)} · ${video.channel} · ${video.views.toLocaleString()} views`;
+      const desc = `${videoDisplayDescription(video.description, video.title).slice(0, 280)} · ${video.channel} · ${video.views.toLocaleString("en-US")} views`;
       return `    <item>
       <title>${escapeXml(title)}</title>
       <link>${escapeXml(video.url)}</link>

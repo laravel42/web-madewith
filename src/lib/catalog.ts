@@ -137,12 +137,12 @@ export function timeAgo(iso?: string | null): string {
 
 /** Human total for the hero ("8,584+"). Uses GitHub search total — prefer formatGalleryTotal for UI copy. */
 export function formatTotal(n: number): string {
-  return n.toLocaleString() + "+";
+  return n.toLocaleString("en-US") + "+";
 }
 
 /** Published gallery count for hero/category copy (exact, no "+"). */
 export function formatGalleryTotal(data: CatalogData): string {
-  return data.projects.length.toLocaleString();
+  return data.projects.length.toLocaleString("en-US");
 }
 
 /** Projects sorted by stars, enriched with display fields + 1-based rank. */
