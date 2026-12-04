@@ -388,13 +388,9 @@ def main() -> int:
     parser.add_argument("--out", default=str(OUT_DIR), help="Published transcript directory")
     parser.add_argument("--video-id", help="Process one YouTube video ID")
     parser.add_argument("--limit", type=int, default=100)
-    parser.add_argument("--model", help="Model id; defaults to OPENAI_MODEL, else gpt-5-mini on OpenAI "
-                                        "or google/gemini-2.5-pro on OpenRouter")
+    parser.add_argument("--model", help="Model id; defaults to ENRICH_MODEL, else LLM_MODEL (LM Studio)")
     parser.add_argument("--base-url",
-                        help="OpenAI-compatible endpoint override, e.g. http://localhost:11434/v1 "
-                             "for Ollama (default: OpenAI direct, or OpenRouter when no "
-                             "OPENAI_API_KEY is set). Ignores the ambient OPENAI_BASE_URL env "
-                             "var — pass this flag explicitly.")
+                        help="LM Studio endpoint (default: LLM_BASE_URL, else http://localhost:1234/v1)")
     parser.add_argument("--max-output-tokens", type=int, default=MAX_OUTPUT_TOKENS,
                         help=f"Output-token reservation per request (default {MAX_OUTPUT_TOKENS})")
     parser.add_argument("--workers", type=int, default=4,
@@ -444,52 +440,23 @@ def main() -> int:
             raw = json.loads(path.read_text())
             print(f"{raw['videoId']}: {len(raw.get('segments', []))} segments")
         return 0
-    # OpenAI direct is the default whenever OPENAI_API_KEY is set; OPENROUTER_API_KEY
-    # only kicks in as a fallback when there's no OpenAI key — and only via this
-    # explicit check, never via an ambient OPENAI_BASE_URL env var (an explicit
-    # --base-url still wins, for a real local server).
-    openrouter_key = os.getenv("OPENROUTER_API_KEY")
-    openai_key = os.getenv("OPENAI_API_KEY")
+    # LM Studio only (LLM_BASE_URL / LLM_MODEL in the repo .env); no OpenAI or
+    # OpenRouter fallback. A non-local --base-url needs LLM_ALLOW_REMOTE=1.
     if not args.base_url:
-        args.base_url = "https://api.openai.com/v1" if openai_key else (
-            "https://openrouter.ai/api/v1" if openrouter_key else "https://api.openai.com/v1")
-    # Non-OpenAI endpoints (OpenRouter, Ollama, LM Studio, vLLM) speak Chat
-    # Completions instead of the Responses API.
+        args.base_url = os.getenv("LLM_BASE_URL") or "http://localhost:1234/v1"
+    is_local = "localhost" in args.base_url or "127.0.0.1" in args.base_url
+    if not is_local and not os.getenv("LLM_ALLOW_REMOTE"):
+        raise SystemExit(f"--base-url {args.base_url} is not LM Studio on this machine; set LLM_ALLOW_REMOTE=1 to override")
+    api_key = os.getenv("LLM_API_KEY") or "lm-studio"
     use_chat = "api.openai.com" not in args.base_url
-    # Prefer the key matching the endpoint: OPENAI_API_KEY can then stay in
-    # .env for other tools (workers/posts/content_factory.py, github LLM classifier)
-    # without hijacking OpenRouter runs.
-    if "openrouter" in args.base_url:
-        api_key = openrouter_key or openai_key
-    else:
-        api_key = openai_key or openrouter_key
-    is_local = use_chat and ("localhost" in args.base_url or "127.0.0.1" in args.base_url)
-    if not api_key and not is_local:
-        raise SystemExit("An API key is required: OPENAI_API_KEY or OPENROUTER_API_KEY "
-                         "(or point --base-url at a local server)")
 
     from openai import OpenAI
 
     info = metadata()
-    # Model precedence: --model > ENRICH_MODEL (this tool only) > OPENAI_MODEL
-    # (legacy, shared with other tools) > backend default. OpenRouter defaults
-    # to Gemini 2.5 Pro — best long-document comprehension for chapter and
-    # timestamp accuracy, with enforced JSON mode (ENRICH_MODEL=
-    # google/gemini-2.5-flash trades quality for ~10x cheaper bulk runs);
-    # local servers must name their model explicitly.
-    if args.model:
-        model = args.model
-    elif os.getenv("ENRICH_MODEL"):
-        model = os.environ["ENRICH_MODEL"]
-    elif os.getenv("OPENAI_MODEL"):
-        model = os.environ["OPENAI_MODEL"]
-    elif use_chat and "openrouter" in args.base_url:
-        model = "google/gemini-2.5-pro"
-    elif use_chat:
-        raise SystemExit("--model (or OPENAI_MODEL) is required for a local server, e.g. --model qwen3:14b")
-    else:
-        model = "gpt-5-mini"
-    client = OpenAI(api_key=api_key or "ollama", base_url=args.base_url)
+    # Model: --model > ENRICH_MODEL > LLM_MODEL > the LM Studio default.
+    # (OPENAI_MODEL is ignored: it names a hosted model LM Studio doesn't serve.)
+    model = args.model or os.getenv("ENRICH_MODEL") or os.getenv("LLM_MODEL") or "openai/gpt-oss-20b"
+    client = OpenAI(api_key=api_key, base_url=args.base_url)
     out_dir.mkdir(parents=True, exist_ok=True)
     beyond_limit = len(raw_files) - skipped - len(candidates)
     workers = max(1, min(args.workers, len(candidates) or 1))

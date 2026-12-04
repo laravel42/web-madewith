@@ -119,9 +119,11 @@ PUBLISH_TIMEOUT = int(os.getenv("DISCOVERY_PUBLISH_TIMEOUT", "600"))
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.3"))
 LLM_TOP_P = float(os.getenv("LLM_TOP_P", "0.9"))
 
-LLM_API_KEY = os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY") or ""
-LLM_MODEL = os.getenv("LLM_MODEL", "gpt-4o-mini")
-LLM_BASE_URL = os.getenv("LLM_BASE_URL") or "https://api.openai.com/v1"
+# Every description is written by the local LM Studio server; there is no
+# OpenAI fallback. A remote endpoint needs LLM_ALLOW_REMOTE=1 on purpose.
+LLM_BASE_URL = os.getenv("LLM_BASE_URL") or "http://localhost:1234/v1"
+LLM_MODEL = os.getenv("LLM_MODEL") or "openai/gpt-oss-20b"
+LLM_API_KEY = os.getenv("LLM_API_KEY") or "lm-studio"
 
 
 def die(message: str) -> None:
@@ -736,10 +738,21 @@ def generate_abstract(repo: dict[str, Any], client: OpenAI,
 
 # --- Persistence ---------------------------------------------------------------
 
+# Local models (gpt-oss in particular) emit non-breaking hyphens and narrow
+# spaces that render as odd glyphs or break search; store plain ASCII ones.
+_TYPOGRAPHY = str.maketrans({"\u2010": "-", "\u2011": "-", "\u00a0": " ", "\u202f": " ", "\u2009": " "})
+
+
+def clean_typography(text: str) -> str:
+    return text.translate(_TYPOGRAPHY)
+
+
 def store_description(conn, full_name: str, markdown: str, *, source_label: str,
                        abstract: str | None = None) -> None:
     """Merged into repositories.metadata beside `raw`, so a later re-scrape
     refreshing `raw` leaves it intact."""
+    markdown = clean_typography(markdown)
+    abstract = clean_typography(abstract) if abstract else abstract
     now = datetime.now(UTC).isoformat()
     payload: dict[str, Any] = {
         "generated_description": {
@@ -906,10 +919,9 @@ def main() -> int:
     github_token = os.getenv("GITHUB_TOKEN")
     if not github_token:
         die("GITHUB_TOKEN is missing from .env")
-    if not LLM_API_KEY:
-        die("An LLM key is missing from .env: set LLM_API_KEY (or OPENAI_API_KEY)")
-    if os.getenv("LLM_API_KEY") and not os.getenv("LLM_BASE_URL"):
-        die("LLM_API_KEY is set but LLM_BASE_URL is not — set both (e.g. LLM_BASE_URL=https://llm.laravel42.com/v1)")
+    if not any(h in LLM_BASE_URL for h in ("localhost", "127.0.0.1")) and not os.getenv("LLM_ALLOW_REMOTE"):
+        die(f"LLM_BASE_URL={LLM_BASE_URL} is not LM Studio on this machine; descriptions must come from "
+            "LM Studio (http://localhost:1234/v1). Set LLM_ALLOW_REMOTE=1 to override.")
 
     # default_headers: the llm.laravel42.com edge blocks the openai-python
     # SDK's own User-Agent with a bare 403; any other UA is fine.

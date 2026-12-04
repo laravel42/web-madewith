@@ -87,8 +87,8 @@ ENRICH_SINCE_DAYS = os.getenv("ENRICH_SINCE_DAYS", "14")
 # Video summaries on a local OpenAI-compatible server (LM Studio, Ollama, vLLM)
 # instead of OpenAI/OpenRouter, e.g. VIDEO_LLM_URL=http://localhost:1234/v1 and
 # VIDEO_LLM_MODEL=openai/gpt-oss-20b. Unset: the hosted default.
-VIDEO_LLM_URL = os.getenv("VIDEO_LLM_URL") or os.getenv("LLM_BASE_URL", "")
-VIDEO_LLM_MODEL = os.getenv("VIDEO_LLM_MODEL") or os.getenv("LLM_MODEL", "")
+VIDEO_LLM_URL = os.getenv("VIDEO_LLM_URL") or os.getenv("LLM_BASE_URL") or "http://localhost:1234/v1"
+VIDEO_LLM_MODEL = os.getenv("VIDEO_LLM_MODEL") or os.getenv("LLM_MODEL") or "openai/gpt-oss-20b"
 
 
 def video_llm_args() -> list[str]:

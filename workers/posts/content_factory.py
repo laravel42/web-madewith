@@ -87,36 +87,15 @@ SITE_BLOG_DIR = (
     if _site_blog
     else BASE_DIR.parent.parent / "src" / "content" / "blog"
 )
-# LLM provider: OpenAI direct whenever OPENAI_API_KEY is set (FACTORY_BASE_URL
-# overrides the endpoint), OpenRouter only as a fallback when no OpenAI key is
-# configured. The endpoint is always resolved to a concrete URL — never left
-# as None — so an ambient OPENAI_BASE_URL env var (e.g. a stale shell export
-# pointing at OpenRouter) can't silently hijack an "OpenAI direct" run; the
-# openai SDK only consults that env var when base_url is omitted. Model
-# precedence: FACTORY_MODEL > backend default (gpt-5-mini on OpenAI;
-# Sonnet 4.5 on OpenRouter for long-form editorial quality).
-# LLM_BASE_URL (+ LLM_MODEL) in the repo .env points every pipeline step at one
-# OpenAI-compatible server, e.g. LM Studio at http://localhost:1234/v1.
-if os.getenv("FACTORY_BASE_URL"):
-    LLM_BASE_URL = os.environ["FACTORY_BASE_URL"]
-elif os.getenv("LLM_BASE_URL"):
-    LLM_BASE_URL = os.environ["LLM_BASE_URL"]
-elif os.getenv("OPENAI_API_KEY"):
-    LLM_BASE_URL = "https://api.openai.com/v1"
-elif os.getenv("OPENROUTER_API_KEY"):
-    LLM_BASE_URL = "https://openrouter.ai/api/v1"
-else:
-    LLM_BASE_URL = "https://api.openai.com/v1"
+# LLM provider: the local LM Studio server (LLM_BASE_URL / LLM_MODEL in the
+# repo .env), never OpenAI or OpenRouter. FACTORY_BASE_URL / FACTORY_MODEL
+# override for this tool only; a non-local endpoint is refused unless
+# LLM_ALLOW_REMOTE=1. The URL is always concrete, so an ambient
+# OPENAI_BASE_URL can't redirect the openai SDK.
+LLM_BASE_URL = os.getenv("FACTORY_BASE_URL") or os.getenv("LLM_BASE_URL") or "http://localhost:1234/v1"
 LLM_USE_CHAT = "api.openai.com" not in LLM_BASE_URL
 LLM_IS_LOCAL = any(h in LLM_BASE_URL for h in ("localhost", "127.0.0.1", "0.0.0.0"))
-if os.getenv("FACTORY_MODEL"):
-    LLM_MODEL = os.environ["FACTORY_MODEL"]
-elif os.getenv("LLM_MODEL") and LLM_BASE_URL == os.getenv("LLM_BASE_URL"):
-    LLM_MODEL = os.environ["LLM_MODEL"]
-elif "openrouter" in LLM_BASE_URL:
-    LLM_MODEL = "anthropic/claude-sonnet-4.5"
-else:
-    LLM_MODEL = os.getenv("OPENAI_MODEL", "gpt-5-mini")
+LLM_MODEL = os.getenv("FACTORY_MODEL") or os.getenv("LLM_MODEL") or "openai/gpt-oss-20b"
 LLM_MAX_TOKENS = int(os.getenv("FACTORY_MAX_TOKENS", "32000"))
 LLM_MAX_RETRIES = int(os.getenv("FACTORY_MAX_RETRIES", "5"))
 # Below this, the model clearly ignored the depth brief and a retry is cheaper
@@ -2351,17 +2330,13 @@ def main() -> None:
     github_token = os.getenv("GITHUB_TOKEN")
     # Prefer the key matching the endpoint (mirrors workers/videos/enrich_transcripts.py):
     # both keys can coexist in .env without hijacking each other's runs.
-    if LLM_IS_LOCAL:
-        # A local server ignores the key; don't send a real one there.
-        llm_key = os.getenv("LLM_API_KEY") or "local"
-    elif "openrouter" in LLM_BASE_URL:
-        llm_key = os.getenv("OPENROUTER_API_KEY") or os.getenv("OPENAI_API_KEY")
-    else:
-        llm_key = os.getenv("OPENAI_API_KEY") or os.getenv("OPENROUTER_API_KEY")
+    # LM Studio ignores the key; never send an OpenAI key anywhere.
+    llm_key = os.getenv("LLM_API_KEY") or "lm-studio"
+    if not LLM_IS_LOCAL and not os.getenv("LLM_ALLOW_REMOTE"):
+        die(f"LLM endpoint {LLM_BASE_URL} is not LM Studio on this machine; articles must be written "
+            "by LM Studio (http://localhost:1234/v1). Set LLM_ALLOW_REMOTE=1 to override.")
     if not github_token and not args.dry_run:
         die("GITHUB_TOKEN is missing from ../.env or ./.env")
-    if not llm_key and not args.dry_run:
-        die("An LLM key is missing from ../.env or ./.env: set OPENAI_API_KEY (or OPENROUTER_API_KEY)")
 
     default_date = date.today() - relativedelta(months=6)
     resume = not args.start_date or args.start_date == "auto"

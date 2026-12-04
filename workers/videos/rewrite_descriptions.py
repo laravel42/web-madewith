@@ -12,12 +12,9 @@ map). publish_videos.py prefers: seoDescription (enriched) > this rewrite >
 sanitized raw description. Idempotent: already-rewritten videos are skipped
 unless --force.
 
-Provider: OpenAI direct via OPENAI_API_KEY by default (gpt-5-mini), OpenRouter
-only when no OpenAI key is configured (default model google/gemini-2.5-flash —
-short rewrites don't need a frontier model). Override with DESC_MODEL or
---model; pass --base-url explicitly for any other OpenAI-compatible server
-(a bare OPENAI_BASE_URL env var is intentionally ignored so a stray shell
-export can't silently redirect an "OpenAI direct" run elsewhere).
+Provider: the local LM Studio server only (LLM_BASE_URL / LLM_MODEL in the repo
+.env, default http://localhost:1234/v1 and openai/gpt-oss-20b). Override the
+model with DESC_MODEL or --model; a non-local --base-url needs LLM_ALLOW_REMOTE=1.
 
 Usage:
     rewrite_descriptions.py                  # rewrite all non-enriched videos
@@ -127,49 +124,24 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--slug", help="Limit to one catalog slug")
     parser.add_argument("--limit", type=int, default=2000, help="Max videos to rewrite this run")
-    parser.add_argument("--model", help="Model id; defaults to DESC_MODEL, else per-backend default")
+    parser.add_argument("--model", help="Model id; defaults to DESC_MODEL, else LLM_MODEL (LM Studio)")
     parser.add_argument("--base-url",
-                        help="OpenAI-compatible endpoint override (default: OpenAI direct, "
-                             "or OpenRouter when no OPENAI_API_KEY is set). Ignores the "
-                             "ambient OPENAI_BASE_URL env var — pass this flag explicitly.")
+                        help="LM Studio endpoint (default: LLM_BASE_URL, else http://localhost:1234/v1)")
     parser.add_argument("--workers", type=int, default=8,
                         help="Concurrent rewrites (default 8 — the calls are small)")
     parser.add_argument("--force", action="store_true",
                         help="Rewrite even videos already in the map or enriched")
     parser.add_argument("--dry-run", action="store_true", help="List candidates without calling the LLM")
     args = parser.parse_args()
-    # Project-wide local server (LLM_BASE_URL/LLM_MODEL in .env) unless a flag says otherwise.
-    if not args.base_url and os.getenv("LLM_BASE_URL"):
-        args.base_url = os.environ["LLM_BASE_URL"]
-        if not args.model and os.getenv("LLM_MODEL"):
-            args.model = os.environ["LLM_MODEL"]
-
-    openrouter_key = os.getenv("OPENROUTER_API_KEY")
-    openai_key = os.getenv("OPENAI_API_KEY")
+    # LM Studio only (LLM_BASE_URL / LLM_MODEL in the repo .env); no OpenAI or
+    # OpenRouter fallback. A non-local --base-url needs LLM_ALLOW_REMOTE=1.
     if not args.base_url:
-        # OpenAI direct is the default whenever a key is configured; OpenRouter
-        # only kicks in as a fallback, and only via this explicit key check —
-        # never via an ambient OPENAI_BASE_URL env var.
-        args.base_url = "https://api.openai.com/v1" if openai_key else (
-            "https://openrouter.ai/api/v1" if openrouter_key else "https://api.openai.com/v1")
-    on_openrouter = "openrouter" in args.base_url
-    if on_openrouter:
-        api_key = openrouter_key or openai_key
-    else:
-        api_key = openai_key or openrouter_key
-    is_local = bool(args.base_url) and ("localhost" in args.base_url or "127.0.0.1" in args.base_url)
-    if not api_key and not is_local:
-        raise SystemExit("An API key is required: OPENAI_API_KEY or OPENROUTER_API_KEY")
-    if args.model:
-        model = args.model
-    elif os.getenv("DESC_MODEL"):
-        model = os.environ["DESC_MODEL"]
-    elif on_openrouter:
-        model = "google/gemini-2.5-flash"
-    elif is_local:
-        raise SystemExit("--model (or DESC_MODEL) is required for a local server")
-    else:
-        model = "gpt-5-mini"
+        args.base_url = os.getenv("LLM_BASE_URL") or "http://localhost:1234/v1"
+    is_local = "localhost" in args.base_url or "127.0.0.1" in args.base_url
+    if not is_local and not os.getenv("LLM_ALLOW_REMOTE"):
+        raise SystemExit(f"--base-url {args.base_url} is not LM Studio on this machine; set LLM_ALLOW_REMOTE=1 to override")
+    api_key = os.getenv("LLM_API_KEY") or "lm-studio"
+    model = args.model or os.getenv("DESC_MODEL") or os.getenv("LLM_MODEL") or "openai/gpt-oss-20b"
 
     existing: dict[str, str] = {}
     if OUT_PATH.exists():
@@ -198,7 +170,7 @@ def main() -> int:
 
     from openai import OpenAI
     import openai
-    client = OpenAI(api_key=api_key or "ollama", base_url=args.base_url)
+    client = OpenAI(api_key=api_key, base_url=args.base_url)
 
     from concurrent.futures import ThreadPoolExecutor, as_completed
 
