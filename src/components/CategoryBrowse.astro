@@ -71,11 +71,11 @@ const radius = `${Math.min(theme.radius, 16)}px`;
             {c.leaders.length > 0 && (
               <>
                 <span class="cb-leaders-label">Top</span>
-                <ul>
+                <ol>
                   {c.leaders.map((p) => (
-                    <li><a href={p.href} title={p.name}>{p.name}</a> <span class="cb-stars">★ {p.stars}</span></li>
+                    <li><a href={p.href} title={p.name}>{p.name}</a><span class="cb-stars">★ {p.stars}</span></li>
                   ))}
-                </ul>
+                </ol>
               </>
             )}
           </div>
@@ -132,10 +132,13 @@ const radius = `${Math.min(theme.radius, 16)}px`;
   .cb-bar { display: block; height: 6px; border-radius: 999px; background: var(--cb-track); overflow: hidden; }
   .cb-bar span { display: block; height: 100%; border-radius: inherit; background: var(--cat); }
 
-  .cb-leaders { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+  /* "Top" projects: a short ranked list, one project per row. */
+  .cb-leaders { display: flex; flex-direction: column; gap: 4px; min-width: 0; max-width: 300px; }
   .cb-leaders-label { flex: none; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--cb-muted); }
-  .cb-leaders ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; min-width: 0; }
-  .cb-leaders li { font-size: 13.5px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .cb-leaders ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .cb-leaders li { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; line-height: 1.35; min-width: 0; }
+  .cb-leaders li a { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cb-stars { flex: none; margin-left: auto; }
   .cb-leaders a { color: var(--cb-ink); font-weight: 600; text-decoration: none; }
   .cb-leaders a:hover { color: var(--cat-ink); text-decoration: underline; text-underline-offset: 3px; }
   .cb-stars { font-size: 12.5px; color: var(--cb-muted); font-variant-numeric: tabular-nums; }
@@ -161,6 +164,5 @@ const radius = `${Math.min(theme.radius, 16)}px`;
     .cb-icon { width: 36px; height: 36px; }
     .cb-size, .cb-leaders { grid-column: 1 / -1; }
     .cb-all { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; justify-content: center; }
-    .cb-leaders { flex-direction: column; gap: 6px; }
   }
 </style>
