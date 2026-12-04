@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Nightly content run, started by cron (see the crontab line below):
-#   every new project that passes the filters → 10 blog articles → 10 transcribed videos
+#   crawl until 100 new projects pass the filters, publish them → 10 blog articles → 10 transcribed videos
 #   → commit the new content (locally, never pushed) → production build → S3 deploy.
 #
 #   0 2 * * * /home/secret/Code/MadeWith/workers/nightly.sh
@@ -13,7 +13,9 @@
 #
 # Each run logs to workers/logs/nightly/<date>.log (gitignored). A step that
 # fails is logged and the run moves on, but nothing is deployed unless the
-# build succeeds. Counts are overridable: NIGHTLY_PROJECTS (cap on new projects
+# build succeeds. Counts are overridable: NIGHTLY_TARGET (stop the GitHub crawl
+# once this many new projects pass the filters, default 100; the crawl is still
+# time-boxed by NIGHTLY_CRAWL_HOURS), NIGHTLY_PROJECTS (cap on new projects
 # per night; unset = all that pass the filters), NIGHTLY_DESCRIBE (LLM
 # descriptions per night, default 50; the rest publish with their GitHub text
 # and are described on later nights), NIGHTLY_POSTS, NIGHTLY_VIDEOS,
@@ -27,6 +29,7 @@ cd "$ROOT"
 export PATH="$HOME/.bun/bin:$HOME/.local/share/mise/shims:$HOME/.lmstudio/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
 export PYTHONUNBUFFERED=1
 
+TARGET="${NIGHTLY_TARGET:-100}"         # stop crawling at this many new projects
 PROJECTS="${NIGHTLY_PROJECTS:-}"       # empty: no cap on new projects
 DESCRIBE="${NIGHTLY_DESCRIBE:-50}"
 POSTS="${NIGHTLY_POSTS:-10}"
@@ -61,7 +64,7 @@ run_step() {  # run_step <label> <command...>
   fi
 }
 
-section "nightly start: ${PROJECTS:-all new} projects ($DESCRIBE described), $POSTS posts, $VIDEOS videos"
+section "nightly start: crawl to $TARGET new projects, publish ${PROJECTS:-all of them} ($DESCRIBE described), $POSTS posts, $VIDEOS videos"
 
 # --- prerequisites ---------------------------------------------------------
 run_step "start Postgres" bun run db:start || true
@@ -80,7 +83,7 @@ fi
 # --- content -----------------------------------------------------------------
 # NEW_PROJECTS_LIMIT only when a cap is set: unset, every repo that passes the
 # filters is published.
-run_step "add:projects" env ${PROJECTS:+NEW_PROJECTS_LIMIT="$PROJECTS"} ENRICH_LIMIT="$DESCRIBE" \
+run_step "add:projects" env NEW_PROJECTS_TARGET="$TARGET" ${PROJECTS:+NEW_PROJECTS_LIMIT="$PROJECTS"} ENRICH_LIMIT="$DESCRIBE" \
   CRAWL_HOURS="$CRAWL_HOURS" bun run add:projects
 run_step "add:posts" env BLOG_COUNT="$POSTS" bun run add:posts
 run_step "add:videos" env VIDEO_LIMIT="$VIDEOS" bun run add:videos </dev/null

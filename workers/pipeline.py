@@ -42,6 +42,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -76,6 +77,11 @@ VIDEO_LIMIT = os.getenv("VIDEO_LIMIT", "")
 # add:projects bounds: crawl time (the crawl resumes where it stopped) and how
 # many newly added repos get an LLM-written description per run.
 CRAWL_HOURS = os.getenv("CRAWL_HOURS", "4")
+# Stop the GitHub crawl once this many new repos would pass the filters (not
+# yet on the site); checked every NEW_PROJECTS_CHECK_SECONDS. Unset: crawl for
+# the full CRAWL_HOURS.
+NEW_PROJECTS_TARGET = os.getenv("NEW_PROJECTS_TARGET", "")
+NEW_PROJECTS_CHECK_SECONDS = int(os.getenv("NEW_PROJECTS_CHECK_SECONDS", "120"))
 ENRICH_LIMIT = os.getenv("ENRICH_LIMIT", "25")
 ENRICH_SINCE_DAYS = os.getenv("ENRICH_SINCE_DAYS", "14")
 # Video summaries on a local OpenAI-compatible server (LM Studio, Ollama, vLLM)
@@ -223,9 +229,10 @@ def cmd_add_projects() -> None:
     described on a later run.
     """
     need_venv()
-    step(f"1/4 Crawl GitHub for new repositories (up to {CRAWL_HOURS}h, resumes next run)")
+    target = f", or until {NEW_PROJECTS_TARGET} new projects pass the filters" if NEW_PROJECTS_TARGET else ""
+    step(f"1/4 Crawl GitHub for new repositories (up to {CRAWL_HOURS}h{target}, resumes next run)")
     timeout = str(int(float(CRAWL_HOURS) * 3600))
-    if run([SCRAPY, "crawl", "github", "-s", f"CLOSESPIDER_TIMEOUT={timeout}"], cwd=PROJECTS) != 0:
+    if crawl_until_target([SCRAPY, "crawl", "github", "-s", f"CLOSESPIDER_TIMEOUT={timeout}"]) != 0:
         die("project crawl failed")
 
     # Publish before describing: the publisher decides what reaches a gallery
@@ -241,6 +248,46 @@ def cmd_add_projects() -> None:
 
     step("4/4 Publish the new descriptions")
     cmd_projects_publish()
+
+
+def count_new_projects() -> int | None:
+    """New repos that would pass the filters (publish.py --count-new), or None
+    if the count could not be taken (the crawl then just keeps going)."""
+    out = subprocess.run([str(VENV_PYTHON), str(PROJECTS / "publish.py"), "--count-new"],
+                         cwd=str(ROOT), capture_output=True, text=True, env=os.environ.copy())
+    try:
+        return int(out.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return None
+
+
+def crawl_until_target(args: list) -> int:
+    """Run the crawl; with NEW_PROJECTS_TARGET set, poll the count of new
+    publishable repos and stop the spider gracefully (SIGINT, like one Ctrl-C:
+    in-flight requests finish and items are saved) once it is reached."""
+    if not NEW_PROJECTS_TARGET:
+        return run(args, cwd=PROJECTS)
+    target = int(NEW_PROJECTS_TARGET)
+    proc = subprocess.Popen([str(a) for a in args], cwd=str(PROJECTS), env=os.environ.copy())
+    stopped = False
+    while True:
+        try:
+            return_code = proc.wait(timeout=NEW_PROJECTS_CHECK_SECONDS)
+            break
+        except subprocess.TimeoutExpired:
+            pass
+        if stopped:
+            continue
+        found = count_new_projects()
+        if found is None:
+            continue
+        print(f"  … {found}/{target} new projects pass the filters", flush=True)
+        if found >= target:
+            print(f"  target reached — stopping the crawl", flush=True)
+            proc.send_signal(signal.SIGINT)
+            stopped = True
+    # A crawl we stopped on purpose ends with Scrapy's "shutdown" status.
+    return 0 if stopped else return_code
 
 
 def cmd_github_discover() -> None:

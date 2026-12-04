@@ -61,7 +61,28 @@ def _allowed_new(domains: list[dict], conn) -> tuple[dict[str, list[dict]], set[
     return repos_by_slug, allowed | live_anywhere
 
 
+def count_new_publishable() -> int:
+    """How many repos in Postgres would pass the filters and are not on the
+    site yet (in no gallery's JSON). Read-only: writes nothing. The pipeline
+    polls this to stop the GitHub crawl once enough new projects are found."""
+    live_anywhere = set().union(*(_published_names(f) for f in DATA_DIR.glob("*.json")))
+    conn = db.connect()
+    try:
+        found: set[str] = set()
+        for domain in load_domains():
+            for p in rank_and_keep(domain, db.load_repos_for_slug(conn, domain["slug"]), KEEP):
+                name = (p.get("fullName") or "").lower()
+                if name and name not in live_anywhere:
+                    found.add(name)
+        return len(found)
+    finally:
+        conn.close()
+
+
 def main() -> None:
+    if "--count-new" in sys.argv[1:]:
+        print(count_new_publishable())
+        return
     filter_slugs = None
     args = [a for a in sys.argv[1:] if a != "--"]
     if args:
