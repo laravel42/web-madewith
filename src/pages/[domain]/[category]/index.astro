@@ -65,9 +65,6 @@ const facts = {
 };
 // The gallery filters by category with ?tag=<label> (see ProjectGrid).
 const allHref = `${base}/?tag=${encodeURIComponent(label)}`;
-const countLabel = count > listed.length
-  ? `Top ${listed.length} of ${count.toLocaleString("en-US")}, by GitHub stars`
-  : `${count.toLocaleString("en-US")} ${count === 1 ? "project" : "projects"}, by GitHub stars`;
 const description = clipWords(
   `The best open-source ${theme.techName} ${noun}, ranked by GitHub stars${top3.length ? `: ${top3.map(projectDisplayName).join(", ")}` : ""}. ${count.toLocaleString("en-US")} projects, updated daily.`,
   160,
@@ -173,7 +170,21 @@ const factColors = darkChips
     </ul>
   </div>
 
-  <ProjectGrid theme={theme} projects={listed} showCategory={false} countLabel={countLabel} interactive={false} />
+  <div class="shell-pad-x" style="max-width:1200px; margin:0 auto; padding:0 32px;">
+    <div class="cat-listhead" style={`--lh-border:${chipBorder}; --lh-muted:${muted}; --lh-accent:${accentInk}; --lh-ink:${terminal || theme.darkShell ? "#f1f6f2" : "#16201b"};`}>
+      <span class="cat-listhead-sort">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h13"/><path d="M3 12h9"/><path d="M3 18h5"/><path d="M18 8v12"/><path d="m15 17 3 3 3-3"/></svg>
+        Ranked by GitHub stars
+      </span>
+      <span class="cat-listhead-count">
+        {count > listed.length
+          ? <>Showing <strong>{listed.length}</strong> of <strong>{facts.total}</strong><span class="cat-listhead-sep" aria-hidden="true">·</span><a href={allHref}>See all {facts.total} →</a></>
+          : <><strong>{facts.total}</strong> {count === 1 ? "project" : "projects"}</>}
+      </span>
+    </div>
+  </div>
+
+  <ProjectGrid theme={theme} projects={listed} showCategory={false} hideCount interactive={false} />
 
   <div class="shell-pad-x" style="max-width:1200px; margin:0 auto; padding:0 32px 72px;">
     {count > listed.length && (
@@ -232,6 +243,16 @@ const factColors = darkChips
   .cat-chip:hover { border-color: var(--chip-accent) !important; color: var(--chip-accent) !important; background-color: color-mix(in srgb, var(--chip-accent) 9%, transparent); transform: translateY(-1px); }
   .cat-chip:focus-visible { outline: 2px solid var(--chip-accent); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .cat-chip { transition: none; } .cat-chip:hover { transform: none; } }
+  /* List header: how the list is ordered on the left, how much of it is shown
+     (and the way to the rest) on the right. */
+  .cat-listhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 30px 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--lh-border); font-size: 14px; }
+  .cat-listhead-sort { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--lh-ink); }
+  .cat-listhead-sort svg { width: 18px; height: 18px; fill: none; stroke: var(--lh-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .cat-listhead-count { color: var(--lh-muted); }
+  .cat-listhead-count strong { color: var(--lh-ink); font-weight: 700; }
+  .cat-listhead-sep { margin: 0 8px; opacity: .6; }
+  .cat-listhead-count a { color: var(--lh-accent); font-weight: 700; text-decoration: none; }
+  .cat-listhead-count a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .cat-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin: 8px 0 44px; padding: 22px 24px; border: 1px solid var(--more-border); border-radius: 14px; }
   .cat-more-title { margin: 0; font-size: 17px; font-weight: 700; }
   .cat-more-note { margin: 4px 0 0; font-size: 14px; color: var(--more-muted); }

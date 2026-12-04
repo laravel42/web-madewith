@@ -23,8 +23,10 @@ interface Props {
   showCategory?: boolean;
   /** Replaces the "N projects" line before any filtering (e.g. "Top 60 of 78"). */
   countLabel?: string;
+  /** Hide the count line (the page renders its own list header). */
+  hideCount?: boolean;
 }
-const { theme, projects, total, moreUrl, rankOffset = 0, staticPager, interactive = true, showCategory = true, countLabel } = Astro.props;
+const { theme, projects, total, moreUrl, rankOffset = 0, staticPager, interactive = true, showCategory = true, countLabel, hideCount = false } = Astro.props;
 const n = total ?? projects.length;
 const gridRole = interactive ? "grid" : "static-grid";
 const rankOf = (i: number) => {
@@ -47,7 +49,7 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
 
 {theme.editorial ? (
   <div class="shell-pad-x mw-project-grid mw-full-bleed" style={`max-width:1200px; margin:0 auto; padding:${gridPadTop} 32px 80px; background:${theme.bg};`}>
-    <div data-role="count" data-format="minimal" style={`font-size:13px; color:${muted}; margin:18px 0;`}>{countInitial}</div>
+    <div data-role="count" data-format="minimal" hidden={hideCount} style={`font-size:13px; color:${muted}; margin:18px 0;`}>{countInitial}</div>
     <div data-role={gridRole} data-total={n} data-more={moreUrl} style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;">
       {projects.map((p, i) => <ProjectCard theme={theme} project={p} rank={rankOf(i)} priority={i < 3 && rankOffset === 0} showCategory={showCategory} />)}
       <div data-role="empty" hidden style={`grid-column:1 / -1; padding:60px 20px; text-align:center; color:${muted}; font-size:15px; border-right:1px solid #e8e8e8; border-bottom:1px solid #e8e8e8;`}>No projects match your search.</div>
@@ -71,7 +73,7 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
   </div>
 ) : (
   <div class="shell-pad-x mw-project-grid mw-full-bleed" style={`max-width:1200px; margin:0 auto; padding:${gridPadTop} 32px 80px; background:${theme.bg};`}>
-    <div data-role="count" data-format={countFormat} style={`font-size:${theme.variant === "terminal" ? "12px" : "13px"}; color:${muted}; margin-bottom:${theme.variant === "terminal" ? "16px" : "18px"};`}>{countInitial}</div>
+    <div data-role="count" data-format={countFormat} hidden={hideCount} style={`font-size:${theme.variant === "terminal" ? "12px" : "13px"}; color:${muted}; margin-bottom:${theme.variant === "terminal" ? "16px" : "18px"};`}>{countInitial}</div>
     <div data-role={gridRole} data-total={n} data-more={moreUrl} style={`display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:${theme.variant === "terminal" ? "18px" : "24px"};`}>
       {projects.map((p, i) => <ProjectCard theme={theme} project={p} rank={rankOf(i)} priority={i < 3 && rankOffset === 0} showCategory={showCategory} />)}
       <div data-role="empty" hidden style={`grid-column:1 / -1; padding:60px 20px; text-align:center; color:${muted}; font-size:15px;`}>No projects match your search.</div>
