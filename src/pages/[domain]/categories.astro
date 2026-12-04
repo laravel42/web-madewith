@@ -1,7 +1,8 @@
 ---
 import { fitTitle } from "../../lib/seo-text";
 import { DOMAINS, type Theme } from "../../config/domains";
-import { getCatalog, categoryCards, formatGalleryTotal, formatStars } from "../../lib/catalog";
+import { getCatalog, categoryCards, formatStars } from "../../lib/catalog";
+import { categoryHref } from "../../lib/category-pages";
 import { projectDisplayName } from "../../lib/preview-text";
 import CatalogLayout from "../../layouts/CatalogLayout.astro";
 import CategoryBrowse from "../../components/CategoryBrowse.astro";
@@ -13,17 +14,21 @@ export function getStaticPaths() {
 const { theme } = Astro.props as { theme: Theme };
 const data = getCatalog(theme.slug);
 const byStars = [...data.projects].sort((a, b) => b.stars - a.stars);
-const cats = categoryCards(data).map((c) => ({
-  ...c,
-  // Two of the top five by stars, preferring readable names over long slugs
-  // ("free-programming-books-zh_CN" broke the card onto two lines).
-  leaders: (() => {
-    const top = byStars.filter((p) => p.category === c.label).slice(0, 5).map((p) => projectDisplayName(p));
-    const short = top.filter((n) => n.length <= 22);
-    return (short.length >= 2 ? short : top).slice(0, 2);
-  })(),
-}));
-const total = formatGalleryTotal(data);
+const galleryTotal = data.projects.length;
+// Largest first, "Other" last: the hub reads as a ranking of where the
+// ecosystem's projects are, not a fixed taxonomy.
+const cats = categoryCards(data)
+  .map((c) => ({
+    ...c,
+    href: categoryHref(theme.slug, c.label),
+    share: c.count / Math.max(galleryTotal, 1),
+    leaders: byStars.filter((p) => p.category === c.label).slice(0, 3).map((p) => ({
+      name: projectDisplayName(p),
+      href: `/${theme.slug}/project/${p.slug}/`,
+      stars: formatStars(p.stars),
+    })),
+  }))
+  .sort((a, b) => (a.label === "Other" ? 1 : 0) - (b.label === "Other" ? 1 : 0) || b.count - a.count);
 // A gallery this small has little to say per category; the home lists every
 // project already. Keep the page for visitors, out of the index (and out of
 // the sitemap: SMALL_GALLERY_HUB in astro.config.mjs).
@@ -35,7 +40,7 @@ const title = fitTitle([
   `Browse ${theme.techName} projects by category`,
 ]);
 // Name as many categories as fit in a 160-character description, largest first.
-const bySize = [...cats].sort((a, b) => b.count - a.count);
+const bySize = cats.filter((c) => c.label !== "Other");
 let description = "";
 for (let n = bySize.length; n >= 1; n--) {
   const names = bySize.slice(0, n).map((c) => c.label).join(", ");
@@ -43,21 +48,18 @@ for (let n = bySize.length; n >= 1; n--) {
   description = `Explore the ${theme.techName} ecosystem by category: ${names}${more}. Open-source projects ranked by GitHub stars.`;
   if (description.length <= 160) break;
 }
-// A few sentences from the data, so small hubs say more than a grid of labels.
+// One intro paragraph from the data, above the list.
 const top = byStars[0];
 const n = (v: number) => v.toLocaleString("en-US");
-const [first, ...rest] = bySize;
-const summary = top && first
-  ? [
-      rest.length
-        ? `${first.label} is the largest category, with ${n(first.count)} projects, followed by ` +
-          `${rest.slice(0, 2).map((c) => `${c.label} (${n(c.count)})`).join(" and ")}.`
-        : `All ${n(first.count)} projects are in ${first.label}.`,
-      `The most-starred ${theme.techName} project is ${projectDisplayName(top)}, with ${formatStars(top.stars)} GitHub stars, listed under ${top.category}.`,
-      `Every category ranks its projects by GitHub stars and is updated daily, so new and fast-growing projects show up on their own.`,
-    ]
-  : undefined;
+const ranked = cats.filter((c) => c.label !== "Other");
+const intro = [
+  `${n(galleryTotal)} open-source ${theme.techName} projects in ${cats.length} ${cats.length === 1 ? "category" : "categories"}, ranked by GitHub stars and updated daily.`,
+  ranked.length > 1
+    ? `The largest are ${ranked.slice(0, 3).map((c) => `${c.label} (${n(c.count)})`).join(", ").replace(/, ([^,]*)$/, " and $1")}.`
+    : "",
+  top ? `The most-starred project is ${projectDisplayName(top)} (${formatStars(top.stars)} stars).` : "",
+].filter(Boolean).join(" ");
 ---
 <CatalogLayout theme={theme} active="categories" title={title} description={description} noindex={thinHub}>
-  <CategoryBrowse theme={theme} cats={cats} total={total} summary={summary} />
+  <CategoryBrowse theme={theme} cats={cats} intro={intro} />
 </CatalogLayout>

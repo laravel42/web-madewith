@@ -2,95 +2,149 @@
 import type { Theme } from "../config/domains";
 import { CATEGORY_META } from "../config/categories";
 import Glyph from "./Glyph.astro";
-import { categoryHref } from "../lib/category-pages";
 
-interface Cat { label: string; count: number; blurb: string; /** Top projects by stars, for the card and summary. */ leaders?: string[]; }
-interface Props { theme: Theme; cats: Cat[]; total: string; /** Data-built sentences under the grid (small hubs were thin). */ summary?: string[]; }
-const { theme, cats, total, summary } = Astro.props;
+/**
+ * The /<tech>/categories/ hub: one ranked row per category (largest first,
+ * "Other" last). Each row says what the category is, how big it is relative to
+ * the gallery, and links straight to its three most-starred projects, so the
+ * page answers "what's in this ecosystem?" without opening every category.
+ */
+interface Leader { name: string; href: string; stars: string; }
+interface Cat {
+  label: string;
+  count: number;
+  blurb: string;
+  href: string;
+  /** count / gallery total, 0–1. */
+  share: number;
+  leaders: Leader[];
+}
+interface Props { theme: Theme; cats: Cat[]; intro: string; }
+const { theme, cats, intro } = Astro.props;
 const base = `/${theme.slug}`;
-const catCount = cats.length;
-const projectsLabel = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "project" : "projects"}`;
-const radius = `${theme.radius}px`;
-const href = (label: string) => categoryHref(theme.slug, label);
+const terminal = theme.variant === "terminal";
+const n = (v: number) => v.toLocaleString("en-US");
+// The widest bar is the largest category, so smaller ones stay readable.
+const maxShare = Math.max(...cats.map((c) => c.share), 0.0001);
 
-// The page chrome around the cards (breadcrumb, subcopy) sits straight on the
-// shell, and the light layout is not always on a light shell — Next runs the
-// editorial grid on black. So the muted grey has to flip: #5c665f clears AA on
-// #fbfcfb/#fff, #9aa69e on #000 and on the terminal #0c0f0e.
-const muted = theme.darkShell ? "#9aa69e" : "#5c665f";
+// Page chrome sits on the shell, which is dark for terminal and for Next's
+// editorial black; the list itself is a card (white on light themes).
+const shell = terminal
+  ? { ink: "#f1f6f2", muted: "#8b948d" }
+  : theme.darkShell ? { ink: "#ededed", muted: "#9aa69e" } : { ink: "#16201b", muted: "#5c665f" };
+const list = terminal
+  ? { bg: "#101410", ink: "#e8efe9", muted: "#a8b2ab", rule: "#1f2622", track: "#1a201c", hover: "#141a16" }
+  : { bg: "#ffffff", ink: "#16201b", muted: "#5c665f", rule: "#eef0ef", track: "#eef1ef", hover: "#f8faf9" };
+const radius = `${Math.min(theme.radius, 16)}px`;
 ---
+<div class="cb shell-pad-x"
+  style={`--cb-shell-ink:${shell.ink}; --cb-shell-muted:${shell.muted}; --cb-bg:${list.bg}; --cb-ink:${list.ink}; --cb-muted:${list.muted}; --cb-rule:${list.rule}; --cb-track:${list.track}; --cb-hover:${list.hover}; --cb-radius:${radius};`}>
+  <nav aria-label="Breadcrumb" class="cb-crumbs">
+    <a href={`${base}/`}>{terminal ? "~" : "Home"}</a> / {terminal ? "categories" : "Categories"}
+  </nav>
+  <h1 class="disp cb-title">{theme.techName} projects by category</h1>
+  <p class="cb-intro">{intro}</p>
 
-{theme.variant === "terminal" ? (
-  <div style="max-width:1200px; margin:0 auto; padding:48px 32px 80px;">
-    <div style={`font-size:12px; color:${muted}; margin-bottom:14px;`}><a href={`${base}/`} style="cursor:pointer; text-decoration:none; color:inherit;">~</a> / categories</div>
-    <h1 class="disp" style="font-size:38px; font-weight:700; letter-spacing:-0.02em; color:#f1f6f2; margin:0;">Browse by category</h1>
-    <div style="font-size:14px; color:#8b948d; margin-top:10px; max-width:560px;">ls the {theme.techName} ecosystem: {total} projects in {catCount} categories, ranked by GitHub stars.</div>
-    <div class="mw-grid3" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:32px;">
-      {cats.map((c) => {
-        const meta = CATEGORY_META[c.label];
-        return (
-          <a href={href(c.label)} class="card cat-card" style={`padding:20px; border-top:3px solid ${meta.color};`}>
-            <div style={`width:40px; height:40px; border-radius:10px; background:color-mix(in srgb, ${meta.color} 18%, #0c0f0e); display:flex; align-items:center; justify-content:center; margin-bottom:14px;`}>
-              <Glyph name={c.label} size={20} color={meta.inkDark} />
-            </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-              <div class="disp" style="font-weight:600; font-size:18px; color:#e8efe9;">{c.label}</div>
-              <span style={`background:color-mix(in srgb, ${meta.color} 22%, #0c0f0e); color:${meta.inkDark}; border:1px solid ${meta.color}; font-size:12px; padding:2px 9px; border-radius:5px; white-space:nowrap;`}>{projectsLabel(c.count)}</span>
-            </div>
-            <div style="font-size:12.5px; color:#7c887f; margin-top:8px; line-height:1.5;">{c.blurb}</div>
-            {c.leaders && c.leaders.length > 0 && <div class="cat-leaders" style="font-size:12px; color:#a8b2ab; margin-top:10px;" title={c.leaders.join(" · ")}>popular: {c.leaders.join(" · ")}</div>}
-            <div class="cat-go" style={`font-size:12px; color:${meta.inkDark};`}>cd → </div>
-          </a>
-        );
-      })}
-    </div>
-    {summary && summary.length > 0 && (
-      <section class="cat-summary" aria-labelledby="cat-summary-title">
-        <h2 id="cat-summary-title">About these categories</h2>
-        {summary.map((line) => <p>{line}</p>)}
-      </section>
-    )}
-  </div>
-) : (
-  <div style="max-width:1200px; margin:0 auto; padding:48px 32px 80px;">
-    <div style={`font-size:13px; color:${muted}; margin-bottom:14px;`}><a href={`${base}/`} style="cursor:pointer; text-decoration:none; color:inherit;">Home</a> &nbsp;/&nbsp; Categories</div>
-    <h1 class="disp" style="font-size:40px; font-weight:800; letter-spacing:-0.03em; margin:0;">Browse by category</h1>
-    <div style={`font-size:16px; color:${muted}; margin-top:10px; max-width:600px;`}>{total} open-source {theme.techName} projects in {catCount} categories, each ranked by GitHub stars. Pick one to see its full list.</div>
-    <div class="mw-grid3" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:34px;">
-      {cats.map((c) => {
-        const meta = CATEGORY_META[c.label];
-        return (
-          <a href={href(c.label)} class="card cat-card" style={`border-radius:${radius}; padding:22px; border-top:3px solid ${meta.color}; background:linear-gradient(180deg, ${meta.bg} 0%, #fff 42%);`}>
-            <div style={`width:44px; height:44px; border-radius:12px; background:${meta.bg}; border:1px solid color-mix(in srgb, ${meta.color} 20%, #fff); display:flex; align-items:center; justify-content:center; margin-bottom:16px; box-shadow:0 8px 18px color-mix(in srgb, ${meta.color} 12%, transparent);`}>
-              <Glyph name={c.label} size={22} color={meta.color} />
-            </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-              <div class="disp" style={`font-weight:700; font-size:19px; letter-spacing:-0.01em; color:${meta.ink};`}>{c.label}</div>
-              <span style={`background:color-mix(in srgb, ${meta.color} 12%, #fff); color:${meta.ink}; font-weight:700; font-size:12.5px; padding:3px 10px; border-radius:20px; white-space:nowrap;`}>{projectsLabel(c.count)}</span>
-            </div>
-            <div style="font-size:13.5px; color:#68716c; margin-top:8px; line-height:1.45;">{c.blurb}</div>
-            {c.leaders && c.leaders.length > 0 && <div class="cat-leaders" style="font-size:13px; color:#3a443f; margin-top:12px;" title={c.leaders.join(" · ")}><span style="color:#5c665f;">Popular:</span> {c.leaders.join(" · ")}</div>}
-            <div class="cat-go" style={`font-size:13px; font-weight:600; color:${meta.ink};`}>Explore {c.label} →</div>
-          </a>
-        );
-      })}
-    </div>
-    {summary && summary.length > 0 && (
-      <section class="cat-summary" aria-labelledby="cat-summary-title">
-        <h2 id="cat-summary-title">About these categories</h2>
-        {summary.map((line) => <p>{line}</p>)}
-      </section>
-    )}
-  </div>
-)}
+  <ol class="cb-list">
+    {cats.map((c) => {
+      const meta = CATEGORY_META[c.label];
+      const color = terminal ? meta.inkDark : meta.ink;
+      return (
+        <li class="cb-row" style={`--cat:${meta.color}; --cat-ink:${color};`}>
+          <span class="cb-icon" aria-hidden="true"><Glyph name={c.label} size={20} color={color} /></span>
+          <div class="cb-main">
+            <h2 class="cb-name"><a href={c.href}>{c.label}</a></h2>
+            <p class="cb-blurb">{c.blurb}</p>
+          </div>
+          <div class="cb-size" title={`${(c.share * 100).toFixed(1)}% of all ${theme.techName} projects`}>
+            <span class="cb-count"><strong>{n(c.count)}</strong> {c.count === 1 ? "project" : "projects"}</span>
+            <span class="cb-bar" aria-hidden="true"><span style={`width:${Math.max(3, (c.share / maxShare) * 100)}%`}></span></span>
+          </div>
+          <div class="cb-leaders">
+            {c.leaders.length > 0 && (
+              <>
+                <span class="cb-leaders-label">Top</span>
+                <ul>
+                  {c.leaders.map((p) => (
+                    <li><a href={p.href} title={p.name}>{p.name}</a> <span class="cb-stars">★ {p.stars}</span></li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+          <a class="cb-all" href={c.href} aria-label={`View all ${n(c.count)} ${c.label} projects`}>View all<span aria-hidden="true"> →</span></a>
+        </li>
+      );
+    })}
+  </ol>
+</div>
 
 <style>
-  /* Cards are a column, so "Explore" sits at the bottom of every card in a row. */
-  .cat-card { display: flex; flex-direction: column; }
-  .cat-go { margin-top: auto; padding-top: 16px; }
-  /* One line of names; long repo names end in "…" (full list on hover). */
-  .cat-leaders { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cat-summary { max-width: 760px; margin-top: 44px; padding-top: 28px; border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
-  .cat-summary h2 { margin: 0 0 10px; font-size: 18px; font-weight: 700; }
-  .cat-summary p { margin: 0 0 8px; font-size: 15px; line-height: 1.65; opacity: .85; }
+  .cb { max-width: 1200px; margin: 0 auto; padding: 44px 32px 80px; color: var(--cb-shell-ink); }
+  .cb-crumbs { font-size: 13px; color: var(--cb-shell-muted); margin-bottom: 14px; }
+  .cb-crumbs a { color: inherit; text-decoration: none; }
+  .cb-crumbs a:hover { text-decoration: underline; }
+  .cb-title { font-size: clamp(30px, 4.6vw, 42px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin: 0; }
+  .cb-intro { max-width: 760px; margin: 14px 0 0; font-size: 16.5px; line-height: 1.6; color: var(--cb-shell-muted); }
+
+  .cb-list {
+    list-style: none; margin: 32px 0 0; padding: 0;
+    background: var(--cb-bg); color: var(--cb-ink);
+    border: 1px solid var(--cb-rule); border-radius: var(--cb-radius); overflow: hidden;
+  }
+  .cb-row {
+    display: grid; align-items: center; gap: 8px 22px;
+    grid-template-columns: 40px minmax(0, 1.5fr) 150px minmax(0, 1.6fr) auto;
+    padding: 18px 22px; border-top: 1px solid var(--cb-rule);
+    box-shadow: inset 3px 0 0 var(--cat);
+  }
+  .cb-row:first-child { border-top: 0; }
+  .cb-row:hover { background: var(--cb-hover); }
+
+  .cb-icon {
+    width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    background: color-mix(in srgb, var(--cat) 14%, transparent);
+  }
+  .cb-name { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.25; }
+  .cb-name a { color: var(--cat-ink); text-decoration: none; }
+  .cb-name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .cb-blurb { margin: 3px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--cb-muted); }
+
+  .cb-size { display: flex; flex-direction: column; gap: 6px; }
+  .cb-count { font-size: 13.5px; color: var(--cb-muted); white-space: nowrap; }
+  .cb-count strong { color: var(--cb-ink); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .cb-bar { display: block; height: 6px; border-radius: 999px; background: var(--cb-track); overflow: hidden; }
+  .cb-bar span { display: block; height: 100%; border-radius: inherit; background: var(--cat); }
+
+  .cb-leaders { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+  .cb-leaders-label { flex: none; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--cb-muted); }
+  .cb-leaders ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; min-width: 0; }
+  .cb-leaders li { font-size: 13.5px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .cb-leaders a { color: var(--cb-ink); font-weight: 600; text-decoration: none; }
+  .cb-leaders a:hover { color: var(--cat-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .cb-stars { font-size: 12.5px; color: var(--cb-muted); font-variant-numeric: tabular-nums; }
+
+  .cb-all {
+    justify-self: end; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px;
+    border-radius: 8px; border: 1px solid color-mix(in srgb, var(--cat) 45%, transparent);
+    font-size: 13.5px; font-weight: 700; color: var(--cat-ink); text-decoration: none; white-space: nowrap;
+  }
+  .cb-all:hover { background: color-mix(in srgb, var(--cat) 12%, transparent); }
+  .cb-all:focus-visible, .cb-name a:focus-visible, .cb-leaders a:focus-visible { outline: 2px solid var(--cat); outline-offset: 2px; }
+
+  @media (max-width: 900px) {
+    .cb-row { grid-template-columns: 40px minmax(0, 1fr) auto; }
+    .cb-size { grid-column: 2 / -1; flex-direction: row; align-items: center; gap: 12px; }
+    .cb-bar { flex: 1; }
+    .cb-leaders { grid-column: 2 / -1; }
+    .cb-all { grid-column: 3; grid-row: 1; }
+  }
+  @media (max-width: 560px) {
+    .cb { padding: 32px 16px 64px; }
+    .cb-row { padding: 16px; gap: 8px 14px; grid-template-columns: 36px minmax(0, 1fr); }
+    .cb-icon { width: 36px; height: 36px; }
+    .cb-size, .cb-leaders { grid-column: 1 / -1; }
+    .cb-all { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; justify-content: center; }
+    .cb-leaders { flex-direction: column; gap: 6px; }
+  }
 </style>
