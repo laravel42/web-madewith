@@ -1,0 +1,23 @@
+/* Footer badges (network wordmark, Laravel42): a soft pill and a small lift
+   on hover, so they read as links like the text links beside them. */
+.footer-badge {
+  border-radius: 8px; padding: 4px 6px; margin: -4px -6px;
+  transition: background-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.footer-badge img { transition: transform .15s ease; }
+.footer-badge:hover { background-color: color-mix(in srgb, currentColor 10%, transparent); transform: translateY(-1px); }
+.footer-badge:hover img { transform: scale(1.08); }
+.footer-badge:focus-visible { outline: 2px solid var(--accent-text, currentColor); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .footer-badge, .footer-badge img { transition: none; }
+  .footer-badge:hover, .footer-badge:hover img { transform: none; }
+}
+
+/* Keep the footer's right end clear of the floating chat button (58px wide,
+   fixed 32px from the right): below ~1340px it covered the Laravel42 badge. */
+@media (max-width: 1340px) {
+  .mw-footer-inner, .network-footer-inner { padding-right: 104px !important; }
+}
+@media (max-width: 640px) {
+  .mw-footer-inner, .network-footer-inner { padding-right: 20px !important; padding-bottom: 92px !important; }
+}
