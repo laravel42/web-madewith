@@ -49,7 +49,7 @@ const radius = `${Math.min(theme.radius, 16)}px`;
     <li><strong>{facts.projects}</strong> projects</li>
     <li><strong>{facts.categories}</strong> {facts.categories === 1 ? "category" : "categories"}</li>
     <li>Updated daily</li>
-    {facts.top && <li>Most-starred: <a href={facts.top.href}>{facts.top.name}</a> <span class="cb-facts-muted">★ {facts.top.stars}</span></li>}
+    {facts.top && <li>Most-starred: <a href={facts.top.href}>{facts.top.name}</a> <span class="cb-facts-muted"><span class="cb-star" aria-hidden="true">★</span> {facts.top.stars}</span></li>}
   </ul>
 
   <ol class="cb-list">
@@ -73,7 +73,7 @@ const radius = `${Math.min(theme.radius, 16)}px`;
                 <span class="cb-leaders-label">Top</span>
                 <ol>
                   {c.leaders.map((p) => (
-                    <li><a href={p.href} title={p.name}>{p.name}</a><span class="cb-stars">★ {p.stars}</span></li>
+                    <li><a href={p.href} title={p.name}>{p.name}</a><span class="cb-stars"><span class="cb-star" aria-hidden="true">★</span> {p.stars}</span></li>
                   ))}
                 </ol>
               </>
@@ -139,6 +139,8 @@ const radius = `${Math.min(theme.radius, 16)}px`;
   .cb-leaders li { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; line-height: 1.35; min-width: 0; }
   .cb-leaders li a { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cb-stars { flex: none; margin-left: auto; }
+  /* Same yellow as the stars on project cards and pages. */
+  .cb-star { color: #e3a008; }
   .cb-leaders a { color: var(--cb-ink); font-weight: 600; text-decoration: none; }
   .cb-leaders a:hover { color: var(--cat-ink); text-decoration: underline; text-underline-offset: 3px; }
   .cb-stars { font-size: 12.5px; color: var(--cb-muted); font-variant-numeric: tabular-nums; }
