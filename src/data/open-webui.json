@@ -1,8 +1,8 @@
 {
   "slug": "open-webui",
-  "scrapedAt": "2026-12-04T07:36:32.602459+00:00",
+  "scrapedAt": "2026-12-04T08:39:01.141135+00:00",
   "source": "scrapy-github",
-  "totalRepos": 103,
+  "totalRepos": 99,
   "projects": [
     {
       "slug": "ods",
@@ -148,12 +148,12 @@
       "stars": 4436,
       "author": "open-webui",
       "avatar": "https://avatars.githubusercontent.com/u/158137808?v=4",
-      "desc": "A simple, secure MCP-to-OpenAPI proxy server",
+      "desc": "mcpo is a Python proxy that exposes any MCP server as an OpenAPI HTTP service, providing per-tool endpoints, interactive docs at /docs, and API key authentication for secure integration with Open WebUI and other OpenAPI clients.",
       "demo": "https://docs.openwebui.com/features/plugin/tools/openapi-servers/mcp",
       "repoUrl": "https://github.com/open-webui/mcpo",
       "long1": "A simple, secure MCP-to-OpenAPI proxy server. Maintained by open-webui on GitHub, where it has earned 4,436 stars from the community.",
       "long2": "It's actively developed around mcp, mcp-server, open-webui, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nmcpo is a lightweight MCP-to-OpenAPI proxy that turns any Model Context Protocol (MCP) server into a standard OpenAPI HTTP service. It runs the MCP server locally or connects to a remote one, exposes each tool as its own endpoint, and provides interactive docs at `/docs`. Developers can use mcpo to bridge local stdio MCP servers with web applications or other tools that consume OpenAPI.\n\nThe proxy supports local MCP processes launched via command line, remote SSE streams, or streamable HTTP endpoints. It adds API key authentication, CORS configuration, and optional OAuth 2.1 support for protected servers. The result is a single HTTP server that can host multiple MCP services under distinct routes, each with its own schema and documentation.\n\n# Key Features\n- **Automatic MCP discovery** – mcpo reads a JSON config in Claude Desktop format to launch or connect to several MCP servers at once.\n- **Per-tool OpenAPI endpoints** – every tool from an MCP server becomes an individual HTTP route with its own OpenAPI specification.\n- **Interactive documentation** – live Swagger UI is available under `/docs` for each server, simplifying testing and exploration.\n- **Secure access** – API key authentication protects both the API routes and optionally the docs; the key can be supplied via `--api-key` or the `MCPO_API_KEY` environment variable.\n- **Remote server support** – specify `--server-type sse` or `streamable-http` to proxy existing networked MCP endpoints, including those that require custom headers.\n- **OAuth 2.1 integration** – for streamable HTTP servers that need OAuth, mcpo can perform dynamic client registration and manage tokens automatically.\n- **Hot-reload configuration** – when a config file changes, mcpo reloads the server list without restarting the process.\n- **Docker image** – a ready-to-run container exposes all features and runs as a non-root user.\n\n# Ecosystem and Community\nmcpo is written in Python 3.11+ and distributed on PyPI under the name `mcpo`. The project uses modern tooling such as `uv` for dependency management, testing with `pytest`, and supports Docker deployment out of the box. It integrates naturally with Open WebUI by exposing an OpenAPI server that can be added as a tool source; documentation includes a step-by-step guide for this connection.\n\nThe repository encourages community contributions through GitHub issues and Discord discussions. Security is handled via GitHub security advisories, and the project follows a clear policy outlined in `SECURITY.md`. The codebase is maintained by the open-webui organization on GitHub, ensuring that updates are coordinated with related projects in the MCP ecosystem.\n\n# Use Cases\n- **Local development** – Run an MCP server such as `mcp-server-time` locally and expose its tools over HTTP for testing in a browser or CI pipeline.\n- **Remote tool exposure** – Proxy an existing SSE or streamable HTTP MCP service so that other applications can consume it via standard REST calls.\n- **Multi-service orchestration** – Host several MCP servers from different domains under one proxy, each with isolated routes and documentation.\n- **OAuth protected services** – Connect to a streamable HTTP MCP server that requires OAuth 2.1; mcpo handles registration, token storage, and refresh automatically.\n- **Containerized deployments** – Deploy mcpo in Docker or Kubernetes, exposing the OpenAPI endpoint behind a reverse proxy or API gateway.\n\n# Conclusion\nmcpo provides a straightforward way to convert any MCP server into an OpenAPI HTTP service with authentication, documentation, and optional OAuth support. By running locally or connecting to remote endpoints, developers can expose MCP tools to web clients, automate testing, and integrate with other systems that consume OpenAPI.",
       "stack": [
         "Python",
         "Mcp",
@@ -1295,54 +1295,6 @@
       "addedAt": "2026-07-15T22:28:33.178349+00:00"
     },
     {
-      "slug": "deepseek-local-guide-ru",
-      "name": "deepseek-local-guide-ru",
-      "fullName": "justxor/deepseek-local-guide-ru",
-      "category": "AI & ML",
-      "stars": 198,
-      "author": "justxor",
-      "avatar": "https://avatars.githubusercontent.com/u/30596522?v=4",
-      "desc": "🐋 Полный гайд на русском: как установить и запустить DeepSeek локально (V4, R1) на ПК, Mac и сервере — Ollama, llama.cpp, LM Studio, vLLM, Open WebUI, API, RAG, агенты, fine-tuning, лучшие фишки",
-      "demo": null,
-      "repoUrl": "https://github.com/justxor/deepseek-local-guide-ru",
-      "long1": "🐋 Полный гайд на русском: как установить и запустить DeepSeek локально (V4, R1) на ПК, Mac и сервере — Ollama, llama.cpp, LM Studio, vLLM, Open WebUI, API, RAG, агенты, fine-tuning, лучшие фишки. Maintained by justxor on GitHub, where it has earned 198 stars from the community.",
-      "long2": "It's actively developed around ai-agents, deepseek, deepseek-r1, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Shell",
-        "Ai Agents",
-        "Deepseek",
-        "Deepseek R1",
-        "Deepseek V4"
-      ],
-      "updated": "7 weeks ago",
-      "pushedAt": "2026-10-17T07:25:09-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "Shell",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "ai-agents",
-        "deepseek",
-        "deepseek-r1",
-        "deepseek-v4",
-        "gguf",
-        "guide",
-        "llama-cpp",
-        "llm",
-        "llm-inference",
-        "lm-studio",
-        "local-llm",
-        "ollama"
-      ],
-      "addedAt": "2026-12-04T00:14:59.901821+00:00"
-    },
-    {
       "slug": "open-webui-pipeline-for-ragflow",
       "name": "open-webui-pipeline-for-ragflow",
       "fullName": "luyilong2015/open-webui-pipeline-for-ragflow",
@@ -1680,76 +1632,6 @@
         "xlsx"
       ],
       "addedAt": "2026-08-05T04:38:16.578542+00:00"
-    },
-    {
-      "slug": "opencode-llm-proxy",
-      "name": "opencode-llm-proxy",
-      "fullName": "KochC/opencode-llm-proxy",
-      "category": "AI & ML",
-      "stars": 93,
-      "author": "KochC",
-      "avatar": "https://avatars.githubusercontent.com/u/4593754?u=88cf3d8f46a4d574bbaa4dcb3401fdbcd364ed1e&v=4",
-      "desc": "Local OpenCode-backed LLM gateway for OpenAI, Anthropic, Gemini, and Responses API-compatible tools, with streaming and tool/function calling.",
-      "demo": "https://www.npmjs.com/package/opencode-llm-proxy",
-      "repoUrl": "https://github.com/KochC/opencode-llm-proxy",
-      "long1": "Local OpenCode-backed LLM gateway for OpenAI, Anthropic, Gemini, and Responses API-compatible tools, with streaming and tool/function calling. Maintained by KochC on GitHub, where it has earned 93 stars from the community.",
-      "long2": "It's actively developed around ai-gateway, anthropic, gemini, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "JavaScript",
-        "Ai Gateway",
-        "Anthropic",
-        "Gemini",
-        "Github Copilot"
-      ],
-      "updated": "3 weeks ago",
-      "pushedAt": "2026-11-11T08:05:10-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "JavaScript",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/KochC/opencode-llm-proxy/releases/tag/v1.13.0",
-          "name": "v1.13.0"
-        },
-        {
-          "url": "https://github.com/KochC/opencode-llm-proxy/releases/tag/v1.12.2",
-          "name": "v1.12.2"
-        },
-        {
-          "url": "https://github.com/KochC/opencode-llm-proxy/releases/tag/v1.12.1",
-          "name": "v1.12.1"
-        },
-        {
-          "url": "https://github.com/KochC/opencode-llm-proxy/releases/tag/v1.12.0",
-          "name": "v1.12.0"
-        },
-        {
-          "url": "https://github.com/KochC/opencode-llm-proxy/releases/tag/v1.11.2",
-          "name": "v1.11.2"
-        }
-      ],
-      "topics": [
-        "ai-gateway",
-        "anthropic",
-        "gemini",
-        "github-copilot",
-        "llm-proxy",
-        "model-router",
-        "ollama",
-        "openai",
-        "openai-compatible",
-        "opencode",
-        "opencode-plugin",
-        "coding-agent"
-      ],
-      "forks": 10,
-      "addedAt": "2026-07-15T22:28:33.178349+00:00"
     },
     {
       "slug": "ollama-webui-traefik-docker",
@@ -2352,65 +2234,6 @@
       "addedAt": "2026-12-04T00:14:59.901821+00:00"
     },
     {
-      "slug": "llm-api-setup-guides",
-      "name": "llm-api-setup-guides",
-      "fullName": "18534516725/llm-api-setup-guides",
-      "category": "AI & ML",
-      "stars": 60,
-      "author": "18534516725",
-      "avatar": "https://avatars.githubusercontent.com/u/84071795?u=ea5b417d4213f371a37e677a9dda1c75413dbeaf&v=4",
-      "desc": "88篇中文 AI API中转站与工具配置教程：Codex API、Claude Code API、OpenAI-compatible API、Base URL、Cursor、Cherry Studio、计费验证与错误排查。",
-      "demo": "https://18534516725.github.io/llm-api-setup-guides/",
-      "repoUrl": "https://github.com/18534516725/llm-api-setup-guides",
-      "long1": "88篇中文 AI API中转站与工具配置教程：Codex API、Claude Code API、OpenAI-compatible API、Base URL、Cursor、Cherry Studio、计费验证与错误排查。. Maintained by 18534516725 on GitHub, where it has earned 60 stars from the community.",
-      "long2": "It's actively developed around ai-api, api-proxy, cherry-studio, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "JavaScript",
-        "Ai Api",
-        "Api Proxy",
-        "Cherry Studio",
-        "Chinese Tutorial"
-      ],
-      "updated": "4 days ago",
-      "pushedAt": "2026-11-30T05:02:23-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "JavaScript",
-          "pct": 53,
-          "size": 0
-        },
-        {
-          "name": "Python",
-          "pct": 35,
-          "size": 0
-        },
-        {
-          "name": "CSS",
-          "pct": 12,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "ai-api",
-        "api-proxy",
-        "cherry-studio",
-        "chinese-tutorial",
-        "cline",
-        "codex-cli",
-        "dify",
-        "llm-api",
-        "setup-guide",
-        "api-testing",
-        "gemini-cli",
-        "qwen-code"
-      ],
-      "forks": 4,
-      "addedAt": "2026-07-21T11:09:09.517445+00:00"
-    },
-    {
       "slug": "openclaw-open-webui-channels",
       "name": "openclaw-open-webui-channels",
       "fullName": "Skyzi000/openclaw-open-webui-channels",
@@ -2543,80 +2366,6 @@
       "forks": 18,
       "issues": 3,
       "watchers": 3,
-      "addedAt": "2026-07-15T22:28:33.178349+00:00"
-    },
-    {
-      "slug": "agmind",
-      "name": "AGmind",
-      "fullName": "botAGI/AGmind",
-      "category": "AI & ML",
-      "stars": 50,
-      "author": "botAGI",
-      "avatar": "https://avatars.githubusercontent.com/u/260352048?u=995eddc22238816dbc8f1e1224a901336ea3660f&v=4",
-      "desc": "Legacy: self-hosted LLM/RAG stack installer for DGX Spark (arm64). The work continued as AGmind Systems Lab — measured local-LLM performance evidence (Strix Halo, DGX Spark, llama.cpp, vLLM): https://agmind.ai",
-      "demo": "https://agmind.ai",
-      "repoUrl": "https://github.com/botAGI/AGmind",
-      "long1": "Legacy: self-hosted LLM/RAG stack installer for DGX Spark (arm64). The work continued as AGmind Systems Lab — measured local-LLM performance evidence (Strix Halo, DGX Spark, llama.cpp, vLLM): https://agmind.ai. Maintained by botAGI on GitHub, where it has earned 50 stars from the community.",
-      "long2": "It's actively developed around ai-stack, dify, docker, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Shell",
-        "Ai Stack",
-        "Dify",
-        "Docker",
-        "Gpu"
-      ],
-      "updated": "5 months ago",
-      "pushedAt": "2026-06-23T16:33:48-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "Shell",
-          "pct": 97,
-          "size": 0
-        },
-        {
-          "name": "Python",
-          "pct": 2,
-          "size": 0
-        },
-        {
-          "name": "JavaScript",
-          "pct": 1,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/botAGI/AGmind/releases/tag/v3.2.0",
-          "name": "v3.2.0"
-        },
-        {
-          "url": "https://github.com/botAGI/AGmind/releases/tag/v3.1.1",
-          "name": "v3.1.1"
-        },
-        {
-          "url": "https://github.com/botAGI/AGmind/releases/tag/v3.0.2",
-          "name": "v3.0.2"
-        }
-      ],
-      "topics": [
-        "ai-stack",
-        "dify",
-        "docker",
-        "gpu",
-        "open-webui",
-        "self-hosted",
-        "vllm",
-        "ai",
-        "ai-agents",
-        "ai-tools",
-        "docker-compose",
-        "rag"
-      ],
-      "forks": 4,
-      "issues": 4,
-      "watchers": 2,
       "addedAt": "2026-07-15T22:28:33.178349+00:00"
     },
     {
@@ -2780,137 +2529,6 @@
       "addedAt": "2026-08-05T04:38:16.578542+00:00"
     },
     {
-      "slug": "voicebox",
-      "name": "voicebox",
-      "fullName": "agjs/voicebox",
-      "category": "AI & ML",
-      "stars": 40,
-      "author": "agjs",
-      "avatar": "https://avatars.githubusercontent.com/u/7226555?u=ca063d6ccbb7f92a13140417789062ad23e446ba&v=4",
-      "desc": "Self-hosted, OpenAI-compatible speech server: faster-whisper STT and Piper/Kokoro TTS. A local voice backend for Open WebUI, CLIs, and custom agents.",
-      "demo": null,
-      "repoUrl": "https://github.com/agjs/voicebox",
-      "long1": "Self-hosted, OpenAI-compatible speech server: faster-whisper STT and Piper/Kokoro TTS. A local voice backend for Open WebUI, CLIs, and custom agents. Maintained by agjs on GitHub, where it has earned 40 stars from the community.",
-      "long2": "It's actively developed around docker, fastapi, faster-whisper, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Python",
-        "Docker",
-        "Fastapi",
-        "Faster Whisper",
-        "Homelab"
-      ],
-      "updated": "4 months ago",
-      "pushedAt": "2026-08-12T02:11:41-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 95,
-          "size": 0
-        },
-        {
-          "name": "Shell",
-          "pct": 4,
-          "size": 0
-        },
-        {
-          "name": "Dockerfile",
-          "pct": 1,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/agjs/voicebox/releases/tag/v0.2.16",
-          "name": "v0.2.16"
-        },
-        {
-          "url": "https://github.com/agjs/voicebox/releases/tag/v0.2.15",
-          "name": "v0.2.15"
-        },
-        {
-          "url": "https://github.com/agjs/voicebox/releases/tag/v0.2.14",
-          "name": "v0.2.14"
-        },
-        {
-          "url": "https://github.com/agjs/voicebox/releases/tag/v0.2.13",
-          "name": "v0.2.13"
-        },
-        {
-          "url": "https://github.com/agjs/voicebox/releases/tag/v0.2.12",
-          "name": "v0.2.12"
-        }
-      ],
-      "topics": [
-        "docker",
-        "fastapi",
-        "faster-whisper",
-        "homelab",
-        "kokoro",
-        "local-ai",
-        "open-webui",
-        "openai-compatible",
-        "piper-tts",
-        "self-hosted",
-        "speech-to-text",
-        "stt"
-      ],
-      "addedAt": "2026-08-05T04:38:16.578542+00:00"
-    },
-    {
-      "slug": "open-webui-n8n-pipe",
-      "name": "open-webui-n8n-pipe",
-      "fullName": "sboily/open-webui-n8n-pipe",
-      "category": "Other",
-      "stars": 40,
-      "author": "sboily",
-      "avatar": "https://avatars.githubusercontent.com/u/5470187?u=16ddf501271c8e69feaa99efbf89b14a24dc4beb&v=4",
-      "desc": "Asynchronous connector linking Open-WebUI chat interfaces with n8n workflows.",
-      "demo": null,
-      "repoUrl": "https://github.com/sboily/open-webui-n8n-pipe",
-      "long1": "Asynchronous connector linking Open-WebUI chat interfaces with n8n workflows. Maintained by sboily on GitHub, where it has earned 40 stars from the community.",
-      "long2": "It's actively developed around n8n, open-webui, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Python",
-        "N8N",
-        "Open Webui"
-      ],
-      "updated": "3 months ago",
-      "pushedAt": "2026-08-29T06:50:49-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/sboily/open-webui-n8n-pipe/releases/tag/0.4.0",
-          "name": "0.4.0"
-        },
-        {
-          "url": "https://github.com/sboily/open-webui-n8n-pipe/releases/tag/0.3",
-          "name": "0.3"
-        },
-        {
-          "url": "https://github.com/sboily/open-webui-n8n-pipe/releases/tag/0.2",
-          "name": "0.2"
-        }
-      ],
-      "topics": [
-        "n8n",
-        "open-webui"
-      ],
-      "forks": 4,
-      "issues": 2,
-      "watchers": 3,
-      "addedAt": "2026-07-15T22:28:33.178349+00:00"
-    },
-    {
       "slug": "openwebu-work",
       "name": "openwebu-work",
       "fullName": "CallSohail/openwebu-work",
@@ -3054,6 +2672,137 @@
         "self-hosted"
       ],
       "addedAt": "2026-12-04T00:14:59.901821+00:00"
+    },
+    {
+      "slug": "voicebox",
+      "name": "voicebox",
+      "fullName": "agjs/voicebox",
+      "category": "AI & ML",
+      "stars": 40,
+      "author": "agjs",
+      "avatar": "https://avatars.githubusercontent.com/u/7226555?u=ca063d6ccbb7f92a13140417789062ad23e446ba&v=4",
+      "desc": "Self-hosted, OpenAI-compatible speech server: faster-whisper STT and Piper/Kokoro TTS. A local voice backend for Open WebUI, CLIs, and custom agents.",
+      "demo": null,
+      "repoUrl": "https://github.com/agjs/voicebox",
+      "long1": "Self-hosted, OpenAI-compatible speech server: faster-whisper STT and Piper/Kokoro TTS. A local voice backend for Open WebUI, CLIs, and custom agents. Maintained by agjs on GitHub, where it has earned 40 stars from the community.",
+      "long2": "It's actively developed around docker, fastapi, faster-whisper, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "",
+      "stack": [
+        "Python",
+        "Docker",
+        "Fastapi",
+        "Faster Whisper",
+        "Homelab"
+      ],
+      "updated": "4 months ago",
+      "pushedAt": "2026-08-12T02:11:41-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Python",
+          "pct": 95,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 4,
+          "size": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 1,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/agjs/voicebox/releases/tag/v0.2.16",
+          "name": "v0.2.16"
+        },
+        {
+          "url": "https://github.com/agjs/voicebox/releases/tag/v0.2.15",
+          "name": "v0.2.15"
+        },
+        {
+          "url": "https://github.com/agjs/voicebox/releases/tag/v0.2.14",
+          "name": "v0.2.14"
+        },
+        {
+          "url": "https://github.com/agjs/voicebox/releases/tag/v0.2.13",
+          "name": "v0.2.13"
+        },
+        {
+          "url": "https://github.com/agjs/voicebox/releases/tag/v0.2.12",
+          "name": "v0.2.12"
+        }
+      ],
+      "topics": [
+        "docker",
+        "fastapi",
+        "faster-whisper",
+        "homelab",
+        "kokoro",
+        "local-ai",
+        "open-webui",
+        "openai-compatible",
+        "piper-tts",
+        "self-hosted",
+        "speech-to-text",
+        "stt"
+      ],
+      "addedAt": "2026-08-05T04:38:16.578542+00:00"
+    },
+    {
+      "slug": "open-webui-n8n-pipe",
+      "name": "open-webui-n8n-pipe",
+      "fullName": "sboily/open-webui-n8n-pipe",
+      "category": "Other",
+      "stars": 40,
+      "author": "sboily",
+      "avatar": "https://avatars.githubusercontent.com/u/5470187?u=16ddf501271c8e69feaa99efbf89b14a24dc4beb&v=4",
+      "desc": "Asynchronous connector linking Open-WebUI chat interfaces with n8n workflows.",
+      "demo": null,
+      "repoUrl": "https://github.com/sboily/open-webui-n8n-pipe",
+      "long1": "Asynchronous connector linking Open-WebUI chat interfaces with n8n workflows. Maintained by sboily on GitHub, where it has earned 40 stars from the community.",
+      "long2": "It's actively developed around n8n, open-webui, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "",
+      "stack": [
+        "Python",
+        "N8N",
+        "Open Webui"
+      ],
+      "updated": "3 months ago",
+      "pushedAt": "2026-08-29T06:50:49-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Python",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/sboily/open-webui-n8n-pipe/releases/tag/0.4.0",
+          "name": "0.4.0"
+        },
+        {
+          "url": "https://github.com/sboily/open-webui-n8n-pipe/releases/tag/0.3",
+          "name": "0.3"
+        },
+        {
+          "url": "https://github.com/sboily/open-webui-n8n-pipe/releases/tag/0.2",
+          "name": "0.2"
+        }
+      ],
+      "topics": [
+        "n8n",
+        "open-webui"
+      ],
+      "forks": 4,
+      "issues": 2,
+      "watchers": 3,
+      "addedAt": "2026-07-15T22:28:33.178349+00:00"
     },
     {
       "slug": "open-webui-docker-extension",
@@ -3368,73 +3117,6 @@
       "addedAt": "2026-07-15T22:28:33.178349+00:00"
     },
     {
-      "slug": "hawkpoint-npu-llm",
-      "name": "hawkpoint-npu-llm",
-      "fullName": "c8dhjp4tyv-bit/hawkpoint-npu-llm",
-      "category": "AI & ML",
-      "stars": 32,
-      "author": "c8dhjp4tyv-bit",
-      "avatar": "https://avatars.githubusercontent.com/u/237324081?v=4",
-      "desc": "Run LLMs and Ollama Qwen across AMD XDNA1 NPU, CPU, and GPU on Ryzen AI Linux systems.",
-      "demo": null,
-      "repoUrl": "https://github.com/c8dhjp4tyv-bit/hawkpoint-npu-llm",
-      "long1": "Run LLMs and Ollama Qwen across AMD XDNA1 NPU, CPU, and GPU on Ryzen AI Linux systems. Maintained by c8dhjp4tyv-bit on GitHub, where it has earned 32 stars from the community.",
-      "long2": "It's actively developed around amd, llm, mlir, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Python",
-        "Amd",
-        "Llm",
-        "Mlir",
-        "Mlir Aie"
-      ],
-      "updated": "yesterday",
-      "pushedAt": "2026-12-02T13:42:35-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 77,
-          "size": 0
-        },
-        {
-          "name": "C++",
-          "pct": 21,
-          "size": 0
-        },
-        {
-          "name": "Shell",
-          "pct": 2,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "name": "v0.1.0-rc.11",
-          "url": "https://github.com/c8dhjp4tyv-bit/hawkpoint-npu-llm/releases/tag/v0.1.0-rc.11"
-        },
-        {
-          "name": "v0.1.0-alpha.1",
-          "url": "https://github.com/c8dhjp4tyv-bit/hawkpoint-npu-llm/releases/tag/v0.1.0-alpha.1"
-        }
-      ],
-      "topics": [
-        "amd",
-        "llm",
-        "mlir",
-        "mlir-aie",
-        "npu",
-        "open-webui",
-        "openai-api",
-        "ryzen-ai",
-        "smollm",
-        "xdna",
-        "cuda",
-        "ggml"
-      ],
-      "addedAt": "2026-12-04T00:14:59.901821+00:00"
-    },
-    {
       "slug": "zer0fit",
       "name": "Zer0Fit",
       "fullName": "porespellar/Zer0Fit",
@@ -3514,6 +3196,73 @@
       "forks": 1,
       "watchers": 1,
       "addedAt": "2026-07-15T22:28:33.178349+00:00"
+    },
+    {
+      "slug": "hawkpoint-npu-llm",
+      "name": "hawkpoint-npu-llm",
+      "fullName": "c8dhjp4tyv-bit/hawkpoint-npu-llm",
+      "category": "AI & ML",
+      "stars": 32,
+      "author": "c8dhjp4tyv-bit",
+      "avatar": "https://avatars.githubusercontent.com/u/237324081?v=4",
+      "desc": "Run LLMs and Ollama Qwen across AMD XDNA1 NPU, CPU, and GPU on Ryzen AI Linux systems.",
+      "demo": null,
+      "repoUrl": "https://github.com/c8dhjp4tyv-bit/hawkpoint-npu-llm",
+      "long1": "Run LLMs and Ollama Qwen across AMD XDNA1 NPU, CPU, and GPU on Ryzen AI Linux systems. Maintained by c8dhjp4tyv-bit on GitHub, where it has earned 32 stars from the community.",
+      "long2": "It's actively developed around amd, llm, mlir, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "",
+      "stack": [
+        "Python",
+        "Amd",
+        "Llm",
+        "Mlir",
+        "Mlir Aie"
+      ],
+      "updated": "2 days ago",
+      "pushedAt": "2026-12-02T13:42:35-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "Python",
+          "pct": 77,
+          "size": 0
+        },
+        {
+          "name": "C++",
+          "pct": 21,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 2,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "name": "v0.1.0-rc.11",
+          "url": "https://github.com/c8dhjp4tyv-bit/hawkpoint-npu-llm/releases/tag/v0.1.0-rc.11"
+        },
+        {
+          "name": "v0.1.0-alpha.1",
+          "url": "https://github.com/c8dhjp4tyv-bit/hawkpoint-npu-llm/releases/tag/v0.1.0-alpha.1"
+        }
+      ],
+      "topics": [
+        "amd",
+        "llm",
+        "mlir",
+        "mlir-aie",
+        "npu",
+        "open-webui",
+        "openai-api",
+        "ryzen-ai",
+        "smollm",
+        "xdna",
+        "cuda",
+        "ggml"
+      ],
+      "addedAt": "2026-12-04T00:14:59.901821+00:00"
     },
     {
       "slug": "open-webui-graphiti-memory",
@@ -3752,60 +3501,6 @@
       "addedAt": "2026-09-12T02:22:14.142546+00:00"
     },
     {
-      "slug": "qt-web-extractor",
-      "name": "qt-web-extractor",
-      "fullName": "wszqkzqk/qt-web-extractor",
-      "category": "Other",
-      "stars": 28,
-      "author": "wszqkzqk",
-      "avatar": "https://avatars.githubusercontent.com/u/12961135?u=cc4ed8aad56e18031530a7490eb3180d4680dc4f&v=4",
-      "desc": "Multimodal web content extraction engine backed by Qt WebEngine.",
-      "demo": null,
-      "repoUrl": "https://github.com/wszqkzqk/qt-web-extractor",
-      "long1": "Multimodal web content extraction engine backed by Qt WebEngine. Maintained by wszqkzqk on GitHub, where it has earned 28 stars from the community.",
-      "long2": "It's actively developed around chromium, content-extraction, headless-browser, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Python",
-        "Chromium",
-        "Content Extraction",
-        "Headless Browser",
-        "Open Webui"
-      ],
-      "updated": "4 months ago",
-      "pushedAt": "2026-08-08T10:39:03-06:00",
-      "license": "GPL-3.0",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 98,
-          "size": 0
-        },
-        {
-          "name": "Shell",
-          "pct": 2,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "chromium",
-        "content-extraction",
-        "headless-browser",
-        "open-webui",
-        "pdf-extraction",
-        "pyside6",
-        "qtwebengine",
-        "web-scraping",
-        "mcp",
-        "mcp-server"
-      ],
-      "forks": 4,
-      "issues": 3,
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:33.178349+00:00"
-    },
-    {
       "slug": "agmind64",
       "name": "AGmind64",
       "fullName": "botAGI/AGmind64",
@@ -3868,6 +3563,60 @@
       ],
       "forks": 2,
       "issues": 3,
+      "addedAt": "2026-07-15T22:28:33.178349+00:00"
+    },
+    {
+      "slug": "qt-web-extractor",
+      "name": "qt-web-extractor",
+      "fullName": "wszqkzqk/qt-web-extractor",
+      "category": "Other",
+      "stars": 28,
+      "author": "wszqkzqk",
+      "avatar": "https://avatars.githubusercontent.com/u/12961135?u=cc4ed8aad56e18031530a7490eb3180d4680dc4f&v=4",
+      "desc": "Multimodal web content extraction engine backed by Qt WebEngine.",
+      "demo": null,
+      "repoUrl": "https://github.com/wszqkzqk/qt-web-extractor",
+      "long1": "Multimodal web content extraction engine backed by Qt WebEngine. Maintained by wszqkzqk on GitHub, where it has earned 28 stars from the community.",
+      "long2": "It's actively developed around chromium, content-extraction, headless-browser, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "",
+      "stack": [
+        "Python",
+        "Chromium",
+        "Content Extraction",
+        "Headless Browser",
+        "Open Webui"
+      ],
+      "updated": "4 months ago",
+      "pushedAt": "2026-08-08T10:39:03-06:00",
+      "license": "GPL-3.0",
+      "langs": [
+        {
+          "name": "Python",
+          "pct": 98,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 2,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "chromium",
+        "content-extraction",
+        "headless-browser",
+        "open-webui",
+        "pdf-extraction",
+        "pyside6",
+        "qtwebengine",
+        "web-scraping",
+        "mcp",
+        "mcp-server"
+      ],
+      "forks": 4,
+      "issues": 3,
+      "watchers": 1,
       "addedAt": "2026-07-15T22:28:33.178349+00:00"
     },
     {
@@ -3948,6 +3697,80 @@
         "oidc"
       ],
       "addedAt": "2026-12-04T00:14:59.901821+00:00"
+    },
+    {
+      "slug": "mnemolis",
+      "name": "Mnemolis",
+      "fullName": "immortalbob/Mnemolis",
+      "category": "AI & ML",
+      "stars": 20,
+      "author": "immortalbob",
+      "avatar": "https://avatars.githubusercontent.com/u/12262963?u=08e6f2bb00ac7d000b25f2f3e14953621c04e2ac&v=4",
+      "desc": "A self-hosted knowledge broker for homelabs. Routes and fuses queries across Kiwix, FreshRSS, Open-Meteo, SearXNG, Uptime Kuma, and Home Assistant — and tracks what changed over time. REST API and MCP server, integrates natively with Open WebUI and Home Assistant.",
+      "demo": null,
+      "repoUrl": "https://github.com/immortalbob/Mnemolis",
+      "long1": "A self-hosted knowledge broker for homelabs. Routes and fuses queries across Kiwix, FreshRSS, Open-Meteo, SearXNG, Uptime Kuma, and Home Assistant — and tracks what changed over time. REST API and MCP server, integrates natively with Open WebUI and Home Assistant. Maintained by immortalbob on GitHub, where it has earned 20 stars from the community.",
+      "long2": "It's actively developed around docker, home-assistant, homelab, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "",
+      "stack": [
+        "Python",
+        "Docker",
+        "Home Assistant",
+        "Homelab",
+        "Self Hosted"
+      ],
+      "updated": "5 months ago",
+      "pushedAt": "2026-07-05T15:50:51-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Python",
+          "pct": 100,
+          "size": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 0,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/immortalbob/Mnemolis/releases/tag/v3.56.1",
+          "name": "v3.56.1"
+        },
+        {
+          "url": "https://github.com/immortalbob/Mnemolis/releases/tag/v3.56.0",
+          "name": "v3.56.0"
+        },
+        {
+          "url": "https://github.com/immortalbob/Mnemolis/releases/tag/v3.55.2",
+          "name": "v3.55.2"
+        },
+        {
+          "url": "https://github.com/immortalbob/Mnemolis/releases/tag/v3.55.1",
+          "name": "v3.55.1"
+        },
+        {
+          "url": "https://github.com/immortalbob/Mnemolis/releases/tag/v3.55.0",
+          "name": "v3.55.0"
+        }
+      ],
+      "topics": [
+        "docker",
+        "home-assistant",
+        "homelab",
+        "self-hosted",
+        "fastapi",
+        "freshrss",
+        "kiwix",
+        "llm-tools",
+        "local-ai",
+        "local-first",
+        "ollama",
+        "open-webui"
+      ],
+      "addedAt": "2026-07-15T22:28:33.178349+00:00"
     },
     {
       "slug": "open-webui-memory",
@@ -4066,80 +3889,6 @@
       "addedAt": "2026-07-15T22:28:33.178349+00:00"
     },
     {
-      "slug": "mnemolis",
-      "name": "Mnemolis",
-      "fullName": "immortalbob/Mnemolis",
-      "category": "AI & ML",
-      "stars": 20,
-      "author": "immortalbob",
-      "avatar": "https://avatars.githubusercontent.com/u/12262963?u=08e6f2bb00ac7d000b25f2f3e14953621c04e2ac&v=4",
-      "desc": "A self-hosted knowledge broker for homelabs. Routes and fuses queries across Kiwix, FreshRSS, Open-Meteo, SearXNG, Uptime Kuma, and Home Assistant — and tracks what changed over time. REST API and MCP server, integrates natively with Open WebUI and Home Assistant.",
-      "demo": null,
-      "repoUrl": "https://github.com/immortalbob/Mnemolis",
-      "long1": "A self-hosted knowledge broker for homelabs. Routes and fuses queries across Kiwix, FreshRSS, Open-Meteo, SearXNG, Uptime Kuma, and Home Assistant — and tracks what changed over time. REST API and MCP server, integrates natively with Open WebUI and Home Assistant. Maintained by immortalbob on GitHub, where it has earned 20 stars from the community.",
-      "long2": "It's actively developed around docker, home-assistant, homelab, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Python",
-        "Docker",
-        "Home Assistant",
-        "Homelab",
-        "Self Hosted"
-      ],
-      "updated": "5 months ago",
-      "pushedAt": "2026-07-05T15:50:51-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 100,
-          "size": 0
-        },
-        {
-          "name": "Dockerfile",
-          "pct": 0,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/immortalbob/Mnemolis/releases/tag/v3.56.1",
-          "name": "v3.56.1"
-        },
-        {
-          "url": "https://github.com/immortalbob/Mnemolis/releases/tag/v3.56.0",
-          "name": "v3.56.0"
-        },
-        {
-          "url": "https://github.com/immortalbob/Mnemolis/releases/tag/v3.55.2",
-          "name": "v3.55.2"
-        },
-        {
-          "url": "https://github.com/immortalbob/Mnemolis/releases/tag/v3.55.1",
-          "name": "v3.55.1"
-        },
-        {
-          "url": "https://github.com/immortalbob/Mnemolis/releases/tag/v3.55.0",
-          "name": "v3.55.0"
-        }
-      ],
-      "topics": [
-        "docker",
-        "home-assistant",
-        "homelab",
-        "self-hosted",
-        "fastapi",
-        "freshrss",
-        "kiwix",
-        "llm-tools",
-        "local-ai",
-        "local-first",
-        "ollama",
-        "open-webui"
-      ],
-      "addedAt": "2026-07-15T22:28:33.178349+00:00"
-    },
-    {
       "slug": "llm-lab",
       "name": "llm-lab",
       "fullName": "tecno-consultores/llm-lab",
@@ -4214,71 +3963,6 @@
       "forks": 6,
       "watchers": 4,
       "addedAt": "2026-07-15T22:28:33.178349+00:00"
-    },
-    {
-      "slug": "llmserver",
-      "name": "llmserver",
-      "fullName": "pavansreddy/llmserver",
-      "category": "AI & ML",
-      "stars": 18,
-      "author": "pavansreddy",
-      "avatar": "https://avatars.githubusercontent.com/u/47367824?u=e546426b29d387d4a1a18200348d6d647971acd9&v=4",
-      "desc": "A bash script that runs local LLMs on Linux with llama.cpp, vLLM or Ollama. It plans GPU memory, checks models for security, benchmarks, runs engines in a sandbox, and adds a gateway and an Open WebUI chat with hybrid RAG and private SearXNG web search. No Docker, no sudo.",
-      "demo": null,
-      "repoUrl": "https://github.com/pavansreddy/llmserver",
-      "long1": "A bash script that runs local LLMs on Linux with llama.cpp, vLLM or Ollama. It plans GPU memory, checks models for security, benchmarks, runs engines in a sandbox, and adds a gateway and an Open WebUI chat with hybrid RAG and private SearXNG web search. No Docker, no sudo. Maintained by pavansreddy on GitHub, where it has earned 18 stars from the community.",
-      "long2": "It's actively developed around bash, llama-cpp, llm, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Shell",
-        "Bash",
-        "Llama Cpp",
-        "Llm",
-        "Ollama"
-      ],
-      "updated": "today",
-      "pushedAt": "2026-12-03T15:35:22-06:00",
-      "license": "Apache-2.0",
-      "langs": [
-        {
-          "name": "Shell",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/pavansreddy/llmserver/releases/tag/2.8.6",
-          "name": "2.8.6"
-        },
-        {
-          "url": "https://github.com/pavansreddy/llmserver/releases/tag/2.8.4",
-          "name": "2.8.4"
-        },
-        {
-          "url": "https://github.com/pavansreddy/llmserver/releases/tag/2.8.3",
-          "name": "2.8.3"
-        },
-        {
-          "url": "https://github.com/pavansreddy/llmserver/releases/tag/2.8.2",
-          "name": "2.8.2"
-        },
-        {
-          "url": "https://github.com/pavansreddy/llmserver/releases/tag/2.8.1",
-          "name": "2.8.1"
-        }
-      ],
-      "topics": [
-        "bash",
-        "llama-cpp",
-        "llm",
-        "ollama",
-        "open-webui",
-        "rag",
-        "self-hosted",
-        "vllm"
-      ],
-      "addedAt": "2026-12-04T00:14:59.901821+00:00"
     },
     {
       "slug": "open-webui-extensions-fai-solutions",
@@ -4395,28 +4079,28 @@
       "addedAt": "2026-07-15T22:28:33.178349+00:00"
     },
     {
-      "slug": "agmind-macos",
-      "name": "AGmind-macos",
-      "fullName": "botAGI/AGmind-macos",
+      "slug": "llmserver",
+      "name": "llmserver",
+      "fullName": "pavansreddy/llmserver",
       "category": "AI & ML",
-      "stars": 17,
-      "author": "botAGI",
-      "avatar": "https://avatars.githubusercontent.com/u/260352048?u=995eddc22238816dbc8f1e1224a901336ea3660f&v=4",
-      "desc": "One-command local AI/RAG installer for macOS (Metal): Dify, Open WebUI, Ollama, Weaviate/Qdrant, Postgres, Redis. 230 tests.",
-      "demo": "https://agmind.dev/macos",
-      "repoUrl": "https://github.com/botAGI/AGmind-macos",
-      "long1": "One-command local AI/RAG installer for macOS (Metal): Dify, Open WebUI, Ollama, Weaviate/Qdrant, Postgres, Redis. 230 tests. Maintained by botAGI on GitHub, where it has earned 17 stars from the community.",
-      "long2": "It's actively developed around dify, installer, local-llm, and is a solid reference for anyone building with these tools.",
+      "stars": 18,
+      "author": "pavansreddy",
+      "avatar": "https://avatars.githubusercontent.com/u/47367824?u=e546426b29d387d4a1a18200348d6d647971acd9&v=4",
+      "desc": "A bash script that runs local LLMs on Linux with llama.cpp, vLLM or Ollama. It plans GPU memory, checks models for security, benchmarks, runs engines in a sandbox, and adds a gateway and an Open WebUI chat with hybrid RAG and private SearXNG web search. No Docker, no sudo.",
+      "demo": null,
+      "repoUrl": "https://github.com/pavansreddy/llmserver",
+      "long1": "A bash script that runs local LLMs on Linux with llama.cpp, vLLM or Ollama. It plans GPU memory, checks models for security, benchmarks, runs engines in a sandbox, and adds a gateway and an Open WebUI chat with hybrid RAG and private SearXNG web search. No Docker, no sudo. Maintained by pavansreddy on GitHub, where it has earned 18 stars from the community.",
+      "long2": "It's actively developed around bash, llama-cpp, llm, and is a solid reference for anyone building with these tools.",
       "descriptionMd": "",
       "stack": [
         "Shell",
-        "Dify",
-        "Installer",
-        "Local Llm",
-        "Macos"
+        "Bash",
+        "Llama Cpp",
+        "Llm",
+        "Ollama"
       ],
-      "updated": "8 months ago",
-      "pushedAt": "2026-03-24T12:01:42-06:00",
+      "updated": "today",
+      "pushedAt": "2026-12-03T15:35:22-06:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -4425,19 +4109,39 @@
           "size": 0
         }
       ],
-      "versions": [],
+      "versions": [
+        {
+          "url": "https://github.com/pavansreddy/llmserver/releases/tag/2.8.6",
+          "name": "2.8.6"
+        },
+        {
+          "url": "https://github.com/pavansreddy/llmserver/releases/tag/2.8.4",
+          "name": "2.8.4"
+        },
+        {
+          "url": "https://github.com/pavansreddy/llmserver/releases/tag/2.8.3",
+          "name": "2.8.3"
+        },
+        {
+          "url": "https://github.com/pavansreddy/llmserver/releases/tag/2.8.2",
+          "name": "2.8.2"
+        },
+        {
+          "url": "https://github.com/pavansreddy/llmserver/releases/tag/2.8.1",
+          "name": "2.8.1"
+        }
+      ],
       "topics": [
-        "dify",
-        "installer",
-        "local-llm",
-        "macos",
-        "metal",
+        "bash",
+        "llama-cpp",
+        "llm",
         "ollama",
         "open-webui",
         "rag",
-        "self-hosted"
+        "self-hosted",
+        "vllm"
       ],
-      "addedAt": "2026-07-15T22:28:33.178349+00:00"
+      "addedAt": "2026-12-04T00:14:59.901821+00:00"
     },
     {
       "slug": "openclaw-openwebui-integration",
@@ -4503,6 +4207,51 @@
       "addedAt": "2026-12-04T00:14:59.901821+00:00"
     },
     {
+      "slug": "agmind-macos",
+      "name": "AGmind-macos",
+      "fullName": "botAGI/AGmind-macos",
+      "category": "AI & ML",
+      "stars": 17,
+      "author": "botAGI",
+      "avatar": "https://avatars.githubusercontent.com/u/260352048?u=995eddc22238816dbc8f1e1224a901336ea3660f&v=4",
+      "desc": "One-command local AI/RAG installer for macOS (Metal): Dify, Open WebUI, Ollama, Weaviate/Qdrant, Postgres, Redis. 230 tests.",
+      "demo": "https://agmind.dev/macos",
+      "repoUrl": "https://github.com/botAGI/AGmind-macos",
+      "long1": "One-command local AI/RAG installer for macOS (Metal): Dify, Open WebUI, Ollama, Weaviate/Qdrant, Postgres, Redis. 230 tests. Maintained by botAGI on GitHub, where it has earned 17 stars from the community.",
+      "long2": "It's actively developed around dify, installer, local-llm, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "",
+      "stack": [
+        "Shell",
+        "Dify",
+        "Installer",
+        "Local Llm",
+        "Macos"
+      ],
+      "updated": "8 months ago",
+      "pushedAt": "2026-03-24T12:01:42-06:00",
+      "license": "Apache-2.0",
+      "langs": [
+        {
+          "name": "Shell",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "dify",
+        "installer",
+        "local-llm",
+        "macos",
+        "metal",
+        "ollama",
+        "open-webui",
+        "rag",
+        "self-hosted"
+      ],
+      "addedAt": "2026-07-15T22:28:33.178349+00:00"
+    },
+    {
       "slug": "openwebui-mcp-setup",
       "name": "openwebui-mcp-setup",
       "fullName": "sonzentherevolution/openwebui-mcp-setup",
@@ -4558,6 +4307,59 @@
       "forks": 5,
       "issues": 2,
       "watchers": 1,
+      "addedAt": "2026-07-15T22:28:33.178349+00:00"
+    },
+    {
+      "slug": "open-webui-pipeline-wisdom-synthesizer",
+      "name": "open-webui-pipeline-wisdom-synthesizer",
+      "fullName": "Fu-Jie/open-webui-pipeline-wisdom-synthesizer",
+      "category": "AI & ML",
+      "stars": 16,
+      "author": "Fu-Jie",
+      "avatar": "https://avatars.githubusercontent.com/u/33599649?u=1a8e936f584a8618a3581f2b23934885894df22e&v=4",
+      "desc": "An external pipeline filter for Open WebUI that refactors aggregate requests with collective wisdom to output structured expert analysis reports.",
+      "demo": null,
+      "repoUrl": "https://github.com/Fu-Jie/open-webui-pipeline-wisdom-synthesizer",
+      "long1": "An external pipeline filter for Open WebUI that refactors aggregate requests with collective wisdom to output structured expert analysis reports. Maintained by Fu-Jie on GitHub, where it has earned 16 stars from the community.",
+      "long2": "It's actively developed around ai, filter, mixture-of-agents, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "",
+      "stack": [
+        "Python",
+        "Ai",
+        "Filter",
+        "Mixture Of Agents",
+        "Moa"
+      ],
+      "updated": "8 months ago",
+      "pushedAt": "2026-03-22T10:43:34-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Python",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/Fu-Jie/open-webui-pipeline-wisdom-synthesizer/releases/tag/v0.1.0",
+          "name": "v0.1.0"
+        }
+      ],
+      "topics": [
+        "ai",
+        "filter",
+        "mixture-of-agents",
+        "moa",
+        "open-webui",
+        "pipeline",
+        "prompt-engineering",
+        "collective-wisdom",
+        "agents",
+        "aggregation",
+        "llm",
+        "summary"
+      ],
       "addedAt": "2026-07-15T22:28:33.178349+00:00"
     },
     {
@@ -4721,59 +4523,6 @@
         "token-optimization"
       ],
       "addedAt": "2026-12-04T00:14:59.901821+00:00"
-    },
-    {
-      "slug": "open-webui-pipeline-wisdom-synthesizer",
-      "name": "open-webui-pipeline-wisdom-synthesizer",
-      "fullName": "Fu-Jie/open-webui-pipeline-wisdom-synthesizer",
-      "category": "AI & ML",
-      "stars": 16,
-      "author": "Fu-Jie",
-      "avatar": "https://avatars.githubusercontent.com/u/33599649?u=1a8e936f584a8618a3581f2b23934885894df22e&v=4",
-      "desc": "An external pipeline filter for Open WebUI that refactors aggregate requests with collective wisdom to output structured expert analysis reports.",
-      "demo": null,
-      "repoUrl": "https://github.com/Fu-Jie/open-webui-pipeline-wisdom-synthesizer",
-      "long1": "An external pipeline filter for Open WebUI that refactors aggregate requests with collective wisdom to output structured expert analysis reports. Maintained by Fu-Jie on GitHub, where it has earned 16 stars from the community.",
-      "long2": "It's actively developed around ai, filter, mixture-of-agents, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Python",
-        "Ai",
-        "Filter",
-        "Mixture Of Agents",
-        "Moa"
-      ],
-      "updated": "8 months ago",
-      "pushedAt": "2026-03-22T10:43:34-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/Fu-Jie/open-webui-pipeline-wisdom-synthesizer/releases/tag/v0.1.0",
-          "name": "v0.1.0"
-        }
-      ],
-      "topics": [
-        "ai",
-        "filter",
-        "mixture-of-agents",
-        "moa",
-        "open-webui",
-        "pipeline",
-        "prompt-engineering",
-        "collective-wisdom",
-        "agents",
-        "aggregation",
-        "llm",
-        "summary"
-      ],
-      "addedAt": "2026-07-15T22:28:33.178349+00:00"
     },
     {
       "slug": "web-search",
@@ -5637,51 +5386,6 @@
       "addedAt": "2026-07-15T22:28:33.178349+00:00"
     },
     {
-      "slug": "openwebui-stack",
-      "name": "openwebui-stack",
-      "fullName": "mhajder/openwebui-stack",
-      "category": "DevTools",
-      "stars": 10,
-      "author": "mhajder",
-      "avatar": "https://avatars.githubusercontent.com/u/6783135?u=50a7924806023015bb79c411a5de2c180f2f562a&v=4",
-      "desc": "Docker Compose stack for Open WebUI with LiteLLM proxy, observability, and security best practices.",
-      "demo": null,
-      "repoUrl": "https://github.com/mhajder/openwebui-stack",
-      "long1": "Docker Compose stack for Open WebUI with LiteLLM proxy, observability, and security best practices. Maintained by mhajder on GitHub, where it has earned 10 stars from the community.",
-      "long2": "It's actively developed around ai, docker, docker-compose, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Shell",
-        "Ai",
-        "Docker",
-        "Docker Compose",
-        "Litellm"
-      ],
-      "updated": "7 months ago",
-      "pushedAt": "2026-05-07T14:14:27-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Shell",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "ai",
-        "docker",
-        "docker-compose",
-        "litellm",
-        "open-webui",
-        "openwebui",
-        "otel",
-        "qdrant",
-        "traefik"
-      ],
-      "addedAt": "2026-08-05T04:38:16.578542+00:00"
-    },
-    {
       "slug": "open-webui-chatgpt-siwc",
       "name": "open-webui-chatgpt-siwc",
       "fullName": "lutzkind/open-webui-chatgpt-siwc",
@@ -5751,6 +5455,51 @@
         "siwc"
       ],
       "addedAt": "2026-12-04T00:14:59.901821+00:00"
+    },
+    {
+      "slug": "openwebui-stack",
+      "name": "openwebui-stack",
+      "fullName": "mhajder/openwebui-stack",
+      "category": "DevTools",
+      "stars": 10,
+      "author": "mhajder",
+      "avatar": "https://avatars.githubusercontent.com/u/6783135?u=50a7924806023015bb79c411a5de2c180f2f562a&v=4",
+      "desc": "Docker Compose stack for Open WebUI with LiteLLM proxy, observability, and security best practices.",
+      "demo": null,
+      "repoUrl": "https://github.com/mhajder/openwebui-stack",
+      "long1": "Docker Compose stack for Open WebUI with LiteLLM proxy, observability, and security best practices. Maintained by mhajder on GitHub, where it has earned 10 stars from the community.",
+      "long2": "It's actively developed around ai, docker, docker-compose, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "",
+      "stack": [
+        "Shell",
+        "Ai",
+        "Docker",
+        "Docker Compose",
+        "Litellm"
+      ],
+      "updated": "7 months ago",
+      "pushedAt": "2026-05-07T14:14:27-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Shell",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "ai",
+        "docker",
+        "docker-compose",
+        "litellm",
+        "open-webui",
+        "openwebui",
+        "otel",
+        "qdrant",
+        "traefik"
+      ],
+      "addedAt": "2026-08-05T04:38:16.578542+00:00"
     }
   ]
 }
