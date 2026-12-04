@@ -2,7 +2,7 @@
 import type { Theme } from "../config/domains";
 import type { Project } from "../lib/catalog";
 import { formatStars, timeAgo } from "../lib/catalog";
-import { projectDisplayLong } from "../lib/preview-text";
+import { projectPreviewExcerpt } from "../lib/preview-text";
 import ProjectShot from "./ProjectShot.astro";
 
 interface Props {
@@ -16,12 +16,16 @@ interface Props {
    * that SVG, so the coverless card renders them as markup instead.
    */
   cover?: boolean;
+  /** Category pill on the cover; off on a category page, where every card shares it. */
+  showCategory?: boolean;
 }
-const { theme, project, rank, priority = false, cover = true } = Astro.props;
+const { theme, project, rank, priority = false, cover = true, showCategory = true } = Astro.props;
 const base = `/${theme.slug}`;
 const href = `${base}/project/${project.slug}/`;
 const initial = (project.author || "").charAt(0).toUpperCase();
-const displayDesc = projectDisplayLong(project, "long1");
+// The project's own one-liner. long1 appends "Maintained by X on GitHub, where it
+// has earned N stars" — the card already shows the author and the stars.
+const displayDesc = projectPreviewExcerpt(project);
 // Last commit on the default branch → compact time-ago. Older publishes only
 // have the preformatted `updated` string (from the same GitHub timestamp).
 const activity = timeAgo(project.pushedAt) || project.updated || "";
@@ -72,17 +76,17 @@ const catBadge = `position:absolute; bottom:12px; right:12px; z-index:2; font-si
           </span>
         ))}
       </div>
-      <div style="font-size:13.5px; color:#68716c; line-height:1.45; margin-top:11px;">{displayDesc}</div>
+      <div class="card-desc" style="font-size:13.5px; color:#68716c; line-height:1.45; margin-top:11px;">{displayDesc}</div>
     </div>
   </a>
 ) : theme.variant === "terminal" ? (
   <a href={href} class="card" {...dataAttrs}>
     <div style={`height:116px; background:${shotBg}; border-bottom:1px solid ${shotBorder}; position:relative; overflow:hidden;`}>
       <ProjectShot theme={theme} fullName={project.fullName} name={project.name} stars={project.stars} forks={project.forks} watchers={project.watchers} issues={project.issues} discussions={project.discussions} contributors={project.contributors} size="card" variant={previewVariant} priority={priority} />
-      <span style={catBadge}>{project.category}</span>
+      {showCategory && <span style={catBadge}>{project.category}</span>}
     </div>
     <div class="card-body" style="padding:14px 15px 15px;">
-      <div style="font-size:12px; color:#9aa69e; line-height:1.5; margin-bottom:13px; min-height:36px; overflow-wrap:anywhere;">{displayDesc}</div>
+      <div class="card-desc" style="font-size:12px; color:#9aa69e; line-height:1.5; margin-bottom:13px; min-height:36px; overflow-wrap:anywhere;">{displayDesc}</div>
       <div class="card-foot" style="display:flex; align-items:center; justify-content:space-between; font-size:12px;">
         <span style="color:#9aa69e;">@{project.author}</span>
         {activity && (
@@ -98,10 +102,10 @@ const catBadge = `position:absolute; bottom:12px; right:12px; z-index:2; font-si
     <div style={`height:120px; background:${shotBg}; position:relative; border-bottom:1px solid ${shotBorder}; overflow:hidden;`}>
       <ProjectShot theme={theme} fullName={project.fullName} name={project.name} stars={project.stars} forks={project.forks} watchers={project.watchers} issues={project.issues} discussions={project.discussions} contributors={project.contributors} size="card" variant="editorial" priority={priority} />
       <div class="disp" style="position:absolute; top:14px; right:14px; z-index:2; font-weight:800; font-size:13px;">{rank}</div>
-      <span style={catBadge}>{project.category}</span>
+      {showCategory && <span style={catBadge}>{project.category}</span>}
     </div>
     <div class="card-body" style="padding:18px 20px 20px;">
-      <div style="font-size:13.5px; color:#666; line-height:1.45; margin-bottom:15px; min-height:38px; overflow-wrap:anywhere;">{displayDesc}</div>
+      <div class="card-desc" style="font-size:13.5px; color:#666; line-height:1.45; margin-bottom:15px; min-height:38px; overflow-wrap:anywhere;">{displayDesc}</div>
       <div class="card-foot" style="display:flex; align-items:center; justify-content:space-between; border-top:1px solid #f0f0f0; padding-top:13px;">
         <span style="font-size:13px; font-weight:600;">@{project.author}</span>
         {activity && (
@@ -116,10 +120,10 @@ const catBadge = `position:absolute; bottom:12px; right:12px; z-index:2; font-si
   <a href={href} class="card" {...dataAttrs}>
     <div style={`height:116px; background:${shotBg}; border-bottom:1px solid ${shotBorder}; position:relative; overflow:hidden;`}>
       <ProjectShot theme={theme} fullName={project.fullName} name={project.name} stars={project.stars} forks={project.forks} watchers={project.watchers} issues={project.issues} discussions={project.discussions} contributors={project.contributors} size="card" variant="default" priority={priority} />
-      <span style={catBadge}>{project.category}</span>
+      {showCategory && <span style={catBadge}>{project.category}</span>}
     </div>
     <div class="card-body" style="padding:15px 16px 16px;">
-      <div style="font-size:13.5px; color:#68716c; line-height:1.45; margin-bottom:14px; min-height:38px; overflow-wrap:anywhere;">{displayDesc}</div>
+      <div class="card-desc" style="font-size:13.5px; color:#68716c; line-height:1.45; margin-bottom:14px; min-height:38px; overflow-wrap:anywhere;">{displayDesc}</div>
       <div class="card-foot" style="display:flex; align-items:center; justify-content:space-between;">
         <div style="display:flex; align-items:center; gap:8px;">
           <span style={`width:22px; height:22px; border-radius:50%; background:var(--accent-solid); color:${theme.accentInk}; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;`}>{initial}</span>
@@ -134,3 +138,9 @@ const catBadge = `position:absolute; bottom:12px; right:12px; z-index:2; font-si
     </div>
   </a>
 )}
+
+<style>
+  /* Descriptions range from three words to a paragraph: cap at three lines so
+     cards in a row keep the same shape (the full text is on the project page). */
+  .card-desc { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+</style>

@@ -37,12 +37,11 @@ const base = `/${theme.slug}`;
 
 // ---- copy built from the data, so every page says something specific ----
 const count = all.length;
-const lead = count > CATEGORY_PAGE_LIMIT ? `Top ${CATEGORY_PAGE_LIMIT}` : `${count}`;
-const heading = `${lead} open-source ${theme.techName} ${noun}`;
+const headingLead = count > CATEGORY_PAGE_LIMIT ? `Top ${CATEGORY_PAGE_LIMIT}` : `${count}`;
+const heading = `${headingLead} open-source ${theme.techName} ${noun}`;
 // Drop the brand suffix, then the year, before anything gets cut (60 chars).
 const title = fitTitle([`${heading} (${year}) — Made with ${theme.techName}`, `${heading} (${year})`, heading]);
 const top3 = all.slice(0, 3);
-const topNames = top3.map((p) => `${projectDisplayName(p)} (${formatStars(p.stars)} ★)`);
 const langCounts = new Map<string, number>();
 for (const p of all) {
   const lang = p.langs?.[0]?.name;
@@ -55,11 +54,18 @@ const yearAgo = Date.now() - 365 * 86400 * 1000;
 const active = all.filter((p) => p.pushedAt && Date.parse(p.pushedAt) > yearAgo).length;
 const pct = (n: number) => `${Math.round((n / Math.max(count, 1)) * 100)}%`;
 
-const intro = [
-  `${count.toLocaleString("en-US")} open-source ${noun} built with ${theme.techName}, ranked by GitHub stars.`,
-  topNames.length ? `The most popular are ${topNames.length > 1 ? `${topNames.slice(0, -1).join(", ")} and ${topNames.at(-1)}` : topNames[0]}.` : "",
-  topLangs.length ? `Most are written in ${topLangs.join(" or ")}` + (count >= 5 ? `; ${pct(permissive)} use a permissive license (MIT, Apache, BSD) and ${pct(active)} were updated in the past year.` : ".") : "",
-].filter(Boolean).join(" ");
+// One plain lead sentence, then the numbers as short facts a reader can scan.
+const lead = `The most-starred open-source ${noun} built with ${theme.techName}, ranked by GitHub stars and updated daily.`;
+const facts = {
+  total: count.toLocaleString("en-US"),
+  langs: topLangs,
+  // Percentages say little about a handful of projects.
+  permissive: count >= 5 ? pct(permissive) : null,
+  active: count >= 5 ? pct(active) : null,
+};
+const countLabel = count > listed.length
+  ? `Top ${listed.length} of ${count.toLocaleString("en-US")}, by GitHub stars`
+  : `${count.toLocaleString("en-US")} ${count === 1 ? "project" : "projects"}, by GitHub stars`;
 const description = clipWords(
   `The best open-source ${theme.techName} ${noun}, ranked by GitHub stars${top3.length ? `: ${top3.map(projectDisplayName).join(", ")}` : ""}. ${count.toLocaleString("en-US")} projects, updated daily.`,
   160,
@@ -131,10 +137,21 @@ const accentInk = terminal || theme.darkShell ? meta.inkDark : meta.ink;
       </span>
       <h1 class="disp" style={`font-size:clamp(28px, 4.4vw, 40px); font-weight:800; letter-spacing:-0.03em; margin:0; line-height:1.12;${terminal ? " color:#f1f6f2;" : ""}`}>{heading}</h1>
     </div>
-    <p style={`font-size:16px; line-height:1.6; color:${muted}; max-width:780px; margin:16px 0 0;`}>{intro}</p>
+    <p style={`font-size:17px; line-height:1.55; color:${muted}; max-width:720px; margin:14px 0 0;`}>{lead}</p>
+    <ul class="cat-facts" style={`--fact-border:${chipBorder}; --fact-muted:${muted}; --fact-ink:${accentInk};`}>
+      <li><strong>{facts.total}</strong> {count === 1 ? "project" : "projects"}</li>
+      {top3.length > 0 && (
+        <li>Most popular:{" "}
+          {top3.map((p, i) => <>{i > 0 && ", "}<a href={`${base}/project/${p.slug}/`}>{projectDisplayName(p)}</a> <span class="fact-muted">{formatStars(p.stars)}★</span></>)}
+        </li>
+      )}
+      {facts.langs.length > 0 && <li>Mostly <strong>{facts.langs.join(" & ")}</strong></li>}
+      {facts.permissive && <li><strong>{facts.permissive}</strong> permissive license</li>}
+      {facts.active && <li><strong>{facts.active}</strong> updated this year</li>}
+    </ul>
   </div>
 
-  <ProjectGrid theme={theme} projects={listed} />
+  <ProjectGrid theme={theme} projects={listed} showCategory={false} countLabel={countLabel} interactive={false} />
 
   <div class="shell-pad-x" style="max-width:1200px; margin:0 auto; padding:0 32px 72px;">
     {count > listed.length && (
@@ -171,3 +188,12 @@ const accentInk = terminal || theme.darkShell ? meta.inkDark : meta.ink;
     )}
   </div>
 </CatalogLayout>
+
+<style>
+  .cat-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 18px 0 0; }
+  .cat-facts li { font-size: 13.5px; line-height: 1.4; padding: 6px 12px; border: 1px solid var(--fact-border); border-radius: 999px; }
+  .cat-facts strong { font-weight: 700; }
+  .cat-facts a { color: var(--fact-ink); font-weight: 600; text-decoration: none; }
+  .cat-facts a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .cat-facts .fact-muted { color: var(--fact-muted); font-size: 12.5px; }
+</style>
