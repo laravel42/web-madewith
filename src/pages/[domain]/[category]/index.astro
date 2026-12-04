@@ -168,7 +168,7 @@ const accentInk = terminal || theme.darkShell ? meta.inkDark : meta.ink;
         <h2 class="disp" style={`font-size:20px; font-weight:700; margin:0 0 14px;${terminal ? " color:#f1f6f2;" : ""}`}>More {theme.techName} categories</h2>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           {siblings.map((c) => (
-            <a href={`${base}/${c.slug}/`} style={`font-size:13.5px; padding:7px 13px; border-radius:999px; border:1px solid ${chipBorder}; text-decoration:none; color:inherit;`}>
+            <a class="cat-chip" href={`${base}/${c.slug}/`} style={`--chip-accent:${accentInk}; font-size:13.5px; padding:7px 13px; border-radius:999px; border:1px solid ${chipBorder}; text-decoration:none; color:inherit;`}>
               {c.label} <span style={`color:${muted};`}>{c.count}</span>
             </a>
           ))}
@@ -181,7 +181,7 @@ const accentInk = terminal || theme.darkShell ? meta.inkDark : meta.ink;
         <h2 class="disp" style={`font-size:20px; font-weight:700; margin:0 0 14px;${terminal ? " color:#f1f6f2;" : ""}`}>Open-source {noun} in other stacks</h2>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           {otherStacks.map(({ d, page }) => (
-            <a href={`/${d.slug}/${page.slug}/`} style={`font-size:13.5px; padding:7px 13px; border-radius:999px; border:1px solid ${chipBorder}; text-decoration:none; color:inherit;`}>
+            <a class="cat-chip" href={`/${d.slug}/${page.slug}/`} style={`--chip-accent:${accentInk}; font-size:13.5px; padding:7px 13px; border-radius:999px; border:1px solid ${chipBorder}; text-decoration:none; color:inherit;`}>
               {d.techName} <span style={`color:${muted};`}>{page.count}</span>
             </a>
           ))}
@@ -197,6 +197,12 @@ const accentInk = terminal || theme.darkShell ? meta.inkDark : meta.ink;
   .cat-facts strong { font-weight: 700; }
   .cat-facts a { color: var(--fact-ink); font-weight: 600; text-decoration: none; }
   .cat-facts a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  /* Category / other-stack pills: border and text take the category colour,
+     with a light tint and a 1px lift, so they read as links. */
+  .cat-chip { display: inline-flex; align-items: center; gap: 4px; transition: border-color .15s ease, background-color .15s ease, color .15s ease, transform .15s ease; }
+  .cat-chip:hover { border-color: var(--chip-accent) !important; color: var(--chip-accent) !important; background-color: color-mix(in srgb, var(--chip-accent) 9%, transparent); transform: translateY(-1px); }
+  .cat-chip:focus-visible { outline: 2px solid var(--chip-accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .cat-chip { transition: none; } .cat-chip:hover { transform: none; } }
   .cat-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin: 8px 0 44px; padding: 22px 24px; border: 1px solid var(--more-border); border-radius: 14px; }
   .cat-more-title { margin: 0; font-size: 17px; font-weight: 700; }
   .cat-more-note { margin: 4px 0 0; font-size: 14px; color: var(--more-muted); }
