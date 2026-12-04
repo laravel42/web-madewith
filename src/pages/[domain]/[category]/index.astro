@@ -63,6 +63,8 @@ const facts = {
   permissive: count >= 5 ? pct(permissive) : null,
   active: count >= 5 ? pct(active) : null,
 };
+// The gallery filters by category with ?tag=<label> (see ProjectGrid).
+const allHref = `${base}/?tag=${encodeURIComponent(label)}`;
 const countLabel = count > listed.length
   ? `Top ${listed.length} of ${count.toLocaleString("en-US")}, by GitHub stars`
   : `${count.toLocaleString("en-US")} ${count === 1 ? "project" : "projects"}, by GitHub stars`;
@@ -139,7 +141,9 @@ const accentInk = terminal || theme.darkShell ? meta.inkDark : meta.ink;
     </div>
     <p style={`font-size:17px; line-height:1.55; color:${muted}; max-width:720px; margin:14px 0 0;`}>{lead}</p>
     <ul class="cat-facts" style={`--fact-border:${chipBorder}; --fact-muted:${muted}; --fact-ink:${accentInk};`}>
-      <li><strong>{facts.total}</strong> {count === 1 ? "project" : "projects"}</li>
+      <li>{count > listed.length
+        ? <a href={allHref}><strong>{facts.total}</strong> projects · see all</a>
+        : <><strong>{facts.total}</strong> {count === 1 ? "project" : "projects"}</>}</li>
       {top3.length > 0 && (
         <li>Most popular:{" "}
           {top3.map((p, i) => <>{i > 0 && ", "}<a href={`${base}/project/${p.slug}/`}>{projectDisplayName(p)}</a> <span class="fact-muted">{formatStars(p.stars)}★</span></>)}
@@ -155,10 +159,13 @@ const accentInk = terminal || theme.darkShell ? meta.inkDark : meta.ink;
 
   <div class="shell-pad-x" style="max-width:1200px; margin:0 auto; padding:0 32px 72px;">
     {count > listed.length && (
-      <p style={`font-size:14px; color:${muted}; margin:0 0 36px;`}>
-        Showing the {listed.length} most-starred of {count.toLocaleString("en-US")}.
-        <a href={`${base}/?tag=${encodeURIComponent(label)}`} style={`color:${accentInk}; font-weight:600;`}>Browse all {label} in the gallery →</a>
-      </p>
+      <div class="cat-more" style={`--more-border:${chipBorder}; --more-muted:${muted}; --more-accent:${accentInk}; --more-on:${terminal || theme.darkShell ? "#0c0f0e" : "#ffffff"};`}>
+        <div>
+          <p class="cat-more-title">That's the top {listed.length} of {facts.total} {label} projects.</p>
+          <p class="cat-more-note">The full gallery lists all {facts.total}, with search, sorting and filters by language and license.</p>
+        </div>
+        <a class="cat-more-btn" href={allHref}>Browse all {facts.total} {label} projects →</a>
+      </div>
     )}
 
     {siblings.length > 0 && (
@@ -196,4 +203,9 @@ const accentInk = terminal || theme.darkShell ? meta.inkDark : meta.ink;
   .cat-facts a { color: var(--fact-ink); font-weight: 600; text-decoration: none; }
   .cat-facts a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .cat-facts .fact-muted { color: var(--fact-muted); font-size: 12.5px; }
+  .cat-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin: 8px 0 44px; padding: 22px 24px; border: 1px solid var(--more-border); border-radius: 14px; }
+  .cat-more-title { margin: 0; font-size: 17px; font-weight: 700; }
+  .cat-more-note { margin: 4px 0 0; font-size: 14px; color: var(--more-muted); }
+  .cat-more-btn { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; font-size: 14.5px; font-weight: 700; text-decoration: none; color: var(--more-on); background: var(--more-accent); }
+  .cat-more-btn:hover { filter: brightness(1.08); }
 </style>
