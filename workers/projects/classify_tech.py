@@ -97,6 +97,8 @@ class Repo:
     files: dict[str, str]          # manifest path → text
     trees: dict[str, list[str]]    # "" (root) / "<dir>" → names
     fetched: bool
+    stars: int = 0
+    raw: dict | None = None       # the stored GitHub record, for the publish filters
     parsed: tuple | None = None   # cached deps_by_ecosystem() result + dev-only set
 
 
@@ -466,6 +468,7 @@ def llm_judge(repo: Repo, slug: str, tech_name: str) -> tuple[bool, str] | None:
 
 MAX_ADDED = 3  # new galleries per repo, best first
 GALLERY_SIZE: dict[str, int] = {}  # projects per gallery, filled by load_galleries()
+MIN_STARS: dict[str, int] = {}     # each gallery's publish threshold (scrape.minStars)
 
 
 def candidate_galleries(repo: Repo, names: dict[str, str]) -> set[str]:
@@ -492,6 +495,24 @@ def candidate_galleries(repo: Repo, names: dict[str, str]) -> set[str]:
     return out
 
 
+_DOMAINS: dict[str, dict] = {}
+
+
+def publishable_in(repo: Repo, slug: str) -> bool:
+    """Would publish.py list this repo in that gallery? Same filters it applies."""
+    from madewith_scraper.normalize import categorize_repo, is_noise
+    if not _DOMAINS:
+        from madewith_scraper.domains import load_domains
+        _DOMAINS.update({d["slug"]: d for d in load_domains()})
+    domain = _DOMAINS.get(slug)
+    raw = repo.raw or {}
+    if not domain or raw.get("fork") or raw.get("archived"):
+        return False
+    if repo.stars < int(domain["scrape"].get("minStars", 0) or 0):
+        return False
+    return categorize_repo(raw, domain) and not is_noise(raw, domain)
+
+
 @dataclass
 class Plan:
     keep: dict[str, Verdict]      # current galleries it stays in
@@ -505,7 +526,11 @@ def plan_repo(repo: Repo, current: list[str], names: dict[str, str]) -> Plan:
     keep = {s: v for s, v in verdicts.items() if s in current and v.status != "rejected"}
     # New galleries need hard evidence (a dependency, config file or package
     # type), not just a tag: that is what makes the move safe.
+    # A gallery publishing would not list the repo in (star minimum, the
+    # gallery's own categorizer, its noise rules) is no destination: the repo
+    # would vanish from the site.
     new = sorted((v for s, v in verdicts.items() if s not in current and v.status == "verified"
+                  and publishable_in(repo, s)
                   and any(e.startswith(("+100", "+80")) for e in v.evidence)), key=lambda v: -v.score)[:MAX_ADDED]
     remove = {s: v for s, v in verdicts.items() if s in current and v.status == "rejected"}
     # Only projects that leave a gallery move somewhere new; correctly placed
@@ -535,6 +560,8 @@ def load_galleries() -> tuple[dict[str, str], dict[str, list[str]]]:
     """slug → techName, and repo full_name (lower) → gallery slugs it is published in."""
     catalog = json.loads((REPO_ROOT / "src" / "config" / "domain-catalog.json").read_text())
     names = {d["slug"]: d.get("techName") or d["slug"] for d in catalog}
+    MIN_STARS.clear()
+    MIN_STARS.update({d["slug"]: int((d.get("scrape") or {}).get("minStars") or 0) for d in catalog})
     member: dict[str, list[str]] = defaultdict(list)
     for f in (REPO_ROOT / "src" / "data").glob("*.json"):
         try:
@@ -589,7 +616,8 @@ def load_repos(conn, full_names: list[str]) -> dict[str, Repo]:
             id=r["id"], full_name=r["full_name"], owner=(raw.get("owner") or {}).get("login") or r["full_name"].split("/")[0],
             name=raw.get("name") or r["full_name"].split("/")[-1], description=raw.get("description") or "",
             topics=raw.get("topics") or [], language=raw.get("language"), langs=langs,
-            readme=raw.get("_readme") or "", files=files, trees=trees, fetched=fetched)
+            readme=raw.get("_readme") or "", files=files, trees=trees, fetched=fetched,
+            stars=int(raw.get("stargazers_count") or raw.get("stars") or 0), raw=raw)
     return out
 
 
