@@ -1,0 +1,21 @@
+# The local MadeWith database (port 5433, data in ~/.local/share/madewith/pgdata)
+# as its own user service, so it never belongs to a terminal or app session that
+# can take it down on exit. workers/db/local.sh start/stop use it when installed.
+#
+#   systemctl --user enable --now madewith-postgres
+[Unit]
+Description=MadeWith local Postgres (127.0.0.1:5433)
+
+[Service]
+Type=notify
+ExecStart=/usr/pgsql-18/bin/postgres -D %h/.local/share/madewith/pgdata -p 5433 -k %h/.local/share/madewith/pgdata -c listen_addresses=127.0.0.1
+ExecReload=/bin/kill -HUP $MAINPID
+# SIGINT = Postgres "fast" shutdown: roll back open transactions, then stop cleanly.
+KillMode=mixed
+KillSignal=SIGINT
+TimeoutStopSec=120
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

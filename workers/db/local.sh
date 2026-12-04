@@ -28,7 +28,16 @@ find_pg_bin() {
 }
 BIN="$(find_pg_bin)"
 
+# With the user service installed (workers/systemd/madewith-postgres.service),
+# go through systemd: a server started from a terminal or app shell is killed
+# when that session closes, taking every running worker's connection with it.
+has_service() { systemctl --user cat madewith-postgres.service >/dev/null 2>&1; }
+
 start() {
+  if has_service; then
+    systemctl --user start madewith-postgres.service && echo "running on port $PORT (madewith-postgres service)"
+    return
+  fi
   if "$BIN/pg_ctl" -D "$DATA" status >/dev/null 2>&1; then echo "already running on port $PORT"; return; fi
   "$BIN/pg_ctl" -D "$DATA" -l "$DATA/server.log" -w -o "-p $PORT -k $DATA -c listen_addresses=127.0.0.1" start >/dev/null
   echo "started on 127.0.0.1:$PORT (data: $DATA)"
@@ -55,7 +64,7 @@ case "${1:-}" in
     echo "next: bun run db:migrate"
     ;;
   start)  start ;;
-  stop)   "$BIN/pg_ctl" -D "$DATA" -m fast stop ;;
+  stop)   if has_service; then systemctl --user stop madewith-postgres.service; else "$BIN/pg_ctl" -D "$DATA" -m fast stop; fi ;;
   status) "$BIN/pg_ctl" -D "$DATA" status | head -1 ;;
   *) echo "usage: $0 init|start|stop|status" >&2; exit 2 ;;
 esac

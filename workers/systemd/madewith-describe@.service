@@ -1,0 +1,33 @@
+# Writes the "About this project" descriptions with LM Studio, one shard of
+# the queue per instance (madewith-describe@0 … @3 split it four ways).
+#
+#   systemctl --user enable --now madewith-describe@{0,1,2,3}   # start + on every login
+#   systemctl --user stop madewith-describe@{0,1,2,3}           # stop
+#   journalctl --user -u 'madewith-describe@*'                  # systemd's view
+#
+# The worker log is workers/logs/describe-all.log. Each instance rebuilds its
+# queue on restart, so a crash, a reboot or a skipped repo is picked up again;
+# once everything is described a run finds nothing to do and exits.
+[Unit]
+Description=MadeWith description writer (shard %i of 4)
+# The database runs as its own service: starting Postgres from here would put it
+# in this unit's process group, and every worker restart would kill it.
+Wants=madewith-postgres.service
+After=network-online.target madewith-postgres.service
+# Never give up restarting (an LM Studio outage can last hours).
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/secret/Code/MadeWith
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/secret/Code/MadeWith/workers/.venv/bin/python workers/projects/discovery_worker.py --pending 1000000 --since-days 100000 --shard %i/4
+StandardOutput=append:/home/secret/Code/MadeWith/workers/logs/describe-all.log
+StandardError=append:/home/secret/Code/MadeWith/workers/logs/describe-all.log
+Restart=always
+RestartSec=120
+KillSignal=SIGINT
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target

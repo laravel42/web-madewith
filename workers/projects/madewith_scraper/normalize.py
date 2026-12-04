@@ -191,6 +191,9 @@ def normalise(repo: dict) -> dict:
     description_md = ""
     if isinstance(generated, dict):
         description_md = (generated.get("markdown") or "").strip()
+        # Older descriptions had a "Roadmap and Future Development" section the
+        # model filled with invented plans; drop it up to the next heading.
+        description_md = re.sub(r"(?ms)^#+\s*Roadmap and Future Development\s*$.*?(?=^#+\s|\Z)", "", description_md).strip()
     # The LLM-rewritten one-liner (discovery_worker.generate_abstract) replaces
     # the raw GitHub description wherever the site shows `desc`: the detail
     # page's abstract band and every card. long1/long2 above stay built from the

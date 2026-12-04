@@ -12,8 +12,7 @@ A single continuously-running cycle:
     3. Analyze it: the project's own website first when it has one, falling
        back to the repository codebase (README + metadata).
     4. Write a ~500-word SEO-optimized project README in Markdown (Introduction,
-       Key Features, Ecosystem and Community, Use Cases, Roadmap and Future
-       Development, Conclusion) and store it on the repository. It renders in
+       Key Features, Ecosystem and Community, Use Cases, Conclusion) and store it on the repository. It renders in
        the project page's README/About block; the templated long1/long2 stay
        as the fallback for projects that don't have one yet.
     5. Start over.
@@ -85,7 +84,7 @@ TARGET_WORDS = 500
 # Length is scaled to the grounding source. Asking for 500 words about a repo
 # whose entire README is 200 words leaves the model nothing to do but invent —
 # the worst audit results came from exactly those repos.
-# Six mandatory sections have a floor of roughly 350 words before they stop
+# The mandatory sections have a floor of roughly 350 words before they stop
 # being sections, so the thin tier is calibrated to that rather than to an
 # arbitrary smaller number: at a 320-word target the model overshot on every
 # attempt and the repo ended up with no description at all.
@@ -93,7 +92,10 @@ LENGTH_TIERS = [
     (1_200, 350),   # under 1.2k chars of source → 350 words
     (3_500, 420),   # under 3.5k                 → 420 words
 ]
-WORD_TOLERANCE = 0.30  # retry the model when it strays this far from TARGET_WORDS
+WORD_TOLERANCE = 0.30  # retry the model when it runs this far over TARGET_WORDS
+# Short drafts are allowed further: gpt-oss lands at ~300-340 words on a
+# 500-word target for thin READMEs and retried up to six times to add padding.
+WORD_TOLERANCE_LOW = 0.40
 # The one-line abstract under the project title. GitHub descriptions are often
 # truncated, tag-stuffed or emoji-led; this rewrites them as a clean sentence
 # without inventing anything the original didn't say.
@@ -107,12 +109,11 @@ SECTIONS = [
     "Key Features",
     "Ecosystem and Community",
     "Use Cases",
-    "Roadmap and Future Development",
     "Conclusion",
 ]
 SLEEP_BETWEEN_CYCLES = int(os.getenv("DISCOVERY_SLEEP_SECONDS", "20"))
 SLEEP_AFTER_ERROR = int(os.getenv("DISCOVERY_ERROR_SLEEP_SECONDS", "60"))
-# Six sections, a scaled word budget, no invented facts, no leaked context: more
+# Five sections, a scaled word budget, no invented facts, no leaked context: more
 # constraints means more rejected drafts, and each retry now carries feedback.
 LLM_MAX_RETRIES = int(os.getenv("DISCOVERY_MAX_RETRIES", "6"))
 PUBLISH_TIMEOUT = int(os.getenv("DISCOVERY_PUBLISH_TIMEOUT", "600"))
@@ -203,6 +204,97 @@ def has_description(conn, full_name: str) -> bool:
     return bool(row and row.get("gd"))
 
 
+# full_name (lowercase) → every (gallery slug, project slug) it is published
+# under, filled by pending_repos(); --publish-every uses it to republish each
+# gallery a newly described repo appears in and to print its local links.
+GALLERY_PAGES: dict[str, list[tuple[str, str]]] = {}
+LOCAL_SITE = os.getenv("LOCAL_SITE_URL", "http://localhost:4321")
+
+
+def wait_for_llm(client: OpenAI) -> None:
+    """Block until the LLM server answers. Without this, an LM Studio restart
+    or sleep makes every repo "give up" after its retries and the batch races
+    through the queue writing nothing."""
+    waited = 0
+    while True:
+        try:
+            client.models.list()
+            if waited:
+                log.info("LLM server is back after %ds", waited)
+            return
+        except Exception as exc:  # noqa: BLE001
+            if waited % 300 == 0:
+                log.warning("LLM server unreachable at %s (%s); waiting", LLM_BASE_URL, type(exc).__name__)
+            time.sleep(30)
+            waited += 30
+
+
+def publish_galleries(slugs: set[str]) -> bool:
+    """One publish.py run for several galleries (it takes a comma list).
+
+    Several --shard workers share src/data, so publishing (and the addedAt
+    restore after it) holds an exclusive lock: one writer at a time."""
+    import fcntl
+    with open(REPO_ROOT / "workers" / "logs" / ".publish.lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _publish_galleries(slugs)
+
+
+def _publish_galleries(slugs: set[str]) -> bool:
+    script = Path(__file__).resolve().parent / "publish.py"
+    try:
+        result = subprocess.run([sys.executable, str(script), ",".join(sorted(slugs))],
+                                cwd=str(REPO_ROOT), capture_output=True, text=True, timeout=PUBLISH_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        log.error("publish timed out after %ds for %s", PUBLISH_TIMEOUT, ", ".join(sorted(slugs)))
+        return False
+    if result.returncode != 0:
+        log.error("publish failed (exit %d): %s", result.returncode, (result.stderr or result.stdout).strip()[-500:])
+        return False
+    return post_publish()
+
+
+def post_publish() -> bool:
+    """The guards `projects:publish` runs after publish.py (workers/pipeline.py):
+    evict cross-domain repos, then restore each project's addedAt from git.
+    publish.py alone writes projects without addedAt, which empties the RSS
+    feeds' "new" ordering and this worker's own --pending queue."""
+    utils = REPO_ROOT / "workers" / "utils"
+    ok = True
+    for script in ("scrub-cross-domain.mjs", "stamp-added-at.mjs", "redirect-moved.mjs"):
+        r = subprocess.run(["node", str(utils / script)], cwd=str(REPO_ROOT), capture_output=True, text=True)
+        if r.returncode != 0:
+            log.error("%s failed (exit %d): %s", script, r.returncode, (r.stderr or r.stdout).strip()[-300:])
+            ok = False
+    return ok
+
+
+def new_repos(conn, limit: int | None = None) -> list[tuple[str, str]]:
+    """Repos the next publish will add (not on the site yet, passing the
+    filters) that have no description yet: (full_name, gallery slug),
+    most-starred first. Comes from publish.py --list-new, so it matches
+    exactly what will go live."""
+    script = Path(__file__).resolve().parent / "publish.py"
+    out = subprocess.run([sys.executable, str(script), "--list-new"], cwd=str(REPO_ROOT),
+                         capture_output=True, text=True, timeout=PUBLISH_TIMEOUT)
+    if out.returncode != 0:
+        raise RuntimeError(f"publish.py --list-new failed: {(out.stderr or out.stdout)[-300:]}")
+    pairs = [tuple(l.split("\t", 1)) for l in out.stdout.splitlines() if "\t" in l]
+    if not pairs:
+        return []
+    with conn.cursor() as cur:
+        cur.execute("""SELECT lower(full_name) AS n FROM repositories
+                       WHERE lower(full_name) = ANY(%s) AND (metadata::jsonb -> 'generated_description') IS NULL""",
+                    ([n for n, _ in pairs],))
+        todo = {r["n"] for r in cur.fetchall()}
+        # Stored names keep their GitHub capitalisation.
+        cur.execute("SELECT lower(full_name) AS n, full_name FROM repositories WHERE lower(full_name) = ANY(%s)",
+                    (list(todo),))
+        proper = {r["n"]: r["full_name"] for r in cur.fetchall()}
+    picked = [(proper.get(n, n), slug) for n, slug in pairs if n in todo]
+    return picked[:limit] if limit else picked
+
+
 def pending_repos(conn, since_days: int, limit: int) -> list[tuple[str, str]]:
     """Recently published projects that still have no generated description.
 
@@ -216,6 +308,7 @@ def pending_repos(conn, since_days: int, limit: int) -> list[tuple[str, str]]:
     """
     cutoff = datetime.now(UTC).timestamp() - since_days * 86400
     candidates: dict[str, tuple[str, int]] = {}
+    GALLERY_PAGES.clear()
     for domain in load_domains():
         path = REPO_ROOT / "src" / "data" / f"{domain['slug']}.json"
         if not path.exists():
@@ -229,6 +322,8 @@ def pending_repos(conn, since_days: int, limit: int) -> list[tuple[str, str]]:
             except ValueError:
                 continue
             key = p["fullName"].lower()
+            if p.get("slug"):
+                GALLERY_PAGES.setdefault(key, []).append((domain["slug"], p["slug"]))
             if ts >= cutoff and (key not in candidates or p.get("stars", 0) > candidates[key][1]):
                 candidates[key] = (domain["slug"], int(p.get("stars") or 0))
     if not candidates:
@@ -399,7 +494,7 @@ GROUNDING SOURCE ({source_label})
 
 TASK
 Write a {target}-word SEO-optimized project README in Markdown, using
-EXACTLY these six H1 headings, in this order, and no others:
+EXACTLY these five H1 headings, in this order, and no others:
 
 {chr(10).join(f'# {s}' for s in SECTIONS)}
 
@@ -421,15 +516,18 @@ RULES
    dependency. If the source does not establish the relationship, describe the
    project on its own terms and do not mention {domain['techName']} as its
    foundation.
-4. "Roadmap and Future Development" must be framed as what's stated or
-   plausible, never asserted as fact unless the source states it. If the
-   source says nothing about plans, keep that section short and honest.
+4. Do not write about the project's future: no roadmap, no planned or
+   upcoming features, no "the team plans to". A README rarely states plans,
+   and anything you add there is invented.
 5. Prose paragraphs under each heading. Short bullet lists are fine in
    "Key Features" and "Use Cases" where they genuinely help scanning.
-6. Total length: {target} words (+/- 15%) across all six sections. Do not pad:
+6. Total length: {target} words (+/- 15%) across all five sections. Do not pad:
    if the source is thin, write shorter sections rather than inventing material.
 7. Output ONLY the Markdown, starting with "# Introduction". No frontmatter,
    no preamble, no code fence around the whole thing.
+7b. Plain, specific wording. Do not use these words: robust, seamless,
+   empower, leverage, harness, vibrant, thriving, cutting-edge, unlock,
+   elevate, game-changer, "whether you're". Say what the project does instead.
 8. Never mention MadeWithWhat, "the gallery", "the directory", or the fact that
    the project is catalogued anywhere. That is our context, not the project's
    story. Write as if the reader arrived at the project itself.
@@ -591,16 +689,28 @@ def drop_unusable_description(conn, full_name: str, low: int, high: int) -> bool
     return True
 
 
+# Marketing filler the prompt bans (rule 7b) but gpt-oss still reaches for.
+# A draft using any gets up to FILLER_RETRIES rewrites naming the words; after
+# that it is accepted, since a description with "robust" beats none.
+# ("harness", "unlock" and "elevate" are left out: test harness, privilege
+# elevation and the like are real terms in this space.)
+FILLER_WORDS = re.compile(
+    r"\b(robust|seamless(?:ly)?|empower\w*|leverag\w*|vibrant|thriving|cutting-edge|game-chang\w*)\b"
+    r"|\bwhether you(?:'|’)re\b", re.IGNORECASE)
+FILLER_RETRIES = int(os.getenv("DISCOVERY_FILLER_RETRIES", "2"))
+
+
 def generate_readme(repo: dict[str, Any], domain: dict[str, Any], client: OpenAI,
                      context_text: str, source_label: str) -> str:
     target = target_words_for(context_text)
     prompt = build_prompt(repo, domain, context_text, source_label, target)
     last_exc: Exception | None = None
-    low = int(target * (1 - WORD_TOLERANCE))
+    low = int(target * (1 - WORD_TOLERANCE_LOW))
     high = int(target * (1 + WORD_TOLERANCE))
     # Retrying the identical prompt just reproduces the same overshoot — a model
     # that wrote 978 words writes ~978 again. Each retry is told what went wrong.
     correction = ""
+    filler_retries = 0
 
     for attempt in range(LLM_MAX_RETRIES):
         try:
@@ -613,6 +723,10 @@ def generate_readme(repo: dict[str, Any], domain: dict[str, Any], client: OpenAI
             problem = validate_markdown(markdown, low, high)
             if problem:
                 raise ValueError(problem)
+            filler = sorted({m.group(0).lower() for m in FILLER_WORDS.finditer(markdown)})
+            if filler and filler_retries < FILLER_RETRIES and attempt < LLM_MAX_RETRIES - 1:
+                filler_retries += 1
+                raise ValueError(f"uses filler words: {', '.join(filler)}")
             return markdown
         except ValueError as exc:
             last_exc = exc
@@ -624,7 +738,7 @@ def generate_readme(repo: dict[str, Any], domain: dict[str, Any], client: OpenAI
                     f"\n\nIMPORTANT — your previous attempt was rejected: it ran to {words} words of prose, "
                     f"which is {verb}. Rewrite it with between {low} and {high} words of prose "
                     f"(headings and list markers do not count), targeting {target}. "
-                    "Keep all six headings; cut detail from the longest sections rather than dropping a section."
+                    "Keep all five headings; cut detail from the longest sections rather than dropping a section."
                 )
             elif "missing headings" in detail:
                 correction = (
@@ -638,12 +752,19 @@ def generate_readme(repo: dict[str, Any], domain: dict[str, Any], client: OpenAI
                     "catalogued anywhere, and every star/fork/download count. Write only about the "
                     "project itself."
                 )
+            elif "filler words" in detail:
+                correction = (
+                    f"\n\nIMPORTANT — your previous attempt was rejected: it {detail}. Rewrite it without "
+                    "those words or any synonym of them (also avoid: robust, seamless, empower, leverage, "
+                    "vibrant, thriving, cutting-edge, game-changer, \"whether you're\"). Replace each with "
+                    "the concrete fact it was standing in for. Keep the same five headings and length."
+                )
             elif "unexpected scripts" in detail:
                 correction = (
                     "\n\nIMPORTANT — your previous attempt was rejected: it drifted into another "
                     "language mid-text. Write the entire response in English."
                 )
-            delay = min(30, 2**attempt)
+            delay = 0  # a rejected draft, not a rate limit: re-prompt at once
             log.info("LLM attempt %d/%d failed (%s); retrying in %ds",
                       attempt + 1, LLM_MAX_RETRIES, exc, delay)
             time.sleep(delay)
@@ -720,7 +841,7 @@ def generate_abstract(repo: dict[str, Any], client: OpenAI,
                     f"\n\nIMPORTANT — your previous attempt was rejected: {detail}. "
                     f"Rewrite it between {ABSTRACT_MIN_CHARS} and {ABSTRACT_MAX_CHARS} characters."
                 )
-            delay = min(30, 2**attempt)
+            delay = 0  # a rejected draft, not a rate limit: re-prompt at once
             log.info("abstract attempt %d/%d failed (%s); retrying in %ds",
                       attempt + 1, LLM_MAX_RETRIES, exc, delay)
             time.sleep(delay)
@@ -806,7 +927,7 @@ def publish_domain(slug: str) -> bool:
         return False
     summary = next((l.strip() for l in reversed(result.stdout.splitlines()) if l.strip()), "")
     log.info("[6/6] publish: src/data/%s.json rewritten (%s)", slug, summary)
-    return True
+    return post_publish()
 
 
 # --- One cycle -----------------------------------------------------------------
@@ -844,6 +965,11 @@ def run_one_cycle(*, github_token: str, client: OpenAI, conn,
 
     if dry_run:
         log.info("[2/6] scrape: [dry-run] would upsert %s into domain=%s", full_name, domain["slug"])
+    elif target_repo:
+        # Already in the catalog: only the description is new. Re-saving the
+        # REST-shaped record here would drop what the crawler stored (release
+        # versions, language byte counts) — it wiped them on ~1,400 projects.
+        log.info("[2/6] scrape: %s already in the catalog — record left as is", full_name)
     else:
         action = db.upsert_repository(conn, domain["slug"], repo)
         log.info("[2/6] scrape: %s %s into domain=%s", action, full_name, domain["slug"])
@@ -860,7 +986,7 @@ def run_one_cycle(*, github_token: str, client: OpenAI, conn,
         log.error("[4/6] describe: giving up on %s — %s", full_name, exc)
         target = target_words_for(context_text)
         if not dry_run and drop_unusable_description(
-                conn, full_name, int(target * (1 - WORD_TOLERANCE)), int(target * (1 + WORD_TOLERANCE))):
+                conn, full_name, int(target * (1 - WORD_TOLERANCE_LOW)), int(target * (1 + WORD_TOLERANCE))):
             log.info("[4/6] describe: removed the unusable stored README; the page "
                       "falls back to the templated description")
             if publish:
@@ -909,11 +1035,20 @@ def main() -> int:
                         help="Skip rewriting src/data/<slug>.json after storing. Never builds or deploys either way.")
     parser.add_argument("--repo", default=None,
                         help="Regenerate one existing repo (owner/name) instead of discovering a new one. Implies --once.")
+    parser.add_argument("--new", action="store_true",
+                        help="Describe every repo the next publish will add (publish.py --list-new) that has no "
+                             "description yet, then exit. Used by `bun run add:projects` between crawl and publish.")
     parser.add_argument("--pending", type=int, default=None, metavar="N",
                         help="Describe up to N recently crawled repos that have no description yet, then exit. "
                              "Used by `bun run add:projects`; never publishes.")
     parser.add_argument("--since-days", type=int, default=14,
                         help="With --pending: only repos discovered in the last N days (default 14).")
+    parser.add_argument("--shard", default=None, metavar="K/N",
+                        help="With --pending: take only every Nth repo of the queue, starting at K (0-based), "
+                             "so N workers can split it. E.g. 0/4, 1/4, 2/4, 3/4.")
+    parser.add_argument("--publish-every", type=int, default=0, metavar="N",
+                        help="With --pending: republish the affected galleries (src/data, no build) after every "
+                             "N descriptions, and print their local page links. 0 = never (default).")
     args = parser.parse_args()
 
     github_token = os.getenv("GITHUB_TOKEN")
@@ -939,25 +1074,52 @@ def main() -> int:
     conn = db.connect()
     log.info("project discovery worker starting (model=%s via %s)", LLM_MODEL, LLM_BASE_URL)
 
-    if args.pending is not None:
+    if args.pending is not None or args.new:
         # Bounded batch: describe what the crawl just added, then stop. Unlike
         # the endless loop, failures count toward the exit code so the caller
         # can tell a broken run from a clean one.
         try:
-            todo = pending_repos(conn, args.since_days, args.pending)
-            log.info("describing %d recently added repo(s) (limit %d, last %d days)",
-                     len(todo), args.pending, args.since_days)
+            todo = new_repos(conn, args.pending) if args.new else pending_repos(conn, args.since_days, args.pending)
+            if args.shard:
+                k, n = (int(x) for x in args.shard.split("/"))
+                todo = todo[k::n]
+                log.info("shard %d/%d", k, n)
+            if args.new:
+                log.info("describing %d repo(s) the next publish will add", len(todo))
+            else:
+                log.info("describing %d recently added repo(s) (limit %d, last %d days)",
+                         len(todo), args.pending, args.since_days)
             failed = 0
+            ready: list[str] = []
+
+            def flush() -> None:
+                if not ready:
+                    return
+                pages = [pg for name in ready for pg in GALLERY_PAGES.get(name.lower(), [])]
+                slugs = {g for g, _ in pages}
+                if slugs and publish_galleries(slugs):
+                    log.info("published %d ready description(s) to %d galleries (%s):",
+                             len(ready), len(slugs), ", ".join(sorted(slugs)))
+                    for g, ps in pages:
+                        log.info("  ready: %s/%s/project/%s/", LOCAL_SITE, g, ps)
+                ready.clear()
+
             for i, (full_name, slug) in enumerate(todo, 1):
+                wait_for_llm(client)
                 log.info("── %d/%d %s (%s)", i, len(todo), full_name, slug)
                 try:
                     run_one_cycle(github_token=github_token, client=client, conn=conn, domains=domains,
                                   forced_domain_slug=slug, dry_run=args.dry_run,
                                   target_repo=full_name, publish=False)
+                    ready.append(full_name)
                 except Exception:
                     failed += 1
                     log.error("failed on %s:\n%s", full_name, traceback.format_exc())
                     conn.rollback()
+                if args.publish_every and not args.dry_run and len(ready) >= args.publish_every:
+                    flush()
+            if args.publish_every and not args.dry_run:
+                flush()
             log.info("done: %d described, %d failed", len(todo) - failed, failed)
             return 1 if failed and failed == len(todo) else 0
         finally:
