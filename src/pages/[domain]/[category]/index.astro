@@ -4,7 +4,7 @@ import { safeJsonForScript } from "../../../lib/json-script";
 import { DOMAINS, getResolvedTheme } from "../../../config/domains";
 import { CATEGORY_META } from "../../../config/categories";
 import { canonicalUrl } from "../../../config/domain-settings";
-import { getCatalog, formatStars } from "../../../lib/catalog";
+import { getCatalog } from "../../../lib/catalog";
 import {
   CATEGORY_PAGE_LIMIT,
   categoryNoun,
@@ -140,15 +140,10 @@ const accentInk = terminal || theme.darkShell ? meta.inkDark : meta.ink;
       <h1 class="disp" style={`font-size:clamp(28px, 4.4vw, 40px); font-weight:800; letter-spacing:-0.03em; margin:0; line-height:1.12;${terminal ? " color:#f1f6f2;" : ""}`}>{heading}</h1>
     </div>
     <p style={`font-size:17px; line-height:1.55; color:${muted}; max-width:720px; margin:14px 0 0;`}>{lead}</p>
-    <ul class="cat-facts" style={`--fact-border:${chipBorder}; --fact-muted:${muted}; --fact-ink:${accentInk};`}>
+    <ul class="cat-facts" style={`--fact-border:${chipBorder}; --fact-ink:${accentInk};`}>
       <li>{count > listed.length
         ? <a href={allHref}><strong>{facts.total}</strong> projects · see all</a>
         : <><strong>{facts.total}</strong> {count === 1 ? "project" : "projects"}</>}</li>
-      {top3.length > 0 && (
-        <li>Most popular:{" "}
-          {top3.map((p, i) => <>{i > 0 && ", "}<a href={`${base}/project/${p.slug}/`}>{projectDisplayName(p)}</a> <span class="fact-muted"><span class="fact-star" aria-hidden="true">★</span> {formatStars(p.stars)}</span></>)}
-        </li>
-      )}
       {facts.langs.length > 0 && <li>Mostly <strong>{facts.langs.join(" & ")}</strong></li>}
       {facts.permissive && <li><strong>{facts.permissive}</strong> permissive license</li>}
       {facts.active && <li><strong>{facts.active}</strong> updated this year</li>}
@@ -202,8 +197,6 @@ const accentInk = terminal || theme.darkShell ? meta.inkDark : meta.ink;
   .cat-facts strong { font-weight: 700; }
   .cat-facts a { color: var(--fact-ink); font-weight: 600; text-decoration: none; }
   .cat-facts a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .cat-facts .fact-muted { color: var(--fact-muted); font-size: 12.5px; }
-  .cat-facts .fact-star { color: #e3a008; }
   .cat-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin: 8px 0 44px; padding: 22px 24px; border: 1px solid var(--more-border); border-radius: 14px; }
   .cat-more-title { margin: 0; font-size: 17px; font-weight: 700; }
   .cat-more-note { margin: 4px 0 0; font-size: 14px; color: var(--more-muted); }
