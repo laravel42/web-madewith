@@ -168,15 +168,16 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
             <div class="project-readme is-terminal" style="--readme-body:#c7d0ca;" set:html={descriptionHtml} />
           </section>
         )}
-        <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:18px 20px;">
-          <HealthBox theme={theme} health={health} name={displayName} stars={project.stars} accent={accentText} dark />
-        </div>
         {health.alternatives.length > 0 && (
           <AlternativesBox theme={theme} alternatives={health.alternatives} category={health.categoryRank ?? undefined} accent={accentText} radius="10px" dark />
         )}
         <BadgeSnippet pageUrl={canonicalPageUrl} accent={accentText} radius="10px" dark />
       </div>
       <div>
+        <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:15px; margin-bottom:16px;">
+          <HealthBox theme={theme} health={health} accent={accentText} dark heading="health & momentum"
+            headingStyle={`font-size:12px; font-weight:400; color:${muted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 14px;`} />
+        </div>
         {project.stack.length > 0 && (
           <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:15px; margin-bottom:16px;">
             <h3 style={`font-size:12px; font-weight:400; color:${muted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 12px;`}>tags</h3>
@@ -277,15 +278,16 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
             <div class="project-readme" style="--readme-body:#3a443f;" set:html={descriptionHtml} />
           </section>
         )}
-        <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:20px 22px;`}>
-          <HealthBox theme={theme} health={health} name={displayName} stars={project.stars} accent={readableOnLight(chipColor)} />
-        </div>
         {health.alternatives.length > 0 && (
           <AlternativesBox theme={theme} alternatives={health.alternatives} category={health.categoryRank ?? undefined} accent={readableOnLight(chipColor)} radius={radius} />
         )}
         <BadgeSnippet pageUrl={canonicalPageUrl} accent={readableOnLight(chipColor)} radius={radius} />
       </div>
       <div>
+        <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:16px; margin-bottom:16px;`}>
+          <HealthBox theme={theme} health={health} accent={readableOnLight(chipColor)}
+            headingStyle={`font-size:13px; font-weight:700; color:${cardMuted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 14px;`} />
+        </div>
         {project.stack.length > 0 && (
           <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:16px; margin-bottom:16px;`}>
             <h3 style={`font-size:13px; font-weight:700; color:${cardMuted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 12px;`}>Tags</h3>

@@ -5,105 +5,162 @@ import type { ProjectHealth } from "../lib/project-health";
 import { projectDisplayName } from "../lib/preview-text";
 
 /**
- * Health & momentum as a short paragraph of plain sentences (crawlable text with
- * internal links) for the left column, under Tags. Only facts the page doesn't
- * already show: activity status, rank in the gallery and in its category,
- * 30-day star growth, the projects ranked next to it, its share of the
- * category's stars, and forks/issues per star against the gallery median
- * (alternatives are a sidebar box). Stars/forks/issues live in the header,
- * last commit, license and versions in the sidebar.
+ * Health & momentum as a sidebar box: a ring chart (rank in the gallery, rank
+ * in its category, activity) with the gallery rank in the middle, a legend that
+ * prints every value the rings show, then the momentum numbers (30-day stars,
+ * share of the category, forks and issues per 100 stars against the gallery
+ * median) and the projects ranked next to it, as crawlable links.
  */
 interface Props {
-  /** The project's star count, for thresholds on the derived remarks. */
-  stars: number;
-  theme: Theme; health: ProjectHealth; name: string;
-  /** Ink for ranks, links and the icon, readable on the card's background. */
+  theme: Theme; health: ProjectHealth;
+  /** Ink for ranks, links and the main ring, readable on the card's background. */
   accent: string;
   /** Terminal card (#101410) instead of a white one. */
   dark?: boolean;
+  /** The box heading's inline style, so it matches the other sidebar boxes. */
+  headingStyle: string;
+  heading?: string;
 }
-const { theme, health, name, accent, stars: starsOf, dark = false } = Astro.props;
+const { theme, health, accent, dark = false, headingStyle, heading = "Health & momentum" } = Astro.props;
 const { activity, rank, categoryRank, growth, neighbors, categoryShare, engagement } = health;
 const base = `/${theme.slug}`;
 const n = (v: number) => v.toLocaleString("en-US");
-// A grey brand accent (Express) would make the highlights dimmer than the body
-// text: fall back to the strong ink so ranks and links still stand out.
+// A grey brand accent (Express) would make the rings and highlights dimmer than
+// the body text: fall back to the strong ink.
 const rgb = (accent.match(/^#?([0-9a-f]{6})$/i)?.[1] ?? "").match(/../g)?.map((x) => parseInt(x, 16)) ?? [];
 const neutral = rgb.length === 3 && Math.max(...rgb) - Math.min(...rgb) < 28;
 const hi = neutral ? (dark ? "#f1f6f2" : "#16201b") : accent;
+const card = dark ? "#101410" : "#ffffff";
 
-const status = activity
-  ? { good: "is actively developed", ok: "is still maintained", warn: "looks inactive (no commits for over a year)" }[activity.tone]
-  : "";
-const growthText = growth
-  ? growth.delta > 0
-    ? `It gained ${formatStars(growth.delta)} stars in the last 30 days (+${growth.percent}%).`
-    : `It lost ${formatStars(-growth.delta)} stars in the last 30 days.`
-  : "";
+// Percentile filled by a ring: #1 of 400 → 100%, #400 of 400 → a sliver.
+const pctOf = (pos: number, of: number) => (of <= 1 ? 100 : Math.max(3, Math.round((1 - (pos - 1) / of) * 100)));
+const TONE = {
+  good: { pct: 100, color: dark ? "#3fb27f" : "#1f8a5b" },
+  ok: { pct: 55, color: dark ? "#e0b341" : "#b7791f" },
+  warn: { pct: 15, color: dark ? "#f0766b" : "#c2412d" },
+} as const;
+
+const rings = [
+  { key: "gallery", r: 58, pct: pctOf(rank.position, rank.of), color: hi },
+  ...(categoryRank ? [{ key: "category", r: 46, pct: pctOf(categoryRank.position, categoryRank.of), color: `color-mix(in srgb, ${hi} 52%, ${card})` }] : []),
+  ...(activity ? [{ key: "activity", r: categoryRank ? 34 : 46, pct: TONE[activity.tone].pct, color: TONE[activity.tone].color }] : []),
+].map((ring) => {
+  const c = 2 * Math.PI * ring.r;
+  return { ...ring, c, dash: `${((ring.pct / 100) * c).toFixed(1)} ${c.toFixed(1)}` };
+});
+const colorOf = (key: string) => rings.find((r) => r.key === key)?.color ?? hi;
+
+const center = `#${n(rank.position)}`;
+const centerSize = center.length <= 3 ? 26 : center.length <= 5 ? 21 : 16;
+const chartLabel =
+  `${theme.techName} rank #${rank.position} of ${rank.of}` +
+  (categoryRank ? `; #${categoryRank.position} of ${categoryRank.of} in ${categoryRank.label}` : "") +
+  (activity ? `; ${activity.label.toLowerCase()}` : "");
 
 // "8.0" → "8", "8.5" stays.
 const dec = (v: number) => String(Math.round(v * 10) / 10);
-// Compare a ratio with the gallery median: ±20% counts as "in line".
-const vs = (v: number, m: number, more: string, fewer: string) =>
-  v > m * 1.2 ? more : v < m * 0.8 ? fewer : "in line with";
-const forksCmp = engagement ? vs(engagement.forksPer100, engagement.forksMedian, "more than", "fewer than") : "";
-const issuesCmp = engagement?.issuesPer100 != null ? vs(engagement.issuesPer100, engagement.issuesMedian, "more than", "fewer than") : "";
-// The fork remark only means something once a project has a real audience.
-const forkNote = engagement && forksCmp === "more than" && starsOf >= 1000 ? " People often fork it to customize or self-host it." : "";
-const leader = categoryRank?.position === 1;
-// Under 1% of a category's stars is noise, not a fact worth a sentence.
+// Under 1% of a category's stars is noise, not a fact worth a row.
 const share = categoryShare != null && categoryShare >= 1 ? categoryShare : null;
 const link = (p: { slug: string }) => `${base}/project/${p.slug}/`;
 ---
-<div class="hm" style={`--hm-title:${dark ? "#f1f6f2" : "#16201b"}; --hm-ink:${dark ? "#c7d0ca" : "#3a443f"}; --hm-muted:${dark ? "#a8b2ab" : "#5c665f"}; --hm-accent:${hi};`}>
-  <svg class="hm-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"></polyline><polyline points="14 7 21 7 21 14"></polyline></svg>
-  <div class="hm-body">
-    <h2 class="hm-title">Health &amp; momentum</h2>
-    <p>
-      {name} {status && <>{status} and </>}ranks <strong>#{n(rank.position)}</strong> of {n(rank.of)} {theme.techName} projects
-      by GitHub stars{rank.topPercent <= 50 && <> <span class="hm-muted">(top {rank.topPercent}%)</span></>}{categoryRank ? <>, and <strong>#{n(categoryRank.position)}</strong> of {n(categoryRank.of)} in <a href={categoryRank.href}>{categoryRank.label}</a>.</> : "."}
-      {growthText && <> {growthText}</>}
-    </p>
-    {(neighbors.above || neighbors.below) && (
-      <p>
-        {neighbors.above && neighbors.below && <>
-          In the {theme.techName} ranking it sits between <a href={link(neighbors.above)}>{projectDisplayName(neighbors.above)}</a> <span class="hm-muted">(<strong>#{n(rank.position - 1)}</strong>, <span class="star" aria-hidden="true">★</span> {formatStars(neighbors.above.stars)})</span>{" "}
-          and <a href={link(neighbors.below)}>{projectDisplayName(neighbors.below)}</a> <span class="hm-muted">(<strong>#{n(rank.position + 1)}</strong>, <span class="star" aria-hidden="true">★</span> {formatStars(neighbors.below.stars)})</span>.
-        </>}
-        {!neighbors.above && neighbors.below && <>
-          It is the most-starred {theme.techName} project in the gallery, ahead of <a href={link(neighbors.below)}>{projectDisplayName(neighbors.below)}</a> <span class="hm-muted">(<span class="star" aria-hidden="true">★</span> {formatStars(neighbors.below.stars)})</span>.
-        </>}
-        {neighbors.above && !neighbors.below && <>
-          It comes right after <a href={link(neighbors.above)}>{projectDisplayName(neighbors.above)}</a> <span class="hm-muted">(<strong>#{n(rank.position - 1)}</strong>)</span> in the {theme.techName} ranking.
-        </>}
-        {share != null && categoryRank && <>
-          {" "}{leader ? <>As the leader of {categoryRank.label}, it</> : "It"} holds <strong>{dec(share)}%</strong> of all the stars in that category.
-        </>}
-      </p>
-    )}
-    {engagement && (
-      <p>
-        For every 100 stars it has <strong>{dec(engagement.forksPer100)}</strong> forks, {forksCmp} the typical {theme.techName} project <span class="hm-muted">({dec(engagement.forksMedian)})</span>
-        {engagement.issuesPer100 != null
-          ? <>, and <strong>{dec(engagement.issuesPer100)}</strong> open issues, {issuesCmp} typical <span class="hm-muted">({dec(engagement.issuesMedian)})</span>.</>
-          : "."}
-        {forkNote}
-      </p>
-    )}
+<div class:list={["hm", { "is-dark": dark }]} style={`--hm-ink:${dark ? "#c7d0ca" : "#3a443f"}; --hm-strong:${dark ? "#f1f6f2" : "#16201b"}; --hm-muted:${dark ? "#8f9a93" : "#5c665f"}; --hm-line:${dark ? "#1f2622" : "#eef0ef"}; --hm-accent:${hi};`}>
+  <h3 style={headingStyle}>{heading}</h3>
+
+  <div class="hm-chart">
+    <svg class="hm-rings" viewBox="0 0 132 132" width="132" height="132" role="img" aria-label={chartLabel}>
+      {rings.map((ring) => (
+        <>
+          <circle cx="66" cy="66" r={ring.r} fill="none" stroke="var(--hm-line)" stroke-width="9" />
+          <circle cx="66" cy="66" r={ring.r} fill="none" stroke={ring.color} stroke-width="9" stroke-linecap="round"
+            stroke-dasharray={ring.dash} transform="rotate(-90 66 66)" class="hm-arc" style={`--hm-c:${ring.c.toFixed(1)};`} />
+        </>
+      ))}
+      <text x="66" y={rings.length > 2 ? 66 : 64} text-anchor="middle" dominant-baseline="central" class="hm-center" font-size={centerSize}>{center}</text>
+      <text x="66" y={rings.length > 2 ? 66 + centerSize / 2 + 8 : 64 + centerSize / 2 + 9} text-anchor="middle" class="hm-center-sub">of {n(rank.of)}</text>
+    </svg>
+
+    <ul class="hm-legend">
+      <li>
+        <span class="hm-dot" style={`background:${colorOf("gallery")};`}></span>
+        <span class="hm-key">{theme.techName} rank</span>
+        <span class="hm-val"><strong>#{n(rank.position)}</strong> of {n(rank.of)}{rank.topPercent <= 50 && <span class="hm-muted"> · top {rank.topPercent}%</span>}</span>
+      </li>
+      {categoryRank && (
+        <li>
+          <span class="hm-dot" style={`background:${colorOf("category")};`}></span>
+          <span class="hm-key">In <a href={categoryRank.href}>{categoryRank.label}</a></span>
+          <span class="hm-val"><strong>#{n(categoryRank.position)}</strong> of {n(categoryRank.of)}</span>
+        </li>
+      )}
+      {activity && (
+        <li>
+          <span class="hm-dot" style={`background:${colorOf("activity")};`}></span>
+          <span class="hm-key">{activity.label}</span>
+          <span class="hm-val hm-muted">{activity.detail}</span>
+        </li>
+      )}
+    </ul>
   </div>
+
+  {(growth || share != null || engagement) && (
+    <dl class="hm-facts">
+      {growth && (
+        <div>
+          <dt>Stars, last 30 days</dt>
+          <dd class:list={{ up: growth.delta > 0, down: growth.delta < 0 }}>
+            {growth.delta > 0 ? `+${formatStars(growth.delta)}` : growth.delta < 0 ? `−${formatStars(-growth.delta)}` : "0"}
+            {growth.delta > 0 && <span class="hm-muted"> (+{growth.percent}%)</span>}
+          </dd>
+        </div>
+      )}
+      {share != null && categoryRank && (
+        <div><dt>Share of {categoryRank.label} stars</dt><dd>{dec(share)}%</dd></div>
+      )}
+      {engagement && (
+        <div><dt>Forks per 100 <span class="star" aria-label="stars">★</span></dt><dd>{dec(engagement.forksPer100)} <span class="hm-muted">· typical {dec(engagement.forksMedian)}</span></dd></div>
+      )}
+      {engagement?.issuesPer100 != null && (
+        <div><dt>Open issues per 100 <span class="star" aria-label="stars">★</span></dt><dd>{dec(engagement.issuesPer100)} <span class="hm-muted">· typical {dec(engagement.issuesMedian)}</span></dd></div>
+      )}
+    </dl>
+  )}
+
+  {(neighbors.above || neighbors.below) && (
+    <p class="hm-near">
+      {neighbors.above && neighbors.below && <>Ranked between <a href={link(neighbors.above)}>{projectDisplayName(neighbors.above)}</a> <span class="hm-muted">(<span class="star" aria-hidden="true">★</span> {formatStars(neighbors.above.stars)})</span> and <a href={link(neighbors.below)}>{projectDisplayName(neighbors.below)}</a> <span class="hm-muted">(<span class="star" aria-hidden="true">★</span> {formatStars(neighbors.below.stars)})</span>.</>}
+      {!neighbors.above && neighbors.below && <>The most-starred {theme.techName} project, ahead of <a href={link(neighbors.below)}>{projectDisplayName(neighbors.below)}</a> <span class="hm-muted">(<span class="star" aria-hidden="true">★</span> {formatStars(neighbors.below.stars)})</span>.</>}
+      {neighbors.above && !neighbors.below && <>Ranked right after <a href={link(neighbors.above)}>{projectDisplayName(neighbors.above)}</a>.</>}
+    </p>
+  )}
 </div>
 
 <style>
-  .hm { display: flex; gap: 16px; align-items: flex-start; color: var(--hm-ink); }
-  .hm-icon { flex: 0 0 auto; margin-top: 2px; color: var(--hm-accent); }
-  .hm-body { min-width: 0; flex: 1; }
-  .hm-title { margin: 0 0 6px; font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--hm-title); }
-  .hm p { margin: 0; font-size: 16px; line-height: 1.7; }
-  .hm p + p { margin-top: 10px; }
-  .hm strong { color: var(--hm-accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hm { color: var(--hm-ink); font-size: 13.5px; line-height: 1.45; }
+  .hm.is-dark { font-size: 12.5px; }
+  .hm-chart { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .hm-rings { flex: 0 0 auto; display: block; }
+  .hm-arc { animation: hm-draw .9s cubic-bezier(.3,.7,.2,1) both; }
+  @keyframes hm-draw { from { stroke-dashoffset: var(--hm-c); } }
+  @media (prefers-reduced-motion: reduce) { .hm-arc { animation: none; } }
+  .hm-center { fill: var(--hm-strong); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .hm-center-sub { fill: var(--hm-muted); font-size: 10.5px; font-weight: 600; }
+  .hm-legend { list-style: none; margin: 0; padding: 0; flex: 1 1 140px; min-width: 0; display: grid; gap: 10px; }
+  .hm-legend li { display: grid; grid-template-columns: 10px minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
+  .hm-dot { width: 10px; height: 10px; border-radius: 50%; align-self: center; grid-row: 1; }
+  .hm-key { color: var(--hm-strong); font-weight: 600; overflow-wrap: anywhere; }
+  .hm-val { grid-column: 2; font-variant-numeric: tabular-nums; }
+  .hm strong { color: var(--hm-accent); font-weight: 700; }
   .hm-muted { color: var(--hm-muted); }
   .hm .star { color: #e3a008; }
   .hm a { color: var(--hm-accent); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
   .hm a:hover { text-decoration-color: currentColor; }
-  @media (max-width: 520px) { .hm-icon { display: none; } }
+  .hm-facts { margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid var(--hm-line); display: grid; gap: 8px; }
+  .hm-facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .hm-facts dt { margin: 0; }
+  .hm-facts dd { margin: 0; color: var(--hm-strong); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .hm-facts dd .hm-muted { font-weight: 500; }
+  .hm-facts dd.up { color: #1f8a5b; }
+  .hm.is-dark .hm-facts dd.up { color: #3fb27f; }
+  .hm-facts dd.down { color: #c2412d; }
+  .hm-near { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--hm-line); }
 </style>
