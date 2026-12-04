@@ -432,6 +432,8 @@ def main() -> int:
                         help="CloudFront distribution to invalidate (env: AWS_CLOUDFRONT_DISTRIBUTION_ID).")
     parser.add_argument("--no-purge", action="store_true",
                         help="Upload without invalidating any CDN.")
+    parser.add_argument("--no-notify", action="store_true",
+                        help="Don't tell search engines (IndexNow, Google sitemap) what changed.")
     parser.add_argument("--purge-everything", action="store_true",
                         help="Purge the whole zone instead of just the changed URLs.")
     parser.add_argument(
@@ -554,6 +556,13 @@ def main() -> int:
         f"\ndone: {human(len(plan.uploads))} uploaded, "
         f"{human(plan.unchanged)} unchanged, {human(len(plan.deletions))} deleted"
     )
+
+    if args.site_url and not args.no_notify:
+        # Best effort: IndexNow gets the changed pages, Google the sitemap.
+        from notify_search import notify
+        print("\nsearch engines:")
+        for line in notify(args.site_url, [public_url(k, prefix, args.site_url) for k in changed_keys]):
+            print(f"  {line}")
     return 0
 
 
