@@ -29,11 +29,6 @@ const cats = categoryCards(data)
     })),
   }))
   .sort((a, b) => (a.label === "Other" ? 1 : 0) - (b.label === "Other" ? 1 : 0) || b.count - a.count);
-// A gallery this small has little to say per category; the home lists every
-// project already. Keep the page for visitors, out of the index (and out of
-// the sitemap: SMALL_GALLERY_HUB in astro.config.mjs).
-const SMALL_GALLERY_HUB = 60;
-const thinHub = data.projects.length < SMALL_GALLERY_HUB;
 const title = fitTitle([
   `Browse ${theme.techName} projects by category — Made with ${theme.techName}`,
   `${theme.techName} projects by category — Made with ${theme.techName}`,
@@ -58,6 +53,6 @@ const facts = {
   top: top ? { name: projectDisplayName(top), href: `/${theme.slug}/project/${top.slug}/`, stars: formatStars(top.stars) } : null,
 };
 ---
-<CatalogLayout theme={theme} active="categories" title={title} description={description} noindex={thinHub}>
+<CatalogLayout theme={theme} active="categories" title={title} description={description}>
   <CategoryBrowse theme={theme} cats={cats} lead={lead} facts={facts} />
 </CatalogLayout>
