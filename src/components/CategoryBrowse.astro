@@ -37,6 +37,8 @@ const list = terminal
   ? { bg: "#101410", ink: "#e8efe9", muted: "#a8b2ab", rule: "#1f2622", track: "#1a201c", hover: "#141a16" }
   : { bg: "#ffffff", ink: "#16201b", muted: "#5c665f", rule: "#eef0ef", track: "#eef1ef", hover: "#f8faf9" };
 const radius = `${Math.min(theme.radius, 16)}px`;
+// GitHub mark (same as on project cards), before each top project.
+const gitHubPath = "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z";
 ---
 <div class="cb shell-pad-x"
   style={`--cb-shell-ink:${shell.ink}; --cb-shell-muted:${shell.muted}; --cb-bg:${list.bg}; --cb-ink:${list.ink}; --cb-muted:${list.muted}; --cb-rule:${list.rule}; --cb-track:${list.track}; --cb-hover:${list.hover}; --cb-radius:${radius};`}>
@@ -73,7 +75,7 @@ const radius = `${Math.min(theme.radius, 16)}px`;
                 <span class="cb-leaders-label">Top</span>
                 <ol>
                   {c.leaders.map((p) => (
-                    <li><a href={p.href} title={p.name}>{p.name}</a><span class="cb-stars"><span class="cb-star" aria-hidden="true">★</span> {p.stars}</span></li>
+                    <li><svg class="cb-gh" viewBox="0 0 16 16" aria-hidden="true"><path d={gitHubPath} /></svg><a href={p.href} title={p.name}>{p.name}</a><span class="cb-stars"><span class="cb-star" aria-hidden="true">★</span> {p.stars}</span></li>
                   ))}
                 </ol>
               </>
@@ -136,9 +138,10 @@ const radius = `${Math.min(theme.radius, 16)}px`;
   .cb-leaders { display: flex; flex-direction: column; gap: 4px; min-width: 0; max-width: 300px; }
   .cb-leaders-label { flex: none; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--cb-muted); }
   .cb-leaders ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  .cb-leaders li { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; line-height: 1.35; min-width: 0; }
+  .cb-leaders li { display: flex; align-items: baseline; gap: 7px; font-size: 13.5px; line-height: 1.35; min-width: 0; }
   .cb-leaders li a { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cb-stars { flex: none; margin-left: auto; }
+  .cb-gh { width: 14px; height: 14px; flex: none; fill: currentColor; opacity: .7; align-self: center; }
   /* Same yellow as the stars on project cards and pages. */
   .cb-star { color: #e3a008; }
   .cb-leaders a { color: var(--cb-ink); font-weight: 600; text-decoration: none; }
