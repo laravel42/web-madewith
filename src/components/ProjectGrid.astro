@@ -44,12 +44,21 @@ const countInitial = countLabel
 // grey flips with the shell: #5c665f clears AA on #fbfcfb, #9aa69e on #000 and
 // on the terminal #0c0f0e (the value the terminal variant already used).
 const muted = theme.darkShell ? "#9aa69e" : "#5c665f";
+// List header (sort on the left, count on the right), same as category pages.
+const headInk = theme.variant === "terminal" ? "#f1f6f2" : theme.darkShell ? "#ededed" : "#16201b";
+const headBorder = theme.variant === "terminal" ? "#1f2622" : theme.darkShell ? "#262626" : "#e3e8e5";
 const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16px" : "18px";
 ---
 
 {theme.editorial ? (
   <div class="shell-pad-x mw-project-grid mw-full-bleed" style={`max-width:1200px; margin:0 auto; padding:${gridPadTop} 32px 80px; background:${theme.bg};`}>
-    <div data-role="count" data-format="minimal" hidden={hideCount} style={`font-size:13px; color:${muted}; margin:18px 0;`}>{countInitial}</div>
+    <div class="list-head" hidden={hideCount} style={`--lh-muted:${muted}; --lh-ink:${headInk}; --lh-border:${headBorder};`}>
+      <span class="list-head-sort">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h13"/><path d="M3 12h9"/><path d="M3 18h5"/><path d="M18 8v12"/><path d="m15 17 3 3 3-3"/></svg>
+        <span data-role="list-sort">Ranked by GitHub stars</span>
+      </span>
+      <span class="list-head-count" data-role="count" data-format="minimal">{countInitial}</span>
+    </div>
     <div data-role={gridRole} data-total={n} data-more={moreUrl} style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;">
       {projects.map((p, i) => <ProjectCard theme={theme} project={p} rank={rankOf(i)} priority={i < 3 && rankOffset === 0} showCategory={showCategory} />)}
       <div data-role="empty" hidden style={`grid-column:1 / -1; padding:60px 20px; text-align:center; color:${muted}; font-size:15px; border-right:1px solid #e8e8e8; border-bottom:1px solid #e8e8e8;`}>No projects match your search.</div>
@@ -73,7 +82,13 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
   </div>
 ) : (
   <div class="shell-pad-x mw-project-grid mw-full-bleed" style={`max-width:1200px; margin:0 auto; padding:${gridPadTop} 32px 80px; background:${theme.bg};`}>
-    <div data-role="count" data-format={countFormat} hidden={hideCount} style={`font-size:${theme.variant === "terminal" ? "12px" : "13px"}; color:${muted}; margin-bottom:${theme.variant === "terminal" ? "16px" : "18px"};`}>{countInitial}</div>
+    <div class="list-head" hidden={hideCount} style={`--lh-muted:${muted}; --lh-ink:${headInk}; --lh-border:${headBorder};`}>
+      <span class="list-head-sort">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h13"/><path d="M3 12h9"/><path d="M3 18h5"/><path d="M18 8v12"/><path d="m15 17 3 3 3-3"/></svg>
+        <span data-role="list-sort">Ranked by GitHub stars</span>
+      </span>
+      <span class="list-head-count" data-role="count" data-format={countFormat}>{countInitial}</span>
+    </div>
     <div data-role={gridRole} data-total={n} data-more={moreUrl} style={`display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:${theme.variant === "terminal" ? "18px" : "24px"};`}>
       {projects.map((p, i) => <ProjectCard theme={theme} project={p} rank={rankOf(i)} priority={i < 3 && rankOffset === 0} showCategory={showCategory} />)}
       <div data-role="empty" hidden style={`grid-column:1 / -1; padding:60px 20px; text-align:center; color:${muted}; font-size:15px;`}>No projects match your search.</div>
@@ -115,6 +130,8 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
     const sortLabel = document.querySelector<HTMLElement>('[data-sort-label]');
     const tags = Array.from(document.querySelectorAll<HTMLElement>('[data-role="tag"]'));
     const count = document.querySelector<HTMLElement>('[data-role="count"]');
+    const listSort = document.querySelector<HTMLElement>('[data-role="list-sort"]');
+    const SORT_TEXT = { stars: "Ranked by GitHub stars", updated: "Sorted by last update", name: "Sorted A–Z" } as const;
     const pager = document.querySelector<HTMLElement>('[data-role="pager"]');
     const PER_PAGE = 24;
 
@@ -284,6 +301,20 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
           chip.className = "active-tag";
           chip.textContent = active.value;
           count.append(chip);
+          // One click back to the whole gallery.
+          const clear = document.createElement("button");
+          clear.type = "button";
+          clear.className = "list-head-clear";
+          clear.textContent = "× Clear";
+          clear.setAttribute("aria-label", `Clear the ${active.value} filter`);
+          clear.addEventListener("click", () => {
+            active = { type: "all", value: "All" };
+            syncPills();
+            syncURL();
+            page = 1;
+            applyAll();
+          });
+          count.append(clear);
         }
       }
 
@@ -298,6 +329,7 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
       const i = SORT_CYCLE.indexOf(sort);
       sort = SORT_CYCLE[(i + 1) % SORT_CYCLE.length];
       if (sortLabel) sortLabel.textContent = sortLabelText(sort);
+      if (listSort) listSort.textContent = SORT_TEXT[sort];
       page = 1;
       applyAll();
     });
