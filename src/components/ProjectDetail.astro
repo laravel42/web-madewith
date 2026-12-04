@@ -30,17 +30,6 @@ const descriptionHtml = project.descriptionMd ? renderArticle(project.descriptio
 const health = projectHealth(project, getCatalog(theme.slug), theme.slug);
 // A real SPDX id gets a link to the gallery filtered by it; "—" or empty does not.
 const hasLicense = !!project.license && !/^(—|-|NOASSERTION)$/.test(project.license.trim());
-// License badge colours by family: green permissive, amber copyleft/other, red none.
-const LICENSE_TONES = {
-  light: { good: ["#166534", "#e8f6ec", "#bfe5cb"], ok: ["#92400e", "#fdf3e2", "#f4d9a8"], warn: ["#991b1b", "#fdecec", "#f5c2c2"] },
-  dark: { good: ["#4ade80", "rgba(74,222,128,.1)", "rgba(74,222,128,.35)"], ok: ["#fbbf24", "rgba(251,191,36,.1)", "rgba(251,191,36,.35)"], warn: ["#f87171", "rgba(248,113,113,.1)", "rgba(248,113,113,.35)"] },
-} as const;
-const licenseBadge = (dark: boolean) => {
-  const [ink, bg, line] = LICENSE_TONES[dark ? "dark" : "light"][health.license.tone];
-  return { ink, style: `display:inline-flex; align-items:center; font-size:13px; font-weight:700; color:${ink}; background:${bg}; border:1px solid ${line}; padding:3px 10px; border-radius:999px; text-decoration:none;` };
-};
-const badgeT = licenseBadge(true);
-const badgeL = licenseBadge(false);
 // The badge always links to the canonical copy of this page.
 const canonicalPageUrl = new URL(canonicalProjectPath(project, theme.slug), Astro.site!).href;
 const relatedCards = related.map((p) => ({ project: p, name: projectDisplayName(p) }));
@@ -100,7 +89,15 @@ const langBase = editorial ? "#6366f1" : isTerminal ? accentText : theme.accent;
 const palette = isTerminal
   ? [langBase, "#7d9484", "#4f6357"]
   : [langBase, "#f59e0b", "#10b981", "#ec4899", "#06b6d4"];
-const langs = (project.langs || []).map((l, i) => ({ ...l, color: palette[i] ?? (isTerminal ? "#6b7a70" : "#94a3b8") }));
+// Some scrapes store fractional percentages (76.14068…): show whole numbers,
+// keeping one decimal only for slivers under 1%.
+const langs = (project.langs || []).map((l, i) => ({
+  ...l,
+  pct: Number(l.pct) >= 1 ? Math.round(Number(l.pct)) : Math.round(Number(l.pct) * 10) / 10,
+  color: palette[i] ?? (isTerminal ? "#6b7a70" : "#94a3b8"),
+}))
+  // A language that rounds to 0% is noise in the list (next.js had 16 of them).
+  .filter((l) => l.pct > 0);
 // "Built with" chip — a light pill on every shell, so its ink is derived for a
 // light surface and measured against the exact tint behind it. Indigo stands in
 // on the dark shell, where the accent is white and would leave no tint to read.
@@ -110,6 +107,8 @@ const chipInk = readableOn(tint(chipColor, 58, "#1a221d"), chipBg);
 const demo = project.demo;
 
 // Latest 5 releases/tags (may be empty if the repo has none).
+// "Featured on MadeWithWhat" README badge: hidden for now, flip to bring it back.
+const SHOW_BADGE = false;
 const versions = (project.versions || []).slice(0, 5);
 const homeLabel = editorial ? "Back to gallery" : "Back to projects";
 // The category pill keeps its 13% tint on white on every shell, so its ink is
@@ -158,64 +157,60 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
           updated <span style="color:#e8efe9;">{updatedAgo}</span>
         </div>
       )}
+      {hasLicense && (
+        <a href={`${base}/?license=${encodeURIComponent(project.license)}`} class="license-shield"
+          title={health.license.summary} aria-label={`License: ${health.license.name}`}><span>license</span><span>{health.license.name}</span></a>
+      )}
     </div>
 
-    <div class="mw-split" style="display:grid; grid-template-columns:minmax(0,2.25fr) minmax(0,1fr); gap:40px; margin-top:30px; padding-top:30px; border-top:1px solid #1f2622;">
-      <div>
-        {descriptionHtml && (
+    <div class:list={["mw-split", { "no-main": !descriptionHtml }]} style="display:grid; grid-template-columns:minmax(0,2.25fr) minmax(0,1fr); gap:40px; margin-top:30px; padding-top:30px; border-top:1px solid #1f2622;">
+      {descriptionHtml && <div>
           <section class="about-box" style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:20px 22px; margin-bottom:20px;">
             <h2 class="disp" style="font-size:19px; font-weight:700; color:#f1f6f2; margin:0 0 12px;"># about this project</h2>
             <div class="project-readme is-terminal" style="--readme-body:#c7d0ca;" set:html={descriptionHtml} />
           </section>
-        )}
-        {health.alternatives.length > 0 && (
-          <AlternativesBox theme={theme} alternatives={health.alternatives} category={health.categoryRank ?? undefined} accent={accentText} radius="10px" dark />
-        )}
-        <BadgeSnippet pageUrl={canonicalPageUrl} accent={accentText} radius="10px" dark />
-      </div>
-      <div>
+          {SHOW_BADGE && <BadgeSnippet pageUrl={canonicalPageUrl} accent={accentText} radius="10px" dark />}
+      </div>}
+      <div class="mw-side">
         <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:15px; margin-bottom:16px;">
-          <HealthBox theme={theme} health={health} accent={accentText} dark heading="health & momentum"
+          <HealthBox theme={theme} health={health} accent={accentText} dark heading="score"
             headingStyle={`font-size:12px; font-weight:400; color:${muted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 14px;`} />
         </div>
-        {project.stack.length > 0 && (
-          <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:15px; margin-bottom:16px;">
-            <h3 style={`font-size:12px; font-weight:400; color:${muted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 12px;`}>tags</h3>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              {project.stack.map((s) => <a href={`${base}/?tag=${encodeURIComponent(s)}`} class="tag-link" style={`font-size:11px; font-weight:600; color:${tagInk}; background:${tagBg}; border:1px solid color-mix(in srgb, ${accentText} 42%, #0c0f0e); padding:4px 10px; border-radius:999px;`}>{s}</a>)}
-            </div>
-          </div>
+        {health.alternatives.length > 0 && (
+          <AlternativesBox theme={theme} alternatives={health.alternatives} accent={accentText} radius="10px" dark
+            heading="alternatives" headingStyle={`font-size:12px; font-weight:400; color:${muted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 12px;`} />
         )}
-        {versions.length > 0 && (
-          <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:13px 15px; margin-bottom:16px;">
-            <h3 style={`font-size:12px; font-weight:400; color:${muted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 10px;`}>latest versions</h3>
-            {versions.map((v) => (
-              <a href={v.url} target="_blank" rel="noopener" class="version-link" style="font-size:12.5px; color:#c7d0ca;"><span style={`color:${accentText};`}>{v.name}</span><span style={`color:${muted};`}>↗</span></a>
+        <div class="side-stack">
+          {project.stack.length > 0 && (
+            <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:15px; margin-bottom:16px;">
+              <h3 style={`font-size:12px; font-weight:400; color:${muted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 12px;`}>tags</h3>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                {project.stack.map((s) => <a href={`${base}/?tag=${encodeURIComponent(s)}`} class="tag-link" style={`font-size:11px; font-weight:600; color:${tagInk}; background:${tagBg}; border:1px solid color-mix(in srgb, ${accentText} 42%, #0c0f0e); padding:4px 10px; border-radius:999px;`}>{s}</a>)}
+              </div>
+            </div>
+          )}
+          <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:15px;">
+            <h3 style={`font-size:12px; font-weight:400; color:${muted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 16px;`}>languages</h3>
+            <div style="display:flex; height:8px; border-radius:6px; overflow:hidden; margin-bottom:16px; background:#0e120f;">
+              {langs.map((l) => <span style={`width:${l.pct}%; background:${l.color}; height:100%;`}></span>)}
+            </div>
+            {langs.map((l) => (
+              <div style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px; margin-bottom:9px;">
+                <span style="display:flex; align-items:center; gap:8px; color:#c7d0ca;"><span style={`width:9px; height:9px; border-radius:2px; background:${l.color}; display:inline-block;`}></span><a href={`${base}/?lang=${encodeURIComponent(l.name)}`} class="filter-link" style="color:inherit;">{l.name}</a></span>
+                <span style={`color:${muted};`}>{l.pct}%</span>
+              </div>
             ))}
           </div>
-        )}
-        <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:15px;">
-          <h3 style={`font-size:12px; font-weight:400; color:${muted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 16px;`}>languages</h3>
-          <div style="display:flex; height:8px; border-radius:6px; overflow:hidden; margin-bottom:16px; background:#0e120f;">
-            {langs.map((l) => <span style={`width:${l.pct}%; background:${l.color}; height:100%;`}></span>)}
-          </div>
-          {langs.map((l) => (
-            <div style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px; margin-bottom:9px;">
-              <span style="display:flex; align-items:center; gap:8px; color:#c7d0ca;"><span style={`width:9px; height:9px; border-radius:2px; background:${l.color}; display:inline-block;`}></span><a href={`${base}/?lang=${encodeURIComponent(l.name)}`} class="filter-link" style="color:inherit;">{l.name}</a></span>
-              <span style={`color:${muted};`}>{l.pct}%</span>
+          {versions.length > 0 && (
+            <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:13px 15px; margin-bottom:16px;">
+              <h3 style={`font-size:12px; font-weight:400; color:${muted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 10px;`}>latest versions</h3>
+              {versions.map((v) => (
+                <a href={v.url} target="_blank" rel="noopener" class="version-link" style="font-size:12.5px; color:#c7d0ca;"><span style={`color:${accentText};`}>{v.name}</span><span style={`color:${muted};`}>↗</span></a>
+              ))}
             </div>
-          ))}
+          )}
         </div>
-        <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:15px; margin-top:16px;">
-          <h3 style={`font-size:12px; font-weight:400; color:${muted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 10px;`}>license</h3>
-          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            {hasLicense
-              ? <a href={`${base}/?license=${encodeURIComponent(project.license)}`} style={badgeT.style}>{health.license.name}</a>
-              : <span style={badgeT.style}>{health.license.name}</span>}
-            <span style={`font-size:12px; font-weight:600; color:${badgeT.ink};`}>{health.license.kind}</span>
-          </div>
-          <p style="font-size:12.5px; color:#c7d0ca; line-height:1.5; margin:10px 0 0;">{health.license.summary}</p>
-        </div>
+        {SHOW_BADGE && !descriptionHtml && <BadgeSnippet pageUrl={canonicalPageUrl} accent={accentText} radius="10px" dark />}
       </div>
     </div>
 
@@ -268,64 +263,60 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
           Updated <span style={`font-weight:700; color:${pageStrong};`}>{updatedAgo}</span>
         </div>
       )}
+      {hasLicense && (
+        <a href={`${base}/?license=${encodeURIComponent(project.license)}`} class="license-shield"
+          title={health.license.summary} aria-label={`License: ${health.license.name}`}><span>license</span><span>{health.license.name}</span></a>
+      )}
     </div>
 
-    <div class="mw-split" style="display:grid; grid-template-columns:minmax(0,2.25fr) minmax(0,1fr); gap:40px; margin-top:30px; padding-top:30px; border-top:1px solid #eef0ef;">
-      <div>
-        {descriptionHtml && (
+    <div class:list={["mw-split", { "no-main": !descriptionHtml }]} style="display:grid; grid-template-columns:minmax(0,2.25fr) minmax(0,1fr); gap:40px; margin-top:30px; padding-top:30px; border-top:1px solid #eef0ef;">
+      {descriptionHtml && <div>
           <section class="about-box" style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:20px 22px; margin-bottom:20px;`}>
             <h2 class="disp" style="font-size:19px; font-weight:700; margin:0 0 12px;">About this project</h2>
             <div class="project-readme" style="--readme-body:#3a443f;" set:html={descriptionHtml} />
           </section>
-        )}
-        {health.alternatives.length > 0 && (
-          <AlternativesBox theme={theme} alternatives={health.alternatives} category={health.categoryRank ?? undefined} accent={readableOnLight(chipColor)} radius={radius} />
-        )}
-        <BadgeSnippet pageUrl={canonicalPageUrl} accent={readableOnLight(chipColor)} radius={radius} />
-      </div>
-      <div>
+          {SHOW_BADGE && <BadgeSnippet pageUrl={canonicalPageUrl} accent={readableOnLight(chipColor)} radius={radius} />}
+      </div>}
+      <div class="mw-side">
         <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:16px; margin-bottom:16px;`}>
           <HealthBox theme={theme} health={health} accent={readableOnLight(chipColor)}
             headingStyle={`font-size:13px; font-weight:700; color:${cardMuted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 14px;`} />
         </div>
-        {project.stack.length > 0 && (
-          <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:16px; margin-bottom:16px;`}>
-            <h3 style={`font-size:13px; font-weight:700; color:${cardMuted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 12px;`}>Tags</h3>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              {project.stack.map((s) => <a href={`${base}/?tag=${encodeURIComponent(s)}`} class="tag-link" style={`font-size:12px; font-weight:600; color:${chipInk}; background:${chipBg}; border:1px solid color-mix(in srgb, ${chipColor} 30%, #fff); padding:4px 10px; border-radius:999px;`}>{s}</a>)}
-            </div>
-          </div>
+        {health.alternatives.length > 0 && (
+          <AlternativesBox theme={theme} alternatives={health.alternatives} accent={readableOnLight(chipColor)} radius={radius}
+            headingStyle={`font-size:13px; font-weight:700; color:${cardMuted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 12px;`} />
         )}
-        {versions.length > 0 && (
-          <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:13px 16px; margin-bottom:16px;`}>
-            <h3 style={`font-size:13px; font-weight:700; color:${cardMuted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 10px;`}>Latest versions</h3>
-            {versions.map((v) => (
-              <a href={v.url} target="_blank" rel="noopener" class="version-link" style="font-size:13.5px; color:#3a443f;"><span style="font-weight:600;">{v.name}</span><span style={`color:${cardMuted};`}>↗</span></a>
+        <div class="side-stack">
+          {project.stack.length > 0 && (
+            <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:16px; margin-bottom:16px;`}>
+              <h3 style={`font-size:13px; font-weight:700; color:${cardMuted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 12px;`}>Tags</h3>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                {project.stack.map((s) => <a href={`${base}/?tag=${encodeURIComponent(s)}`} class="tag-link" style={`font-size:12px; font-weight:600; color:${chipInk}; background:${chipBg}; border:1px solid color-mix(in srgb, ${chipColor} 30%, #fff); padding:4px 10px; border-radius:999px;`}>{s}</a>)}
+              </div>
+            </div>
+          )}
+          <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:16px;`}>
+            <h3 style={`font-size:13px; font-weight:700; color:${cardMuted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 16px;`}>Languages</h3>
+            <div style="display:flex; height:8px; border-radius:6px; overflow:hidden; margin-bottom:16px;">
+              {langs.map((l) => <span style={`width:${l.pct}%; background:${l.color}; height:100%;`}></span>)}
+            </div>
+            {langs.map((l) => (
+              <div style="display:flex; align-items:center; justify-content:space-between; font-size:13.5px; margin-bottom:9px;">
+                <span style="display:flex; align-items:center; gap:8px; color:#3a443f;"><span style={`width:9px; height:9px; border-radius:3px; background:${l.color}; display:inline-block;`}></span><a href={`${base}/?lang=${encodeURIComponent(l.name)}`} class="filter-link" style="color:inherit;">{l.name}</a></span>
+                <span style={`color:${cardMuted};`}>{l.pct}%</span>
+              </div>
             ))}
           </div>
-        )}
-        <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:16px;`}>
-          <h3 style={`font-size:13px; font-weight:700; color:${cardMuted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 16px;`}>Languages</h3>
-          <div style="display:flex; height:8px; border-radius:6px; overflow:hidden; margin-bottom:16px;">
-            {langs.map((l) => <span style={`width:${l.pct}%; background:${l.color}; height:100%;`}></span>)}
-          </div>
-          {langs.map((l) => (
-            <div style="display:flex; align-items:center; justify-content:space-between; font-size:13.5px; margin-bottom:9px;">
-              <span style="display:flex; align-items:center; gap:8px; color:#3a443f;"><span style={`width:9px; height:9px; border-radius:3px; background:${l.color}; display:inline-block;`}></span><a href={`${base}/?lang=${encodeURIComponent(l.name)}`} class="filter-link" style="color:inherit;">{l.name}</a></span>
-              <span style={`color:${cardMuted};`}>{l.pct}%</span>
+          {versions.length > 0 && (
+            <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:13px 16px; margin-bottom:16px;`}>
+              <h3 style={`font-size:13px; font-weight:700; color:${cardMuted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 10px;`}>Latest versions</h3>
+              {versions.map((v) => (
+                <a href={v.url} target="_blank" rel="noopener" class="version-link" style="font-size:13.5px; color:#3a443f;"><span style="font-weight:600;">{v.name}</span><span style={`color:${cardMuted};`}>↗</span></a>
+              ))}
             </div>
-          ))}
+          )}
         </div>
-        <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:16px; margin-top:16px;`}>
-          <h3 style={`font-size:13px; font-weight:700; color:${cardMuted}; text-transform:uppercase; letter-spacing:.04em; margin:0 0 10px;`}>License</h3>
-          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            {hasLicense
-              ? <a href={`${base}/?license=${encodeURIComponent(project.license)}`} style={badgeL.style}>{health.license.name}</a>
-              : <span style={badgeL.style}>{health.license.name}</span>}
-            <span style={`font-size:13px; font-weight:600; color:${badgeL.ink};`}>{health.license.kind}</span>
-          </div>
-          <p style="font-size:13.5px; color:#3a443f; line-height:1.5; margin:10px 0 0;">{health.license.summary}</p>
-        </div>
+        {SHOW_BADGE && !descriptionHtml && <BadgeSnippet pageUrl={canonicalPageUrl} accent={readableOnLight(chipColor)} radius={radius} />}
       </div>
     </div>
 
@@ -353,6 +344,28 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
 </script>
 
 <style>
+  /* The usual README license badge (shields.io "flat" style), drawn in CSS. */
+  .license-shield {
+    display: inline-flex; height: 20px; border-radius: 3px; overflow: hidden;
+    font: 11px/20px Verdana, "DejaVu Sans", Geneva, sans-serif; text-decoration: none;
+    text-shadow: 0 1px 0 rgba(1, 1, 1, .3); color: #fff;
+    background-image: linear-gradient(rgba(187, 187, 187, .1), rgba(0, 0, 0, .1));
+  }
+  .license-shield span { padding: 0 6px; white-space: nowrap; }
+  .license-shield span:first-child { background: #555; }
+  .license-shield span:last-child { background: #007ec6; }
+  .license-shield:hover span:last-child { background: #006aa8; }
+  .license-shield:focus-visible { outline: 2px solid #007ec6; outline-offset: 2px; }
+  /* No About text (most projects): the sidebar boxes spread across the full
+     width in columns instead of leaving an empty main column. */
+  .no-main { grid-template-columns: minmax(0, 1fr) !important; }
+  .no-main > .mw-side { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+  .no-main > .mw-side > :global(*) { margin: 0 !important; }
+  /* Tags, then Languages, then Latest versions: one stack, so they share a
+     column in the grid above and stay together in the two-column layout. */
+  .side-stack { display: flex; flex-direction: column; gap: 16px; margin-bottom: 16px; }
+  .side-stack > * { margin: 0 !important; }
+
   /* The discovery worker's README is Markdown with six H1 sections. Inside the
      About block those are subsections, not page titles, so they're sized down
      to sit under the block heading rather than compete with it. */

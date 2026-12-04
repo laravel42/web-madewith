@@ -241,8 +241,10 @@ export function projectHealth(project: Project, data: CatalogData, themeSlug: st
       catPosition > 0 && inCategory.length > 1 && project.category !== "Other"
         ? { position: catPosition, of: inCategory.length, label: project.category, href: categoryHref(themeSlug, project.category) }
         : null,
+    // null only while no star count 30+ days old exists (history started
+    // 2026-12-03); zero growth is a real value, not missing data.
     growth:
-      typeof delta === "number" && delta !== 0 && project.stars - delta > 0
+      typeof delta === "number" && project.stars - delta > 0
         ? { delta, percent: Math.round((delta / (project.stars - delta)) * 1000) / 10 }
         : null,
     releases: versions.length ? { count: versions.length, latest: versions[0] } : null,

@@ -23,49 +23,47 @@ const vars = dark
   ? { ink: "#f1f6f2", body: "#c7d0ca", muted: "#a8b2ab", bg: "#101410", border: "#1f2622", field: "#0c0f0e", onHi: "#0c0f0e" }
   : { ink: "#16201b", body: "#3a443f", muted: "#5c665f", bg: "#ffffff", border: "#eef0ef", field: "#f7f8f7", onHi: "#ffffff" };
 ---
-<section class="bs" aria-labelledby="bs-title"
+<section class:list={["bs", { "is-dark": dark }]} aria-label="README badge for maintainers"
   style={`--bs-ink:${vars.ink}; --bs-body:${vars.body}; --bs-muted:${vars.muted}; --bs-bg:${vars.bg}; --bs-border:${vars.border}; --bs-field:${vars.field}; --bs-hi:${hi}; --bs-on-hi:${vars.onHi}; --bs-radius:${radius};`}>
-  <svg class="bs-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.5 13.2 17 22l-5-3-5 3 1.5-8.8"></path></svg>
-  <div class="bs-body">
-    <h2 id="bs-title" class="bs-title">Maintainer? Add a badge to your README</h2>
-    <p class="bs-text">Show that your project is featured on MadeWithWhat. The badge links back to this page.</p>
-    <img class="bs-preview" src="/badge.svg" alt="Featured on MadeWithWhat" width="178" height="20" loading="lazy" />
-    <div class="bs-row">
-      <input data-badge-md readonly value={markdown} aria-label="Badge Markdown" class="bs-field" />
-      <button type="button" data-badge-copy class="bs-copy">Copy</button>
-    </div>
+  <img class="bs-preview" src="/badge.svg" alt="Featured on MadeWithWhat" width="178" height="20" loading="lazy" />
+  <div class="bs-row">
+    <input data-badge-md readonly value={markdown} aria-label="Badge Markdown" class="bs-field" />
+    <button type="button" data-badge-copy class="bs-copy">Copy</button>
   </div>
 </section>
 
 <style>
+  /* No card: the badge and its Markdown sit straight on the page, side by
+     side where there is room (the About box) and stacked in a narrow column. */
   .bs {
-    display: flex; gap: 16px; align-items: flex-start;
-    margin-top: 20px; padding: 20px 22px;
-    background: var(--bs-bg); border: 1px solid var(--bs-border); border-radius: var(--bs-radius);
-    color: var(--bs-body);
+    margin-top: 16px; color: var(--bs-body); font-size: 13.5px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px;
   }
-  .bs-icon { flex: 0 0 auto; margin-top: 2px; color: var(--bs-hi); }
-  .bs-body { flex: 1; min-width: 0; }
-  .bs-title { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--bs-ink); }
-  .bs-text { margin: 6px 0 14px; font-size: 16px; line-height: 1.6; }
-  .bs-preview { display: block; margin-bottom: 12px; }
-  .bs-row { display: flex; gap: 8px; }
+  .bs.is-dark { font-size: 12.5px; }
+  /* The badge itself fills the box width (it is an SVG, so it stays sharp). */
+  /* Badge and Markdown control share one height (--bs-h) so the pair lines up. */
+  .bs { --bs-h: 30px; }
+  .bs-preview { display: block; flex: 0 0 auto; height: var(--bs-h); width: auto; max-width: 100%; }
+  /* One control: the Markdown field with Copy attached as its suffix. */
+  .bs-row {
+    display: flex; align-items: stretch; flex: 1 1 249px; min-width: 0; max-width: 100%;
+    box-sizing: border-box; height: var(--bs-h);
+    background: var(--bs-field); border: 1px solid color-mix(in srgb, var(--bs-ink) 16%, transparent);
+    border-radius: 8px; overflow: hidden;
+  }
+  .bs-row:focus-within { border-color: var(--bs-hi); box-shadow: 0 0 0 2px color-mix(in srgb, var(--bs-hi) 25%, transparent); }
   .bs-field {
-    flex: 1; min-width: 0; padding: 10px 12px;
+    flex: 1; min-width: 0; padding: 0 9px;
     font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--bs-ink);
-    background: var(--bs-field); border: 1px solid var(--bs-border); border-radius: 8px;
+    background: transparent; border: 0; outline: none;
   }
   .bs-copy {
-    flex: 0 0 auto; min-height: 40px; padding: 0 18px;
-    font-size: 14px; font-weight: 700; color: var(--bs-on-hi);
-    background: var(--bs-hi); border: 0; border-radius: 8px; cursor: pointer;
+    flex: 0 0 auto; padding: 0 13px;
+    font-size: 13px; font-weight: 700; color: var(--bs-on-hi);
+    background: var(--bs-hi); border: 0; border-radius: 0; cursor: pointer;
   }
   .bs-copy:hover { filter: brightness(1.1); }
-  .bs-copy:focus-visible, .bs-field:focus-visible { outline: 2px solid var(--bs-hi); outline-offset: 2px; }
-  @media (max-width: 520px) {
-    .bs-icon { display: none; }
-    .bs-row { flex-direction: column; }
-  }
+  .bs-copy:focus-visible { outline: 2px solid var(--bs-on-hi); outline-offset: -4px; }
 </style>
 
 <script>
