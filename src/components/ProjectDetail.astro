@@ -162,6 +162,12 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
 
     <div class="mw-split" style="display:grid; grid-template-columns:minmax(0,2.25fr) minmax(0,1fr); gap:40px; margin-top:30px; padding-top:30px; border-top:1px solid #1f2622;">
       <div>
+        {descriptionHtml && (
+          <section class="about-box" style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:20px 22px; margin-bottom:20px;">
+            <h2 class="disp" style="font-size:19px; font-weight:700; color:#f1f6f2; margin:0 0 12px;"># about this project</h2>
+            <div class="project-readme is-terminal" style="--readme-body:#c7d0ca;" set:html={descriptionHtml} />
+          </section>
+        )}
         <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:18px 20px;">
           <HealthBox theme={theme} health={health} name={displayName} stars={project.stars} accent={accentText} dark />
         </div>
@@ -212,12 +218,6 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
       </div>
     </div>
 
-    {descriptionHtml && (
-      <section style="margin-top:44px;">
-        <h2 class="disp" style="font-size:21px; font-weight:600; color:#f1f6f2; margin:0 0 14px;"># about</h2>
-        <div class="project-readme is-terminal" set:html={descriptionHtml} />
-      </section>
-    )}
 
     <h2 class="disp" style="font-size:21px; font-weight:600; color:#f1f6f2; margin:44px 0 18px;">more {theme.techName} repos</h2>
     <div class="mw-grid3" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px;">
@@ -271,6 +271,12 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
 
     <div class="mw-split" style="display:grid; grid-template-columns:minmax(0,2.25fr) minmax(0,1fr); gap:40px; margin-top:30px; padding-top:30px; border-top:1px solid #eef0ef;">
       <div>
+        {descriptionHtml && (
+          <section class="about-box" style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:20px 22px; margin-bottom:20px;`}>
+            <h2 class="disp" style="font-size:19px; font-weight:700; margin:0 0 12px;">About this project</h2>
+            <div class="project-readme" style="--readme-body:#3a443f;" set:html={descriptionHtml} />
+          </section>
+        )}
         <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:20px 22px;`}>
           <HealthBox theme={theme} health={health} name={displayName} stars={project.stars} accent={readableOnLight(chipColor)} />
         </div>
@@ -321,12 +327,6 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
       </div>
     </div>
 
-    {descriptionHtml && (
-      <section style="margin-top:44px;">
-        <h2 class="disp" style="font-size:22px; font-weight:700; margin:0 0 14px;">About this project</h2>
-        <div class="project-readme" style={`--readme-body:${pageMuted};`} set:html={descriptionHtml} />
-      </section>
-    )}
 
     <h2 class="disp" style="font-size:22px; font-weight:700; margin:44px 0 18px;">More {theme.techName} projects</h2>
     <div class="mw-grid3" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px;">
