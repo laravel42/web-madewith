@@ -28,9 +28,9 @@ const site = Astro.site ?? new URL("https://madewithwhat.net");
 const canonical = new URL(`/author/${author.login}/`, site).href;
 const total = author.entries.length;
 const galleryNames = author.galleries.map((g) => g.techName);
-const seoTitle = `${author.display} — ${total} open-source projects on MadeWithWhat`;
+const seoTitle = `${author.display} — ${total} open-source project${total === 1 ? "" : "s"} on MadeWithWhat`;
 const seoDescription =
-  `Every catalogued open-source project by ${author.display}: ${total} repositories across ` +
+  `Every catalogued open-source project by ${author.display}: ${total} ${total === 1 ? "repository" : "repositories"} across ` +
   `${galleryNames.slice(0, 4).join(", ")}${galleryNames.length > 4 ? ` and ${galleryNames.length - 4} more` : ""}, ` +
   `with ${formatStars(author.stars)} stars in total.`;
 
