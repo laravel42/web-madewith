@@ -24,7 +24,7 @@ tags:
   - "Repository Spotlight"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/fastify-repository-deep-dive-performance-architecture"
+canonical: "https://madewithwhat.net/blog/fastify-repository-deep-dive-performance-architecture/"
 image: "/assets/2026/07/21/repository-spotlight-fastify-5-cover.jpg"
 openGraph:
   title: "Fastify Repository Deep Dive: Performance Architecture"

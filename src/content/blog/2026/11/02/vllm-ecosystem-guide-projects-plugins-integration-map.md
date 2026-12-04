@@ -24,7 +24,7 @@ tags:
   - "Ecosystem Guide"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/vllm-ecosystem-guide-projects-plugins-integration-map"
+canonical: "https://madewithwhat.net/blog/vllm-ecosystem-guide-projects-plugins-integration-map/"
 image: "/assets/2026/07/21/ecosystem-guide-vllm-8-cover.jpg"
 openGraph:
   title: "vLLM Ecosystem Guide: Projects, Plugins & Integration Map"

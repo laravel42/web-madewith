@@ -1,7 +1,7 @@
 ---
-title: "SolidJS + Spring Boot: A Modern Full‑Stack Architecture"
-description: "Learn how to pair SolidJS on the front end with Spring Boot back‑end services in a cohesive stack. Covers architecture, data flow, deployment, observability, security and a."
-excerpt: "A step‑by‑step guide that shows how to integrate SolidJS with Spring Boot, from request flow to observability and security boundaries."
+title: "SolidJS + Spring Boot: A Modern Full-Stack Architecture"
+description: "Learn how to pair SolidJS on the front end with Spring Boot back-end services in a cohesive stack. Covers architecture, data flow, deployment, observability, security."
+excerpt: "A step-by-step guide that shows how to integrate SolidJS with Spring Boot, from request flow to observability and security boundaries."
 slug: "solidjs-spring-boot-stack-guide"
 date: "2026-12-03"
 updated: "2026-12-03"
@@ -24,14 +24,14 @@ tags:
   - "Spring Boot"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/solidjs-spring-boot-stack-guide"
+canonical: "https://madewithwhat.net/blog/solidjs-spring-boot-stack-guide/"
 image: "/assets/2026/09/14/stack-guide-solidjs-springboot-2-cover.jpg"
 openGraph:
-  title: "SolidJS + Spring Boot: A Modern Full‑Stack Architecture"
-  description: "Learn how to pair SolidJS on the front end with Spring Boot back‑end services in a cohesive stack. Covers architecture, data flow, deployment, observability, security and a."
+  title: "SolidJS + Spring Boot: A Modern Full-Stack Architecture"
+  description: "Learn how to pair SolidJS on the front end with Spring Boot back-end services in a cohesive stack. Covers architecture, data flow, deployment, observability, security and a."
   image: "/assets/2026/09/14/stack-guide-solidjs-springboot-2-cover.jpg"
   type: article
-jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"SolidJS + Spring Boot: A Modern Full‑Stack Architecture\",\"description\":\"Learn how to pair SolidJS on the front end with Spring Boot back‑end services in a cohesive stack. Covers architecture, data flow, deployment, observability, security and a.\",\"datePublished\":\"2026-12-03\",\"dateModified\":\"2026-12-03\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/solidjs-spring-boot-stack-guide\",\"image\":\"https://madewithwhat.net/assets/2026/09/14/stack-guide-solidjs-springboot-2-cover.jpg\",\"keywords\":[\"SolidJS\",\"Frontend\",\"Stack Guide\",\"Spring Boot\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"SolidJS\"},{\"@type\":\"Thing\",\"name\":\"Spring Boot\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntityOfPage\":\"https://madewithwhat.net/blog/solidjs-spring-boot-stack-guide\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What version of Spring Boot is recommended for new projects?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Spring Boot v4.2.0, the latest LTS release at the time of writing (2026‑11‑19). It includes updated dependencies and improved actuator endpoints.\"}},{\"@type\":\"Question\",\"name\":\"Can I use SolidJS with GraphQL instead of REST?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. Replace `fetch` calls with a GraphQL client such as `urql-solid` or `@solid-query/graphql`. The backend would expose a `/graphql` endpoint via Spring Boot’s GraphQL starter.\"}},{\"@type\":\"Question\",\"name\":\"How do I keep the front‑end and back‑end in sync regarding API contracts?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Maintain an OpenAPI spec in the repo. Generate TypeScript types on each CI run, commit them to the front‑end package, and fail the build if types change without corresponding server updates.\"}},{\"@type\":\"Question\",\"name\":\"What observability stack is suggested for production?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Prometheus + Grafana for metrics, Loki for logs, OpenTelemetry for tracing, and Sentry for JavaScript error monitoring. These integrate seamlessly with Spring Boot Actuator and SolidJS via existing SDKs.\"}},{\"@type\":\"Question\",\"name\":\"Are there any known compatibility issues between SolidJS 2.x and Spring Boot 4.x?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No cross‑technology incompatibilities exist; the two layers communicate only over HTTP/JSON, so standard versioning applies to each side independently.\"}}]}]"
+jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"SolidJS + Spring Boot: A Modern Full-Stack Architecture\",\"description\":\"Learn how to pair SolidJS on the front end with Spring Boot back-end services in a cohesive stack. Covers architecture, data flow, deployment, observability, security and a.\",\"datePublished\":\"2026-12-03\",\"dateModified\":\"2026-12-03\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/solidjs-spring-boot-stack-guide\",\"image\":\"https://madewithwhat.net/assets/2026/09/14/stack-guide-solidjs-springboot-2-cover.jpg\",\"keywords\":[\"SolidJS\",\"Frontend\",\"Stack Guide\",\"Spring Boot\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"SolidJS\"},{\"@type\":\"Thing\",\"name\":\"Spring Boot\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntityOfPage\":\"https://madewithwhat.net/blog/solidjs-spring-boot-stack-guide\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What version of Spring Boot is recommended for new projects?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Spring Boot v4.2.0, the latest LTS release at the time of writing (2026-11-19). It includes updated dependencies and improved actuator endpoints.\"}},{\"@type\":\"Question\",\"name\":\"Can I use SolidJS with GraphQL instead of REST?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. Replace `fetch` calls with a GraphQL client such as `urql-solid` or `@solid-query/graphql`. The backend would expose a `/graphql` endpoint via Spring Boot’s GraphQL starter.\"}},{\"@type\":\"Question\",\"name\":\"How do I keep the front-end and back-end in sync regarding API contracts?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Maintain an OpenAPI spec in the repo. Generate TypeScript types on each CI run, commit them to the front-end package, and fail the build if types change without corresponding server updates.\"}},{\"@type\":\"Question\",\"name\":\"What observability stack is suggested for production?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Prometheus + Grafana for metrics, Loki for logs, OpenTelemetry for tracing, and Sentry for JavaScript error monitoring. These integrate seamlessly with Spring Boot Actuator and SolidJS via existing SDKs.\"}},{\"@type\":\"Question\",\"name\":\"Are there any known compatibility issues between SolidJS 2.x and Spring Boot 4.x?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No cross-technology incompatibilities exist; the two layers communicate only over HTTP/JSON, so standard versioning applies to each side independently.\"}}]}]"
 ---
 ![solidjs springboot stack cover](/assets/2026/09/14/stack-guide-solidjs-springboot-2-cover.jpg)
 
@@ -53,7 +53,7 @@ jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headl
 - [Sources](#sources)
 
 ## Executive answer
-SolidJS offers a fine‑grained, compile‑time reactive UI that compiles JSX directly to real DOM operations. Spring Boot, on the other hand, is a mature Java framework that bootstraps embedded servers, auto‑configures data access and provides an opinionated but extensible runtime for microservices.
+SolidJS offers a fine-grained, compile-time reactive UI that compiles JSX directly to real DOM operations. Spring Boot, on the other hand, is a mature Java framework that bootstraps embedded servers, auto-configures data access and provides an opinionated but extensible runtime for microservices.
 
 When combined, SolidJS can serve highly interactive SPAs while Spring Boot exposes REST/GraphQL endpoints, handles persistence, security and observability. The resulting stack is lightweight on the client, strongly typed on the server, and fully deployable to cloud or container platforms.
 
@@ -63,10 +63,10 @@ The stack is split into two logical layers:
 
 | Layer | Responsibility | Key Components |
 |-------|-----------------|----------------|
-| Front‑end | UI rendering, state management, routing | SolidJS, Solid Router, Solid Query |
-| Back‑end | Business logic, persistence, security | Spring Boot, Spring Data JPA/Hibernate, Spring Security |
+| Front-end | UI rendering, state management, routing | SolidJS, Solid Router, Solid Query |
+| Back-end | Business logic, persistence, security | Spring Boot, Spring Data JPA/Hibernate, Spring Security |
 
-The communication channel is HTTP/HTTPS (REST or GraphQL). SolidJS consumes APIs exposed by Spring Boot via fetch or a type‑safe client such as `@solid-query`.
+The communication channel is HTTP/HTTPS (REST or GraphQL). SolidJS consumes APIs exposed by Spring Boot via fetch or a type-safe client such as `@solid-query`.
 
 > [!NOTE]
 > The architecture assumes stateless services. Session state can be stored in JWTs issued by Spring Security and decoded on the client.
@@ -83,7 +83,7 @@ User (browser) → SolidJS SPA → fetch('/api/…')
    Response → SolidJS state update
 ```
 
-SolidJS components declare signals that are updated when the server responds. Because signals are fine‑grained, only the DOM nodes that depend on a changed signal re‑render.
+SolidJS components declare signals that are updated when the server responds. Because signals are fine-grained, only the DOM nodes that depend on a changed signal re-render.
 
 ### 1.2 Integration Boundaries
 
@@ -93,7 +93,7 @@ SolidJS components declare signals that are updated when the server responds. Be
 | Server ↔ DB | JPA/Hibernate | Spring Data, JDBC |
 | Server ↔ Auth | JWT/OIDC | Spring Security |
 
-The boundaries are defined by well‑documented OpenAPI specs or GraphQL SDLs. SolidJS can generate TypeScript types from these contracts to keep the front‑end type‑safe.
+The boundaries are defined by well-documented OpenAPI specs or GraphQL SDLs. SolidJS can generate TypeScript types from these contracts to keep the front-end type-safe.
 
 ## 2️⃣ Deployment Topology
 
@@ -126,18 +126,18 @@ A typical deployment uses two containers:
 | Metrics | Micrometer / Prometheus | Spring Boot actuator endpoints (`/actuator/prometheus`) |
 | Logs | Logback + Loki | Configure `logback-spring.xml` to emit JSON logs |
 | Tracing | OpenTelemetry | Add `spring-cloud-starter-otel-trace` and propagate trace IDs in HTTP headers |
-| Front‑end | Sentry / Rollbar | Use `@sentry/react` (or its Solid equivalent) to capture JS errors |
+| Front-end | Sentry / Rollbar | Use `@sentry/react` (or its Solid equivalent) to capture JS errors |
 
 > [!WARNING]
 > Ensure that the Spring Boot actuator endpoints are secured. Expose only `/actuator/health` and `/actuator/prometheus` to trusted networks.
 
 ## 4️⃣ Security Boundaries
 
-1. **CORS** – Configure `CorsConfigurationSource` in Spring to allow requests from the front‑end origin.
+1. **CORS** – Configure `CorsConfigurationSource` in Spring to allow requests from the front-end origin.
 2. **Authentication** – Use JWT issued by Spring Security (`spring-boot-starter-oauth2-resource-server`). Store tokens in HttpOnly cookies or localStorage (with CSP).
-3. **Authorization** – Apply method‑level security annotations (`@PreAuthorize`) on service methods. SolidJS reads the token from headers and passes it with each fetch.
+3. **Authorization** – Apply method-level security annotations (`@PreAuthorize`) on service methods. SolidJS reads the token from headers and passes it with each fetch.
 4. **CSRF** – If using session cookies, enable CSRF protection; otherwise rely on JWT statelessness.
-5. **Rate Limiting** – Spring Cloud Gateway or Zuul can enforce per‑IP limits before reaching services.
+5. **Rate Limiting** – Spring Cloud Gateway or Zuul can enforce per-IP limits before reaching services.
 
 > [!NOTE]
 > The SolidJS app should never store the secret key used to sign JWTs. It only needs to read and forward the token.
@@ -146,12 +146,12 @@ A typical deployment uses two containers:
 
 | Phase | Goal | Milestones |
 |-------|------|------------|
-| 1 – Bootstrap | Set up mono‑repo or two repos, CI/CD pipelines | - Create Vite + Solid template
+| 1 – Bootstrap | Set up mono-repo or two repos, CI/CD pipelines | - Create Vite + Solid template
 - Scaffold Spring Boot starter project with Actuator
 - GitHub Actions for build & test
 | 2 – API Contract | Define OpenAPI spec and generate client types | - Write OpenAPI YAML
 - Generate TS types with `openapi-generator`
-- Integrate `@solid-query` into the front‑end
+- Integrate `@solid-query` into the front-end
 | 3 – Data Layer | Connect Spring Boot to a database, expose CRUD endpoints | - Add Spring Data JPA repository
 - Implement REST controllers
 - Seed data in H2 for dev
@@ -160,13 +160,13 @@ A typical deployment uses two containers:
 - Update Solid app to send token on fetch
 | 5 – Observability | Enable metrics & tracing | - Add Micrometer registry
 - Expose Prometheus endpoint
-- Instrument front‑end with Sentry
+- Instrument front-end with Sentry
 | 6 – Production Readiness | Containerize, deploy, monitor | - Build Docker images
 - Deploy to Kubernetes or Cloud Run
 - Set up Grafana dashboards
 
 > [!TIP]
-> Roll out the back‑end first; keep the front‑end in a feature flag until API is stable.
+> Roll out the back-end first; keep the front-end in a feature flag until API is stable.
 
 ## 6️⃣ Sample Code Snippets
 
@@ -218,19 +218,19 @@ flowchart TD
 - [ ] Vite + SolidJS build pipeline set up.
 - [ ] Spring Boot starter with Actuator and security.
 - [ ] OpenAPI spec in repo, TS types generated.
-- [ ] JWT flow tested end‑to‑end.
+- [ ] JWT flow tested end-to-end.
 - [ ] Metrics endpoints exposed & scraped by Prometheus.
 - [ ] Deployment manifests ready for Kubernetes.
 
 ## 9️⃣ Evidence, Assumptions, and Limitations
 | Source | Observation |
 |--------|-------------|
-| SolidJS repo | Published 37084 stars; latest release `@solidjs/signals@2.0.4` (2026‑11‑25)【1】 |
-| Spring Boot repo | 81971 stars; latest release v4.2.0 (2026‑11‑19)【2】 |
+| SolidJS repo | Published 37084 stars; latest release `@solidjs/signals@2.0.4` (2026-11-25)【1】 |
+| Spring Boot repo | 81971 stars; latest release v4.2.0 (2026-11-19)【2】 |
 
 ## Assumptions:
-- The back‑end uses JWT for stateless auth.
-- CORS is configured to allow the front‑end origin.
+- The back-end uses JWT for stateless auth.
+- CORS is configured to allow the front-end origin.
 - Both projects are containerized using Docker.
 
 Limitations:
@@ -247,19 +247,19 @@ Limitations:
 
 ## FAQ
 ### What version of Spring Boot is recommended for new projects?
-Spring Boot v4.2.0, the latest LTS release at the time of writing (2026‑11‑19). It includes updated dependencies and improved actuator endpoints.
+Spring Boot v4.2.0, the latest LTS release at the time of writing (2026-11-19). It includes updated dependencies and improved actuator endpoints.
 
 ### Can I use SolidJS with GraphQL instead of REST?
 Yes. Replace `fetch` calls with a GraphQL client such as `urql-solid` or `@solid-query/graphql`. The backend would expose a `/graphql` endpoint via Spring Boot’s GraphQL starter.
 
-### How do I keep the front‑end and back‑end in sync regarding API contracts?
-Maintain an OpenAPI spec in the repo. Generate TypeScript types on each CI run, commit them to the front‑end package, and fail the build if types change without corresponding server updates.
+### How do I keep the front-end and back-end in sync regarding API contracts?
+Maintain an OpenAPI spec in the repo. Generate TypeScript types on each CI run, commit them to the front-end package, and fail the build if types change without corresponding server updates.
 
 ### What observability stack is suggested for production?
 Prometheus + Grafana for metrics, Loki for logs, OpenTelemetry for tracing, and Sentry for JavaScript error monitoring. These integrate seamlessly with Spring Boot Actuator and SolidJS via existing SDKs.
 
 ### Are there any known compatibility issues between SolidJS 2.x and Spring Boot 4.x?
-No cross‑technology incompatibilities exist; the two layers communicate only over HTTP/JSON, so standard versioning applies to each side independently.
+No cross-technology incompatibilities exist; the two layers communicate only over HTTP/JSON, so standard versioning applies to each side independently.
 
 ## Sources
 

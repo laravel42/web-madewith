@@ -23,7 +23,7 @@ tags:
   - "Architecture Analysis"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/anythingllm-architecture-analysis"
+canonical: "https://madewithwhat.net/blog/anythingllm-architecture-analysis/"
 image: "/assets/2026/07/25/architecture-analysis-anythingllm-46-cover.jpg"
 openGraph:
   title: "AnythingLLM architecture: modules, extension points, and ops"
@@ -34,7 +34,28 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 ---
 ![AnythingLLM cover]( /assets/2026/07/25/architecture-analysis-anythingllm-46-cover.jpg )
 
-Executive summary
+## Table of contents
+
+- [Executive summary](#executive-summary)
+- [Quick repo facts](#quick-repo-facts)
+- [High-level architecture](#high-level-architecture)
+- [Repository modules and responsibilities](#repository-modules-and-responsibilities)
+- [Runtime flows, extension points, and tool integrations](#runtime-flows-extension-points-and-tool-integrations)
+- [Data, storage, and vector databases](#data-storage-and-vector-databases)
+- [Operational implications and deployment patterns](#operational-implications-and-deployment-patterns)
+- [Scaling boundaries and performance considerations](#scaling-boundaries-and-performance-considerations)
+- [INFERRED scaling boundaries (explicitly labeled):](#inferred-scaling-boundaries-explicitly-labeled)
+- [What cannot be concluded from public metadata](#what-cannot-be-concluded-from-public-metadata)
+- [Decision checklist (actionable)](#decision-checklist-actionable)
+- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
+- [Evidence used](#evidence-used)
+- [Assumptions and inferences (explicitly labeled)](#assumptions-and-inferences-explicitly-labeled)
+- [Limitations](#limitations)
+- [Data image (operational / architecture snapshot)](#data-image-operational-architecture-snapshot)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
 
 AnythingLLM is a large, multi-component monorepo that packages a React frontend, a Node.js server, a document collector, and optional submodules for embedding and browser integration. The repository and the project's release notes indicate an architectural goal: make an extensible, local-first AI assistant that can connect to many LLM providers, manage document ingestion, run agent workflows, and persist embeddings to multiple vector databases ([AnythingLLM canonical repository](https://github.com/Mintplex-Labs/anything-llm)).
 
@@ -43,21 +64,6 @@ Operationally, the project targets both single-host desktop deployments and clou
 Generated/checked data
 
 - Repository snapshot and metadata cited from the canonical GitHub repository and v1.15.0 release. Data retrieval / generation date: 2026-07-13 (from supplied metadata). See Sources at the end for links.
-
-Table of contents
-
-- [Quick repo facts](#quick-repo-facts)
-- [High-level architecture](#high-level-architecture)
-- [Repository modules and responsibilities](#repository-modules-and-responsibilities)
-- [Runtime flows, extension points, and tool integrations](#runtime-flows-extension-points-and-tool-integrations)
-- [Data, storage, and vector databases](#data-storage-and-vector-databases)
-- [Operational implications and deployment patterns](#operational-implications-and-deployment-patterns)
-- [Scaling boundaries and performance considerations](#scaling-boundaries-and-performance-considerations)
-- [What cannot be concluded from public metadata](#what-cannot-be-concluded-from-public-metadata)
-- [Decision checklist (actionable)](#decision-checklist-actionable)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Sources](#sources)
-- [FAQ](#faq)
 
 ---
 
@@ -69,20 +75,6 @@ Table of contents
 
 > [!WARNING]
 > GitHub stars, fork counts, and open-issue totals are weak proxies for security or operational readiness.
-
-## Table of contents
-
-- [Quick repo facts](#quick-repo-facts)
-- [High-level architecture](#high-level-architecture)
-- [Repository modules and responsibilities](#repository-modules-and-responsibilities)
-- [Runtime flows, extension points, and tool integrations](#runtime-flows-extension-points-and-tool-integrations)
-- [Data, storage, and vector databases](#data-storage-and-vector-databases)
-- [Operational implications and deployment patterns](#operational-implications-and-deployment-patterns)
-- [Scaling boundaries and performance considerations](#scaling-boundaries-and-performance-considerations)
-- [What cannot be concluded from public metadata](#what-cannot-be-concluded-from-public-metadata)
-- [Decision checklist (actionable)](#decision-checklist-actionable)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Data image (operational / architecture snapshot)](#data-image-operational-architecture-snapshot)
 
 ## Quick repo facts
 
@@ -217,7 +209,7 @@ What the repo shows that affects scaling:
 - Server centralizes model calls and vector DB coordination: this will be the primary scaling surface for concurrency, latency, and cost management.
 - The README's Dynamic Model Routing and Intelligent Tool Selection features indicate the system is designed to route traffic across different model types to control cost and capability, which is a technique to scale both performance and expense.
 
-INFERRED scaling boundaries (explicitly labeled):
+## INFERRED scaling boundaries (explicitly labeled):
 
 - INFERRED: The server is the primary horizontal-scaling candidate; run multiple server replicas behind a load balancer and share state via a centralized DB or Redis (inference based on typical Node.js API server patterns and the monorepo structure).
 - INFERRED: Vector DB choice becomes a vertical/horizontal scaling tradeoff—some vector DBs scale better for high-concurrency retrieval (e.g., managed Pinecone / Milvus), while self-hosted options (PGVector, LanceDB) may require sharding or larger nodes.
@@ -255,18 +247,18 @@ Open issues count in meta is not a defect count or indicator of code quality by 
 
 ## Evidence, assumptions, and limitations
 
-Evidence used
+## Evidence used
 
 - Release notes for v1.15.0 and the repository README are the primary sources of functional descriptions and the high-level architecture ([release notes](https://github.com/Mintplex-Labs/anything-llm/releases/tag/v1.15.0), [canonical repo](https://github.com/Mintplex-Labs/anything-llm)).
 - Repository metadata (language, license, stars, issues, release date) was taken from supplied editorial data.
 
-Assumptions and inferences (explicitly labeled)
+## Assumptions and inferences (explicitly labeled)
 
 - INFERRED: The server contains adapter abstractions for LLMs and vector DBs because the README lists many providers. The presence of many supported providers strongly implies a pluggable adapter pattern, but exact class/file structure requires code review.
 - INFERRED: Collector is separated to allow independent scaling and to isolate heavy IO/CPU work. This follows common architecture for RAG systems and is consistent with the module split in README.
 - INFERRED: Multi-user features are Docker/cloud-only because the README calls out multi-user as Docker-specific. This suggests desktop builds are intentionally single-user-centric.
 
-Limitations
+## Limitations
 
 - This analysis does not replace a code-level audit. To validate operational or security claims, perform an internal code review of the server and collector, audit dependency versions, and run dynamic tests.
 - Performance and scaling guidance are inference-driven and must be validated by load tests in your target environment.
@@ -307,31 +299,3 @@ Limitations
    A: Not in the public README or release notes supplied. You should perform your own benchmarks against your chosen model providers and DBs for accurate capacity planning.
 
 ---
-
-Article metadata and SEO fields
-
-- Search intent: informational
-- Canonical URL: https://madewithwhat.net/anythingllm-architecture-analysis
-
-Open Graph (for reference):
-
-- og:title: AnythingLLM architecture: modules, extension points, and ops
-- og:description: An evidence-grounded architecture analysis of Mintplex-Labs/anything-llm covering modules, extension points, and operational impacts.
-- og:url: https://madewithwhat.net/anythingllm-architecture-analysis
-- og:site_name: MadeWithWhat
-
-Article schema (JSON-LD)
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "AnythingLLM architecture: modules, extension points, and ops",
-  "author": {"@type": "Organization", "name": "MadeWithWhat"},
-  "publisher": {"@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net"},
-  "datePublished": "2026-11-13",
-  "dateModified": "2026-07-13",
-  "mainEntityOfPage": "https://madewithwhat.net/anythingllm-architecture-analysis",
-  "description": "An evidence-grounded architecture analysis of Mintplex-Labs/anything-llm: modules, extension points, deployment patterns, and what cannot be concluded from public metadata."
-}
-```

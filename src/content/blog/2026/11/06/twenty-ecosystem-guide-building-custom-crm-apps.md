@@ -24,7 +24,7 @@ tags:
   - "Ecosystem Guide"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/twenty-ecosystem-guide-building-custom-crm-apps"
+canonical: "https://madewithwhat.net/blog/twenty-ecosystem-guide-building-custom-crm-apps/"
 image: "/assets/2026/07/22/ecosystem-guide-twenty-2-cover.jpg"
 openGraph:
   title: "Twenty Ecosystem Guide: Building Custom CRM Apps"

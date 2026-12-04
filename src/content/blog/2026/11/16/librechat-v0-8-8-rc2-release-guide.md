@@ -24,7 +24,7 @@ tags:
   - "Release News"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/librechat-v0-8-8-rc2-release-guide"
+canonical: "https://madewithwhat.net/blog/librechat-v0-8-8-rc2-release-guide/"
 image: "/assets/2026/07/26/release-news-librechat-3-cover.jpg"
 openGraph:
   title: "LibreChat v0.8.8-rc2 — Release Analysis & Upgrade Guide"

@@ -23,7 +23,7 @@ tags:
   - "Ecosystem Guide"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/twenty-ecosystem-guide"
+canonical: "https://madewithwhat.net/blog/twenty-ecosystem-guide/"
 image: "/assets/2026/07/03/ecosystem-guide-twenty-2-cover.jpg"
 openGraph:
   title: "Twenty CRM Ecosystem Guide: map, integrations, and risk"
@@ -34,32 +34,12 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 ---
 ![Twenty CRM cover image](/assets/2026/07/03/ecosystem-guide-twenty-2-cover.jpg)
 
-Executive summary
-
-Twenty (twentyhq/twenty) is an open-source CRM monorepo that positions itself as an alternative to proprietary CRM platforms. The repository metadata shows active maintenance: a high star count (52,850), regular pushes (last pushed 2026-07-12), and a recent release (twenty/v2.20.0 published 2026-07-10). Those repository facts are signals of community interest and activity; they are not direct measurements of production adoption or security posture. See the Evidence section for source details and the retrieval date.
-
-This guide maps the Twenty ecosystem for engineers and architects evaluating adoption or integration. It covers repository anatomy, project categories, integration patterns, practical evaluation criteria, maintenance signals to watch, licensing considerations (the repository reports "NOASSERTION" for license), and a step-by-step discovery workflow you can follow before committing to a proof-of-concept or self-host. Each architectural inference that comes from README/structure is explicitly labeled as such.
-
-Table of contents
-
-- [Repository snapshot and what the data means](#repository-snapshot-and-what-the-data-means)
-- [Core repository anatomy and inferred architecture](#core-repository-anatomy-and-inferred-architecture)
-- [Project categories and extension points](#project-categories-and-extension-points)
-- [Integration patterns and deployment topologies](#integration-patterns-and-deployment-topologies)
-- [Evaluation criteria: technical and operational checklist](#evaluation-criteria-technical-and-operational-checklist)
-- [Maintenance signals and how to interpret them](#maintenance-signals-and-how-to-interpret-them)
-- [Licensing considerations and next steps](#licensing-considerations-and-next-steps)
-- [Practical discovery workflow (step-by-step)](#practical-discovery-workflow-step-by-step)
-- [Decision checklist / Action checklist](#decision-checklist--action-checklist)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Mermaid: high-level integration diagram](#mermaid-high-level-integration-diagram)
-- [FAQs](#faqs)
-- [Sources](#sources)
-
 ## Table of contents
 
+- [Executive summary](#executive-summary)
 - [Repository snapshot and what the data means](#repository-snapshot-and-what-the-data-means)
 - [Core repository anatomy and inferred architecture](#core-repository-anatomy-and-inferred-architecture)
+- [Inferred architecture (labeled as inference):](#inferred-architecture-labeled-as-inference)
 - [Project categories and extension points](#project-categories-and-extension-points)
 - [Integration patterns and deployment topologies](#integration-patterns-and-deployment-topologies)
 - [Evaluation criteria: technical and operational checklist](#evaluation-criteria-technical-and-operational-checklist)
@@ -69,7 +49,16 @@ Table of contents
 - [Decision checklist -- Action checklist](#decision-checklist-action-checklist)
 - [Mermaid: high-level integration diagram](#mermaid-high-level-integration-diagram)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [FAQs](#faqs)
+- [Assumptions and inferred conclusions (explicitly labeled):](#assumptions-and-inferred-conclusions-explicitly-labeled)
+- [Limitations](#limitations)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
+
+Twenty (twentyhq/twenty) is an open-source CRM monorepo that positions itself as an alternative to proprietary CRM platforms. The repository metadata shows active maintenance: a high star count (52,850), regular pushes (last pushed 2026-07-12), and a recent release (twenty/v2.20.0 published 2026-07-10). Those repository facts are signals of community interest and activity; they are not direct measurements of production adoption or security posture. See the Evidence section for source details and the retrieval date.
+
+This guide maps the Twenty ecosystem for engineers and architects evaluating adoption or integration. It covers repository anatomy, project categories, integration patterns, practical evaluation criteria, maintenance signals to watch, licensing considerations (the repository reports "NOASSERTION" for license), and a step-by-step discovery workflow you can follow before committing to a proof-of-concept or self-host. Each architectural inference that comes from README/structure is explicitly labeled as such.
 
 ## Repository snapshot and what the data means
 
@@ -97,7 +86,7 @@ All of the above items are direct facts from the repository metadata and the lat
 
 This section summarizes the repository's structure and the main technology choices you can reliably infer from public repository metadata and README-derived stack notes.
 
-Inferred architecture (labeled as inference):
+## Inferred architecture (labeled as inference):
 
 - Inferred: a TypeScript monorepo using Nx (monorepo tooling) that contains a React frontend and a NestJS backend, with PostgreSQL and Redis as core persistence and cache layers. This inference is drawn from the README stack list and repository topics.
 - Inferred: background job processing is handled via BullMQ (mentioned in the README stack list).
@@ -252,12 +241,12 @@ Evidence (facts used in this article):
 - All repository metadata (stars, forks, watchers, open issues, language, topics, created_at, updated_at, pushed_at, default branch, homepage) are taken from the canonical repository source: the Twenty canonical repository on GitHub and the latest release entry. See Sources for links.
 - Latest release: twenty/v2.20.0 published 2026-07-10; release body text was used to summarize recent changes as a factual signal of activity.
 
-Assumptions and inferred conclusions (explicitly labeled):
+## Assumptions and inferred conclusions (explicitly labeled):
 
 - Inferred: The stack is TypeScript + Nx + NestJS backend + React frontend with PostgreSQL and Redis. This is inferred from the repository README stack list and repository topics. Treat this as an architecture inference to be confirmed in code and docs.
 - Inferred: App/SDK/CLI-based extension model exists (scaffolding and publishing). This inference is based on README references to a CLI scaffold and app publishing flow; confirm exact commands in official docs.
 
-Limitations
+## Limitations
 
 - This guide is based only on publicly available repository metadata and the README/release notes supplied. It does not include proprietary telemetry, enterprise contracts, or private deployment configurations.
 - Repository signals (stars, forks, open issues) are indicators; they do not substitute for direct performance, security, or legal validation in your environment.
@@ -265,26 +254,6 @@ Limitations
 Data retrieval / generation date
 
 - The repository and release facts used in this article were retrieved from the supplied sources and summarized with a generation timestamp of 2026-07-13T01:24:30.896910+00:00. Use that timestamp to evaluate freshness when you read this guide.
-
-## FAQs
-
-Q: Is Twenty production-ready for enterprise use?
-A: This guide does not assert production readiness. Repository activity (recent pushes and a recent release) indicates active maintenance, but production adoption requires validating the license, operational requirements, upgrade behavior, and security posture in your environment.
-
-Q: What license applies to Twenty?
-A: The repository metadata reports the license as "NOASSERTION". You must verify by checking for a LICENSE file in the repository tree and seeking clarification from the maintainers or legal counsel before using or redistributing the code.
-
-Q: Can I self-host Twenty?
-A: The project documentation references self-hosting paths (Docker Compose and local setup in the docs). Treat this as an inference from the public docs and confirm by running the self-host instructions in a sandbox.
-
-Q: How can I extend Twenty with custom features?
-A: The repository provides SDK and CLI scaffolding paths (in the README and docs) for app development and publishing. Validate the app lifecycle (scaffold → publish → install → upgrade) in a private workspace before production rollout.
-
-Q: Do the GitHub stars indicate enterprise usage?
-A: No. Stars are interest signals and should not be interpreted as proof of enterprise adoption or support. Use other verification channels (case studies, vendor contracts) for adoption claims.
-
-Q: What operational components should I plan for when self-hosting?
-A: Based on the inferred stack, plan for PostgreSQL backups, Redis availability, job queue sizing (BullMQ), and container/orchestration resources for frontend and backend services.
 
 ## Sources
 

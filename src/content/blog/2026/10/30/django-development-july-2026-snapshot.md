@@ -23,7 +23,7 @@ tags:
   - "Release News"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/django-development-july-2026-snapshot"
+canonical: "https://madewithwhat.net/blog/django-development-july-2026-snapshot/"
 image: "/assets/2026/07/21/release-news-django-7-cover.jpg"
 openGraph:
   title: "Django Development Activity: July 2026 Snapshot"

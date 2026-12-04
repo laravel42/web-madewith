@@ -23,7 +23,7 @@ tags:
   - "Adoption Analysis"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/vue-adoption-analysis"
+canonical: "https://madewithwhat.net/blog/vue-adoption-analysis/"
 image: "/assets/2026/07/28/adoption-analysis-vue-48-cover.jpg"
 openGraph:
   title: "Vue.js adoption analysis — signals from vuejs/core"
@@ -34,29 +34,9 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 ---
 ![Vue.js adoption analysis cover image](/assets/2026/07/28/adoption-analysis-vue-48-cover.jpg)
 
-Executive summary
-
-Vue.js (repository: vuejs/core) shows strong surface indicators of an active, maintained open-source frontend framework project: recent pushes and a published stable release in 2026, an MIT license, substantial forks, and a well-maintained README that points users to documentation and community channels. These repository-level facts alone do not prove adoption or suitability for a specific product; they are inputs you should combine with additional evidence (packaging metrics, dependency graphs, security advisories, and direct compatibility testing) before committing to Vue for a new or existing codebase.
-
-For teams evaluating Vue, treat GitHub stars as an interest signal rather than usage or market share. Focus on repository activity and release cadence, maintenance signals (push and release timestamps), issue and pull-request triage patterns, license compatibility (MIT), and ecosystem footprints (packaged distribution and third-party integrations). Below we synthesize the available repository facts, label any architectural inferences that derive from README or repo structure, list selection risks, and provide a practical checklist for the additional evidence your engineering team should collect.
-
-Table of contents
-
-- [Quick repository snapshot](#quick-repository-snapshot)
-- [Repository signals: activity, releases, and governance](#repository-signals-activity-releases-and-governance)
-- [Issue load, PRs, and maintenance posture](#issue-load-prs-and-maintenance-posture)
-- [License, language, and ecosystem footprint](#license-language-and-ecosystem-footprint)
-- [Architectural inferences from README/repo structure](#architectural-inferences-from-readmerepo-structure)
-- [Selection risks and recommended mitigations](#selection-risks-and-recommended-mitigations)
-- [Action checklist: what to collect next](#action-checklist-what-to-collect-next)
-- [Decision checklist](#decision-checklist)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Sources](#sources)
-- [FAQs](#faqs)
-
-
 ## Table of contents
 
+- [Executive summary](#executive-summary)
 - [Quick repository snapshot](#quick-repository-snapshot)
 - [Repository signals: activity, releases, and governance](#repository-signals-activity-releases-and-governance)
 - [Issue load, PRs, and maintenance posture](#issue-load-prs-and-maintenance-posture)
@@ -66,7 +46,16 @@ Table of contents
 - [Action checklist: what to collect next](#action-checklist-what-to-collect-next)
 - [Decision checklist](#decision-checklist)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
+- [Assumptions and explicit labeling rules:](#assumptions-and-explicit-labeling-rules)
 - [Mermaid: adoption-decision flow](#mermaid-adoption-decision-flow)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
+
+Vue.js (repository: vuejs/core) shows strong surface indicators of an active, maintained open-source frontend framework project: recent pushes and a published stable release in 2026, an MIT license, substantial forks, and a well-maintained README that points users to documentation and community channels. These repository-level facts alone do not prove adoption or suitability for a specific product; they are inputs you should combine with additional evidence (packaging metrics, dependency graphs, security advisories, and direct compatibility testing) before committing to Vue for a new or existing codebase.
+
+For teams evaluating Vue, treat GitHub stars as an interest signal rather than usage or market share. Focus on repository activity and release cadence, maintenance signals (push and release timestamps), issue and pull-request triage patterns, license compatibility (MIT), and ecosystem footprints (packaged distribution and third-party integrations). Below we synthesize the available repository facts, label any architectural inferences that derive from README or repo structure, list selection risks, and provide a practical checklist for the additional evidence your engineering team should collect.
 
 ## Quick repository snapshot
 
@@ -89,10 +78,8 @@ This table is a concise data snapshot derived from the primary repository metada
 | Default branch | main | [vuejs/core](https://github.com/vuejs/core)
 | Homepage | https://vuejs.org/ | [vuejs/core](https://github.com/vuejs/core)
 
-
 > [!NOTE]
 > The data above were retrieved from the repository metadata included in the editorial data package. The generation timestamp for this analysis is 2026-07-13T02:27:53.698686+00:00.
-
 
 ## Repository signals: activity, releases, and governance
 
@@ -112,10 +99,8 @@ Table: Release + activity signals
 | Recent stable release | v3.5.39 published 2026-06-25 | Releases are occurring in 2026; inspect change history for cadence and breaking-change notes.
 | Contributing & issue guidance | README points to contributing guide and issue helper | There is a documented path for contributions and issue triage; read those documents for contribution norms.
 
-
 > [!TIP]
 > Use the repository's CONTRIBUTING guide and the new-issue helper cited in the README to understand how the project prioritizes bug reports vs. feature requests before opening issues on behalf of your team.
-
 
 ## Issue load, PRs, and maintenance posture
 
@@ -140,10 +125,8 @@ Table: Interpreting open-issue counts
 | How many security issues are open? | Security backlog impacts risk and remediation timelines | Search for "security" labels and a SECURITY.md file.
 | PR merge/close rate | Indicates how fast contributions are integrated or rejected | Inspect closed PRs over the past 3–6 months on the live repo.
 
-
 > [!WARNING]
 > Raw open-issue counts (918) should not be used to conclude the project is unstable or buggy. They only indicate outstanding tracked items and must be qualified by triage patterns and severity breakdowns.
-
 
 ## License, language, and ecosystem footprint
 
@@ -162,7 +145,6 @@ What these signals mean for selection:
 
 - Ecosystem footprint: forks and social metrics suggest a large community interest and potential for third-party integrations. To confirm ecosystem health, collect package-distribution metrics (npm downloads, package dependents), third-party UI libraries for Vue, and vetted enterprise usage references (not supplied here).
 
-
 ## Architectural inferences from README/repo structure
 
 The editorial rules require that architectural conclusions derived from README contents or repository structure be explicitly labeled.
@@ -175,13 +157,10 @@ Architectural inferences (explicitly labeled):
 
 These are inferences about intended usage and project structure and must be validated by reviewing the official documentation and migration guides on the project's website.
 
-
 > [!NOTE]
 > Inferences above are drawn from the repository description and README text included in the supplied editorial data. They are not direct measurements of runtime architecture in your application.
 
-
 ![Vue data image](/assets/2026/07/28/adoption-analysis-vue-48-data.jpg)
-
 
 ## Selection risks and recommended mitigations
 
@@ -197,10 +176,8 @@ Table: Selection risks and mitigations
 | Ecosystem compatibility | TypeScript language and ecosystem libraries may vary in maturity across integrations. | Verify third-party library support, official adapter stability (e.g., router, state libs), and compatibility matrix for libraries you need.
 | Long-term sustainability | Sponsorship and backer references exist in the README, but sustainability depends on funding and governance. | Evaluate sponsorships, core-team structure, corporate backing, and governance docs for long-term stewardship insights.
 
-
 > [!TIP]
 > When possible, prototype a targeted feature or migration path using the exact Vue release you plan to adopt (e.g., v3.5.39) and measure integration complexity, performance, and developer ergonomics before committing.
-
 
 ## Action checklist: what to collect next
 
@@ -225,7 +202,6 @@ This list prioritizes evidence that fills gaps left by the repository snapshot a
 7. Local testing
    - Create a minimal prototype integrating the exact stack your team will use (build system, SSR/CSR, mobile wrappers, etc.) and exercise the features you rely on.
 
-
 ## Decision checklist
 
 Use this checklist to convert signals into a decision within a fortnightly evaluation cycle:
@@ -238,7 +214,6 @@ Use this checklist to convert signals into a decision within a fortnightly evalu
 - [ ] Verify license compatibility with your legal/compliance team (MIT confirmed in repo metadata).
 - [ ] Confirm third-party libraries you need declare compatibility with your chosen Vue release.
 
-
 ## Evidence, assumptions, and limitations
 
 Evidence used (explicit):
@@ -247,7 +222,7 @@ Evidence used (explicit):
 - Latest release metadata: v3.5.39 published 2026-06-25T09:44:02Z. Source: [Vue.js latest GitHub release](https://github.com/vuejs/core/releases/tag/v3.5.39).
 - README snippets included in the editorial data (points to vuejs.org documentation, contributing guide, issue helper, sponsors/backers references).
 
-Assumptions and explicit labeling rules:
+## Assumptions and explicit labeling rules:
 
 - I did not invent any numeric benchmark, adoption percentage, or claim about specific companies using Vue. Any such evidence should be gathered from independent sources (npm, dependency graphs, case studies).
 - Architectural statements that rely on the README or repository descriptions are explicitly labeled as "inferences" above.
@@ -258,7 +233,6 @@ Limitations:
 
 - This analysis is limited to the repository metadata and release metadata supplied in the editorial data package. It does not include live npm registry metrics, CI logs, issue/PR timelines, or third-party ecosystem analysis that require querying external services.
 - The repository snapshot is current as of the generation timestamp (2026-07-13T02:27:53.698686+00:00). Any activity after that timestamp is not reflected here.
-
 
 ## Mermaid: adoption-decision flow
 
@@ -278,12 +252,10 @@ flowchart TD
   K --> J
 ```
 
-
 ## Sources
 
 - Vue.js canonical repository: https://github.com/vuejs/core
 - Vue.js latest GitHub release (v3.5.39): https://github.com/vuejs/core/releases/tag/v3.5.39
-
 
 ## FAQ
 
@@ -304,30 +276,3 @@ A: Collect npm download statistics for the package version you plan to use, depe
 
 Q: Where should I look for security reporting procedures?  
 A: Check the repository for SECURITY.md, the CONTRIBUTING guide, and project documentation for instructions. If absent, contact maintainers via the channels listed in the README and consult public advisories databases.
-
-
-Article metadata for SEO and integrations
-
-Search intent: informational
-
-Canonical URL: https://madewithwhat.net/vue-adoption-analysis
-
-Open Graph (for embedding):
-- og:title: "Vue.js adoption analysis — signals from vuejs/core"
-- og:description: "Evidence-grounded adoption analysis of Vue.js (vuejs/core): repository activity, releases, issues, license, and recommended evidence to collect before adoption."
-- og:url: https://madewithwhat.net/vue-adoption-analysis
-- og:image: /assets/2026/07/28/adoption-analysis-vue-48-cover.jpg
-
-Article schema (JSON-LD snippet for reference):
-
-{
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "Vue.js adoption analysis — signals from vuejs/core",
-  "description": "Evidence-grounded adoption analysis of Vue.js (vuejs/core): repository activity, releases, issues, license, and recommended evidence to collect before adoption.",
-  "author": {"@type": "Organization", "name": "MadeWithWhat"},
-  "publisher": {"@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net"},
-  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://madewithwhat.net/vue-adoption-analysis"},
-  "datePublished": "2026-11-20",
-  "dateModified": "2026-07-13"
-}

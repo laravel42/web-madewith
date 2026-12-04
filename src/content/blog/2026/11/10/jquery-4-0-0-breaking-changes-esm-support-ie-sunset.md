@@ -26,7 +26,7 @@ tags:
   - "ES Modules"
   - "Breaking Changes"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/jquery-4-0-0-breaking-changes-esm-support-ie-sunset"
+canonical: "https://madewithwhat.net/blog/jquery-4-0-0-breaking-changes-esm-support-ie-sunset/"
 image: "/assets/2026/07/24/release-news-jquery-10-cover.jpg"
 openGraph:
   title: "jQuery 4.0.0: Breaking Changes, ESM Support, and IE Sunset"

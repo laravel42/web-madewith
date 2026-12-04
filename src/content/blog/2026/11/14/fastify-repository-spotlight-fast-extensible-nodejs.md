@@ -23,7 +23,7 @@ tags:
   - "Repository Spotlight"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/fastify-repository-spotlight-fast-extensible-nodejs"
+canonical: "https://madewithwhat.net/blog/fastify-repository-spotlight-fast-extensible-nodejs/"
 image: "/assets/2026/07/25/repository-spotlight-fastify-7-cover.jpg"
 openGraph:
   title: "Fastify repository spotlight — fast, extensible Node.js"

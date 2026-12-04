@@ -24,7 +24,7 @@ tags:
   - "SuiteCRM"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/bagisto-suitecrm-stack-guide"
+canonical: "https://madewithwhat.net/blog/bagisto-suitecrm-stack-guide/"
 image: "/assets/2026/07/18/stack-guide-bagisto-suitecrm-35-cover.jpg"
 openGraph:
   title: "Bagisto + SuiteCRM: An eCommerce + CRM Stack Guide"
@@ -33,46 +33,32 @@ openGraph:
   type: article
 jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Bagisto + SuiteCRM: An eCommerce + CRM Stack Guide\",\"description\":\"How to combine Bagisto (Laravel) and SuiteCRM into a coherent eCommerce+CRM stack: architecture, data flow, security, observability, deployment and a staged rollout plan.\",\"datePublished\":\"2026-10-24\",\"dateModified\":\"2026-10-24\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/bagisto-suitecrm-stack-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/18/stack-guide-bagisto-suitecrm-35-cover.jpg\",\"keywords\":[\"Bagisto\",\"Commerce\",\"Stack Guide\",\"SuiteCRM\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Bagisto\"},{\"@type\":\"Thing\",\"name\":\"SuiteCRM\"}]}"
 ---
-# Bagisto + SuiteCRM: an implementation and integration stack guide
-
 ![stack cover](/assets/2026/07/18/stack-guide-bagisto-suitecrm-35-cover.jpg)
-
-Executive summary
-
-Bagisto (an open-source Laravel eCommerce platform) and SuiteCRM (an open-source PHP CRM) can be combined into a cohesive commerce + CRM stack where Bagisto operates the storefront, catalog, checkout and order lifecycle, and SuiteCRM becomes the canonical system for customer records, sales pipelines, service cases and marketing activities. Integration is typically one-way or bidirectional sync of customer, order and product metadata using HTTP APIs, webhooks, or message-broker patterns; this guide lays out architecture, request/data flow, integration boundaries, deployment topology, observability, security boundaries, and a staged rollout plan.
-
-This article is evidence-grounded on each project's canonical repositories and releases (see Sources). Where repository structure or README content implies architecture or integration points, those statements are explicitly labeled as inferences. Data retrieval/generation date: 2026-07-13 (see "Evidence, assumptions, and limitations").
-
-Table of contents
-
-- [Why integrate Bagisto and SuiteCRM?](#why-integrate-bagisto-and-suitecrm)
-- [Technology snapshot (quick facts)](#technology-snapshot-quick-facts)
-- [High-level architecture and integration patterns](#high-level-architecture-and-integration-patterns)
-  - [Mermaid: component diagram](#mermaid-component-diagram)
-- [Request and data flow (detailed)](#request-and-data-flow-detailed)
-- [Integration boundaries and mapping tables](#integration-boundaries-and-mapping-tables)
-- [Deployment topology and runtime considerations](#deployment-topology-and-runtime-considerations)
-- [Observability and operational practices](#observability-and-operational-practices)
-- [Security boundaries and hardening checklist](#security-boundaries-and-hardening-checklist)
-- [Staged implementation plan (milestones and tests)](#staged-implementation-plan-milestones-and-tests)
-- [Decision checklist / Action checklist](#decision-checklist--action-checklist)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [FAQ](#faq)
-- [Sources](#sources)
 
 ## Table of contents
 
+- [Executive summary](#executive-summary)
 - [Why integrate Bagisto and SuiteCRM?](#why-integrate-bagisto-and-suitecrm)
 - [Technology snapshot (quick facts)](#technology-snapshot-quick-facts)
 - [High-level architecture and integration patterns](#high-level-architecture-and-integration-patterns)
 - [Request and data flow (detailed)](#request-and-data-flow-detailed)
 - [Integration boundaries and mapping tables](#integration-boundaries-and-mapping-tables)
 - [Deployment topology and runtime considerations](#deployment-topology-and-runtime-considerations)
+- [Operational notes](#operational-notes)
 - [Observability and operational practices](#observability-and-operational-practices)
 - [Security boundaries and hardening checklist](#security-boundaries-and-hardening-checklist)
 - [Staged implementation plan (milestones and tests)](#staged-implementation-plan-milestones-and-tests)
 - [Decision checklist / Action checklist](#decision-checklist-action-checklist)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
+- [Assumptions and how they are labeled:](#assumptions-and-how-they-are-labeled)
+- [FAQ](#faq)
+- [Sources](#sources)
+
+## Executive summary
+
+Bagisto (an open-source Laravel eCommerce platform) and SuiteCRM (an open-source PHP CRM) can be combined into a cohesive commerce + CRM stack where Bagisto operates the storefront, catalog, checkout and order lifecycle, and SuiteCRM becomes the canonical system for customer records, sales pipelines, service cases and marketing activities. Integration is typically one-way or bidirectional sync of customer, order and product metadata using HTTP APIs, webhooks, or message-broker patterns; this guide lays out architecture, request/data flow, integration boundaries, deployment topology, observability, security boundaries, and a staged rollout plan.
+
+This article is evidence-grounded on each project's canonical repositories and releases (see Sources). Where repository structure or README content implies architecture or integration points, those statements are explicitly labeled as inferences. Data retrieval/generation date: 2026-07-13 (see "Evidence, assumptions, and limitations").
 
 ## Why integrate Bagisto and SuiteCRM?
 
@@ -96,7 +82,6 @@ Combining them keeps eCommerce concerns (catalog, pricing, checkout) inside Bagi
 | Topics / capabilities | eCommerce, headless, multi-vendor (see repo topics) | CRM, leads, opportunities, cases, reports |
 | Repo stars (signal) | 27,690 | 5,571 |
 | Open issues (signal) | 39 | 1,414 |
-
 
 > [!TIP]
 > Use the canonical repos above to verify compatibility matrices (PHP versions, DB support) for your chosen platform versions before finalizing the integration approach.
@@ -214,7 +199,7 @@ Network topology guidance
 - Place Bagisto and SuiteCRM in private subnets; expose only the load balancer/API gateway publicly.
 - Encrypt in transit with TLS; protect inter-service communication using mTLS or strong API tokens.
 
-Operational notes
+## Operational notes
 
 - Keep separate monitoring and alerting for each platform but centralize logs and metrics to a single observability stack for correlation.
 - Automate deployment with IaC (Terraform/CloudFormation) and CI/CD pipelines that test integration endpoints in staging before production deploys.
@@ -296,7 +281,7 @@ Evidence used in this guide:
 - Bagisto latest release referenced: [v2.4.8 release notes](https://github.com/bagisto/bagisto/releases/tag/v2.4.8)
 - SuiteCRM canonical repository: [https://github.com/SuiteCRM/SuiteCRM](https://github.com/SuiteCRM/SuiteCRM)
 
-Assumptions and how they are labeled:
+## Assumptions and how they are labeled:
 - Inference: statements about Bagisto being Laravel-based, headless-capable, and exposing REST APIs are inferred from the Bagisto README and repository structure. See the canonical repo for confirmation. (Labeled as inference where used.)
 - Inference: statements about SuiteCRM offering REST/module APIs and fitting a LAMP-compatible stack are inferred from SuiteCRM documentation and README. Confirm API feature set in SuiteCRM's docs for your chosen release.
 

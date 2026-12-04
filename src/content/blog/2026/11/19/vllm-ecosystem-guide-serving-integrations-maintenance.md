@@ -23,7 +23,7 @@ tags:
   - "Ecosystem Guide"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/vllm-ecosystem-guide-serving-integrations-maintenance"
+canonical: "https://madewithwhat.net/blog/vllm-ecosystem-guide-serving-integrations-maintenance/"
 image: "/assets/2026/07/27/ecosystem-guide-vllm-9-cover.jpg"
 openGraph:
   title: "vLLM Ecosystem Guide — Serving, Integrations, Maintenance"

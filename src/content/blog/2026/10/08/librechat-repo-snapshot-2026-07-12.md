@@ -22,7 +22,7 @@ tags:
   - "Release News"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/librechat-repo-snapshot-2026-07-12"
+canonical: "https://madewithwhat.net/blog/librechat-repo-snapshot-2026-07-12/"
 image: "/assets/2026/07/02/release-news-librechat-3-cover.jpg"
 openGraph:
   title: "LibreChat — repository snapshot analysis (2026-07-12)"
@@ -33,31 +33,9 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 ---
 ![LibreChat cover image](/assets/2026/07/02/release-news-librechat-3-cover.jpg)
 
-Executive summary
-
-LibreChat does not have a tagged release available in the repository metadata; the most recent upstream activity is a push to the default branch recorded at 2026-07-12 and repository metadata updated 2026-07-13. The project is active, TypeScript-based, and positions itself as a full-featured, self-hostable chat platform that integrates multiple AI endpoints, agents, a code-interpreter feature, model switching, and administration tooling. These facts come from the repository metadata and the project documentation hosted in the repository and on the project's website (evidence retrieval date: 2026-07-13T01:25:26Z) [source: repository metadata and README](https://github.com/danny-avila/LibreChat).
-
-For teams that run or evaluate self-hosted AI chat platforms, the lack of a formal release tag means treat updates as repo-head upgrades rather than a versioned release. The repository is high-visibility (stars/forks shown in metadata) and actively pushed; however, there is no published release artifact listed in the repository metadata. This analysis describes what we can confidently conclude from the available evidence, who should care, a conservative upgrade-risk matrix, a pragmatic test plan and rollback approach, and the open questions the repository metadata does not answer.
-
-Table of contents
-
-- [What I reviewed (evidence baseline)](#what-i-reviewed-evidence-baseline)
-- [Repository snapshot — facts at retrieval time](#repository-snapshot--facts-at-retrieval-time)
-- [What changed / why there is no release tag](#what-changed--why-there-is-no-release-tag)
-- [Who should care and why](#who-should-care-and-why)
-- [Upgrade risk assessment and matrix](#upgrade-risk-assessment-and-matrix)
-- [Recommended test plan (pre- and post-upgrade)](#recommended-test-plan-pre--and-post-upgrade)
-- [Rollback plan and practical notes](#rollback-plan-and-practical-notes)
-- [Architectural inferences (labeled)](#architectural-inferences-labeled)
-- [Decision / Action checklist](#decision--action-checklist)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Sources](#sources)
-- [FAQs](#faqs)
-
----
-
 ## Table of contents
 
+- [Executive summary](#executive-summary)
 - [What I reviewed (evidence baseline)](#what-i-reviewed-evidence-baseline)
 - [Repository snapshot — facts at retrieval time](#repository-snapshot-facts-at-retrieval-time)
 - [What changed — and why there is no release tag](#what-changed-and-why-there-is-no-release-tag)
@@ -68,6 +46,16 @@ Table of contents
 - [Architectural inferences (labeled)](#architectural-inferences-labeled)
 - [Decision / Action checklist](#decision-action-checklist)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
+
+LibreChat does not have a tagged release available in the repository metadata; the most recent upstream activity is a push to the default branch recorded at 2026-07-12 and repository metadata updated 2026-07-13. The project is active, TypeScript-based, and positions itself as a full-featured, self-hostable chat platform that integrates multiple AI endpoints, agents, a code-interpreter feature, model switching, and administration tooling. These facts come from the repository metadata and the project documentation hosted in the repository and on the project's website (evidence retrieval date: 2026-07-13T01:25:26Z) [source: repository metadata and README](https://github.com/danny-avila/LibreChat).
+
+For teams that run or evaluate self-hosted AI chat platforms, the lack of a formal release tag means treat updates as repo-head upgrades rather than a versioned release. The repository is high-visibility (stars/forks shown in metadata) and actively pushed; however, there is no published release artifact listed in the repository metadata. This analysis describes what we can confidently conclude from the available evidence, who should care, a conservative upgrade-risk matrix, a pragmatic test plan and rollback approach, and the open questions the repository metadata does not answer.
+
+---
 
 ## What I reviewed (evidence baseline)
 
@@ -253,7 +241,6 @@ These are architectural conclusions inferred from documentation and repository s
 
 - LibreChat canonical repository: https://github.com/danny-avila/LibreChat
 
-
 ```mermaid
 flowchart LR
   UI[User / Browser UI]
@@ -297,27 +284,6 @@ A: The repository README references docs at https://librechat.ai/docs and a chan
 A: The repository metadata and README were used as supplied, with data retrieval/generation date 2026-07-13T01:25:26Z.
 
 ---
-
-Article metadata for SEO and indexing
-
-- Canonical URL: https://madewithwhat.net/librechat-repo-snapshot-2026-07-12
-- Open Graph title: LibreChat — repository snapshot analysis (2026-07-12)
-- Open Graph description: Repo snapshot analysis of LibreChat (pushed_at 2026-07-12). What the repository state means for upgrades, who should care, and test/rollback plans.
-- Article schema (JSON-LD):
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "LibreChat — repository snapshot analysis (2026-07-12)",
-  "datePublished": "2026-10-08",
-  "dateModified": "2026-07-13T01:18:34Z",
-  "author": {"@type": "Organization", "name": "MadeWithWhat"},
-  "publisher": {"@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net"},
-  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://madewithwhat.net/librechat-repo-snapshot-2026-07-12"},
-  "keywords": "LibreChat, self-hosted AI chat, release news"
-}
-```
 
 ## FAQ
 

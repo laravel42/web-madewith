@@ -1,6 +1,6 @@
 ---
 title: "Migrating from EspoCRM to Odoo: A Practical Guide"
-description: "Follow this step‑by‑step migration guide to move data, customizations and workflows from EspoCRM into Odoo. Assess suitability, plan phases, test, rollback."
+description: "Follow this step-by-step migration guide to move data, customizations and workflows from EspoCRM into Odoo. Assess suitability, plan phases, test, rollback."
 excerpt: "A comprehensive migration playbook for moving from EspoCRM to Odoo, covering assessment, inventory, compatibility risks, phased execution, testing, and rollback strategy."
 slug: "migrating-espocrm-to-odoo-guide"
 date: "2026-12-01"
@@ -26,14 +26,14 @@ tags:
   - "Odoo"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/migrating-espocrm-to-odoo-guide"
+canonical: "https://madewithwhat.net/blog/migrating-espocrm-to-odoo-guide/"
 image: "/assets/2026/09/13/migration-guide-espocrm-odoo-5-cover.jpg"
 openGraph:
   title: "Migrating from EspoCRM to Odoo: A Practical Guide"
-  description: "Follow this step‑by‑step migration guide to move data, customizations and workflows from EspoCRM into Odoo. Assess suitability, plan phases, test, rollback."
+  description: "Follow this step-by-step migration guide to move data, customizations and workflows from EspoCRM into Odoo. Assess suitability, plan phases, test, rollback."
   image: "/assets/2026/09/13/migration-guide-espocrm-odoo-5-cover.jpg"
   type: article
-jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Migrating from EspoCRM to Odoo: A Practical Guide\",\"description\":\"Follow this step‑by‑step migration guide to move data, customizations and workflows from EspoCRM into Odoo. Assess suitability, plan phases, test, rollback.\",\"datePublished\":\"2026-12-01\",\"dateModified\":\"2026-12-01\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/migrating-espocrm-to-odoo-guide\",\"image\":\"https://madewithwhat.net/assets/2026/09/13/migration-guide-espocrm-odoo-5-cover.jpg\",\"keywords\":[\"EspoCRM\",\"CRM / ERP\",\"Migration Guide\",\"Odoo\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"EspoCRM\"},{\"@type\":\"Thing\",\"name\":\"Odoo\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntityOfPage\":\"https://madewithwhat.net/blog/migrating-espocrm-to-odoo-guide\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What is the biggest challenge when migrating custom fields?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Custom fields in EspoCRM can use PHP callbacks or JSON structures that have no direct Odoo counterpart. You’ll need to rewrite logic as Python server actions or store data in generic text fields.\"}},{\"@type\":\"Question\",\"name\":\"How long does a full migration typically take?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"For moderate datasets (<50k records) and straightforward mappings, a pilot can finish in 2–3 weeks. Full production rollout may require 4–6 weeks including testing and overlap.\"}},{\"@type\":\"Question\",\"name\":\"Can I keep both systems running concurrently?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. A short overlap period (2–4 weeks) allows users to transition gradually and catch any missed data or workflow gaps.\"}},{\"@type\":\"Question\",\"name\":\"Are there ready‑made Odoo modules for EspoCRM entities?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No official modules exist, but the community has several data import tools that can be adapted.\"}},{\"@type\":\"Question\",\"name\":\"What backup strategy should I use?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Take a full database dump of EspoCRM and Odoo before starting. Store backups in separate storage and verify restore capability.\"}}]}]"
+jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Migrating from EspoCRM to Odoo: A Practical Guide\",\"description\":\"Follow this step-by-step migration guide to move data, customizations and workflows from EspoCRM into Odoo. Assess suitability, plan phases, test, rollback.\",\"datePublished\":\"2026-12-01\",\"dateModified\":\"2026-12-01\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/migrating-espocrm-to-odoo-guide\",\"image\":\"https://madewithwhat.net/assets/2026/09/13/migration-guide-espocrm-odoo-5-cover.jpg\",\"keywords\":[\"EspoCRM\",\"CRM / ERP\",\"Migration Guide\",\"Odoo\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"EspoCRM\"},{\"@type\":\"Thing\",\"name\":\"Odoo\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntityOfPage\":\"https://madewithwhat.net/blog/migrating-espocrm-to-odoo-guide\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What is the biggest challenge when migrating custom fields?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Custom fields in EspoCRM can use PHP callbacks or JSON structures that have no direct Odoo counterpart. You’ll need to rewrite logic as Python server actions or store data in generic text fields.\"}},{\"@type\":\"Question\",\"name\":\"How long does a full migration typically take?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"For moderate datasets (<50k records) and straightforward mappings, a pilot can finish in 2–3 weeks. Full production rollout may require 4–6 weeks including testing and overlap.\"}},{\"@type\":\"Question\",\"name\":\"Can I keep both systems running concurrently?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. A short overlap period (2–4 weeks) allows users to transition gradually and catch any missed data or workflow gaps.\"}},{\"@type\":\"Question\",\"name\":\"Are there ready-made Odoo modules for EspoCRM entities?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No official modules exist, but the community has several data import tools that can be adapted.\"}},{\"@type\":\"Question\",\"name\":\"What backup strategy should I use?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Take a full database dump of EspoCRM and Odoo before starting. Store backups in separate storage and verify restore capability.\"}}]}]"
 ---
 ![](/assets/2026/09/13/migration-guide-espocrm-odoo-5-cover.jpg)
 
@@ -51,23 +51,22 @@ jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headl
 - [9. When migration is not justified](#9-when-migration-is-not-justified)
 - [10. Evidence, assumptions, and limitations](#10-evidence-assumptions-and-limitations)
 - [Assumptions:](#assumptions)
-- [11. Sources](#11-sources)
 - [FAQ](#faq)
 - [Sources](#sources)
 
 ## Executive answer
 Migration from EspoCRM to Odoo is viable when an organization needs deeper ERP integration, unified accounting and inventory modules, or a larger ecosystem of apps. The decision hinges on the breadth of custom entities in EspoCRM, the volume of historical data, and whether existing APIs can be replicated in Odoo.
 
-If your use case centers purely on lightweight customer relationship management with minimal financial or supply‑chain needs, staying within EspoCRM or a lighter CRM may be more cost‑effective. The following guide walks through evaluating that decision, inventorying customizations, mitigating compatibility risks, and executing a phased migration with clear rollback gates.
+If your use case centers purely on lightweight customer relationship management with minimal financial or supply-chain needs, staying within EspoCRM or a lighter CRM may be more cost-effective. The following guide walks through evaluating that decision, inventorying customizations, mitigating compatibility risks, and executing a phased migration with clear rollback gates.
 
 ## 1. Suitability assessment
 | Criterion | EspoCRM strengths | Odoo strengths | Decision cue |
 |---|---|---|---|
 | Core CRM features | Leads, contacts, opportunities, email marketing | Same plus robust sales pipelines | If you need advanced sales forecasting, choose Odoo |
 | ERP capabilities | Limited inventory & accounting | Full ERP suite (inventory, accounting, manufacturing) | Requires ERP → Odoo |
-| Customization model | Metadata‑driven entity/field addition via UI or code | Module system with Python ORM | Complex custom logic → Odoo modules |
+| Customization model | Metadata-driven entity/field addition via UI or code | Module system with Python ORM | Complex custom logic → Odoo modules |
 | API exposure | RESTful JSON APIs | XMLRPC & JSON-RPC, extensive SDKs | Existing integrations can be ported to Odoo's APIs |
-| Community & support | Active GitHub repo (3.7k stars) | Large community, commercial support | Scale‑up needs → Odoo |
+| Community & support | Active GitHub repo (3.7k stars) | Large community, commercial support | Scale-up needs → Odoo |
 
 > [!NOTE]
 > EspoCRM’s REST API is lightweight; Odoo’s XMLRPC can be slower for bulk operations but offers richer relational queries.
@@ -101,7 +100,7 @@ EspoCRM uses the **Workflow** module with event triggers and actions. Map these 
 | Data type mismatch (e.g., JSON in custom fields) | Loss of data fidelity | Normalize to string or dedicated Odoo field types |
 | API rate limits | Slower migration | Batch requests, use bulk import tools |
 | Custom logic written in PHP | No native Python port | Rewrite as Odoo server actions or external services |
-| Security model differences | Permission gaps | Re‑create user groups and record rules |
+| Security model differences | Permission gaps | Re-create user groups and record rules |
 
 ## 4. Phased plan
 ```mermaid
@@ -120,13 +119,13 @@ endif
 :Validate;
 stop
 ```
-### Phase 1 – Pilot (30‑day window)
+### Phase 1 – Pilot (30-day window)
 * Select a subset of entities.
 * Run export → transform → import.
 * Verify data integrity, UI mapping, and workflow replication.
 
 ### Phase 2 – Production Rollout
-* Schedule migration during low‑traffic windows.
+* Schedule migration during low-traffic windows.
 * Use Odoo’s **Data Import Wizard** for bulk loads; fallback to **CSV** if needed.
 * Run parallel runs: both systems serve live traffic until data consistency is proven.
 
@@ -136,7 +135,7 @@ stop
 | Unit tests | Data transformation scripts, field mapping logic |
 | Integration tests | API calls between EspoCRM export and Odoo import endpoints |
 | Load tests | Bulk import performance in Odoo database |
-| Acceptance tests | End‑to‑end workflows: lead → opportunity → sale order |
+| Acceptance tests | End-to-end workflows: lead → opportunity → sale order |
 
 > [!NOTE]
 > Leverage Odoo’s `--dev=all` mode for debugging during import.
@@ -153,12 +152,12 @@ stop
 ## 7. Rollback gates
 | Gate | Condition | Action |
 |---|---|---|
-| Pre‑migration backup | Database snapshot taken | Restore if migration fails |
+| Pre-migration backup | Database snapshot taken | Restore if migration fails |
 | Pilot validation | ≥95% data match and workflow pass | Proceed to full rollout |
-| Post‑import audit | No critical errors in Odoo logs | Decommission EspoCRM instance |
+| Post-import audit | No critical errors in Odoo logs | Decommission EspoCRM instance |
 
 > [!TIP]
-> Keep both systems online for a 2‑week overlap to catch hidden issues.
+> Keep both systems online for a 2-week overlap to catch hidden issues.
 
 ## 8. Decision checklist
 - **Do you require ERP modules?** → Yes → Prefer Odoo.
@@ -174,22 +173,15 @@ stop
 ## 10. Evidence, assumptions, and limitations
 | Source | Date | Key insight |
 |---|---|---|
-| EspoCRM GitHub repo | 2026‑12‑03 | Latest release 10.1.5, active maintenance |
-| Odoo GitHub repo | 2026‑12‑03 | Active community, large feature set |
+| EspoCRM GitHub repo | 2026-12-03 | Latest release 10.1.5, active maintenance |
+| Odoo GitHub repo | 2026-12-03 | Active community, large feature set |
 
 ## Assumptions:
 * Both systems run on compatible database engines (MySQL/MariaDB for EspoCRM; PostgreSQL or MySQL for Odoo).
 * Custom field types can be mapped with minor adjustments.
 * Users are willing to adopt Odoo’s UI and workflow paradigms.
 
-Limitations: The guide does not cover licensing costs of enterprise modules, nor does it provide a detailed cost‑benefit analysis.
-
-## 11. Sources
-- EspoCRM canonical repository: https://github.com/espocrm/espocrm
-- EspoCRM latest GitHub release: https://github.com/espocrm/espocrm/releases/tag/10.1.5
-- Odoo canonical repository: https://github.com/odoo/odoo
-
-![Data overview](/assets/2026/09/13/migration-guide-espocrm-odoo-5-data.jpg)
+Limitations: The guide does not cover licensing costs of enterprise modules, nor does it provide a detailed cost-benefit analysis.
 
 ## FAQ
 ### What is the biggest challenge when migrating custom fields?
@@ -201,7 +193,7 @@ For moderate datasets (<50k records) and straightforward mappings, a pilot can f
 ### Can I keep both systems running concurrently?
 Yes. A short overlap period (2–4 weeks) allows users to transition gradually and catch any missed data or workflow gaps.
 
-### Are there ready‑made Odoo modules for EspoCRM entities?
+### Are there ready-made Odoo modules for EspoCRM entities?
 No official modules exist, but the community has several data import tools that can be adapted.
 
 ### What backup strategy should I use?

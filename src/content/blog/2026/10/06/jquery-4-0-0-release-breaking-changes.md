@@ -26,7 +26,7 @@ tags:
   - "Open Source"
   - "JavaScript"
   - "Breaking Changes"
-canonical: "https://madewithwhat.net/blog/jquery-4-0-0-release-breaking-changes"
+canonical: "https://madewithwhat.net/blog/jquery-4-0-0-release-breaking-changes/"
 image: "/assets/2026/02/05/release-news-jquery-10-cover.jpg"
 openGraph:
   title: "jQuery 4.0.0 Release: Breaking Changes and Modern Standards"
@@ -35,8 +35,6 @@ openGraph:
   type: article
 jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"jQuery 4.0.0 Release: Breaking Changes and Modern Standards\",\"description\":\"jQuery 4.0.0 drops legacy browser support, migrates to ES modules, removes deprecated APIs, and modernizes AJAX handling. Review upgrade requirements.\",\"datePublished\":\"2026-10-06\",\"dateModified\":\"2026-10-06\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/jquery-4-0-0-release-breaking-changes\",\"image\":\"https://madewithwhat.net/assets/2026/02/05/release-news-jquery-10-cover.jpg\",\"keywords\":[\"jQuery\",\"Frontend\",\"Release News\",\"GitHub\",\"Open Source\",\"JavaScript\",\"Breaking Changes\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"jQuery\"}]}"
 ---
-# jQuery 4.0.0 Release: Breaking Changes and Modern Standards
-
 ![jQuery 4.0.0 release visualization](/assets/2026/02/05/release-news-jquery-10-cover.jpg)
 
 The jQuery team [released version 4.0.0](https://github.com/jquery/jquery/releases/tag/4.0.0) on January 18, 2026, after more than 16 years of incremental evolution. This major version removes support for legacy browsers—including all versions of Internet Explorer below 11, iOS Safari below 11, Firefox below 65, and Android Browser entirely—while migrating the entire codebase from AMD to ES modules. The release eliminates dozens of deprecated APIs, refactors AJAX to prevent automatic script execution, and introduces TrustedHTML support for Content Security Policy compliance. For teams maintaining jQuery-dependent applications, this release requires careful migration planning: the 3.x branch transitions to critical-only support, and commercial extended support from HeroDevs becomes the only option for organizations unable to upgrade immediately.
@@ -45,9 +43,11 @@ Version 4.0.0 represents a philosophical shift toward modern JavaScript standard
 
 ---
 
-## Table of Contents
+---
 
-- [What changed in jQuery 4.0.0](#what-changed-in-jquery-400)
+## Table of contents
+
+- [What changed in jQuery 4.0.0](#what-changed-in-jquery-4-0-0)
 - [Browser support and platform requirements](#browser-support-and-platform-requirements)
 - [Breaking changes requiring code updates](#breaking-changes-requiring-code-updates)
 - [AJAX security and behavior changes](#ajax-security-and-behavior-changes)
@@ -59,8 +59,6 @@ Version 4.0.0 represents a philosophical shift toward modern JavaScript standard
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
 - [Frequently Asked Questions](#frequently-asked-questions)
 - [Sources](#sources)
-
----
 
 ## What changed in jQuery 4.0.0
 

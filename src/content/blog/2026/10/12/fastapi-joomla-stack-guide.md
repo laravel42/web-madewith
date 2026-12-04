@@ -25,7 +25,7 @@ tags:
   - "Joomla"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/fastapi-joomla-stack-guide"
+canonical: "https://madewithwhat.net/blog/fastapi-joomla-stack-guide/"
 image: "/assets/2026/07/07/stack-guide-fastapi-joomla-15-cover.jpg"
 openGraph:
   title: "FastAPI + Joomla: Headless CMS and API Stack Guide"
@@ -36,30 +36,9 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 ---
 ![FastAPI + Joomla cover](/assets/2026/07/07/stack-guide-fastapi-joomla-15-cover.jpg)
 
-Executive summary
-
-FastAPI and Joomla can form a coherent, practical stack when you treat Joomla as the editorial authoring and content-store layer and FastAPI as a lightweight, high‑performance API layer that normalizes, augments, and publishes content for web and mobile clients. FastAPI (Python, ASGI) is optimized for building JSON APIs, automatic OpenAPI docs, and async request handling; Joomla (PHP) is a mature CMS with editorial features, extensions, and a PHP runtime requirement. Use a clear integration boundary: Joomla remains the source-of-truth for content, while FastAPI provides a read-optimized API surface and optional business logic, caching, and microservices.
-
-This guide explains architecture and request/data flow, where to draw integration and security boundaries, deployment topologies, observability patterns, and a staged implementation plan. It synthesizes repository and release metadata about both projects and lists evidence, assumptions, and limitations. Source material: the FastAPI repository and release notes and the Joomla CMS repository (data retrieved/generation date: 2026-07-13).
-
-Table of contents
-
-- [When to combine FastAPI and Joomla](#when-to-combine-fastapi-and-joomla)
-- [High-level architecture and responsibilities](#high-level-architecture-and-responsibilities)
-- [Request and data flow](#request-and-data-flow)
-- [Integration boundaries and APIs](#integration-boundaries-and-apis)
-- [Deployment topology and scaling considerations](#deployment-topology-and-scaling-considerations)
-- [Observability and operational guidance](#observability-and-operational-guidance)
-- [Security boundaries and recommendations](#security-boundaries-and-recommendations)
-- [Staged implementation plan](#staged-implementation-plan)
-- [Decision / Action checklist](#decision--action-checklist)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Sources](#sources)
-- [FAQs](#faqs)
-
-
 ## Table of contents
 
+- [Executive summary](#executive-summary)
 - [When to combine FastAPI and Joomla](#when-to-combine-fastapi-and-joomla)
 - [High-level architecture and responsibilities](#high-level-architecture-and-responsibilities)
 - [Request and data flow](#request-and-data-flow)
@@ -70,7 +49,15 @@ Table of contents
 - [Staged implementation plan](#staged-implementation-plan)
 - [Decision / Action checklist](#decision-action-checklist)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [FAQs](#faqs)
+- [Assumptions and inferred conclusions (explicitly labelled):](#assumptions-and-inferred-conclusions-explicitly-labelled)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
+
+FastAPI and Joomla can form a coherent, practical stack when you treat Joomla as the editorial authoring and content-store layer and FastAPI as a lightweight, high-performance API layer that normalizes, augments, and publishes content for web and mobile clients. FastAPI (Python, ASGI) is optimized for building JSON APIs, automatic OpenAPI docs, and async request handling; Joomla (PHP) is a mature CMS with editorial features, extensions, and a PHP runtime requirement. Use a clear integration boundary: Joomla remains the source-of-truth for content, while FastAPI provides a read-optimized API surface and optional business logic, caching, and microservices.
+
+This guide explains architecture and request/data flow, where to draw integration and security boundaries, deployment topologies, observability patterns, and a staged implementation plan. It synthesizes repository and release metadata about both projects and lists evidence, assumptions, and limitations. Source material: the FastAPI repository and release notes and the Joomla CMS repository (data retrieved/generation date: 2026-07-13).
 
 ## When to combine FastAPI and Joomla
 
@@ -82,7 +69,6 @@ Use this combination when you want the editorial features, extensions, and site 
 
 > [!NOTE]
 > The analysis and recommendations below are grounded in the publicly available project metadata and release notes for FastAPI and Joomla; see the Sources section. Architectural inferences that use README or repository layout are explicitly labelled.
-
 
 ## High-level architecture and responsibilities
 
@@ -100,7 +86,6 @@ Table: Responsibility split
 
 > [!TIP]
 > Keep Joomla as the canonical content store for editorial flows. Avoid bidirectional sync unless absolutely necessary; instead, build a unidirectional publishing pipeline from Joomla to FastAPI/read stores.
-
 
 ## Request and data flow
 
@@ -138,7 +123,6 @@ Editorial publish flow:
 > [!WARNING]
 > If you query Joomla's database directly from FastAPI (bypassing Joomla's own APIs), you must coordinate schema changes and migrations; Joomla's codebase and DB structure can change between releases. Prefer well-documented APIs or an ingest pipeline.
 
-
 ## Integration boundaries and APIs
 
 Design clear, versioned contracts between Joomla and FastAPI.
@@ -158,7 +142,6 @@ Table: Integration boundary patterns
 | DB-level read replica | FastAPI -> read-replica DB | Low-latency reads without hitting Joomla app | Tight coupling to DB schema; more maintenance on schema changes. |
 
 Architectural inference: The recommendation to use webhooks and a read-store pipeline is an inferred best practice based on the architectural characteristics of CMS systems and the FastAPI design for read-optimized APIs. This inference uses repository descriptions that show FastAPI's focus on high-performance APIs and Joomla's role as a CMS; it is not a claim made verbatim in the source docs.
-
 
 ## Deployment topology and scaling considerations
 
@@ -183,7 +166,6 @@ Deployment topology variants:
 > [!TIP]
 > Run FastAPI in containers and use an orchestration platform (Kubernetes or managed container service). Run Joomla in its own container group with PHP-FPM and a shared file storage layer for media. Keep the read-store (search/cache) accessible to FastAPI nodes only.
 
-
 ## Observability and operational guidance
 
 Observability zones:
@@ -205,7 +187,6 @@ Operational runbooks:
 - DB schema changes: coordinate Joomla upgrades carefully; avoid breaking direct-read adapters in FastAPI if you rely on DB schema.
 - Incident debugging: trace a request end-to-end—client -> CDN -> FastAPI -> read-store -> (optionally) Joomla.
 
-
 ## Security boundaries and recommendations
 
 High-level security rules:
@@ -222,7 +203,6 @@ Data-flow security recommendations:
 
 > [!WARNING]
 > Do not assume Joomla extensions are safe by default. Extensions may introduce vulnerabilities. Use only trusted extensions, keep them updated, and run periodic security scans.
-
 
 ## Staged implementation plan
 
@@ -264,7 +244,6 @@ Phase 5 — Iterate (ongoing)
 > [!TIP]
 > Start with read-only integration. Only consider writes from FastAPI back into Joomla if you have a strong operational reason and an update reconciliation strategy.
 
-
 ## Decision / Action checklist
 
 - Decide whether Joomla remains the canonical content store. (recommended: yes)
@@ -281,7 +260,6 @@ Action checklist (initial sprint)
 - [ ] Configure CDN with cache rules and test invalidation on content publish.
 - [ ] Add basic metrics (request latency, 5xx errors) and logs for FastAPI and the ingest worker.
 
-
 ## Evidence, assumptions, and limitations
 
 Evidence from sources (data retrieval/generation date: 2026-07-13):
@@ -289,7 +267,7 @@ Evidence from sources (data retrieval/generation date: 2026-07-13):
 - FastAPI repository metadata indicates a Python-based framework geared toward high-performance APIs with Starlette and Pydantic as core dependencies and automatic OpenAPI documentation. See the FastAPI canonical repository for project description and latest release notes: [FastAPI canonical repository](https://github.com/fastapi/fastapi) and [FastAPI latest GitHub release (0.139.0)](https://github.com/fastapi/fastapi/releases/tag/0.139.0).
 - Joomla repository metadata documents Joomla as a PHP-based CMS requiring a PHP runtime and a supported RDBMS (MySQL, MariaDB, or PostgreSQL). See the Joomla canonical repository: [Joomla canonical repository](https://github.com/joomla/joomla-cms) and release metadata for guidance on packaging and known issues.
 
-Assumptions and inferred conclusions (explicitly labelled):
+## Assumptions and inferred conclusions (explicitly labelled):
 
 - Inferred architecture: The recommendation to run FastAPI as a separate ASGI service and Joomla as a separate PHP-FPM service is an architectural inference derived from the runtime languages and the responsibilities outlined in the respective repositories. This inference is based on repository descriptions and common production patterns for heterogeneous stacks.
 - Inferred integration best practice: Using a webhook + ingest worker pattern to decouple Joomla publishing from FastAPI read-serving is an inferred best practice; it is not stated verbatim in the provided sources but follows from Joomla being a CMS and FastAPI being optimized for serving APIs.
@@ -299,43 +277,11 @@ Limitations:
 - This guide does not replace detailed security audits or load-testing for your specific workload.
 - Implementation details for Joomla plugins or exact webhook payloads will depend on your Joomla version and installed extensions; consult the Joomla documentation and extension APIs for specifics.
 
-
 ## Sources
 
 - FastAPI canonical repository: https://github.com/fastapi/fastapi
 - FastAPI latest GitHub release: https://github.com/fastapi/fastapi/releases/tag/0.139.0
 - Joomla canonical repository: https://github.com/joomla/joomla-cms
-
-
-## FAQs
-
-Q: Can FastAPI write content back into Joomla (two-way sync)?
-
-A: Technically possible but not recommended as a first approach. Two-way sync introduces complexity: conflict resolution, schema coupling, and permission modeling. Prefer unidirectional publishing from Joomla to FastAPI; if writes are required, design explicit APIs with strong authorization and reconciliation.
-
-Q: Should I run FastAPI and Joomla on the same host? 
-
-A: For proofs-of-concept you can co-locate them, but in production separate them into dedicated service tiers: FastAPI (Python ASGI) and Joomla (PHP-FPM) have different scaling, resource, and security needs.
-
-Q: How do I ensure editorial changes are visible quickly in the API?
-
-A: Use a webhook-based ingest pipeline that updates the read-store and invalidates CDN/cache entries. Keep the ingest worker fast and scale it based on publish throughput.
-
-Q: Does FastAPI require async code to work?
-
-A: FastAPI supports both sync and async endpoints. Use async handlers for I/O-bound operations to benefit from concurrency; sync handlers are supported for blocking operations.
-
-Q: Is it safe to read Joomla's DB directly from FastAPI?
-
-A: It's possible but risks tight coupling to Joomla's schema and migration changes. Prefer using a documented JSON interface or an ingest pipeline that maps data into a stable read model.
-
-Q: Which components should be monitored first?
-
-A: Start with request latency and error rates for FastAPI endpoints, replication lag for DB, queue depth for ingest workers, and cache hit ratio for the CDN.
-
-Q: Where can I find the official docs for FastAPI and Joomla?
-
-A: FastAPI's project and docs are linked from its GitHub repository: https://github.com/fastapi/fastapi. Joomla's source and developer guidance are available from its GitHub repository: https://github.com/joomla/joomla-cms.
 
 ## FAQ
 

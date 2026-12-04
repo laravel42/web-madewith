@@ -22,7 +22,7 @@ tags:
   - "Ecosystem Guide"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/strapi-ecosystem-guide"
+canonical: "https://madewithwhat.net/blog/strapi-ecosystem-guide/"
 image: "/assets/2026/07/25/ecosystem-guide-strapi-42-cover.jpg"
 openGraph:
   title: "Strapi Ecosystem Guide: Core, Integrations, and Evaluation"
@@ -31,47 +31,35 @@ openGraph:
   type: article
 jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Strapi Ecosystem Guide: Core, Integrations, and Evaluation\",\"description\":\"A practical ecosystem map for Strapi: core repo, integration patterns, evaluation criteria, maintenance signals, licensing, and a discovery workflow.\",\"datePublished\":\"2026-11-15\",\"dateModified\":\"2026-11-15\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/strapi-ecosystem-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/25/ecosystem-guide-strapi-42-cover.jpg\",\"keywords\":[\"Strapi\",\"CMS\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Strapi\"}]}"
 ---
-# Strapi Ecosystem Guide: Core, Integrations, and Evaluation
-
 ![Strapi ecosystem cover](/assets/2026/07/25/ecosystem-guide-strapi-42-cover.jpg)
-
-Executive summary
-
-Strapi's public monorepo (strapi/strapi) is the canonical starting point for evaluating the Strapi ecosystem. This guide maps the main repository, surrounding project categories (plugins, design-system, example apps), common integration patterns, objective evaluation criteria, maintenance signals you can measure from the source, licensing considerations, and a practical discovery workflow for technical teams.
-
-The evidence in this article is drawn from the project's canonical GitHub repository and the repository's latest release metadata. Where analysis is inferred from repository structure or README content, those conclusions are explicitly labeled as such. Data retrieval/generation date: 2026-07-13T02:18:32.431602+00:00.
-
-Table of contents
-
-- [Core repository snapshot](#core-repository-snapshot)
-- [Ecosystem categories and roles](#ecosystem-categories-and-roles)
-- [Common integration patterns](#common-integration-patterns)
-- [Evaluation criteria matrix](#evaluation-criteria-matrix)
-- [Maintenance signals and what they mean](#maintenance-signals-and-what-they-mean)
-- [Licensing and legal considerations](#licensing-and-legal-considerations)
-- [Practical discovery and adoption workflow](#practical-discovery-and-adoption-workflow)
-- [Decision checklist / Action checklist](#decision-checklist--action-checklist)
-- [Mermaid diagram: ecosystem overview](#mermaid-diagram-ecosystem-overview)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Sources](#sources)
-- [FAQs](#faqs)
-
----
 
 ## Table of contents
 
+- [Executive summary](#executive-summary)
 - [Core repository snapshot](#core-repository-snapshot)
 - [Ecosystem categories and roles](#ecosystem-categories-and-roles)
 - [Common integration patterns](#common-integration-patterns)
 - [Evaluation criteria matrix](#evaluation-criteria-matrix)
 - [Maintenance signals and what they mean](#maintenance-signals-and-what-they-mean)
+- [How to interpret these signals](#how-to-interpret-these-signals)
 - [Licensing and legal considerations](#licensing-and-legal-considerations)
 - [Practical discovery and adoption workflow](#practical-discovery-and-adoption-workflow)
 - [Decision checklist / Action checklist](#decision-checklist-action-checklist)
 - [Mermaid diagram: ecosystem overview](#mermaid-diagram-ecosystem-overview)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [SEO & publishing metadata](#seo-publishing-metadata)
-- [FAQs](#faqs)
+- [Evidence used](#evidence-used)
+- [Assumptions and inferred conclusions (explicitly labeled)](#assumptions-and-inferred-conclusions-explicitly-labeled)
+- [Limitations](#limitations)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
+
+Strapi's public monorepo (strapi/strapi) is the canonical starting point for evaluating the Strapi ecosystem. This guide maps the main repository, surrounding project categories (plugins, design-system, example apps), common integration patterns, objective evaluation criteria, maintenance signals you can measure from the source, licensing considerations, and a practical discovery workflow for technical teams.
+
+The evidence in this article is drawn from the project's canonical GitHub repository and the repository's latest release metadata. Where analysis is inferred from repository structure or README content, those conclusions are explicitly labeled as such. Data retrieval/generation date: 2026-07-13T02:18:32.431602+00:00.
+
+---
 
 ## Core repository snapshot
 
@@ -168,7 +156,7 @@ Key repository signals you can gather programmatically or by inspection:
 - Presence of CI workflows and badges — suggests automated checks are being run for PRs and releases (the README references tests and CI badges).
 - Issue activity and discussions — active discussions and a public roadmap (feedback site referenced) indicate channels for feature requests and bug reporting.
 
-How to interpret these signals
+## How to interpret these signals
 
 - Frequent releases with clear changelogs: easier to plan upgrades (observed: v5.50.1 release with detailed changelog entries).
 - Large number of open issues: signal high activity or backlog — investigate labels, recent comments, and maintainer responses before drawing conclusions.
@@ -250,18 +238,18 @@ flowchart LR
 
 ## Evidence, assumptions, and limitations
 
-Evidence used
+## Evidence used
 
 - Canonical repository metadata and README content from [strapi/strapi](https://github.com/strapi/strapi).
 - Latest release metadata for v5.50.1 from the repository releases page: [v5.50.1](https://github.com/strapi/strapi/releases/tag/v5.50.1).
 - Local images embedded in this article (cover and data visual).
 
-Assumptions and inferred conclusions (explicitly labeled)
+## Assumptions and inferred conclusions (explicitly labeled)
 
 - Inferred: The project is organized as a central monorepo with separate first-party supporting repos. This inference is drawn from the README where the repo is described and a list of other repositories is given. The inference is about repository structure and project organization only; it does not claim internal CI policies or governance.
 - Inferred: Plugin and extension points exist and are intended for third-party integrations because the README and docs references a plugin system and plugin development docs. This is an architectural inference from public documentation references.
 
-Limitations
+## Limitations
 
 - This guide relies solely on public repository metadata and release notes supplied in the editorial data. It does not include private roadmap items, internal telemetry, or non-public adoption statistics.
 - Star, fork, and issue counts are time-bound signals captured on 2026-07-13T02:18:32Z. They are not measures of production usage, quality, or security.
@@ -274,78 +262,6 @@ Limitations
 - Strapi latest GitHub release (v5.50.1): https://github.com/strapi/strapi/releases/tag/v5.50.1
 
 ---
-
-## SEO & publishing metadata
-
-Canonical URL: https://madewithwhat.net/strapi-ecosystem-guide
-
-Open Graph fields
-
-- og:title: Strapi Ecosystem Guide: Core, Integrations, and Evaluation
-- og:description: A practical ecosystem map for Strapi: core repo, integration patterns, evaluation criteria, maintenance signals, licensing considerations, and discovery workflow.
-- og:url: https://madewithwhat.net/strapi-ecosystem-guide
-- og:image: /assets/2026/07/25/ecosystem-guide-strapi-42-cover.jpg
-
-Article schema (JSON-LD)
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Strapi Ecosystem Guide: Core, Integrations, and Evaluation",
-  "author": {
-    "@type": "Organization",
-    "name": "MadeWithWhat"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "MadeWithWhat",
-    "url": "https://madewithwhat.net"
-  },
-  "datePublished": "2026-11-15",
-  "dateModified": "2026-07-13",
-  "mainEntityOfPage": "https://madewithwhat.net/strapi-ecosystem-guide"
-}
-```
-
----
-
-## FAQs
-
-1. What is the authoritative source for Strapi's codebase?
-
-The authoritative source is the GitHub repository at https://github.com/strapi/strapi. That repository is the canonical project repository referenced by Strapi's public documentation.
-
-2. How current is the repository data in this guide?
-
-Repository metadata and release notes were observed on 2026-07-13T02:18:32Z. The latest release cited is v5.50.1 published on 2026-07-08.
-
-3. Does Strapi provide a managed hosting option?
-
-The project's README and documentation reference a managed offering (Strapi Cloud) and link to cloud documentation and deployment resources in the project metadata; for contractual or pricing details consult the project website.
-
-4. What does the "NOASSERTION" license field mean for Strapi?
-
-"NOASSERTION" in the SPDX license field means the repository metadata does not declare an SPDX-recognized license identifier in that field. It is a factual flag to review the repository for a LICENSE file or reach out to legal counsel before commercial use.
-
-5. Are GitHub stars a measure of production usage?
-
-No. GitHub stars indicate interest or community signals. They are not a reliable measure of production adoption, performance, or security.
-
-6. How should teams validate third-party plugins or community tools?
-
-Follow the evaluation criteria in this guide: verify that a plugin is listed or referenced by the official docs, confirm recent activity and CI/testing, inspect license files, and run a disposable integration test before production rollout.
-
----
-
-[!TIP]
-Embed the project's official documentation (linked from the canonical repo) into your internal onboarding docs so engineers reach the authoritative guides rather than community forks.
-
-[!NOTE]
-If you need programmatic checks: extract `pushed_at`, `stargazers_count`, and `latest_release` from the GitHub API at evaluation time to keep signals current.
-
-[!WARNING]
-Do not assume that a large number of open issues equals poor quality. Investigate issue labels, recent activity, and maintainer responses to understand backlog vs. active triage.
 
 ## FAQ
 

@@ -22,7 +22,7 @@ tags:
   - "Architecture Analysis"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/drupal-architecture-analysis"
+canonical: "https://madewithwhat.net/blog/drupal-architecture-analysis/"
 image: "/assets/2026/07/10/architecture-analysis-drupal-16-cover.jpg"
 openGraph:
   title: "Drupal core architecture — drupal/drupal analysis"
@@ -53,39 +53,31 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 ![Drupal project cover image](/assets/2026/07/10/architecture-analysis-drupal-16-cover.jpg)
 
-Executive summary
+## Table of contents
+
+- [Executive summary](#executive-summary)
+- [Repository snapshot and metadata](#repository-snapshot-and-metadata)
+- [High-level architecture (explicit evidence vs inferred)](#high-level-architecture-explicit-evidence-vs-inferred)
+- [Extension points and module model](#extension-points-and-module-model)
+- [INFERRED extension model details (explicitly labeled):](#inferred-extension-model-details-explicitly-labeled)
+- [Operational implications and scaling boundaries](#operational-implications-and-scaling-boundaries)
+- [Deployment and upgrade considerations (inferred)](#deployment-and-upgrade-considerations-inferred)
+- [Inferred operational practices:](#inferred-operational-practices)
+- [Decision checklist (Action checklist)](#decision-checklist-action-checklist)
+- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
+- [Assumptions (explicitly labeled INFERRED):](#assumptions-explicitly-labeled-inferred)
+- [Tables: architecture summary and scaling actions](#tables-architecture-summary-and-scaling-actions)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
 
 Drupal's GitHub mirror (drupal/drupal) is a canonical source for Drupal core's repository metadata and top-level guidance but is explicitly described as a mirror and points contributors to Drupal.org for development workflows. From the repository metadata and README we can confirm this repo is PHP-based, uses a /core subdirectory (citations below), and functions primarily as a distribution of Drupal core rather than a place that accepts pull requests on GitHub.
 
 Using only repository evidence and the README text, this analysis maps explicitly observable artifacts (metadata, readme references, and visible file paths mentioned in the README), enumerates plausible architecture components as INFERRED items, explains operational implications and scaling boundaries, and documents what public metadata does not reveal. All inferences from non-explicit files or expected Drupal conventions are labeled as INFERRED.
 
-Table of contents
-
-- [Repository snapshot and metadata](#repository-snapshot-and-metadata)
-- [High-level architecture (explicit evidence vs inferred)](#high-level-architecture-explicit-evidence-vs-inferred)
-- [Extension points and module model](#extension-points-and-module-model)
-- [Operational implications and scaling boundaries](#operational-implications-and-scaling-boundaries)
-- [Deployment and upgrade considerations (inferred)](#deployment-and-upgrade-considerations-inferred)
-- [Decision checklist (Action checklist)](#decision-checklist-action-checklist)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Sources](#sources)
-- [FAQs](#faqs)
-
-
 > [!NOTE]
 > Repository signals for Drupal were collected at generation time and should be re-checked before production decisions.
-
-## Table of contents
-
-- [Repository snapshot and metadata](#repository-snapshot-and-metadata)
-- [High-level architecture (explicit evidence vs inferred)](#high-level-architecture-explicit-evidence-vs-inferred)
-- [Extension points and module model](#extension-points-and-module-model)
-- [Operational implications and scaling boundaries](#operational-implications-and-scaling-boundaries)
-- [Deployment and upgrade considerations (inferred)](#deployment-and-upgrade-considerations-inferred)
-- [Decision checklist (Action checklist)](#decision-checklist-action-checklist)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Tables: architecture summary and scaling actions](#tables-architecture-summary-and-scaling-actions)
-- [FAQs](#faqs)
 
 ## Repository snapshot and metadata
 
@@ -111,7 +103,6 @@ This table compiles the repository metadata that is explicitly available from th
 [!NOTE]
 The repository is explicitly a mirror and the README instructs contributors to use Drupal.org workflows. This affects where authoritative development data (issues, merge requests, contribution history) live.
 
-
 ## High-level architecture (explicit evidence vs inferred)
 
 This section separates architecture elements we can directly confirm from the README and repository metadata, and those we infer based on repository layout references and Drupal's documented structure (not from unprovided files). Every inferred statement is labeled.
@@ -127,10 +118,8 @@ Architecture components table
 | Modular extension points (modules, themes, profiles) | INFERRED: README references modules ecosystem and /core; typical PHP CMS separation inferred from referenced paths and ecosystem structure | Inferred — labeled INFERRED |
 | Typical runtime components (HTTP front controller, bootstrap, database drivers) | INFERRED: not present as explicit files in provided metadata, but standard for PHP CMS and referenced by /core/USAGE.txt link | Inferred — labeled INFERRED |
 
-
 > [!TIP]
 > When mapping architecture from a mirror repo, treat README links to internal paths (like /core/USAGE.txt) as strong signals of structure; but validate by cloning the repo or visiting the canonical Drupal.org sources for full listings.
-
 
 ### Visual: inferred component interactions
 
@@ -149,7 +138,6 @@ flowchart LR
 
 All arrows from runtime infrastructure and external modules are INFERRED relationships; the only explicit repository path in the supplied data is /core references in the README.
 
-
 ## Extension points and module model
 
 What we can say from the README and repository metadata:
@@ -158,14 +146,13 @@ What we can say from the README and repository metadata:
 
 - The README links directly to documentation and change records, which are primary sources for how extension APIs evolve. These links are explicit evidence that extension stability and change history are documented outside the GitHub mirror.
 
-INFERRED extension model details (explicitly labeled):
+## INFERRED extension model details (explicitly labeled):
 
 - INFERRED: Extension types likely include modules and themes. The README's language about "extending core feature set" and the historical convention of Drupal suggests separable extension packaging (INFERRED).
 
 - INFERRED: Extension discovery and lifecycle (install/enable/disable) will be handled by core code in /core. The README's reference to /core/USAGE.txt implies runtime and administrative usage guides live in core (INFERRED).
 
 Operational implication: Because the repository is a mirror and links to an external ecosystem, production deployments should manage contributed modules and upstream core separately. The README explicitly directs users to the Drupal.org module registry for third-party modules, which is the authoritative location for contributed projects.
-
 
 ## Operational implications and scaling boundaries
 
@@ -192,12 +179,11 @@ Scaling boundaries (inferred):
 
 - INFERRED: Caching and reverse proxies (e.g., Varnish, CDNs) are commonly used with CMS platforms to scale anonymous traffic; the README's emphasis on "ranging from personal weblogs to large community-driven websites" implies that deployment patterns must accommodate very different scale profiles, but specific caching mechanisms are not described in the supplied repository metadata (INFERRED).
 
-
 ## Deployment and upgrade considerations (inferred)
 
 What the README explicitly tells us: it links to change records and upgrade guidance. That makes change history and upgrade notes authoritative on Drupal.org, not GitHub.
 
-Inferred operational practices:
+## Inferred operational practices:
 
 - INFERRED: Deployments should treat the mirror like a release artifact source (clone to a CI pipeline or use packaged releases published elsewhere). The README's "PRs are not accepted on GitHub" guidance implies GitHub is not the canonical contribution location, so deployment automation must reference the canonical release artifacts or Drupal.org CI (INFERRED).
 
@@ -205,10 +191,8 @@ Inferred operational practices:
 
 - INFERRED: The repository contains license information under /core/LICENSE.txt per the README; legal and compliance checks should use that file (explicit link) but the top-level GitHub license metadata is Unknown, so automated license scanners should read the file rather than relying solely on GitHub's license field (explicit and practical inference).
 
-
 [!TIP]
 Always cross-reference the GitHub mirror with the canonical Drupal.org project pages when planning upgrades or applying security patches. The mirror explicitly redirects contributors to Drupal.org for authoritative workflows.
-
 
 ## Decision checklist (Action checklist)
 
@@ -218,7 +202,6 @@ Always cross-reference the GitHub mirror with the canonical Drupal.org project p
 - [ ] Do not rely on GitHub license metadata; inspect /core/LICENSE.txt referenced in the README.  
 - [ ] When designing scaling architecture, plan for PHP runtime, database performance, and external caching layers (INFERRED).  
 
-
 ## Evidence, assumptions, and limitations
 
 Evidence (explicit, cite):
@@ -227,7 +210,7 @@ Evidence (explicit, cite):
 - README includes references to /core/USAGE.txt and /core/LICENSE.txt — confirming a core directory is present or expected (README content provided in repository metadata).
 - The GitHub metadata lists PHP as the repository language, default branch = main, stars/forks/watchers numbers, updated/pushed timestamps, and open_issues = 0 (provided in the job metadata).
 
-Assumptions (explicitly labeled INFERRED):
+## Assumptions (explicitly labeled INFERRED):
 
 - INFERRED: The repository implements a classic CMS separation of core and contributed modules/themes — the README's references to modules and /core imply separation but do not enumerate directories beyond /core.
 - INFERRED: Runtime components (web server, PHP-FPM, database) and caching layers are typical operational elements for Drupal deployments; these are not described in the supplied metadata and are inferences based on the PHP language and CMS claim.
@@ -237,7 +220,6 @@ Limitations — what public metadata does not reveal (and you should not assume)
 - The mirror does not reveal full issue history, merge request detail, or CI pipelines — README explicitly points to Drupal.org for the issue queue and merge requests. Do not assume GitHub issues or PRs reflect the active development process.  
 - No package release metadata is included in the provided fields (latest_release = null). Do not assume what release strategy or numbering is used without consulting the canonical project pages.  
 - Security posture, vulnerability status, or the presence/absence of specific CVEs cannot be determined from these repository metadata fields alone. The README points to a security advisories page on Drupal.org for such information.  
-
 
 ## Tables: architecture summary and scaling actions
 
@@ -258,41 +240,9 @@ Scaling actions (practical checklist)
 | Use Drupal.org for security advisories and issues | README points to Security advisories page and issue queue | Explicit |
 | Design deployment with stateless web tier and stateful DB/cache | PHP runtime and CMS nature imply common patterns for scaling (INFERRED) | Inferred |
 
-
 ## Sources
 
 - Drupal canonical repository: https://github.com/drupal/drupal
-
-
-## FAQs
-
-Q: Is this GitHub repository the authoritative place for Drupal development?  
-A: No. The repository is explicitly a verbatim mirror and the README instructs contributors to use Drupal.org for development workflows and issue tracking ([drupal/drupal on GitHub](https://github.com/drupal/drupal)).
-
-Q: Can I file a pull request on GitHub to change Drupal core?  
-A: The README states that PRs are not accepted on GitHub and directs contributors to Drupal.org; treat GitHub as a read-only mirror for contributions ([drupal/drupal on GitHub](https://github.com/drupal/drupal)).
-
-Q: What language is Drupal core implemented in?  
-A: The repository's primary language is listed as PHP in the GitHub metadata.
-
-Q: Where should I look for security advisories and notifications?  
-A: The README links to the Drupal.org Security advisories page and suggests subscribing mechanisms are available there ([drupal/drupal README links](https://github.com/drupal/drupal)).
-
-Q: Does the GitHub repository include license information?  
-A: The GitHub license field is Unknown in the provided metadata, but the README references /core/LICENSE.txt — you should read that file for licensing details.
-
-Q: Are the open-issues on GitHub a reliable defect count?  
-A: No. The open_issues number in the repository metadata should not be interpreted as a defect count; the README points to Drupal.org issue queues as the canonical issue tracker.
-
-
-[!NOTE]
-This analysis used only the supplied repository metadata and README contents. Statements labeled INFERRED are explicitly flagged and should be validated against the canonical Drupal.org project and the checked-out repository contents.
-
-[!WARNING]
-Do not treat GitHub stars, forks, or watchers as measures of production usage. The README and repository metadata position this repo primarily as a mirror and a reference endpoint.
-
-[!TIP]
-For architects: clone the repository and inspect /core directly, then cross-reference change records and the module registry on Drupal.org before making production design decisions.
 
 ## FAQ
 

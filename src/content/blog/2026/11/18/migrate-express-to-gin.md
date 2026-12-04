@@ -1,6 +1,6 @@
 ---
 title: "Migrate from Express to Gin: Decision & Execution Guide"
-description: "A practical decision and execution guide to migrate an HTTP service from Express (Node.js) to Gin (Go), covering suitability, inventory, risks, phased plan, tests, and."
+description: "A practical decision and execution guide to migrate an HTTP service from Express (Node.js) to Gin (Go), covering suitability, inventory, risks, phased plan, tests."
 excerpt: "Concrete guidance to decide whether to move a Node/Express codebase to Gin (Go) and how to execute that migration in phases with tests, data/API considerations, and rollback gates."
 slug: "migrate-express-to-gin"
 date: "2026-11-18"
@@ -24,7 +24,7 @@ tags:
   - "Gin"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/migrate-express-to-gin"
+canonical: "https://madewithwhat.net/blog/migrate-express-to-gin/"
 image: "/assets/2026/07/27/migration-guide-express-gin-49-cover.jpg"
 openGraph:
   title: "Migrate from Express to Gin: Decision & Execution Guide"
@@ -35,47 +35,9 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 ---
 ![Express–Gin migration cover](/assets/2026/07/27/migration-guide-express-gin-49-cover.jpg)
 
-Executive summary
-
-Express and Gin are both minimal web frameworks focused on building HTTP services, but they target different language runtimes: Express is a JavaScript framework running on Node.js, while Gin is a Go framework. The canonical repositories used for this guide are the Express repo [expressjs/express](https://github.com/expressjs/express) and the Gin repo [gin-gonic/gin](https://github.com/gin-gonic/gin). This guide uses those repositories and their published release notes as the evidence base (data retrieved/generated: 2026-07-13T02:29:03Z).
-
-If your primary goals are to reduce per-request CPU/memory overhead, adopt a compiled language, or consolidate services around Go tooling, migration can be justified. If instead your app relies heavily on the Node.js ecosystem (npm modules, dynamic JavaScript middleware) or your team lacks Go expertise and hiring runway, a migration will introduce substantial porting and maintenance cost. The rest of this document gives a decision checklist, a phased execution plan, compatibility risks, test strategy, data/API considerations, rollback gates, and cases where migration is not justified.
-
-Table of contents
-
-- [When to consider migrating](#when-to-consider-migrating)
-- [Suitability assessment (quick matrix)](#suitability-assessment-quick-matrix)
-- [Inventory and compatibility risks](#inventory-and-compatibility-risks)
-  - [Language and runtime differences](#language-and-runtime-differences)
-  - [Middleware and ecosystem](#middleware-and-ecosystem)
-- [Phased migration plan](#phased-migration-plan)
-  - [Phase 0 — Discovery & alignment](#phase-0---discovery--alignment)
-  - [Phase 1 — Strangler: proxy + green endpoints](#phase-1---strangler-proxy--green-endpoints)
-  - [Phase 2 — Incremental porting & testing](#phase-2---incremental-porting--testing)
-  - [Phase 3 — Cutover and monitoring](#phase-3---cutover-and-monitoring)
-  - [Phase 4 — Decommission and learn](#phase-4---decommission-and-learn)
-- [Test strategy and validation gates](#test-strategy-and-validation-gates)
-- [Data, API, and contract concerns](#data-api-and-contract-concerns)
-- [Rollback points and gate criteria](#rollback-points-and-gate-criteria)
-- [Where migration is not justified](#where-migration-is-not-justified)
-- [Decision / Action checklist](#decision--action-checklist)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Mermaid migration flow diagram](#mermaid-migration-flow-diagram)
-- [FAQs](#faqs)
-- [Sources](#sources)
-
-
-> [!NOTE]
-> Repository signals for Express were collected at generation time and should be re-checked before production decisions.
-
-> [!TIP]
-> Start with a narrow integration spike, then expand scope only after observability and rollback paths are in place.
-
-> [!WARNING]
-> GitHub stars, fork counts, and open-issue totals are weak proxies for security or operational readiness.
-
 ## Table of contents
 
+- [Executive summary](#executive-summary)
 - [When to consider migrating](#when-to-consider-migrating)
 - [Suitability assessment (quick matrix)](#suitability-assessment-quick-matrix)
 - [Inventory and compatibility risks](#inventory-and-compatibility-risks)
@@ -89,7 +51,23 @@ Table of contents
 - [Mermaid migration flow diagram](#mermaid-migration-flow-diagram)
 - [Embedded data image](#embedded-data-image)
 - [Tables you can copy into your tracker](#tables-you-can-copy-into-your-tracker)
-- [FAQs](#faqs)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
+
+Express and Gin are both minimal web frameworks focused on building HTTP services, but they target different language runtimes: Express is a JavaScript framework running on Node.js, while Gin is a Go framework. The canonical repositories used for this guide are the Express repo [expressjs/express](https://github.com/expressjs/express) and the Gin repo [gin-gonic/gin](https://github.com/gin-gonic/gin). This guide uses those repositories and their published release notes as the evidence base (data retrieved/generated: 2026-07-13T02:29:03Z).
+
+If your primary goals are to reduce per-request CPU/memory overhead, adopt a compiled language, or consolidate services around Go tooling, migration can be justified. If instead your app relies heavily on the Node.js ecosystem (npm modules, dynamic JavaScript middleware) or your team lacks Go expertise and hiring runway, a migration will introduce substantial porting and maintenance cost. The rest of this document gives a decision checklist, a phased execution plan, compatibility risks, test strategy, data/API considerations, rollback gates, and cases where migration is not justified.
+
+> [!NOTE]
+> Repository signals for Express were collected at generation time and should be re-checked before production decisions.
+
+> [!TIP]
+> Start with a narrow integration spike, then expand scope only after observability and rollback paths are in place.
+
+> [!WARNING]
+> GitHub stars, fork counts, and open-issue totals are weak proxies for security or operational readiness.
 
 ## When to consider migrating
 
@@ -100,7 +78,6 @@ Inference (labeled): Because the two frameworks target different runtimes (JavaS
 
 [!NOTE]
 This guide treats repository metadata and release notes from the canonical repositories as the evidence base. Data generation timestamp: 2026-07-13T02:29:03Z.
-
 
 ## Suitability assessment (quick matrix)
 
@@ -113,7 +90,6 @@ This table summarizes where Express and Gin differ in a way that matters for a m
 | Ecosystem & middleware | Large Node/npm ecosystem; many middleware modules integrated into Express apps (Express README & examples) | Go ecosystem with gin-contrib and community middleware (Gin README references gin-contrib) | Middleware and third-party libraries must be re-evaluated and ported or replaced. |
 | Team skills | JavaScript/Node proficiency required | Go proficiency required | Team capability is a primary gating factor. |
 | Deploy model | Typical Node deployment (npm, Node runtime) | Typical Go deployment (compiled binary) | Operational model changes: build pipelines, container images, observability. |
-
 
 ## Inventory and compatibility risks
 
@@ -135,7 +111,6 @@ Include a lightweight table that you can fill during discovery:
 |---|---:|---:|---|
 | Example: /api/users GET | routes/users.js | High | Needs route + JSON binding + DB access; map to Gin route with binding and DB driver |
 
-
 ### Language and runtime differences
 
 - Fact: Express is JavaScript on Node.js; Gin is Go ([Express repo](https://github.com/expressjs/express), [Gin repo](https://github.com/gin-gonic/gin)).
@@ -145,7 +120,6 @@ Inference (labeled): This implies differences in concurrency model (Node's event
 [!TIP]
 During discovery, tag code that relies on dynamic `require` or runtime evaluation — these patterns are common in Node and have no direct equivalent in compiled Go.
 
-
 ### Middleware and ecosystem
 
 - Evidence: Express supports many template engines and HTTP helpers in its README; Gin lists `gin-contrib` and an ecosystem of middleware in its README.
@@ -154,7 +128,6 @@ Inference (labeled): You will likely replace middleware with Go-native libraries
 
 [!WARNING]
 Do not assume a 1:1 feature parity for all middleware. Some npm modules may offer behavior not available in existing gin-contrib packages; those will need either custom implementation or different trade-offs.
-
 
 ## Phased migration plan
 
@@ -171,7 +144,6 @@ flowchart LR
   D -->|If severe issues| F
 ```
 
-
 ### Phase 0 - Discovery & alignment
 
 Goals:
@@ -185,7 +157,6 @@ Outputs:
 - Component inventory spreadsheet with owner, complexity, and chosen Go alternative.
 - Test harness templates for each endpoint (API contract tests).
 
-
 ### Phase 1 - Strangler: proxy + green endpoints
 
 Approach:
@@ -197,7 +168,6 @@ Validation gates:
 
 - Contract tests pass for endpoints routed to Gin.
 - No regressions in latency and error rate above agreed thresholds.
-
 
 ### Phase 2 - Incremental porting & testing
 
@@ -216,7 +186,6 @@ Testing:
 - Contract (consumer-driven) tests between services.
 - Integration tests that exercise DB and third-party integrations.
 
-
 ### Phase 3 - Cutover and monitoring
 
 Approach:
@@ -226,14 +195,12 @@ Approach:
 
 Cutover gate (example, inference-labeled): When 95% of calls for all routes are served by Gin and SLOs are met for a sustained period (e.g., 24–72 hours depending on your SLAs), plan the final switch.
 
-
 ### Phase 4 - Decommission and learn
 
 - Decommission the Express service after final validation and prepare a post-mortem capturing porting issues and operational changes.
 
 [!TIP]
 Keep the Express deployment and its logs archived but not active for a cooldown period. This speeds rollback if an unexpected problem appears after decommission.
-
 
 ## Test strategy and validation gates
 
@@ -254,10 +221,8 @@ A basic gate matrix:
 | Integration tests | Success against staging dependencies | CI integration job |
 | Performance gate | No regression beyond agreed threshold | Benchmark/load test results (staging) |
 
-
 [!WARNING]
 Do not skip contract tests. When migrating languages, small differences in JSON field naming, default values, or error response codes are a common source of production incidents.
-
 
 ## Data, API, and contract concerns
 
@@ -272,7 +237,6 @@ Porting checklist for APIs:
 
 If the Express app uses runtime schema transformations or dynamic fields, mark these as higher risk and document behavior to replicate in Go.
 
-
 ## Rollback points and gate criteria
 
 Plan explicit rollback gates at each phase:
@@ -283,7 +247,6 @@ Plan explicit rollback gates at each phase:
 
 [!TIP]
 Automate traffic routing in your API gateway (labels or feature flags) so rollbacks are configuration changes rather than code deployments.
-
 
 ## Where migration is not justified
 
@@ -296,7 +259,6 @@ The following are decision points (inferences labeled) where migration is likely
 [!NOTE]
 These are inferred decision criteria based on the language/runtime differences between Express and Gin in the canonical repositories. Use your team and business context to evaluate them.
 
-
 ## Decision / Action checklist
 
 - [ ] Inventory all HTTP endpoints, middleware, and external integrations.
@@ -308,7 +270,6 @@ These are inferred decision criteria based on the language/runtime differences b
 - [ ] Expand porting in small batches with automation for tests and canary traffic.
 - [ ] Define and automate rollback gates at each phase.
 - [ ] Schedule decommission window and post-mortem after final cutover.
-
 
 ## Evidence, assumptions, and limitations
 
@@ -325,7 +286,6 @@ These are inferred decision criteria based on the language/runtime differences b
 - Limitations:
   - This guide does not include code-level port examples beyond conceptual patterns because porting requires project-specific code and dependency mapping.
   - Third-party compatibility for every npm package and Go equivalent cannot be exhaustively enumerated within this document; the inventory step is required to surface those specifics.
-
 
 ## Mermaid migration flow diagram
 
@@ -344,11 +304,9 @@ stateDiagram-v2
   Decommission --> [*]
 ```
 
-
 ## Embedded data image
 
 ![Migration inventory example](/assets/2026/07/27/migration-guide-express-gin-49-data.jpg)
-
 
 ## Tables you can copy into your tracker
 
@@ -362,7 +320,6 @@ Table: High-level migration tasks
 | Port first endpoints | Service owner | Endpoint contract tests | Contract tests pass; no major functional regressions |
 | Performance testing | SRE | Baseline metrics | No unacceptable regression vs baseline |
 
-
 Table: Common migration risks and mitigations
 
 | Risk | Why it matters | Mitigation |
@@ -371,58 +328,11 @@ Table: Common migration risks and mitigations
 | Behavioral differences in JSON binding | Field naming and defaulting differ | Use contract tests and schema validation to lock behavior |
 | Operational differences | Build and deploy artifacts change (node runtime vs compiled binary) | Update CI pipelines, container images, and runbooks in Phase 0 |
 
-
-## FAQs
-
-1. Q: Can I perform an automated transpile from Express JS to Gin?
-   A: No canonical transpiler exists in the evidence used for this guide. Because Express is JavaScript running on Node.js and Gin is a Go framework, migration requires manual porting and reimplementation of handlers and middleware.
-
-2. Q: Will Gin always be faster than Express for my app?
-   A: Gin's README positions it as a high-performance Go framework; however, any performance gain is workload-dependent. The guide recommends benchmarking your specific workload during Phase 0 and Phase 2 before assuming gains.
-
-3. Q: Should I migrate everything at once or incrementally?
-   A: Incremental migration (strangler pattern) is recommended. It reduces blast radius, lets you validate contracts and performance incrementally, and provides clear rollback gates.
-
-4. Q: Do I have to rewrite database access code?
-   A: Typically yes. Database drivers and ORMs differ between Node and Go. The inventory step should record database usage and select appropriate Go drivers or ORMs to replace the Node code.
-
-5. Q: How long will the migration take?
-   A: Time depends on application size, dependency complexity, and team experience. The guide avoids arbitrary time estimates — perform the inventory to derive a realistic schedule.
-
-6. Q: Can I keep a mixed architecture (some services in Node, some in Go)?
-   A: Yes. The strangler approach explicitly supports a hybrid state during migration and beyond. Keep clear ownership boundaries and contract tests to manage the hybrid architecture.
-
-
 ## Sources
 
 - Express canonical repository: https://github.com/expressjs/express
 - Express latest GitHub release: https://github.com/expressjs/express/releases/tag/v5.2.1
 - Gin canonical repository: https://github.com/gin-gonic/gin
-
-
-SEO & schema
-
-- Primary keyphrase: express
-- Secondary keyphrases: gin, nodejs to go migration, express to gin, http framework migration
-- Canonical URL: https://madewithwhat.net/migrate-express-to-gin
-- Open Graph title: Migrate from Express to Gin: Decision & Execution Guide
-- Open Graph description: A practical decision and execution guide to migrate an HTTP service from Express (Node.js) to Gin (Go), covering suitability, inventory, risks, tests, and rollbacks.
-
-Article schema (JSON-LD):
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "Migrate from Express to Gin: Decision & Execution Guide",
-  "datePublished": "2026-11-18",
-  "dateModified": "2026-07-13T02:29:03Z",
-  "author": {"@type": "Organization", "name": "MadeWithWhat"},
-  "publisher": {"@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net"},
-  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://madewithwhat.net/migrate-express-to-gin"},
-  "keywords": "express, gin, migration, nodejs to go migration"
-}
-```
 
 ## FAQ
 

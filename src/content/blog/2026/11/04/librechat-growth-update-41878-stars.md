@@ -24,7 +24,7 @@ tags:
   - "Release News"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/librechat-growth-update-41878-stars"
+canonical: "https://madewithwhat.net/blog/librechat-growth-update-41878-stars/"
 image: "/assets/2026/07/22/release-news-librechat-3-cover.jpg"
 openGraph:
   title: "LibreChat Growth Update: 41,878 Stars and 690 Open Issues"

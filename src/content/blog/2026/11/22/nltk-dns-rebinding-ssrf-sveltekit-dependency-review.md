@@ -25,7 +25,7 @@ tags:
   - "GitHub"
   - "Open Source"
   - "CVE-2026-12075"
-canonical: "https://madewithwhat.net/blog/nltk-dns-rebinding-ssrf-sveltekit-dependency-review"
+canonical: "https://madewithwhat.net/blog/nltk-dns-rebinding-ssrf-sveltekit-dependency-review/"
 image: "/assets/2026/07/29/security-alert-sveltekit-4-cover.jpg"
 openGraph:
   title: "NLTK DNS-Rebinding SSRF: No Direct Impact on SvelteKit"
@@ -34,15 +34,15 @@ openGraph:
   type: article
 jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"NLTK DNS-Rebinding SSRF: No Direct Impact on SvelteKit\",\"description\":\"CVE-2026-12075 affects NLTK's pathsec filter in Python. SvelteKit applications are not directly vulnerable but may be impacted through Python data pipelines.\",\"datePublished\":\"2026-11-22\",\"dateModified\":\"2026-11-22\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/nltk-dns-rebinding-ssrf-sveltekit-dependency-review\",\"image\":\"https://madewithwhat.net/assets/2026/07/29/security-alert-sveltekit-4-cover.jpg\",\"keywords\":[\"SvelteKit\",\"Frameworks\",\"Security Alert\",\"GitHub\",\"Open Source\",\"CVE-2026-12075\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"SvelteKit\"}]}"
 ---
-# NLTK DNS-Rebinding SSRF: No Direct Impact on SvelteKit
-
 ![Security alert banner showing NLTK vulnerability advisory](/assets/2026/07/29/security-alert-sveltekit-4-cover.jpg)
 
 A high-severity DNS-rebinding vulnerability ([CVE-2026-12075](https://github.com/advisories/GHSA-qvv7-cg9c-w4x3)) has been disclosed in the Natural Language Toolkit (NLTK) Python library, affecting versions up to and including 3.9.4. The vulnerability allows attackers to bypass the `nltk.pathsec` Server-Side Request Forgery (SSRF) filter through DNS rebinding, enabling unauthorized access to internal services, cloud metadata endpoints, and potentially exposing IAM credentials.
 
 **SvelteKit itself is not vulnerable.** SvelteKit is a JavaScript framework for building web applications and does not depend on NLTK. However, full-stack applications that combine a SvelteKit frontend with Python-based data processing, content analysis, or natural language processing pipelines may be indirectly exposed if those backend services use vulnerable NLTK versions. This advisory provides SvelteKit maintainers with the context needed to assess whether any Python dependencies in their broader application ecosystem require remediation.
 
-## Table of Contents
+---
+
+## Table of contents
 
 - [Vulnerability Overview](#vulnerability-overview)
 - [SvelteKit Applicability Assessment](#sveltekit-applicability-assessment)
@@ -55,8 +55,6 @@ A high-severity DNS-rebinding vulnerability ([CVE-2026-12075](https://github.com
 - [Evidence, Assumptions, and Limitations](#evidence-assumptions-and-limitations)
 - [Sources](#sources)
 - [FAQ](#faq)
-
----
 
 ## Vulnerability Overview
 

@@ -24,7 +24,7 @@ tags:
   - "Release News"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/django-february-2026-development-snapshot"
+canonical: "https://madewithwhat.net/blog/django-february-2026-development-snapshot/"
 image: "/assets/2026/08/01/release-news-django-13-cover.jpg"
 openGraph:
   title: "Django Repository Activity: February 2026 Development Snapshot"
@@ -33,8 +33,6 @@ openGraph:
   type: article
 jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Django Repository Activity: February 2026 Development Snapshot\",\"description\":\"Technical analysis of Django's development state as of February 2026, including repository metrics, open issues, contribution patterns, and upgrade considerations.\",\"datePublished\":\"2026-11-25\",\"dateModified\":\"2026-11-25\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/django-february-2026-development-snapshot\",\"image\":\"https://madewithwhat.net/assets/2026/08/01/release-news-django-13-cover.jpg\",\"keywords\":[\"Django\",\"Frameworks\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Django\"}]}"
 ---
-# Django Repository Activity: February 2026 Development Snapshot
-
 ![Django framework repository overview](../../assets/2026/08/01/release-news-django-13-cover.jpg)
 
 The [Django repository](https://github.com/django/django) shows sustained engineering activity as of early February 2026, with the most recent push recorded on August 2, 2026—though this appears to reflect data-collection timing rather than a future timestamp. With 88,318 stars, 34,074 forks, and 2,283 watchers, Django maintains its position as one of Python's most-watched web frameworks. The repository currently reports 449 open issues, providing a window into both active development priorities and community-reported friction points.
@@ -43,7 +41,9 @@ Unlike many framework projects that bundle formal release announcements with cha
 
 ---
 
-## Table of Contents
+---
+
+## Table of contents
 
 - [Repository Health and Community Indicators](#repository-health-and-community-indicators)
 - [Development Activity Patterns](#development-activity-patterns)
@@ -55,8 +55,6 @@ Unlike many framework projects that bundle formal release announcements with cha
 - [Evidence, Assumptions, and Limitations](#evidence-assumptions-and-limitations)
 - [Frequently Asked Questions](#frequently-asked-questions)
 - [Sources](#sources)
-
----
 
 ## Repository Health and Community Indicators
 

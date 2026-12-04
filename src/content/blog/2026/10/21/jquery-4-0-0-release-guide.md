@@ -23,7 +23,7 @@ tags:
   - "Release News"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/jquery-4-0-0-release-guide"
+canonical: "https://madewithwhat.net/blog/jquery-4-0-0-release-guide/"
 image: "/assets/2026/07/15/release-news-jquery-23-cover.jpg"
 openGraph:
   title: "jQuery 4.0.0 released — upgrade guide & risk analysis"
@@ -34,30 +34,9 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 ---
 ![jQuery 4.0.0 cover image](/assets/2026/07/15/release-news-jquery-23-cover.jpg)
 
-Executive summary
-
-jQuery 4.0.0 (tag 4.0.0) was published to the official GitHub releases on 2026-01-18; the release notes and repository README enumerate a broad set of API changes, removals of deprecated functionality, browser support reductions, and an explicit migration from AMD to ES modules. The release consolidates modern JavaScript patterns (ESM exports, named exports, factory separation), tightens AJAX/script handling and CSP behavior, removes older browser workarounds, and deprecates or removes legacy APIs. See the official release for the full changelog and links to commits: https://github.com/jquery/jquery/releases/tag/4.0.0.
-
-If you maintain code that directly depends on deprecated jQuery APIs, runs on older browsers (IE < 11, iOS < 11, Firefox < 65, Android Browser, PhantomJS), or relies on AMD-style bundling, prepare to test and likely adjust builds. The release notes explicitly list the dropped browser support and API removals. This article summarizes the measured changes, who should care, a pragmatic upgrade test plan (using commands and test guidance present in the repo README), a rollback option based on repository branches, and the outstanding questions left by the published notes. Data retrieval timestamp for freshness: 2026-07-13T01:54:22.304555+00:00 (generated_at).
-
-Table of contents
-
-- [What changed in jQuery 4.0.0 (high-level)](#what-changed-in-jquery-400-high-level)
-- [Detailed notable changes (selected)](#detailed-notable-changes-selected)
-  - [AJAX and networking](#ajax-and-networking)
-  - [Core, modules, and exports](#core-modules-and-exports)
-  - [CSS, attributes, and DOM manipulation](#css-attributes-and-dom-manipulation)
-- [Who should care and why](#who-should-care-and-why)
-- [Upgrade risk assessment](#upgrade-risk-assessment)
-- [Test plan (step-by-step, repository-sourced commands)](#test-plan-step-by-step-repository-sourced-commands)
-- [Rollback plan (repository-supported options)](#rollback-plan-repository-supported-options)
-- [Decision checklist / Action checklist](#decision-checklist--action-checklist)
-- [Outstanding questions and gaps in the release notes](#outstanding-questions-and-gaps-in-the-release-notes)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Sources](#sources)
-
 ## Table of contents
 
+- [Executive summary](#executive-summary)
 - [What changed in jQuery 4.0.0 (high-level)](#what-changed-in-jquery-4-0-0-high-level)
 - [Detailed notable changes (selected)](#detailed-notable-changes-selected)
 - [Who should care and why](#who-should-care-and-why)
@@ -67,9 +46,15 @@ Table of contents
 - [Decision checklist / Action checklist](#decision-checklist-action-checklist)
 - [Outstanding questions and gaps in the release notes](#outstanding-questions-and-gaps-in-the-release-notes)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Article SEO and metadata (for editors / publishers)](#article-seo-and-metadata-for-editors-publishers)
 - [Mermaid: suggested upgrade flow](#mermaid-suggested-upgrade-flow)
-- [FAQs](#faqs)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
+
+jQuery 4.0.0 (tag 4.0.0) was published to the official GitHub releases on 2026-01-18; the release notes and repository README enumerate a broad set of API changes, removals of deprecated functionality, browser support reductions, and an explicit migration from AMD to ES modules. The release consolidates modern JavaScript patterns (ESM exports, named exports, factory separation), tightens AJAX/script handling and CSP behavior, removes older browser workarounds, and deprecates or removes legacy APIs. See the official release for the full changelog and links to commits: https://github.com/jquery/jquery/releases/tag/4.0.0.
+
+If you maintain code that directly depends on deprecated jQuery APIs, runs on older browsers (IE < 11, iOS < 11, Firefox < 65, Android Browser, PhantomJS), or relies on AMD-style bundling, prepare to test and likely adjust builds. The release notes explicitly list the dropped browser support and API removals. This article summarizes the measured changes, who should care, a pragmatic upgrade test plan (using commands and test guidance present in the repo README), a rollback option based on repository branches, and the outstanding questions left by the published notes. Data retrieval timestamp for freshness: 2026-07-13T01:54:22.304555+00:00 (generated_at).
 
 ## What changed in jQuery 4.0.0 (high-level)
 
@@ -263,30 +248,6 @@ These are factual observations about what the release notes do not contain; they
   - The release notes do not include concrete migration scripts, plugin compatibility lists, or bundle import examples; where those are absent, this article does not invent them.
   - No telemetry or adoption statistics are used or inferred; the repository's star/fork/watch counts are present in the supplied repository metadata but are not treated as usage metrics.
 
-## Article SEO and metadata (for editors / publishers)
-
-- Primary keyphrase: jQuery 4.0.0
-- Secondary keyphrases: jQuery 4, jQuery upgrade, ESM migration, jQuery changelog
-- Canonical URL (recommended): https://madewithwhat.net/jquery-4-0-0-release-guide
-- Open Graph suggestion:
-  - og:title: "jQuery 4.0.0 released — upgrade guide & risk analysis"
-  - og:description: "jQuery 4.0.0 is released. This analysis summarizes changes, who should care, upgrade risks, test and rollback plans, and outstanding questions."
-  - og:image: /assets/2026/07/15/release-news-jquery-23-cover.jpg
-- Article schema (example JSON-LD) — include in page head when publishing (fill real publisher fields during publishing):
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "jQuery 4.0.0 released — upgrade guide & risk analysis",
-  "datePublished": "2026-10-21",
-  "author": {"@type": "Organization", "name": "MadeWithWhat"},
-  "publisher": {"@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net"},
-  "mainEntityOfPage": "https://madewithwhat.net/jquery-4-0-0-release-guide",
-  "image": "https://madewithwhat.net/assets/2026/07/15/release-news-jquery-23-cover.jpg"
-}
-```
-
 ## Mermaid: suggested upgrade flow
 
 ```mermaid
@@ -304,26 +265,6 @@ flowchart TD
   I -- Yes --> J[Promote to production]
   I -- No --> K[Rollback to pinned 3.x artifact & iterate]
 ```
-
-## FAQs
-
-- Q: Where can I find the official changelog and commit details for jQuery 4.0.0?
-  A: The official release is published on GitHub at https://github.com/jquery/jquery/releases/tag/4.0.0 and includes the changelog with commit references.
-
-- Q: Does jQuery 4.0.0 still support Internet Explorer 11?
-  A: The changelog explicitly drops support for IE < 11. Support for IE 11 is not explicitly removed in the listed drop; the changelog lists "Drop support for IE <11" which implies IE11 is within the supported range. See the release notes for exact wording: https://github.com/jquery/jquery/releases/tag/4.0.0.
-
-- Q: What packaging/module format does jQuery 4 use?
-  A: The changelog states that jQuery migrated from AMD to ES modules and now uses named exports; the README documents build flags to generate ESM artifacts.
-
-- Q: My app uses AMD and RequireJS. Will jQuery 4 break my build?
-  A: The release notes confirm migration to ES modules. The release does not include a step-by-step AMD compatibility shim; you should test your AMD-based builds and consider bundler migration or compatibility layers.
-
-- Q: Are there AJAX behavior changes I should be aware of?
-  A: Yes. Release notes list multiple AJAX-specific changes: better binary/FormData support, not auto-executing scripts unless a dataType is provided, support for script transport headers cross-domain, and removal of json->jsonp auto-promotion.
-
-- Q: How do I run jQuery's unit tests locally?
-  A: The repository README documents running the unit tests; it requires a local server supporting PHP and running the test site from the project root. The README suggests MAMP/WAMP/LAMP or Mongoose as options and includes npm install / npm start instructions.
 
 ## Sources
 

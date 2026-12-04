@@ -22,7 +22,7 @@ tags:
   - "Release News"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/django-repo-snapshot-pushed-2026-07-10"
+canonical: "https://madewithwhat.net/blog/django-repo-snapshot-pushed-2026-07-10/"
 image: "/assets/2026/07/07/release-news-django-13-cover.jpg"
 openGraph:
   title: "Django repository snapshot — pushed 2026-07-10 (analysis)"
@@ -33,32 +33,13 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 ---
 ![Django repository cover](/assets/2026/07/07/release-news-django-13-cover.jpg)
 
-Executive summary
-
-Django's canonical GitHub repository (django/django) shows active repository activity with a last push timestamp of 2026-07-10 and repository metadata updated on 2026-07-12. This article treats that push as the latest available release evidence and analyzes what can be inferred from public repository metadata, who should take action, the upgrade risk profile, a practical test plan, rollback guidance, and the unanswered questions left by the absence of formal release notes or a published release artifact.
-
-Because the repository metadata does not include a tagged release artifact or release notes in the supplied source snapshot, the conclusions below are conservative and constrained to observable facts (stars, forks, timestamps, default branch). Where interpretation is necessary, those sections are explicitly labeled as inferred from repository structure or README cues.
-
-Table of contents
-
-- [What the evidence is (and what it's not)](#what-the-evidence-is-and-what-its-not)
-- [Repository snapshot: facts from GitHub metadata](#repository-snapshot-facts-from-github-metadata)
-- [What changed (observable) and what we cannot confirm](#what-changed-observable-and-what-we-cannot-confirm)
-- [Who should care and why](#who-should-care-and-why)
-- [Upgrade risk profile and compatibility considerations](#upgrade-risk-profile-and-compatibility-considerations)
-- [Test plan (pre-upgrade, staging, production)](#test-plan-pre-upgrade-staging-production)
-- [Rollback plan and safe recovery steps](#rollback-plan-and-safe-recovery-steps)
-- [Decision / Action checklist](#decision--action-checklist)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [FAQs](#faqs)
-- [Sources](#sources)
-
-
 ## Table of contents
 
-- [What the evidence is (and what it's not)](#what-the-evidence-is-and-what-its-not)
+- [Executive summary](#executive-summary)
+- [What the evidence is (and what it's not)](#what-the-evidence-is-and-what-it-s-not)
 - [Repository snapshot: facts from GitHub metadata](#repository-snapshot-facts-from-github-metadata)
 - [What changed (observable) and what we cannot confirm](#what-changed-observable-and-what-we-cannot-confirm)
+- [Inferred architectural cues (explicitly labeled as inferred):](#inferred-architectural-cues-explicitly-labeled-as-inferred)
 - [Who should care and why](#who-should-care-and-why)
 - [Upgrade risk profile and compatibility considerations](#upgrade-risk-profile-and-compatibility-considerations)
 - [Test plan (pre-upgrade, staging, production)](#test-plan-pre-upgrade-staging-production)
@@ -66,8 +47,18 @@ Table of contents
 - [Action checklist](#action-checklist)
 - [Mermaid: upgrade decision flow](#mermaid-upgrade-decision-flow)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
+- [Evidence used](#evidence-used)
+- [Assumptions (explicitly stated)](#assumptions-explicitly-stated)
+- [Limitations](#limitations)
 - [Questions left unanswered by the repository snapshot](#questions-left-unanswered-by-the-repository-snapshot)
-- [FAQs](#faqs)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
+
+Django's canonical GitHub repository (django/django) shows active repository activity with a last push timestamp of 2026-07-10 and repository metadata updated on 2026-07-12. This article treats that push as the latest available release evidence and analyzes what can be inferred from public repository metadata, who should take action, the upgrade risk profile, a practical test plan, rollback guidance, and the unanswered questions left by the absence of formal release notes or a published release artifact.
+
+Because the repository metadata does not include a tagged release artifact or release notes in the supplied source snapshot, the conclusions below are conservative and constrained to observable facts (stars, forks, timestamps, default branch). Where interpretation is necessary, those sections are explicitly labeled as inferred from repository structure or README cues.
 
 ## What the evidence is (and what it's not)
 
@@ -77,7 +68,6 @@ Table of contents
 
 > [!NOTE]
 > This analysis treats the repository push on 2026-07-10 as the latest available evidence, not as a formal released version. The pushed_at timestamp is an observed fact; it does not equal a semantic version or guarantee of a release artifact.
-
 
 ## Repository snapshot: facts from GitHub metadata
 
@@ -105,7 +95,6 @@ Important repository observations:
 > [!TIP]
 > When the repo default branch is `main` and `pushed_at` is recent, expect ongoing development. But "recent push" is not a guarantee that a stable release was published — check Git tags or GitHub Releases for formal version artifacts.
 
-
 ## What changed (observable) and what we cannot confirm
 
 Observable change:
@@ -117,10 +106,9 @@ What we cannot confirm from the supplied evidence:
 - No tagged release name or semantic version is present in the supplied metadata. The `latest_release` field is null in the editorial data.
 - No release notes, changelog entries, or security advisories were supplied. We cannot summarize feature additions, deprecations, bug fixes, or security fixes without access to the commit diff, changelog, or release artifacts.
 
-Inferred architectural cues (explicitly labeled as inferred):
+## Inferred architectural cues (explicitly labeled as inferred):
 
 - From the README and repo topics (apps, framework, models, orm, templates, views), it's reasonable to infer that Django continues to be organized as a monorepo containing the framework core, documentation, test suite, and contribution guidance. This is an inference based on repository structure cues rather than a fact proven by a release note.
-
 
 ## Who should care and why
 
@@ -134,7 +122,6 @@ Inferred architectural cues (explicitly labeled as inferred):
 
 > [!WARNING]
 > Do not assume that a pushed commit on `main` is safe to deploy to production. Formal releases and changelogs are the appropriate inputs for production upgrades.
-
 
 ## Upgrade risk profile and compatibility considerations
 
@@ -155,7 +142,6 @@ Guiding principles for risk mitigation (derived from best practices and reposito
 
 - Never upgrade straight from `main` to production. Use tagged releases. If you must test a commit from `main`, treat it as pre-release and validate thoroughly in staging.
 - Pin dependencies and run a full test matrix (Python versions and DB backends you support).
-
 
 ## Test plan (pre-upgrade, staging, production)
 
@@ -186,7 +172,6 @@ Staging rollout approach
 3. Run the full test matrix in staging, including smoke performance tests and synthetic user journeys.
 4. Run a small-canary production deployment (see rollback plan) and monitor error rates, logs, and key metrics for a defined observation window.
 
-
 ## Rollback plan and safe recovery steps
 
 Even when no release notes are present, a rollback plan should be ready before making changes. Below are practical rollback steps that assume standard deployment patterns (CI/CD, immutable artifacts, database migrations).
@@ -211,7 +196,6 @@ Practical rollback steps (short form)
 4. Validate service health, run smoke tests, and monitor for anomalies.  
 5. Conduct a post-mortem and plan fixes before attempting another upgrade.
 
-
 ## Action checklist
 
 - [ ] Check for formal releases or tags on the upstream repository before planning upgrades.
@@ -220,7 +204,6 @@ Practical rollback steps (short form)
 - [ ] Automate tests for authentication, ORM queries, migrations, and templates.
 - [ ] Prepare an artifact promotion-based rollback path (do not rely on redeploying `main`).
 - [ ] Subscribe to Django official channels for security advisories and releases (docs.djangoproject.com, djangoproject.com).
-
 
 ## Mermaid: upgrade decision flow
 
@@ -241,19 +224,18 @@ flowchart TD
   L --> D
 ```
 
-
 ## Evidence, assumptions, and limitations
 
-Evidence used
+## Evidence used
 
 - Repository metadata fields from the canonical GitHub repository `django/django`, specifically: stars, forks, watchers, open_issues, language, license, created_at, updated_at, pushed_at, default_branch, and the README excerpt. Source date of the metadata capture (generated_at): 2026-07-13T01:38:04.922054+00:00.
 
-Assumptions (explicitly stated)
+## Assumptions (explicitly stated)
 
 - Where the analysis requires an interpretation (for example, repository organization or likely presence of a test suite), those are marked as "inferred from repository structure or README" and not stated as definitive facts.
 - We assume standard deployment patterns (artifact promotion, backups, CI-based testing) because the supplied repository metadata does not include deployment specifics.
 
-Limitations
+## Limitations
 
 - The supplied data did not include Git tag lists, release objects, commit diffs, or release notes. Therefore, we cannot enumerate specific code changes, fixed issues, or new features.
 - No security advisories or CVE metadata were provided. This analysis does not identify or claim any security fixes.
@@ -261,7 +243,6 @@ Limitations
 
 > [!NOTE]
 > Date of metadata retrieval / generation: 2026-07-13T01:38:04.922054+00:00. Use this timestamp to verify freshness against the upstream repository.
-
 
 ## Questions left unanswered by the repository snapshot
 
@@ -272,34 +253,9 @@ Limitations
 
 These questions should be resolved by inspecting the upstream commit history, tags, and official release notes on the Django website or GitHub Releases page.
 
-
-## FAQs
-
-1. Q: Is the 2026-07-10 push a formal Django release I can upgrade to in production?
-   A: The supplied evidence shows a push on 2026-07-10 but no formal release artifact in the provided metadata. Do not treat a push to `main` as a formal release; prefer tagged releases or published release notes.
-
-2. Q: Are there security advisories connected to this snapshot?
-   A: The supplied repository metadata and editorial data contain no security advisory information. Check official Django security channels for advisories.
-
-3. Q: How do I verify if a change is backward-incompatible?
-   A: Inspect the changelog or release notes for deprecation and incompatibility sections. If unavailable, run the project's full test matrix against the upstream commit or release and examine failing tests and deprecation warnings.
-
-4. Q: Can I run production with `main` as the deployment source?
-   A: It's not recommended. Use a pinned release tag or artifact built from a known-good commit to ensure reproducibility and a clear rollback path.
-
-5. Q: What is the minimum test coverage I should require before upgrading?
-   A: Require unit tests for core logic, integration tests for DB backends you support, and smoke/performance tests for critical endpoints. Exact coverage targets depend on your risk tolerance.
-
-6. Q: How should I handle irreversible database migrations?
-   A: Always take a pre-upgrade backup and test migration rollback on a copy of production data. If migrations are irreversible, plan for backup restore as your rollback path.
-
-
 ## Sources
 
 - Django canonical repository: [https://github.com/django/django](https://github.com/django/django)
-
-
-
 
 <!-- SEO and metadata (for editors / embedding) -->
 
@@ -310,26 +266,6 @@ Open Graph (suggested values):
 - og:description: "Repository snapshot and upgrade guidance for Django based on the GitHub state pushed 2026-07-10. What changed, who should care, and an action checklist."
 - og:url: https://madewithwhat.net/django-repo-snapshot-pushed-2026-07-10
 - og:image: /assets/2026/07/07/release-news-django-13-cover.jpg
-
-Article schema (JSON-LD) suggestion:
-
-{
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "Django repository snapshot — pushed 2026-07-10 (analysis)",
-  "datePublished": "2026-10-12",
-  "dateModified": "2026-07-13T01:38:04Z",
-  "author": {
-    "@type": "Organization",
-    "name": "MadeWithWhat"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "MadeWithWhat",
-    "url": "https://madewithwhat.net"
-  },
-  "mainEntityOfPage": "https://madewithwhat.net/django-repo-snapshot-pushed-2026-07-10"
-}
 
 ## FAQ
 

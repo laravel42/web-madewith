@@ -23,7 +23,7 @@ tags:
   - "Architecture Analysis"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/prestashop-architecture-analysis"
+canonical: "https://madewithwhat.net/blog/prestashop-architecture-analysis/"
 image: "/assets/2026/07/17/architecture-analysis-prestashop-26-cover.jpg"
 openGraph:
   title: "PrestaShop architecture analysis and scale review"
@@ -34,32 +34,13 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 ---
 ![PrestaShop architecture cover](/assets/2026/07/17/architecture-analysis-prestashop-26-cover.jpg)
 
-Executive summary
-
-PrestaShop's canonical GitHub repository (PrestaShop/PrestaShop) is a PHP-based open-source e-commerce platform whose public metadata shows an active upstream with CI, a Docker development environment, and clear extension points for modules and themes. Repository indicators include a develop default branch (for 9.1), multiple CI badges, a nightly status endpoint, and a recent release (9.1.4 published 2026-06-04) — all of which signal regular upstream maintenance and a development workflow oriented around releases and automated testing ([PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop)).
-
-From the README and repository metadata we can establish concrete facts (language, branch, release tag, Docker development support) and draw explicit architectural inferences. Where those inferences rely on README text or repository structure rather than source-code inspection, they are labeled as such. This report maps repository evidence to architecture concepts (modules, themes, front/back office, database), explains operational implications (runtime requirements, recommended stack), surfaces scaling boundaries that are visible from the project metadata, and lists what cannot be concluded from public metadata alone.
-
-Table of contents
-
-- [Repository snapshot and provenance](#repository-snapshot-and-provenance)
-- [High-level component model (fact + inferred)](#high-level-component-model-fact--inferred)
-- [Modules, themes and extension points](#modules-themes-and-extension-points)
-- [Deployment and operational implications](#deployment-and-operational-implications)
-- [Scaling boundaries and performance considerations (inferred)](#scaling-boundaries-and-performance-considerations-inferred)
-- [CI, release cadence and quality signals](#ci-release-cadence-and-quality-signals)
-- [Security posture and responsible disclosure](#security-posture-and-responsible-disclosure)
-- [What public metadata does not reveal](#what-public-metadata-does-not-reveal)
-- [Decision checklist / Action checklist](#decision-checklist--action-checklist)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Sources](#sources)
-- [FAQs](#faqs)
-
 ## Table of contents
 
+- [Executive summary](#executive-summary)
 - [Repository snapshot and provenance](#repository-snapshot-and-provenance)
 - [High-level component model (fact + inferred)](#high-level-component-model-fact-inferred)
 - [Modules, themes and extension points](#modules-themes-and-extension-points)
+- [Inferred architecture of extension points (explicitly labeled)](#inferred-architecture-of-extension-points-explicitly-labeled)
 - [Deployment and operational implications](#deployment-and-operational-implications)
 - [Scaling boundaries and performance considerations (inferred)](#scaling-boundaries-and-performance-considerations-inferred)
 - [CI, release cadence and quality signals](#ci-release-cadence-and-quality-signals)
@@ -68,7 +49,17 @@ Table of contents
 - [Architecture diagram (inferred)](#architecture-diagram-inferred)
 - [Decision checklist / Action checklist](#decision-checklist-action-checklist)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [FAQs](#faqs)
+- [Evidence used](#evidence-used)
+- [Assumptions and labelling policy](#assumptions-and-labelling-policy)
+- [Limitations](#limitations)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
+
+PrestaShop's canonical GitHub repository (PrestaShop/PrestaShop) is a PHP-based open-source e-commerce platform whose public metadata shows an active upstream with CI, a Docker development environment, and clear extension points for modules and themes. Repository indicators include a develop default branch (for 9.1), multiple CI badges, a nightly status endpoint, and a recent release (9.1.4 published 2026-06-04) — all of which signal regular upstream maintenance and a development workflow oriented around releases and automated testing ([PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop)).
+
+From the README and repository metadata we can establish concrete facts (language, branch, release tag, Docker development support) and draw explicit architectural inferences. Where those inferences rely on README text or repository structure rather than source-code inspection, they are labeled as such. This report maps repository evidence to architecture concepts (modules, themes, front/back office, database), explains operational implications (runtime requirements, recommended stack), surfaces scaling boundaries that are visible from the project metadata, and lists what cannot be concluded from public metadata alone.
 
 ## Repository snapshot and provenance
 
@@ -112,7 +103,7 @@ What the repository documentation provides
 - Fact: The README explicitly states PrestaShop is extensible via modules and themes and provides links to developer documentation for modules and themes ([devdocs][devdocs]). See the README for developer guides.
 - Fact: The README mentions the ability to override default components and behaviors.
 
-Inferred architecture of extension points (explicitly labeled)
+## Inferred architecture of extension points (explicitly labeled)
 
 - Inferred: PrestaShop exposes a module API and a theme system that integrates with the core via hooks, service registration, or an event system. This inference is based on the README's repeated emphasis on modules/themes and conventional architecture of PHP e-commerce platforms.
 - Inferred: Modules likely include install/uninstall lifecycle, database migrations, and admin configuration screens (inferred from standard module responsibilities described in the devdocs links from the README).
@@ -265,18 +256,18 @@ flowchart TB
 
 ## Evidence, assumptions, and limitations
 
-Evidence used
+## Evidence used
 
 - Repository metadata and README content from the canonical PrestaShop GitHub repository: [PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop).
 - Latest release metadata for tag 9.1.4: [PrestaShop 9.1.4 release](https://github.com/PrestaShop/PrestaShop/releases/tag/9.1.4).
 
-Assumptions and labelling policy
+## Assumptions and labelling policy
 
 - Any conclusion derived directly from the README or metadata is labeled "Fact."
 - Any conclusion that extends README statements into runtime architecture, operational practice, or scaling strategy is explicitly labeled "Inferred."
 - Where the README references developer docs (modules, themes), we used that as evidence of extension points but not of the detailed API surface; detailed API behavior requires reading the source files or devdocs pages.
 
-Limitations
+## Limitations
 
 - This analysis does not inspect repository file contents beyond the README/metadata supplied. It does not run code, perform static analysis, or execute tests.
 - Performance, scalability, and security claims are inferred from platform type and requirements; they must be validated by environment-specific tests and security audits.
@@ -291,29 +282,6 @@ Data retrieval / generation timestamp
 - PrestaShop latest GitHub release: https://github.com/PrestaShop/PrestaShop/releases/tag/9.1.4
 
 ![Repository data snapshot](/assets/2026/07/17/architecture-analysis-prestashop-26-data.jpg)
-
-## FAQs
-
-1. Q: Is PrestaShop a PHP application?
-   A: Yes — the repository metadata and README indicate PrestaShop is written for PHP and requires PHP >= 8.1. [Source: repository README].
-
-2. Q: Can I run PrestaShop using Docker?
-   A: Fact: The README provides a Docker-based development environment and quick-start commands for development. The repository itself is intended for development/preview; releases are recommended for production installs.
-
-3. Q: Does PrestaShop support plugins or modules?
-   A: Fact: The README explicitly states PrestaShop is extensible through modules and themes and links to module/theme developer documentation.
-
-4. Q: Does the public repo tell me how it performs at scale?
-   A: No — performance and scalability characteristics are not published in the repository metadata. Those require load tests and production telemetry. (Limitation.)
-
-5. Q: Is the project actively tested?
-   A: Fact: CI badges for PHP checks, integration tests, and UI tests appear in the README, and a nightly status endpoint is shown — indicating automated testing is part of the project workflows.
-
-6. Q: Where should I get a production-ready copy of PrestaShop?
-   A: Fact: The README advises downloading the latest stable public version from the releases page for production; the repository is aimed at development and preview.
-
-7. Q: Does the repository indicate a security reporting process?
-   A: Fact: The README documents responsible disclosure guidance and a bug-bounty program for security reports.
 
 ## FAQ
 

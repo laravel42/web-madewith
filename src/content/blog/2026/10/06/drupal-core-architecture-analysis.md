@@ -24,7 +24,7 @@ tags:
   - "Architecture Analysis"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/drupal-core-architecture-analysis"
+canonical: "https://madewithwhat.net/blog/drupal-core-architecture-analysis/"
 image: "/assets/2026/02/05/architecture-analysis-drupal-6-cover.jpg"
 openGraph:
   title: "Drupal Core Architecture: Modules, Hooks, and Scale"
@@ -33,15 +33,13 @@ openGraph:
   type: article
 jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Drupal Core Architecture: Modules, Hooks, and Scale\",\"description\":\"Technical analysis of Drupal's modular architecture, extension points, operational patterns, and scaling boundaries from repository structure.\",\"datePublished\":\"2026-10-06\",\"dateModified\":\"2026-10-06\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/drupal-core-architecture-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/02/05/architecture-analysis-drupal-6-cover.jpg\",\"keywords\":[\"Drupal\",\"CMS\",\"Architecture Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Drupal\"}]}"
 ---
-# Drupal Core Architecture: Modules, Hooks, and Scale
-
 ![Drupal core architecture visualization](LOCAL_COVER_PATH)
 
 Drupal represents one of the longest-running experiments in modular PHP architecture, with a codebase dating to 2009 on GitHub and a project history extending back to 2001. The [drupal/drupal repository](https://github.com/drupal/drupal) serves as a read-only mirror of the canonical GitLab source at git.drupalcode.org, accumulating 4,280 stars and 1,976 forks as of August 2026. Unlike traditional application frameworks, Drupal implements a **layered module system** where core functionality, optional modules, and third-party extensions share identical extension mechanisms—an architectural decision that shapes every aspect of deployment, customization, and operational complexity.
 
 This analysis examines Drupal's structural components, extension interfaces, configuration model, and operational boundaries based on repository organization, documented extension patterns, and architectural constraints visible in the codebase. The repository shows zero open issues because all development occurs on Drupal.org's GitLab instance; GitHub serves purely as a mirror for visibility and distribution. Understanding this dual-repository model is essential for teams evaluating contribution workflows and dependency management strategies.
 
-## Table of Contents
+## Table of contents
 
 - [Repository Structure and Development Model](#repository-structure-and-development-model)
 - [Core Module Architecture](#core-module-architecture)

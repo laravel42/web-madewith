@@ -24,7 +24,7 @@ tags:
   - "Repository Spotlight"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/fastify-repository-spotlight-performance-nodejs-framework"
+canonical: "https://madewithwhat.net/blog/fastify-repository-spotlight-performance-nodejs-framework/"
 image: "/assets/2026/07/23/repository-spotlight-fastify-5-cover.jpg"
 openGraph:
   title: "Fastify Repository Spotlight: Performance-First Node.js Framework"

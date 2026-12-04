@@ -24,7 +24,7 @@ tags:
   - "Architecture Analysis"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/drupal-architecture-analysis-core-modules-extension-points"
+canonical: "https://madewithwhat.net/blog/drupal-architecture-analysis-core-modules-extension-points/"
 image: "/assets/2026/07/23/architecture-analysis-drupal-7-cover.jpg"
 openGraph:
   title: "Drupal Architecture Analysis: Core Modules, Extension Points"
@@ -48,7 +48,6 @@ jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headl
 - [Routing and request handling](#routing-and-request-handling)
 - [Service container and dependency injection](#service-container-and-dependency-injection)
 - [Scaling boundaries and operational constraints](#scaling-boundaries-and-operational-constraints)
-- [Inferred from architectural patterns common to PHP CMS platforms:](#inferred-from-architectural-patterns-common-to-php-cms-platforms)
 - [Decision checklist](#decision-checklist)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
 - [Sources](#sources)
@@ -329,7 +328,7 @@ Drupal supports horizontal scaling with external dependencies:
 
 ### Performance bottlenecks
 
-## Inferred from architectural patterns common to PHP CMS platforms:
+#### Inferred from architectural patterns common to PHP CMS platforms:
 
 - **Bootstrap overhead**: Full Symfony kernel bootstrap occurs per request without persistent application state
 - **Module bloat**: Each enabled module registers services, routes, and hooks increasing bootstrap time

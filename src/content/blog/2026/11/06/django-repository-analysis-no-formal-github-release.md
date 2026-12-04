@@ -24,7 +24,7 @@ tags:
   - "Release News"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/django-repository-analysis-no-formal-github-release"
+canonical: "https://madewithwhat.net/blog/django-repository-analysis-no-formal-github-release/"
 image: "/assets/2026/07/23/release-news-django-8-cover.jpg"
 openGraph:
   title: "Django Repository Analysis: No Formal GitHub Release Found"

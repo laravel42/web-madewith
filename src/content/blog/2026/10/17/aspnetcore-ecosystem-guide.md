@@ -23,7 +23,7 @@ tags:
   - "Ecosystem Guide"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/aspnetcore-ecosystem-guide"
+canonical: "https://madewithwhat.net/blog/aspnetcore-ecosystem-guide/"
 image: "/assets/2026/07/12/ecosystem-guide-aspnetcore-22-cover.jpg"
 openGraph:
   title: "ASP.NET Core Ecosystem Guide: Core Repo & Integration"
@@ -34,32 +34,9 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 ---
 ![ASP.NET Core cover image](/assets/2026/07/12/ecosystem-guide-aspnetcore-22-cover.jpg)
 
-Executive summary
-
-ASP.NET Core (repository: dotnet/aspnetcore) is the canonical open-source, cross-platform .NET framework for building modern cloud-based, internet-connected applications. The repository's README describes it as suitable for web apps, IoT apps, and mobile backends and emphasizes modular components and cross-platform operation on Windows, macOS, and Linux; the repo is licensed under MIT and is maintained under the dotnet organization on GitHub ([dotnet/aspnetcore](https://github.com/dotnet/aspnetcore)).
-
-This guide maps the observable ecosystem around that core repository: repository metadata, related projects called out by the maintainers, practical integration patterns that can be inferred from the README and repository structure (explicitly labeled), criteria to evaluate components, signals to watch for maintenance and health, licensing implications, and a step-by-step discovery workflow you can use to explore or onboard ASP.NET Core into a project. Data in this article is current as of the repository metadata snapshot and generated timestamp cited below.
-
-Table of contents
-
-- [Quick reference — repository snapshot](#quick-reference--repository-snapshot)
-- [Ecosystem map and project categories](#ecosystem-map-and-project-categories)
-  - [Related projects called out by the repo](#related-projects-called-out-by-the-repo)
-  - [Inferred integration patterns (labeled)](#inferred-integration-patterns-labeled)
-- [Core repository metadata (evidence table)](#core-repository-metadata-evidence-table)
-- [Evaluation criteria and maintenance signals](#evaluation-criteria-and-maintenance-signals)
-  - [Practical checks and where to find them](#practical-checks-and-where-to-find-them)
-- [Licensing considerations](#licensing-considerations)
-- [Practical discovery and onboarding workflow](#practical-discovery-and-onboarding-workflow)
-- [Mermaid architecture diagram (inferred relationships)](#mermaid-architecture-diagram-inferred-relationships)
-- [Decision / Action checklist](#decision--action-checklist)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [FAQs](#faqs)
-- [Sources](#sources)
-
-
 ## Table of contents
 
+- [Executive summary](#executive-summary)
 - [Quick reference — repository snapshot](#quick-reference-repository-snapshot)
 - [Ecosystem map and project categories](#ecosystem-map-and-project-categories)
 - [Core repository metadata (evidence table)](#core-repository-metadata-evidence-table)
@@ -69,13 +46,19 @@ Table of contents
 - [Mermaid architecture diagram (inferred relationships)](#mermaid-architecture-diagram-inferred-relationships)
 - [Decision / Action checklist](#decision-action-checklist)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [FAQs](#faqs)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
+
+ASP.NET Core (repository: dotnet/aspnetcore) is the canonical open-source, cross-platform .NET framework for building modern cloud-based, internet-connected applications. The repository's README describes it as suitable for web apps, IoT apps, and mobile backends and emphasizes modular components and cross-platform operation on Windows, macOS, and Linux; the repo is licensed under MIT and is maintained under the dotnet organization on GitHub ([dotnet/aspnetcore](https://github.com/dotnet/aspnetcore)).
+
+This guide maps the observable ecosystem around that core repository: repository metadata, related projects called out by the maintainers, practical integration patterns that can be inferred from the README and repository structure (explicitly labeled), criteria to evaluate components, signals to watch for maintenance and health, licensing implications, and a step-by-step discovery workflow you can use to explore or onboard ASP.NET Core into a project. Data in this article is current as of the repository metadata snapshot and generated timestamp cited below.
 
 ## Quick reference — repository snapshot
 
 > [!NOTE]
 > Repository snapshot (metadata) and release data used in this guide were retrieved from the ASP.NET Core canonical repository on GitHub. Freshness: generated at 2026-07-13T01:53:24.170481+00:00 (UTC). See [Sources](#sources).
-
 
 ## Ecosystem map and project categories
 
@@ -102,7 +85,6 @@ Each of those related repos is explicitly referenced in the README; treat them a
 
 These inferences are explicitly labeled because they are drawn from README prose and linked resources rather than separate usage telemetry.
 
-
 ## Core repository metadata (evidence table)
 
 The table below collects observable fields from the repository and release metadata. All values are taken from the canonical repo snapshot cited in Sources.
@@ -127,7 +109,6 @@ The table below collects observable fields from the repository and release metad
 [!NOTE]
 GitHub stars are interest signals; they should not be interpreted as installation counts or market share. Open-issue counts are an instantaneous snapshot and are not direct indicators of code quality.
 
-
 ## Evaluation criteria and maintenance signals
 
 When assessing whether to adopt or integrate a component from the ASP.NET Core ecosystem, use the following criteria (the table maps each criterion to concrete checks and where to find evidence in the repository or linked projects).
@@ -151,13 +132,11 @@ Practical maintenance signals to monitor continuously
 - Repo activity: `pushed_at` and `updated_at` are reliable indicators of active development (snapshot values are in the metadata table above).
 - Issue triage docs: The repo provides a TriageProcess.md referenced in the README; consult it to understand how maintainers handle incoming issues.
 
-
 ## Licensing considerations
 
 - The repository license is MIT (explicit in repository metadata). MIT is a permissive license that permits wide reuse but does not provide warranty; consult your legal counsel for product-specific obligations.
 
 - When integrating related projects referenced by the repo (for example, EF Core, dotnet/runtime, and Razor), review each linked project's license independently; the ASP.NET Core README links those repositories as primary sources for their respective responsibilities.
-
 
 ## Practical discovery and onboarding workflow
 
@@ -180,7 +159,6 @@ This is a short, practical workflow to investigate and adopt ASP.NET Core for a 
 
 > [!WARNING]
 > Do not assume issue counts equal defects. Open-issue counts are a current snapshot and require context (labels, triage status) to meaningfully interpret.
-
 
 ## Mermaid architecture diagram (inferred relationships)
 
@@ -216,7 +194,6 @@ graph LR
 
 Note: the connections above represent references the ASP.NET Core README makes to other repositories and docs. The diagram is an inferred map used to plan integrations; each link should be validated against the target project's own documentation.
 
-
 ## Decision / Action checklist
 
 - [ ] Confirm license compatibility (MIT) with your product and third-party dependencies.
@@ -225,7 +202,6 @@ Note: the connections above represent references the ASP.NET Core README makes t
 - [ ] Inspect the TriageProcess.md and CONTRIBUTING.md before filing issues or PRs.
 - [ ] Use MSRC reporting path for security issues as instructed in the README/SECURITY.md.
 - [ ] If you need runtime or build artifacts, consult the nightly builds table and SDK guidance linked in the README.
-
 
 ## Evidence, assumptions, and limitations
 
@@ -237,33 +213,10 @@ Note: the connections above represent references the ASP.NET Core README makes t
 
 - Freshness: Repository metadata and release notes are correct as of the generated timestamp (2026-07-13T01:53:24.170481+00:00). For live projects, check the canonical repository and releases directly for the most current data.
 
-
-## FAQs
-
-1. Q: What is the authoritative ASP.NET Core repository?
-   A: The canonical repository is dotnet/aspnetcore on GitHub: https://github.com/dotnet/aspnetcore (source: repository README and metadata).
-
-2. Q: What license does ASP.NET Core use?
-   A: The repository lists the MIT license in its metadata (check the LICENSE file in the repo for the authoritative text).
-
-3. Q: How can I report a security issue in ASP.NET Core?
-   A: The README instructs security issues to be reported privately via the Microsoft Security Response Center (MSRC) and references the repo's SECURITY.md for details; use that private reporting path rather than public issue channels for security-sensitive reports.
-
-4. Q: Is ASP.NET Core cross-platform?
-   A: Yes—the README explicitly states that ASP.NET Core apps can run on Windows, macOS, and Linux.
-
-5. Q: Where should I look for documentation and getting started guides?
-   A: The README links to the official documentation at https://learn.microsoft.com/aspnet/core/ and a separate documentation repository for source content; use those official docs for onboarding and samples.
-
-6. Q: How current is the release information used in this article?
-   A: The article references the repository's latest release data (latest release in snapshot: .NET 10.0.9 published 2026-06-09). The snapshot generation time is 2026-07-13T01:53:24.170481+00:00 — always check the releases page for updates.
-
-
 ## Sources
 
 - ASP.NET Core canonical repository: https://github.com/dotnet/aspnetcore
 - ASP.NET Core latest GitHub release: https://github.com/dotnet/aspnetcore/releases/tag/v10.0.9
-
 
 <!-- SEO & Structured Data (canonical, Open Graph, Article schema) -->
 
@@ -287,7 +240,6 @@ Canonical URL: https://madewithwhat.net/aspnetcore-ecosystem-guide
   "dateModified": "2026-07-13T01:53:24.170481+00:00"
 }
 </script>
-
 
 ![Reference data image](/assets/2026/07/12/ecosystem-guide-aspnetcore-22-data.jpg)
 

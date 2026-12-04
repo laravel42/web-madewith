@@ -24,7 +24,7 @@ tags:
   - "Release News"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/librechat-development-status-active-repository-without-tagged-releases"
+canonical: "https://madewithwhat.net/blog/librechat-development-status-active-repository-without-tagged-releases/"
 image: "/assets/2026/07/21/release-news-librechat-1-cover.jpg"
 openGraph:
   title: "LibreChat Development Status: Active Repository Without Tagged Releases"

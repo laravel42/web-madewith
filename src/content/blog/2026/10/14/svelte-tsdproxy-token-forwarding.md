@@ -23,7 +23,7 @@ tags:
   - "Security Alert"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/svelte-tsdproxy-token-forwarding"
+canonical: "https://madewithwhat.net/blog/svelte-tsdproxy-token-forwarding/"
 image: "/assets/2026/07/08/security-alert-svelte-14-cover.jpg"
 openGraph:
   title: "Svelte: tsdproxy token-forwarding advisory (GHSA)"
@@ -32,32 +32,9 @@ openGraph:
   type: article
 jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Svelte: tsdproxy token-forwarding advisory (GHSA)\",\"description\":\"Svelte projects are not directly affected. This alert explains the GHSA for tsdproxy token-forwarding, dependency relevance, verification steps, and actions for maintainers.\",\"datePublished\":\"2026-10-14\",\"dateModified\":\"2026-10-14\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/svelte-tsdproxy-token-forwarding\",\"image\":\"https://madewithwhat.net/assets/2026/07/08/security-alert-svelte-14-cover.jpg\",\"keywords\":[\"Svelte\",\"Frontend\",\"Security Alert\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Svelte\"}]}"
 ---
-Executive summary
-
-Svelte is not named in the published advisory; this security alert explains a critical vulnerability disclosed in the tsdproxy project (GHSA-g936-7jqj-mwv8) that forwards an internal management auth token to proxied backend services. The advisory describes how a backend with the forwarded token can replay it from localhost to the tsdproxy management API and obtain administrative capabilities.
-
-If your Svelte applications are only consuming Svelte packages or compiled outputs, they are not directly affected by this advisory. However, if your deployment or dev infrastructure uses tsdproxy, or if backend services that host Svelte applications run on hosts or containers alongside an affected tsdproxy instance, this advisory can affect your operational environment. This briefing differentiates factual advisory content from guidance and lists safe verification commands and prioritized actions for maintainers and operators.
-
-![Svelte security alert cover image](/assets/2026/07/08/security-alert-svelte-14-cover.jpg)
-
-Table of contents
-
-- [What this alert covers](#what-this-alert-covers)
-- [Executive facts from the advisory](#executive-facts-from-the-advisory)
-- [Is Svelte directly affected?](#is-svelte-directly-affected)
-- [Dependency-chain relevance and threat scenarios](#dependency-chain-relevance-and-threat-scenarios)
-- [Affected range and remediation table](#affected-range-and-remediation-table)
-- [Verification commands (examples only, safe)](#verification-commands-examples-only-safe)
-- [Recommended actions for maintainers and operators](#recommended-actions-for-maintainers-and-operators)
-- [Incident-response checklist](#incident-response-checklist)
-- [Decision / Action checklist (quick reference)](#decision--action-checklist-quick-reference)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Sources](#sources)
-- [Frequently asked questions](#frequently-asked-questions)
-
-
 ## Table of contents
 
+- [Executive summary](#executive-summary)
 - [What this alert covers](#what-this-alert-covers)
 - [Executive facts from the advisory](#executive-facts-from-the-advisory)
 - [Is Svelte directly affected?](#is-svelte-directly-affected)
@@ -69,7 +46,19 @@ Table of contents
 - [Decision / Action checklist (quick reference)](#decision-action-checklist-quick-reference)
 - [Visual diagram: how the described escalation works](#visual-diagram-how-the-described-escalation-works)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
+- [Assumptions and inferred architecture (labelled inference)](#assumptions-and-inferred-architecture-labelled-inference)
+- [Limitations](#limitations)
 - [Data and trends snapshot](#data-and-trends-snapshot)
+- [Sources](#sources)
+- [Frequently asked questions](#frequently-asked-questions)
+
+## Executive summary
+
+Svelte is not named in the published advisory; this security alert explains a critical vulnerability disclosed in the tsdproxy project (GHSA-g936-7jqj-mwv8) that forwards an internal management auth token to proxied backend services. The advisory describes how a backend with the forwarded token can replay it from localhost to the tsdproxy management API and obtain administrative capabilities.
+
+If your Svelte applications are only consuming Svelte packages or compiled outputs, they are not directly affected by this advisory. However, if your deployment or dev infrastructure uses tsdproxy, or if backend services that host Svelte applications run on hosts or containers alongside an affected tsdproxy instance, this advisory can affect your operational environment. This briefing differentiates factual advisory content from guidance and lists safe verification commands and prioritized actions for maintainers and operators.
+
+![Svelte security alert cover image](/assets/2026/07/08/security-alert-svelte-14-cover.jpg)
 
 ## What this alert covers
 
@@ -79,7 +68,6 @@ Facts cited here are limited to the advisory content and repository metadata sup
 
 > [!NOTE]
 > Facts in the following "Executive facts from the advisory" section are copied from or directly derived from the supplied security advisory record (GHSA-g936-7jqj-mwv8) and the supplied repository metadata for Svelte. Guidance and recommended actions are editorial and labelled as such.
-
 
 ## Executive facts from the advisory
 
@@ -95,7 +83,6 @@ Facts cited here are limited to the advisory content and repository metadata sup
 
 All of the above statements are derived from the supplied advisory and metadata; see [the advisory on GitHub](https://github.com/advisories/GHSA-g936-7jqj-mwv8) for the source material.
 
-
 ## Is Svelte directly affected?
 
 Short answer: No. The advisory does not name Svelte, its repositories, or Svelte's release artifacts.
@@ -108,7 +95,6 @@ Longer clarification:
 
 > [!WARNING]
 > Do not assume Svelte packages or Svelte source code are vulnerable based on this advisory. The advisory names tsdproxy only. Treat the risk as infrastructure/operational.
-
 
 ## Dependency-chain relevance and threat scenarios
 
@@ -123,13 +109,11 @@ This section outlines how a tsdproxy flaw could affect systems that serve Svelte
 
 - Impact on Svelte-hosted services (inferred): If your Svelte frontend is served by a backend that runs alongside tsdproxy, the management API escalation could allow an attacker to enumerate proxy configurations, pause/restart proxies (DoS), or trigger webhooks that influence network interactions (SSRF) — potentially affecting availability and confidentiality of proxied services.
 
-
 ## Affected range and remediation table
 
 | Package | Ecosystem | Vulnerable range (from advisory) | Patched version (from advisory) | Advisory link |
 |---|---:|---|---|---|
 | github.com/almeidapaulopt/tsdproxy | go | < 1.4.4-0.20260603142855-434819b4421e | 1.4.4-0.20260603142855-434819b4421e | [GHSA-g936-7jqj-mwv8](https://github.com/advisories/GHSA-g936-7jqj-mwv8) |
-
 
 ## Verification commands (examples only, safe)
 
@@ -144,7 +128,6 @@ These are non-destructive, generic checks you can run to discover whether tsdpro
 | Inspect Docker container network mode | docker inspect -f '{{.HostConfig.NetworkMode}}' <container> | HostNetwork mode may indicate shared network namespace |
 
 Examples above are safe, read-only commands. Do not run exploitation steps from the advisory; do not attempt to replay or capture tokens in production environments unless you are performing an authorized incident response.
-
 
 ## Recommended actions for maintainers and operators
 
@@ -167,7 +150,6 @@ Implementation notes (editorial):
 
 - The advisory recommends removing forwarding of the management auth token and ensuring identity headers are injected only for actually-authenticated users (check `user.ID != ""`). If you maintain tsdproxy in your stack, apply the upstream patch or the equivalent fix.
 - If you maintain Svelte applications, verify where and how they are hosted. If your Svelte app is purely client-side and served from a CDN or static host, it's unlikely to be impacted directly by tsdproxy. If your app is bundled with a server component that may run on hosts with tsdproxy, follow the steps above.
-
 
 ## Incident-response checklist
 
@@ -194,14 +176,12 @@ This checklist is an operational guide for investigating and responding to possi
 > [!WARNING]
 > Do not attempt exploitation or token replay as part of internal tests unless you have explicit authorization, a safe testbed, and a thorough evidence-preservation plan.
 
-
 ## Decision / Action checklist (quick reference)
 
 - Do we run tsdproxy anywhere in our infrastructure? If yes -> immediate.
 - Are any tsdproxy instances at versions older than the patched version in the advisory? If yes -> upgrade now.
 - Do any backends share the host or network namespace with tsdproxy? If yes -> isolate management API and consider disabling identity headers until patched.
 - Are our Svelte projects only served as static builds from CDNs or separate hosts? If yes -> low priority, but still verify hosting environment.
-
 
 ## Visual diagram: how the described escalation works
 
@@ -216,7 +196,6 @@ flowchart LR
   style E fill:#f8d7da,stroke:#a94442,stroke-width:2px
 ```
 
-
 ## Evidence, assumptions, and limitations
 
 Evidence (facts from supplied data)
@@ -224,16 +203,15 @@ Evidence (facts from supplied data)
 - Advisory content and code excerpts are taken from GHSA-g936-7jqj-mwv8: [GitHub advisory](https://github.com/advisories/GHSA-g936-7jqj-mwv8). The vulnerable range and patched version are provided in the advisory metadata.
 - Svelte repository metadata (stars, recent release, default branch) is available from the supplied Svelte repository details: [sveltejs/svelte](https://github.com/sveltejs/svelte) and [latest release](https://github.com/sveltejs/svelte/releases/tag/svelte%405.56.4).
 
-Assumptions and inferred architecture (labelled inference)
+## Assumptions and inferred architecture (labelled inference)
 
 - Any statements about how a Svelte application might be affected are inferred from typical deployment patterns where a Svelte frontend is served by a backend on the same host or container as tsdproxy. These are architectural inferences based on the advisory text and common practices; they are not direct facts from the advisory.
 
-Limitations
+## Limitations
 
 - The advisory targets tsdproxy; it does not mention Svelte. This briefing does not and cannot assert any vulnerability in Svelte itself.
 - This article does not contain exploit code or reproduction steps that would enable exploitation. The advisory includes a reproduction outline; we have deliberately omitted destructive reproduction commands and replaced them with safe verification examples.
 - Dates and repository metadata are accurate as of data generation: 2026-07-13T01:39:21.041068+00:00 (provided). The advisory was published on 2026-07-10 (advisory metadata).
-
 
 ## Data and trends snapshot
 
@@ -251,13 +229,11 @@ Table: Quick reference for Svelte repository metadata (editorial data provided)
 
 Note: GitHub stars are interest signals and are not a measure of usage or vulnerability. Open issues counts are not defect counts; they are provided as metadata.
 
-
 ## Sources
 
 - Svelte canonical repository: [https://github.com/sveltejs/svelte](https://github.com/sveltejs/svelte)
 - Svelte latest GitHub release: [https://github.com/sveltejs/svelte/releases/tag/svelte%405.56.4](https://github.com/sveltejs/svelte/releases/tag/svelte%405.56.4)
 - GitHub Security Advisory GHSA-g936-7jqj-mwv8: [https://github.com/advisories/GHSA-g936-7jqj-mwv8](https://github.com/advisories/GHSA-g936-7jqj-mwv8)
-
 
 ## Frequently asked questions
 
@@ -284,37 +260,3 @@ A: The advisory and the code excerpts mentioned are published on the advisory pa
 Q: Who reported this issue?
 
 A: The advisory credits Vishal Shukla (reporter) and notes the audit originates from an AI-assisted research agent at sechub.dev, per the advisory text.
-
-
-Article metadata (SEO and schema)
-
-Canonical URL: https://madewithwhat.net/svelte-tsdproxy-token-forwarding
-
-Open Graph:
-- og:title: Svelte: tsdproxy token-forwarding advisory (GHSA)
-- og:description: Svelte projects are not directly affected. This alert explains the GHSA for tsdproxy token-forwarding, dependency relevance, verification steps, and actions for maintainers.
-- og:url: https://madewithwhat.net/svelte-tsdproxy-token-forwarding
-- og:site_name: MadeWithWhat
-
-Article schema (JSON-LD):
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "Svelte: tsdproxy token-forwarding advisory (GHSA)",
-  "datePublished": "2026-10-14",
-  "dateModified": "2026-07-13T01:39:21Z",
-  "mainEntityOfPage": "https://madewithwhat.net/svelte-tsdproxy-token-forwarding",
-  "author": {
-    "@type": "Organization",
-    "name": "MadeWithWhat"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "MadeWithWhat",
-    "url": "https://madewithwhat.net"
-  },
-  "keywords": "svelte, tsdproxy, security, GHSA-g936-7jqj-mwv8"
-}
-```

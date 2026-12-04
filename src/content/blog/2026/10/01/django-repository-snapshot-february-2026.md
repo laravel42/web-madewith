@@ -23,7 +23,7 @@ tags:
   - "Release News"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/django-repository-snapshot-february-2026"
+canonical: "https://madewithwhat.net/blog/django-repository-snapshot-february-2026/"
 image: "/assets/2026/02/04/release-news-django-4-cover.jpg"
 openGraph:
   title: "Django Repository Snapshot: 88,350 Stars and Active Development"
@@ -34,7 +34,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 ---
 ![Django framework repository overview showing active development metrics](//assets/2026/02/04/release-news-django-4-cover.jpg)
 
-## Table of Contents
+## Table of contents
 
 - [Executive Summary](#executive-summary)
 - [Repository Health Indicators](#repository-health-indicators)

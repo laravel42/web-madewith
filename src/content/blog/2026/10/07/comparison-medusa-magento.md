@@ -24,7 +24,7 @@ tags:
   - "Magento"
   - "Open Source"
   - "GitHub"
-canonical: "https://madewithwhat.net/blog/comparison-medusa-magento"
+canonical: "https://madewithwhat.net/blog/comparison-medusa-magento/"
 image: "/assets/2026/07/01/comparison-medusa-magento-1-cover.jpg"
 openGraph:
   title: "Medusa vs Magento: headless vs classic commerce comparison"
@@ -35,31 +35,9 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 ---
 ![Medusa vs Magento cover](/assets/2026/07/01/comparison-medusa-magento-1-cover.jpg)
 
-Executive summary
-
-Medusa and Magento address online commerce from different technical foundations. Medusa's canonical repository indicates a TypeScript / Node.js stack, an MIT license, and explicit positioning as "building blocks for digital commerce" with modular integrations and a cloud offering referenced in the README. Magento's repository shows a long-established PHP codebase maintained under the OSL-3.0 license and provides a full-featured open-source product with extensive installation and system-requirements documentation maintained by Adobe.
-
-For practical project decisions: choose Medusa when you need a JavaScript/TypeScript-first, modular, API-driven commerce foundation that aligns with headless storefronts and modern JS toolchains (evidence: repository language, topics, and README references). Choose Magento when your project needs the breadth of features and ecosystem typical of a mature, PHP-based, full-stack commerce product and when Adobe's broader product ecosystem or compatibility with traditional Magento workflows matters (evidence: Magento README content and repository size signals). These are not absolute winners—below you'll find a decision matrix, trade-offs, migration guidance, and recommendations tailored to four concrete project profiles.
-
-Table of contents
-
-- [At-a-glance facts](#at-a-glance-facts)
-- [Decision matrix (criteria-based)](#decision-matrix-criteria-based)
-- [Trade-off table](#trade-off-table)
-- [Workload fit analysis (project profiles and recommendations)](#workload-fit-analysis-project-profiles-and-recommendations)
-  - [Profile A — Small DTC headless storefront](#profile-a---small-dtc-headless-storefront)
-  - [Profile B — Enterprise multi-store / omnichannel](#profile-b---enterprise-multi-store--omnichannel)
-  - [Profile C — B2B wholesale with complex pricing](#profile-c---b2b-wholesale-with-complex-pricing)
-  - [Profile D — Marketplace / multi-vendor platform](#profile-d---marketplace--multi-vendor-platform)
-- [Migration considerations](#migration-considerations)
-- [Workload & team fit analysis](#workload--team-fit-analysis)
-- [Decision checklist / Action checklist](#decision-checklist--action-checklist)
-- [Architectural inferences & evidence, assumptions, limitations](#architectural-inferences--evidence-assumptions-limitations)
-- [Sources](#sources)
-- [FAQs](#faqs)
-
 ## Table of contents
 
+- [Executive summary](#executive-summary)
 - [At-a-glance facts](#at-a-glance-facts)
 - [Decision matrix (criteria-based)](#decision-matrix-criteria-based)
 - [Trade-off table](#trade-off-table)
@@ -69,8 +47,16 @@ Table of contents
 - [Mermaid: decision flow](#mermaid-decision-flow)
 - [Decision checklist / Action checklist](#decision-checklist-action-checklist)
 - [Architectural inferences, evidence, assumptions, and limitations](#architectural-inferences-evidence-assumptions-and-limitations)
+- [Assumptions and limitations:](#assumptions-and-limitations)
 - [Visual data (supplied)](#visual-data-supplied)
-- [FAQs](#faqs)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
+
+Medusa and Magento address online commerce from different technical foundations. Medusa's canonical repository indicates a TypeScript / Node.js stack, an MIT license, and explicit positioning as "building blocks for digital commerce" with modular integrations and a cloud offering referenced in the README. Magento's repository shows a long-established PHP codebase maintained under the OSL-3.0 license and provides a full-featured open-source product with extensive installation and system-requirements documentation maintained by Adobe.
+
+For practical project decisions: choose Medusa when you need a JavaScript/TypeScript-first, modular, API-driven commerce foundation that aligns with headless storefronts and modern JS toolchains (evidence: repository language, topics, and README references). Choose Magento when your project needs the breadth of features and ecosystem typical of a mature, PHP-based, full-stack commerce product and when Adobe's broader product ecosystem or compatibility with traditional Magento workflows matters (evidence: Magento README content and repository size signals). These are not absolute winners—below you'll find a decision matrix, trade-offs, migration guidance, and recommendations tailored to four concrete project profiles.
 
 ## At-a-glance facts
 
@@ -211,7 +197,7 @@ Inferences (explicitly labeled):
 - Inferred: Medusa is designed to be modular and API-first / headless. This inference is based on README phrasing such as "building blocks for digital commerce," repository topics (nodejs, typescript, react), and references to a JS SDK and modular integrations in the release notes. These repository signals are consistent with an API-driven approach but are an inference and should be confirmed by reviewing the architecture docs linked in the Medusa README.
 - Inferred: Magento represents a larger, more feature-complete, and traditionally monolithic PHP-based commerce product that integrates into Adobe's ecosystem. This inference is based on README content that emphasizes installation options, system requirements, Adobe's involvement, and the project's long history. Verify Magento's specific architectural model and available modules in Adobe's official docs.
 
-Assumptions and limitations:
+## Assumptions and limitations:
 - All facts in this article are drawn from the supplied repository metadata, READMEs, and the Medusa release notes provided in the editorial data. No external benchmarks, usage metrics, or un-cited claims are included.
 - GitHub stars and forks are used only as community interest signals, not as adoption or market-share metrics. Open issue counts are presented as repository metadata and are not equated to defect counts.
 - Where I have drawn architectural conclusions from README language or repository structure, those are explicitly labeled as "Inferred." Those inferences should be validated by reading the projects' architecture documentation and testing the platforms.
@@ -226,29 +212,6 @@ Assumptions and limitations:
 - Medusa canonical repository: https://github.com/medusajs/medusa
 - Medusa latest GitHub release: https://github.com/medusajs/medusa/releases/tag/v2.17.2
 - Magento canonical repository: https://github.com/magento/magento2
-
-## FAQs
-
-1. Q: Which platform is better for a React-based storefront?
-   A: Based on repository evidence, Medusa aligns with TypeScript/React stacks (repo language TypeScript; topics include react). Magento is PHP-based; it can serve headless storefronts via APIs, but Medusa is the clearer fit from a language/ecosystem perspective.
-
-2. Q: Are there built-in tiered pricing features?
-   A: Medusa's v2.17.2 release notes explicitly mention tiered pricing for price lists. For Magento, consult Adobe's product docs to confirm comparable modules; Magento's README points to Experience League documentation.
-
-3. Q: What are the licensing differences?
-   A: Medusa is released under the MIT license per repository metadata. Magento Open Source is under OSL-3.0 and includes Adobe contributor/licensing notes in its README. Review those licenses for redistribution or modification obligations.
-
-4. Q: Do GitHub stars indicate production usage?
-   A: No. Stars are interest signals; they do not measure installations or market share. Use them as one of many signals when evaluating community interest.
-
-5. Q: Which platform is easier to get started with operationally?
-   A: Medusa's README points to Medusa Cloud as the fastest way to start, which can reduce initial ops work. Magento's README emphasizes system requirements and installation docs, suggesting more platform setup for self-hosted deployments.
-
-6. Q: Are both projects actively maintained?
-   A: Both repositories show recent releases in the supplied data: Medusa v2.17.2 published 2026-07-01 and Magento 2.4.9 published 2026-05-12. These release dates are supplied and indicate recent activity as of the snapshot.
-
-7. Q: How should I validate which platform to pick?
-   A: Use the decision checklist above: inventory constraints, map required features to repository evidence (e.g., Medusa release notes for tiered pricing), prototype critical flows, and confirm license/operational implications.
 
 ## FAQ
 

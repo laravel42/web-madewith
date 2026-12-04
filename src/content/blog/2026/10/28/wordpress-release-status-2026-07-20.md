@@ -22,7 +22,7 @@ tags:
   - "Release News"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/wordpress-release-status-2026-07-20"
+canonical: "https://madewithwhat.net/blog/wordpress-release-status-2026-07-20/"
 image: "/assets/2026/07/20/release-news-wordpress-33-cover.jpg"
 openGraph:
   title: "WordPress release evidence — 2026-07-20 status report"
@@ -33,29 +33,9 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 ---
 ![WordPress release cover](/assets/2026/07/20/release-news-wordpress-33-cover.jpg)
 
-Executive summary
-
-Two quick takeaways for engineering teams and site operators: (1) The canonical GitHub mirror for WordPress (WordPress/WordPress) contains recent commits and a README with system-requirement guidance, but the repository metadata provided for this analysis lists no formal "latest_release" entry — there is no release tag or release object reported in the supplied repository snapshot as of the data-generation timestamp. (2) The README and repository metadata provide actionable upgrade guidance (minimum and recommended PHP/MySQL versions), repository behavior (this repo is a mirror; pull requests are discouraged), and operational signals (default branch, push dates, open-issue count). Use those facts to drive a conservative upgrade plan, with explicit testing and rollback steps before applying updates to production.
-
-This article synthesizes only the supplied evidence (see Sources). It identifies what changed in the repository metadata and README, who should care, concrete upgrade and rollback plans, a test matrix, plus the open questions left by the absence of a formal release object. Data in this article was generated on 2026-07-13T02:08:12.960671+00:00 UTC; where recency matters the timestamp is noted.
-
-Table of contents
-
-- [Repository snapshot — what we have](#repository-snapshot---what-we-have)
-- [What changed (evidence summary)](#what-changed-evidence-summary)
-- [Who should care and why](#who-should-care-and-why)
-- [Upgrade risk and impact assessment](#upgrade-risk-and-impact-assessment)
-- [Test plan (detailed)](#test-plan-detailed)
-- [Rollback plan (detailed)](#rollback-plan-detailed)
-- [Decision / Action checklist](#decision--action-checklist)
-- [Open questions & unanswered items from release notes](#open-questions--unanswered-items-from-release-notes)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Sources](#sources)
-- [FAQs](#faqs)
-
-
 ## Table of contents
 
+- [Executive summary](#executive-summary)
 - [Repository snapshot - what we have](#repository-snapshot-what-we-have)
 - [What changed (evidence summary)](#what-changed-evidence-summary)
 - [Who should care and why](#who-should-care-and-why)
@@ -65,8 +45,18 @@ Table of contents
 - [Decision & Action checklist](#decision-action-checklist)
 - [Open questions & unanswered items from release notes](#open-questions-unanswered-items-from-release-notes)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
+- [Evidence used](#evidence-used)
+- [Assumptions made (explicitly labeled)](#assumptions-made-explicitly-labeled)
+- [Limitations](#limitations)
 - [Visual: Upgrade workflow (mermaid)](#visual-upgrade-workflow-mermaid)
-- [FAQs](#faqs)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
+
+Two quick takeaways for engineering teams and site operators: (1) The canonical GitHub mirror for WordPress (WordPress/WordPress) contains recent commits and a README with system-requirement guidance, but the repository metadata provided for this analysis lists no formal "latest_release" entry — there is no release tag or release object reported in the supplied repository snapshot as of the data-generation timestamp. (2) The README and repository metadata provide actionable upgrade guidance (minimum and recommended PHP/MySQL versions), repository behavior (this repo is a mirror; pull requests are discouraged), and operational signals (default branch, push dates, open-issue count). Use those facts to drive a conservative upgrade plan, with explicit testing and rollback steps before applying updates to production.
+
+This article synthesizes only the supplied evidence (see Sources). It identifies what changed in the repository metadata and README, who should care, concrete upgrade and rollback plans, a test matrix, plus the open questions left by the absence of a formal release object. Data in this article was generated on 2026-07-13T02:08:12.960671+00:00 UTC; where recency matters the timestamp is noted.
 
 ## Repository snapshot - what we have
 
@@ -98,10 +88,8 @@ Table: repository metadata (supplied)
 | pushed_at | 2026-07-12T23:22:07Z |
 | latest_release | null |
 
-
 > [!NOTE]
 > The supplied GitHub repository is explicitly a mirror. The authoritative development flow for WordPress core is handled in other repositories (for example, wordpress-develop) and Trac for patches. Treat this mirror as a distribution snapshot rather than the primary source of change-management metadata.
-
 
 ## What changed (evidence summary)
 
@@ -120,10 +108,8 @@ Table: README-specified system requirements (excerpted facts)
 | PHP | 7.4 | 8.3 |
 | MySQL | 5.5.5 | 8.0 (or MariaDB 10.11) |
 
-
 > [!TIP]
 > If you are preparing an upgrade, align your test environment's PHP and database versions with the README's recommended targets (e.g., PHP 8.3 and MySQL 8.0 / MariaDB 10.11) to exercise the intended modern runtime path.
-
 
 ## Who should care and why
 
@@ -131,7 +117,6 @@ Table: README-specified system requirements (excerpted facts)
 - Hosting providers and platform teams: The README explicitly recommends modern runtimes (PHP 8.3, MySQL 8.0 or MariaDB 10.11). Platform automation and CI pipelines should validate compatibility with these versions.
 - Plugin and theme developers: Ensure compatibility with the minimum PHP version declared (7.4) and test on the recommended target (PHP 8.3) to reduce runtime incompatibility risk.
 - Release managers and devops engineers: The absence of a release object in this snapshot means you should not rely on a GitHub "release" artifact from this mirror. Instead, consult upstream canonical sources (wordpress.org, wordpress-develop, Trac) for release assets and changelogs.
-
 
 ## Upgrade risk and impact assessment
 
@@ -146,10 +131,8 @@ Table: Upgrade risk matrix
 | Reliance on mirror instead of canonical release | latest_release = null; repo is a mirror | Low | Medium | Use official wordpress.org release channels for release assets and changelogs |
 | Unexpected plugin/theme behavior | Not stated in snapshot (inferred integration risk) | Medium–High | High | Full regression testing of plugins and themes in staging |
 
-
 > [!WARNING]
 > Do not treat the supplied open_issues count as a measure of code quality. The snapshot lists 3 open issues in the mirror; that number reflects the mirror metadata and not the state of WordPress core issue tracking, which happens on other project channels.
-
 
 ## Test plan (detailed)
 
@@ -166,10 +149,8 @@ Table: Test plan matrix
 | Security and configuration checks | Ensure recommended security posture | 1. Verify HTTPS, file permissions, and wp-config.php settings. 2. Confirm administrative accounts and backup schedules. | TLS enforced; correct file permissions; backups are consistent and restorable. |
 | Backup & restore test | Confirm rollback capability | 1. Take full file and DB backups before upgrade. 2. Simulate restore to a different host. | Restore completes and site is functional within allowable RTO. |
 
-
 > [!TIP]
 > Automate the test matrix where possible: containerized PHP images for each target version, DB snapshots, and CI jobs to run functional checks. Use the README's recommended versions as your primary test targets.
-
 
 ## Rollback plan (detailed)
 
@@ -205,10 +186,8 @@ Table: Rollback time & responsibilities (sample)
 | Clear caches / CDN purge | Site Ops | 1–10 minutes | New requests served from origin; CDN purged |
 | Smoke validation | QA | 5–15 minutes | Admin login; home page loads; key flows pass |
 
-
 > [!WARNING]
 > If plugins perform schema changes during upgrade, database rollback may not undo side effects introduced by plugins that persist outside the database (files, external services, queues). Confirm plugin upgrade behaviors in staging beforehand.
-
 
 ## Decision & Action checklist
 
@@ -219,7 +198,6 @@ Table: Rollback time & responsibilities (sample)
 - [ ] Schedule production upgrade in a low-traffic window; notify stakeholders.
 - [ ] Prepare rollback artifacts and runbook; assign roles.
 - [ ] After upgrade, execute post-upgrade validation and monitoring for 24–72 hours.
-
 
 ## Open questions & unanswered items from release notes
 
@@ -232,26 +210,24 @@ Because the supplied repository snapshot does not include a release object or ch
 
 Action: Acquire canonical release metadata and changelogs from wordpress.org release pages and the wordpress-develop repository before performing production upgrades.
 
-
 ## Evidence, assumptions, and limitations
 
-Evidence used
+## Evidence used
 
 - The entire analysis is based only on the supplied repository snapshot metadata and README for WordPress/WordPress and the supplied images. The source used is: [WordPress canonical repository](https://github.com/WordPress/WordPress).
 
-Assumptions made (explicitly labeled)
+## Assumptions made (explicitly labeled)
 
 - Architectural inference: From the README statement that "this repository is just a mirror" we infer that the primary development workflow for WordPress core lives elsewhere (for example, the wordpress-develop repo and core Trac). This is an architectural inference derived from README instructions and repository structure, not a claim about feature behavior.
 - Operational assumption: The README's recommended runtime versions (PHP 8.3 / MySQL 8.0 or MariaDB 10.11) represent the intended modern runtime path; therefore testing should prioritize these versions.
 
-Limitations
+## Limitations
 
 - No formal release object (latest_release) was included in the supplied snapshot. Therefore, we cannot provide changelog details, release tags, or any release-scoped security advisories from this data alone.
 - The supplied repository is a GitHub mirror. Some project metadata (release tags, changelogs) may be hosted or canonicalized on wordpress.org, the wordpress-develop repository, or Trac; those were not included in the supplied evidence.
 - We did not access external resources beyond the provided source, per the editorial rules. Any changes or releases occurring after the supplied generated_at timestamp (2026-07-13T02:08:12.960671+00:00) are outside this analysis.
 
 ![Repository data visual](/assets/2026/07/20/release-news-wordpress-33-data.jpg)
-
 
 ## Visual: Upgrade workflow (mermaid)
 
@@ -273,61 +249,9 @@ flowchart TD
   L --> K
 ```
 
-
 ## Sources
 
 - WordPress canonical repository: https://github.com/WordPress/WordPress (supplied snapshot)
-
-
-## FAQs
-
-### Q: Is there a WordPress release dated 2026-07-20 in the supplied repository snapshot?
-A: The supplied repository metadata lists latest_release: null. There is no release object in the supplied snapshot for that date; obtain official releases from wordpress.org or the project's canonical channels.
-
-### Q: Can I use this GitHub mirror to submit pull requests or for authoritative changelogs?
-A: No. The README explicitly describes this repository as a mirror and requests that pull requests not be sent here. For patches and development, the README directs contributors to other repositories and Trac.
-
-### Q: What PHP and database versions should I target for upgrades?
-A: Per the README in the supplied snapshot, minimum PHP is 7.4; recommended PHP is 8.3. Minimum MySQL is 5.5.5; recommended MySQL is 8.0 or MariaDB 10.11. Use the recommended versions for staging tests where possible.
-
-### Q: Does the low open_issues count mean WordPress is low-risk to upgrade?
-A: No. The open_issues number in the supplied snapshot is a repository metadata point from GitHub and should not be treated as a defect count or overall risk metric. Always follow the test plan and consult official changelogs and advisories.
-
-### Q: Where should I get official release artifacts and security advisories?
-A: Use the official WordPress distribution channels: wordpress.org release pages, the wordpress-develop repository, and the Trac instance for core patches. The supplied mirror is not the canonical source for pull requests or possibly complete release metadata.
-
-### Q: What immediate steps should I take after reading this report?
-A: Verify your environment meets the README's minimum/recommended runtimes, create and validate backups, obtain the canonical release artifact and changelog from wordpress.org or other canonical channels, run the test matrix in staging, and prepare the rollback runbook before production upgrade.
-
-
-<!-- Open Graph & canonical metadata (for site templates) -->
-
-<link rel="canonical" href="https://madewithwhat.net/wordpress-release-status-2026-07-20" />
-<meta property="og:site_name" content="MadeWithWhat" />
-<meta property="og:title" content="WordPress release evidence — 2026-07-20 status report" />
-<meta property="og:description" content="Analysis of WordPress repository evidence as of 2026-07-13. No formal release tag found; guidance, upgrade risk, test & rollback plans for engineers and site owners." />
-<meta property="og:url" content="https://madewithwhat.net/wordpress-release-status-2026-07-20" />
-<meta property="og:type" content="article" />
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "WordPress release evidence — 2026-07-20 status report",
-  "datePublished": "2026-10-28",
-  "dateModified": "2026-07-13T02:08:12Z",
-  "author": {
-    "@type": "Organization",
-    "name": "MadeWithWhat"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "MadeWithWhat",
-    "url": "https://madewithwhat.net"
-  },
-  "mainEntityOfPage": "https://madewithwhat.net/wordpress-release-status-2026-07-20"
-}
-</script>
 
 ## FAQ
 

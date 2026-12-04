@@ -26,7 +26,7 @@ tags:
   - "Saleor"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/migrating-from-woocommerce-to-saleor-decision-guide"
+canonical: "https://madewithwhat.net/blog/migrating-from-woocommerce-to-saleor-decision-guide/"
 image: "/assets/2026/07/20/migration-guide-woocommerce-saleor-2-cover.jpg"
 openGraph:
   title: "Migrating from WooCommerce to Saleor: Decision Guide"

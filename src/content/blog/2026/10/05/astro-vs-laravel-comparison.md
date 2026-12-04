@@ -26,7 +26,7 @@ tags:
   - "Laravel"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/astro-vs-laravel-comparison"
+canonical: "https://madewithwhat.net/blog/astro-vs-laravel-comparison/"
 image: "/assets/2026/02/05/comparison-astro-laravel-8-cover.jpg"
 openGraph:
   title: "Astro vs Laravel: Choosing Between Static-First and Full-Stack"
@@ -41,7 +41,7 @@ This comparison helps you choose based on workload characteristics, team composi
 
 ![Astro vs Laravel comparison](/assets/2026/02/05/comparison-astro-laravel-8-cover.jpg)
 
-## Table of Contents
+## Table of contents
 
 - [Core Architecture and Philosophy](#core-architecture-and-philosophy)
 - [Repository and Ecosystem Health](#repository-and-ecosystem-health)

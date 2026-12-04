@@ -26,7 +26,7 @@ tags:
   - "Odoo"
   - "Open Source"
   - "GitHub"
-canonical: "https://madewithwhat.net/blog/migrate-dolibarr-to-odoo"
+canonical: "https://madewithwhat.net/blog/migrate-dolibarr-to-odoo/"
 image: "/assets/2026/08/02/migration-guide-dolibarr-odoo-19-cover.jpg"
 openGraph:
   title: "Migrating from Dolibarr to Odoo: A Technical Guide"
@@ -35,8 +35,6 @@ openGraph:
   type: article
 jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Migrating from Dolibarr to Odoo: A Technical Guide\",\"description\":\"A comprehensive migration guide covering assessment, data transfer, API compatibility, phased execution, and rollback planning for Dolibarr to Odoo transitions.\",\"datePublished\":\"2026-11-26\",\"dateModified\":\"2026-11-26\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/migrate-dolibarr-to-odoo\",\"image\":\"https://madewithwhat.net/assets/2026/08/02/migration-guide-dolibarr-odoo-19-cover.jpg\",\"keywords\":[\"Dolibarr\",\"CRM / ERP\",\"Migration Guide\",\"Odoo\",\"Open Source\",\"GitHub\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Dolibarr\"},{\"@type\":\"Thing\",\"name\":\"Odoo\"}]}"
 ---
-# Migrating from Dolibarr to Odoo: A Technical Guide
-
 ![Dolibarr to Odoo migration overview](/assets/2026/08/02/migration-guide-dolibarr-odoo-19-cover.jpg)
 
 Migrating from [Dolibarr](https://github.com/Dolibarr/dolibarr) to [Odoo](https://github.com/odoo/odoo) represents a fundamental architectural shift—from a PHP-based modular ERP/CRM (7,473 GitHub stars, GPL-3.0 license) to a Python-driven integrated suite (53,442 stars, mixed licensing). Both are open-source business management platforms, but they differ in technical foundation, extensibility models, and operational philosophy. Dolibarr emphasizes lightweight deployment and selective module activation for small-to-medium businesses and freelancers, while Odoo offers a comprehensive, tightly integrated ecosystem with thousands of apps and a SaaS-first enterprise model.
@@ -45,9 +43,11 @@ This guide provides a structured migration framework for teams considering the t
 
 ---
 
-## Table of Contents
+---
 
-- [When Migration Makes Sense (and When It Doesn't)](#when-migration-makes-sense-and-when-it-doesnt)
+## Table of contents
+
+- [When Migration Makes Sense (and When It Doesn't)](#when-migration-makes-sense-and-when-it-doesn-t)
 - [Core Technology Comparison](#core-technology-comparison)
 - [Pre-Migration Assessment](#pre-migration-assessment)
 - [Data Inventory and Compatibility Analysis](#data-inventory-and-compatibility-analysis)
@@ -58,8 +58,6 @@ This guide provides a structured migration framework for teams considering the t
 - [Evidence, Assumptions, and Limitations](#evidence-assumptions-and-limitations)
 - [Frequently Asked Questions](#frequently-asked-questions)
 - [Sources](#sources)
-
----
 
 ## When Migration Makes Sense (and When It Doesn't)
 

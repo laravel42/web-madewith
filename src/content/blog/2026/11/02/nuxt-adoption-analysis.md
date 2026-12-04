@@ -23,7 +23,7 @@ tags:
   - "Adoption Analysis"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/nuxt-adoption-analysis"
+canonical: "https://madewithwhat.net/blog/nuxt-adoption-analysis/"
 image: "/assets/2026/07/21/adoption-analysis-nuxt-38-cover.jpg"
 openGraph:
   title: "Nuxt adoption analysis: repository and ecosystem signals"
@@ -34,41 +34,32 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 ---
 ![Nuxt adoption analysis cover](/assets/2026/07/21/adoption-analysis-nuxt-38-cover.jpg)
 
-Executive summary
+## Table of contents
+
+- [Executive summary](#executive-summary)
+- [Repository snapshot and freshness](#repository-snapshot-and-freshness)
+- [Interpreting repository signals](#interpreting-repository-signals)
+- [Release cadence and what the latest release tells us](#release-cadence-and-what-the-latest-release-tells-us)
+- [Issue load, contribution activity, and community access points](#issue-load-contribution-activity-and-community-access-points)
+- [License, language, and architecture inferences](#license-language-and-architecture-inferences)
+- [Ecosystem signals and extension surface](#ecosystem-signals-and-extension-surface)
+- [Selection risks and recommended additional evidence to collect](#selection-risks-and-recommended-additional-evidence-to-collect)
+- [Selection risks](#selection-risks)
+- [Decision checklist (actionable)](#decision-checklist-actionable)
+- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
+- [Evidence used](#evidence-used)
+- [Assumptions and limitations](#assumptions-and-limitations)
+- [Mermaid: Decision flow for evaluating Nuxt adoption](#mermaid-decision-flow-for-evaluating-nuxt-adoption)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
 
 Nuxt's canonical GitHub repository (nuxt/nuxt) shows active maintenance, an MIT license, TypeScript source, and recent releases — facts that support shortlisting it for new Vue-based projects. Key objective signals from the repository: a recent push (2026-07-12), a published hotfix release (v4.4.8, 2026-06-08), and visible community touchpoints (project topics and modular ecosystem references). See the repository for source details [Nuxt canonical repository](https://github.com/nuxt/nuxt).
 
 However, repository signals are partial evidence. GitHub stars (60,767) are interest indicators, not adoption or market-share measurements. Open issues (828) are workload signals, not direct defect counts. Before committing, teams should collect runtime telemetry, package download and registry data, real-world production references, security scan results, and compatibility tests against their existing stack. This article lists what the repo shows, what it does not, selection risks, and a compact action checklist for engineering teams.
 
-Table of contents
-
-- [Repository snapshot and freshness](#repository-snapshot-and-freshness)
-- [Interpreting repository signals](#interpreting-repository-signals)
-- [Release cadence and what the latest release tells us](#release-cadence-and-what-the-latest-release-tells-us)
-- [Issue load, contribution activity, and community access points](#issue-load-contribution-activity-and-community-access-points)
-- [License, language, and architecture inferences](#license-language-and-architecture-inferences)
-- [Ecosystem signals and extension surface](#ecosystem-signals-and-extension-surface)
-- [Selection risks and recommended additional evidence to collect](#selection-risks-and-recommended-additional-evidence-to-collect)
-- [Decision checklist (actionable)](#decision-checklist-actionable)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [FAQs](#faqs)
-- [Sources](#sources)
-
 ---
-
-## Table of contents
-
-- [Repository snapshot and freshness](#repository-snapshot-and-freshness)
-- [Interpreting repository signals](#interpreting-repository-signals)
-- [Release cadence and what the latest release tells us](#release-cadence-and-what-the-latest-release-tells-us)
-- [Issue load, contribution activity, and community access points](#issue-load-contribution-activity-and-community-access-points)
-- [License, language, and architecture inferences](#license-language-and-architecture-inferences)
-- [Ecosystem signals and extension surface](#ecosystem-signals-and-extension-surface)
-- [Selection risks and recommended additional evidence to collect](#selection-risks-and-recommended-additional-evidence-to-collect)
-- [Decision checklist (actionable)](#decision-checklist-actionable)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Mermaid: Decision flow for evaluating Nuxt adoption](#mermaid-decision-flow-for-evaluating-nuxt-adoption)
-- [FAQs](#faqs)
 
 ## Repository snapshot and freshness
 
@@ -175,7 +166,7 @@ Table: Ecosystem signals and checks
 
 Repository metadata provides a starting point but not a complete adoption decision. Below are common selection risks and precise evidence your team should collect before adoption.
 
-Selection risks
+## Selection risks
 
 - Compatibility surprises: runtime or build-time compatibility issues with your existing toolchain (specific Node.js versions, bundler versions, or cloud-edge runtimes).
 - Hidden maintenance load: modules or integrations you plan to use might be sparsely maintained even if core is active.
@@ -212,13 +203,13 @@ Recommended evidence to collect (practical and testable)
 
 ## Evidence, assumptions, and limitations
 
-Evidence used
+## Evidence used
 
 - Repository metadata (stars, forks, watchers, open issues, language, license, created_at, updated_at, pushed_at) for nuxt/nuxt, retrieved from the canonical GitHub repository [Nuxt canonical repository](https://github.com/nuxt/nuxt).
 - Latest release metadata (tag v4.4.8, published 2026-06-08) and release body from the GitHub releases page [Nuxt latest GitHub release](https://github.com/nuxt/nuxt/releases/tag/v4.4.8).
 - README content included in the repository metadata (features, ecosystem references, and links).
 
-Assumptions and limitations
+## Assumptions and limitations
 
 - The analysis uses the GitHub repository as the primary public source of truth. It does not include metrics from external registries (npm download counts beyond the repository badges), private production telemetry, or third-party vulnerability databases unless exposed via the repo metadata.
 - Architectural statements derived from the README or topics are explicitly labeled as inferences. These are not substitutes for reading the full documentation (https://nuxt.com/docs) or conducting runtime tests.
@@ -243,37 +234,10 @@ flowchart TD
 
 ```
 
-## FAQs
-
-Q: Are GitHub stars a reliable measure of Nuxt production usage?
-
-A: No. Stars are an interest signal and should not be treated as proof of production usage or market share.
-
-Q: Does the repository license permit commercial use?
-
-A: Yes. The repository is licensed under MIT, which is a permissive license allowing commercial use; validate with your legal team for specifics.
-
-Q: Is the project actively maintained?
-
-A: Repository metadata shows recent pushes (pushed_at 2026-07-12) and a recent hotfix release (v4.4.8, published 2026-06-08), which are indicators of active maintenance. Validate maintenance cadence relevant to your needs by inspecting PRs, issue response times, and release frequency over your required window.
-
-Q: What does an open-issue count of 828 mean?
-
-A: It indicates the current number of open tickets and requests; it is not a direct indicator of defects. Inspect issue ages, labels, and triage status for context.
-
-Q: Does the README describe the architecture?
-
-A: The README lists features (SSR, SSG, hybrid rendering, module system) and ecosystem links. Any architectural conclusions drawn from README content are explicitly treated as inferences and should be validated against documentation and runtime testing.
-
-Q: What evidence should my team collect before committing?
-
-A: Collect registry metrics, module health checks, runtime benchmarks for your workloads, SCA results on the exact dependency set, community responsiveness, and an upgrade/migration test.
-
 ## Sources
 
 - Nuxt canonical repository: https://github.com/nuxt/nuxt
 - Nuxt latest GitHub release (v4.4.8): https://github.com/nuxt/nuxt/releases/tag/v4.4.8
-
 
 ---
 
@@ -284,23 +248,6 @@ SEO & page metadata (for embedding into the publishing pipeline)
 - meta_description: "Evidence-grounded adoption analysis of Nuxt's GitHub repo, release cadence, issue load, license, and ecosystem signals. What teams must verify before adopting."
 - open_graph_title: "Nuxt adoption analysis"
 - open_graph_description: "Repository-level adoption signals and a practical checklist for teams evaluating Nuxt (nuxt/nuxt)."
-
-Article schema (JSON-LD)
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Nuxt adoption analysis: repository and ecosystem signals",
-  "description": "Evidence-grounded adoption analysis of Nuxt's GitHub repo, release cadence, issue load, license, and ecosystem signals. What teams must verify before adopting.",
-  "author": { "@type": "Organization", "name": "MadeWithWhat" },
-  "publisher": { "@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net" },
-  "datePublished": "2026-11-02",
-  "dateModified": "2026-07-13T02:13:43Z",
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://madewithwhat.net/nuxt-adoption-analysis" },
-  "image": ["https://madewithwhat.net/assets/2026/07/21/adoption-analysis-nuxt-38-cover.jpg"]
-}
-```
 
 ## FAQ
 

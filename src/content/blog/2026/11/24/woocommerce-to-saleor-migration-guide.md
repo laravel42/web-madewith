@@ -26,7 +26,7 @@ tags:
   - "Saleor"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/woocommerce-to-saleor-migration-guide"
+canonical: "https://madewithwhat.net/blog/woocommerce-to-saleor-migration-guide/"
 image: "/assets/2026/07/31/migration-guide-woocommerce-saleor-9-cover.jpg"
 openGraph:
   title: "WooCommerce to Saleor Migration Guide: Assess & Execute"
@@ -35,15 +35,15 @@ openGraph:
   type: article
 jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"WooCommerce to Saleor Migration Guide: Assess & Execute\",\"description\":\"Decision framework and phased migration plan for moving from WooCommerce to Saleor. Covers suitability, compatibility risks, data strategy, and rollback gates.\",\"datePublished\":\"2026-11-24\",\"dateModified\":\"2026-11-24\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/woocommerce-to-saleor-migration-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/31/migration-guide-woocommerce-saleor-9-cover.jpg\",\"keywords\":[\"WooCommerce\",\"Commerce\",\"Migration Guide\",\"Saleor\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"WooCommerce\"},{\"@type\":\"Thing\",\"name\":\"Saleor\"}]}"
 ---
-# WooCommerce to Saleor Migration Guide: Assess & Execute
-
 ![WooCommerce to Saleor migration strategy](https://madewithwhat.net/assets/2026/07/31/migration-guide-woocommerce-saleor-9-cover.jpg)
 
 Migrating from WooCommerce—a PHP-based WordPress plugin with 10,440 GitHub stars and a monolithic extension model—to Saleor—a Python/GraphQL headless commerce API with 23,167 stars—represents a fundamental architectural shift from content-centric monolith to API-first composable commerce. WooCommerce operates within the WordPress ecosystem, tightly coupling storefront rendering, business logic, and data storage. Saleor exposes all commerce functionality via a GraphQL API, requiring separate frontend implementation and webhook-driven extensibility. This guide provides a decision framework and phased execution plan for teams considering or actively planning this transition.
 
 Migration is justified when you require native headless architecture, technology-agnostic extensibility, or multichannel control at the API level that WooCommerce's plugin model cannot deliver without significant custom development. Migration is *not* justified if your primary need is simple storefront customization, your team lacks experience with API-first architectures, or your catalog and order volume fit comfortably within WordPress hosting constraints. The effort to migrate data, rebuild frontend experiences, and reimplement integrations is substantial—this guide equips you to assess whether that investment aligns with your technical and business requirements.
 
-## Table of Contents
+---
+
+## Table of contents
 
 - [Platform Architecture Comparison](#platform-architecture-comparison)
 - [Suitability Assessment Matrix](#suitability-assessment-matrix)
@@ -58,8 +58,6 @@ Migration is justified when you require native headless architecture, technology
 - [Evidence, Assumptions, and Limitations](#evidence-assumptions-and-limitations)
 - [Frequently Asked Questions](#frequently-asked-questions)
 - [Sources](#sources)
-
----
 
 ## Platform Architecture Comparison
 

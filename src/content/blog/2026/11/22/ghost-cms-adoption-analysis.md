@@ -24,7 +24,7 @@ tags:
   - "Adoption Analysis"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/ghost-cms-adoption-analysis"
+canonical: "https://madewithwhat.net/blog/ghost-cms-adoption-analysis/"
 image: "/assets/2026/07/30/adoption-analysis-ghost-8-cover.jpg"
 openGraph:
   title: "Ghost CMS Adoption Analysis: Repository Signals and Risk"
@@ -33,15 +33,13 @@ openGraph:
   type: article
 jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Ghost CMS Adoption Analysis: Repository Signals and Risk\",\"description\":\"Analysis of Ghost CMS adoption signals through repository activity, release patterns, ecosystem maturity, and selection risks for publishing platforms.\",\"datePublished\":\"2026-11-22\",\"dateModified\":\"2026-11-22\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/ghost-cms-adoption-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/30/adoption-analysis-ghost-8-cover.jpg\",\"keywords\":[\"Ghost\",\"CMS\",\"Adoption Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Ghost\"}]}"
 ---
-# Ghost CMS Adoption Analysis: Repository Signals and Risk
-
 ![Ghost CMS adoption signals and repository analysis](/assets/2026/07/30/adoption-analysis-ghost-8-cover.jpg)
 
 Ghost is a Node.js-based content management system designed for independent publishers, with a focus on memberships, subscriptions, and newsletters. The [Ghost repository](https://github.com/TryGhost/Ghost) shows consistent development activity with 54,636 stars and 11,858 forks as of August 2026, indicating sustained interest over its thirteen-year history. Unlike many open-source projects that rely solely on community contributions, Ghost is maintained by the Ghost Foundation, which operates Ghost(Pro), a managed hosting service that funds ongoing development.
 
 For teams evaluating Ghost, the key adoption signals point to a mature, actively maintained platform with a clear commercial model. The repository demonstrates regular releases—version 6.55.0 shipped on July 31, 2026—and a manageable issue count of 129 open items. However, the platform's architecture as a JavaScript monorepo, its specific design philosophy around publishing workflows, and the dual open-source/commercial model introduce selection considerations that differ from traditional CMSs or headless alternatives. This analysis examines repository health, ecosystem signals, and the evidence engineering teams should gather before committing to Ghost.
 
-## Table of Contents
+## Table of contents
 
 - [Repository activity and maintenance patterns](#repository-activity-and-maintenance-patterns)
 - [Release cadence and versioning stability](#release-cadence-and-versioning-stability)

@@ -24,7 +24,7 @@ tags:
   - "Release News"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/librechat-41k-stars-latest-build-analysis"
+canonical: "https://madewithwhat.net/blog/librechat-41k-stars-latest-build-analysis/"
 image: "/assets/2026/02/04/release-news-librechat-2-cover.jpg"
 openGraph:
   title: "LibreChat Reaches 41.6K Stars: What's Inside the Latest Build"
@@ -33,8 +33,6 @@ openGraph:
   type: article
 jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"LibreChat Reaches 41.6K Stars: What's Inside the Latest Build\",\"description\":\"Analysis of LibreChat's latest main branch capabilities, including agents, MCP integration, code interpreter, and deployment options for self-hosted AI chat.\",\"datePublished\":\"2026-10-02\",\"dateModified\":\"2026-10-02\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/librechat-41k-stars-latest-build-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/02/04/release-news-librechat-2-cover.jpg\",\"keywords\":[\"LibreChat\",\"AI / LLM\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"LibreChat\"}]}"
 ---
-# LibreChat Reaches 41.6K Stars: What's Inside the Latest Build
-
 ![LibreChat platform overview](/assets/2026/02/04/release-news-librechat-2-cover.jpg)
 
 LibreChat has reached 41,672 GitHub stars as of August 5, 2026, establishing itself as one of the most-watched self-hosted AI chat platforms. The project's latest main branch combines multi-provider LLM integration, no-code agent creation, Model Context Protocol (MCP) server support, and sandboxed code execution in a unified TypeScript codebase. With 664 open issues and 8,600 forks, the platform shows both active community engagement and the complexity of managing a feature-rich AI infrastructure layer.
@@ -43,7 +41,9 @@ This analysis examines the current state of LibreChat's main branch, documenting
 
 ---
 
-## Table of Contents
+---
+
+## Table of contents
 
 - [What Changed in the Latest Build](#what-changed-in-the-latest-build)
 - [Architecture and Component Overview](#architecture-and-component-overview)
@@ -58,8 +58,6 @@ This analysis examines the current state of LibreChat's main branch, documenting
 - [Evidence, Assumptions, and Limitations](#evidence-assumptions-and-limitations)
 - [Sources](#sources)
 - [FAQ](#faq)
-
----
 
 ## What Changed in the Latest Build
 

@@ -24,7 +24,7 @@ tags:
   - "Nuxt"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/springboot-to-nuxt-migration"
+canonical: "https://madewithwhat.net/blog/springboot-to-nuxt-migration/"
 image: "/assets/2026/07/22/migration-guide-springboot-nuxt-39-cover.jpg"
 openGraph:
   title: "Migration Guide: Spring Boot to Nuxt (Decision & Execution)"
@@ -35,28 +35,30 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 ---
 ![Migration cover image](/assets/2026/07/22/migration-guide-springboot-nuxt-39-cover.jpg)
 
-Executive summary
+## Table of contents
 
-This guide helps teams decide when and how to migrate responsibilities between Spring Boot (a Java backend framework) and Nuxt (a Vue-based full-stack frontend framework). Use it when you are: replacing server-rendered Java views with a modern SPA/SSR frontend, consolidating lightweight API endpoints into Nuxt's server/ directory, or splitting a monolith into clearer frontend/backends. The guide emphasizes discovery, API compatibility, phased rollout, test strategy, and rollback gates.
-
-Important evidence that informs the guide: Spring Boot describes itself as a framework for creating "Spring-powered, production-grade applications" with embedded servers, security, metrics, health checks, and externalized configuration [Spring Boot repo](https://github.com/spring-projects/spring-boot). Nuxt advertises server-side rendering, static site generation, hybrid rendering and a server/ directory for full‑stack Node-based endpoints [Nuxt repo](https://github.com/nuxt/nuxt). Release metadata used here is current as of data generation on 2026-07-13 (see Sources).
-
-Table of contents
-
+- [Executive summary](#executive-summary)
 - [Suitability assessment](#suitability-assessment)
-- [Inventory & discovery checklist](#inventory--discovery-checklist)
+- [Inventory & discovery checklist](#inventory-discovery-checklist)
 - [Compatibility risks and mitigation](#compatibility-risks-and-mitigation)
 - [Phased migration plan](#phased-migration-plan)
-  - [Mermaid: high-level phases](#mermaid-high-level-phases)
+- [Execution notes](#execution-notes)
 - [Testing strategy and QA gates](#testing-strategy-and-qa-gates)
 - [Data, API, and session concerns](#data-api-and-session-concerns)
 - [Rollback gates and monitoring](#rollback-gates-and-monitoring)
+- [Operational monitoring](#operational-monitoring)
 - [When migrating is not justified](#when-migrating-is-not-justified)
-- [Decision checklist / Action checklist](#decision-checklist--action-checklist)
+- [Decision checklist / Action checklist](#decision-checklist-action-checklist)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
+- [Assumptions:](#assumptions)
 - [Sources](#sources)
 - [FAQ](#faq)
 
+## Executive summary
+
+This guide helps teams decide when and how to migrate responsibilities between Spring Boot (a Java backend framework) and Nuxt (a Vue-based full-stack frontend framework). Use it when you are: replacing server-rendered Java views with a modern SPA/SSR frontend, consolidating lightweight API endpoints into Nuxt's server/ directory, or splitting a monolith into clearer frontend/backends. The guide emphasizes discovery, API compatibility, phased rollout, test strategy, and rollback gates.
+
+Important evidence that informs the guide: Spring Boot describes itself as a framework for creating "Spring-powered, production-grade applications" with embedded servers, security, metrics, health checks, and externalized configuration [Spring Boot repo](https://github.com/spring-projects/spring-boot). Nuxt advertises server-side rendering, static site generation, hybrid rendering and a server/ directory for full-stack Node-based endpoints [Nuxt repo](https://github.com/nuxt/nuxt). Release metadata used here is current as of data generation on 2026-07-13 (see Sources).
 
 > [!NOTE]
 > Repository signals for Spring Boot were collected at generation time and should be re-checked before production decisions.
@@ -66,19 +68,6 @@ Table of contents
 
 > [!WARNING]
 > GitHub stars, fork counts, and open-issue totals are weak proxies for security or operational readiness.
-
-## Table of contents
-
-- [Suitability assessment](#suitability-assessment)
-- [Inventory & discovery checklist](#inventory-discovery-checklist)
-- [Compatibility risks and mitigation](#compatibility-risks-and-mitigation)
-- [Phased migration plan](#phased-migration-plan)
-- [Testing strategy and QA gates](#testing-strategy-and-qa-gates)
-- [Data, API, and session concerns](#data-api-and-session-concerns)
-- [Rollback gates and monitoring](#rollback-gates-and-monitoring)
-- [When migrating is not justified](#when-migrating-is-not-justified)
-- [Decision checklist / Action checklist](#decision-checklist-action-checklist)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
 
 ## Suitability assessment
 
@@ -101,7 +90,6 @@ Feature comparison (synthesized from the projects' canonical descriptions)
 [!NOTE]
 Architectural conclusion: Spring Boot is a server-side Java framework and Nuxt is a Vue-based full-stack framework. This conclusion is inferred from each project's README and repository descriptions.
 
-
 ## Inventory & discovery checklist
 
 Before any migration, inventory everything that might be affected. Use the table below to capture scope.
@@ -118,7 +106,6 @@ Before any migration, inventory everything that might be affected. Use the table
 [!TIP]
 If your UI is currently produced by server-side templates in Spring controllers, migrating the view layer to Nuxt is usually lower risk than attempting to port JVM-only business logic into Node.
 
-
 ## Compatibility risks and mitigation
 
 High-level risk matrix
@@ -132,7 +119,6 @@ High-level risk matrix
 
 [!WARNING]
 Do not assume feature parity. Spring Boot and Nuxt target different layers. The migration surface is usually UI/API contracts, not a 1:1 feature mapping.
-
 
 ## Phased migration plan
 
@@ -159,12 +145,11 @@ flowchart TB
   E --> G[Rollback if gates fail]
 ```
 
-Execution notes
+## Execution notes
 
 - Do UI pages incrementally: choose low-risk pages (marketing, docs, simple dashboards) first.
 - Keep Spring Boot APIs active behind versioned routes or a proxy. This reduces blast radius.
 - Use feature flags for frontend routing and enable client-side fallback to Spring-served pages while migrating.
-
 
 ## Testing strategy and QA gates
 
@@ -184,7 +169,6 @@ Acceptance gates (examples):
 [!TIP]
 Automate contract tests early. They create a safety net that lets frontend and backend teams iterate independently.
 
-
 ## Data, API, and session concerns
 
 APIs are the migration's critical surface. Actions and cautions:
@@ -201,7 +185,6 @@ Data migration checklist
 | Session store | Platform | If switching to tokens, phase out server session store; maintain compatibility during transition |
 | Audit logs / telemetry | Platform | Ensure Nuxt frontends propagate request IDs and user context to backend services |
 
-
 ## Rollback gates and monitoring
 
 Minimum rollback gates to implement before first production cutover:
@@ -210,13 +193,12 @@ Minimum rollback gates to implement before first production cutover:
 - Business KPI gate: if critical transaction volume drops by Z% compared to baseline, trigger investigation and potential rollback.
 - Manual rollback checklist: DNS or routing reconfiguration steps, restore previous feature flags, and automated smoke tests to validate rollback success.
 
-Operational monitoring
+## Operational monitoring
 
 - Ensure both Spring Boot and Nuxt services export health endpoints and consistent tracing/metrics. Spring Boot emphasizes health checks and metrics in its feature set [Spring Boot repo]. Instrument Nuxt server endpoints and the client side to surface errors.
 
 [!WARNING]
 Do not perform a rolling cutover without an automated rollback path. Without one, you may be unable to restore the previous UX reliably.
-
 
 ## When migrating is not justified
 
@@ -225,7 +207,6 @@ Migration is not the right choice in these cases:
 - The application relies on heavy JVM-only integrations (batch processing, complex JTA transactions, specialized drivers) that would need full reimplementation.
 - The UI is stable, low-maintenance, and the migration cost outweighs benefits (no SEO, interactivity, or performance needs that Nuxt would bring).
 - The team lacks Node/TypeScript or Vue expertise and cannot staff the migration safely.
-
 
 ## Decision checklist / Action checklist
 
@@ -238,7 +219,6 @@ Migration is not the right choice in these cases:
 - [ ] Observability and rollback automation configured
 - [ ] Staged rollout plan and canary region defined
 
-
 ## Evidence, assumptions, and limitations
 
 Evidence used (canonical sources):
@@ -247,7 +227,7 @@ Evidence used (canonical sources):
 - Spring Boot latest release metadata (v4.1.0) for dependency upgrades and release timing: https://github.com/spring-projects/spring-boot/releases/tag/v4.1.0
 - Nuxt repository and README for SSR/SSG, hybrid rendering and server/ directory: https://github.com/nuxt/nuxt
 
-Assumptions:
+## Assumptions:
 
 - The project uses Spring Boot and/or Nuxt as primary frameworks; repo metadata in this article is current as of 2026-07-13 (data generation time).
 - The migration scope is UI and lightweight API endpoints; this guide does not propose porting large JVM-only subsystems to Node.
@@ -257,13 +237,11 @@ Limitations:
 - This guide synthesizes repository descriptions and release metadata provided in the evidence. It does not include third-party benchmarks, adoption metrics, or usage examples beyond the supplied repository descriptions.
 - Architectural recommendations that reason about trade-offs are labeled as such and derive from the README material and typical architecture patterns; detailed implementation choices will depend on your specific codebase.
 
-
 ## Sources
 
 - Spring Boot canonical repository: https://github.com/spring-projects/spring-boot
 - Spring Boot latest GitHub release (v4.1.0): https://github.com/spring-projects/spring-boot/releases/tag/v4.1.0
 - Nuxt canonical repository: https://github.com/nuxt/nuxt
-
 
 ## FAQ
 

@@ -25,7 +25,7 @@ tags:
   - "vLLM"
   - "Open Source"
   - "GitHub"
-canonical: "https://madewithwhat.net/blog/haystack-to-vllm-migration-guide"
+canonical: "https://madewithwhat.net/blog/haystack-to-vllm-migration-guide/"
 image: "/assets/2026/07/15/migration-guide-haystack-vllm-29-cover.jpg"
 openGraph:
   title: "Migrating Haystack to vLLM: decision & execution guide"
@@ -36,36 +36,9 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 ---
 ![Migration cover showing Haystack and vLLM logos](/assets/2026/07/15/migration-guide-haystack-vllm-29-cover.jpg)
 
-Executive summary
-
-Haystack is an open-source AI orchestration framework focused on building modular, production-ready pipelines and agent workflows; vLLM is a high-throughput, memory-efficient inference and serving engine for LLMs. This guide helps engineering teams decide whether to adopt vLLM as the inference backend for Haystack-based applications and provides a phased, test-driven migration plan covering inventory, compatibility risks, API and data concerns, rollback gates, and cases where migration is not justified.
-
-Use this guide when you control your model-serving layer (on-prem or cloud VMs/GPUs) and want a dedicated, high-throughput LLM execution engine behind Haystack's retrieval, routing, and generation orchestration. If you rely exclusively on third-party hosted model APIs (OpenAI, Azure OpenAI, etc.) or prefer managed model serving, the migration may not be warranted.
-
-Table of contents
-
-- [Decision context and target outcome](#decision-context-and-target-outcome)
-- [Suitability assessment](#suitability-assessment)
-- [Inventory & compatibility risks](#inventory--compatibility-risks)
-  - [What to inventory](#what-to-inventory)
-  - [Compatibility risk matrix](#compatibility-risk-matrix)
-- [Phased migration plan (high level)](#phased-migration-plan-high-level)
-  - [Phase 0: Discovery & smoke tests](#phase-0-discovery--smoke-tests)
-  - [Phase 1: Integration PoC](#phase-1-integration-poc)
-  - [Phase 2: Staged rollout](#phase-2-staged-rollout)
-  - [Phase 3: Scale & hardening](#phase-3-scale--hardening)
-- [Test strategy and acceptance criteria](#test-strategy-and-acceptance-criteria)
-- [Data, model, and API concerns](#data-model-and-api-concerns)
-- [Rollback gates and safety valves](#rollback-gates-and-safety-valves)
-- [When migration is NOT justified](#when-migration-is-not-justified)
-- [Decision checklist / Action checklist](#decision-checklist--action-checklist)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Sources](#sources)
-- [FAQs](#faqs)
-
-
 ## Table of contents
 
+- [Executive summary](#executive-summary)
 - [Decision context and target outcome](#decision-context-and-target-outcome)
 - [Suitability assessment](#suitability-assessment)
 - [Inventory & compatibility risks](#inventory-compatibility-risks)
@@ -77,16 +50,25 @@ Table of contents
 - [Migration mapping (components & tasks)](#migration-mapping-components-tasks)
 - [Decision checklist / Action checklist](#decision-checklist-action-checklist)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
+- [Evidence used](#evidence-used)
+- [Assumptions (explicit)](#assumptions-explicit)
+- [Limitations](#limitations)
 - [Data image: example telemetry to collect during canary](#data-image-example-telemetry-to-collect-during-canary)
 - [Two helpful tables (quick reference)](#two-helpful-tables-quick-reference)
-- [FAQs](#faqs)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
+
+Haystack is an open-source AI orchestration framework focused on building modular, production-ready pipelines and agent workflows; vLLM is a high-throughput, memory-efficient inference and serving engine for LLMs. This guide helps engineering teams decide whether to adopt vLLM as the inference backend for Haystack-based applications and provides a phased, test-driven migration plan covering inventory, compatibility risks, API and data concerns, rollback gates, and cases where migration is not justified.
+
+Use this guide when you control your model-serving layer (on-prem or cloud VMs/GPUs) and want a dedicated, high-throughput LLM execution engine behind Haystack's retrieval, routing, and generation orchestration. If you rely exclusively on third-party hosted model APIs (OpenAI, Azure OpenAI, etc.) or prefer managed model serving, the migration may not be warranted.
 
 ## Decision context and target outcome
 
 Goal: replace or augment the current model execution layer used by Haystack pipelines with vLLM as the dedicated model server/runner. Expected outcomes include clearer separation between orchestration (Haystack) and execution (vLLM), predictable host-level control over GPU/CPU inference, and access to vLLM-specific execution features where applicable.
 
 Constraints and facts used to prepare this guide: Haystack is an open orchestration framework focused on modular pipelines and agent workflows and is available from its canonical repository ([deepset-ai/haystack](https://github.com/deepset-ai/haystack)) and its v2.31.0 release notes describe a move toward modular integrations and deprecations relevant to generator/connector components. vLLM is an inference and serving engine described in its repository ([vllm-project/vllm](https://github.com/vllm-project/vllm)) and in the v0.25.0 release notes that emphasize engine-level performance and model support. Repository metadata used in this article is current as of 2026-07-13 (data generation date: 2026-07-13T02:01:27Z).
-
 
 ## Suitability assessment
 
@@ -101,7 +83,6 @@ Use the table below to decide whether vLLM is a suitable target for your project
 
 > [!NOTE]
 > This suitability summary is drawn from the public project descriptions and release notes of Haystack and vLLM (sources cited in this article). Treat model compatibility as an explicit step in your inventory: vLLM advertises broad Hugging Face model compatibility, but you must verify the specific model, tokenizer, and quantization path you intend to use. See [vLLM repo](https://github.com/vllm-project/vllm) and [Haystack repo](https://github.com/deepset-ai/haystack) for authoritative lists.
-
 
 ## Inventory & compatibility risks
 
@@ -129,7 +110,6 @@ Compatibility risk matrix
 
 > [!WARNING]
 > Do not assume drop-in compatibility between your current generator clients and vLLM's API. Haystack's release notes explicitly document generator-to-chat migration patterns; treat this as required work during migration planning.
-
 
 ## Phased migration plan (high level)
 
@@ -185,7 +165,6 @@ Phase 3: Scale & hardening
   - Harden security posture (mTLS/ACLs for internal model endpoints).
   - Archive legacy serving code or keep as fallback depending on rollback needs.
 
-
 ## Test strategy and acceptance criteria
 
 Define both functional and non-functional tests.
@@ -208,7 +187,6 @@ Acceptance gates (examples you can enforce)
 - Canary gate: Error rate on canary traffic ≤ baseline + tolerance; no severe regressions in user-facing metrics after 24–72 hours.
 - Full rollout gate: Operational runbooks in place; autoscaling validated; rollback playbook rehearsed.
 
-
 ## Data, model, and API concerns
 
 - Data residency and PII: If your data must remain on-prem, vLLM is self-hostable. Confirm that any telemetry or logging does not inadvertently send sensitive content to external services.
@@ -218,7 +196,6 @@ Acceptance gates (examples you can enforce)
 - Tokenization differences: Confirm tokenizers used by your model in vLLM match the tokenization expected by any post-processing steps in Haystack (e.g., chunking, prefix/truncation behavior). Token offsets reported by vLLM endpoints may differ from other engines.
 
 - API semantics: Haystack's migration notes recommend moving to ChatGenerators and mention automatic str -> list[ChatMessage] conversions at pipeline edges. Use ChatGenerators where feasible to reduce adapter complexity. See Haystack release notes for migration patterns and example code. ([Haystack v2.31.0 release notes](https://github.com/deepset-ai/haystack/releases/tag/v2.31.0))
-
 
 ## Rollback gates and safety valves
 
@@ -239,13 +216,11 @@ Rollback mechanisms
 > [!TIP]
 > Keep the legacy generator endpoint available as a warm fallback during rollout. Haystack's modular architecture means you can swap Generator components with minimal pipeline rewiring when planned in advance.
 
-
 ## When migration is NOT justified
 
 - You cannot host or manage inference infrastructure due to policy, regulation, or cost constraints; your only option is vendor-managed APIs.
 - Your application uses vendor-specific features (proprietary multimodal APIs, vendor toolchains) that are not reproducible with self-hosted models.
 - Your traffic is tiny and the operational overhead of running vLLM outweighs any performance benefit.
-
 
 ## Migration mapping (components & tasks)
 
@@ -255,7 +230,6 @@ Rollback mechanisms
 | PromptBuilder usage | Option A: keep PromptBuilder and rely on Haystack's auto-conversion; Option B: use ChatPromptBuilder for explicit ChatMessage pipelines | Release notes show examples for both migration paths. |
 | Tracing / telemetry | Ensure vLLM telemetry and Haystack observability integrate with your monitoring | Haystack mentions deprecation/move of some tracers; plan for instrumentation accordingly. ([Haystack v2.31.0 release notes](https://github.com/deepset-ai/haystack/releases/tag/v2.31.0)) |
 | Model deployment | Deploy model artifacts supported by vLLM and confirm quantization / precision options | vLLM docs and release notes describe supported models and quantization options; verify exact model support. ([vLLM v0.25.0 release notes](https://github.com/vllm-project/vllm/releases/tag/v0.25.0)) |
-
 
 ## Decision checklist / Action checklist
 
@@ -267,29 +241,26 @@ Rollback mechanisms
 - [ ] Execute staged rollout with measurable gates.
 - [ ] Update runbooks, monitoring, and on-call procedures for vLLM nodes.
 
-
 ## Evidence, assumptions, and limitations
 
-Evidence used
+## Evidence used
 
 - Haystack project description and v2.31.0 release notes (deprecations and migration guidance) from the Haystack canonical repository and release page. ([Haystack repo](https://github.com/deepset-ai/haystack), [Haystack v2.31.0 release](https://github.com/deepset-ai/haystack/releases/tag/v2.31.0)).
 - vLLM project description and v0.25.0 release notes emphasizing model runner defaults, hardware and kernel notes, and supported model/method features. ([vLLM repo](https://github.com/vllm-project/vllm), [vLLM v0.25.0 release](https://github.com/vllm-project/vllm/releases/tag/v0.25.0)).
 
-Assumptions (explicit)
+## Assumptions (explicit)
 
 - Inferred architectural role: I infer that Haystack is the orchestration layer and vLLM is a model-serving engine based on the projects' README and release content. This inference is explicitly labeled as such and should be validated in your environment. (Inference from repository descriptions.)
 - You have the operational ability to host self-managed inference infrastructure (GPUs/VMs) and can control networking and access.
 
-Limitations
+## Limitations
 
 - This guide does not provide vendor-specific CLI commands, container images, or exact orchestration manifests. Use the projects' official docs for installation and configuration artifacts.
 - Performance and scaling behavior will depend on your hardware, models, and workload. The release notes describe capabilities but do not substitute for benchmark runs in your environment. See the vLLM release notes for engine features and hardware guidance; test before wide rollout. ([vLLM v0.25.0 release notes](https://github.com/vllm-project/vllm/releases/tag/v0.25.0)).
 
-
 ## Data image: example telemetry to collect during canary
 
 ![Suggested telemetry dashboard with latency, error rate, and GPU utilization](/assets/2026/07/15/migration-guide-haystack-vllm-29-data.jpg)
-
 
 ## Two helpful tables (quick reference)
 
@@ -311,33 +282,11 @@ Table B — Minimum checklist mapping (technical)
 | Canary deployment plan and rollback toggle | SRE / PM | [ ] |
 | Update runbooks & monitoring alerts | SRE | [ ] |
 
-
 ## Sources
 
 - Haystack canonical repository: https://github.com/deepset-ai/haystack
 - Haystack latest GitHub release (v2.31.0): https://github.com/deepset-ai/haystack/releases/tag/v2.31.0
 - vLLM canonical repository: https://github.com/vllm-project/vllm
-
-
-## FAQs
-
-Q: Can Haystack call vLLM directly with no adapter code?
-A: Not always. Haystack's recent release notes show an explicit migration toward ChatGenerators and mention automatic conversions for str -> list[ChatMessage] at pipeline edges. You will typically implement a thin adapter or use Haystack ChatGenerator primitives and ensure payload shapes match the vLLM endpoint. See Haystack release notes for examples. ([Haystack v2.31.0 release notes](https://github.com/deepset-ai/haystack/releases/tag/v2.31.0))
-
-Q: Do I have to change my prompts when moving from a vendor API to vLLM?
-A: Not necessarily, but you should validate tokenization, system prompt behavior, and that any chat/message dataclass semantics are preserved. Haystack documents migration patterns from legacy Generators to ChatGenerators that clarify system prompt usage. ([Haystack v2.31.0 release notes](https://github.com/deepset-ai/haystack/releases/tag/v2.31.0))
-
-Q: Will vLLM support the same models I run today?
-A: vLLM advertises wide Hugging Face model compatibility and many execution features in its release notes. Verify the specific checkpoint and tokenizer for your model against vLLM's supported-model list before migration. ([vLLM v0.25.0 release notes](https://github.com/vllm-project/vllm/releases/tag/v0.25.0))
-
-Q: Are there Haystack components being removed that affect migration?
-A: Haystack v2.31.0 release notes list components being deprecated and moved to integration packages (e.g., some generators, embedders, extractors). If you use those components, install the corresponding integration package or update imports as recommended. ([Haystack v2.31.0 release notes](https://github.com/deepset-ai/haystack/releases/tag/v2.31.0))
-
-Q: What are practical rollback mechanisms?
-A: Keep a legacy backend live as a hot fallback, use traffic-splitting toggles, and implement an adapter-level switch in Haystack to route requests back to the previous provider. Also prepare immutable images for vLLM nodes to revert software-level regressions quickly.
-
-Q: Where should I run performance validation tests?
-A: Run them in a staging environment that mirrors production hardware (GPU type, driver, and kernel). vLLM's release notes detail hardware- and kernel-related execution behaviors, so reproduce the production hardware stack for meaningful results. ([vLLM v0.25.0 release notes](https://github.com/vllm-project/vllm/releases/tag/v0.25.0))
 
 ## FAQ
 

@@ -17,15 +17,13 @@ tags:
 sourceRepo: "endoflife-date/endoflife.date"
 sourceUrl: "https://github.com/endoflife-date/endoflife.date"
 ---
-# Introduction
-
 **End of Life Date (endoflife.date)** is an open-source project that simplifies the tracking of end-of-life (EOL) and support lifecycle information for software, hardware, and cloud services. Built with **Laravel** and licensed under **MIT**, it aggregates data from diverse sources—including programming languages (Python, Java, PHP), databases (PostgreSQL, Redis), operating systems (Windows, Linux, RHEL), and cloud platforms (AWS, Azure, Google Kubernetes Engine)—and presents it in an understandable, user-friendly format. With **3,373 stars** on GitHub and a growing list of 473 products, endoflife.date has established itself as a go-to resource for developers, IT professionals, and organizations seeking to monitor EOL dates proactively.
 
 The project’s mission is to combat the acute lack of clear, centralized EOL documentation, which often leads to confusion, security risks, or compliance issues when products reach their support end. endoflife.date not only curates these details but also provides an accessible **API** and **iCalendar support**, enabling users to integrate EOL tracking into workflows or set up automated reminders. Its breadth of coverage—spanning everything from iPhone models and Google Pixel devices to databases like MongoDB and frameworks such as Ang>-ular—makes it a comprehensive tool for professionals across multiple domains.
 
 ---
 
-# Key Features
+## Key Features
 
 endoflife.date’s value lies in its **three core functionalities**:
 
@@ -42,7 +40,7 @@ No quantitative adoption metrics (such as daily API calls or user counts) are do
 
 ---
 
-# Ecosystem and Community
+## Ecosystem and Community
 
 endoflife.date thrives on its **community-driven ecosystem**, leveraging GitHub as its primary hub. While the project itself does not formally list contributor counts, its inclusion in **Hacktoberfest**—a month-long campaign encouraging merge requests—indicates strong engagement from the open-source community. Contributors collaborate on tasks ranging from **adding new products** (e.g., Metabase, OpenAI API Models) to improving data accuracy or enhancing the API’s functionality.
 
@@ -57,7 +55,7 @@ Despite its open nature, the project does not disclose revenue, funding, or form
 
 ---
 
-# Use Cases
+## Use Cases
 
 Endoflife.date is designed to address **three overarching use cases**, each with distinct practical applications:
 
@@ -74,7 +72,7 @@ No customer case studies or quantified success metrics are provided, but the bre
 
 ---
 
-# Roadmap and Future Development
+## Roadmap and Future Development
 
 While endoflife.date does not publish a formal roadmap, the project’s **recent activity** (e.g., adding products like **OpenAI API, Metabase, and AWS Elasticsearch** as recently as 2026) implies a focus on **expanding coverage** and **improving accuracy**. The following plausible future directions align with the project’s ethos but are not explicitly confirmed:
 
@@ -94,7 +92,7 @@ Until such plans are explicitly shared, the **community’s collaborative spirit
 
 ---
 
-# Conclusion
+## Conclusion
 
 Endoflife.date (endoflife-date/endoflife.date) stands out in the open-source ecosystem as a **practical, community-oriented solution** to the perennial challenge of **haphazard or opaque EOL documentation**. By combining a **Laravel-based backend**, a clean user interface, and a **well-designed API** with iCalendar support, it offers developers, IT professionals, and organizations a **reliable, automated way to monitor the lifecycle of critical software and hardware**. Its **473-product catalog**, **3,373 GitHub stars**, and adoption by auxiliary tools like `norwegianblue` and `cicada` underscore its value, while its **active invitation to contribute** ensures its data remains comprehensive and up-to-date.
 

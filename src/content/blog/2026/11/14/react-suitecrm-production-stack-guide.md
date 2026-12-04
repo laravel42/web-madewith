@@ -25,7 +25,7 @@ tags:
   - "SuiteCRM"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/react-suitecrm-production-stack-guide"
+canonical: "https://madewithwhat.net/blog/react-suitecrm-production-stack-guide/"
 image: "/assets/2026/07/25/stack-guide-react-suitecrm-5-cover.jpg"
 openGraph:
   title: "React + SuiteCRM: Production Stack Guide for CRM UIs"

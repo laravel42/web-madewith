@@ -1,6 +1,6 @@
 ---
 title: "Security Alert: Unauthenticated Shutdown in @typespec/spector"
-description: "High-severity (CVSS 7.5) missing-authentication flaw in @typespec/spector lets any network-reachable client POST /.admin/stop to terminate the mock server. Guidance and."
+description: "High-severity (CVSS 7.5) missing-authentication flaw in @typespec/spector lets any network-reachable client POST /.admin/stop to terminate the mock server. Upgrade guidance inside."
 excerpt: "A high-severity (CVSS 7.5) advisory shows @typespec/spector exposes an unauthenticated POST /.admin/stop endpoint that exits the process. This briefing explains facts, impact, dependency-chain relevance, verification guidance, and remediation steps for maintainers and operators."
 slug: "security-alert-unauthenticated-shutdown-typespec-spector"
 date: "2026-11-12"
@@ -22,7 +22,7 @@ tags:
   - "Security Alert"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/security-alert-unauthenticated-shutdown-typespec-spector"
+canonical: "https://madewithwhat.net/blog/security-alert-unauthenticated-shutdown-typespec-spector/"
 image: "/assets/2026/07/24/security-alert-sveltekit-4-cover.jpg"
 openGraph:
   title: "Security Alert: Unauthenticated Shutdown in @typespec/spector"

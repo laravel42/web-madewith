@@ -1,6 +1,6 @@
 ---
 title: "Laravel (laravel/framework) — Repository Spotlight"
-description: "Profile of laravel/framework: active maintenance, release details, architectural notes (inferred), strengths, limitations, and a practical checklist for evaluating and."
+description: "Profile of laravel/framework: active maintenance, release details, architectural notes (inferred), strengths, limitations, and a practical evaluation checklist."
 excerpt: "A practical, evidence-based profile of the laravel/framework GitHub repository: purpose, maintenance signals, release behavior, strengths, limitations, and a checklist for responsible adoption."
 slug: "laravel-framework-spotlight"
 date: "2026-11-18"
@@ -22,7 +22,7 @@ tags:
   - "Repository Spotlight"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/laravel-framework-spotlight"
+canonical: "https://madewithwhat.net/blog/laravel-framework-spotlight/"
 image: "/assets/2026/07/27/repository-spotlight-laravel-47-cover.jpg"
 openGraph:
   title: "Laravel (laravel/framework) — Repository Spotlight"
@@ -31,57 +31,9 @@ openGraph:
   type: article
 jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Laravel (laravel/framework) — Repository Spotlight\",\"description\":\"Profile of laravel/framework: active maintenance, release details, architectural notes (inferred), strengths, limitations, and a practical checklist for evaluating and.\",\"datePublished\":\"2026-11-18\",\"dateModified\":\"2026-11-18\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/laravel-framework-spotlight\",\"image\":\"https://madewithwhat.net/assets/2026/07/27/repository-spotlight-laravel-47-cover.jpg\",\"keywords\":[\"Laravel\",\"Frameworks\",\"Repository Spotlight\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Laravel\"}]}"
 ---
-Meta
-
-Canonical: https://madewithwhat.net/laravel-framework-spotlight
-
-Open Graph:
-- og:title: Laravel (laravel/framework) — Repository Spotlight
-- og:description: Profile of laravel/framework: active maintenance, release details, architectural notes (inferred), strengths, limitations, and a practical checklist for evaluating and adopting Laravel.
-- og:image: /assets/2026/07/27/repository-spotlight-laravel-47-cover.jpg
-
-Schema (article JSON-LD)
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Laravel (laravel/framework) — Repository Spotlight",
-  "author": { "@type": "Organization", "name": "MadeWithWhat" },
-  "publisher": { "@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net" },
-  "datePublished": "2026-11-18",
-  "dateModified": "2026-07-13T02:26:45Z",
-  "mainEntityOfPage": "https://madewithwhat.net/laravel-framework-spotlight",
-  "image": "/assets/2026/07/27/repository-spotlight-laravel-47-cover.jpg"
-}
-```
-
-Executive summary
-
-Laravel's core repository (laravel/framework) is the canonical home for the framework's core code. The repository shows active maintenance: a recent release (v13.19.0 published 2026-07-07), recent repository activity (pushed and updated timestamps on 2026-07-12), and a visible CI badge and dependency badges in the README. These facts indicate a project that continues to receive feature work, bug fixes, and CI validation as of the data retrieval date.
-
-This profile summarizes purpose, maintenance signals, observable strengths and limitations, an evaluation checklist for technical teams, and a responsible adoption path. All claims below are grounded in the repository metadata and release notes; where an architectural conclusion is inferred from README or repository structure it is explicitly labeled as such.
-
-![Laravel logo and cover image](/assets/2026/07/27/repository-spotlight-laravel-47-cover.jpg)
-
-Table of contents
-
-- [Repository snapshot](#repository-snapshot)
-- [Purpose and scope](#purpose-and-scope)
-- [Maintenance signals and health indicators](#maintenance-signals-and-health-indicators)
-- [Evidence-backed strengths](#evidence-backed-strengths)
-- [Limitations and cautions](#limitations-and-cautions)
-- [Inferred architecture and workflow (explicitly labelled)](#inferred-architecture-and-workflow-explicitly-labelled)
-- [Evaluation checklist](#evaluation-checklist)
-- [Responsible adoption path and decision checklist](#responsible-adoption-path-and-decision-checklist)
-- [Action checklist (practical steps)](#action-checklist-practical-steps)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Sources](#sources)
-- [FAQs](#faqs)
-
-
 ## Table of contents
 
+- [Executive summary](#executive-summary)
 - [Repository snapshot](#repository-snapshot)
 - [Purpose and scope](#purpose-and-scope)
 - [Maintenance signals and health indicators](#maintenance-signals-and-health-indicators)
@@ -92,7 +44,16 @@ Table of contents
 - [Responsible adoption path and decision checklist](#responsible-adoption-path-and-decision-checklist)
 - [Action checklist (practical steps for teams)](#action-checklist-practical-steps-for-teams)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [FAQs](#faqs)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
+
+Laravel's core repository (laravel/framework) is the canonical home for the framework's core code. The repository shows active maintenance: a recent release (v13.19.0 published 2026-07-07), recent repository activity (pushed and updated timestamps on 2026-07-12), and a visible CI badge and dependency badges in the README. These facts indicate a project that continues to receive feature work, bug fixes, and CI validation as of the data retrieval date.
+
+This profile summarizes purpose, maintenance signals, observable strengths and limitations, an evaluation checklist for technical teams, and a responsible adoption path. All claims below are grounded in the repository metadata and release notes; where an architectural conclusion is inferred from README or repository structure it is explicitly labeled as such.
+
+![Laravel logo and cover image](/assets/2026/07/27/repository-spotlight-laravel-47-cover.jpg)
 
 ## Repository snapshot
 
@@ -119,7 +80,6 @@ Sources: repository metadata and latest release record cited inline where releva
 > [!NOTE]
 > GitHub stars, forks, and watchers are signals of interest and community activity; they should not be interpreted as product-installation counts or market share.
 
-
 ## Purpose and scope
 
 - The repository contains the core code for the Laravel framework — the reusable components and the runtime API that frameworks and applications rely on. The repository README explicitly states this repo contains the "core code of the Laravel framework" and directs application authors to a separate project for application scaffolding ([laravel/laravel]) — this is a factual note taken from the repository README [source: repository].
@@ -127,7 +87,6 @@ Sources: repository metadata and latest release record cited inline where releva
 - The README lists primary framework capabilities that the repository surfaces, including: routing, dependency injection (container), session and cache back-ends, schema migrations, background job processing (queues), and broadcasting. These features are enumerated in the README and represent the functional surface the framework claims to provide [source: repository].
 
 - The repository is intended for framework consumers (developers building PHP web applications), contributors (people who implement core fixes/features), and integrators who rely on the framework as a dependency. The README includes links to documentation and learning resources for application authors [source: repository].
-
 
 ## Maintenance signals and health indicators
 
@@ -146,13 +105,11 @@ This section lists maintenance signals that are observable from the supplied rep
 > [!WARNING]
 > Open-issue counts are not defect counts — they combine feature requests, questions, and issues in progress. Use issue triage and historical issue-resolution rates (not just count) when estimating maintenance burden.
 
-
 ### Visual: maintenance timeline and release activity
 
 ![Repository activity snapshot, release and push dates](/assets/2026/07/27/repository-spotlight-laravel-47-data.jpg)
 
 (Visual above: release published 2026-07-07; repository pushed_at and updated_at 2026-07-12; data generation 2026-07-13.)
-
 
 ## Evidence-backed strengths
 
@@ -173,7 +130,6 @@ All strengths below are derived from explicit README statements, repository meta
 5. Documentation and learning resources linked
    - The README directs users to extensive documentation and learning platforms (Laravel docs, Laracasts, Laravel Learn). These references are factual items in the README and indicate an emphasis on developer onboarding [source: repository].
 
-
 ## Limitations and cautions
 
 All limitations below are grounded in the repository content and metadata.
@@ -185,7 +141,6 @@ All limitations below are grounded in the repository content and metadata.
 - Interpreting issue counts and stars: The repository shows 121 open issues and ~34.8k stars. These are signals (interest, potential backlog), not direct measures of code quality, security posture, or adoption breadth. Triage and historical metrics are required to draw those conclusions.
 
 - Security surface: The README includes a link to a security policy page for reporting security vulnerabilities. The repository metadata does not provide an exhaustive list of advisories here; investigate the security policy and any external advisories before production adoption [source: repository].
-
 
 ## Inferred architecture and workflow (explicitly labelled)
 
@@ -200,7 +155,6 @@ The following items are architectural or workflow inferences made from the READM
 - Inferred: Community-driven contributions and PR review workflow
   - Evidence: The release body lists many contributors' GitHub handles and pull request references, indicating an active PR-based contribution workflow and maintainer merges (inferred from release notes) [source: latest release].
 
-
 ```mermaid
 flowchart LR
   A[Contributor (PR)] --> B[CI / Tests (GitHub Actions)]
@@ -213,7 +167,6 @@ flowchart LR
 ```
 
 (Above diagram models the repository contribution->CI->merge->release flow; the role of CI and branch naming is inferred from README badges and release notes.)
-
 
 ## Evaluation checklist (technical due diligence)
 
@@ -234,7 +187,6 @@ Use this checklist when evaluating laravel/framework for inclusion in a project 
 - Community and support
   - [ ] Evaluate issue backlog and PR merge cadence to estimate maintenance responsiveness (use issue history and release notes to form a picture; open-issues count alone is insufficient) [source: repository].
 
-
 ## Responsible adoption path and decision checklist
 
 Below is a pragmatic adoption path for teams evaluating Laravel for a new project or upgrading an existing application. These steps are grounded in repository signals and README guidance.
@@ -251,7 +203,6 @@ Decision checklist (high level):
 > [!TIP]
 > For new application projects, prefer the Laravel application template repository rather than using the framework core repository as your project base. The README explicitly makes this distinction.
 
-
 ## Action checklist (practical steps for teams)
 
 1. Clone the canonical repository for local study: https://github.com/laravel/framework [source: repository].
@@ -260,7 +211,6 @@ Decision checklist (high level):
 4. Build a small proof-of-concept application using the recommended application repo (README guidance) to validate hosting, runtimes, and extensions.
 5. Run the repository's test suite locally and examine CI logs (README shows CI badge; running tests verifies compatibility in your environment).
 6. Establish a security and dependency update policy aligned with your deployment cadence; subscribe to repository releases or tags for notifications.
-
 
 ## Evidence, assumptions, and limitations
 
@@ -274,32 +224,10 @@ Decision checklist (high level):
   - The supplied data does not include the repository's full codebase, dependency manifests, or test reports. For low-level or security-sensitive decisions, conduct code-level review and run dependency vulnerability scans.
   - Community dynamics and support levels evolve; stars/forks/watchers are snapshots and do not guarantee future responsiveness.
 
-
 ## Sources
 
 - Laravel canonical repository: https://github.com/laravel/framework
 - Laravel latest GitHub release (v13.19.0): https://github.com/laravel/framework/releases/tag/v13.19.0
-
-
-## FAQs
-
-- Q: Is laravel/framework the right repo to start a new Laravel application?
-  - A: No. The repository README explicitly states this repo contains the framework core and directs application authors to the main application repository for project scaffolding; use that application template to start a new app [source: repository].
-
-- Q: How active is development for laravel/framework?
-  - A: Based on the supplied metadata, the repository had a release published on 2026-07-07 and push/update activity on 2026-07-12. These timestamps indicate recent activity as of the data retrieval date 2026-07-13 [sources: latest release, repository].
-
-- Q: Can I rely on GitHub stars to measure adoption?
-  - A: Stars indicate interest but are not a direct measure of production usage or market share. Treat them as one signal among others when assessing adoption [source: repository metadata].
-
-- Q: Does the repository use CI?
-  - A: The README displays a GitHub Actions tests badge, which is evidence that GitHub Actions-based CI is used for test validation (badge presence in README) [source: repository].
-
-- Q: Are multiple release branches supported?
-  - A: The release notes include references to both 13.x and 12.x entries, and the default branch is 13.x. This suggests multiple release lines may be maintained concurrently (inferred from release notes and default branch) [source: latest release].
-
-- Q: Where do I report security issues?
-  - A: The repository README links to a security policy that explains how to report security vulnerabilities; consult that policy for the preferred disclosure method [source: repository].
 
 ## FAQ
 

@@ -26,7 +26,7 @@ tags:
   - "Ollama"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/llamaindex-vs-ollama-comparison"
+canonical: "https://madewithwhat.net/blog/llamaindex-vs-ollama-comparison/"
 image: "/assets/2026/08/02/comparison-llamaindex-ollama-11-cover.jpg"
 openGraph:
   title: "LlamaIndex vs Ollama: Architecture and Use Cases Compared"
@@ -41,7 +41,7 @@ This comparison evaluates both tools using their February 2026 GitHub snapshots:
 
 ![LlamaIndex and Ollama ecosystem comparison](/assets/2026/08/02/comparison-llamaindex-ollama-11-cover.jpg)
 
-## Table of Contents
+## Table of contents
 
 - [Architectural roles and scope](#architectural-roles-and-scope)
 - [Integration patterns and compatibility](#integration-patterns-and-compatibility)

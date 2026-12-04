@@ -23,7 +23,7 @@ tags:
   - "Architecture Analysis"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/espocrm-architecture-analysis"
+canonical: "https://madewithwhat.net/blog/espocrm-architecture-analysis/"
 image: "/assets/2026/07/21/architecture-analysis-espocrm-36-cover.jpg"
 openGraph:
   title: "EspoCRM architecture analysis: modular PHP CRM with SPA frontend"
@@ -34,28 +34,9 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 ---
 ![EspoCRM cover image](/assets/2026/07/21/architecture-analysis-espocrm-36-cover.jpg)
 
-Executive summary
-
-EspoCRM is an open-source CRM platform implemented as a PHP-based REST API backend paired with a single-page application (SPA) frontend. The public repository (espocrm/espocrm) identifies a metadata-driven architecture, dependency injection in the backend, a custom frontend framework partially written in TypeScript, and support for MySQL/MariaDB and PostgreSQL. Repository metadata (stars, branches, license) and the README provide concrete facts about supported runtimes, project orientation, and recent releases; this analysis relies only on that public evidence and labeled inferences where the repository structure suggests design decisions.
-
-Operationally, EspoCRM appears designed for on-premise or self-hosted deployments with extensibility via metadata, custom entities, and a plugin/extension approach. The architecture supports separation of concerns: a PHP REST API, a metadata layer driving entities and forms, and an SPA frontend. Scalability implications and operational boundaries (connection pooling, horizontal scaling behavior, caching, and performance characteristics) are inferred where the public repo structure hints at them, and limitations are explicitly identified where public metadata does not allow firm conclusions.
-
-Table of contents
-
-- [Key repository facts (evidence)](#key-repository-facts-evidence)
-- [High-level architecture and data flow](#high-level-architecture-and-data-flow)
-- [Module and directory mapping (evidence + inferences)](#module-and-directory-mapping-evidence--inferences)
-- [Extension points and customization model](#extension-points-and-customization-model)
-- [Operational implications and scaling boundaries](#operational-implications-and-scaling-boundaries)
-- [What cannot be concluded from public metadata](#what-cannot-be-concluded-from-public-metadata)
-- [Decision checklist / Action checklist](#decision-checklist--action-checklist)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Sources](#sources)
-- [FAQs](#faqs)
-
-
 ## Table of contents
 
+- [Executive summary](#executive-summary)
 - [Key repository facts (evidence)](#key-repository-facts-evidence)
 - [High-level architecture and data flow](#high-level-architecture-and-data-flow)
 - [Module and directory mapping (evidence + inferences)](#module-and-directory-mapping-evidence-inferences)
@@ -64,10 +45,18 @@ Table of contents
 - [What cannot be concluded from public metadata](#what-cannot-be-concluded-from-public-metadata)
 - [Decision checklist / Action checklist](#decision-checklist-action-checklist)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
+- [Assumptions and explicit inferences (labeled):](#assumptions-and-explicit-inferences-labeled)
 - [Visual data excerpt](#visual-data-excerpt)
 - [Two summary tables](#two-summary-tables)
 - [Implementation and integration notes (practical guidance)](#implementation-and-integration-notes-practical-guidance)
-- [FAQs](#faqs)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
+
+EspoCRM is an open-source CRM platform implemented as a PHP-based REST API backend paired with a single-page application (SPA) frontend. The public repository (espocrm/espocrm) identifies a metadata-driven architecture, dependency injection in the backend, a custom frontend framework partially written in TypeScript, and support for MySQL/MariaDB and PostgreSQL. Repository metadata (stars, branches, license) and the README provide concrete facts about supported runtimes, project orientation, and recent releases; this analysis relies only on that public evidence and labeled inferences where the repository structure suggests design decisions.
+
+Operationally, EspoCRM appears designed for on-premise or self-hosted deployments with extensibility via metadata, custom entities, and a plugin/extension approach. The architecture supports separation of concerns: a PHP REST API, a metadata layer driving entities and forms, and an SPA frontend. Scalability implications and operational boundaries (connection pooling, horizontal scaling behavior, caching, and performance characteristics) are inferred where the public repo structure hints at them, and limitations are explicitly identified where public metadata does not allow firm conclusions.
 
 ## Key repository facts (evidence)
 
@@ -89,7 +78,6 @@ The following table summarizes verifiable repository metadata taken from the pro
 
 > [!NOTE]
 > These are direct facts pulled from the repository metadata and README. GitHub stars and open issues are interest signals, not measures of production usage or code quality.
-
 
 ## High-level architecture and data flow
 
@@ -120,7 +108,6 @@ flowchart LR
 > [!TIP]
 > The README indicates the metadata is expressed as JSON Schema; this enables IDE autocompletion and is a strong signal the platform treats metadata as first-class configuration for entities and forms.
 
-
 ## Module and directory mapping (evidence + inferences)
 
 The repository's README and the project's description indicate certain high-level modules: backend PHP code, frontend SPA code, metadata, and developer docs. The table below maps expected directories/areas to responsibilities and states which items are direct evidence (explicit in README or repo metadata) vs. inferred from structure or README prose.
@@ -136,7 +123,6 @@ The repository's README and the project's description indicate certain high-leve
 
 > Explicit inference examples:
 > - Inference: directory names (backend/, frontend/) are not quoted in README; they are inferred because the README describes the backend and frontend responsibilities but does not list paths. This is an explicit inference.
-
 
 ## Extension points and customization model
 
@@ -158,7 +144,6 @@ Practical extension operations (inferred):
 
 - Add new entity: likely involves adding JSON metadata, optional PHP backend model/service, and optional frontend field/view definitions.
 - Add new field type: likely requires frontend view/renderer and backend storage/validation hooks.
-
 
 ## Operational implications and scaling boundaries
 
@@ -185,7 +170,6 @@ Limitations (evidence-backed):
 > [!WARNING]
 > Do not assume that presence of Docker examples equals production-hardening: containerized deployment examples often prioritize reproducible deployment over tuned production defaults.
 
-
 ## What cannot be concluded from public metadata
 
 This section lists operational, performance, and internal implementation details that are not determinable from the public repository README and metadata alone.
@@ -200,7 +184,6 @@ This section lists operational, performance, and internal implementation details
 > [!NOTE]
 > The README includes helpful design guidance (DI, JSON Schema metadata, SPA frontend). However, determining production suitability requires inspection of code paths, testing, and reading developer docs beyond the README.
 
-
 ## Decision checklist / Action checklist
 
 Use this checklist when planning to evaluate or adopt EspoCRM for production use.
@@ -213,7 +196,6 @@ Use this checklist when planning to evaluate or adopt EspoCRM for production use
 - [ ] Evaluate upgrade/migration approach by testing upgrades from a staging instance using the repo's releases. (evidence: releases exist)
 - [ ] Check licensing (AGPL-3.0) for compliance with intended deployment and distribution model. (evidence: README and license)
 
-
 ## Evidence, assumptions, and limitations
 
 Evidence (explicit public facts):
@@ -222,7 +204,7 @@ Evidence (explicit public facts):
 - README states: PHP 8.3–8.5 required; MySQL 8.0+, MariaDB 10.3+, PostgreSQL 15+. It describes a REST API backend and an SPA frontend; it states metadata is described with JSON Schema; it mentions DI and SOLID principles. (README) [data retrieval date: 2026-07-13]
 - Latest release tag available at time of analysis: 10.0.2 (published 2026-07-10). (release page) [data retrieval date: 2026-07-13]
 
-Assumptions and explicit inferences (labeled):
+## Assumptions and explicit inferences (labeled):
 
 - Inference: Directory layout and implementation patterns (e.g., exact folder names for backend/frontend) are typical for similar projects; the README does not enumerate folders. This is an inference.
 - Inference: Metadata-driven UI implies frontend and backend read common metadata structures; the README confirms metadata existence but not whether the SPA fetches metadata at runtime or builds it into bundles. This is an inference.
@@ -233,11 +215,9 @@ Limitations (what public metadata cannot show):
 - The internal implementation details, performance characteristics, and operational trade-offs require code-level review, profiling, and real deployments.
 - Security posture and vulnerability exposure require dedicated security scanning and cannot be assumed from repo metadata alone.
 
-
 ## Visual data excerpt
 
 ![EspoCRM repository data](/assets/2026/07/21/architecture-analysis-espocrm-36-data.jpg)
-
 
 ## Two summary tables
 
@@ -267,7 +247,6 @@ Table B — Architectural claims and provenance (evidence vs inference)
 | Extension registration mechanism (how to install extensions) | Not documented in README | Cannot conclude |
 | Session storage approach (stateless vs sticky sessions) | Not documented | Cannot conclude |
 
-
 ## Implementation and integration notes (practical guidance)
 
 - Inspect the developer documentation linked from the README before implementing customizations; the README directs developers to the DI article in docs, suggesting there are documented best practices. (evidence: README -> docs)
@@ -276,70 +255,10 @@ Table B — Architectural claims and provenance (evidence vs inference)
 
 - License implications: AGPL-3.0 may impose obligations for network-distributed modifications; consult legal counsel if you plan to redistribute a modified instance. (evidence: LICENSE in repo)
 
-
 ## Sources
 
 - EspoCRM canonical repository: https://github.com/espocrm/espocrm
 - EspoCRM latest GitHub release: https://github.com/espocrm/espocrm/releases/tag/10.0.2
-
-
-## FAQs
-
-1. Q: Does EspoCRM provide a REST API backend and an SPA frontend?
-   A: Yes. The README explicitly states the backend is a REST API written in PHP and the frontend is a single-page application using a custom framework. ([EspoCRM canonical repository](https://github.com/espocrm/espocrm))
-
-2. Q: What runtimes and databases are supported?
-   A: The README lists PHP 8.3–8.5 and relational databases: MySQL 8.0+, MariaDB 10.3+, and PostgreSQL 15+. ([EspoCRM canonical repository](https://github.com/espocrm/espocrm))
-
-3. Q: Can I extend EspoCRM with custom entities and fields?
-   A: The README explicitly says you can develop features and create custom entities, fields, relationships, and buttons. It also notes metadata is described in JSON Schema to support these extensions. ([EspoCRM canonical repository](https://github.com/espocrm/espocrm))
-
-4. Q: Is there an official Docker deployment path?
-   A: The README references installation with Docker and Traefik, suggesting containerized deployment examples exist (see docs). For production hardening and resource sizing, consult the documentation and test in your environment. ([EspoCRM canonical repository](https://github.com/espocrm/espocrm))
-
-5. Q: What license governs EspoCRM?
-   A: EspoCRM is licensed under GNU AGPLv3 as stated in the repository. ([EspoCRM canonical repository](https://github.com/espocrm/espocrm))
-
-6. Q: Where can I find developer guidance on DI and metadata?
-   A: The README recommends the Dependency Injection article and developer documentation available at https://docs.espocrm.com. ([EspoCRM canonical repository](https://github.com/espocrm/espocrm))
-
-
----
-
-Open Graph, canonical, and article schema (for reference)
-
-Canonical URL: https://madewithwhat.net/espocrm-architecture-analysis
-
-Open Graph fields (suggested):
-```
-og:title: EspoCRM architecture analysis: modular PHP CRM with SPA frontend
-og:description: An evidence-grounded architecture analysis of EspoCRM (espocrm/espocrm): modules, extension points, scaling boundaries, and what public repo metadata does and doesn't reveal.
-og:url: https://madewithwhat.net/espocrm-architecture-analysis
-og:image: https://madewithwhat.net/assets/2026/07/21/architecture-analysis-espocrm-36-cover.jpg
-og:type: article
-```
-
-Article schema (JSON-LD)
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "EspoCRM architecture analysis: modular PHP CRM with SPA frontend",
-  "description": "An evidence-grounded architecture analysis of EspoCRM (espocrm/espocrm): modules, extension points, scaling boundaries, and what public repo metadata does and doesn't reveal.",
-  "author": {
-    "@type": "Organization",
-    "name": "MadeWithWhat"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "MadeWithWhat",
-    "url": "https://madewithwhat.net"
-  },
-  "datePublished": "2026-10-30",
-  "url": "https://madewithwhat.net/espocrm-architecture-analysis"
-}
-```
 
 ## FAQ
 

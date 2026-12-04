@@ -24,7 +24,7 @@ tags:
   - "Architecture Analysis"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/ionic-framework-architecture-web-components-adapters-scale"
+canonical: "https://madewithwhat.net/blog/ionic-framework-architecture-web-components-adapters-scale/"
 image: "/assets/2026/07/22/architecture-analysis-ionic-1-cover.jpg"
 openGraph:
   title: "Ionic Framework Architecture: Web Components, Adapters, and Scale"

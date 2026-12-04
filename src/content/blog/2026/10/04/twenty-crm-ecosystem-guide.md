@@ -24,7 +24,7 @@ tags:
   - "Ecosystem Guide"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/twenty-crm-ecosystem-guide"
+canonical: "https://madewithwhat.net/blog/twenty-crm-ecosystem-guide/"
 image: "/assets/2026/02/04/ecosystem-guide-twenty-1-cover.jpg"
 openGraph:
   title: "Twenty CRM Ecosystem Guide: Architecture & Extensions"
@@ -41,7 +41,9 @@ This guide maps the Twenty ecosystem: the monorepo layout, app development primi
 
 ---
 
-## Table of Contents
+---
+
+## Table of contents
 
 - [Repository profile and maintenance signals](#repository-profile-and-maintenance-signals)
 - [Monorepo architecture and stack](#monorepo-architecture-and-stack)
@@ -54,8 +56,6 @@ This guide maps the Twenty ecosystem: the monorepo layout, app development primi
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
 - [Sources](#sources)
 - [Frequently Asked Questions](#frequently-asked-questions)
-
----
 
 ## Repository profile and maintenance signals
 

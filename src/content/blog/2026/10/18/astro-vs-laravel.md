@@ -25,7 +25,7 @@ tags:
   - "Laravel"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/astro-vs-laravel"
+canonical: "https://madewithwhat.net/blog/astro-vs-laravel/"
 image: "/assets/2026/07/13/comparison-astro-laravel-21-cover.jpg"
 openGraph:
   title: "Astro vs Laravel — Which framework fits your project?"
@@ -34,34 +34,9 @@ openGraph:
   type: article
 jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Astro vs Laravel — Which framework fits your project?\",\"description\":\"Compare Astro and Laravel for real projects: decision matrix, trade-offs, migration notes, workload-fit and recommendations based on repository facts and documentation. (Data.\",\"datePublished\":\"2026-10-18\",\"dateModified\":\"2026-10-18\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/astro-vs-laravel\",\"image\":\"https://madewithwhat.net/assets/2026/07/13/comparison-astro-laravel-21-cover.jpg\",\"keywords\":[\"Astro\",\"Frameworks\",\"Comparison\",\"Laravel\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Astro\"},{\"@type\":\"Thing\",\"name\":\"Laravel\"}]}"
 ---
-# Astro vs Laravel — Which framework fits your project?
-
-Executive summary
-
-Astro and Laravel target different problem spaces and development models. Astro (TypeScript) is oriented toward content-driven websites, static output, and component-driven front-end integration; the GitHub repository describes it as a website build tool focused on lightweight output and developer experience and lists topics such as "static-site-generator", "islands", and "components" ([Astro repo](https://github.com/withastro/astro)). Laravel (PHP) is a full-stack web application framework emphasizing routing, dependency injection, queues, migrations and server-side features suitable for data-driven, transactional applications ([Laravel repo](https://github.com/laravel/framework)).
-
-Use this comparison to decide which fits a real project. Below you'll find a decision matrix, trade-off table, workload-fit analysis, migration guidance, and explicit recommendations for four project profiles. Repository facts, release notes, and repo metadata cited here are accurate as of data retrieval: 2026-07-13T01:52:19Z.
-
-![Astro vs Laravel cover image](/assets/2026/07/13/comparison-astro-laravel-21-cover.jpg)
-
-
-Table of contents
-
-- [Quick facts snapshot](#quick-facts-snapshot)
-- [Decision matrix (side-by-side)](#decision-matrix-side-by-side)
-- [Trade-offs and architecture implications](#trade-offs-and-architecture-implications)
-- [Workload-fit analysis and project profiles](#workload-fit-analysis-and-project-profiles)
-  - [Profile recommendations (4 projects)](#profile-recommendations-4-projects)
-- [Migration considerations and integration patterns](#migration-considerations-and-integration-patterns)
-- [Operational considerations — hosting, CI/CD, and releases](#operational-considerations--hosting-ci-cd-and-releases)
-- [Decision checklist / Action checklist](#decision-checklist--action-checklist)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Sources](#sources)
-- [FAQs](#faqs)
-
-
 ## Table of contents
 
+- [Executive summary](#executive-summary)
 - [Quick facts snapshot](#quick-facts-snapshot)
 - [Decision matrix (side-by-side)](#decision-matrix-side-by-side)
 - [Trade-offs and architecture implications](#trade-offs-and-architecture-implications)
@@ -70,8 +45,20 @@ Table of contents
 - [Operational considerations — hosting, CI/CD, and releases](#operational-considerations-hosting-ci-cd-and-releases)
 - [Decision checklist / Action checklist](#decision-checklist-action-checklist)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
+- [Evidence used](#evidence-used)
+- [Assumptions and explicit inferences](#assumptions-and-explicit-inferences)
+- [Limitations](#limitations)
+- [Sources](#sources)
 - [Visual data (supporting image)](#visual-data-supporting-image)
-- [FAQs](#faqs)
+- [FAQ](#faq)
+
+## Executive summary
+
+Astro and Laravel target different problem spaces and development models. Astro (TypeScript) is oriented toward content-driven websites, static output, and component-driven front-end integration; the GitHub repository describes it as a website build tool focused on lightweight output and developer experience and lists topics such as "static-site-generator", "islands", and "components" ([Astro repo](https://github.com/withastro/astro)). Laravel (PHP) is a full-stack web application framework emphasizing routing, dependency injection, queues, migrations and server-side features suitable for data-driven, transactional applications ([Laravel repo](https://github.com/laravel/framework)).
+
+Use this comparison to decide which fits a real project. Below you'll find a decision matrix, trade-off table, workload-fit analysis, migration guidance, and explicit recommendations for four project profiles. Repository facts, release notes, and repo metadata cited here are accurate as of data retrieval: 2026-07-13T01:52:19Z.
+
+![Astro vs Laravel cover image](/assets/2026/07/13/comparison-astro-laravel-21-cover.jpg)
 
 ## Quick facts snapshot
 
@@ -93,7 +80,6 @@ Sources for the table above: the Astro repo and release pages and the Laravel re
 > [!NOTE]
 > Stars, forks, and open issues are repository metadata used as interest signals. They are not direct measures of project suitability, maintenance health, or production usage.
 
-
 ## Decision matrix (side-by-side)
 
 This matrix focuses on explicit repository facts and topics from the projects' metadata. Where a conclusion is derived from repository topics, documentation or README structure it is labeled as "Inferred from repo".
@@ -107,7 +93,6 @@ This matrix focuses on explicit repository facts and topics from the projects' m
 | Integrations & adapters | Multiple official integrations (React, Vue, Svelte, Node, adapters) (fact) | Framework core includes routing, queues, caching; ecosystem via Composer packages (fact) |
 | Typical hosting targets | Static hosts, CDNs, serverless adapters (Inferred from integrations and static focus) | PHP-capable servers, platform-as-a-service, containerized environments (Inferred from language/runtime) |
 | Release cadence (recent) | Latest patch release astro@7.0.7 (2026-07-08) (fact) | Latest v13.19.0 (2026-07-07) (fact) |
-
 
 ## Trade-offs and architecture implications
 
@@ -123,14 +108,12 @@ This section translates repository facts and README themes into practical trade-
 > [!TIP]
 > If your product needs both content performance and transactional server logic, consider a hybrid approach: use Astro for the public content footprint and Laravel for the authenticated, data-heavy API/services. See the migration section for integration patterns.
 
-
 ### Inferred architectural notes (explicit)
 
 - Inferred from Astro repository topics and README structure: Astro emphasizes static-site generation, component islands, and integrations with multiple front-end frameworks. That suggests an architecture where server-side rendering is optional and client JS is minimized.
 - Inferred from Laravel README: Laravel provides routing, DI container, migrations, queues and broadcasting — a typical monolithic server-side application architecture serving HTML and JSON endpoints.
 
 These inferences are derived from repo metadata and README summaries; they are not runtime benchmarks or usage claims.
-
 
 ## Workload-fit analysis and project profiles
 
@@ -141,7 +124,6 @@ Profiles:
 2. E-commerce store with payments and admin
 3. SaaS dashboard with authenticated users, background jobs
 4. Blog with editorial workflows and high SEO needs
-
 
 ### Profile recommendations (4 projects)
 
@@ -167,7 +149,6 @@ Profiles:
 
 > [!WARNING]
 > Choosing a front-end tool for a data-rich, transactional application without planning a server-side backend will lead to architectural rework. Astro is not a drop-in replacement for backend frameworks: if you need server-side features such as job queues or database migrations, you should plan for a backend like Laravel.
-
 
 ## Migration considerations and integration patterns
 
@@ -197,7 +178,6 @@ Steps and considerations:
 - Data contracts: Introduce stable API endpoints in Laravel and version them before migrating front-end consumers.
 - CI/CD: Treat Astro builds as part of the front-end pipeline with static artifacts; treat Laravel as backend service builds/deployments.
 
-
 ## Operational considerations — hosting, CI/CD, and releases
 
 Facts and inferred hosting patterns:
@@ -211,7 +191,6 @@ CI/CD notes (inferred):
 Release timing facts:
 - Both projects had non-prerelease updates in early July 2026 per the repositories' latest-release metadata linked in Sources. Use the releases as signals for maintenance cadence, but map to your own release windows.
 
-
 ## Decision checklist / Action checklist
 
 - [ ] Confirm primary runtime preference: TypeScript/Node (Astro) or PHP (Laravel).
@@ -221,22 +200,20 @@ Release timing facts:
 - [ ] Plan CI/CD: Astro static builds in a front-end pipeline; Laravel in a server/service pipeline with migration steps.
 - [ ] Validate integrations: confirm that Astro integrations cover your chosen front-end framework (React/Vue/Svelte) by checking the Astro integrations list ([Astro repo](https://github.com/withastro/astro)).
 
-
 ## Evidence, assumptions, and limitations
 
-Evidence used
+## Evidence used
 - Repository metadata and latest release notes for Astro: [withastro/astro](https://github.com/withastro/astro) and its release tag astro@7.0.7 ([release](https://github.com/withastro/astro/releases/tag/astro%407.0.7)).
 - Repository metadata and latest release notes for Laravel: [laravel/framework](https://github.com/laravel/framework) and its release v13.19.0.
 - Data retrieval/generation timestamp: 2026-07-13T01:52:19Z. All repository facts (stars, forks, open issues, languages, release dates) reflect values available at retrieval.
 
-Assumptions and explicit inferences
+## Assumptions and explicit inferences
 - Where I describe Astro as "static-first" or reference "islands" and integrations, these are inferred from the project's README content, topics list, and integrations referenced in the repository. Those architectural conclusions are explicitly labelled earlier in the article.
 - I assume typical hosting and CI/CD patterns based on language/runtime and repository topics; those are inferred and not direct claims from the codebase.
 
-Limitations
+## Limitations
 - This article does not contain performance benchmarks, market adoption percentages, or security vulnerability claims beyond repo-provided release notes. Those would require independent measurement or external data sources not provided with this brief.
 - The article relies only on the supplied canonical repositories and their release notes. External ecosystem tools, third-party libraries, or platform-specific behavior are not referenced.
-
 
 ## Sources
 
@@ -244,53 +221,9 @@ Limitations
 - Astro latest GitHub release (astro@7.0.7): https://github.com/withastro/astro/releases/tag/astro%407.0.7
 - Laravel canonical repository: https://github.com/laravel/framework
 
-
 ## Visual data (supporting image)
 
 ![Comparison data image](/assets/2026/07/13/comparison-astro-laravel-21-data.jpg)
-
-
-## FAQs
-
-Q: Are Astro and Laravel competing frameworks?
-A: They overlap in the broad sense of "web frameworks" but target different layers: Astro is centered on content-driven, static-first front ends (TypeScript/JS ecosystem), while Laravel is a full-stack PHP backend framework. The repositories and READMEs indicate different primary use cases ([Astro repo](https://github.com/withastro/astro), [Laravel repo](https://github.com/laravel/framework)).
-
-Q: Can I use Astro with a Laravel backend?
-A: Yes. A common pattern is to host public content in Astro and use Laravel as an API/backend for transactional features. This hybrid approach separates static artifacts from dynamic server responsibilities (inferred integration pattern).
-
-Q: Does Astro replace server-side features like queues and migrations?
-A: No. Astro focuses on front-end/content output. Server-side primitives like job queues and database migrations are explicit features of Laravel's framework ([Laravel repo](https://github.com/laravel/framework)).
-
-Q: Which language ecosystems do I need to staff for each option?
-A: Astro requires JavaScript/TypeScript skills and associated tooling (npm, Vite-style toolchains inferred from repo topics). Laravel requires PHP expertise and Composer-based workflows. Choose based on team strengths.
-
-Q: Are the release cadences comparable?
-A: Both projects had patch releases in early July 2026 (Astro astro@7.0.7 on 2026-07-08; Laravel v13.19.0 on 2026-07-07), indicating active maintenance. Use repo releases as signals but validate against your CI/CD schedule.
-
-Q: Where can I find official documentation?
-A: Astro's homepage/documentation is https://astro.build (referenced from repo metadata). Laravel's docs and learning resources are at https://laravel.com (referenced from repo metadata).
-
-
-
----
-
-Article metadata (for site use):
-
-Canonical URL: https://madewithwhat.net/astro-vs-laravel
-Open Graph title: "Astro vs Laravel — Which framework fits your project?"
-Open Graph description: "Compare Astro and Laravel for real projects with decision matrix, trade-offs, migration notes and recommendations. Data as of 2026-07-13."
-Open Graph image: /assets/2026/07/13/comparison-astro-laravel-21-cover.jpg
-
-Article schema (JSON-LD minimal):
-
-{
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "Astro vs Laravel — Which framework fits your project?",
-  "datePublished": "2026-10-18",
-  "dateModified": "2026-10-18",
-  "publisher": { "@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net" }
-}
 
 ## FAQ
 

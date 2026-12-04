@@ -22,7 +22,7 @@ tags:
   - "Performance Checklist"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/open-webui-performance-checklist"
+canonical: "https://madewithwhat.net/blog/open-webui-performance-checklist/"
 image: "/assets/2026/07/11/performance-checklist-openwebui-20-cover.jpg"
 openGraph:
   title: "Open WebUI Performance Checklist: Engineering Guide"
@@ -36,22 +36,6 @@ Open WebUI is an extensible self-hosted AI interface with local and remote model
 Performance work begins by designing measurements that reflect real users and infrastructure. Start with clear service-level goals expressed as latency quantiles, throughput capacity, and resource limits; then collect representative workloads, run profiling and tracing to locate bottlenecks, add caching and the right I/O architecture, and lock checks into CI to avoid regressions. This article gives concrete checkpoints, tooling suggestions, and patterns to avoid when benchmarking Open WebUI.
 
 ![Open WebUI performance cover](/assets/2026/07/11/performance-checklist-openwebui-20-cover.jpg)
-
-Table of contents
-
-- [Quick orientation and scope](#quick-orientation-and-scope)
-- [Measurement design: what to capture and why](#measurement-design-what-to-capture-and-why)
-- [Representative workloads and how to produce them](#representative-workloads-and-how-to-produce-them)
-- [Profiling, tracing, and hotspot hunting](#profiling-tracing-and-hotspot-hunting)
-- [Caching and state strategies](#caching-and-state-strategies)
-- [I/O, storage, and database boundaries](#io-storage-and-database-boundaries)
-- [Concurrency, scaling, and deployment patterns](#concurrency-scaling-and-deployment-patterns)
-- [CI regression checks and benchmarking patterns to avoid](#ci-regression-checks-and-benchmarking-patterns-to-avoid)
-- [Decision checklist](#decision-checklist)
-- [Action checklist](#action-checklist)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Sources](#sources)
-- [FAQs](#faqs)
 
 ---
 
@@ -68,7 +52,9 @@ Table of contents
 - [Decision checklist](#decision-checklist)
 - [Action checklist](#action-checklist)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [FAQs](#faqs)
+- [Assumptions and inferences:](#assumptions-and-inferences)
+- [Sources](#sources)
+- [FAQ](#faq)
 
 ## Quick orientation and scope
 
@@ -303,7 +289,7 @@ Evidence used:
 - Open WebUI canonical repository: https://github.com/open-webui/open-webui
 - Open WebUI v0.10.2 release notes: https://github.com/open-webui/open-webui/releases/tag/v0.10.2
 
-Assumptions and inferences:
+## Assumptions and inferences:
 
 - The guide assumes you are running a mainstream Open WebUI release and that the documented features (OpenTelemetry support, Redis-backed sessions, vector DB options) are present in your deployed version. These items are documented in the project's README and release notes.
 
@@ -320,53 +306,6 @@ Data retrieval/generation date: 2026-07-13 (the repository and release informati
 
 - Open WebUI canonical repository: https://github.com/open-webui/open-webui
 - Open WebUI latest GitHub release (v0.10.2): https://github.com/open-webui/open-webui/releases/tag/v0.10.2
-
-## FAQs
-
-1. Q: Which metrics are most critical for Open WebUI performance?
-   A: Capture end-to-end latency quantiles (p50/p95/p99) for chat completions, throughput (req/s, concurrent WebSocket sessions), provider latencies, and resource metrics (CPU/GPU/memory/disk/IOPS). Also record structured provider failure events for diagnostics.
-
-2. Q: Should I use SQLite or PostgreSQL?
-   A: Use SQLite for single-node, low-concurrency deployments. For multi-node, high-concurrency, or production scale prefer PostgreSQL (the project documents both as supported options).
-
-3. Q: How do I avoid misleading benchmarks?
-   A: Include end-to-end scenarios (streaming behavior, RAG, uploads), record cold and warm starts, and avoid microbenchmarks that only measure model inference latency.
-
-4. Q: Is OpenTelemetry available out of the box?
-   A: The project documents OpenTelemetry support; use it to emit traces and metrics into your existing observability stack for correlation across model providers and vector DBs.
-
-5. Q: What vector DB should I choose?
-   A: Open WebUI supports multiple vector backends (ChromaDB, PGVector, Qdrant, Milvus, Elasticsearch, OpenSearch, Pinecone, S3Vector, Oracle 23ai). Choose based on your scale, latency, and operational preference; test realistic search loads before committing.
-
-6. Q: How should I handle session state in multi-node deployments?
-   A: Use Redis-backed sessions (documented in README) to avoid sticky session requirements and support horizontal scaling.
-
-7. Q: How to validate provider-failure handling?
-   A: Simulate provider errors in staging and confirm the application emits structured failure events (added in v0.10.2) and degrades gracefully in the UI.
-
----
-
-<!-- SEO and page metadata (for editors and canonical references) -->
-
-Canonical: https://madewithwhat.net/open-webui-performance-checklist
-
-Open Graph:
-- og:title: Open WebUI Performance Checklist: Engineering Guide
-- og:description: Practical performance engineering checklist for Open WebUI: measurement design, profiling, caching, I/O, concurrency, CI checks, and benchmark pitfalls.
-- og:url: https://madewithwhat.net/open-webui-performance-checklist
-- og:site_name: MadeWithWhat
-
-Article schema (JSON-LD placeholder):
-{
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "Open WebUI Performance Checklist: Engineering Guide",
-  "datePublished": "2026-10-16",
-  "dateModified": "2026-07-13",
-  "author": {"@type": "Organization", "name": "MadeWithWhat"},
-  "publisher": {"@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net"},
-  "mainEntityOfPage": "https://madewithwhat.net/open-webui-performance-checklist"
-}
 
 ## FAQ
 

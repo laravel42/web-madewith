@@ -24,7 +24,7 @@ tags:
   - "Architecture Analysis"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/ionic-framework-architecture-analysis"
+canonical: "https://madewithwhat.net/blog/ionic-framework-architecture-analysis/"
 image: "/assets/2026/07/31/architecture-analysis-ionic-6-cover.jpg"
 openGraph:
   title: "Ionic Framework Architecture: Web Component Design Analysis"
@@ -33,8 +33,6 @@ openGraph:
   type: article
 jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Ionic Framework Architecture: Web Component Design Analysis\",\"description\":\"Architectural analysis of Ionic's Web Component core, framework adapters, monorepo structure, and scaling boundaries based on repository evidence.\",\"datePublished\":\"2026-11-23\",\"dateModified\":\"2026-11-23\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/ionic-framework-architecture-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/31/architecture-analysis-ionic-6-cover.jpg\",\"keywords\":[\"Ionic\",\"Frontend\",\"Architecture Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Ionic\"}]}"
 ---
-# Ionic Framework Architecture: Web Component Design Analysis
-
 ![Ionic Framework architectural overview](LOCAL_COVER_PATH)
 
 Ionic Framework employs a layered architecture that separates a Web Component core from framework-specific adapter packages, enabling developers to build cross-platform user interfaces from a single codebase. The [ionic-team/ionic-framework repository](https://github.com/ionic-team/ionic-framework) reveals a monorepo containing `@ionic/core`—a Web Component library compiled with [Stencil](https://stenciljs.com/)—alongside first-class integration packages for Angular, React, and Vue. This design decouples UI primitives from framework idioms, allowing each adapter to expose the same underlying components through native APIs: Angular directives, React functional components, and Vue wrappers. Released under the MIT license with 52,596 GitHub stars as of February 2026, the repository shows active maintenance with version 8.8.16 published on [July 29, 2026](https://github.com/ionic-team/ionic-framework/releases/tag/v8.8.16).
@@ -43,7 +41,9 @@ The architectural choice to use Web Components as the distribution format rather
 
 ---
 
-## Table of Contents
+---
+
+## Table of contents
 
 - [Monorepo Structure and Package Boundaries](#monorepo-structure-and-package-boundaries)
 - [Core: Web Component Foundation](#core-web-component-foundation)
@@ -56,8 +56,6 @@ The architectural choice to use Web Components as the distribution format rather
 - [Evidence, Assumptions, and Limitations](#evidence-assumptions-and-limitations)
 - [FAQ](#faq)
 - [Sources](#sources)
-
----
 
 ## Monorepo Structure and Package Boundaries
 

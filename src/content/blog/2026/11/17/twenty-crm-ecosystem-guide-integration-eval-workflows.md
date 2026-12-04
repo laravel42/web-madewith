@@ -23,7 +23,7 @@ tags:
   - "Ecosystem Guide"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/twenty-crm-ecosystem-guide-integration-eval-workflows"
+canonical: "https://madewithwhat.net/blog/twenty-crm-ecosystem-guide-integration-eval-workflows/"
 image: "/assets/2026/07/26/ecosystem-guide-twenty-2-cover.jpg"
 openGraph:
   title: "Twenty CRM Ecosystem Guide — Integration, Eval, Workflows"

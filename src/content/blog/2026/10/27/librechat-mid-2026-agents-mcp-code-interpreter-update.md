@@ -24,7 +24,7 @@ tags:
   - "Release News"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/librechat-mid-2026-agents-mcp-code-interpreter-update"
+canonical: "https://madewithwhat.net/blog/librechat-mid-2026-agents-mcp-code-interpreter-update/"
 image: "/assets/2026/07/20/release-news-librechat-3-cover.jpg"
 openGraph:
   title: "LibreChat Mid-2026 Update: Agents, MCP, and Code Interpreter"

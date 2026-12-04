@@ -23,7 +23,7 @@ tags:
   - "Adoption Analysis"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/saleor-adoption-analysis"
+canonical: "https://madewithwhat.net/blog/saleor-adoption-analysis/"
 image: "/assets/2026/07/12/adoption-analysis-saleor-18-cover.jpg"
 openGraph:
   title: "Saleor adoption analysis: signals and selection checklist"
@@ -32,40 +32,9 @@ openGraph:
   type: article
 jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Saleor adoption analysis: signals and selection checklist\",\"description\":\"An evidence-grounded assessment of Saleor's repository signals — activity, releases, issues, license, ecosystem indicators — and what teams should verify before adopting.\",\"datePublished\":\"2026-10-18\",\"dateModified\":\"2026-10-18\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/saleor-adoption-analysis\",\"image\":\"https://madewithwhat.net/assets/2026/07/12/adoption-analysis-saleor-18-cover.jpg\",\"keywords\":[\"Saleor\",\"Commerce\",\"Adoption Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Saleor\"}]}"
 ---
-Executive summary
-
-Saleor (saleor/saleor) is an open-source, GraphQL-native, headless commerce API whose canonical repository shows active maintenance: the default branch is main, recent pushes and an up-to-date release (3.23.17) are present, and the project uses a permissive BSD-3-Clause license. These repository facts, combined with a multi-repo ecosystem (dashboard, storefront, CLI) and documented cloud offering, indicate a project designed for composable commerce and team-driven integrations. Data retrieved/generated: 2026-07-13T01:46:59.861768+00:00. See the repository and release sources cited below for details: the GitHub repository and the 3.23.17 release notes.
-
-For teams evaluating Saleor, treat repository signals as directional evidence, not proof of market share or product–fit. This article synthesizes the repository facts, release notes, and repo metadata into a practical adoption checklist: what the repository says, what it doesn’t, the selection risks it raises (integration surface, upgrade effort, operational model), and the additional evidence you must collect (performance testing, dependency scan, real-world references, SLA requirements). All repository facts cited are sourced from the Saleor GitHub repository and the 3.23.17 release page.
-
-![Saleor cover image](/assets/2026/07/12/adoption-analysis-saleor-18-cover.jpg)
-
-Table of contents
-
-- [Quick repo facts snapshot](#quick-repo-facts-snapshot)
-- [Interpreting repository signals (what the data actually means)](#interpreting-repository-signals-what-the-data-actually-means)
-- [Release cadence and security signals](#release-cadence-and-security-signals)
-- [Ecosystem, integrations, and architectural inference](#ecosystem-integrations-and-architectural-inference)
-- [Risk matrix and selection checklist (tables and decisions)](#risk-matrix-and-selection-checklist-tables-and-decisions)
-- [Operational considerations and selection risks](#operational-considerations-and-selection-risks)
-- [What additional evidence your team should collect](#what-additional-evidence-your-team-should-collect)
-- [Decision checklist / Action checklist](#decision-checklist--action-checklist)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [FAQs](#faqs)
-- [Sources](#sources)
-
-
-> [!NOTE]
-> Repository signals for Saleor were collected at generation time and should be re-checked before production decisions.
-
-> [!TIP]
-> Start with a narrow integration spike, then expand scope only after observability and rollback paths are in place.
-
-> [!WARNING]
-> GitHub stars, fork counts, and open-issue totals are weak proxies for security or operational readiness.
-
 ## Table of contents
 
+- [Executive summary](#executive-summary)
 - [Quick repo facts snapshot](#quick-repo-facts-snapshot)
 - [Interpreting repository signals (what the data actually means)](#interpreting-repository-signals-what-the-data-actually-means)
 - [Release cadence and security signals](#release-cadence-and-security-signals)
@@ -76,7 +45,27 @@ Table of contents
 - [Decision checklist / Action checklist](#decision-checklist-action-checklist)
 - [Diagram: adoption decision flow](#diagram-adoption-decision-flow)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [FAQs](#faqs)
+- [Assumptions and interpretive boundaries](#assumptions-and-interpretive-boundaries)
+- [Limitations](#limitations)
+- [Sources](#sources)
+- [FAQ](#faq)
+
+## Executive summary
+
+Saleor (saleor/saleor) is an open-source, GraphQL-native, headless commerce API whose canonical repository shows active maintenance: the default branch is main, recent pushes and an up-to-date release (3.23.17) are present, and the project uses a permissive BSD-3-Clause license. These repository facts, combined with a multi-repo ecosystem (dashboard, storefront, CLI) and documented cloud offering, indicate a project designed for composable commerce and team-driven integrations. Data retrieved/generated: 2026-07-13T01:46:59.861768+00:00. See the repository and release sources cited below for details: the GitHub repository and the 3.23.17 release notes.
+
+For teams evaluating Saleor, treat repository signals as directional evidence, not proof of market share or product–fit. This article synthesizes the repository facts, release notes, and repo metadata into a practical adoption checklist: what the repository says, what it doesn’t, the selection risks it raises (integration surface, upgrade effort, operational model), and the additional evidence you must collect (performance testing, dependency scan, real-world references, SLA requirements). All repository facts cited are sourced from the Saleor GitHub repository and the 3.23.17 release page.
+
+![Saleor cover image](/assets/2026/07/12/adoption-analysis-saleor-18-cover.jpg)
+
+> [!NOTE]
+> Repository signals for Saleor were collected at generation time and should be re-checked before production decisions.
+
+> [!TIP]
+> Start with a narrow integration spike, then expand scope only after observability and rollback paths are in place.
+
+> [!WARNING]
+> GitHub stars, fork counts, and open-issue totals are weak proxies for security or operational readiness.
 
 ## Quick repo facts snapshot
 
@@ -102,7 +91,6 @@ Notes:
 - Stars and forks are public GitHub counters and are included as interest signals; see the later interpretation section about what they represent.
 - Open-issue count is a snapshot of the repository metadata and is not a count of defects alone. See interpretation section.
 
-
 ## Interpreting repository signals (what the data actually means)
 
 Repository metrics are proxies. Use them to form evidence-backed hypotheses, then validate those hypotheses with additional data.
@@ -122,7 +110,6 @@ Key evidence-grounded interpretations
 [!NOTE]
 Repository metrics should be starting points, not decisions. Confirm operational constraints (hosting, scaling, integrations) before committing.
 
-
 ## Release cadence and security signals
 
 Facts from the latest release: the repository has a release tagged 3.23.17 published 2026-07-07. The release notes for 3.23.17 reference an upgrade of Django to v5.2.16 and list three CVEs addressed in that upstream upgrade: CVE-2026-48588, CVE-2026-53877, CVE-2026-53878. The release notes and changelog are available on the project's release page.
@@ -140,7 +127,6 @@ Security interpretation guidance:
 [!WARNING]
 Do not assume a release that mentions upstream CVE fixes eliminates all risk for your deployment. You must verify your installed dependency graph and the versions running in your environment.
 
-
 ## Ecosystem, integrations, and architectural inference
 
 Saleor positions itself as GraphQL-native and API-only, and the repository README links to storefront and dashboard projects. From these facts we infer an architecture that favors composability and separation of concerns.
@@ -157,7 +143,6 @@ Ecosystem signals to check (factual starting points you can confirm in the repos
 [!TIP]
 When a project separates UI and API into different repos, expect upgrade, versioning, and compatibility considerations across repos. Document which versions of dashboard/storefront are compatible with a chosen Saleor API release.
 
-
 ## Risk matrix and selection checklist (tables and decisions)
 
 Table A — Signal-to-Action mapping (factual values from the repo and recommended verification steps)
@@ -165,7 +150,7 @@ Table A — Signal-to-Action mapping (factual values from the repo and recommend
 | Signal (repo fact) | What it suggests | Immediate verification step |
 |---|---|---|
 | Recent push (2026-07-10) and release (2026-07-07) | Active maintenance | Review the CHANGELOG for relevant fixes and breaking changes (see release page) |
-| BSD-3-Clause license | Permissive license for commercial use | Run legal review for your jurisdiction and confirm third‑party dependency licenses |
+| BSD-3-Clause license | Permissive license for commercial use | Run legal review for your jurisdiction and confirm third-party dependency licenses |
 | Language: Python | Implementation and extension model | Verify team Python expertise and required runtime versions in requirements/dev docs |
 | Open issues: 235 | Community activity / backlog | Sample open issues (by label) to measure bug vs. feature vs. discussion ratios |
 | Multi-repo ecosystem (dashboard/storefront links) | Composable architecture | Map components you must deploy and check cross-repo compatibility docs |
@@ -183,13 +168,12 @@ Table B — Operational readiness checklist (questions to answer before adoption
 [!NOTE]
 Tables summarize repository facts and suggested verification actions. They do not claim usage numbers or stability guarantees.
 
-
 ## Operational considerations and selection risks
 
 Key selection risks you should evaluate (evidence-led):
 
 1. Integration breadth and operational complexity
-   - Fact: The repo and README point to a multi-repo architecture (API, dashboard, storefront, CLI). Risk: running a production store often requires assembling several components and third‑party integrations (payments, PIM, analytics). Mitigation: prototype a minimal deployment, document required services, and perform end-to-end tests.
+   - Fact: The repo and README point to a multi-repo architecture (API, dashboard, storefront, CLI). Risk: running a production store often requires assembling several components and third-party integrations (payments, PIM, analytics). Mitigation: prototype a minimal deployment, document required services, and perform end-to-end tests.
 
 2. Upgrade coupling across repos
    - Fact: A release in the API repo does not automatically imply compatible releases for storefront or dashboard. Risk: breaking changes during upgrades across components. Mitigation: identify compatibility matrices and pin versions in production.
@@ -205,7 +189,6 @@ Key selection risks you should evaluate (evidence-led):
 
 [!WARNING]
 Do not treat open-source availability as an automatic substitute for vendor support or a managed SLA. If your business requires guaranteed uptime, procure explicit support arrangements.
-
 
 ## What additional evidence your team should collect
 
@@ -235,7 +218,6 @@ Collect the following before a production decision. Each item maps to a verifica
 - Licensing and third-party dependencies legal review
   - Ensure the BSD-3-Clause license and all transitive dependencies are compatible with your legal requirements.
 
-
 ## Decision checklist / Action checklist
 
 Use this checklist to move from repository signals to a go/no-go decision.
@@ -253,7 +235,6 @@ Use this checklist to move from repository signals to a go/no-go decision.
 
 [!TIP]
 Record each checklist item as a deliverable with an owner and a deadline; this turns exploratory signals into actionable decision evidence.
-
 
 ## Diagram: adoption decision flow
 
@@ -275,55 +256,30 @@ flowchart TD
   L --> M[Production decision]
 ```
 
-
 ## Evidence, assumptions, and limitations
 
 Evidence used in this article
 - Repository metadata for saleor/saleor (language, license, stars, forks, watchers, open_issues, created_at, updated_at, pushed_at, default_branch, homepage) and README contents were taken from the canonical repository. Source: [Saleor canonical repository](https://github.com/saleor/saleor).
 - Latest release information (3.23.17 published 2026-07-07) and the release notes referencing Django upgrade and CVEs are taken from the release page. Source: [Saleor latest release 3.23.17](https://github.com/saleor/saleor/releases/tag/3.23.17).
 
-Assumptions and interpretive boundaries
+## Assumptions and interpretive boundaries
 - Architectural conclusions marked above are explicitly labeled as inferred from README and repository structure; they are not runtime validations.
 - Where the article recommends tests (load, SBOM, SCA), those are steps teams should perform; no synthetic performance claims are made here.
 
-Limitations
+## Limitations
 - This analysis uses public repository metadata and release notes available at the time noted above (Data retrieved/generated: 2026-07-13T01:46:59.861768+00:00). It does not include private customer telemetry, enterprise contracts, or unpublished deployment practices.
 - Stars and forks are included only as public interest signals and are not treated as usage or market-share metrics, per the editorial rules.
-
-
-## FAQs
-
-1. Q: Do Saleor's GitHub stars mean many companies use it in production?
-   A: No. GitHub stars are interest signals and do not measure production usage or market share. Use customer references, telemetry from your own pilots, or vendor-provided case studies to assess real-world adoption.
-
-2. Q: Is the project actively maintained?
-   A: Yes — as of data retrieval (2026-07-13) the repository shows recent pushes (2026-07-10) and a release published 2026-07-07 (3.23.17). That is evidence of ongoing maintenance but not a guarantee of fit for every use-case.
-
-3. Q: Does the BSD-3-Clause license let me use Saleor commercially?
-   A: BSD-3-Clause is a permissive license that generally allows commercial use, but you should run a legal review for your organization and verify the licenses of transitive dependencies.
-
-4. Q: How should I treat the open-issue count of 235?
-   A: Treat it as a signal of community activity. Sample issues to determine the breakdown between bugs, enhancements, and questions — open-issue counts are not defect counts.
-
-5. Q: The latest release mentions CVEs — does that mean I’m safe?
-   A: The release shows maintainers apply security updates (3.23.17 includes Django upgrade and CVE references). You still need to scan your full dependency graph and validate the exact versions you will ship.
-
-6. Q: Should I use Saleor Cloud or self-host?
-   A: That depends on your SLA requirements, operational capability, and desired level of control. The README links to Saleor Cloud, indicating a managed option exists; evaluate SLA, cost, and exit terms before deciding.
-
 
 ## Sources
 
 - Saleor canonical repository: https://github.com/saleor/saleor
 - Saleor latest GitHub release (3.23.17): https://github.com/saleor/saleor/releases/tag/3.23.17
 
-
 <!-- Open Graph and canonical metadata (for editor/ingestion systems) -->
 <link rel="canonical" href="https://madewithwhat.net/article/saleor-adoption-analysis" />
 <meta property="og:title" content="Saleor adoption analysis: signals and selection checklist" />
 <meta property="og:description" content="An evidence-grounded assessment of Saleor's repository signals — activity, releases, issues, license, ecosystem signals — and what teams should verify before adopting." />
 <meta property="og:url" content="https://madewithwhat.net/article/saleor-adoption-analysis" />
-
 
 <!-- Article schema -->
 <script type="application/ld+json">

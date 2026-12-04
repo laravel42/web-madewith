@@ -24,7 +24,7 @@ tags:
   - "Ecosystem Guide"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/aspnet-core-ecosystem-guide"
+canonical: "https://madewithwhat.net/blog/aspnet-core-ecosystem-guide/"
 image: "/assets/2026/02/05/ecosystem-guide-aspnetcore-9-cover.jpg"
 openGraph:
   title: "ASP.NET Core Ecosystem Guide: Architecture & Packages"
@@ -33,15 +33,15 @@ openGraph:
   type: article
 jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"ASP.NET Core Ecosystem Guide: Architecture & Packages\",\"description\":\"Navigate the ASP.NET Core ecosystem: core repository structure, NuGet packages, integration patterns, and practical selection criteria for .NET web applications.\",\"datePublished\":\"2026-10-04\",\"dateModified\":\"2026-10-04\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/aspnet-core-ecosystem-guide\",\"image\":\"https://madewithwhat.net/assets/2026/02/05/ecosystem-guide-aspnetcore-9-cover.jpg\",\"keywords\":[\"ASP.NET Core\",\"Frameworks\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"ASP.NET Core\"}]}"
 ---
-# ASP.NET Core Ecosystem Guide: Architecture & Packages
-
 ![ASP.NET Core ecosystem components and repository structure](/assets/2026/02/05/ecosystem-guide-aspnetcore-9-cover.jpg)
 
 The [ASP.NET Core ecosystem](https://github.com/dotnet/aspnetcore) centers on a single canonical repository maintained by the .NET team at Microsoft. Unlike fragmented ecosystems, ASP.NET Core delivers a cohesive, modular framework through NuGet packages that span web APIs, server-side rendering, real-time communication, and gRPC services. The repository contains 38,354 stars and 10,915 forks as of August 2026, reflecting sustained developer interest. The framework is MIT-licensed and runs cross-platform on Windows, macOS, and Linux through the .NET runtime.
 
 This guide maps the core repository structure, classifies first-party and community package categories, explains integration patterns with Entity Framework Core and Razor, and provides a practical workflow for evaluating extensions. We focus on architectural signals inferred from repository organization, release cadence, and documented dependencies—avoiding unverified adoption claims or speculative performance comparisons.
 
-## Table of Contents
+---
+
+## Table of contents
 
 - [Core Repository Structure](#core-repository-structure)
 - [First-Party Package Categories](#first-party-package-categories)
@@ -54,8 +54,6 @@ This guide maps the core repository structure, classifies first-party and commun
 - [Evidence, Assumptions, and Limitations](#evidence-assumptions-and-limitations)
 - [Frequently Asked Questions](#frequently-asked-questions)
 - [Sources](#sources)
-
----
 
 ## Core Repository Structure
 

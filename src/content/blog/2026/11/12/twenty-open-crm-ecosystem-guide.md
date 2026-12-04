@@ -23,7 +23,7 @@ tags:
   - "Ecosystem Guide"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/twenty-open-crm-ecosystem-guide"
+canonical: "https://madewithwhat.net/blog/twenty-open-crm-ecosystem-guide/"
 image: "/assets/2026/07/24/ecosystem-guide-twenty-2-cover.jpg"
 openGraph:
   title: "Twenty: Open CRM ecosystem guide and evaluation"

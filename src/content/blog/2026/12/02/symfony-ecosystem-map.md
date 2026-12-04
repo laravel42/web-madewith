@@ -21,14 +21,14 @@ tags:
   - "Ecosystem Guide"
   - "GitHub"
   - "Open Source"
-canonical: "https://madewithwhat.net/blog/symfony-ecosystem-map"
+canonical: "https://madewithwhat.net/blog/symfony-ecosystem-map/"
 image: "/assets/2026/09/13/ecosystem-guide-symfony-7-cover.jpg"
 openGraph:
   title: "Mapping the Symfony Ecosystem: Core, Projects, and Discovery"
   description: "A deep dive into Symfony’s core repository, project categories, integration patterns, evaluation criteria, maintenance signals, licensing, and a practical discovery workflow."
   image: "/assets/2026/09/13/ecosystem-guide-symfony-7-cover.jpg"
   type: article
-jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Mapping the Symfony Ecosystem: Core, Projects, and Discovery\",\"description\":\"A deep dive into Symfony’s core repository, project categories, integration patterns, evaluation criteria, maintenance signals, licensing, and a practical discovery workflow.\",\"datePublished\":\"2026-12-02\",\"dateModified\":\"2026-12-02\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/symfony-ecosystem-map\",\"image\":\"https://madewithwhat.net/assets/2026/09/13/ecosystem-guide-symfony-7-cover.jpg\",\"keywords\":[\"Symfony\",\"Frameworks\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Symfony\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntityOfPage\":\"https://madewithwhat.net/blog/symfony-ecosystem-map\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What is the difference between a Symfony bundle and component?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A bundle is an application‑level package that plugs into the Symfony kernel, often adding configuration files and services. A component is a standalone library that can be used in any PHP project without requiring the framework.\"}},{\"@type\":\"Question\",\"name\":\"How frequently does Symfony release new versions?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Symfony follows Semantic Versioning with regular minor releases (often every 4–6 weeks) and LTS releases every two years. Patch releases are issued as needed for bug fixes and security updates.\"}},{\"@type\":\"Question\",\"name\":\"Are Symfony bundles safe to use in production?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Most bundles maintain active releases and good issue triage, but always review the repository’s health metrics (release cadence, PR merge time, issue closure rate) before adopting into a critical system.\"}},{\"@type\":\"Question\",\"name\":\"Can I contribute to a Symfony bundle?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. Fork the repository, create a feature branch, and submit a pull request following the contribution guidelines in the README.\"}},{\"@type\":\"Question\",\"name\":\"What licensing restrictions should I be aware of when using Symfony bundles?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"The default MIT license allows commercial use without copyleft obligations. However, always verify each bundle’s `LICENSE` file for any additional clauses.\"}}]}]"
+jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Mapping the Symfony Ecosystem: Core, Projects, and Discovery\",\"description\":\"A deep dive into Symfony’s core repository, project categories, integration patterns, evaluation criteria, maintenance signals, licensing, and a practical discovery workflow.\",\"datePublished\":\"2026-12-02\",\"dateModified\":\"2026-12-02\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/symfony-ecosystem-map\",\"image\":\"https://madewithwhat.net/assets/2026/09/13/ecosystem-guide-symfony-7-cover.jpg\",\"keywords\":[\"Symfony\",\"Frameworks\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Symfony\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntityOfPage\":\"https://madewithwhat.net/blog/symfony-ecosystem-map\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What is the difference between a Symfony bundle and component?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A bundle is an application-level package that plugs into the Symfony kernel, often adding configuration files and services. A component is a standalone library that can be used in any PHP project without requiring the framework.\"}},{\"@type\":\"Question\",\"name\":\"How frequently does Symfony release new versions?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Symfony follows Semantic Versioning with regular minor releases (often every 4–6 weeks) and LTS releases every two years. Patch releases are issued as needed for bug fixes and security updates.\"}},{\"@type\":\"Question\",\"name\":\"Are Symfony bundles safe to use in production?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Most bundles maintain active releases and good issue triage, but always review the repository’s health metrics (release cadence, PR merge time, issue closure rate) before adopting into a critical system.\"}},{\"@type\":\"Question\",\"name\":\"Can I contribute to a Symfony bundle?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. Fork the repository, create a feature branch, and submit a pull request following the contribution guidelines in the README.\"}},{\"@type\":\"Question\",\"name\":\"What licensing restrictions should I be aware of when using Symfony bundles?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"The default MIT license allows commercial use without copyleft obligations. However, always verify each bundle’s `LICENSE` file for any additional clauses.\"}}]}]"
 ---
 ![descriptive alt text](/assets/2026/09/13/ecosystem-guide-symfony-7-cover.jpg)
 
@@ -50,18 +50,18 @@ jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headl
 ## Executive answer
 Symfony remains one of the most mature PHP frameworks, powering a wide spectrum from small websites to large enterprise applications. Its ecosystem is built around a monorepo that houses both the core framework and an extensive collection of reusable bundles and components.
 
-This guide presents a systematic map of that ecosystem: how projects are categorized, typical integration patterns, what signals signal healthy maintenance, licensing nuances, and a step‑by‑step workflow for discovering new Symfony projects safely.
+This guide presents a systematic map of that ecosystem: how projects are categorized, typical integration patterns, what signals signal healthy maintenance, licensing nuances, and a step-by-step workflow for discovering new Symfony projects safely.
 
 ## Core Repository Overview
 
-The canonical source is the GitHub repository **symfony/symfony**. Key metadata as of 2026‑12‑03:
-- Stars: 31 525 | Forks: 9 975 | Watchers: 1 054
+The canonical source is the GitHub repository **symfony/symfony**. Key metadata as of 2026-12-03:
+- Stars: 31 525 | Forks: 9 975 | Watchers: 1 054
 - Default branch: `8.3` (current LTS)
 - Language: PHP, MIT license
-- Topics: bundle, framework, hacktoberfest, php, symfony‑bundle
-- Release cadence: Semantic Versioning with a predictable release train; latest tag `v8.2.0` released 2026‑11‑28.
+- Topics: bundle, framework, hacktoberfest, php, symfony-bundle
+- Release cadence: Semantic Versioning with a predictable release train; latest tag `v8.2.0` released 2026-11-28.
 
-The repository contains both the framework core and an ecosystem of **bundles**—self‑contained packages that add functionality to Symfony applications.
+The repository contains both the framework core and an ecosystem of **bundles**—self-contained packages that add functionality to Symfony applications.
 
 > [!NOTE]
 > The monorepo structure means every bundle lives under `src/Bundle/*`. Pull requests for new bundles typically target a dedicated `bundle` branch or are merged into the main branch after review.
@@ -69,17 +69,17 @@ The repository contains both the framework core and an ecosystem of **bundles**�
 ### Release Health Table
 | Release | Date | Notes |
 |---------|------|-------|
-| v8.1.13 | 2026‑09‑20 | Minor patch, security fixes |
-| v8.2.0 | 2026‑11‑28 | Feature release with new bundles (Shopware, Mailtrap, TYPO3) |
+| v8.1.13 | 2026-09-20 | Minor patch, security fixes |
+| v8.2.0 | 2026-11-28 | Feature release with new bundles (Shopware, Mailtrap, TYPO3) |
 
 > [!WARNING]
-> A high open‑issue count alone does not indicate poor health; many issues are feature requests or documentation queries.
+> A high open-issue count alone does not indicate poor health; many issues are feature requests or documentation queries.
 
 ## Project Categories
 Symfony projects fall into three main categories:
 1. **Framework Core** – The monorepo `symfony/symfony`.
 2. **Bundles** – Packages that plug into the framework, usually under `src/Bundle/*`.
-3. **Standalone Components** – Re‑usable PHP libraries extracted from Symfony, available via Packagist.
+3. **Standalone Components** – Re-usable PHP libraries extracted from Symfony, available via Packagist.
 
 ### Bundles vs. Components
 | Aspect | Bundle | Component |
@@ -92,7 +92,7 @@ Symfony projects fall into three main categories:
 Typical ways bundles integrate into a Symfony application:
 - **Autoconfiguration** – Symfony automatically registers services defined by attributes or service tags.
 - **Compiler Passes** – Bundles can modify the container during compilation.
-- **Event Subscribers** – Hook into framework events for cross‑cutting concerns.
+- **Event Subscribers** – Hook into framework events for cross-cutting concerns.
 - **Custom Commands** – Provide CLI tools via `bin/console`.
 
 > [!TIP]
@@ -102,9 +102,9 @@ Typical ways bundles integrate into a Symfony application:
 When assessing a Symfony project for inclusion in your stack, consider:
 1. **Release Frequency** – Regular minor/patch releases indicate active maintenance.
 2. **Issue Closure Rate** – A high ratio of closed to open issues signals responsiveness.
-3. **Pull‑Request Review Time** – Quick merge times suggest an efficient maintainer workflow.
-4. **Documentation Completeness** – Up‑to‑date docs on GitHub and Packagist are essential for onboarding.
-5. **License Compatibility** – MIT or BSD‑style licenses are the default; check for any restrictive clauses.
+3. **Pull-Request Review Time** – Quick merge times suggest an efficient maintainer workflow.
+4. **Documentation Completeness** – Up-to-date docs on GitHub and Packagist are essential for onboarding.
+5. **License Compatibility** – MIT or BSD-style licenses are the default; check for any restrictive clauses.
 
 ### Maintenance Signal Table
 | Signal | Interpretation |
@@ -115,7 +115,7 @@ When assessing a Symfony project for inclusion in your stack, consider:
 | `last_commit > 90d` | Project may be abandoned |
 
 ## Licensing Considerations
-All Symfony core and most bundles are licensed under **MIT**. Standalone components also typically use MIT or BSD‑3. Key points:
+All Symfony core and most bundles are licensed under **MIT**. Standalone components also typically use MIT or BSD-3. Key points:
 - MIT allows commercial use, modification, and redistribution.
 - No copyleft restrictions mean you can embed bundles in proprietary codebases.
 - Verify each bundle’s `composer.json` for any additional license fields.
@@ -140,9 +140,9 @@ All Symfony core and most bundles are licensed under **MIT**. Standalone compone
 |---|------|
 | ✅ | Core repo has recent releases (≤ 90 days) |
 | ✅ | Bundle’s open issues < 20% of closed |
-| ✅ | Pull‑request merge time < 7 days |
+| ✅ | Pull-request merge time < 7 days |
 | ✅ | Documentation includes installation and basic usage |
-| ✅ | License is MIT or BSD‑3 |
+| ✅ | License is MIT or BSD-3 |
 
 ## Mermaid Diagram – Symfony Project Structure
 ```mermaid
@@ -156,9 +156,9 @@ graph TD;
 ```
 
 ## Evidence, Assumptions, and Limitations
-- **Evidence**: All data extracted from the Symfony GitHub repo (2026‑12‑03) and its latest release tag v8.2.0.
+- **Evidence**: All data extracted from the Symfony GitHub repo (2026-12-03) and its latest release tag v8.2.0.
 - **Assumptions**: Issue metrics are interpreted as a proxy for maintainer responsiveness; actual code quality may vary.
-- **Limitations**: The guide does not cover every bundle; only the most prominent categories are discussed. New bundles added after 2026‑12‑03 are outside scope.
+- **Limitations**: The guide does not cover every bundle; only the most prominent categories are discussed. New bundles added after 2026-12-03 are outside scope.
 
 ![Symfony repository evidence snapshot](/assets/2026/09/13/ecosystem-guide-symfony-7-data.jpg)
 
@@ -168,7 +168,7 @@ graph TD;
 
 ## FAQ
 ### What is the difference between a Symfony bundle and component?
-A bundle is an application‑level package that plugs into the Symfony kernel, often adding configuration files and services. A component is a standalone library that can be used in any PHP project without requiring the framework.
+A bundle is an application-level package that plugs into the Symfony kernel, often adding configuration files and services. A component is a standalone library that can be used in any PHP project without requiring the framework.
 
 ### How frequently does Symfony release new versions?
 Symfony follows Semantic Versioning with regular minor releases (often every 4–6 weeks) and LTS releases every two years. Patch releases are issued as needed for bug fixes and security updates.
