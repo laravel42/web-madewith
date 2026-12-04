@@ -53,27 +53,41 @@ const movedRedirects = fs.existsSync(redirectsFile)
   : {};
 const redirectPaths = new Set(Object.keys(movedRedirects).map((k) => `${k}/`));
 
-// Author pages in the sitemap only for maintainers with 3+ projects: a one- or
-// two-project author page repeats project cards that have their own pages, and
-// listing all ~27,800 made them 40% of the sitemap (SEO audit, 2026-12-04).
-// Every author page stays live and linked from its projects.
-const MIN_AUTHOR_PROJECTS = 3;
-const authorRepos = new Map();
+// Author pages were removed (SEO audit, 2026-12-04: ~27,800 pages, median 27
+// words, 40% of the sitemap). Every old /author/<login>/ address redirects: a
+// one-project maintainer to that project's page (its canonical gallery), anyone
+// else to the gallery holding most of their projects, filtered to them.
+const authorRepos = new Map(); // login → Map(repo → [{gallery, path}])
 for (const g of galleries) {
   for (const p of g.projects) {
     const login = (p.author || "").toLowerCase();
-    if (!login) continue;
-    if (!authorRepos.has(login)) authorRepos.set(login, new Set());
-    authorRepos.get(login).add((p.fullName || "").toLowerCase());
+    const repo = (p.fullName || "").toLowerCase();
+    if (!login || !repo) continue;
+    if (!authorRepos.has(login)) authorRepos.set(login, new Map());
+    const repos = authorRepos.get(login);
+    if (!repos.has(repo)) repos.set(repo, []);
+    repos.get(repo).push({ gallery: g.slug, path: `/${g.slug}/project/${p.slug}/` });
   }
 }
-const sitemapAuthors = new Set(
-  [...authorRepos].filter(([, repos]) => repos.size >= MIN_AUTHOR_PROJECTS).map(([login]) => `/author/${encodeURIComponent(login)}/`),
-);
+const authorRedirects = {};
+for (const [login, repos] of authorRepos) {
+  let to;
+  if (repos.size === 1) {
+    const [[repo, pages]] = [...repos];
+    const primary = multi.get(repo)?.primary;
+    to = (primary && pages.find((x) => x.gallery === primary)?.path) || pages[0].path;
+  } else {
+    const count = new Map();
+    for (const pages of repos.values()) for (const x of pages) count.set(x.gallery, (count.get(x.gallery) ?? 0) + 1);
+    const top = [...count].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
+    to = `/${top}/?author=${encodeURIComponent(login)}`;
+  }
+  authorRedirects[`/author/${encodeURIComponent(login)}`] = { status: 301, destination: to };
+}
 
 export default defineConfig({
   site: "https://madewithwhat.net",
-  redirects: movedRedirects,
+  redirects: { ...movedRedirects, ...authorRedirects },
   integrations: [
     sitemap({
       // Keep the index clean: no admin UI, no thin utility pages (newsletter /
@@ -85,7 +99,7 @@ export default defineConfig({
         !/^\/[^/]+\/cards\/$/.test(new URL(page).pathname) &&
         !duplicatePaths.has(new URL(page).pathname) &&
         !redirectPaths.has(new URL(page).pathname) &&
-        (!new URL(page).pathname.startsWith("/author/") || sitemapAuthors.has(new URL(page).pathname)),
+        !new URL(page).pathname.startsWith("/author/"),
       serialize(item) {
         const path = new URL(item.url).pathname;
         const gallery = path.split("/")[1];

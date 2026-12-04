@@ -12,7 +12,6 @@ import type { Project } from "../lib/catalog";
 import { readableOn, readableOnDark, readableOnLight, readableOnSurfaceDark, tint } from "../config/accessible-color";
 import { formatStars, timeAgo } from "../lib/catalog";
 import { projectDisplayLong, projectDisplayName } from "../lib/preview-text";
-import { authorHref, hasAuthorPage } from "../lib/authors";
 import ProjectCard from "./ProjectCard.astro";
 
 interface Props { theme: Theme; project: Project; related: Project[]; }
@@ -51,11 +50,9 @@ const hasLicense = !!project.license && !/^(—|-|NOASSERTION)$/.test(project.li
 const canonicalPageUrl = new URL(canonicalProjectPath(project, theme.slug), Astro.site!).href;
 const relatedCards = related.map((p) => ({ project: p, name: projectDisplayName(p) }));
 const categoryLink = categoryHref(theme.slug, project.category);
-// Owners with projects in more than one gallery get a network-wide page; the
-// in-gallery `?author=` filter can only ever show this gallery's share of them.
-const authorLink = hasAuthorPage(project.author)
-  ? authorHref(project.author)
-  : `${base}/?author=${encodeURIComponent(project.author)}`;
+// The maintainer links to this gallery filtered to their projects (there are
+// no separate author pages; the old /author/ URLs redirect, see astro.config).
+const authorLink = `${base}/?author=${encodeURIComponent(project.author)}`;
 // Counters shown beside the star count. Each is dropped when the scrape never
 // captured it, so a project without the number shows nothing rather than "0".
 const STAT_ICONS: Record<string, string> = {
