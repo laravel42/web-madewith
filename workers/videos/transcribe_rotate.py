@@ -97,9 +97,13 @@ class Vpn:
         self.system = False
 
     def detect_system_mode(self, stems: list[str]) -> None:
-        if stems and sys.platform.startswith("linux"):
-            probe = self._quiet("sudo", "-n", "-l", self.wg_quick, "up", stems[0])
-            self.system = probe.returncode == 0
+        if stems and sys.platform.startswith("linux") and self.wg:
+            # Actually run an allowed, harmless command: `sudo -l` would also
+            # say yes for a password-protected "(ALL) ALL" admin rule. Without
+            # the passwordless rule sudo answers "sudo: ... password"; with it,
+            # wg itself runs (and may just report the tunnel is not up).
+            probe = self._quiet("sudo", "-n", self.wg, "show", stems[0], "latest-handshakes")
+            self.system = not probe.stderr.lstrip().startswith("sudo:")
         if self.system:
             print("VPN: passwordless mode (/etc/wireguard + sudoers rule)")
         elif not sys.stdin.isatty():
