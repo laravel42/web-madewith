@@ -17,7 +17,10 @@ if (!article) return Astro.redirect("/blog/");
 const tech = blogTechFor(article.primaryTechnology);
 const displayTitle = englishDisplayText(article.title, article.excerpt, article.description);
 const displayDescription = articleDeckDescription(article);
-const canonicalUrl = article.canonical ?? new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+// Pages live at /blog/<slug>/; the slashless form 301-redirects at the CDN,
+// so a canonical without the slash would point search engines at a redirect.
+const rawCanonical = article.canonical ?? new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const canonicalUrl = rawCanonical.endsWith("/") ? rawCanonical : `${rawCanonical}/`;
 const fallbackJsonLd = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",

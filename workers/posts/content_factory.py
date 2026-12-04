@@ -1371,6 +1371,30 @@ def discard_job_images(cover_path: Path, data_path: Path) -> None:
         folder.rmdir()
 
 
+# Words a clipped sentence must not end on ("...observability, and a.").
+DANGLING_WORDS = {
+    "a", "an", "the", "and", "or", "but", "nor", "of", "to", "for", "with", "in", "on", "at", "by",
+    "from", "as", "into", "via", "plus", "including", "than", "that", "which", "while", "its", "their",
+}
+
+
+def clip_at_boundary(text: str, min_len: int, max_len: int) -> str:
+    """Shorten to max_len at the best boundary: the last full sentence if it is
+    long enough, else the last clause (comma, semicolon, dash), else the last
+    word; then drop trailing connector words so it never ends "...and a."."""
+    clipped = text[:max_len]
+    ends = [m.end() for m in re.finditer(r"[.!?](?=\s)", clipped + " ")]
+    sentence = clipped[:ends[-1]] if ends else ""
+    if len(sentence) >= min_len:
+        return sentence.strip()
+    clause = max(clipped.rfind(", "), clipped.rfind("; "), clipped.rfind(" — "), clipped.rfind(" - "))
+    base = clipped[:clause] if clause >= min_len else clipped.rsplit(" ", 1)[0]
+    words = base.split()
+    while len(words) > 1 and words[-1].lower().strip(",;:-") in DANGLING_WORDS:
+        words.pop()
+    return " ".join(words).rstrip(".,;:- ") + "."
+
+
 def fit_length(
     text: str,
     min_len: int,
@@ -1380,10 +1404,7 @@ def fit_length(
 ) -> str:
     text = re.sub(r"\s+", " ", text.strip())
     if len(text) > max_len:
-        clipped = text[:max_len]
-        if " " in clipped:
-            clipped = clipped.rsplit(" ", 1)[0]
-        text = clipped.rstrip(".,;:- ") + "."
+        text = clip_at_boundary(text, min_len, max_len)
     if len(text) < min_len and pad_suffix:
         candidate = f"{text} {pad_suffix}".strip()
         if len(candidate) <= max_len:
@@ -1547,17 +1568,24 @@ def promote_pseudo_headings(body: str) -> str:
     contents and has no anchor the site can link to."""
     lines = body.splitlines()
     fence = False
+    # Inside an H3 subsection a label ("Facts", "Inferred guidance") is a
+    # sub-subheading: an H2 there would invert the outline.
+    in_h3 = False
     for index, line in enumerate(lines):
         stripped = line.strip()
         if stripped.startswith("```"):
             fence = not fence
             continue
+        if not fence and stripped.startswith("### "):
+            in_h3 = True
+        elif not fence and stripped.startswith("## "):
+            in_h3 = False
         if fence or not stripped or re.match(r"^(?:#{1,6}\s|[-*+]\s|\d+[.)]\s|>|\||!\[|\[)", stripped):
             continue
         if index and lines[index - 1].strip():
             continue
         if is_pseudo_heading(stripped):
-            lines[index] = f"## {stripped}"
+            lines[index] = f"{'####' if in_h3 else '##'} {stripped}"
     return "\n".join(lines)
 
 
@@ -1589,12 +1617,28 @@ def strip_meta_blocks(body: str) -> str:
     return drop_h2_sections(body, is_meta_heading)
 
 
-FAQ_HEADING = re.compile(r"^(FAQs?|Frequently asked questions)$", re.IGNORECASE)
+# "FAQ", "FAQs", "Frequently asked questions", also numbered ("10. FAQ").
+FAQ_HEADING = re.compile(r"^(?:\d+[.)]\s*)?(FAQs?|Frequently asked questions)$", re.IGNORECASE)
+SOURCES_HEADING_RE = re.compile(r"^## (?:\d+[.)]\s*)?(?:Sources|References)\b", re.IGNORECASE | re.MULTILINE)
 
 
 def dedupe_faq_sections(body: str) -> str:
     """Keep only the last FAQ section. Models routinely emit a numbered
     "## FAQs" list and then repeat every question under "## FAQ"."""
+    return keep_last_section(body, FAQ_HEADING)
+
+
+SOURCES_HEADING = re.compile(r"^(?:\d+[.)]\s*)?(Sources|References)$", re.IGNORECASE)
+
+
+def dedupe_sources_sections(body: str) -> str:
+    """Keep only the last Sources section (models write "## 9. Sources" and
+    then a second "## Sources" at the end)."""
+    return keep_last_section(body, SOURCES_HEADING)
+
+
+def keep_last_section(body: str, heading: re.Pattern[str]) -> str:
+    """Drop every H2 section whose heading matches, except the last one."""
     bounds: list[tuple[int, int]] = []
     start: int | None = None
     positions = list(iter_h2_lines(body))
@@ -1602,7 +1646,7 @@ def dedupe_faq_sections(body: str) -> str:
         if start is not None:
             bounds.append((start, index))
             start = None
-        if FAQ_HEADING.fullmatch(text):
+        if heading.fullmatch(text):
             start = index
     total_lines = len(body.splitlines())
     if start is not None:
@@ -1738,7 +1782,7 @@ def ensure_sources_section(
     body: str,
     sources: list[dict[str, str]],
 ) -> str:
-    if re.search(r"^## Sources\b", body, re.MULTILINE):
+    if SOURCES_HEADING_RE.search(body):
         return body
     lines = ["## Sources", ""]
     for source in sources:
@@ -1798,6 +1842,21 @@ def choose_slug(article: dict[str, Any], image_paths: dict[str, str]) -> str:
     return candidate
 
 
+# The model writes U+2011 non-breaking hyphens and U+202F/U+00A0 spaces: they
+# look normal but break search, copy-paste and line wrapping.
+_TYPOGRAPHY = str.maketrans({"\u2011": "-", "\u2010": "-", "\u202f": " ", "\u00a0": " ", "\u200b": ""})
+
+
+def clean_typography(text: str) -> str:
+    return text.translate(_TYPOGRAPHY)
+
+
+def drop_title_h1(body: str) -> str:
+    """The page layout renders the title as the H1; a "# Title" in the body was
+    shown again as the first heading."""
+    return re.sub(r"\A(?:\s*\n)*# [^\n]*\n+", "", body, count=1)
+
+
 def finalize_article(
     article: dict[str, Any],
     job: ArticleJob,
@@ -1811,6 +1870,9 @@ def finalize_article(
     )
     type_label = ARTICLE_TYPE_LABELS[job.article_type]
 
+    for field in ("title", "description", "excerpt"):
+        if isinstance(article.get(field), str):
+            article[field] = clean_typography(article[field])
     article["title"] = fit_length(
         str(article.get("title") or "").strip(),
         35,
@@ -1840,13 +1902,15 @@ def finalize_article(
 
     # Order matters: clean and inject everything first, build the table of
     # contents last so it lists the sections that actually shipped.
-    body = str(article["body_markdown"]).strip()
+    body = clean_typography(str(article["body_markdown"])).strip()
+    body = drop_title_h1(body)
     body = promote_pseudo_headings(body)
     body = strip_meta_blocks(body)
     body = normalize_image_embeds(body, image_paths)
     body = ensure_editorial_callouts(body, primary_name)
     body = ensure_repo_tables(body, job, repos)
     body = ensure_mermaid_diagram(body, primary_name, secondary_name)
+    body = dedupe_sources_sections(body)
     body = ensure_sources_section(body, sources)
     body = ensure_faq_section(body, article.get("faq") or [])
     body = ensure_images(body, image_paths, primary_name, type_label)
@@ -1943,7 +2007,8 @@ def render_frontmatter(
 ) -> str:
     primary = TECHNOLOGIES[job.primary_key]["name"]
     secondary = TECHNOLOGIES[job.secondary_key]["name"] if job.secondary_key else None
-    canonical = f"{SITE_URL}/blog/{article['slug'].strip('/')}"
+    # Trailing slash: the slashless form 301-redirects at the CDN.
+    canonical = f"{SITE_URL}/blog/{article['slug'].strip('/')}/"
     tags = list(dict.fromkeys(
         [
             primary,
