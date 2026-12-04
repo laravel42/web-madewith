@@ -50,9 +50,6 @@ const hasLicense = !!project.license && !/^(—|-|NOASSERTION)$/.test(project.li
 const canonicalPageUrl = new URL(canonicalProjectPath(project, theme.slug), Astro.site!).href;
 const relatedCards = related.map((p) => ({ project: p, name: projectDisplayName(p) }));
 const categoryLink = categoryHref(theme.slug, project.category);
-// The maintainer links to this gallery filtered to their projects (there are
-// no separate author pages; the old /author/ URLs redirect, see astro.config).
-const authorLink = `${base}/?author=${encodeURIComponent(project.author)}`;
 // Counters shown beside the star count. Each is dropped when the scrape never
 // captured it, so a project without the number shows nothing rather than "0".
 const STAT_ICONS: Record<string, string> = {
@@ -141,7 +138,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
     <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:30px; flex-wrap:wrap;">
       <div style="flex:1; min-width:300px;">
         <a href={categoryLink} style={`font-size:11px; color:${muted}; text-decoration:none;`}>[{project.category}]</a>
-        <h1 class="disp" style="font-size:40px; font-weight:700; letter-spacing:-0.02em; margin:10px 0 0; line-height:1.12; color:#f1f6f2;"><svg width="0.78em" height="0.78em" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="vertical-align:-0.04em; margin-right:.3em; flex:none;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>{displayName} <span style={`font-size:.55em; font-weight:400; color:${muted}; letter-spacing:0;`}>by <a href={authorLink} class="filter-link" style="color:inherit;">{project.author}</a></span></h1>
+        <h1 class="disp" style="font-size:40px; font-weight:700; letter-spacing:-0.02em; margin:10px 0 0; line-height:1.12; color:#f1f6f2;"><svg width="0.78em" height="0.78em" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="vertical-align:-0.04em; margin-right:.3em; flex:none;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>{displayName} <span style={`font-size:.55em; font-weight:400; color:${muted}; letter-spacing:0;`}>by <span style="color:inherit;">{project.author}</span></span></h1>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:10px;">
         {demo && <a href={demo} target="_blank" rel="noopener" data-track-type="demo_link" style={`background:var(--accent-solid); color:${theme.accentInk}; font-weight:700; padding:9px 15px; border-radius:${btnRadius}; text-decoration:none; font-size:13px; display:inline-flex; align-items:center; gap:6px;`}>go to website ↗</a>}
@@ -156,7 +153,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
     <div style="display:flex; align-items:center; gap:18px; margin-top:20px; flex-wrap:wrap; row-gap:12px;">
       <div style="display:flex; align-items:center; gap:9px;">
         <span style={`width:36px; height:36px; border-radius:7px; background:color-mix(in srgb, ${accentText} 22%, #0c0f0e); color:${accentText}; border:1px solid ${accentText}; font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:center; overflow:hidden;`}><img src={project.avatar} alt={project.author} width="36" height="36" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/></span>
-        <div><a href={authorLink} class="filter-link" style="font-size:13px; color:#e8efe9;">@{project.author}</a><div style={`font-size:11px; color:${muted};`}>maintainer</div></div>
+        <div><span style="font-size:13px; color:#e8efe9;">@{project.author}</span><div style={`font-size:11px; color:${muted};`}>maintainer</div></div>
       </div>
       <div style={`display:flex; align-items:center; gap:6px; font-size:14px; color:${accentText};`}><span style="color:#e3a008;" aria-hidden="true">★</span> {stars} stars</div>
       {headerStats.map((s) => (
@@ -244,7 +241,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
     <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:30px; flex-wrap:wrap;">
       <div style="flex:1; min-width:300px;">
         <a href={categoryLink} style={`font-size:11px; font-weight:600; color:${pillInk}; background:${soft}; padding:3px 9px; border-radius:20px; text-decoration:none;`}>{project.category}</a>
-        <h1 class="disp" style="font-size:42px; font-weight:800; letter-spacing:-0.03em; margin:14px 0 0; line-height:1.12;"><svg width="0.78em" height="0.78em" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="vertical-align:-0.04em; margin-right:.3em; flex:none;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>{displayName} <span style={`font-size:.5em; font-weight:500; color:${pageMuted}; letter-spacing:-0.01em;`}>by <a href={authorLink} class="filter-link" style="color:inherit;">{project.author}</a></span></h1>
+        <h1 class="disp" style="font-size:42px; font-weight:800; letter-spacing:-0.03em; margin:14px 0 0; line-height:1.12;"><svg width="0.78em" height="0.78em" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="vertical-align:-0.04em; margin-right:.3em; flex:none;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>{displayName} <span style={`font-size:.5em; font-weight:500; color:${pageMuted}; letter-spacing:-0.01em;`}>by <span style="color:inherit;">{project.author}</span></span></h1>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:10px;">
         {demo && <a href={demo} target="_blank" rel="noopener" data-track-type="demo_link" style={`background:var(--accent-solid); color:${theme.accentInk}; font-weight:700; padding:9px 16px; border-radius:${btnRadius}; text-decoration:none; font-size:13px; display:inline-flex; align-items:center; gap:6px;`}>Go to website ↗</a>}
@@ -259,7 +256,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
     <div style="display:flex; align-items:center; gap:18px; margin-top:20px; flex-wrap:wrap; row-gap:12px;">
       <div style="display:flex; align-items:center; gap:9px;">
         <span style={`width:38px; height:38px; border-radius:50%; overflow:hidden; background:${theme.accent}; display:flex; align-items:center; justify-content:center;`}><img src={project.avatar} alt={project.author} width="38" height="38" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/></span>
-        <div><a href={authorLink} class="filter-link" style="font-size:14px; font-weight:600;">{project.author}</a><div style={`font-size:12px; color:${pageMuted};`}>Maintainer</div></div>
+        <div><span style="font-size:14px; font-weight:600;">{project.author}</span><div style={`font-size:12px; color:${pageMuted};`}>Maintainer</div></div>
       </div>
       <div style={`display:flex; align-items:center; gap:6px; font-size:15px; font-weight:700; color:${pageStrong};`}>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="#f5b400"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
