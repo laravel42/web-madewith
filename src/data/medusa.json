@@ -1,6 +1,6 @@
 {
   "slug": "medusa",
-  "scrapedAt": "2026-12-04T05:21:29.975117+00:00",
+  "scrapedAt": "2026-12-04T07:36:32.256328+00:00",
   "source": "scrapy-github",
   "totalRepos": 67,
   "projects": [
@@ -8,16 +8,16 @@
       "slug": "jackett",
       "name": "Jackett",
       "fullName": "Jackett/Jackett",
-      "category": "Blogs",
+      "category": "APIs",
       "stars": 16484,
       "author": "Jackett",
       "avatar": "https://avatars.githubusercontent.com/u/15383019?v=4",
-      "desc": "API Support for your favorite torrent trackers",
+      "desc": "Jackett is a C# proxy server that translates requests from media automation tools into tracker-specific queries, parses responses, and returns results in Torznab/TorrentPotato format, enabling unified access to multiple torrent trackers.",
       "demo": null,
       "repoUrl": "https://github.com/Jackett/Jackett",
       "long1": "API Support for your favorite torrent trackers. Maintained by Jackett on GitHub, where it has earned 16,484 stars from the community.",
       "long2": "It's actively developed around torrent, torznab, newznab, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction  \nJackett is a C#-based proxy server that translates application queries into tracker-specific HTTP requests and returns results in a standardized format such as Torznab or TorrentPotato. It lets media automation tools—Sonarr, Radarr, SickRage, CouchPotato, Lidarr, DuckieTV, qBittorrent, Nefarious, NZBHydra2, and others—to search multiple torrent trackers from a single endpoint. By parsing HTML or JSON responses from public, semi-private, and private trackers, Jackett provides recent uploads and search results without requiring each client to implement individual tracker integrations.\n\n# Key Features  \n- **Unified API** – Exposes Torznab/TorrentPotato endpoints that all supported media managers understand.  \n- **Multi-tracker support** – Handles queries for dozens of public trackers (e.g., 1337x, Nyaa.si, The Pirate Bay) and many semi-private or private sites.  \n- **Search aggregation** – Combines results from several indexers into one response, reducing the need for separate configuration per tracker.  \n- **Caching mechanisms** – Includes search cache and Torznab cache to improve performance and limit repeated requests to trackers.  \n- **Reverse proxy compatibility** – Offers configuration options for running behind a reverse proxy, enabling secure access over HTTPS or custom domains.  \n- **Extensible via API** – Allows developers to add new tracker parsers or modify existing ones through the provided source code and documentation.\n\n# Ecosystem and Community  \nJackett is maintained on GitHub by the Jackett organization and receives contributions from users who extend its tracker list or improve parsing logic. The project supports a wide range of operating systems: Windows 10+, various Linux distributions, macOS 15+, and ARM devices such as Raspberry Pi. Docker images are available for quick deployment in containerized environments. Community support is provided through GitHub issues, where developers discuss bugs, feature requests, or tracker updates. A third-party Go SDK exists for those who prefer Golang integration.\n\n# Use Cases  \n- **Media automation** – Configure Sonarr or Radarr to use Jackett as a single indexer source; the applications send search queries and receive torrent links automatically.  \n- **Torrent client integration** – qBittorrent can be pointed at Jackett’s API to pull download URLs directly into the client’s queue.  \n- **RSS feed generation** – Jackett exposes RSS-compatible feeds for recent uploads from any supported tracker, enabling users to subscribe with their preferred reader.  \n- **Custom search tools** – Developers can build web interfaces or scripts that query Jackett’s Torznab endpoint and display results in a user-friendly format.  \n- **Proxying private trackers** – By adding authentication details in Jackett’s configuration, users can access private tracker content without exposing credentials to the media manager.\n\n# Conclusion  \nJackett delivers a single, well-documented API that bridges media automation tools with a broad spectrum of torrent trackers. Its cross-platform support, caching features, and community-driven tracker list make it an essential component for anyone looking to automate media downloads from multiple sources without managing individual integrations.",
       "stack": [
         "C#",
         "Torrent",
@@ -25,24 +25,44 @@
         "Newznab",
         "Rss"
       ],
-      "updated": "yesterday",
-      "pushedAt": "2026-12-03T10:47:08-06:00",
+      "updated": "today",
+      "pushedAt": "2026-12-03T23:34:00-06:00",
       "license": "GPL-2.0",
       "langs": [
         {
           "name": "C#",
-          "pct": 91,
-          "size": 0
+          "pct": 90.29885523669202,
+          "size": 2181819
         },
         {
           "name": "HTML",
-          "pct": 6,
-          "size": 0
+          "pct": 5.6523412603156995,
+          "size": 136573
         },
         {
           "name": "JavaScript",
-          "pct": 3,
-          "size": 0
+          "pct": 2.848002251450613,
+          "size": 68814
+        },
+        {
+          "name": "Shell",
+          "pct": 0.573126619264802,
+          "size": 13848
+        },
+        {
+          "name": "CSS",
+          "pct": 0.4682520631399459,
+          "size": 11314
+        },
+        {
+          "name": "Inno Setup",
+          "pct": 0.14336442873579394,
+          "size": 3464
+        },
+        {
+          "name": "Batchfile",
+          "pct": 0.01605814040112241,
+          "size": 388
         }
       ],
       "versions": [
@@ -79,11 +99,19 @@
         "indexer",
         "radarr",
         "medusa",
-        "lidarr"
+        "lidarr",
+        "api",
+        "duckietv",
+        "hacktoberfest",
+        "jackett",
+        "mylar3",
+        "nefarious",
+        "proxy",
+        "trackers"
       ],
-      "forks": 1523,
-      "issues": 208,
-      "watchers": 190,
+      "forks": 1617,
+      "issues": 230,
+      "watchers": 191,
       "addedAt": "2026-07-15T22:28:32.983234+00:00"
     },
     {
@@ -431,7 +459,7 @@
         "Notes",
         "Ransomware"
       ],
-      "updated": "today",
+      "updated": "yesterday",
       "pushedAt": "2026-12-03T13:18:42-06:00",
       "license": "MIT",
       "langs": [
@@ -803,6 +831,56 @@
       "addedAt": "2026-07-15T22:28:32.983234+00:00"
     },
     {
+      "slug": "public-fuzzing-campaigns-list",
+      "name": "public-fuzzing-campaigns-list",
+      "fullName": "perimetersec/public-fuzzing-campaigns-list",
+      "category": "Other",
+      "stars": 130,
+      "author": "perimetersec",
+      "avatar": "https://avatars.githubusercontent.com/u/154093728?v=4",
+      "desc": "A list of public fuzzing campaigns",
+      "demo": null,
+      "repoUrl": "https://github.com/perimetersec/public-fuzzing-campaigns-list",
+      "long1": "A list of public fuzzing campaigns. Maintained by perimetersec on GitHub, where it has earned 130 stars from the community.",
+      "long2": "It's actively developed around echidna, evm, foundry, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "",
+      "stack": [
+        "Echidna",
+        "Evm",
+        "Foundry",
+        "Fuzzing"
+      ],
+      "updated": "10 months ago",
+      "pushedAt": "2026-01-24T06:39:26-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "JavaScript",
+          "pct": 72
+        },
+        {
+          "name": "JavaScript",
+          "pct": 20
+        },
+        {
+          "name": "Other",
+          "pct": 8
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "echidna",
+        "evm",
+        "foundry",
+        "fuzzing",
+        "medusa",
+        "solidity"
+      ],
+      "forks": 27,
+      "watchers": 3,
+      "addedAt": "2026-07-15T22:28:32.983234+00:00"
+    },
+    {
       "slug": "django-freeze",
       "name": "django-freeze",
       "fullName": "fabiocaccamo/django-freeze",
@@ -881,56 +959,6 @@
       "forks": 16,
       "issues": 3,
       "watchers": 7,
-      "addedAt": "2026-07-15T22:28:32.983234+00:00"
-    },
-    {
-      "slug": "public-fuzzing-campaigns-list",
-      "name": "public-fuzzing-campaigns-list",
-      "fullName": "perimetersec/public-fuzzing-campaigns-list",
-      "category": "Other",
-      "stars": 130,
-      "author": "perimetersec",
-      "avatar": "https://avatars.githubusercontent.com/u/154093728?v=4",
-      "desc": "A list of public fuzzing campaigns",
-      "demo": null,
-      "repoUrl": "https://github.com/perimetersec/public-fuzzing-campaigns-list",
-      "long1": "A list of public fuzzing campaigns. Maintained by perimetersec on GitHub, where it has earned 130 stars from the community.",
-      "long2": "It's actively developed around echidna, evm, foundry, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Echidna",
-        "Evm",
-        "Foundry",
-        "Fuzzing"
-      ],
-      "updated": "10 months ago",
-      "pushedAt": "2026-01-24T06:39:26-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "JavaScript",
-          "pct": 72
-        },
-        {
-          "name": "JavaScript",
-          "pct": 20
-        },
-        {
-          "name": "Other",
-          "pct": 8
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "echidna",
-        "evm",
-        "foundry",
-        "fuzzing",
-        "medusa",
-        "solidity"
-      ],
-      "forks": 27,
-      "watchers": 3,
       "addedAt": "2026-07-15T22:28:32.983234+00:00"
     },
     {
@@ -1838,6 +1866,47 @@
       "addedAt": "2026-07-15T22:28:32.983234+00:00"
     },
     {
+      "slug": "medusa-plugin-ultimate",
+      "name": "medusa-plugin-ultimate",
+      "fullName": "raideno/medusa-plugin-ultimate",
+      "category": "Libraries",
+      "stars": 32,
+      "author": "raideno",
+      "avatar": "https://avatars.githubusercontent.com/u/67718820?u=b0905a304453f19e4d178e96a380ba14be33d4d8&v=4",
+      "desc": "Medusa Plugin Ultimate is a plugin made for medusa that give super powers to your entities.",
+      "demo": "https://medusa-plugin-ultimate.raideno.xyz",
+      "repoUrl": "https://github.com/raideno/medusa-plugin-ultimate",
+      "long1": "Medusa Plugin Ultimate is a plugin made for medusa that give super powers to your entities. Maintained by raideno on GitHub, where it has earned 32 stars from the community.",
+      "long2": "It's actively developed around medusa, medusa-plugin, medusa-plugin-ultimate, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "",
+      "stack": [
+        "TypeScript",
+        "Medusa",
+        "Medusa Plugin",
+        "Medusa Plugin Ultimate"
+      ],
+      "updated": "3 years ago",
+      "pushedAt": "2023-11-10T16:30:00-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "TypeScript",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "medusa",
+        "medusa-plugin",
+        "medusa-plugin-ultimate"
+      ],
+      "forks": 5,
+      "issues": 5,
+      "watchers": 2,
+      "addedAt": "2026-07-15T22:28:32.983234+00:00"
+    },
+    {
       "slug": "openreceive",
       "name": "openreceive",
       "fullName": "OpenReceive/openreceive",
@@ -1915,47 +1984,6 @@
         "self-hosted"
       ],
       "addedAt": "2026-12-04T00:14:59.604038+00:00"
-    },
-    {
-      "slug": "medusa-plugin-ultimate",
-      "name": "medusa-plugin-ultimate",
-      "fullName": "raideno/medusa-plugin-ultimate",
-      "category": "Libraries",
-      "stars": 32,
-      "author": "raideno",
-      "avatar": "https://avatars.githubusercontent.com/u/67718820?u=b0905a304453f19e4d178e96a380ba14be33d4d8&v=4",
-      "desc": "Medusa Plugin Ultimate is a plugin made for medusa that give super powers to your entities.",
-      "demo": "https://medusa-plugin-ultimate.raideno.xyz",
-      "repoUrl": "https://github.com/raideno/medusa-plugin-ultimate",
-      "long1": "Medusa Plugin Ultimate is a plugin made for medusa that give super powers to your entities. Maintained by raideno on GitHub, where it has earned 32 stars from the community.",
-      "long2": "It's actively developed around medusa, medusa-plugin, medusa-plugin-ultimate, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "TypeScript",
-        "Medusa",
-        "Medusa Plugin",
-        "Medusa Plugin Ultimate"
-      ],
-      "updated": "3 years ago",
-      "pushedAt": "2023-11-10T16:30:00-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "TypeScript",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "medusa",
-        "medusa-plugin",
-        "medusa-plugin-ultimate"
-      ],
-      "forks": 5,
-      "issues": 5,
-      "watchers": 2,
-      "addedAt": "2026-07-15T22:28:32.983234+00:00"
     },
     {
       "slug": "medusa-analytics-plugin",
@@ -2084,6 +2112,66 @@
       "addedAt": "2026-07-15T22:28:32.983234+00:00"
     },
     {
+      "slug": "docker-torrent-factory",
+      "name": "docker-torrent-factory",
+      "fullName": "ahuh/docker-torrent-factory",
+      "category": "DevTools",
+      "stars": 26,
+      "author": "ahuh",
+      "avatar": "https://avatars.githubusercontent.com/u/3817174?u=faef519806880079861fa051dd80ebe5086d278c&v=4",
+      "desc": "Docker compose dedicated to ARM / x86 / x64 processors, hosting a complete torrent factory, or seedbox.",
+      "demo": null,
+      "repoUrl": "https://github.com/ahuh/docker-torrent-factory",
+      "long1": "Docker compose dedicated to ARM / x86 / x64 processors, hosting a complete torrent factory, or seedbox. Maintained by ahuh on GitHub, where it has earned 26 stars from the community.",
+      "long2": "It's actively developed around medusa, joal, radarr, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "",
+      "stack": [
+        "Python",
+        "Medusa",
+        "Joal",
+        "Radarr",
+        "Torrent Client"
+      ],
+      "updated": "2 weeks ago",
+      "pushedAt": "2026-11-22T10:02:55-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "Python",
+          "pct": 75,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 21,
+          "size": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 4,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "medusa",
+        "joal",
+        "radarr",
+        "torrent-client",
+        "transmission-torrent-client",
+        "openvpn-client",
+        "minidlna-docker",
+        "mariadb-server",
+        "nginx-docker",
+        "portainer-ce",
+        "watchtower",
+        "docker-compose-files"
+      ],
+      "issues": 2,
+      "watchers": 3,
+      "addedAt": "2026-07-15T22:28:32.983234+00:00"
+    },
+    {
       "slug": "medusa-plugin-automations",
       "name": "medusa-plugin-automations",
       "fullName": "codee-sh/medusa-plugin-automations",
@@ -2154,66 +2242,6 @@
       ],
       "forks": 2,
       "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.983234+00:00"
-    },
-    {
-      "slug": "docker-torrent-factory",
-      "name": "docker-torrent-factory",
-      "fullName": "ahuh/docker-torrent-factory",
-      "category": "DevTools",
-      "stars": 26,
-      "author": "ahuh",
-      "avatar": "https://avatars.githubusercontent.com/u/3817174?u=faef519806880079861fa051dd80ebe5086d278c&v=4",
-      "desc": "Docker compose dedicated to ARM / x86 / x64 processors, hosting a complete torrent factory, or seedbox.",
-      "demo": null,
-      "repoUrl": "https://github.com/ahuh/docker-torrent-factory",
-      "long1": "Docker compose dedicated to ARM / x86 / x64 processors, hosting a complete torrent factory, or seedbox. Maintained by ahuh on GitHub, where it has earned 26 stars from the community.",
-      "long2": "It's actively developed around medusa, joal, radarr, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Python",
-        "Medusa",
-        "Joal",
-        "Radarr",
-        "Torrent Client"
-      ],
-      "updated": "2 weeks ago",
-      "pushedAt": "2026-11-22T10:02:55-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 75,
-          "size": 0
-        },
-        {
-          "name": "Shell",
-          "pct": 21,
-          "size": 0
-        },
-        {
-          "name": "Dockerfile",
-          "pct": 4,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "medusa",
-        "joal",
-        "radarr",
-        "torrent-client",
-        "transmission-torrent-client",
-        "openvpn-client",
-        "minidlna-docker",
-        "mariadb-server",
-        "nginx-docker",
-        "portainer-ce",
-        "watchtower",
-        "docker-compose-files"
-      ],
-      "issues": 2,
-      "watchers": 3,
       "addedAt": "2026-07-15T22:28:32.983234+00:00"
     },
     {
@@ -2791,154 +2819,6 @@
       "addedAt": "2026-08-05T04:38:16.227320+00:00"
     },
     {
-      "slug": "medusa-plugin-settings",
-      "name": "medusa-plugin-settings",
-      "fullName": "raideno/medusa-plugin-settings",
-      "category": "Libraries",
-      "stars": 11,
-      "author": "raideno",
-      "avatar": "https://avatars.githubusercontent.com/u/67718820?u=b0905a304453f19e4d178e96a380ba14be33d4d8&v=4",
-      "desc": "Medusa Plugin Settings is a plugin made for medusa that will make it easier to add new settings with ui to your admin dashboard.",
-      "demo": "https://medusa-plugin-settings.raideno.xyz",
-      "repoUrl": "https://github.com/raideno/medusa-plugin-settings",
-      "long1": "Medusa Plugin Settings is a plugin made for medusa that will make it easier to add new settings with ui to your admin dashboard. Maintained by raideno on GitHub, where it has earned 11 stars from the community.",
-      "long2": "It's actively developed around medusa, medusa-plugin, medusa-plugin-settings, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "TypeScript",
-        "Medusa",
-        "Medusa Plugin",
-        "Medusa Plugin Settings"
-      ],
-      "updated": "3 years ago",
-      "pushedAt": "2023-11-18T06:52:48-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "TypeScript",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "medusa",
-        "medusa-plugin",
-        "medusa-plugin-settings"
-      ],
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.983234+00:00"
-    },
-    {
-      "slug": "medusa-reviews-tutorial",
-      "name": "medusa-reviews-tutorial",
-      "fullName": "shahednasser/medusa-reviews-tutorial",
-      "category": "E-commerce",
-      "stars": 11,
-      "author": "shahednasser",
-      "avatar": "https://avatars.githubusercontent.com/u/27354907?u=53c265544f3c54ef3f49a7abf04daed37b7bc3d6&v=4",
-      "desc": "Code for How to Add Product Reviews to Your Medusa Server and Next.js Storefront",
-      "demo": "https://github.com/medusajs/medusa",
-      "repoUrl": "https://github.com/shahednasser/medusa-reviews-tutorial",
-      "long1": "Code for How to Add Product Reviews to Your Medusa Server and Next.js Storefront. Maintained by shahednasser on GitHub, where it has earned 11 stars from the community.",
-      "long2": "It's actively developed around medusa, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "TypeScript",
-        "Medusa"
-      ],
-      "updated": "5 years ago",
-      "pushedAt": "2022-06-01T03:33:13-05:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "TypeScript",
-          "pct": 71,
-          "size": 0
-        },
-        {
-          "name": "JavaScript",
-          "pct": 27,
-          "size": 0
-        },
-        {
-          "name": "CSS",
-          "pct": 2,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "medusa"
-      ],
-      "forks": 1,
-      "issues": 32,
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.983234+00:00"
-    },
-    {
-      "slug": "medusa-event-bus-aws",
-      "name": "medusa-event-bus-aws",
-      "fullName": "ikhvost/medusa-event-bus-aws",
-      "category": "Libraries",
-      "stars": 11,
-      "author": "ikhvost",
-      "avatar": "https://avatars.githubusercontent.com/u/37882343?u=e3568d47fc0667fb5f077554d33f0a187765455e&v=4",
-      "desc": "A Medusa v2.x module for seamless integration with AWS EventBridge, enabling real-time event handling in headless e-commerce applications",
-      "demo": null,
-      "repoUrl": "https://github.com/ikhvost/medusa-event-bus-aws",
-      "long1": "A Medusa v2.x module for seamless integration with AWS EventBridge, enabling real-time event handling in headless e-commerce applications. Maintained by ikhvost on GitHub, where it has earned 11 stars from the community.",
-      "long2": "It's actively developed around aws, ecommerce, eventbridge, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "TypeScript",
-        "Aws",
-        "Ecommerce",
-        "Eventbridge",
-        "Headless Ecommerce"
-      ],
-      "updated": "2 years ago",
-      "pushedAt": "2024-11-01T14:58:32-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "TypeScript",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/ikhvost/medusa-event-bus-aws/releases/tag/v2.0.0",
-          "name": "v2.0.0"
-        },
-        {
-          "url": "https://github.com/ikhvost/medusa-event-bus-aws/releases/tag/v1.0.2",
-          "name": "v1.0.2"
-        },
-        {
-          "url": "https://github.com/ikhvost/medusa-event-bus-aws/releases/tag/v1.0.1",
-          "name": "v1.0.1"
-        },
-        {
-          "url": "https://github.com/ikhvost/medusa-event-bus-aws/releases/tag/v1.0.0",
-          "name": "v1.0.0"
-        }
-      ],
-      "topics": [
-        "aws",
-        "ecommerce",
-        "eventbridge",
-        "headless-ecommerce",
-        "medusa",
-        "medusa-plugin",
-        "serverless",
-        "medusa-module"
-      ],
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.983234+00:00"
-    },
-    {
       "slug": "zion",
       "name": "zion",
       "fullName": "VariableVic/zion",
@@ -2992,55 +2872,6 @@
       ],
       "forks": 4,
       "watchers": 2,
-      "addedAt": "2026-07-15T22:28:32.983234+00:00"
-    },
-    {
-      "slug": "marion-shop",
-      "name": "marion-shop",
-      "fullName": "abdrhxyii/marion-shop",
-      "category": "E-commerce",
-      "stars": 11,
-      "author": "abdrhxyii",
-      "avatar": "https://avatars.githubusercontent.com/u/108976320?u=d34624d9ae1a655af3b52fc985dce787268a2d46&v=4",
-      "desc": "This is a medusa's new storefront kit built on top of medusa's official next starter kit",
-      "demo": null,
-      "repoUrl": "https://github.com/abdrhxyii/marion-shop",
-      "long1": "This is a medusa's new storefront kit built on top of medusa's official next starter kit. Maintained by abdrhxyii on GitHub, where it has earned 11 stars from the community.",
-      "long2": "It's actively developed around medusa, medusajs, nextjs, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "TypeScript",
-        "Medusa",
-        "Medusajs",
-        "Next.js"
-      ],
-      "updated": "11 months ago",
-      "pushedAt": "2025-12-28T11:18:55-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "TypeScript",
-          "pct": 97,
-          "size": 0
-        },
-        {
-          "name": "JavaScript",
-          "pct": 2,
-          "size": 0
-        },
-        {
-          "name": "CSS",
-          "pct": 1,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "medusa",
-        "medusajs",
-        "nextjs"
-      ],
-      "watchers": 1,
       "addedAt": "2026-07-15T22:28:32.983234+00:00"
     },
     {
@@ -3122,17 +2953,17 @@
       "addedAt": "2026-12-04T00:14:59.604038+00:00"
     },
     {
-      "slug": "medusa-comic-store",
-      "name": "medusa-comic-store",
-      "fullName": "shahednasser/medusa-comic-store",
+      "slug": "medusa-reviews-tutorial",
+      "name": "medusa-reviews-tutorial",
+      "fullName": "shahednasser/medusa-reviews-tutorial",
       "category": "E-commerce",
-      "stars": 10,
+      "stars": 11,
       "author": "shahednasser",
       "avatar": "https://avatars.githubusercontent.com/u/27354907?u=53c265544f3c54ef3f49a7abf04daed37b7bc3d6&v=4",
-      "desc": "A tutorial to build a comic store with Medusa",
+      "desc": "Code for How to Add Product Reviews to Your Medusa Server and Next.js Storefront",
       "demo": "https://github.com/medusajs/medusa",
-      "repoUrl": "https://github.com/shahednasser/medusa-comic-store",
-      "long1": "A tutorial to build a comic store with Medusa. Maintained by shahednasser on GitHub, where it has earned 10 stars from the community.",
+      "repoUrl": "https://github.com/shahednasser/medusa-reviews-tutorial",
+      "long1": "Code for How to Add Product Reviews to Your Medusa Server and Next.js Storefront. Maintained by shahednasser on GitHub, where it has earned 11 stars from the community.",
       "long2": "It's actively developed around medusa, and is a solid reference for anyone building with these tools.",
       "descriptionMd": "",
       "stack": [
@@ -3140,17 +2971,105 @@
         "Medusa"
       ],
       "updated": "5 years ago",
-      "pushedAt": "2022-05-23T09:37:20-05:00",
+      "pushedAt": "2022-06-01T03:33:13-05:00",
       "license": "—",
       "langs": [
         {
           "name": "TypeScript",
-          "pct": 70,
+          "pct": 71,
           "size": 0
         },
         {
           "name": "JavaScript",
-          "pct": 29,
+          "pct": 27,
+          "size": 0
+        },
+        {
+          "name": "CSS",
+          "pct": 2,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "medusa"
+      ],
+      "forks": 1,
+      "issues": 32,
+      "watchers": 1,
+      "addedAt": "2026-07-15T22:28:32.983234+00:00"
+    },
+    {
+      "slug": "medusa-plugin-settings",
+      "name": "medusa-plugin-settings",
+      "fullName": "raideno/medusa-plugin-settings",
+      "category": "Libraries",
+      "stars": 11,
+      "author": "raideno",
+      "avatar": "https://avatars.githubusercontent.com/u/67718820?u=b0905a304453f19e4d178e96a380ba14be33d4d8&v=4",
+      "desc": "Medusa Plugin Settings is a plugin made for medusa that will make it easier to add new settings with ui to your admin dashboard.",
+      "demo": "https://medusa-plugin-settings.raideno.xyz",
+      "repoUrl": "https://github.com/raideno/medusa-plugin-settings",
+      "long1": "Medusa Plugin Settings is a plugin made for medusa that will make it easier to add new settings with ui to your admin dashboard. Maintained by raideno on GitHub, where it has earned 11 stars from the community.",
+      "long2": "It's actively developed around medusa, medusa-plugin, medusa-plugin-settings, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "",
+      "stack": [
+        "TypeScript",
+        "Medusa",
+        "Medusa Plugin",
+        "Medusa Plugin Settings"
+      ],
+      "updated": "3 years ago",
+      "pushedAt": "2023-11-18T06:52:48-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "TypeScript",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "medusa",
+        "medusa-plugin",
+        "medusa-plugin-settings"
+      ],
+      "watchers": 1,
+      "addedAt": "2026-07-15T22:28:32.983234+00:00"
+    },
+    {
+      "slug": "marion-shop",
+      "name": "marion-shop",
+      "fullName": "abdrhxyii/marion-shop",
+      "category": "E-commerce",
+      "stars": 11,
+      "author": "abdrhxyii",
+      "avatar": "https://avatars.githubusercontent.com/u/108976320?u=d34624d9ae1a655af3b52fc985dce787268a2d46&v=4",
+      "desc": "This is a medusa's new storefront kit built on top of medusa's official next starter kit",
+      "demo": null,
+      "repoUrl": "https://github.com/abdrhxyii/marion-shop",
+      "long1": "This is a medusa's new storefront kit built on top of medusa's official next starter kit. Maintained by abdrhxyii on GitHub, where it has earned 11 stars from the community.",
+      "long2": "It's actively developed around medusa, medusajs, nextjs, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "",
+      "stack": [
+        "TypeScript",
+        "Medusa",
+        "Medusajs",
+        "Next.js"
+      ],
+      "updated": "11 months ago",
+      "pushedAt": "2025-12-28T11:18:55-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "TypeScript",
+          "pct": 97,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 2,
           "size": 0
         },
         {
@@ -3161,10 +3080,72 @@
       ],
       "versions": [],
       "topics": [
-        "medusa"
+        "medusa",
+        "medusajs",
+        "nextjs"
       ],
-      "forks": 4,
-      "issues": 32,
+      "watchers": 1,
+      "addedAt": "2026-07-15T22:28:32.983234+00:00"
+    },
+    {
+      "slug": "medusa-event-bus-aws",
+      "name": "medusa-event-bus-aws",
+      "fullName": "ikhvost/medusa-event-bus-aws",
+      "category": "Libraries",
+      "stars": 11,
+      "author": "ikhvost",
+      "avatar": "https://avatars.githubusercontent.com/u/37882343?u=e3568d47fc0667fb5f077554d33f0a187765455e&v=4",
+      "desc": "A Medusa v2.x module for seamless integration with AWS EventBridge, enabling real-time event handling in headless e-commerce applications",
+      "demo": null,
+      "repoUrl": "https://github.com/ikhvost/medusa-event-bus-aws",
+      "long1": "A Medusa v2.x module for seamless integration with AWS EventBridge, enabling real-time event handling in headless e-commerce applications. Maintained by ikhvost on GitHub, where it has earned 11 stars from the community.",
+      "long2": "It's actively developed around aws, ecommerce, eventbridge, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "",
+      "stack": [
+        "TypeScript",
+        "Aws",
+        "Ecommerce",
+        "Eventbridge",
+        "Headless Ecommerce"
+      ],
+      "updated": "2 years ago",
+      "pushedAt": "2024-11-01T14:58:32-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "TypeScript",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/ikhvost/medusa-event-bus-aws/releases/tag/v2.0.0",
+          "name": "v2.0.0"
+        },
+        {
+          "url": "https://github.com/ikhvost/medusa-event-bus-aws/releases/tag/v1.0.2",
+          "name": "v1.0.2"
+        },
+        {
+          "url": "https://github.com/ikhvost/medusa-event-bus-aws/releases/tag/v1.0.1",
+          "name": "v1.0.1"
+        },
+        {
+          "url": "https://github.com/ikhvost/medusa-event-bus-aws/releases/tag/v1.0.0",
+          "name": "v1.0.0"
+        }
+      ],
+      "topics": [
+        "aws",
+        "ecommerce",
+        "eventbridge",
+        "headless-ecommerce",
+        "medusa",
+        "medusa-plugin",
+        "serverless",
+        "medusa-module"
+      ],
       "watchers": 1,
       "addedAt": "2026-07-15T22:28:32.983234+00:00"
     },
@@ -3210,6 +3191,53 @@
         "erp"
       ],
       "addedAt": "2026-12-04T00:14:59.604038+00:00"
+    },
+    {
+      "slug": "medusa-comic-store",
+      "name": "medusa-comic-store",
+      "fullName": "shahednasser/medusa-comic-store",
+      "category": "E-commerce",
+      "stars": 10,
+      "author": "shahednasser",
+      "avatar": "https://avatars.githubusercontent.com/u/27354907?u=53c265544f3c54ef3f49a7abf04daed37b7bc3d6&v=4",
+      "desc": "A tutorial to build a comic store with Medusa",
+      "demo": "https://github.com/medusajs/medusa",
+      "repoUrl": "https://github.com/shahednasser/medusa-comic-store",
+      "long1": "A tutorial to build a comic store with Medusa. Maintained by shahednasser on GitHub, where it has earned 10 stars from the community.",
+      "long2": "It's actively developed around medusa, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "",
+      "stack": [
+        "TypeScript",
+        "Medusa"
+      ],
+      "updated": "5 years ago",
+      "pushedAt": "2022-05-23T09:37:20-05:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "TypeScript",
+          "pct": 70,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 29,
+          "size": 0
+        },
+        {
+          "name": "CSS",
+          "pct": 1,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "medusa"
+      ],
+      "forks": 4,
+      "issues": 32,
+      "watchers": 1,
+      "addedAt": "2026-07-15T22:28:32.983234+00:00"
     },
     {
       "slug": "medusa-plugin-sendgrid-typescript",
