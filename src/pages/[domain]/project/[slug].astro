@@ -1,4 +1,5 @@
 ---
+import { fitTitle } from "../../../lib/seo-text";
 import { safeJsonForScript } from "../../../lib/json-script";
 import { DOMAINS, type Theme } from "../../../config/domains";
 import { getCatalog, relatedProjects, type Project } from "../../../lib/catalog";
@@ -23,7 +24,8 @@ const data = getCatalog(theme.slug);
 // Six related cards (two rows): more onward links and real content per page.
 const related = relatedProjects(data, project, 6);
 const displayName = projectDisplayName(project);
-const title = `${projectTitleName(project, data.projects)} — Made with ${theme.techName}`;
+const titleName = projectTitleName(project, data.projects);
+const title = fitTitle([`${titleName} — Made with ${theme.techName}`, `${titleName} — ${theme.techName}`, titleName]);
 const description = projectMetaDescription(project, theme.techName);
 
 const site = Astro.site!.href;

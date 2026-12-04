@@ -1,4 +1,5 @@
 ---
+import { fitTitle } from "../../../lib/seo-text";
 import { safeJsonForScript } from "../../../lib/json-script";
 import { DOMAINS, getResolvedTheme } from "../../../config/domains";
 import { CATEGORY_META } from "../../../config/categories";
@@ -38,7 +39,8 @@ const base = `/${theme.slug}`;
 const count = all.length;
 const lead = count > CATEGORY_PAGE_LIMIT ? `Top ${CATEGORY_PAGE_LIMIT}` : `${count}`;
 const heading = `${lead} open-source ${theme.techName} ${noun}`;
-const title = `${heading} (${year}) — Made with ${theme.techName}`;
+// Drop the brand suffix, then the year, before anything gets cut (60 chars).
+const title = fitTitle([`${heading} (${year}) — Made with ${theme.techName}`, `${heading} (${year})`, heading]);
 const top3 = all.slice(0, 3);
 const topNames = top3.map((p) => `${projectDisplayName(p)} (${formatStars(p.stars)} ★)`);
 const langCounts = new Map<string, number>();

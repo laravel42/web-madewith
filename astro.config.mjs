@@ -27,6 +27,11 @@ for (const g of galleries) {
     if (entry && entry.primary !== g.slug) duplicatePaths.add(path);
   }
 }
+// Galleries too small for a useful category hub: the page stays (noindex,
+// follow, see src/pages/[domain]/categories.astro) but leaves the sitemap.
+// Keep the threshold in sync with SMALL_GALLERY_HUB there.
+const SMALL_GALLERY_HUB = 60;
+const thinHubPaths = new Set(galleries.filter((g) => g.projects.length < SMALL_GALLERY_HUB).map((g) => `/${g.slug}/categories/`));
 const validDate = (v) => (v && !Number.isNaN(Date.parse(v)) ? new Date(v).toISOString() : undefined);
 
 // The catalog is a network of per-technology showcase galleries, all served from
@@ -51,7 +56,8 @@ export default defineConfig({
         !/\/(newsletter|submit|llm)\/?$/.test(page) &&
         !/\/og\.png$/.test(page) &&
         !/^\/[^/]+\/cards\/$/.test(new URL(page).pathname) &&
-        !duplicatePaths.has(new URL(page).pathname),
+        !duplicatePaths.has(new URL(page).pathname) &&
+        !thinHubPaths.has(new URL(page).pathname),
       serialize(item) {
         const path = new URL(item.url).pathname;
         const gallery = path.split("/")[1];

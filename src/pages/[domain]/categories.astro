@@ -1,6 +1,8 @@
 ---
+import { fitTitle } from "../../lib/seo-text";
 import { DOMAINS, type Theme } from "../../config/domains";
-import { getCatalog, categoryCards, formatGalleryTotal } from "../../lib/catalog";
+import { getCatalog, categoryCards, formatGalleryTotal, formatStars } from "../../lib/catalog";
+import { projectDisplayName } from "../../lib/preview-text";
 import CatalogLayout from "../../layouts/CatalogLayout.astro";
 import CategoryBrowse from "../../components/CategoryBrowse.astro";
 
@@ -10,11 +12,41 @@ export function getStaticPaths() {
 
 const { theme } = Astro.props as { theme: Theme };
 const data = getCatalog(theme.slug);
-const cats = categoryCards(data);
+const byStars = [...data.projects].sort((a, b) => b.stars - a.stars);
+const cats = categoryCards(data).map((c) => ({
+  ...c,
+  leaders: byStars.filter((p) => p.category === c.label).slice(0, 2).map((p) => projectDisplayName(p)),
+}));
 const total = formatGalleryTotal(data);
-const title = `Browse ${theme.techName} projects by category — Made with ${theme.techName}`;
-const description = `Explore the ${theme.techName} ecosystem by category: ${cats.map((c) => c.label).join(", ")}. Curated open-source projects ranked by GitHub stars.`;
+// A gallery this small has little to say per category; the home lists every
+// project already. Keep the page for visitors, out of the index (and out of
+// the sitemap: SMALL_GALLERY_HUB in astro.config.mjs).
+const SMALL_GALLERY_HUB = 60;
+const thinHub = data.projects.length < SMALL_GALLERY_HUB;
+const title = fitTitle([
+  `Browse ${theme.techName} projects by category — Made with ${theme.techName}`,
+  `${theme.techName} projects by category — Made with ${theme.techName}`,
+  `Browse ${theme.techName} projects by category`,
+]);
+// Name as many categories as fit in a 160-character description, largest first.
+const bySize = [...cats].sort((a, b) => b.count - a.count);
+let description = "";
+for (let n = bySize.length; n >= 1; n--) {
+  const names = bySize.slice(0, n).map((c) => c.label).join(", ");
+  const more = n < bySize.length ? " and more" : "";
+  description = `Explore the ${theme.techName} ecosystem by category: ${names}${more}. Open-source projects ranked by GitHub stars.`;
+  if (description.length <= 160) break;
+}
+// A few sentences from the data, so small hubs say more than a grid of labels.
+const top = byStars[0];
+const biggest = bySize.slice(0, 3).map((c) => `${c.label} (${c.count})`);
+const summary = top
+  ? `The ${theme.techName} gallery groups its ${total} projects into ${cats.length} categories. ` +
+    `The largest are ${biggest.length > 1 ? biggest.slice(0, -1).join(", ") + " and " + biggest[biggest.length - 1] : biggest[0]}. ` +
+    `The most-starred project overall is ${projectDisplayName(top)} (${formatStars(top.stars)} stars) in ${top.category}. ` +
+    `Each category page ranks its projects by GitHub stars and is refreshed daily.`
+  : undefined;
 ---
-<CatalogLayout theme={theme} active="categories" title={title} description={description}>
-  <CategoryBrowse theme={theme} cats={cats} total={total} />
+<CatalogLayout theme={theme} active="categories" title={title} description={description} noindex={thinHub}>
+  <CategoryBrowse theme={theme} cats={cats} total={total} summary={summary} />
 </CatalogLayout>

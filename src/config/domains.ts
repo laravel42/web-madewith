@@ -5,6 +5,7 @@
  * shape language and a hero treatment. Cloning a domain = adding one entry.
  */
 
+import { fitDescription, fitTitle } from "../lib/seo-text";
 import catalog from "./domain-catalog.json";
 import { readableOn, tint } from "./accessible-color";
 import { applyEngineTokens } from "./engine-theme";
@@ -211,8 +212,13 @@ function genericTheme(entry: CatalogEntry): Theme {
     eyebrow: `The ${entry.techName} showcase`,
     heroTitle: `Discover the best projects built with ${entry.techName}`,
     tagline: "A hand-curated, daily-updated gallery of open-source projects. Browse the ecosystem, ranked by GitHub stars.",
-    seoTitle: `Made with ${entry.techName} — the showcase of projects built with ${entry.techName}`,
-    seoDescription: `A curated, daily-updated gallery of the best open-source projects built with ${entry.techName}, ranked by GitHub stars. Discover dashboards, UI kits, e-commerce, blogs and dev tools.`,
+    // Search results show ~60 / ~160 characters: the longest variant that fits.
+    seoTitle: fitTitle([
+      `Made with ${entry.techName} — open-source projects built with ${entry.techName}`,
+      `Made with ${entry.techName} — open-source ${entry.techName} projects`,
+      `Made with ${entry.techName} — open-source projects`,
+    ]),
+    seoDescription: fitDescription(`The best open-source projects built with ${entry.techName}, ranked by GitHub stars and updated daily: dashboards, UI kits, e-commerce, blogs and dev tools.`),
   };
 }
 
@@ -225,8 +231,8 @@ const BESPOKE_THEMES: Record<string, Omit<Theme, "slug" | "techName" | "group">>
     headerBg: "rgba(251,252,251,.85)", headerBorder: "1px solid #ebeeec", footerBg: "#fff", footerBorder: "1px solid #ebeeec",
     eyebrow: "The Nuxt showcase", heroTitle: "Discover the best apps & sites built with Nuxt",
     tagline: "A hand-curated, daily-updated gallery of open-source projects. Browse the ecosystem, ranked by GitHub stars.",
-    seoTitle: "Made with Nuxt — the showcase of apps & sites built with Nuxt",
-    seoDescription: "A curated, daily-updated gallery of the best open-source projects built with Nuxt, ranked by GitHub stars. Discover dashboards, UI kits, e-commerce, blogs and dev tools.",
+    seoTitle: "Made with Nuxt — open-source apps & sites built with Nuxt",
+    seoDescription: "The best open-source apps and sites built with Nuxt, ranked by GitHub stars and updated daily: dashboards, UI kits, e-commerce, blogs and dev tools.",
   },
   node: {
     accent: "#5FA04E", accentInk: "#04231a", variant: "terminal", editorial: false, heroId: "node",
@@ -236,7 +242,7 @@ const BESPOKE_THEMES: Record<string, Omit<Theme, "slug" | "techName" | "group">>
     eyebrow: "// open-source projects indexed", heroTitle: "Real apps shipped with Node",
     tagline: "Indexed nightly from GitHub. Filter by category & stars — discover production repos worth reading.",
     seoTitle: "made-with-node — production apps & tools built with Node.js",
-    seoDescription: "A nightly-indexed directory of real open-source projects built with Node.js, ranked by GitHub stars. Grep the ecosystem for dashboards, dev tools, UI kits and more.",
+    seoDescription: "A nightly-indexed directory of real open-source projects built with Node.js, ranked by GitHub stars: dashboards, dev tools, UI kits and more.",
   },
   next: {
     accent: "#ffffff", accentInk: "#0a0a0a", variant: "light", editorial: true, heroId: "next",
@@ -246,8 +252,8 @@ const BESPOKE_THEMES: Record<string, Omit<Theme, "slug" | "techName" | "group">>
     eyebrow: "The Next showcase", heroTitle: "The definitive index of Next.js sites & apps in production",
     heroHeadline: "MADE WITH<br>NEXT.JS",
     tagline: "The definitive index of sites & apps in production, ranked by GitHub stars and shipped weekly.",
-    seoTitle: "Made with Next.js — the definitive index of Next.js sites & apps",
-    seoDescription: "The definitive, ranked index of production sites and apps built with Next.js. Browse the editorial gallery of the highest-starred open-source Next.js projects on GitHub.",
+    seoTitle: "Made with Next.js — the ranked index of Next.js sites & apps",
+    seoDescription: "The ranked index of production sites and apps built with Next.js: the highest-starred open-source Next.js projects on GitHub, updated daily.",
   },
   ionic: {
     accent: "#3880FF", accentInk: "#ffffff", variant: "light", editorial: false, heroId: "ionic",
@@ -256,8 +262,8 @@ const BESPOKE_THEMES: Record<string, Omit<Theme, "slug" | "techName" | "group">>
     headerBg: "rgba(244,248,255,.9)", headerBorder: "1px solid #e3ecfb", footerBg: "#fff", footerBorder: "1px solid #e3ecfb",
     eyebrow: "The Ionic showcase", heroTitle: "Discover the best apps built with Ionic",
     tagline: "A hand-curated, daily-updated gallery of open-source apps. Browse the ecosystem, ranked by GitHub stars.",
-    seoTitle: "Made with Ionic — the showcase of mobile apps built with Ionic",
-    seoDescription: "A curated, daily-updated gallery of the best open-source mobile & web apps built with Ionic, ranked by GitHub stars. Discover UI kits, dev tools and production apps.",
+    seoTitle: "Made with Ionic — open-source mobile apps built with Ionic",
+    seoDescription: "The best open-source mobile and web apps built with Ionic, ranked by GitHub stars and updated daily: UI kits, dev tools and production apps.",
   },
   statamic: {
     accent: "#FF269E", accentInk: "#ffffff", variant: "light", editorial: false, heroId: "statamic", chipAccent: true,
@@ -266,8 +272,8 @@ const BESPOKE_THEMES: Record<string, Omit<Theme, "slug" | "techName" | "group">>
     headerBg: "rgba(251,250,255,.88)", headerBorder: "1px solid #ece7f6", footerBg: "#fff", footerBorder: "1px solid #ece7f6",
     eyebrow: "The Statamic showcase", heroTitle: "Discover the best sites built with Statamic",
     tagline: "A hand-curated, daily-updated gallery of open-source projects. Browse the ecosystem, ranked by GitHub stars — and find your next stack.",
-    seoTitle: "Made with Statamic — the showcase of sites built with Statamic",
-    seoDescription: "A curated, daily-updated gallery of the best open-source sites and add-ons built with Statamic, ranked by GitHub stars. Discover CMS builds, UI kits and dev tools.",
+    seoTitle: "Made with Statamic — sites & add-ons built with Statamic",
+    seoDescription: "The best open-source sites and add-ons built with Statamic, ranked by GitHub stars and updated daily: CMS builds, UI kits and dev tools.",
   },
   twill: {
     accent: "#6621d9", accentInk: "#ffffff", variant: "light", editorial: false, heroId: "twill",
@@ -277,7 +283,7 @@ const BESPOKE_THEMES: Record<string, Omit<Theme, "slug" | "techName" | "group">>
     eyebrow: "The Twill showcase", heroTitle: "Discover the best sites built with Twill",
     tagline: "A hand-curated, daily-updated gallery of open-source projects. Browse the ecosystem, ranked by GitHub stars — and find your next stack.",
     seoTitle: "Made with Twill — the showcase of sites built with Twill CMS",
-    seoDescription: "A curated, daily-updated gallery of the best open-source sites and packages built with Twill, the Laravel CMS, ranked by GitHub stars. Discover CMS builds and dev tools.",
+    seoDescription: "The best open-source sites and packages built with Twill, the Laravel CMS, ranked by GitHub stars and updated daily: CMS builds and dev tools.",
   },
 };
 

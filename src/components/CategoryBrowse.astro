@@ -4,9 +4,9 @@ import { CATEGORY_META } from "../config/categories";
 import Glyph from "./Glyph.astro";
 import { categoryHref } from "../lib/category-pages";
 
-interface Cat { label: string; count: number; blurb: string; }
-interface Props { theme: Theme; cats: Cat[]; total: string; }
-const { theme, cats, total } = Astro.props;
+interface Cat { label: string; count: number; blurb: string; /** Top projects by stars, for the card and summary. */ leaders?: string[]; }
+interface Props { theme: Theme; cats: Cat[]; total: string; /** A data-built paragraph under the grid (small hubs were thin). */ summary?: string; }
+const { theme, cats, total, summary } = Astro.props;
 const base = `/${theme.slug}`;
 const catCount = cats.length;
 const radius = `${theme.radius}px`;
@@ -37,11 +37,13 @@ const muted = theme.darkShell ? "#9aa69e" : "#5c665f";
               <span style={`background:color-mix(in srgb, ${meta.color} 22%, #0c0f0e); color:${meta.inkDark}; border:1px solid ${meta.color}; font-size:12px; padding:2px 9px; border-radius:5px;`}>{c.count}</span>
             </div>
             <div style="font-size:12.5px; color:#7c887f; margin-top:8px; line-height:1.5;">{c.blurb}</div>
+            {c.leaders && c.leaders.length > 0 && <div style="font-size:12px; color:#a8b2ab; margin-top:8px; line-height:1.45;">top: {c.leaders.join(", ")}</div>}
             <div style={`margin-top:15px; font-size:12px; color:${meta.inkDark};`}>cd → </div>
           </a>
         );
       })}
     </div>
+    {summary && <p class="cat-summary" style="max-width:760px; margin:28px 0 0; font-size:15px; line-height:1.65; opacity:.85;">{summary}</p>}
   </div>
 ) : (
   <div style="max-width:1200px; margin:0 auto; padding:48px 32px 80px;">
@@ -61,10 +63,12 @@ const muted = theme.darkShell ? "#9aa69e" : "#5c665f";
               <span style={`background:color-mix(in srgb, ${meta.color} 12%, #fff); color:${meta.ink}; font-weight:700; font-size:13px; padding:3px 10px; border-radius:20px;`}>{c.count}</span>
             </div>
             <div style="font-size:13.5px; color:#68716c; margin-top:8px; line-height:1.45;">{c.blurb}</div>
+            {c.leaders && c.leaders.length > 0 && <div style="font-size:13px; color:#3a443f; margin-top:8px; line-height:1.45;"><span style="font-weight:600;">Top:</span> {c.leaders.join(", ")}</div>}
             <div style={`margin-top:16px; font-size:13px; font-weight:600; color:${meta.ink};`}>Explore →</div>
           </a>
         );
       })}
     </div>
+    {summary && <p class="cat-summary" style="max-width:760px; margin:28px 0 0; font-size:15px; line-height:1.65; opacity:.85;">{summary}</p>}
   </div>
 )}

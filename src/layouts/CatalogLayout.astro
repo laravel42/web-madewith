@@ -1,4 +1,5 @@
 ---
+import { fitDescription, shortenTitle } from "../lib/seo-text";
 import type { Theme } from "../config/domains";
 import { readableOnDark, readableOnLight, solidSurface } from "../config/accessible-color";
 import { themeWrapperClass, themeWrapperStyle } from "../lib/theme-tokens";
@@ -25,8 +26,9 @@ interface Props {
 }
 
 const { theme, title, description, active = "", noindex = false, ogImage, canonicalPath } = Astro.props;
-const seoTitle = title ?? theme.seoTitle;
-const seoDescription = description ?? theme.seoDescription;
+// Safety net for the 60 / 160-character limits search results display.
+const seoTitle = shortenTitle(title ?? theme.seoTitle);
+const seoDescription = fitDescription(description ?? theme.seoDescription);
 const canonical = canonicalUrl(theme, canonicalPath ?? Astro.url.pathname, Astro.site!.href);
 const base = `/${theme.slug}`;
 const ogImageUrl = ogImage ?? new URL(`${base}/og.png`, Astro.site!.href).href;

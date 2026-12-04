@@ -18,9 +18,20 @@ export function galleryPageHref(themeSlug: string, page: number): string {
   return page <= 1 ? `/${themeSlug}/` : `/${themeSlug}/page/${page}/`;
 }
 
-/** Page numbers to link from a pager: first, last, and a window around the current page. */
+/**
+ * Page numbers the static pager links to. Crawlers follow these links, so they
+ * decide how deep a listing page sits: with only first/last and ±2 around the
+ * current page, page 10 of 17 was 5 clicks from the gallery home. Now:
+ *  - up to 24 pages: every page (all one click from the home);
+ *  - more: ~10 evenly spaced landmarks plus every page in the current block,
+ *    so any page is at most two clicks from the home.
+ */
 export function pagerNumbers(current: number, count: number): number[] {
-  return [...new Set([1, current - 2, current - 1, current, current + 1, current + 2, count])]
-    .filter((n) => n >= 1 && n <= count)
-    .sort((a, b) => a - b);
+  if (count <= 24) return Array.from({ length: count }, (_, i) => i + 1);
+  const step = Math.ceil(count / 10);
+  const set = new Set<number>([1, count, current - 2, current - 1, current, current + 1, current + 2]);
+  for (let n = step; n < count; n += step) set.add(n);
+  const blockStart = Math.max(1, Math.floor(current / step) * step);
+  for (let n = blockStart; n <= Math.min(count, blockStart + step); n++) set.add(n);
+  return [...set].filter((n) => n >= 1 && n <= count).sort((a, b) => a - b);
 }

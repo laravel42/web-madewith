@@ -21,7 +21,8 @@ const theme = getResolvedTheme(themeSlug);
 const all = rankedProjects(getCatalog(theme.slug));
 const start = (page - 1) * GALLERY_PAGE_SIZE;
 const slice = all.slice(start, start + GALLERY_PAGE_SIZE);
-const title = `${theme.seoTitle} — page ${page} of ${pages}`;
+// Short and unique per page: the gallery title plus the page number overran 60.
+const title = `Made with ${theme.techName} — page ${page} of ${pages}`;
 const description = `Open-source projects built with ${theme.techName}, ranked by GitHub stars: #${start + 1}–${start + slice.length} of ${all.length.toLocaleString("en-US")}.`;
 const muted = theme.darkShell ? "#9aa69e" : "#5c665f";
 const terminal = theme.variant === "terminal";
