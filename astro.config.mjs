@@ -143,6 +143,9 @@ export default defineConfig({
         !/\/(newsletter|submit|llm)\/?$/.test(page) &&
         !/\/og\.png$/.test(page) &&
         !/^\/[^/]+\/cards\/$/.test(new URL(page).pathname) &&
+        // Paginated gallery lists (/<gallery>/page/2/): crawlable and linked,
+        // but every project they list is already in the sitemap on its own.
+        !/^\/[^/]+\/page\/\d+\/$/.test(new URL(page).pathname) &&
         !duplicatePaths.has(new URL(page).pathname) &&
         !redirectPaths.has(new URL(page).pathname) &&
         !new URL(page).pathname.startsWith("/author/"),
