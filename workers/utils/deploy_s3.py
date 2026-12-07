@@ -404,7 +404,7 @@ def main() -> int:
         default=os.getenv("AWS_ENDPOINT") or os.getenv("S3_ENDPOINT_URL"),
         help="For S3-compatible storage such as Cloudflare R2 (env: AWS_ENDPOINT).",
     )
-    parser.add_argument("--concurrency", type=int, default=16)
+    parser.add_argument("--concurrency", type=int, default=64)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument(
         "--delete",
@@ -476,7 +476,12 @@ def main() -> int:
         endpoint_url=endpoint,
         # Path style is required by most S3-compatible services and deprecated
         # on AWS itself, so only apply it when talking to a third party.
-        config=BotoConfig(s3={"addressing_style": "path"}) if (path_style and endpoint) else None,
+        # botocore keeps 10 connections by default, which silently capped the
+        # upload at 10 parallel PUTs whatever --concurrency said.
+        config=BotoConfig(
+            max_pool_connections=max(args.concurrency, 10),
+            **({"s3": {"addressing_style": "path"}} if (path_style and endpoint) else {}),
+        ),
     )
 
     try:

@@ -122,7 +122,7 @@ def google_sitemap(site_url: str) -> str:
     path = Path(key_file).expanduser()
     if not path.is_file():
         return f"Google: skipped ({path} not found)"
-    sitemap = f"{site_url.rstrip('/')}/sitemap-index.xml"
+    sitemap = f"{site_url.rstrip('/')}/sitemap.xml"
     try:
         token = _google_token(path)
     except Exception as exc:  # noqa: BLE001 - report, never fail the deploy

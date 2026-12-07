@@ -2,7 +2,9 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import fs from "node:fs";
+import { Readable } from "node:stream";
 import { multiGalleryRepos } from "./src/lib/repo-galleries.mjs";
+import { buildRedirectMap } from "./src/lib/redirect-map.mjs";
 
 // Sitemap data straight from the published catalogs: lastmod per page, and the
 // non-canonical copies of repos listed in several galleries (their pages point
@@ -40,54 +42,98 @@ const apiServerUrl = process.env.API_SERVER_URL || "http://127.0.0.1:8787";
 // static directories behind nginx in production).
 const apiProxyPaths = ["/admin/api", "/api", "/data", "/config"];
 
-// Project pages that moved gallery (workers/utils/redirect-moved.mjs): each old
-// address becomes a small redirect page, unless it is a live page again.
-const livePaths = new Set(galleries.flatMap((g) => g.projects.map((p) => `/${g.slug}/project/${p.slug}/`)));
-const redirectsFile = new URL("./src/data/redirects.json", import.meta.url);
-const movedRedirects = fs.existsSync(redirectsFile)
-  ? Object.fromEntries(
-      Object.entries(JSON.parse(fs.readFileSync(redirectsFile, "utf8")))
-        .filter(([from, e]) => !livePaths.has(from) && e.to && e.to !== from)
-        .map(([from, e]) => [from.replace(/\/$/, ""), { status: 301, destination: e.to }]),
-    )
-  : {};
-const redirectPaths = new Set(Object.keys(movedRedirects).map((k) => `${k}/`));
-
-// Author pages were removed (SEO audit, 2026-12-04: ~27,800 pages, median 27
-// words, 40% of the sitemap). Every old /author/<login>/ address redirects: a
-// one-project maintainer to that project's page (its canonical gallery), anyone
-// else to the gallery holding most of their projects, filtered to them.
-const authorRepos = new Map(); // login → Map(repo → [{gallery, path}])
-for (const g of galleries) {
-  for (const p of g.projects) {
-    const login = (p.author || "").toLowerCase();
-    const repo = (p.fullName || "").toLowerCase();
-    if (!login || !repo) continue;
-    if (!authorRepos.has(login)) authorRepos.set(login, new Map());
-    const repos = authorRepos.get(login);
-    if (!repos.has(repo)) repos.set(repo, []);
-    repos.get(repo).push({ gallery: g.slug, path: `/${g.slug}/project/${p.slug}/` });
-  }
+// Vite's server.proxy never sees /api/*: Astro 7 unshifts its own middlewares
+// to the front of the stack, and its trailing-slash guard 404s "/api/chat"
+// (trailingSlash: "always") before anything else runs. This forwarder is put
+// in front of all of them, after Astro has added its own (a "post" hook's
+// returned callback runs last), and streams the response so the chat's
+// Server-Sent Events arrive token by token.
+const isApiPath = (url = "") => apiProxyPaths.some((p) => url === p || url.startsWith(`${p}/`) || url.startsWith(`${p}?`));
+function devApiProxy() {
+  return {
+    name: "madewith-dev-api-proxy",
+    apply: "serve",
+    configureServer: {
+      order: "post",
+      handler(server) {
+        const forward = async (req, res, next) => {
+          if (!isApiPath(req.url)) return next();
+          try {
+            const target = new URL(apiServerUrl);
+            const headers = { ...req.headers };
+            for (const h of ["host", "connection", "accept-encoding", "content-length"]) delete headers[h];
+            if (headers.origin) headers.origin = target.origin;
+            if (headers.referer) headers.referer = target.origin + "/";
+            const hasBody = !["GET", "HEAD"].includes(req.method || "GET");
+            const upstream = await fetch(new URL(req.url, target), {
+              method: req.method,
+              headers,
+              body: hasBody ? Readable.toWeb(req) : undefined,
+              duplex: hasBody ? "half" : undefined,
+              redirect: "manual",
+            });
+            res.statusCode = upstream.status;
+            upstream.headers.forEach((value, key) => {
+              if (!["content-encoding", "content-length", "transfer-encoding", "connection"].includes(key)) res.setHeader(key, value);
+            });
+            if (upstream.body) for await (const chunk of upstream.body) res.write(chunk);
+            res.end();
+          } catch (err) {
+            server.config.logger.error(`dev API proxy: ${req.method} ${req.url} -> ${apiServerUrl} failed: ${err}`);
+            if (!res.headersSent) res.statusCode = 502;
+            res.end();
+          }
+        };
+        // Astro's own post hook may add its guards after ours runs; claiming the
+        // front of the stack once the server is listening puts this one last
+        // to be unshifted, i.e. first to run.
+        const claimFront = () => {
+          const stack = server.middlewares.stack;
+          const i = stack.findIndex((m) => m.handle === forward);
+          if (i > 0) stack.splice(i, 1);
+          if (i !== 0) stack.unshift({ route: "", handle: forward });
+        };
+        return () => {
+          claimFront();
+          server.httpServer?.once("listening", claimFront);
+          setTimeout(claimFront, 0);
+        };
+      },
+    },
+  };
 }
-const authorRedirects = {};
-for (const [login, repos] of authorRepos) {
-  let to;
-  if (repos.size === 1) {
-    const [[repo, pages]] = [...repos];
-    const primary = multi.get(repo)?.primary;
-    to = (primary && pages.find((x) => x.gallery === primary)?.path) || pages[0].path;
-  } else {
-    const count = new Map();
-    for (const pages of repos.values()) for (const x of pages) count.set(x.gallery, (count.get(x.gallery) ?? 0) + 1);
-    const top = [...count].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
-    to = `/${top}/?author=${encodeURIComponent(login)}`;
-  }
-  authorRedirects[`/author/${encodeURIComponent(login)}`] = { status: 301, destination: to };
+
+// Old addresses that redirect (moved projects, removed author pages) are
+// rendered by src/pages/[...redirect].astro from src/lib/redirect-map.mjs, as
+// one route; here they're only kept out of the sitemap.
+const redirectPaths = new Set(buildRedirectMap(new URL("./", import.meta.url), galleries, multi).keys());
+
+// One /sitemap.xml for search engines (robots.txt points at it). @astrojs/sitemap
+// writes sitemap-index.xml + sitemap-N.xml chunks; while everything fits in one
+// chunk (under its 45,000-URL limit, below the protocol's 50,000), that chunk
+// is copied to sitemap.xml. The index stays for anything that still reads it.
+function singleSitemap() {
+  return {
+    name: "single-sitemap",
+    hooks: {
+      "astro:build:done": ({ dir, logger }) => {
+        const index = new URL("sitemap-index.xml", dir);
+        if (!fs.existsSync(index)) return;
+        const chunks = [...fs.readFileSync(index, "utf8").matchAll(/<loc>[^<]*\/(sitemap-\d+\.xml)<\/loc>/g)].map((m) => m[1]);
+        if (chunks.length !== 1) {
+          logger.warn(`sitemap has ${chunks.length} chunks: /sitemap.xml not written, use /sitemap-index.xml`);
+          return;
+        }
+        fs.copyFileSync(new URL(chunks[0], dir), new URL("sitemap.xml", dir));
+        const urls = (fs.readFileSync(new URL("sitemap.xml", dir), "utf8").match(/<loc>/g) || []).length;
+        logger.info(`sitemap.xml written (${urls} URLs)`);
+      },
+    },
+  };
 }
 
 export default defineConfig({
   site: "https://madewithwhat.net",
-  redirects: { ...movedRedirects, ...authorRedirects },
   integrations: [
     sitemap({
       // Keep the index clean: no admin UI, no thin utility pages (newsletter /
@@ -109,20 +155,15 @@ export default defineConfig({
         return item;
       },
     }),
+    singleSitemap(),
   ],
   trailingSlash: "always",
-  build: { format: "directory" },
+  // Render pages 8 at a time instead of one by one (the default); the build
+  // spends almost all its time rendering ~46k static pages.
+  build: { format: "directory", concurrency: 8 },
   devToolbar: { enabled: false },
   vite: {
-    plugins: [tailwindcss()],
-    server: {
-      // Astro dev doesn't serve the API; proxy those paths to the Node app.
-      proxy: Object.fromEntries(
-        apiProxyPaths.map((p) => [
-          p,
-          { target: apiServerUrl, changeOrigin: true, timeout: 300_000, proxyTimeout: 300_000 },
-        ]),
-      ),
-    },
+    // Astro dev doesn't serve the API; devApiProxy forwards those paths.
+    plugins: [devApiProxy(), tailwindcss()],
   },
 });

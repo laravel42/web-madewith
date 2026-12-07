@@ -28,7 +28,7 @@
     "dev": "astro dev",
     "predev": "node workers/utils/hydrate-blog.mjs",
     "prebuild": "node workers/utils/pull-data.mjs && node workers/utils/hydrate-blog.mjs",
-    "build": "astro build",
+    "build": "NODE_OPTIONS=--max-old-space-size=12288 astro build",
     "preview": "astro preview",
     "astro": "astro",
     "deploy:s3": "workers/.venv/bin/python workers/utils/deploy_s3.py",

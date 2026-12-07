@@ -1,0 +1,26 @@
+---
+// Redirect pages for every old address (src/lib/redirect-map.mjs), rendered
+// as one route. Same markup Astro writes for a static `redirects` entry: an
+// instant meta refresh, noindex, and a canonical link to the destination.
+import { buildRedirectMap } from "../lib/redirect-map.mjs";
+
+export function getStaticPaths() {
+  const root = new URL(`file://${process.cwd()}/`);
+  return [...buildRedirectMap(root)].map(([from, to]) => ({
+    params: { redirect: decodeURIComponent(from.replace(/^\/|\/$/g, "")) },
+    props: { from, to },
+  }));
+}
+
+const { from, to } = Astro.props as { from: string; to: string };
+const canonical = new URL(to, Astro.site ?? "https://madewithwhat.net").href;
+---
+
+<!doctype html>
+<title>Redirecting to: {to}</title>
+<meta http-equiv="refresh" content={`0;url=${to}`} />
+<meta name="robots" content="noindex" />
+<link rel="canonical" href={canonical} />
+<body>
+  <a href={to}>Redirecting from <code>{from}</code> to <code>{to}</code></a>
+</body>
