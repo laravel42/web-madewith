@@ -37,6 +37,11 @@ SCHEMA_VERSION = 3
 # value, so an over-large cap can 402 on a credit-limited account.
 MAX_OUTPUT_TOKENS = 16_000
 SEO_MIN, SEO_TARGET, SEO_MAX = 300, 500, 560
+# The model's chapters must reach this share of the runtime (else the answer
+# is rejected and retried), and a chapter's cleaned transcript must keep at
+# least this share of the words spoken in its window (else raw captions).
+MIN_COVERAGE = 0.85
+MIN_TRANSCRIPT_SHARE = 0.5
 
 
 def clock(seconds: float) -> str:
@@ -145,10 +150,12 @@ def normalize_result(raw: dict[str, Any], generated: dict[str, Any], duration_se
             raise ValueError(f"chapter {index} requires numeric startTime and endTime") from exc
         if not title or not description:
             raise ValueError(f"chapter {index} requires title and description")
-        if len(transcript) < 20:
-            # Model returned an empty/stub transcript for this chapter (common on
-            # long videos) — rebuild it from the raw captions in its time window.
-            transcript = raw_text_for_range(raw, start, end) or transcript or f"_{description}_"
+        spoken = raw_text_for_range(raw, start, end)
+        if len(transcript) < 20 or len(transcript.split()) < MIN_TRANSCRIPT_SHARE * len(spoken.split()):
+            # Model returned an empty, stub or cut-short transcript for this
+            # chapter (common on long videos) — use the raw captions in its
+            # time window instead, so no speech goes missing.
+            transcript = spoken or transcript or f"_{description}_"
         if start < 0 or end <= start:
             raise ValueError(f"chapter {index} endTime must be greater than startTime")
         if start < previous_end - 1:
@@ -165,6 +172,16 @@ def normalize_result(raw: dict[str, Any], generated: dict[str, Any], duration_se
 
     if normalized[-1]["startTime"] >= duration_seconds:
         raise ValueError("final chapter starts after the video ends")
+    if duration_seconds > 0:
+        # A model that stops early (one chapter for the first two minutes of an
+        # 18-minute talk) used to be stretched to the full runtime just below and
+        # published as the whole transcript. Reject it so the caller retries.
+        covered = normalized[-1]["endTime"]
+        if covered < MIN_COVERAGE * duration_seconds:
+            raise ValueError(f"chapters cover only {clock(covered)} of {clock(duration_seconds)}")
+        needed = 3 if duration_seconds >= 600 else 2 if duration_seconds >= 300 else 1
+        if len(normalized) < needed:
+            raise ValueError(f"{len(normalized)} chapter(s) for a {clock(duration_seconds)} video (need {needed})")
     normalized[-1]["endTime"] = round(duration_seconds, 3)
 
     return {
@@ -366,7 +383,17 @@ def enrich_one(client: Any, model: str, use_chat: bool, max_output_tokens: int,
         generated = generate(client, model,
                              prompt_for(raw, title, duration, include_transcripts=False),
                              max_output_tokens, use_chat=use_chat, log=log)
-    result = normalize_result(raw, generated, duration)
+    try:
+        result = normalize_result(raw, generated, duration)
+    except ValueError as exc:
+        # A short or partial answer (too few chapters, stops early): ask once
+        # more for structure only — a smaller answer the model finishes — and
+        # rebuild each chapter's transcript from the raw captions.
+        log(f"    rejected: {exc} — retrying structure-only")
+        generated = generate(client, model,
+                             prompt_for(raw, title, duration, include_transcripts=False),
+                             max_output_tokens, use_chat=use_chat, log=log)
+        result = normalize_result(raw, generated, duration)
     output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     log(f"    ok in {time.time() - t_video:.1f}s — {len(result['chapters'])} chapters, "
         f"seo {len(result['seoDescription'])} chars, summary {len(result['summary']):,} chars, "
