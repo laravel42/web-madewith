@@ -8,6 +8,9 @@ export interface Project {
   name: string;
   fullName: string;
   category: string;
+  /** How it relates to the gallery's tech (workers normalize.gallery_relation):
+   * built with it, works with it (built with something else), or no proof. */
+  relation?: "built" | "works" | "listed";
   stars: number;
   author: string;
   avatar: string;

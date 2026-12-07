@@ -33,6 +33,24 @@ def classify(repo: dict) -> str:
     return _engine_classify(repo)
 
 
+def gallery_relation(repo: dict) -> str:
+    """How a project relates to the gallery it is published in, from the
+    classifier's evidence for that pair (db.load_repos_for_slug):
+
+      "built" — depends on the tech or ships its config/package type, or comes
+                from its official org: built with it;
+      "works" — built with another of our technologies and only connects to
+                this one (Svelte Commerce → WooCommerce, Open WebUI → Ollama);
+      "listed" — no proof either way.
+
+    The project page's meta description says "Built with" only for "built".
+    """
+    evidence = repo.get("_gallery_evidence") or []
+    if any(str(e).startswith(("+100", "+80", "+60 official")) for e in evidence):
+        return "built"
+    return "works" if repo.get("_built_elsewhere") else "listed"
+
+
 def relative_time(iso: str | None) -> str:
     if not iso:
         return "recently"
@@ -212,6 +230,7 @@ def normalise(repo: dict) -> dict:
         "name": repo.get("name"),
         "fullName": repo.get("full_name"),
         "category": classify(repo),
+        "relation": gallery_relation(repo),
         "stars": stars,
         "author": owner,
         "avatar": (repo.get("owner") or {}).get("avatar_url"),

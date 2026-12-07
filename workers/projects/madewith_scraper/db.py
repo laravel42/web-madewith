@@ -796,7 +796,15 @@ def load_repos_for_slug(conn, slug: str) -> list[dict]:
     with conn.cursor() as cur:
         cur.execute(
             f"""
-            SELECT {_PUBLISH_COLUMNS}
+            SELECT {_PUBLISH_COLUMNS},
+                   -- How the repo relates to this gallery (normalize.relation):
+                   -- the classifier's evidence for this pair, and whether it
+                   -- is built (dependency/config file) with another one.
+                   rt.evidence AS gallery_evidence,
+                   EXISTS (SELECT 1 FROM repository_technologies rt2
+                            WHERE rt2.repository_id = r.id AND rt2.technology_id <> rt.technology_id
+                              AND rt2.status = 'verified'
+                              AND rt2.evidence::text ~ '"\\+(100|80) ') AS built_elsewhere
             FROM repositories r
             JOIN repository_technologies rt ON rt.repository_id = r.id
             JOIN technologies t ON t.id = rt.technology_id
@@ -823,7 +831,16 @@ def load_repos_for_slug(conn, slug: str) -> list[dict]:
                 (slug, slug),
             )
             rows = cur.fetchall()
-    return [raw for row in rows if (raw := _row_to_raw(row))]
+    out = []
+    for row in rows:
+        raw = _row_to_raw(row)
+        if not raw:
+            continue
+        ev = row.get("gallery_evidence")
+        raw["_gallery_evidence"] = json.loads(ev) if isinstance(ev, str) else (ev or [])
+        raw["_built_elsewhere"] = bool(row.get("built_elsewhere"))
+        out.append(raw)
+    return out
 
 
 def record_publish(conn, slug: str, count: int, ecosystem: int) -> None:

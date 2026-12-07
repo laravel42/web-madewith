@@ -139,7 +139,18 @@ export function clipWords(text: string, max: number): string {
  */
 export function projectMetaDescription(project: Project, techName: string): string {
   const excerpt = projectPreviewExcerpt(project).replace(/[\s.!?…]+$/, "");
-  const facts = `Built with ${techName} by ${project.author}, ${project.stars.toLocaleString("en-US")} GitHub stars.`;
+  // "Built with" only where the classifier found the tech in the project's own
+  // dependencies or files: an integration (Svelte Commerce in WooCommerce) works
+  // with it, and a list or guide (Docs) is a resource, not something built.
+  const article = /^[aeiou]/i.test(techName) ? "An" : "A";
+  const lead = project.category === "Docs"
+    ? `${article} ${techName} resource`
+    : project.relation === "built"
+      ? `Built with ${techName}`
+      : project.relation === "works"
+        ? `Works with ${techName}`
+        : `${article} ${techName} project`;
+  const facts = `${lead} by ${project.author}, ${project.stars.toLocaleString("en-US")} GitHub stars.`;
   let text = `${clipWords(excerpt, META_MAX - facts.length - 2)}. ${facts}`.replace(/…\./, "…");
   if (text.length < META_MIN) {
     const license = /^[A-Za-z0-9][\w.+-]+$/.test(project.license ?? "") && project.license !== "NOASSERTION" ? `${project.license} license` : "";
