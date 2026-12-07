@@ -102,6 +102,9 @@ LLM_MAX_RETRIES = int(os.getenv("FACTORY_MAX_RETRIES", "5"))
 # than shipping a stub.
 MIN_BODY_CHARS = int(os.getenv("FACTORY_MIN_BODY_CHARS", "6000"))
 SLUG_MAX_LEN = 180
+# FACTORY_DRAFTS=1: new articles carry "draft: true" and stay off the live site
+# until approved. The nightly job sets it.
+DRAFTS = os.getenv("FACTORY_DRAFTS", "0") == "1"
 GITHUB_API_VERSION = os.getenv("GITHUB_API_VERSION", "2022-11-28")
 SITE_NAME = os.getenv("SITE_NAME", "MadeWithWhat")
 SITE_URL = os.getenv("SITE_URL", "https://madewithwhat.net").rstrip("/")
@@ -187,11 +190,13 @@ TECHNOLOGIES: dict[str, dict[str, Any]] = {
 # Editorial cadence: how many articles share one publication date.
 ARTICLES_PER_DATE = 5
 
+# Release news and security alerts are no longer written: with no human in the
+# loop they produced "X is not affected by Y's CVE" pieces and "no formal release
+# found" notes that answer nothing anyone searches. Their labels stay below so
+# the articles already published keep their category.
 ARTICLE_PLAN = [
     "comparison",
     "ecosystem-guide",
-    "release-news",
-    "security-alert",
     "stack-guide",
     "architecture-analysis",
     "repository-spotlight",
@@ -1158,6 +1163,73 @@ def openai_generate(client: OpenAI, prompt: str) -> dict[str, Any]:
     raise RuntimeError("Unreachable")
 
 
+# --- fact check ---------------------------------------------------------------
+# A second, independent read of every finished draft against the repository
+# data it was written from. The writer invents plausible details (versions,
+# dates, benchmark figures, features) to reach the length target; a draft with
+# more than FACTCHECK_MAX_UNSUPPORTED such claims is rejected and its slot is
+# retried with another topic. FACTORY_FACTCHECK=0 turns it off.
+FACTCHECK_ENABLED = os.getenv("FACTORY_FACTCHECK", "1") != "0"
+FACTCHECK_MAX_UNSUPPORTED = int(os.getenv("FACTORY_FACTCHECK_MAX_UNSUPPORTED", "2"))
+FACTCHECK_README_CHARS = 12_000
+_FACTCHECK_FORMAT = {"type": "json_schema", "json_schema": {"name": "fact_check", "schema": {
+    "type": "object",
+    "required": ["unsupported"],
+    "properties": {"unsupported": {"type": "array", "items": {
+        "type": "object",
+        "required": ["claim", "reason"],
+        "properties": {"claim": {"type": "string"}, "reason": {"type": "string"}},
+    }}},
+}}}
+
+
+def build_fact_check_prompt(body: str, sources: list[dict[str, Any]]) -> str:
+    return (
+        "You are the fact checker of a developer publication. Below are the SOURCES "
+        "(GitHub repository data and README excerpts) and an ARTICLE written from them.\n\n"
+        "List every specific factual claim in the article that the sources do not support "
+        "and that an experienced developer would not already know: version numbers, release "
+        "dates, star or download counts, benchmark figures, CVE or advisory details, named "
+        "features, APIs or configuration options, company or user names. Ignore opinions, "
+        "advice, general explanations, and code samples that only illustrate an idea.\n"
+        'Return JSON: {"unsupported": [{"claim": "...", "reason": "..."}]}, '
+        "with an empty list when every specific claim is supported.\n\n"
+        f"SOURCES:\n{json.dumps(sources, ensure_ascii=False, default=str)}\n\nARTICLE:\n{body}"
+    )
+
+
+def fact_check_sources(job: "ArticleJob", repos: dict[str, "RepoFacts"]) -> list[dict[str, Any]]:
+    sources = []
+    for key in filter(None, [job.primary_key, job.secondary_key]):
+        data = compact_repo(repos[key])
+        data["readme"] = repos[key].readme[:FACTCHECK_README_CHARS]
+        sources.append(data)
+    return sources
+
+
+def fact_check(client: OpenAI, body: str, sources: list[dict[str, Any]]) -> list[dict[str, str]]:
+    """The claims in body that sources do not back, as [{claim, reason}]."""
+    kwargs: dict[str, Any] = {
+        "model": LLM_MODEL,
+        "messages": [{"role": "user", "content": build_fact_check_prompt(body, sources)}],
+        "max_tokens": min(LLM_MAX_TOKENS, 16_000),
+        "response_format": _FACTCHECK_FORMAT,
+    }
+    for attempt in range(LLM_MAX_RETRIES):
+        try:
+            response = client.chat.completions.create(**kwargs)
+            record_usage(response)
+            items = extract_json(response.choices[0].message.content or "").get("unsupported")
+            if not isinstance(items, list):
+                raise ValueError("fact check returned no 'unsupported' list")
+            return [i for i in items if isinstance(i, dict) and str(i.get("claim", "")).strip()]
+        except Exception as exc:
+            if is_fatal_llm_error(exc) or attempt == LLM_MAX_RETRIES - 1:
+                raise
+            time.sleep(min(30, 2 ** attempt))
+    raise RuntimeError("Unreachable")
+
+
 def safe_font(size: int, bold: bool = False) -> ImageFont.ImageFont:
     candidates = [
         "/System/Library/Fonts/SFNS.ttf",
@@ -2084,6 +2156,9 @@ def render_frontmatter(
         f"category: {yaml_string(ARTICLE_TYPE_LABELS[job.article_type])}",
         f"primaryTechnology: {yaml_string(primary)}",
     ]
+    if DRAFTS:
+        # Held back from the live site until approved (workers/posts/approve.py).
+        lines.append("draft: true")
     if secondary:
         lines.append(f"secondaryTechnology: {yaml_string(secondary)}")
     lines.extend([
@@ -2497,6 +2572,15 @@ def main() -> None:
             )
         if errors:
             raise ValueError("; ".join(errors))
+        if FACTCHECK_ENABLED and LLM_USE_CHAT:
+            unsupported = fact_check(
+                client, article["body_markdown"], fact_check_sources(candidate.job, repos)
+            )
+            claims = "; ".join(str(i["claim"])[:120] for i in unsupported[:3])
+            if len(unsupported) > FACTCHECK_MAX_UNSUPPORTED:
+                raise ValueError(f"fact check: {len(unsupported)} unsupported claims, e.g. {claims}")
+            if unsupported:
+                print(f"  fact check: {len(unsupported)} unsupported claim(s) allowed: {claims}")
         return article
 
     published = 0

@@ -27,6 +27,26 @@ KEEP = int(_KEEP_ENV) if _KEEP_ENV else None
 # first; the rest stay in Postgres and are picked up by the next runs.
 _NEW_ENV = __import__("os").environ.get("NEW_PROJECTS_LIMIT")
 NEW_LIMIT = int(_NEW_ENV) if _NEW_ENV else None
+# The bar a repo must clear to be added to the site (projects already live are
+# never removed by it): some traction (NEW_PROJECT_MIN_STARS, default 50) or a
+# project website, and a GitHub description. Small repos with neither gave the
+# site tens of thousands of pages that say little GitHub doesn't.
+NEW_MIN_STARS = int(__import__("os").environ.get("NEW_PROJECT_MIN_STARS", "50"))
+
+
+def passes_new_bar(repo: dict) -> bool:
+    stars = int(repo.get("stars") or repo.get("stargazers_count") or 0)
+    site = (repo.get("homepage_url") or repo.get("homepage") or "").strip()
+    return bool((repo.get("description") or "").strip()) and (stars >= NEW_MIN_STARS or bool(site))
+
+
+def _gate_new(repos: list[dict], live: set[str]) -> list[dict]:
+    """Drop the repos not on the site yet that do not clear the bar."""
+    return [r for r in repos if (r.get("full_name") or "").lower() in live or passes_new_bar(r)]
+
+
+def _live_anywhere() -> set[str]:
+    return set().union(*(_published_names(f) for f in DATA_DIR.glob("*.json")))
 
 
 def _published_names(out: Path) -> set[str]:
@@ -42,12 +62,12 @@ def _allowed_new(domains: list[dict], conn) -> tuple[dict[str, list[dict]], set[
     projects may go live this run. Returns (repos by slug, the full names that
     may be published: everything already live plus this run's new picks; None
     for no cap)."""
-    repos_by_slug = {d["slug"]: db.load_repos_for_slug(conn, d["slug"]) for d in domains}
-    if NEW_LIMIT is None:
-        return repos_by_slug, None
     # "New" means new to the site: a repo already live in another gallery
     # costs nothing (and the cross-domain scrub decides where it belongs).
-    live_anywhere = set().union(*(_published_names(f) for f in DATA_DIR.glob("*.json")))
+    live_anywhere = _live_anywhere()
+    repos_by_slug = {d["slug"]: _gate_new(db.load_repos_for_slug(conn, d["slug"]), live_anywhere) for d in domains}
+    if NEW_LIMIT is None:
+        return repos_by_slug, None
     candidates: dict[str, int] = {}
     for domain in domains:
         slug = domain["slug"]
@@ -65,12 +85,13 @@ def new_publishable() -> dict[str, tuple[str, int]]:
     """Repos in Postgres that would pass the filters and are not on the site
     yet (in no gallery's JSON): full name → (gallery slug, stars), the gallery
     being the one where it ranks with the most stars. Read-only."""
-    live_anywhere = set().union(*(_published_names(f) for f in DATA_DIR.glob("*.json")))
+    live_anywhere = _live_anywhere()
     conn = db.connect()
     try:
         found: dict[str, tuple[str, int]] = {}
         for domain in load_domains():
-            for p in rank_and_keep(domain, db.load_repos_for_slug(conn, domain["slug"]), KEEP):
+            repos = _gate_new(db.load_repos_for_slug(conn, domain["slug"]), live_anywhere)
+            for p in rank_and_keep(domain, repos, KEEP):
                 name = (p.get("fullName") or "").lower()
                 if name and name not in live_anywhere and name not in found:
                     found[name] = (domain["slug"], int(p.get("stars") or 0))

@@ -128,6 +128,8 @@ def run(check) -> None:
     cf.fetch_repo = _repo
     cf.fetch_security_advisories = lambda token, per_page=100: []
     cf.openai_generate = _generate
+    # The real fact check is a second LLM call; the stub model would fail it.
+    cf.fact_check = lambda client, body, sources: []
 
     try:
         serial = _batch(["--count", "4", "--start-date", "2026-03-01", "--seed", "7"])
@@ -217,6 +219,30 @@ def run(check) -> None:
         cf.prune_orphan_assets(dry_run=False)
         check("prune removes the stray asset", not stray.exists())
         check("prune keeps referenced assets", len(list((OUT / "assets").rglob("*.jpg"))) == 2)
+
+        # fact check + drafts ---------------------------------------------------
+        check("no longer plans release news or security alerts",
+              not {"release-news", "security-alert"} & set(cf.ARTICLE_PLAN), str(cf.ARTICLE_PLAN))
+        calls = {"n": 0}
+
+        def strict(client, body, sources):
+            calls["n"] += 1
+            many = cf.FACTCHECK_MAX_UNSUPPORTED + 1 if calls["n"] == 1 else 1
+            return [{"claim": f"claim {i}", "reason": "not in sources"} for i in range(many)]
+
+        cf.openai_generate, cf.fact_check, cf.DRAFTS = _generate, strict, True
+        shutil.rmtree(OUT)
+        (WORK / "db.sqlite3").unlink()
+        try:
+            _batch(["--count", "1", "--start-date", "2026-07-01", "--max-attempts", "3"])
+        finally:
+            cf.DRAFTS = False
+        arts = _articles()
+        check("rejects a draft with too many unsupported claims, keeps one within the limit",
+              calls["n"] == 2 and len(arts) == 1, f"calls={calls['n']} articles={len(arts)}")
+        check("marks new articles as drafts when asked",
+              bool(arts) and "\ndraft: true\n" in arts[0].read_text(encoding="utf-8"))
+        shutil.rmtree(OUT)  # the resume check below reads leftover output articles
 
         run_failed_save_leaves_no_images(check)
         run_resume_from_site(check)

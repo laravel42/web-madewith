@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 # Nightly content run, started by cron (see the crontab line below):
 #   crawl until 100 new projects pass the filters → write the About text for every one of them
-#   → publish them once → 10 blog articles → 10 transcribed videos
+#   → publish them once → 2 blog article drafts → 10 transcribed videos
 #   → commit the new content (locally, never pushed) → production build → S3 deploy.
+#
+# Blog articles are written as drafts ("draft: true"): they stay off the live
+# site until approved with workers/posts/approve.py. New projects go live only
+# if they clear the bar in workers/projects/publish.py (NEW_PROJECT_MIN_STARS).
 #
 #   0 2 * * * /home/secret/Code/MadeWith/workers/nightly.sh
 #
@@ -33,7 +37,7 @@ export PYTHONUNBUFFERED=1
 TARGET="${NIGHTLY_TARGET:-100}"         # stop crawling at this many new projects
 PROJECTS="${NIGHTLY_PROJECTS:-}"       # empty: no cap on new projects
 DESCRIBE="${NIGHTLY_DESCRIBE:-}"      # empty: describe every new project
-POSTS="${NIGHTLY_POSTS:-10}"
+POSTS="${NIGHTLY_POSTS:-2}"
 VIDEOS="${NIGHTLY_VIDEOS:-10}"
 CRAWL_HOURS="${NIGHTLY_CRAWL_HOURS:-2}"
 DEPLOY="${NIGHTLY_DEPLOY:-1}"
@@ -65,7 +69,7 @@ run_step() {  # run_step <label> <command...>
   fi
 }
 
-section "nightly start: crawl to $TARGET new projects, describe ${DESCRIBE:-all of them}, publish ${PROJECTS:-all of them}, $POSTS posts, $VIDEOS videos"
+section "nightly start: crawl to $TARGET new projects, describe ${DESCRIBE:-all of them}, publish ${PROJECTS:-all of them}, $POSTS post drafts, $VIDEOS videos"
 
 # --- prerequisites ---------------------------------------------------------
 run_step "start Postgres" bun run db:start || true
@@ -86,7 +90,7 @@ fi
 # filters is published.
 run_step "add:projects" env NEW_PROJECTS_TARGET="$TARGET" ${PROJECTS:+NEW_PROJECTS_LIMIT="$PROJECTS"} ${DESCRIBE:+ENRICH_LIMIT="$DESCRIBE"} \
   CRAWL_HOURS="$CRAWL_HOURS" bun run add:projects
-run_step "add:posts" env BLOG_COUNT="$POSTS" bun run add:posts
+run_step "add:posts" env BLOG_COUNT="$POSTS" FACTORY_DRAFTS=1 bun run add:posts
 run_step "add:videos" env VIDEO_LIMIT="$VIDEOS" bun run add:videos </dev/null
 
 # --- commit the content (only content paths; your other work is untouched) ---
@@ -103,6 +107,12 @@ fi
 
 # --- build and deploy --------------------------------------------------------
 if run_step "build" bun run build; then
+  # The build stamps the sitemap date of every project page whose content
+  # changed (src/config/page-lastmod.json); keep those dates with the content.
+  if ! git diff --quiet -- src/config/page-lastmod.json; then
+    git commit --only -q -m "content: page change dates $(date +%F)" -- src/config/page-lastmod.json \
+      || failures+=("commit page dates")
+  fi
   if [[ "$DEPLOY" == 1 ]]; then
     run_step "deploy" bun run deploy:s3 --delete || true
   else

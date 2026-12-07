@@ -5,6 +5,7 @@ import fs from "node:fs";
 import { Readable } from "node:stream";
 import { multiGalleryRepos } from "./src/lib/repo-galleries.mjs";
 import { buildRedirectMap } from "./src/lib/redirect-map.mjs";
+import { pageFingerprint, readLastmod, writeLastmod } from "./src/lib/page-lastmod.mjs";
 
 // Sitemap data straight from the published catalogs: lastmod per page, and the
 // non-canonical copies of repos listed in several galleries (their pages point
@@ -19,16 +20,28 @@ const galleries = JSON.parse(fs.readFileSync(new URL("./src/config/domain-catalo
   .filter(Boolean);
 const multi = multiGalleryRepos(galleries);
 const galleryLastmod = new Map(galleries.map((g) => [g.slug, g.scrapedAt]));
+// Project pages: the date their content last changed (src/lib/page-lastmod.mjs),
+// not the repo's last push, which moves without the page changing.
+const storedLastmod = readLastmod();
 const projectLastmod = new Map();
+const buildTime = new Date().toISOString();
+let lastmodChanged = false;
 const duplicatePaths = new Set();
 for (const g of galleries) {
   for (const p of g.projects) {
     const path = `/${g.slug}/project/${p.slug}/`;
-    projectLastmod.set(path, p.pushedAt || p.addedAt || g.scrapedAt);
+    const fp = pageFingerprint(p);
+    const stored = storedLastmod.get(path);
+    if (stored?.[0] === fp) projectLastmod.set(path, stored);
+    else {
+      projectLastmod.set(path, [fp, buildTime]);
+      lastmodChanged = true;
+    }
     const entry = multi.get((p.fullName || "").toLowerCase());
     if (entry && entry.primary !== g.slug) duplicatePaths.add(path);
   }
 }
+if (projectLastmod.size !== storedLastmod.size) lastmodChanged = true;
 const validDate = (v) => (v && !Number.isNaN(Date.parse(v)) ? new Date(v).toISOString() : undefined);
 
 // The catalog is a network of per-technology showcase galleries, all served from
@@ -117,6 +130,10 @@ function singleSitemap() {
     name: "single-sitemap",
     hooks: {
       "astro:build:done": ({ dir, logger }) => {
+        if (lastmodChanged) {
+          writeLastmod(projectLastmod);
+          logger.info("src/config/page-lastmod.json updated");
+        }
         const index = new URL("sitemap-index.xml", dir);
         if (!fs.existsSync(index)) return;
         const chunks = [...fs.readFileSync(index, "utf8").matchAll(/<loc>[^<]*\/(sitemap-\d+\.xml)<\/loc>/g)].map((m) => m[1]);
@@ -152,7 +169,7 @@ export default defineConfig({
       serialize(item) {
         const path = new URL(item.url).pathname;
         const gallery = path.split("/")[1];
-        const lastmod = projectLastmod.get(path) ?? (galleryLastmod.has(gallery) ? galleryLastmod.get(gallery) : undefined);
+        const lastmod = projectLastmod.get(path)?.[1] ?? (galleryLastmod.has(gallery) ? galleryLastmod.get(gallery) : undefined);
         const iso = validDate(lastmod);
         if (iso) item.lastmod = iso;
         return item;

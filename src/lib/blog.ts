@@ -155,6 +155,9 @@ function articleFromParsed(path: string, data: Record<string, unknown>, body: st
   const slug = String(data.slug ?? "").trim();
   const title = String(data.title ?? "").trim();
   if (!slug || !title) return null;
+  // Drafts from the nightly writer wait for approval (workers/posts/approve.py):
+  // readable in local dev, left out of the production build.
+  if (String(data.draft ?? "").trim() === "true" && !import.meta.env.DEV) return null;
 
   const tags = Array.isArray(data.tags) ? data.tags.map(String) : [];
   const date = String(data.date ?? data.publication_date ?? "").trim();
