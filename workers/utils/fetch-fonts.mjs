@@ -1,5 +1,5 @@
 // Self-hosts the site's shared Google fonts (Hanken Grotesk, Bricolage
-// Grotesque, JetBrains Mono). Downloads the woff2 files Google serves into
+// Grotesque, JetBrains Mono, Newsreader). Downloads the woff2 files Google serves into
 // public/assets/fonts/ (cached for a year by deploy_s3.py) and writes the
 // matching @font-face rules to src/lib/self-hosted-fonts.ts, which
 // SelfHostedFonts.astro inlines into the page head. Family names stay the
@@ -21,6 +21,7 @@ const FAMILIES = {
   hanken: { name: "Hanken Grotesk", query: "Hanken+Grotesk:wght@400;500;600;700;800" },
   bricolage: { name: "Bricolage Grotesque", query: "Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800" },
   mono: { name: "JetBrains Mono", query: "JetBrains+Mono:wght@400;500;700" },
+  newsreader: { name: "Newsreader", query: "Newsreader:opsz,wght@6..72,400;6..72,500" },
 };
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");

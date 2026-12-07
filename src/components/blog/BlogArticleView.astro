@@ -97,7 +97,7 @@ const coverVariant = (article.slug.charCodeAt(0) % 3) as 0 | 1 | 2;
     <div class="blog-grid-3" data-role="related-blog-grid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:22px;">
       {related.map((item, index) => (
         <article class="blog-index-card" style="background:#fff; border:1px solid #e9ebee; border-radius:16px; overflow:hidden;">
-          <a href={item.href} class="blog-related-link" aria-label={`Read: ${item.title}`}>
+          <a href={item.href} class="blog-related-link">
             <BlogCardCover
               accent={item.tech.accentCover}
               accentInk={item.tech.accentInk}

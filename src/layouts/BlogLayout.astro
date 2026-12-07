@@ -4,6 +4,7 @@ import ChatWidget from "../components/ChatWidget.astro";
 import PageShell from "../components/PageShell.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import Analytics from "../components/Analytics.astro";
+import SelfHostedFonts from "../components/SelfHostedFonts.astro";
 import { readableOnLight } from "../config/accessible-color";
 import "../styles/blog-card-cover.css";
 
@@ -31,8 +32,6 @@ const pageTitle = title.includes("MadeWithWhat") ? title : `${title} — MadeWit
 const site = Astro.site ?? new URL(Astro.url.origin);
 const canonicalHref = canonical ?? new URL(Astro.url.pathname, site).href;
 const ogImage = image ?? new URL("/og.png", site).href;
-const FONT_HREF =
-  "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=JetBrains+Mono:wght@400;500;700&display=swap";
 ---
 
 <!DOCTYPE html>
@@ -55,9 +54,8 @@ const FONT_HREF =
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href={FONT_HREF} rel="stylesheet" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <SelfHostedFonts families={["hanken", "bricolage", "newsreader", "mono"]} preload={["bricolage", "hanken"]} />
     <link rel="alternate" type="application/rss+xml" title="MadeWithWhat Articles" href="/articles/rss.xml" />
     <slot name="head" />
     <Analytics />
