@@ -1,6 +1,7 @@
 ---
 import type { Theme } from "../config/domains";
 import MadeWithWhatWordmark from "./MadeWithWhatWordmark.astro";
+import { readableOn } from "../config/accessible-color";
 import "../styles/footer-badge.css";
 
 interface Props { theme: Theme; }
@@ -16,7 +17,11 @@ const linkInk = theme.darkShell ? "#a3ada7" : "#5c665f"; // 9.1:1 on #000 / 6.0:
 // The wordmark's brand blue needs opposite adjustments per polarity: #2c68dd
 // (its default) is 4.9:1 on the light shells, but only 4.3:1 on the terminal /
 // Next footers, where a lighter #3775ec gets to 4.5:1.
-const wordmarkBrand = theme.darkShell ? "#3775ec" : "#2c68dd";
+// The brand blue is 4.4:1 on cream footers (Twill #f2efe7); darken it just
+// enough there.
+const wordmarkBrand = theme.darkShell
+  ? "#3775ec"
+  : /^#[0-9a-f]{6}$/i.test(theme.footerBg) ? readableOn("#2c68dd", theme.footerBg) : "#2c68dd";
 ---
 
 {theme.variant === "terminal" ? (

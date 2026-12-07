@@ -344,13 +344,13 @@ function opaqueBg(color: string): string {
   }
 
   .mw-header-link.is-active {
-    color: var(--accent);
+    color: var(--accent-active-text, var(--accent-text, var(--accent)));
     font-weight: 700;
     background: color-mix(in srgb, var(--accent) 14%, transparent);
   }
 
   .mw-header:not(.is-terminal):not(.is-editorial):not(.is-banner) .mw-header-link.is-active {
-    color: var(--accent-text, #12161a);
+    color: var(--accent-active-text, var(--accent-text, #12161a));
     font-weight: 700;
     background: color-mix(in srgb, var(--accent) 14%, transparent);
   }
@@ -363,7 +363,7 @@ function opaqueBg(color: string): string {
   }
 
   .mw-header:not(.is-terminal):not(.is-editorial):not(.is-banner) .mw-header-link.is-active:hover {
-    color: var(--accent-text, #12161a);
+    color: var(--accent-active-text, var(--accent-text, #12161a));
     text-decoration: none;
   }
 
@@ -575,7 +575,7 @@ function opaqueBg(color: string): string {
 
     .mw-header:not(.is-terminal):not(.is-editorial):not(.is-banner) .mw-header-link.is-active,
     .mw-header:not(.is-terminal):not(.is-editorial):not(.is-banner) .mw-header-global-nav :global(.global-site-nav-link.is-active) {
-      color: var(--accent-text, #12161a);
+      color: var(--accent-active-text, var(--accent-text, #12161a));
       background: color-mix(in srgb, var(--accent) 12%, var(--header-bg-solid));
     }
 

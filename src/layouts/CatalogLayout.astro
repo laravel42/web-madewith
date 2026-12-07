@@ -69,7 +69,7 @@ const wrapperStyle = themeWrapperStyle(theme);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href={theme.fontHref} rel="stylesheet" />
-    <SelfHostedFonts families={["bricolage"]} />
+    <SelfHostedFonts families={["bricolage", "hanken"]} />
     <Analytics />
 
     <style is:global>
@@ -192,7 +192,7 @@ const wrapperStyle = themeWrapperStyle(theme);
       .pager-btn:hover:not(:disabled):not(.is-active) { border-color: var(--accent); }
       .pager-btn.is-active { background: var(--accent-solid); color: var(--accentInk); border-color: var(--accent-solid); font-weight: 700; }
       .pager-btn:disabled { opacity: .35; cursor: default; }
-      .pager-gap { color: #5c665f; padding: 0 3px; }
+      .pager-gap { color: color-mix(in srgb, currentColor 70%, transparent); padding: 0 3px; } /* a fixed grey failed on the dark shells */
       .v-terminal .pager-btn { border-radius: 5px; border-color: #232a26; }
 
       /* ---- hero panels (bordered card heroes) ---- */

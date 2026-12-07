@@ -3,6 +3,7 @@
  * radius, gradients and terminal/editorial flags.
  */
 import type { Theme } from "./domains";
+import { bandScrimAlpha } from "./accessible-color";
 
 export type HeroArch = "band" | "browser" | "phone" | "terminal" | "banner";
 
@@ -130,8 +131,16 @@ export function applyEngineTokens(theme: Theme): Theme {
 
   const soft = `color-mix(in srgb, ${accent} 13%, #ffffff)`;
   const softBorder = `color-mix(in srgb, ${accent} 22%, #ffffff)`;
+  // Light text sits on the brand gradient; where a stop is too bright for it
+  // (cyan, yellow, light green), a black scrim darkens the band just enough.
+  // On a phone the text wraps across the whole band, so size the scrim for
+  // every stop and keep it even.
+  const stops = bandDark ? gradient!.match(/#[0-9a-f]{3,6}\b/gi) ?? [] : [];
+  const scrim = bandScrimAlpha(stops);
   const bandBg = bandDark
-    ? gradient!
+    ? scrim > 0
+      ? `linear-gradient(rgba(0,0,0,${scrim}), rgba(0,0,0,${scrim})), ${gradient}`
+      : gradient!
     : `radial-gradient(560px 300px at 92% 6%, ${soft}, rgba(255,255,255,0) 62%), linear-gradient(135deg, ${soft} 0%, #f7fbf9 100%)`;
 
   const terminalBg = `radial-gradient(1100px 520px at 78% -10%, color-mix(in srgb, ${accent} 28%, #000) 0%, rgba(0,0,0,0) 58%), #0c0f0e`;

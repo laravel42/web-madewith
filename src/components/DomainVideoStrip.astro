@@ -2,7 +2,7 @@
 import type { Theme } from "../config/domains";
 import { videoCardsForDomain } from "../lib/video-view";
 import VideoCard from "./VideoCard.astro";
-import { readableOnDark, readableOnLight } from "../config/accessible-color";
+import { readableOn, readableOnDark, readableOnLight, tint } from "../config/accessible-color";
 import "../styles/marquee-rows.css";
 
 interface Props { theme: Theme; }
@@ -10,7 +10,8 @@ const { theme } = Astro.props;
 const dark = theme.variant === "terminal";
 const editorial = theme.editorial;
 const accent = editorial ? "#6366f1" : theme.accent;
-const accentText = dark ? readableOnDark(accent) : readableOnLight(accent);
+// Light band is 7% accent over #e2e8f0, darker than readableOnLight assumes.
+const accentText = dark ? readableOnDark(accent) : readableOn(readableOnLight(accent), tint(accent, 7, "#e2e8f0"));
 const cardBorder = dark ? "#1f2622" : "#eef0ef";
 const textCol = dark ? "#e8efe9" : "#12161a";
 const font = theme.dispFont;

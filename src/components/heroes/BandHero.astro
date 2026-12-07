@@ -10,10 +10,12 @@ const subcopy = heroSubcopy(theme, total);
 const dark = theme.heroBandDark;
 const accent = theme.accent;
 const titleColor = dark ? "#f6f2ff" : undefined;
+// On the dark band these stay near-white: engine-theme sizes the scrim so a
+// #d9d9d9 text colour clears AA, and both of these render at least that light.
 const eyebrowColor = dark
-  ? `color-mix(in srgb, ${accent} 60%, #fff)`
+  ? "rgba(255,255,255,.86)"
   : `color-mix(in srgb, ${accent} 45%, #16202a)`;
-const subColor = dark ? "rgba(255,255,255,.78)" : "#4a6157";
+const subColor = dark ? "rgba(255,255,255,.9)" : "#4a6157";
 const bandBg = theme.heroBandBg ?? `color-mix(in srgb, ${accent} 7%, #fff)`;
 const bandBorder = dark ? "none" : `1px solid ${theme.heroSoftBorder ?? `color-mix(in srgb, ${accent} 22%, #e8ecea)`}`;
 const pad = dark ? "58px 50px" : "48px 46px";

@@ -138,3 +138,21 @@ export function solidSurface(accent: string, ink: string, target = AA): string {
 export function coverBase(accent: string, target = AA): string {
   return solidSurface(accent, "#ffffff", target);
 }
+
+/**
+ * Opacity of a black scrim laid over a brand gradient so the hero's
+ * semi-transparent white text (`textAlpha`, the dimmest one drawn) stays
+ * readable. `stops` are the colours actually behind the text. 0 when they are
+ * already dark enough, so most galleries keep their colours untouched.
+ */
+export function bandScrimAlpha(stops: string[], textAlpha = 0.86, target = AA): number {
+  for (let step = 0; step <= 80; step += 2) {
+    const ok = stops.every((stop) => {
+      const bg = quantize(mix(parse(stop), [0, 0, 0], 1 - step / 100));
+      const fg = quantize(mix([255, 255, 255], bg, textAlpha));
+      return contrast(fg, bg) >= target;
+    });
+    if (ok) return step / 100;
+  }
+  return 0.8;
+}
