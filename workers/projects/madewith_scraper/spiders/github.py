@@ -122,7 +122,9 @@ class GitHubSpider(scrapy.Spider):
                 db.reset_spawn_runs(conn)
                 self.logger.info("Cleared spawn:* github_search_runs")
 
-            domains = load_domains()
+            # Language galleries (scrape.crawl false) only hold projects the
+            # classifier moved there; a GitHub search per language would flood them.
+            domains = [d for d in load_domains() if (d.get("scrape") or {}).get("crawl", True)]
             if self.filter_slugs:
                 domains = [d for d in domains if d["slug"] in self.filter_slugs]
 

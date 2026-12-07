@@ -43,7 +43,9 @@ const LANG_FAMILY = {
 const SHARED_VENDOR_RIVALS = { symfony: "laravel" };
 
 const catalog = JSON.parse(readFileSync(join(ROOT, "src/config/domain-catalog.json"), "utf8"));
-const slugs = catalog.map((d) => d.slug.toLowerCase());
+// Language galleries (python, go, docker, …) are not technologies: their slugs
+// are everyday topics, and counting them would make most repos look "broad".
+const slugs = catalog.filter((d) => !d.scrape?.languages).map((d) => d.slug.toLowerCase());
 const families = Object.fromEntries(catalog.map((d) => [d.slug, d.scrape.languageFamilies ?? []]));
 
 function breadth(topics) {

@@ -283,6 +283,14 @@ INSTALL = {
 
 
 def classify(repo: Repo, slug: str, tech_name: str) -> Verdict:
+    if slug in LANGUAGE_GALLERIES:
+        if repo.parsed is None:
+            d, c, pr = deps_by_ecosystem(repo.files)
+            repo.parsed = (d, c, pr, set(DEV_ONLY))
+        lang = primary_language(repo)
+        if lang in LANGUAGE_GALLERIES[slug]:
+            return Verdict(slug, 100, "verified", [f"+100 written in {lang}"])
+        return Verdict(slug, 0, "rejected", [f"written in {lang or 'no detected language'}, not {tech_name}"])
     spec = SPEC.get(slug, {})
     ev: list[str] = []
     score = 0
@@ -469,6 +477,50 @@ def llm_judge(repo: Repo, slug: str, tech_name: str) -> tuple[bool, str] | None:
 MAX_ADDED = 3  # new galleries per repo, best first
 GALLERY_SIZE: dict[str, int] = {}  # projects per gallery, filled by load_galleries()
 MIN_STARS: dict[str, int] = {}     # each gallery's publish threshold (scrape.minStars)
+# Language galleries (domain-catalog.json entries with scrape.languages and
+# scrape.crawl false: JavaScript, Python, Go, Docker, …). They are not crawled and never compete with the technology
+# galleries: a repo lands in one only when it fits no technology gallery at all
+# (see plan_repo), judged by its GitHub primary language alone.
+LANGUAGE_GALLERIES: dict[str, set[str]] = {}   # slug → GitHub language names
+LANGUAGE_TO_GALLERY: dict[str, str] = {}       # GitHub language name → slug
+# How low a repo that fits no gallery may score in its current one and still be
+# kept there; below it, it moves to its language gallery (or leaves the site).
+KEEP_FLOOR = 15
+# Repos that fit no gallery and look harmful: exploit kits, RATs, malware
+# loaders, payload generators, game cheats. Matched on name, description, topics.
+HARMFUL = re.compile(
+    r"\b(malware|ransomware|keylogger|(info)?stealer|crypter|rootkit|backdoor|botnet|rat\b|remote access trojan|trojan"
+    r"|reverse[ -]?shell|payloads? (generator|builder)|shellcode|exploit(s|ation|er)?\b|rce\b|0day|zero[- ]day"
+    r"|privilege escalation|(av|edr|amsi|uac)[ -]?(evasion|bypass)|bypass(es|ing)? (antivirus|av|edr|amsi|uac)"
+    r"|fud\b|phishing|credential (harvest|steal)\w*|ddos|booter|stresser|carding|aimbot|wallhack|cheat (tool|engine|menu)"
+    r"|undetected cheat|game hack|spoofer|hwid|keygen)", re.I)
+NOT_HARMFUL = re.compile(r"fail2ban|anti[- ]?cheat|licen[cs]e manager|block ?list|ransomware notes", re.I)
+# Description → owners: the same text published by many unrelated accounts is
+# a spam campaign (e.g. 180 "ai--manus" clones from 126 throwaway accounts).
+CLONE_OWNERS: dict[str, set[str]] = defaultdict(set)
+CLONE_MIN_OWNERS = 5
+
+
+def primary_language(repo: Repo) -> str | None:
+    if repo.language:
+        return repo.language
+    code = {k: v for k, v in repo.langs.items() if k not in DOC_LANGS}
+    return max(code, key=code.get) if code else None
+
+
+def is_harmful(repo: Repo) -> str | None:
+    hay = f"{repo.full_name} {repo.description} {' '.join(repo.topics)}"
+    m = HARMFUL.search(hay)
+    return m.group(0) if m and not NOT_HARMFUL.search(hay) else None
+
+
+def _clone_key(repo: Repo) -> str:
+    return re.sub(r"\W+", " ", repo.description.lower()).strip()
+
+
+def is_clone_spam(repo: Repo) -> bool:
+    key = _clone_key(repo)
+    return len(key) >= 30 and len(CLONE_OWNERS.get(key, ())) >= CLONE_MIN_OWNERS
 
 
 def candidate_galleries(repo: Repo, names: dict[str, str]) -> set[str]:
@@ -479,6 +531,8 @@ def candidate_galleries(repo: Repo, names: dict[str, str]) -> set[str]:
     topics = {t.lower() for t in repo.topics}
     out = set()
     for slug in names:
+        if slug in LANGUAGE_GALLERIES:
+            continue
         spec = SPEC.get(slug, {})
         if topics & GALLERY_TOPICS.get(slug, {slug}):
             out.add(slug); continue
@@ -539,6 +593,28 @@ def plan_repo(repo: Repo, current: list[str], names: dict[str, str]) -> Plan:
     add = {v.slug: v for v in new} if remove and not is_content(repo) else {}
     fallback = None
     if not keep and not add and current:
+        best_score = max(verdicts[s].score for s in current)
+        if best_score < KEEP_FLOOR:
+            # Fits nowhere: a tool or app in some language, not built with any
+            # of our technologies. Move it to its language gallery, unless it
+            # is a list/guide (not made with anything), looks harmful or is a
+            # spam clone — those leave the site.
+            reason = (("content: " + c) if (c := is_content(repo)) else
+                      ("harmful: " + h) if (h := is_harmful(repo)) else
+                      "spam: same description as many unrelated repos" if is_clone_spam(repo) else None)
+            lang_slug = LANGUAGE_TO_GALLERY.get(primary_language(repo) or "")
+            for s in current:
+                verdicts[s].evidence.append(f"fits no gallery (best score {best_score})"
+                                            + (f"; removed — {reason}" if reason else ""))
+            if not reason and lang_slug and publishable_in(repo, lang_slug):
+                if lang_slug in current:
+                    keep = {lang_slug: verdicts[lang_slug]}
+                    remove.pop(lang_slug, None)
+                else:
+                    v = classify(repo, lang_slug, names.get(lang_slug, lang_slug))
+                    add = {lang_slug: v}
+            return Plan(keep, add, remove, None)
+
         # Ties (a JavaScript question list tagged angular + react scores the
         # same in both): prefer the technology the repo talks about most, then
         # the larger, more general gallery.
@@ -560,6 +636,14 @@ def load_galleries() -> tuple[dict[str, str], dict[str, list[str]]]:
     """slug → techName, and repo full_name (lower) → gallery slugs it is published in."""
     catalog = json.loads((REPO_ROOT / "src" / "config" / "domain-catalog.json").read_text())
     names = {d["slug"]: d.get("techName") or d["slug"] for d in catalog}
+    LANGUAGE_GALLERIES.clear(); LANGUAGE_TO_GALLERY.clear()
+    for d in catalog:
+        scrape = d.get("scrape") or {}
+        if scrape.get("languages") and scrape.get("crawl") is False:
+            langs = set(scrape["languages"])
+            LANGUAGE_GALLERIES[d["slug"]] = langs
+            for lang in langs:
+                LANGUAGE_TO_GALLERY[lang] = d["slug"]
     MIN_STARS.clear()
     MIN_STARS.update({d["slug"]: int((d.get("scrape") or {}).get("minStars") or 0) for d in catalog})
     member: dict[str, list[str]] = defaultdict(list)
@@ -688,6 +772,9 @@ def main() -> int:
         return 0
 
     repos = load_repos(conn, list(member))
+    CLONE_OWNERS.clear()
+    for r in repos.values():
+        CLONE_OWNERS[_clone_key(r)].add(r.owner.lower())
     plans: list[tuple[Repo, Plan]] = []
     skipped = 0
     for full, current in member.items():

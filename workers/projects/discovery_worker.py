@@ -12,7 +12,7 @@ A single continuously-running cycle:
     3. Analyze it: the project's own website first when it has one, falling
        back to the repository codebase (README + metadata).
     4. Write a ~500-word SEO-optimized project README in Markdown (Introduction,
-       Key Features, Ecosystem and Community, Use Cases, Conclusion) and store it on the repository. It renders in
+       Key Features, and Ecosystem and Community / Use Cases when the source supports them) and store it on the repository. It renders in
        the project page's README/About block; the templated long1/long2 stay
        as the fallback for projects that don't have one yet.
     5. Start over.
@@ -80,7 +80,7 @@ REQUEST_TIMEOUT = int(os.getenv("REQUEST_TIMEOUT", "45"))
 
 WEBSITE_MAX_CHARS = 8_000
 README_MAX_CHARS = 8_000
-TARGET_WORDS = 500
+TARGET_WORDS = 450
 # Length is scaled to the grounding source. Asking for 500 words about a repo
 # whose entire README is 200 words leaves the model nothing to do but invent —
 # the worst audit results came from exactly those repos.
@@ -88,9 +88,11 @@ TARGET_WORDS = 500
 # being sections, so the thin tier is calibrated to that rather than to an
 # arbitrary smaller number: at a 320-word target the model overshot on every
 # attempt and the repo ended up with no description at all.
+# With only two mandatory sections (Introduction, Key Features) the floor is
+# much lower than it was with five, so a thin README now gets a short page.
 LENGTH_TIERS = [
-    (1_200, 350),   # under 1.2k chars of source → 350 words
-    (3_500, 420),   # under 3.5k                 → 420 words
+    (1_200, 200),   # under 1.2k chars of source → 200 words, usually 2 sections
+    (3_500, 320),   # under 3.5k                 → 320 words
 ]
 WORD_TOLERANCE = 0.30  # retry the model when it runs this far over TARGET_WORDS
 # Short drafts are allowed further: gpt-oss lands at ~300-340 words on a
@@ -104,13 +106,21 @@ ABSTRACT_MIN_CHARS = 140
 
 # Rendered as Markdown in the project page's README/About block
 # (src/components/ProjectDetail.astro).
-SECTIONS = [
-    "Introduction",
-    "Key Features",
-    "Ecosystem and Community",
-    "Use Cases",
-    "Conclusion",
-]
+# Every page used to get the same five sections; across tens of thousands of
+# pages that sameness reads as mass-produced, and "Conclusion" only restated
+# the Introduction. Now two are required and two appear only when the source
+# gives them real material.
+REQUIRED_SECTIONS = ["Introduction", "Key Features"]
+OPTIONAL_SECTIONS = ["Ecosystem and Community", "Use Cases"]
+SECTIONS = REQUIRED_SECTIONS + OPTIONAL_SECTIONS
+# Dropped from new drafts and stripped from stored ones (clean_markdown, and
+# normalize.py at publish).
+RETIRED_SECTIONS = ["Conclusion", "Roadmap and Future Development"]
+# Stamped on every description; 2 = optional sections, no Conclusion, the
+# longer filler list. Older ones that use a banned phrase are queued for a
+# rewrite after the never-described backlog (pending_repos). A rewrite is
+# stamped 2 even if it keeps a phrase, so nothing is rewritten twice.
+RULES_VERSION = 2
 SLEEP_BETWEEN_CYCLES = int(os.getenv("DISCOVERY_SLEEP_SECONDS", "20"))
 SLEEP_AFTER_ERROR = int(os.getenv("DISCOVERY_ERROR_SLEEP_SECONDS", "60"))
 # Five sections, a scaled word budget, no invented facts, no leaked context: more
@@ -334,11 +344,31 @@ def pending_repos(conn, since_days: int, limit: int) -> list[tuple[str, str]]:
             SELECT full_name FROM repositories
             WHERE lower(full_name) = ANY(%s)
               AND (metadata::jsonb -> 'generated_description') IS NULL
+              AND COALESCE(metadata::jsonb -> 'describe_skip' ->> 'at', '') < %s
             """,
-            (list(candidates),),
+            (list(candidates), datetime.fromtimestamp(time.time() - SKIP_DAYS * 86400, UTC).isoformat()),
         )
         todo = [row["full_name"] for row in cur.fetchall()]
-    todo.sort(key=lambda name: candidates[name.lower()][1], reverse=True)
+        # Second in line: descriptions written under the old rules that use a
+        # phrase the new ones ban.
+        cur.execute(
+            """
+            SELECT full_name, metadata::jsonb -> 'generated_description' ->> 'markdown' AS md
+            FROM repositories
+            WHERE lower(full_name) = ANY(%s)
+              AND (metadata::jsonb -> 'generated_description') IS NOT NULL
+              AND COALESCE((metadata::jsonb -> 'generated_description' ->> 'rules')::int, 1) < %s
+            """,
+            (list(candidates), RULES_VERSION),
+        )
+        rewrite = [row["full_name"] for row in cur.fetchall()
+                   if FILLER_WORDS.search(strip_retired_sections(row["md"] or ""))]
+    by_stars = lambda name: candidates[name.lower()][1]  # noqa: E731
+    todo.sort(key=by_stars, reverse=True)
+    rewrite.sort(key=by_stars, reverse=True)
+    if rewrite:
+        log.info("queue: %d without a description, then %d old-rules rewrite(s)", len(todo), len(rewrite))
+    todo += rewrite
     return [(name, candidates[name.lower()][0]) for name in todo[:limit]]
 
 
@@ -493,10 +523,20 @@ GROUNDING SOURCE ({source_label})
 ###
 
 TASK
-Write a {target}-word SEO-optimized project README in Markdown, using
-EXACTLY these five H1 headings, in this order, and no others:
+Write a {target}-word SEO-optimized project README in Markdown with these
+H1 headings, in this order, and no others:
 
-{chr(10).join(f'# {s}' for s in SECTIONS)}
+# Introduction            (required)
+# Key Features            (required)
+# Ecosystem and Community (only if the source gives concrete material: named
+                           integrations, plugins, related tools, supported
+                           platforms, licence, documentation or community
+                           channels. Skip it otherwise.)
+# Use Cases               (only if the source describes what people use the
+                           project for or shows examples. Skip it otherwise.)
+
+A short source should give a short page with two or three sections. Do not add
+a conclusion, summary or closing section.
 
 RULES
 1. SEO is the primary goal. Work in the natural keyword phrases a developer
@@ -521,13 +561,19 @@ RULES
    and anything you add there is invented.
 5. Prose paragraphs under each heading. Short bullet lists are fine in
    "Key Features" and "Use Cases" where they genuinely help scanning.
-6. Total length: {target} words (+/- 15%) across all five sections. Do not pad:
-   if the source is thin, write shorter sections rather than inventing material.
+5b. Never write boilerplate that fits any repository, such as "contributors
+   can open issues or pull requests" or "the community welcomes
+   contributions". Every sentence should only be true of this project.
+6. Total length: about {target} words across the sections you use. Do not pad:
+   if the source is thin, write fewer, shorter sections rather than inventing
+   material. Do not end a section with a wrap-up sentence ("These features
+   make X a practical choice for ..."); stop after the last fact.
 7. Output ONLY the Markdown, starting with "# Introduction". No frontmatter,
    no preamble, no code fence around the whole thing.
 7b. Plain, specific wording. Do not use these words: robust, seamless,
    empower, leverage, harness, vibrant, thriving, cutting-edge, unlock,
-   elevate, game-changer, "whether you're". Say what the project does instead.
+   elevate, game-changer, ideal, polished, streamline, effortless, hassle-free,
+   "whether you're". Say what the project does instead.
 8. Never mention MadeWithWhat, "the gallery", "the directory", or the fact that
    the project is catalogued anywhere. That is our context, not the project's
    story. Write as if the reader arrived at the project itself.
@@ -537,7 +583,7 @@ RULES
    numbers are rendered separately and go stale the moment they are written.
 11. Do not explain or assess your own work. No word counts, no notes on how the
    rules were followed, no "Breakdown" or "Notes" section. The output ends with
-   the last sentence of "# Conclusion".
+   the last sentence of your last section.
 """
 
 
@@ -617,19 +663,26 @@ def clean_markdown(raw: str) -> str:
     # Cut at trailing meta-commentary, but only after the last real section so a
     # legitimate "## Notes" inside the body survives.
     last_heading = max((i for i, l in enumerate(lines)
-                        if re.match(rf"^#+\s*{re.escape(SECTIONS[-1])}\s*$", l.strip())), default=-1)
+                        if any(re.match(rf"^#+\s*{re.escape(s)}\s*$", l.strip()) for s in SECTIONS)), default=-1)
     for i in range(max(last_heading, 0), len(lines)):
         if META_TAIL.match(lines[i]):
             lines = lines[:i]
             break
 
-    text = "\n".join(lines).strip()
+    text = strip_retired_sections("\n".join(lines)).strip()
     text = re.sub(r"\n+(?:---|\*\*\*)\s*$", "", text)  # dangling rule left by the cut
     # Stray HTML tags (an unmatched </div> once broke the detail page's grid).
     # The site strips these at render time too; keeping the stored copy clean
     # means the database never holds markup that only renders by luck.
     text = re.sub(r"</?[a-zA-Z][^>\n]{0,80}>", "", text)
     return text.strip()
+
+
+def strip_retired_sections(markdown: str) -> str:
+    """Remove a Conclusion (or old Roadmap) section up to the next heading."""
+    for name in RETIRED_SECTIONS:
+        markdown = re.sub(rf"(?ms)^#+\s*{re.escape(name)}\s*$.*?(?=^#+\s|\Z)", "", markdown)
+    return markdown.strip()
 
 
 def body_word_count(markdown: str) -> int:
@@ -644,9 +697,13 @@ def body_word_count(markdown: str) -> int:
 def validate_markdown(markdown: str, low: int, high: int) -> str | None:
     """The single definition of an acceptable README. Returns the problem, or
     None when the text is usable — also used to judge an already-stored copy."""
-    missing = [s for s in SECTIONS if not re.search(rf"^#+\s*{re.escape(s)}\s*$", markdown, re.MULTILINE)]
+    missing = [s for s in REQUIRED_SECTIONS if not re.search(rf"^#+\s*{re.escape(s)}\s*$", markdown, re.MULTILINE)]
     if missing:
         return f"missing headings: {missing}"
+    extra = [h for h in re.findall(r"^#\s+(.+?)\s*$", markdown, re.MULTILINE)
+             if h not in SECTIONS and h not in RETIRED_SECTIONS]
+    if extra:
+        return f"unexpected headings: {extra}"
     if META_TAIL.search(markdown):
         return "output contains commentary about the brief"
     noise = SCRIPT_NOISE.findall(markdown)
@@ -676,7 +733,9 @@ def drop_unusable_description(conn, full_name: str, low: int, high: int) -> bool
         meta = row["metadata"] if isinstance(row, dict) else row[0]
         meta = json.loads(meta) if isinstance(meta, str) else (meta or {})
         stored = (meta.get("generated_description") or {}).get("markdown")
-        if not stored or not validate_markdown(stored, low, high):
+        # Length bounds change with the brief; an older description that is
+        # merely longer or shorter than today's target is still a good page.
+        if not stored or not validate_markdown(stored, 0, 10**6):
             return False
         cur.execute(
             """UPDATE repositories
@@ -695,8 +754,14 @@ def drop_unusable_description(conn, full_name: str, low: int, high: int) -> bool
 # ("harness", "unlock" and "elevate" are left out: test harness, privilege
 # elevation and the like are real terms in this space.)
 FILLER_WORDS = re.compile(
-    r"\b(robust|seamless(?:ly)?|empower\w*|leverag\w*|vibrant|thriving|cutting-edge|game-chang\w*)\b"
-    r"|\bwhether you(?:'|’)re\b", re.IGNORECASE)
+    r"\b(robust|seamless(?:ly)?|empower\w*|leverag\w*|vibrant|thriving|cutting-edge|game-chang\w*"
+    r"|ideal(?:ly)?|polished|streamlin\w*|effortless(?:ly)?|hassle-free)\b"
+    r"|\bwhether you(?:'|’)re\b"
+    # Boilerplate true of any repository (mostly padding in "Ecosystem").
+    r"|\b(?:submit|open|file)\w* (?:an? )?(?:issues?|pull requests?)\b"
+    r"|\bcontributions? (?:are|is) (?:welcome\w*|encouraged)\b"
+    # A one-line wrap-up at the end of a section is the old Conclusion in disguise.
+    r"|\bthese (?:features|capabilities|qualities) make\b", re.IGNORECASE)
 FILLER_RETRIES = int(os.getenv("DISCOVERY_FILLER_RETRIES", "2"))
 
 
@@ -738,12 +803,14 @@ def generate_readme(repo: dict[str, Any], domain: dict[str, Any], client: OpenAI
                     f"\n\nIMPORTANT — your previous attempt was rejected: it ran to {words} words of prose, "
                     f"which is {verb}. Rewrite it with between {low} and {high} words of prose "
                     f"(headings and list markers do not count), targeting {target}. "
-                    "Keep all five headings; cut detail from the longest sections rather than dropping a section."
+                    "Keep Introduction and Key Features; cut detail from the longest sections, and drop "
+                    "Ecosystem and Community or Use Cases if the source gives them little material."
                 )
-            elif "missing headings" in detail:
+            elif "missing headings" in detail or "unexpected headings" in detail:
                 correction = (
                     f"\n\nIMPORTANT — your previous attempt was rejected: {detail}. "
-                    "Emit every heading exactly as given, each on its own line as a level-1 heading."
+                    "Use only the headings given, spelled exactly, each on its own line as a level-1 "
+                    "heading; Introduction and Key Features are required; no conclusion section."
                 )
             elif "directory or a star count" in detail:
                 correction = (
@@ -756,8 +823,9 @@ def generate_readme(repo: dict[str, Any], domain: dict[str, Any], client: OpenAI
                 correction = (
                     f"\n\nIMPORTANT — your previous attempt was rejected: it {detail}. Rewrite it without "
                     "those words or any synonym of them (also avoid: robust, seamless, empower, leverage, "
-                    "vibrant, thriving, cutting-edge, game-changer, \"whether you're\"). Replace each with "
-                    "the concrete fact it was standing in for. Keep the same five headings and length."
+                    "vibrant, thriving, cutting-edge, game-changer, ideal, polished, streamline, effortless, "
+                    "\"whether you're\", and generic lines like \"open issues or pull requests\"). Replace each "
+                    "with the concrete fact it was standing in for, or cut the sentence. Keep the same headings and length."
                 )
             elif "unexpected scripts" in detail:
                 correction = (
@@ -882,6 +950,7 @@ def store_description(conn, full_name: str, markdown: str, *, source_label: str,
             "model": LLM_MODEL,
             "words": body_word_count(markdown),
             "generated_at": now,
+            "rules": RULES_VERSION,
         }
     }
     if abstract:
@@ -896,10 +965,44 @@ def store_description(conn, full_name: str, markdown: str, *, source_label: str,
         cur.execute(
             """
             UPDATE repositories
-               SET metadata = (COALESCE(metadata::jsonb, '{}'::jsonb) || %s::jsonb)::json,
+               SET metadata = ((COALESCE(metadata::jsonb, '{}'::jsonb) - 'describe_skip') || %s::jsonb)::json,
                    updated_at = NOW()
              WHERE lower(full_name) = lower(%s)
             """,
+            (json.dumps(payload), full_name),
+        )
+    conn.commit()
+
+
+# How long a repo the writer could not describe (gone from GitHub, or the model
+# gave up) stays out of the --pending queue. Without it the writers retried the
+# same few hundred repos on every pass, around the clock.
+SKIP_DAYS = 7
+
+
+def mark_skip(conn, full_name: str, reason: str) -> None:
+    """Keep `full_name` out of pending_repos() for SKIP_DAYS."""
+    payload = {"describe_skip": {"reason": reason, "at": datetime.now(UTC).isoformat()}}
+    with conn.cursor() as cur:
+        cur.execute(
+            """UPDATE repositories
+                  SET metadata = (COALESCE(metadata::jsonb, '{}'::jsonb) || %s::jsonb)::json
+                WHERE lower(full_name) = lower(%s)""",
+            (json.dumps(payload), full_name),
+        )
+    conn.commit()
+
+
+def mark_github_gone(conn, full_name: str) -> None:
+    """GitHub answers 404 for the repo (deleted, or made private): publish.py
+    leaves rows with this flag out of every gallery (db.load_repos_for_slug),
+    and redirect-moved.mjs points the old page at its gallery."""
+    payload = {"github_gone": {"at": datetime.now(UTC).isoformat()}}
+    with conn.cursor() as cur:
+        cur.execute(
+            """UPDATE repositories
+                  SET metadata = (COALESCE(metadata::jsonb, '{}'::jsonb) || %s::jsonb)::json
+                WHERE lower(full_name) = lower(%s)""",
             (json.dumps(payload), full_name),
         )
     conn.commit()
@@ -938,7 +1041,8 @@ def run_one_cycle(*, github_token: str, client: OpenAI, conn,
     domain = (
         next(d for d in domains if d["slug"] == forced_domain_slug)
         if forced_domain_slug
-        else random.choice(domains)
+        # discovery searches GitHub: never for a gallery that is not crawled
+        else random.choice([d for d in domains if (d.get("scrape") or {}).get("crawl", True)])
     )
 
     if target_repo:
@@ -948,7 +1052,10 @@ def run_one_cycle(*, github_token: str, client: OpenAI, conn,
         response = gh_get(f"/repos/{target_repo}", github_token, allow_404=True)
         candidate = response.json() if response is not None else None
         if not candidate or not candidate.get("full_name"):
-            log.error("repo %s not found on GitHub", target_repo)
+            log.error("repo %s not found on GitHub — removed from the galleries at the next publish", target_repo)
+            if not dry_run:
+                mark_skip(conn, target_repo, "not_found")
+                mark_github_gone(conn, target_repo)
             return False
     else:
         log.info("[1/6] discover: searching domain=%s", domain["slug"])
@@ -958,6 +1065,13 @@ def run_one_cycle(*, github_token: str, client: OpenAI, conn,
             return False
 
     full_name = candidate["full_name"]
+    # GitHub answers a renamed or transferred repo under its new name, but the
+    # gallery (and pending_repos) know it by the old one. Store under the name
+    # the catalog row has, or the page never shows it and the repo is queued
+    # again on every pass.
+    store_key = target_repo or full_name
+    if target_repo and full_name.lower() != target_repo.lower():
+        log.info("[1/6] discover: %s is now %s on GitHub; storing under %s", target_repo, full_name, target_repo)
     if not target_repo:
         log.info("[1/6] discover: candidate=%s (%s stars)", full_name, candidate.get("stargazers_count"))
 
@@ -985,15 +1099,17 @@ def run_one_cycle(*, github_token: str, client: OpenAI, conn,
     except RuntimeError as exc:
         log.error("[4/6] describe: giving up on %s — %s", full_name, exc)
         target = target_words_for(context_text)
+        if not dry_run and target_repo:
+            mark_skip(conn, store_key, "gave_up")
         if not dry_run and drop_unusable_description(
-                conn, full_name, int(target * (1 - WORD_TOLERANCE_LOW)), int(target * (1 + WORD_TOLERANCE))):
+                conn, store_key, int(target * (1 - WORD_TOLERANCE_LOW)), int(target * (1 + WORD_TOLERANCE))):
             log.info("[4/6] describe: removed the unusable stored README; the page "
                       "falls back to the templated description")
             if publish:
                 publish_domain(domain["slug"])
         return True
     log.info("[4/6] describe: %d body words across %d sections",
-              body_word_count(markdown), len(SECTIONS))
+              body_word_count(markdown), len(re.findall(r"^#\s", markdown, re.MULTILINE)))
 
     # A failed abstract must not discard a good README: the README is the
     # expensive half of the cycle, and big-AGI lost a clean 600-word rewrite
@@ -1010,8 +1126,8 @@ def run_one_cycle(*, github_token: str, client: OpenAI, conn,
         log.info("[dry-run] not storing:\n\nABSTRACT: %s\n\n%s", abstract or "(failed)", markdown)
         return True
 
-    store_description(conn, full_name, markdown, source_label=source_label, abstract=abstract)
-    log.info("stored description for %s", full_name)
+    store_description(conn, store_key, markdown, source_label=source_label, abstract=abstract)
+    log.info("stored description for %s", store_key)
 
     if publish:
         publish_domain(domain["slug"])

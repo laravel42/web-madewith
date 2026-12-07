@@ -804,6 +804,8 @@ def load_repos_for_slug(conn, slug: str) -> list[dict]:
               -- classify_tech.py --write marks repos that only carried the tag
               -- (content lists, multi-framework tools, …) as rejected
               AND rt.status IS DISTINCT FROM 'rejected'
+              -- deleted (or DMCA-blocked) on GitHub: off the site, row kept
+              AND (r.metadata::jsonb -> 'github_gone') IS NULL
             ORDER BY r.stars DESC NULLS LAST
             """,
             (tech_slug,),
@@ -813,8 +815,9 @@ def load_repos_for_slug(conn, slug: str) -> list[dict]:
             cur.execute(
                 f"""
                 SELECT {_PUBLISH_COLUMNS} FROM repositories r
-                WHERE r.metadata->>'catalog_slug' = %s
-                   OR (r.metadata::jsonb->'catalog_slugs') ? %s
+                WHERE (r.metadata->>'catalog_slug' = %s
+                   OR (r.metadata::jsonb->'catalog_slugs') ? %s)
+                  AND (r.metadata::jsonb -> 'github_gone') IS NULL
                 ORDER BY r.stars DESC NULLS LAST
                 """,
                 (slug, slug),

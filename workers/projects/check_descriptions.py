@@ -1,7 +1,7 @@
 """Quality check for the LLM-written "About this project" descriptions.
 
 Reads every repositories.metadata.generated_description from Postgres and runs
-mechanical checks on it: the five expected headings, length, talk about the
+mechanical checks on it: the expected headings (two required, two optional), length, talk about the
 future (the old Roadmap section invented plans), text about its own source,
 links/code/HTML in the body, other languages, odd characters, the abstract,
 filler words and sentences repeated across descriptions.
@@ -23,8 +23,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from madewith_scraper import db  # noqa: E402
 
-HEADINGS = ["Introduction", "Key Features", "Ecosystem and Community", "Use Cases", "Conclusion"]
-MIN_WORDS, MAX_WORDS = 250, 700
+HEADINGS = ["Introduction", "Key Features", "Ecosystem and Community", "Use Cases"]
+REQUIRED = HEADINGS[:2]
+RETIRED = {"Conclusion", "Roadmap and Future Development"}
+MIN_WORDS, MAX_WORDS = 120, 700
 ABSTRACT_MAX = 300
 # Typographic characters a careful English writer uses; anything else non-ASCII is flagged.
 ALLOWED = set("—–’‘“”…•·×→←↔€£¥©®™°±é")
@@ -57,8 +59,10 @@ def body_words(md: str) -> int:
 def check(name: str, md: str, abstract: str) -> list[tuple[str, bool, str]]:
     """Problems as (label, blocking, excerpt)."""
     out: list[tuple[str, bool, str]] = []
+    # Retired sections are stripped at publish, so judge the text as it renders.
+    md = re.sub(r"(?ms)^#+\s*(?:Conclusion|Roadmap and Future Development)\s*$.*?(?=^#+\s|\Z)", "", md)
     heads = [h.strip() for h in re.findall(r"(?m)^#+\s*(.+?)\s*$", md)]
-    if heads != HEADINGS:
+    if heads[:2] != REQUIRED or heads != [h for h in HEADINGS if h in heads]:
         out.append(("wrong headings", True, " | ".join(heads)))
     w = body_words(md)
     if not MIN_WORDS <= w <= MAX_WORDS:
