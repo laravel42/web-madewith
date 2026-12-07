@@ -1,8 +1,8 @@
 {
   "slug": "suitecrm",
-  "scrapedAt": "2026-12-04T08:39:00.611296+00:00",
+  "scrapedAt": "2026-12-07T18:22:23.582550+00:00",
   "source": "scrapy-github",
-  "totalRepos": 20,
+  "totalRepos": 17,
   "projects": [
     {
       "slug": "asterlink",
@@ -12,12 +12,12 @@
       "stars": 45,
       "author": "serfreeman1337",
       "avatar": "https://avatars.githubusercontent.com/u/2133936?u=bc42a5ef9a3a3a19f396f16cfbc91bbfcba6e160&v=4",
-      "desc": "Asterisk integration with Bitrix24 and SuiteCRM",
+      "desc": "AsterLink is a Go-based connector that integrates Asterisk PBX with Bitrix24 and SuiteCRM, listening to AMI events to log calls from distinct contexts and formatting CallerIDs using regular expressions.",
       "demo": null,
       "repoUrl": "https://github.com/serfreeman1337/asterlink",
       "long1": "Asterisk integration with Bitrix24 and SuiteCRM. Maintained by serfreeman1337 on GitHub, where it has earned 45 stars from the community.",
       "long2": "It's actively developed around asterisk, bitrix24, crm-integration, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nAsterLink is a Go-based Asterisk CRM connector that bridges call events from an Asterisk PBX to external customer relationship management systems. It listens for AMI events on Asterisk 13+ and forwards call data to Bitrix24 or SuiteCRM, enabling real-time logging of inbound, outbound, and click-to-dial interactions.\n\nAsterLink is designed for VoIP administrators who run FreePBX v14 or similar setups and need automated synchronization with a CRM. By configuring distinct dialplan contexts, the connector can differentiate between incoming trunk calls, outgoing calls, internal extensions, and originating clicks, ensuring accurate call classification in the target system.\n\n# Key Features\n- **AMI Event Monitoring** – Continuously listens for Asterisk Manager Interface events to capture call lifecycle data.\n- **Context-Based Call Routing** – Supports four configurable contexts (`incoming_context`, `outgoing_context`, `ext_context`, `dial_context`) so calls are correctly identified and routed.\n- **CallerID Formatting** – Uses regular expressions to transform CallerID from PBX to CRM or vice versa, allowing providers that send nonstandard formats to be normalized before logging.\n- **Bitrix24 Integration** – Dedicated configuration file (`README_bitrix24.md`) provides step-by-step setup for sending call records to Bitrix24’s API.\n- **SuiteCRM Integration** – Separate instructions (`README_suitecrm.md`) enable automatic creation or updating of contact and activity records in SuiteCRM.\n- **YAML Configuration** – Simple, human-readable configuration file (`conf.yml`) with clear indentation requirements; includes example `conf.example.yml`.\n- **Systemd Service Template** – Ready-to-use service unit for Linux environments that logs output to `/opt/asterlink/app.log` and error logs to `/opt/asterlink/err_app.log`.\n- **Cross-Platform Binary Distribution** – Precompiled binaries are available for x86_64; alternatively, the project can be built from source with Go.\n\n# Ecosystem and Community\nAsterLink integrates directly with two popular CRMs: Bitrix24 and SuiteCRM. The repository contains dedicated README files for each integration that outline authentication, endpoint configuration, and data mapping details. The project is written in Go, making it lightweight and easy to compile on most Linux distributions. Documentation includes installation steps, systemd service setup, and caller-ID formatting guidelines. No external plugins or dependencies are required beyond the standard Go toolchain and Asterisk’s AMI interface.",
       "stack": [
         "Go",
         "Asterisk",
@@ -86,12 +86,12 @@
       "stars": 30,
       "author": "likhobory",
       "avatar": "https://avatars.githubusercontent.com/u/5983672?u=3e816f5439fd97b7a37ffa3c028cd4a7888a0c94&v=4",
-      "desc": "Russian language files and application guide for SuiteCRM 7. Актуальный перевод SuiteCRM на русский язык. Руководство пользователя и администратора SuiteCRM 7 на русском языке.",
+      "desc": "The repository provides up-to-date Russian language files and a user/admin guide for SuiteCRM 7, enabling seamless localization and documentation in Russian for administrators and end users.",
       "demo": null,
       "repoUrl": "https://github.com/likhobory/SuiteCRM7RU",
       "long1": "Russian language files and application guide for SuiteCRM 7. Актуальный перевод SuiteCRM на русский язык. Руководство пользователя и администратора SuiteCRM 7 на русском языке. Maintained by likhobory on GitHub, where it has earned 30 stars from the community.",
       "long2": "It's actively developed around suitecrm, sugarcrm, crm, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nSuiteCRM7RU is a Russian language pack and user guide for SuiteCRM 7.x. It supplies fully translated interface strings, updated to match the latest 7.15 release, and includes an up-to-date administrator and user manual written in AsciiDoc. The project targets Russian-speaking administrators and end users who need a complete localization of the SuiteCRM 7 platform.\n\n# Key Features\n- **Comprehensive translation** – All core UI text is translated into Russian, covering modules such as Accounts, Contacts, Opportunities, and custom extensions.\n- **Version-specific updates** – The language files are aligned with each major 7.x release (e.g., 7.15, 7.14, 7.13), ensuring compatibility after system upgrades.\n- **Installation via Module Loader** – Users can install or update the pack through the SuiteCRM Admin → Module Loader interface, following a simple wizard that handles extraction and deployment of the ZIP archive.\n- **Quick repair recommendation** – After installation, the guide advises running Admin → Repair → Quick Repair and Rebuild to refresh language caches.\n- **Locale configuration** – Instructions for setting Russian as the default system language in Admin → Locale Settings are included.\n- **Full user and admin documentation** – The repository links to an AsciiDoc manual that covers installation steps, configuration options, and best practices. The guide is hosted on Netlify for easy access.\n\n# Ecosystem and Community\nSuiteCRM7RU integrates directly with the SuiteCRM 7.x ecosystem through the Module Loader mechanism. It relies on standard PHP and SuiteCRM’s module architecture, requiring no additional dependencies beyond a compatible PHP runtime (8.1 or 8.2). The project is distributed under an open-source license that permits free use, modification, and redistribution; the exact license text can be found in the repository metadata.\n\nDocumentation is available in multiple formats:\n- A downloadable ZIP of the language pack (`rapira-suite_pack_russian.zip`) for direct installation.\n- An AsciiDoc source file (`README.ru.adoc`) that compiles to a user-friendly manual hosted at `russian-rapira-suitecrm-docs.netlify.app`.\n- Links to the official SuiteCRM Russian documentation and community forum discussions provide additional context and support.\n\nThe repository also references a separate core Russian translation project for SuiteCRM 8.x, indicating an active effort to maintain localized content across versions. Community engagement occurs through the SuiteCRM forum thread dedicated to Russian localization, where users discuss updates and share installation tips.",
       "stack": [
         "PHP",
         "Suitecrm",
@@ -165,12 +165,12 @@
       "stars": 21,
       "author": "irontec",
       "avatar": "https://avatars.githubusercontent.com/u/983190?v=4",
-      "desc": "SuiteCRM Click to Call (Asterisk)",
+      "desc": "SuiteCRM Click to Call (Asterisk) is a PHP module that integrates SuiteCRM with an Asterisk PBX, enabling users to initiate outbound calls directly from phone fields in records and lists by clicking a phone icon.",
       "demo": null,
       "repoUrl": "https://github.com/irontec/suite-crm-click-to-call",
       "long1": "SuiteCRM Click to Call (Asterisk). Maintained by irontec on GitHub, where it has earned 21 stars from the community.",
       "long2": "It's actively developed around suitecrm, php, asterisk, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\n\nSuiteCRM Click to Call (Asterisk) is a PHP module that adds click-to-call functionality to Asterisk for users of the SuiteCRM platform. By installing this module through SuiteCRM’s Module Loader, administrators can configure a connection to an Asterisk server and enable phone fields in any module to trigger outbound calls directly from the CRM interface. The module supports standard Asterisk Manager Interface settings such as IP address, port (default 5038), manager user, password, and channel contexts for inbound and outbound calls.\n\n# Key Features\n\n- **Easy installation**: Upload a ZIP file via SuiteCRM’s Module Loader; the repository includes a pre-built `suite-crm-click-to-call.zip` release that can be used directly.\n- **Custom Asterisk configuration**: Administrators set IP, port, manager credentials, and channel contexts (e.g., `local`, `from-users`) through a dedicated settings page in SuiteCRM.\n- **Caller ID and variables**: Configure caller ID and custom context variables (`var_extension`, `var_num_llamar`) to pass dynamic data into Asterisk dial plans.\n- **User extension management**: Each user can enter their own Asterisk extension in the CRM, allowing calls to be routed from that specific extension.\n- **Automatic phone field integration**: Any field of type “phone” in SuiteCRM records or lists displays a telephone icon. Clicking this icon sends a call request to the configured Asterisk server using the user’s extension and the target number.\n\nThese features enable sales, support, and service teams to initiate calls directly from their CRM workflow without leaving the application.",
       "stack": [
         "Suitecrm",
         "Php",
@@ -221,12 +221,12 @@
       "stars": 19,
       "author": "lionixevolve",
       "avatar": "https://avatars.githubusercontent.com/u/19339108?v=4",
-      "desc": "GraphQL SuiteCRM - Integrate with SuiteCRM using GraphQL",
+      "desc": "GraphQLSuiteCRM provides a GraphQL endpoint for SuiteCRM and SugarCRM, enabling developers to query and manipulate data via GraphQL instead of the legacy REST API while supporting custom modules, authentication, and preserving existing business logic hooks.",
       "demo": null,
       "repoUrl": "https://github.com/lionixevolve/GraphQLSuiteCRM",
       "long1": "GraphQL SuiteCRM - Integrate with SuiteCRM using GraphQL. Maintained by lionixevolve on GitHub, where it has earned 19 stars from the community.",
       "long2": "It's actively developed around graphql, suitecrm, sugarcrm, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nGraphQLSuiteCRM is a PHP library that exposes SuiteCRM data through a GraphQL endpoint instead of the traditional REST API. By installing the package with Composer, a `graphql` route is added to your SuiteCRM instance, allowing authenticated users to query modules such as Accounts, Cases, and custom modules using GraphQL syntax. The library builds its schema from SuiteCRM beans, so existing logic hooks, workflows, and custom fields are automatically available in queries.\n\n# Key Features\n- **GraphQL endpoint for SuiteCRM** – A single `rest.php/graphql` route serves all module data via GraphQL, eliminating the need to construct REST URLs manually.  \n- **Automatic schema generation** – The library introspects SuiteCRM beans (e.g., Accounts, Cases) and creates corresponding GraphQL types, including nested relationships like `assigned_user_details` or related contacts.  \n- **Custom module support** – Developers can extend the schema by placing PHP files in a `graphql` folder (`CustomSuiteCRMSchema.php`, `CustomRest.php`). This allows new queries for modules not shipped with the core library and custom REST endpoints for tasks such as report generation.  \n- **Built-in GraphiQL UI** – After installation, visit `/vendor/lionixevolve/graphqlsuitecrm/graphql/GraphiQL/` to interactively test queries in a browser.  \n- **OAuth token authentication** – The next version of the library uses OAuth tokens instead of cookies for authentication, improving security and compatibility with SuiteCRM 8’s native API.  \n- **Composer integration** – Install via `composer require lionixevolve/graphqlsuitecrm`; all dependencies are pulled automatically.  \n- **PHP-intl requirement** – The package requires the PHP intl extension; on Ubuntu it can be installed with `sudo apt-get install php-intl`.  \n\n# Ecosystem and Community\nGraphQLSuiteCRM is distributed through Packagist, making it easy to add as a dependency in any Composer-based project. The library uses the Youshido/GraphQL PHP implementation under the hood, which provides a familiar GraphQL API for developers accustomed to that ecosystem. Documentation is included in the repository and can be accessed via the bundled GraphiQL interface. The project is released under an open-source license (see the `LICENSE` file in the repo), allowing free use and modification in commercial or personal projects.",
       "stack": [
         "JavaScript",
         "GraphQL",
@@ -290,58 +290,6 @@
       "addedAt": "2026-07-15T22:28:33.017042+00:00"
     },
     {
-      "slug": "sugarcrm-python",
-      "name": "sugarcrm-python",
-      "fullName": "GearPlug/sugarcrm-python",
-      "category": "Dashboards",
-      "stars": 19,
-      "author": "GearPlug",
-      "avatar": "https://avatars.githubusercontent.com/u/30245325?v=4",
-      "desc": "Sugar CRM API wrapper written in python.",
-      "demo": null,
-      "repoUrl": "https://github.com/GearPlug/sugarcrm-python",
-      "long1": "Sugar CRM API wrapper written in python. Maintained by GearPlug on GitHub, where it has earned 19 stars from the community.",
-      "long2": "It's actively developed around python, crm, sugarcrm, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Python",
-        "Crm",
-        "Sugarcrm",
-        "Api"
-      ],
-      "updated": "4 years ago",
-      "pushedAt": "2023-03-27T15:15:55-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/GearPlug/sugarcrm-python/releases/tag/v0.1",
-          "name": "v0.1"
-        }
-      ],
-      "topics": [
-        "python",
-        "crm",
-        "sugarcrm",
-        "api",
-        "wrapper",
-        "sugar",
-        "suitecrm",
-        "legacy",
-        "deprecated"
-      ],
-      "forks": 7,
-      "issues": 1,
-      "watchers": 7,
-      "addedAt": "2026-07-15T22:28:33.017042+00:00"
-    },
-    {
       "slug": "cve-2021-45897",
       "name": "CVE-2021-45897",
       "fullName": "manuelz120/CVE-2021-45897",
@@ -349,12 +297,12 @@
       "stars": 18,
       "author": "manuelz120",
       "avatar": "https://avatars.githubusercontent.com/u/1948316?u=7c7f44f7f7fe65d82ed739906629f7c3249135ea&v=4",
-      "desc": "PoC for CVE-2021-45897",
+      "desc": "This Python PoC demonstrates how an authenticated user can exploit CVE-2021-45897 in SuiteCRM ≤8.0.1 to upload malicious PHP via the EmailTemplates module, plant a web shell, and execute arbitrary commands on the server.",
       "demo": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-45897",
       "repoUrl": "https://github.com/manuelz120/CVE-2021-45897",
       "long1": "PoC for CVE-2021-45897. Maintained by manuelz120 on GitHub, where it has earned 18 stars from the community.",
       "long2": "It's actively developed around python3, security, owasp-top-ten, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nCVE-2021-45897 is a Python proof-of-concept tool that demonstrates a remote code execution vulnerability in SuiteCRM versions up to 8.0.1. The PoC automates the exploitation of CVE-2021-45897, allowing an authenticated attacker to upload a PHP webshell through the EmailTemplates module and retrieve it from the public directory. It is intended for security researchers and penetration testers who need a quick way to validate the presence of this flaw in their target installations.\n\n# Key Features\n- **Automated login** – The script accepts SuiteCRM credentials (`--username` and `--password`) and performs a session-based authentication without manual intervention.\n- **Payload deployment** – By specifying a shell command with `--payload`, the tool writes that command into a PHP file stored as an attachment in the Notes module, then triggers the internal image repair routine to copy it to the web-accessible `public` folder.\n- **Cross-version support** – An option (`--is_core`) lets the user indicate whether the target is SuiteCRM Core (≥ 8.0.0), adjusting request paths accordingly.\n- **Result verification** – After planting the shell, the tool automatically requests the newly created public URL and executes the payload to confirm successful remote code execution.\n- **Python 3 compatibility** – The entire PoC runs on recent Python 3 releases and requires only the dependencies listed in `requirements.txt`.\n\n# Use Cases\n- **Vulnerability assessment** – Security teams can run the script against internal or client SuiteCRM instances to verify whether CVE-2021-45897 is present before patching.\n- **Red-team exercises** – Red-team operators may use the PoC to demonstrate lateral movement capabilities that hinge on authenticated access to the EmailTemplates module.\n- **Educational demonstrations** – In training environments, instructors can show how an attacker manipulates attachment handling and image repair logic to achieve RCE without needing a custom exploit.",
       "stack": [
         "Python",
         "Python3",
@@ -392,52 +340,6 @@
       "addedAt": "2026-07-15T22:28:33.017042+00:00"
     },
     {
-      "slug": "cve-2022-23940",
-      "name": "CVE-2022-23940",
-      "fullName": "manuelz120/CVE-2022-23940",
-      "category": "Other",
-      "stars": 17,
-      "author": "manuelz120",
-      "avatar": "https://avatars.githubusercontent.com/u/1948316?u=7c7f44f7f7fe65d82ed739906629f7c3249135ea&v=4",
-      "desc": "PoC for CVE-2022-23940",
-      "demo": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-23940",
-      "repoUrl": "https://github.com/manuelz120/CVE-2022-23940",
-      "long1": "PoC for CVE-2022-23940. Maintained by manuelz120 on GitHub, where it has earned 17 stars from the community.",
-      "long2": "It's actively developed around security, python3, rce, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Python",
-        "Security",
-        "Python3",
-        "Rce",
-        "Suitecrm"
-      ],
-      "updated": "2 years ago",
-      "pushedAt": "2025-05-07T00:04:22-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "security",
-        "python3",
-        "rce",
-        "suitecrm",
-        "cve",
-        "owasp-top-ten",
-        "remote-code-execution",
-        "insecure-deserialization"
-      ],
-      "forks": 7,
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:33.017042+00:00"
-    },
-    {
       "slug": "php-crm-connectors",
       "name": "php-crm-connectors",
       "fullName": "ictinnovations/php-crm-connectors",
@@ -445,12 +347,12 @@
       "stars": 16,
       "author": "ictinnovations",
       "avatar": "https://avatars.githubusercontent.com/u/1324426?v=4",
-      "desc": "One contract, 21 CRM connectors for PHP. Zoho, Pipedrive, Salesforce, Dynamics 365, SugarCRM, SuiteCRM and more. Framework-agnostic, no dependencies.",
+      "desc": "ictinnovations/php-crm-connectors provides a unified PHP interface to 21 popular CRMs—including Zoho, Pipedrive, Salesforce, Dynamics 365, SugarCRM and SuiteCRM—without framework dependencies.",
       "demo": "https://ictinnovations.com/projects/",
       "repoUrl": "https://github.com/ictinnovations/php-crm-connectors",
       "long1": "One contract, 21 CRM connectors for PHP. Zoho, Pipedrive, Salesforce, Dynamics 365, SugarCRM, SuiteCRM and more. Framework-agnostic, no dependencies. Maintained by ictinnovations on GitHub, where it has earned 16 stars from the community.",
       "long2": "It's actively developed around api-client, call-center, connector, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\n\nphp-crm-connectors is an open-source PHP library that provides a unified API client for integrating with popular customer relationship management (CRM) platforms. The package abstracts the authentication and request handling required by each CRM, allowing developers to interact with Salesforce, HubSpot, Pipedrive, SugarCRM, vtiger, Zoho, Dynamics 365, and others through a single, consistent interface. Designed for web applications, microservices, or command-line scripts, php-crm-connectors simplifies CRUD operations, data synchronization, and event handling across multiple CRM systems without the need to write separate adapters for each provider.\n\n# Key Features\n\n- **Multi-CRM support** – Built-in clients for Salesforce, HubSpot, Pipedrive, SugarCRM, vtiger, Zoho, Dynamics 365, and more.  \n- **Unified request interface** – A single `Client` class exposes methods such as `get`, `post`, `put`, and `delete`, hiding vendor-specific HTTP details.  \n- **OAuth 2.0 & API key handling** – Automatic token refresh for OAuth-based services and straightforward API key configuration for simpler endpoints.  \n- **Extensible architecture** – Each CRM implementation extends a common abstract class, making it easy to add new connectors or customize existing ones.  \n- **PHP 8 compatibility** – Uses modern PHP features (type hints, attributes) while maintaining backward compatibility with PHP 7.4+.  \n- **Composer-ready** – Install via Composer (`composer require ictinnovations/php-crm-connectors`) and autoloaded through PSR-4.  \n- **Lightweight dependencies** – Relies only on GuzzleHTTP for HTTP requests, keeping the package size small and dependency conflicts minimal.  \n\nThe library is released under the MIT license, encouraging use in both commercial and non-commercial projects without licensing restrictions.\n\n# Ecosystem and Community\n\nphp-crm-connectors is maintained by ICT Innovations, a company that develops open-source communication and automation solutions such as ICTPbx, ICTContact, and ICTCRM. The repository includes comprehensive documentation on GitHub, covering installation steps, configuration examples for each supported CRM, and guidance on extending the client with custom connectors. Community engagement occurs through GitHub issues where users can report bugs or request new features; the project welcomes pull requests that follow the existing coding style and include tests.",
       "stack": [
         "PHP",
         "Api Client",
@@ -498,12 +400,12 @@
       "stars": 15,
       "author": "jhoukem",
       "avatar": "https://avatars.githubusercontent.com/u/9862039?u=f3676919dce4980deda27e487028af9f96b9495f&v=4",
-      "desc": "A project worth exploring.",
+      "desc": "MobileApp_SuiteCRM is a cross-platform React Native app that connects to a SuiteCRM server, allowing users to view, add, edit and delete Leads (Prospects) from their mobile device.",
       "demo": null,
       "repoUrl": "https://github.com/jhoukem/MobileApp_SuiteCRM",
       "long1": "A project worth exploring. Maintained by jhoukem on GitHub, where it has earned 15 stars from the community.",
       "long2": "It's actively developed around suitecrm, sugarcrm, react-native, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nMobileApp_SuiteCRM is a cross-platform mobile application built with React Native that lets users connect to a SuiteCRM server and manage Leads (Prospects in French). Designed for sales teams on the go, it provides a native-looking interface for viewing, adding, editing, and deleting Lead records directly from an Android or iOS device. The app communicates with the SuiteCRM REST API, allowing real-time updates without needing a desktop client.\n\n# Key Features\n- **Cross-platform support** – Runs on both Android (via `react-native run-android`) and iOS devices using the same JavaScript codebase.\n- **Lead CRUD operations** – Create, read, update, and delete Lead records through an intuitive form interface.\n- **Real-time synchronization** – Changes made in the app are immediately reflected on the SuiteCRM server and vice versa.\n- **React Native UI** – Uses React Native components for a responsive layout that adapts to different screen sizes.\n- **Jest testing** – Includes unit tests written with Jest to ensure component reliability during development.\n- **Simple installation workflow** – Requires only Node.js, npm, and the React Native CLI; cloning the repo and running `npm update` prepares the project for deployment.\n\nThe application demonstrates how a mobile front-end can interact directly with SuiteCRM’s data layer, offering field agents quick access to Lead information without relying on web browsers or desktop software.",
       "stack": [
         "JavaScript",
         "Suitecrm",
@@ -553,12 +455,12 @@
       "stars": 14,
       "author": "isleshocky77",
       "avatar": "https://avatars.githubusercontent.com/u/361586?v=4",
-      "desc": "A SuiteCrm module which allows you to interact with Mautic.",
+      "desc": "suitecrm-mautic is a PHP module for SuiteCRM that enables integration with Mautic via its API, allowing users to manage contacts and marketing automation directly from SuiteCRM.",
       "demo": null,
       "repoUrl": "https://github.com/isleshocky77/suitecrm-mautic",
       "long1": "A SuiteCrm module which allows you to interact with Mautic. Maintained by isleshocky77 on GitHub, where it has earned 14 stars from the community.",
       "long2": "It's actively developed around suitecrm, mautic, mautic-api, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\n\nsuitecrm-mautic is a PHP module that enables developers to connect SuiteCRM with the Mautic marketing automation platform. By exposing Mautic’s API through a simple interface, it allows CRM users to trigger campaigns, track engagement, and synchronize contact data directly from within SuiteCRM. The module targets teams looking to combine customer relationship management with automated email marketing without writing custom integration code.\n\n# Key Features\n\n- **Composer-based installation** – Add the package with `composer require isleshcky77/suitecrm-mautic` and use the suitecrm-modules-installer plugin to install automatically.  \n- **Post-installation workflow** – After installing, run “Repair & Rebuild” in SuiteCRM to register the new module and refresh metadata.  \n- **Mautic API integration** – The module wraps common Mautic endpoints, allowing CRUD operations on contacts, leads, and campaigns from within SuiteCRM.  \n- **GPLv3 licensing** – The source code is released under the GNU General Public License v3, ensuring that it remains free software and can be modified or redistributed under the same terms.  \n- **PHP-only dependency set** – No external runtime requirements beyond PHP; the module relies solely on Composer to pull in any needed libraries.\n\nThese features provide a lightweight bridge between SuiteCRM’s data model and Mautic’s automation engine, giving developers a straightforward path to enhance marketing workflows with minimal configuration.",
       "stack": [
         "PHP",
         "Suitecrm",
@@ -587,54 +489,6 @@
       "addedAt": "2026-07-15T22:28:33.017042+00:00"
     },
     {
-      "slug": "suitepy",
-      "name": "SuitePY",
-      "fullName": "sanchezfauste/SuitePY",
-      "category": "APIs",
-      "stars": 9,
-      "author": "sanchezfauste",
-      "avatar": "https://avatars.githubusercontent.com/u/10921800?u=e2f7246551ec931feaba5768f1008d21aee87266&v=4",
-      "desc": "Suite PY is a simple Python client for SuiteCRM API.",
-      "demo": null,
-      "repoUrl": "https://github.com/sanchezfauste/SuitePY",
-      "long1": "Suite PY is a simple Python client for SuiteCRM API. Maintained by sanchezfauste on GitHub, where it has earned 9 stars from the community.",
-      "long2": "It's actively developed around suitecrm, suitecrm-api, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Python",
-        "Suitecrm",
-        "Suitecrm Api"
-      ],
-      "updated": "5 weeks ago",
-      "pushedAt": "2026-11-02T00:03:57-06:00",
-      "license": "GPL-3.0",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/sanchezfauste/SuitePY/releases/tag/v0.2",
-          "name": "v0.2"
-        },
-        {
-          "url": "https://github.com/sanchezfauste/SuitePY/releases/tag/v0.1",
-          "name": "v0.1"
-        }
-      ],
-      "topics": [
-        "suitecrm",
-        "suitecrm-api"
-      ],
-      "forks": 5,
-      "issues": 2,
-      "watchers": 4,
-      "addedAt": "2026-07-15T22:28:33.017042+00:00"
-    },
-    {
       "slug": "suitecrm-camunda",
       "name": "suitecrm-camunda",
       "fullName": "hardsoft321/suitecrm-camunda",
@@ -642,12 +496,12 @@
       "stars": 8,
       "author": "hardsoft321",
       "avatar": "https://avatars.githubusercontent.com/u/40290584?v=4",
-      "desc": "Integration with Camunda BPMN (experimental)",
+      "desc": "hardsoft321/suitecrm-camunda provides an experimental PHP integration that connects SuiteCRM modules to Camunda BPMN engines, enabling business process diagrams to be launched from SuiteCRM and displaying approval panels and history within the CRM interface.",
       "demo": null,
       "repoUrl": "https://github.com/hardsoft321/suitecrm-camunda",
       "long1": "Integration with Camunda BPMN (experimental). Maintained by hardsoft321 on GitHub, where it has earned 8 stars from the community.",
       "long2": "It's actively developed around suitecrm, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nsuitecrm-camunda is a PHP integration package that connects the Camunda BPMN workflow engine with SuiteCRM modules. The project provides a set of classes, configuration snippets, and example code to embed business process diagrams directly into SuiteCRM record views. It targets developers who need to trigger Camunda processes from within SuiteCRM and display process status or history on module detail pages.\n\nThe integration is experimental but demonstrates how to add non-database fields that render Camunda approval panels and historic logs. By installing the package through the SuiteCRM modules loader and running `composer install`, developers can quickly enable BPMN workflows for any custom or standard module, such as AOS_Quotes, without modifying core CRM code.\n\n# Key Features\n- **Camunda configuration** – Add a simple array to `config.php` that points to the Camunda REST endpoint (`engine_url`) and base URL.  \n  ```php\n  'camunda' => [\n      'engine_url' => 'http://localhost:8080/engine-rest',\n      'url'        => 'http://localhost:8080',\n  ]\n  ```\n- **Non-DB field types** – Define `CamundaProcess` fields in a module’s `$dictionary`. These fields are rendered by the integration and do not require database columns.  \n  ```php\n  $dictionary['AOS_Quotes']['fields']['camunda_process'] = [\n      'name'     => 'camunda_process',\n      'type'     => 'CamundaProcess',\n      'source'   => 'non-db',\n      'inline_edit' => false,\n      'vname'    => 'LBL_BUSINESS_PROCESS',\n      'processes'=> [ … ],\n  ];\n  ```\n- **Multiple process support** – The `processes` array can list several BPMN processes, each identified by its `` value.  \n- **Custom handler classes** – Extend the default `CamundaProcess` class to implement custom logic for a specific workflow. Specify the class and file path in the `processes` array.  \n- **Approval panel integration** – Add a new tab (`LBL_PANEL_BUSINESS_PROCESS`) to a module’s detail view, then insert the Camunda fields into that panel so users see an approval button and status indicators.  \n- **History block** – Include a second field (`camunda_history`) configured to show historic process instances while hiding active ones.  \n\n# Use Cases\nDevelopers can use suitecrm-camunda to:\n\n- Attach a quote approval workflow to the AOS_Quotes module, allowing sales reps to submit quotes for manager review directly from the CRM.\n- Display real-time status of a Camunda process on any record detail page, giving users immediate feedback without leaving SuiteCRM.\n- Log historic approvals and decisions in a dedicated panel, enabling audit trails within the CRM interface.\n- Extend the default handler with custom PHP logic to manipulate data before or after a BPMN task completes.\n\nThe repository includes an `example` folder that demonstrates how to configure these features for AOS_Quotes. The accompanying README provides step-by-step instructions for installing the example package and wiring it into SuiteCRM, making it straightforward for teams to prototype business process integration.",
       "stack": [
         "PHP",
         "Suitecrm"
@@ -687,12 +541,12 @@
       "stars": 7,
       "author": "loulloudesn",
       "avatar": "https://avatars.githubusercontent.com/u/2631822?u=d65e5df079f946b5c1c9aeddfea7f01fb29fac64&v=4",
-      "desc": "A simple Python script that automates backing up a SuiteCRM installation to a remote Google Drive",
+      "desc": "The suitecrm_backup script automates backing up a SuiteCRM installation by packaging its files and database and uploading them to Google Drive via Rclone, optionally scheduled with crontab and reporting failures through Gmail SMTP.",
       "demo": null,
       "repoUrl": "https://github.com/loulloudesn/suitecrm_backup",
       "long1": "A simple Python script that automates backing up a SuiteCRM installation to a remote Google Drive. Maintained by loulloudesn on GitHub, where it has earned 7 stars from the community.",
       "long2": "It's actively developed around suitecrm, sugar, mysql, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nsuitecrm_backup is a lightweight Python script that automates backing up a SuiteCRM installation to Google Drive. It relies on the Rclone tool for file transfer and can be scheduled with crontab. The script sends failure notifications via Gmail SMTP, making it suitable for administrators who need reliable, automated backups of their CRM data.\n\n# Key Features\n- **Python implementation**: simple, readable code that runs on any system with Python installed.\n- **Rclone integration**: uses Rclone to upload backup archives directly to a remote Google Drive account.\n- **Crontab compatibility**: can be added to `/etc/crontab` or user crontabs for regular execution (e.g., `0 1 * * * /root/backup_scripts/backup_suitecrm.py > /var/log/backup.log`).\n- **Email alerts**: on failure, the script sends an email through Gmail SMTP to a configured address.\n- **Minimal dependencies**: only Python and Rclone are required; no additional libraries or services.\n\n# Use Cases\n- **Scheduled nightly backups**: configure crontab to run the script every night, ensuring recent data is stored off-site.\n- **Automated error reporting**: receive an email if the backup fails, allowing quick response without manual log checks.\n- **Google Drive as storage**: use Google Drive’s free tier for incremental or full backups of SuiteCRM files and database dumps.",
       "stack": [
         "Python",
         "Suitecrm",
@@ -731,12 +585,12 @@
       "stars": 6,
       "author": "hardsoft321",
       "avatar": "https://avatars.githubusercontent.com/u/40290584?v=4",
-      "desc": "SugarCRM Package Manager",
+      "desc": "spm is a command-line tool for SugarCRM and SuiteCRM that manages package sources, allowing listing, installing, uninstalling, uploading, zipping with syntax checks, running repairs, executing whitelisted SQL queries, searching files, detecting conflicts, and creating packages interactively.",
       "demo": null,
       "repoUrl": "https://github.com/hardsoft321/spm",
       "long1": "SugarCRM Package Manager. Maintained by hardsoft321 on GitHub, where it has earned 6 stars from the community.",
       "long2": "It's actively developed around sugarcrm, suitecrm, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nspm is a command-line tool designed to manage SugarCRM packages. It lets developers install, uninstall, and inspect packages directly from the terminal while keeping the core system untouched. The utility works on Linux with PHP 5.3 or newer and requires the zip extension. By creating a symlink to `dist/spm.phar`, users can run commands such as `spm list` or `spm install` inside any SugarCRM installation directory.\n\n# Key Features\n- **Package listing** – View all installed packages or search by package ID.\n- **Upload and removal** – Upload new packages, delete uploaded ones, and install them on the target system.\n- **Uninstall without data loss** – Remove packages while preserving user settings and view definitions unless explicitly overridden.\n- **Source packaging** – Zip source directories into a package with an optional PHP syntax check.\n- **Repair utilities** – Trigger Quick Repair and Rebuild operations from the command line.\n- **Database queries** – Execute SQL statements against the SugarCRM database, optionally validating them against a whitelist.\n- **File search** – Locate files across installed packages.\n- **Conflict detection** – Identify overlapping files between packages to prevent clashes.\n- **Interactive package creation** – Build simple packages through an interactive dialogue.\n- **Sandbox support** – Use a file listing required packages to compare with the current environment and install missing ones automatically.\n- **Checksum comparison** – Verify MD5 checksums of package contents for integrity checks.",
       "stack": [
         "PHP",
         "Sugarcrm",
@@ -785,12 +639,12 @@
       "stars": 5,
       "author": "ONLYOFFICE",
       "avatar": "https://avatars.githubusercontent.com/u/1426033?v=4",
-      "desc": "The app which enables the users to edit office documents from SuiteCRM using ONLYOFFICE Document Server, allows multiple users to collaborate in real time and to save back those changes to SuiteCRM",
+      "desc": "ONLYOFFICE/onlyoffice-suitecrm is a PHP add-on that embeds ONLYOFFICE Docs into SuiteCRM, allowing users to view, edit, and collaborate on DOCX, XLSX, PPTX files directly within CRM records while securely syncing changes back.",
       "demo": null,
       "repoUrl": "https://github.com/ONLYOFFICE/onlyoffice-suitecrm",
       "long1": "The app which enables the users to edit office documents from SuiteCRM using ONLYOFFICE Document Server, allows multiple users to collaborate in real time and to save back those changes to SuiteCRM. Maintained by ONLYOFFICE on GitHub, where it has earned 5 stars from the community.",
       "long2": "It's actively developed around integration, onlyoffice, suitecrm, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\n\nONLYOFFICE SuiteCRM is an add-on that embeds the ONLYOFFICE Docs editor into a SuiteCRM environment. It lets users open, edit, and collaborate on office files directly from CRM records or the Documents module without leaving the application. The integration supports real-time co-editing, secure JWT authentication, and automatic saving of changes back to SuiteCRM.\n\n# Key Features\n\n- **Document types** – Edit DOCX, XLSX, PPTX; view PDF, ODT, ODS, ODP, DOC, XLS, PPT, PPS, EPUB, RTF, HTML, HTM, TXT, CSV.  \n- **Real-time collaboration** – Two co-editing modes (Fast and Strict), track changes, built-in commenting, and chat.  \n- **Secure communication** – JSON Web Token (JWT) protects document traffic; a shared secret key is configured in both ONLYOFFICE Docs and the SuiteCRM add-on.  \n- **Easy deployment** – Install via Module Loader or Composer, then run Quick Repair and Rebuild.  \n- **Configuration wizard** – Set the ONLYOFFICE Docs URL and JWT secret through the Admin → ONLYOFFICE Settings panel.\n\n# Ecosystem and Community\n\nThe add-on relies on an accessible instance of ONLYOFFICE Docs, which can be self-hosted or provided by the ONLYOFFICE Docs Cloud service. Supported deployment methods include Docker (recommended), DEB/RPM packages, or the Enterprise Edition. Documentation is available through the official ONLYOFFICE help center and API reference for JWT security. Community support channels are the ONLYOFFICE GitHub repository and the ONLYOFFICE community forum.\n\n# Use Cases\n\n- **CRM document management** – Users attach Word, Excel, or PowerPoint files to leads, accounts, or opportunities and edit them inline.  \n- **Collaborative editing** – Teams can co-author proposals or contracts in real time while tracking changes and comments.  \n- **Version control** – Edited documents are automatically saved back to SuiteCRM, preserving a history of revisions within the CRM record.",
       "stack": [
         "PHP",
         "Integration",
@@ -836,12 +690,12 @@
       "stars": 5,
       "author": "hardsoft321",
       "avatar": "https://avatars.githubusercontent.com/u/40290584?v=4",
-      "desc": "Business process module",
+      "desc": "SuiteCRM Workflow Package adds modules WFModules, WFWorkflows, WFStatuses, and WFEvents to enable business process automation by defining workflow rules, statuses, events, and utility files within SuiteCRM’s administration interface.",
       "demo": null,
       "repoUrl": "https://github.com/hardsoft321/suitecrm-Workflow-WF",
       "long1": "Business process module. Maintained by hardsoft321 on GitHub, where it has earned 5 stars from the community.",
       "long2": "It's actively developed around suitecrm, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction  \nSuiteCRM Workflow Package is a PHP module that adds business-process automation to any SuiteCRM module. It introduces four new modules—WFModules, WFWorkflows, WFStatuses, and WFEvents—that appear in the Administration panel. The package lets administrators define workflow support for existing modules, create workflows tied to bean types, and manage status transitions through custom fields and logic hooks.\n\n# Key Features  \n- **Workflow Module Configuration** – In *Administration → Workflow Modules* you can register any module, specify its name and type field, and generate the required utility files and logic hooks. Changing a module’s name or removing it requires deleting these generated items first.\n- **Workflow Definition** – Under *Administration → Workflows* administrators create one or more workflows for each registered module. Each workflow links to a bean type value, sets a status field that will change on events, and allows creation of utility fields and status settings. After editing, run *Repair → Quick Repair and Rebuild* to sync the database.\n- **Status Management** – The *Administration → Workflow Statuses* screen lets you create statuses for a module, assign roles, and define functions such as “Users in Role within Group.” These statuses control who can trigger workflow events.\n- **Event Creation** – In *Administration → Workflow Events*, administrators add events that reference the defined statuses. Initial events leave *Status 1* empty; subsequent events specify required status transitions. Functions like `SendNotificationCopy` depend on the SugarBeanMailer package, and `SFFormFieldsRequired` relies on SecurityForms.\n- **Studio Layout Integration** – Using Studio, developers can add a panel with control fields—Change Status, Change Assigned User, and Assigned Users—to the module’s Detail View. The Change Status field is required for workflow operations; the Confirm List field is not yet usable. Adjust layout types (Tab vs Panel) as needed before saving.\n- **Utility Field Requirements** – New database fields `wf_id` and `confirm_list` must be added to the target module, and the existing status field should be replaced with the Change Status control field in Edit View layouts.\n\nThese features provide a structured approach to automate business processes within SuiteCRM modules.",
       "stack": [
         "PHP",
         "Suitecrm"

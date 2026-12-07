@@ -1,8 +1,8 @@
 {
   "slug": "twenty-crm",
-  "scrapedAt": "2026-12-04T08:39:00.625943+00:00",
+  "scrapedAt": "2026-12-07T18:22:23.596932+00:00",
   "source": "scrapy-github",
-  "totalRepos": 5,
+  "totalRepos": 4,
   "projects": [
     {
       "slug": "twenty-crm-mcp-server",
@@ -12,12 +12,12 @@
       "stars": 102,
       "author": "mhenry3164",
       "avatar": "https://avatars.githubusercontent.com/u/174649020?v=4",
-      "desc": "A Model Context Protocol (MCP) server for Twenty CRM integration. Enables natural language interactions with your CRM data through Claude and other AI assistants. Supports CRUD operations, dynamic schema discovery, and advanced search across people, companies, tasks, and notes.",
+      "desc": "The Twenty CRM MCP Server connects a Twenty CRM instance to Model Context Protocol clients such as Claude, enabling natural-language CRUD, schema discovery and advanced search across people, companies, tasks and notes.",
       "demo": null,
       "repoUrl": "https://github.com/mhenry3164/twenty-crm-mcp-server",
       "long1": "A Model Context Protocol (MCP) server for Twenty CRM integration. Enables natural language interactions with your CRM data through Claude and other AI assistants. Supports CRUD operations, dynamic schema discovery, and advanced search across people, companies, tasks, and notes. Maintained by mhenry3164 on GitHub, where it has earned 102 stars from the community.",
       "long2": "It's actively developed around ai-assistant, claude, crm, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nTwenty-CRM MCP Server is a Model Context Protocol (MCP) server that connects an MCP-compatible AI assistant, such as Claude Desktop or Claude Code, to a Twenty CRM instance. It translates natural-language commands into CRUD operations on people, companies, opportunities, notes and tasks, allowing developers to build conversational interfaces for customer data management.\n\n# Key Features\n- **Full CRUD support** for core Twenty CRM objects: create, read, update, list, delete people, companies, opportunities, notes and tasks.  \n- **Composite-field mapping** automatically converts flat input fields (`firstName`, `email`, `amount`) into the nested shapes required by the Twenty CRM API (`name`, `emails`, `amount`).  \n- **Advanced search and filtering**: uses Twenty’s real filter grammar with `ilike` matching, supports complex expressions (`or(...)`, `and(...)`, `not(...)`), and provides cursor-based pagination (`startingAfter`, `endingBefore`) plus raw `filter`, `orderBy` and `depth`.  \n- **Batch creation** of up to 60 people or companies in a single request.  \n- **Resilient client** with 30 s timeouts, automatic retry on 429/5xx errors (honoring `Retry-After`) and structured error messages.  \n- **Schema discovery**: tools expose workspace objects, fields and enum options, including custom objects.  \n- **Docker support** for quick deployment in containerized environments.\n\n# Ecosystem and Community\nThe server is distributed via npm (`npx github:mhenry3164/twenty-crm-mcp-server`) and Docker images, enabling easy integration with existing Node.js projects or container stacks. It works out of the box with Claude Desktop (via a `claude_desktop_config.json` entry) and Claude Code (using the `claude mcp add` command). The project is licensed under MIT, has an active CI pipeline on GitHub Actions, and includes comprehensive documentation in its README for setup, environment variables, and usage examples.\n\n# Use Cases\n- **Conversational CRM queries**: “List the first 10 people in my CRM” or “Search people, companies and opportunities for ‘blockchain’”.  \n- **Record creation from natural language**: “Create a new person named John Doe with email john@example.com at Acme (company id …)” or “Create a $12,000 opportunity called ‘Acme renewal’ in PROPOSAL stage”.  \n- **Linked record management**: “Add a note about today's call and attach it to the Acme company record” or “Create a follow-up task due Friday assigned to Sam, linked to the deal”.  \n- **Bulk imports**: batch create people or companies with up to 60 records per request.  \n- **Custom filtering and ordering**: use raw Twenty filter grammar to retrieve specific subsets of data, such as `createdAt[gte]:2026-01-01` or `emails.primaryEmail[ilike]:%@acme.com`.",
       "stack": [
         "JavaScript",
         "Ai Assistant",
@@ -59,56 +59,6 @@
       "addedAt": "2026-08-05T04:38:16.298201+00:00"
     },
     {
-      "slug": "open-agency-os",
-      "name": "open-agency-os",
-      "fullName": "SahibYar/open-agency-os",
-      "category": "Apps",
-      "stars": 24,
-      "author": "SahibYar",
-      "avatar": "https://avatars.githubusercontent.com/u/16621871?u=0874949342a8e483a4ecbe775a7862539af4eb55&v=4",
-      "desc": "Open-source GoHighLevel alternative — self-hosted CRM, inbox, booking, SMS automation, and email marketing on your own server.",
-      "demo": "https://sahibyar.github.io/open-agency-os/",
-      "repoUrl": "https://github.com/SahibYar/open-agency-os",
-      "long1": "Open-source GoHighLevel alternative — self-hosted CRM, inbox, booking, SMS automation, and email marketing on your own server. Maintained by SahibYar on GitHub, where it has earned 24 stars from the community.",
-      "long2": "It's actively developed around agency, chatwoot, crm, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "HTML",
-        "Agency",
-        "Chatwoot",
-        "Crm",
-        "Gohighlevel"
-      ],
-      "updated": "1 week ago",
-      "pushedAt": "2026-11-25T11:20:40-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "HTML",
-          "pct": 82,
-          "size": 0
-        },
-        {
-          "name": "Shell",
-          "pct": 18,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "agency",
-        "chatwoot",
-        "crm",
-        "gohighlevel",
-        "gohighlevel-alternative",
-        "mautic",
-        "n8n",
-        "self-hosted",
-        "twenty"
-      ],
-      "addedAt": "2026-12-03T21:30:52.622496+00:00"
-    },
-    {
       "slug": "n8n-nodes-twenty-dynamic",
       "name": "n8n-nodes-twenty-dynamic",
       "fullName": "Logrui/n8n-nodes-twenty-dynamic",
@@ -116,19 +66,19 @@
       "stars": 18,
       "author": "Logrui",
       "avatar": "https://avatars.githubusercontent.com/u/33882103?u=1d1f669872dba00ccdae49deaac631c832b6b3e4&v=4",
-      "desc": "n8n node for Twenty CRM with custom database and field support",
+      "desc": "Logrui/n8n-nodes-twenty-dynamic is an n8n community node that dynamically discovers and supports custom objects and fields in a Twenty CRM instance, enabling zero-config integration, bulk operations, and access to system databases through GraphQL and REST APIs.",
       "demo": null,
       "repoUrl": "https://github.com/Logrui/n8n-nodes-twenty-dynamic",
       "long1": "n8n node for Twenty CRM with custom database and field support. Maintained by Logrui on GitHub, where it has earned 18 stars from the community.",
       "long2": "It's actively developed around n8n, twenty, twentycrm, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nn8n-nodes-twenty-dynamic is a TypeScript-based community node for the n8n workflow automation platform. It connects to a Twenty CRM instance and automatically discovers every object and field in that instance at runtime, so users can create, read, update, delete or bulk-process records without writing custom code. The node works with any self-hosted Twenty CRM installation from version 1.4.0 onward and is compatible with n8n v1.0.0+.\n\n# Key Features\n- **Zero-config dynamic schema** – the node queries the Twenty metadata API to load all standard, system, and custom objects and fields every time it runs, eliminating the need for manual updates when a CRM schema changes.\n- **Native field support** – complex field types such as FullName, Links, Currency, Address, Emails, Phones, SELECT and MULTI_SELECT are presented in n8n’s UI with appropriate input controls, allowing users to enter data directly instead of raw JSON.\n- **Bulk operations** – Create Many, Update Many, Delete Many, and Get Many execute requests in parallel, delivering 10-100× faster performance than sequential calls.\n- **System database access** – the node exposes system tables like attachments and synced email metadata that are normally hidden from the Twenty UI, enabling advanced automation scenarios.\n- **Hybrid API usage** – GraphQL introspection supplies field definitions while REST endpoints perform data mutations, ensuring full coverage of both standard and custom fields.\n- **Intelligent caching** – schema information is cached in the editor for quick rendering but refreshed on each execution to stay current with runtime changes.\n\n# Ecosystem and Community\nThe package is published on npm as `n8n-nodes-twenty-dynamic` and can be installed directly from n8n’s community node interface or via `npm install`. It carries an MIT license, allowing unrestricted use in commercial or personal projects. Documentation is available in the repository README and links to the official Twenty CRM API guide and n8n community node installation instructions. The node relies solely on n8n’s built-in HTTP request functionality; no external dependencies are required beyond those already bundled with n8n.\n\n# Use Cases\n- **Automated data migration** – bulk import or export records between different Twenty CRM instances by mapping fields through the node’s dynamic dropdowns.\n- **Real-time integration** – trigger workflows on record creation or update in Twenty and perform downstream actions such as sending notifications, updating external systems, or generating reports.\n- **Custom field handling** – when a user adds new custom objects or fields to their CRM, the node automatically reflects those changes without redeploying the workflow.",
       "stack": [
         "TypeScript",
         "N8N",
         "Twenty",
         "Twentycrm"
       ],
-      "updated": "9 months ago",
+      "updated": "10 months ago",
       "pushedAt": "2026-02-20T19:45:14-06:00",
       "license": "MIT",
       "langs": [
@@ -159,12 +109,12 @@
       "stars": 10,
       "author": "pakeku",
       "avatar": "https://avatars.githubusercontent.com/u/143201962?v=4",
-      "desc": "Run twenty on your Coolify instance.",
+      "desc": "Twenty CRM on Coolify is a self-hosted customer relationship management system that can be deployed with one click on Coolify using a Docker Compose configuration. It includes automatic HTTPS via Traefik, PostgreSQL 16, Redis 7, background workers and persistent storage.",
       "demo": "https://pakeku.github.io/twenty-crm-on-coolify/",
       "repoUrl": "https://github.com/pakeku/twenty-crm-on-coolify",
       "long1": "Run twenty on your Coolify instance. Maintained by pakeku on GitHub, where it has earned 10 stars from the community.",
       "long2": "It's actively developed around coolify, crm, docker-compose, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nTwenty-CRM on Coolify is a ready-to-deploy solution that lets you host the Twenty CRM platform with a single click in Coolify. It bundles a Docker Compose configuration, automatic HTTPS via Traefik and Let’s Encrypt, PostgreSQL 16, Redis 7, background workers for async jobs, and persistent storage for uploads and database files. The setup is aimed at developers who want to run a full-featured CRM stack quickly without manual container orchestration.\n\n# Key Features\n- **Coolify-native Docker Compose** – copy the provided `twenty-docker-compose.yaml` into an empty Coolify resource and deploy with one click.  \n- **Automatic HTTPS** – Traefik handles TLS certificates from Let’s Encrypt, so your domain is secured immediately after deployment.  \n- **Production-ready database stack** – PostgreSQL 16 and Redis 7 run with health checks to ensure reliability.  \n- **Background worker** – an async job queue processes tasks such as email sending or data imports without blocking the main application.  \n- **Persistent storage** – uploads and database files are stored on durable volumes, preserving data across restarts.  \n\nThese components together provide a turnkey environment for running Twenty CRM with minimal configuration effort.",
       "stack": [
         "HTML",
         "Coolify",
@@ -201,12 +151,12 @@
       "stars": 10,
       "author": "lilremark",
       "avatar": "https://avatars.githubusercontent.com/u/244871091?u=1106ebc9a2e6cc89528e963091cd777a52c70bc3&v=4",
-      "desc": "A self-hosted client portal powered by Twenty CRM",
+      "desc": "Twenty CRM Client Portal is a self-hosted web app that lets businesses invite clients to view, edit, and report on selected CRM records without exposing credentials. Built with Next.js, TypeScript, and PostgreSQL.",
       "demo": null,
       "repoUrl": "https://github.com/lilremark/twentycrmclientportal",
       "long1": "A self-hosted client portal powered by Twenty CRM. Maintained by lilremark on GitHub, where it has earned 10 stars from the community.",
       "long2": "It's actively developed around client-portal, nextjs, twenty, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nTwenty CRM Client Portal is a self-hosted web application that lets businesses share selected records from their Twenty workspace with external clients. Built with Next.js, PostgreSQL and Node.js, the portal provides a branded, invite-only interface where clients can view, edit and export data without exposing internal credentials. The project focuses on secure authentication, fine-grained record scoping and an audit trail for all client activity.\n\n# Key Features\n- **Invite-only access** with administrator, viewer and contributor roles that can be assigned per portal view.\n- **Multiple portal assignments** allowing a single user to have different permissions in each published workspace.\n- **Three record scopes**: all matching records, the authenticated Person scope or an explicit allowlist of IDs.\n- **Metadata-driven UI** – tables, detail panels, forms and filters are generated from Twenty metadata, ensuring consistency with the source system.\n- **Record workflows** including sticky identity columns, right-click actions, bulk edit, favorites, saved views and notes.\n- **Reports & exports** – build bar, donut or number widgets, rearrange dashboards, export CSV/XLSX, and generate printable PDFs from scoped data.\n- **Custom branding** for the sign-in page, login artwork, primary color, icon color and portal copy.\n- **Authentication options**: credentials, Google OAuth or any custom OpenID Connect provider; SSO remains invite-only.\n- **Operational safety** – metadata validation, signed webhooks, audit logging, readiness checks and non-root containers.\n- **Demo mode** with repeatable local data for quick evaluation without a live Twenty instance.\n\n# Use Cases\n- A consulting firm invites clients to view only the projects they are involved in, edit status fields, and download progress reports.\n- An accounting department shares invoices and payment records with vendors while restricting access to sensitive customer details.\n- A product team provides beta users with a dashboard of feature usage metrics, allowing them to export data for their own analysis.\n\nThese scenarios illustrate how the portal layer keeps core CRM data secure while giving external parties a focused, controlled view.",
       "stack": [
         "TypeScript",
         "Client Portal",

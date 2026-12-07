@@ -1,0 +1,2170 @@
+{
+  "slug": "c",
+  "scrapedAt": "2026-12-07T18:22:24.135198+00:00",
+  "source": "scrapy-github",
+  "totalRepos": 37,
+  "projects": [
+    {
+      "slug": "oj",
+      "name": "oj",
+      "fullName": "ohler55/oj",
+      "category": "Libraries",
+      "stars": 3217,
+      "author": "ohler55",
+      "avatar": "https://avatars.githubusercontent.com/u/118856?v=4",
+      "desc": "Oj is a Ruby library that implements JSON encoding and decoding as a C extension for speed, providing a drop-in replacement for the standard json gem and Rails ActiveSupport, with optimized handling of common classes.",
+      "demo": "http://www.ohler.com/oj",
+      "repoUrl": "https://github.com/ohler55/oj",
+      "long1": "Optimized JSON. Maintained by ohler55 on GitHub, where it has earned 3,217 stars from the community.",
+      "long2": "It's actively developed around c, json, json-parser, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nOj (Optimized JSON) is a high-performance Ruby library that encodes and decodes JSON using a C extension. It replaces the standard Ruby `json` gem with faster, lower-level code while keeping the same API. Developers who need rapid serialization of large data sets or tight integration with Rails can switch to Oj without changing application logic.\n\n# Key Features\n- **C-based implementation** – All encoding and decoding runs in compiled C for speed.\n- **Drop-in replacement** – Mimics the Ruby `json` gem; all unit tests pass when Oj is set to mimic JSON.\n- **Rails compatibility** – In Rails mode, Oj passes ActiveSupport 5.0 encoding/decoding tests and offers optional optimized `to_json` and `as_json` on a per-class basis.\n- **Custom modes** – A new `:custom` mode allows developers to tailor parsing behavior.\n- **Optimized data types** – Built-in fast paths for common classes such as `Hash`, `Array`, `Time`, and `BigDecimal`.\n- **Extensive benchmarks** – Public benchmark results compare Oj against other JSON libraries on GitHub.\n\n# Ecosystem and Community\nDocumentation is available at the project website, with a detailed changelog and usage guide. The library is released under an open-source license (details in the repository). Active community support includes issue tracking on GitHub and discussion threads on Hacker News.",
+      "stack": [
+        "C",
+        "Json",
+        "Json Parser",
+        "Marshaller"
+      ],
+      "updated": "5 months ago",
+      "pushedAt": "2026-07-13T18:07:53-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 65.23307399346692,
+          "size": 835348
+        },
+        {
+          "name": "Ruby",
+          "pct": 33.824993616069236,
+          "size": 433149
+        },
+        {
+          "name": "RPC",
+          "pct": 0.7050046112674231,
+          "size": 9028
+        },
+        {
+          "name": "Shell",
+          "pct": 0.23692777919642904,
+          "size": 3034
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "c",
+        "json",
+        "json-parser",
+        "marshaller",
+        "oj-gem",
+        "rails",
+        "ruby",
+        "ruby-json-parser"
+      ],
+      "forks": 263,
+      "issues": 16,
+      "watchers": 33,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "acl",
+      "name": "acl",
+      "fullName": "acl-dev/acl",
+      "category": "DevTools",
+      "stars": 3107,
+      "author": "acl-dev",
+      "avatar": "https://avatars.githubusercontent.com/u/22338617?v=4",
+      "desc": "Acl is a C/C++ networking library that provides coroutine support, HTTP/HTTPS/WebSocket, MQTT, Redis, MySQL/PostgreSQL/SQLite clients and SSL handling for Linux, Android, iOS, macOS, Windows, Harmony. It is cross-platform, event-driven, and supports dynamic loading of third-party SSL libraries.",
+      "demo": "https://acl-dev.cn",
+      "repoUrl": "https://github.com/acl-dev/acl",
+      "long1": "C/C++ server and network library, including coroutine,redis client,http/https/websocket,mqtt, mysql/postgresql/sqlite client with C/C++ for Linux, Android, iOS, MacOS, Windows, Harmony,etc. Maintained by acl-dev on GitHub, where it has earned 3,107 stars from the community.",
+      "long2": "It's actively developed around coroutine, database, fiber, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nAcl is a C++11 coroutine library that provides a lightweight coroutine pool for network programming. It simplifies asynchronous I/O by managing coroutines in a dynamic, half-resident pool that grows and shrinks between defined minimum and maximum sizes. The library targets developers building high-performance HTTP servers, MQTT clients, Redis clients, SMTP services, WebSocket connections, and other networked applications on Windows or Unix platforms.\n\n# Key Features\n- **Dynamic coroutine pool** – coroutines are created on demand and released when idle, reducing CPU overhead compared to frequent creation and destruction.\n- **Half-resident strategy** – idle coroutines are kept alive for a configurable period before being reclaimed, balancing memory usage and responsiveness.\n- **Event engine integration** – the event loop supports UI message passing, enabling coroutine use in Qt applications without blocking the main thread.\n- **SSL/TLS abstraction** – Acl wraps OpenSSL, PolarSSL, or MbedTLS, allowing secure connections with dynamic library loading and simplified API calls.\n- **Comprehensive network protocols** – built-in support for HTTP/HTTPS, MQTT, Redis, Memcached, SMTP, and WebSocket clients and servers.\n- **Service management utilities** – the `acl_master` module can manage services written with or without Acl, providing process pools, thread pools, non-blocking models, coroutine models, and trigger models.\n\n# Ecosystem and Community\nAcl is released under a permissive license that permits use in both open-source and commercial projects. Documentation includes guides for coroutine pool usage, Qt UI integration, SSL/TLS handling, and service generation tools located in the `acl/app/wizard` directory. The project maintains a GitHub repository with example applications demonstrating HTTP servers, MQTT clients, and secure communication patterns.\n\n# Use Cases\n- **High-concurrency web services** – build HTTP/HTTPS servers that handle thousands of connections using coroutines instead of threads.\n- **MQTT brokers or clients** – implement lightweight message handling with minimal resource consumption.\n- **Redis or Memcached integration** – create fast, non-blocking cache clients for backend systems.\n- **Secure network applications** – add SSL/TLS support to existing services without deep OpenSSL knowledge.\n- **Qt UI applications** – offload long-running network tasks to coroutines while keeping the GUI responsive.",
+      "stack": [
+        "C",
+        "Coroutine",
+        "Database",
+        "Fiber",
+        "Http Client"
+      ],
+      "updated": "1 week ago",
+      "pushedAt": "2026-11-29T04:13:51-06:00",
+      "license": "LGPL-2.1",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 61,
+          "size": 0
+        },
+        {
+          "name": "C++",
+          "pct": 28,
+          "size": 0
+        },
+        {
+          "name": "HTML",
+          "pct": 11,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/acl-dev/acl/releases/tag/v3.6.9",
+          "name": "v3.6.9"
+        },
+        {
+          "url": "https://github.com/acl-dev/acl/releases/tag/v3.6.8",
+          "name": "v3.6.8"
+        },
+        {
+          "url": "https://github.com/acl-dev/acl/releases/tag/v3.6.7",
+          "name": "v3.6.7"
+        },
+        {
+          "url": "https://github.com/acl-dev/acl/releases/tag/v3.6.6",
+          "name": "v3.6.6"
+        },
+        {
+          "url": "https://github.com/acl-dev/acl/releases/tag/v3.6.5",
+          "name": "v3.6.5"
+        }
+      ],
+      "topics": [
+        "coroutine",
+        "database",
+        "fiber",
+        "http-client",
+        "http-server",
+        "mqtt-client",
+        "mqtt-protocol",
+        "network",
+        "redis-client",
+        "smtp",
+        "memcached-clients",
+        "redis"
+      ],
+      "forks": 948,
+      "issues": 40,
+      "watchers": 206,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "ucall",
+      "name": "UCall",
+      "fullName": "unum-cloud/UCall",
+      "category": "APIs",
+      "stars": 1330,
+      "author": "unum-cloud",
+      "avatar": "https://avatars.githubusercontent.com/u/56397513?v=4",
+      "desc": "UCall is a low-latency client-server engine that uses Noise for encryption, io_uring and SIMD for efficient I/O, offers synchronous handlers, server-side batching, and bindings in C, C++, Python, Rust, Go and Mojo.",
+      "demo": "https://unum-cloud.github.io/UCall/",
+      "repoUrl": "https://github.com/unum-cloud/UCall",
+      "long1": "Web Serving and Remote Procedure Calls at 50x lower latency and 70x higher bandwidth than FastAPI, implementing JSON-RPC & REST over io_uring ☎️. Maintained by unum-cloud on GitHub, where it has earned 1,330 stars from the community.",
+      "long2": "It's actively developed around cpython, epoll, fast-api, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nUCall is a low-latency client-server communication engine that uses the Noise protocol for encryption, io_uring for asynchronous I/O, and SIMD instructions for fast data processing. It exposes a C ABI that can be bound to multiple languages—C, C++, Rust, Python, Go, and Mojo—allowing developers to write synchronous request handlers while the underlying network stack operates asynchronously. UCall is designed for high-throughput services such as real-time inference, OLAP queries, and transactional key-value stores.\n\n# Key Features\n- **Zero-copy, SIMD-accelerated networking** – Handles 1 KB echoes at ~291 k/s on a single core, outperforming popular frameworks like FastAPI and gRPC in the same environment.  \n- **Noise protocol for encryption** – Replaces TLS with the lightweight Noise handshake, reducing connection setup overhead while maintaining strong security guarantees.  \n- **Cross-platform asynchronous backends** – Supports Linux epoll + io_uring, macOS/FreeBSD kqueue, and Windows IOCP, all exposed through a single C ABI.  \n- **Synchronous API surface** – Application code remains blocking; the event loop is driven by polling threads that advance both server and client state machines.  \n- **Server-side batching** – Enables efficient processing of high-latency workloads such as GPU inference or database aggregation without sacrificing latency for smaller requests.  \n- **Multi-language bindings** – Native libraries are wrapped automatically for C, C++, Rust, Python, Go, and Mojo, each providing a simple API to define HTTP endpoints and make client calls.  \n- **Lightweight deployment** – The core is a single native library; the language runtimes only need to load this shared object via pkg-config or standard package managers (pip, cargo, go get).  \n\n# Ecosystem and Community\nUCall integrates with several programming ecosystems:\n- **Python**: installable via `pip install ucall`; bindings expose synchronous request handlers that run on the polling thread.  \n- **Rust**: available as a crate (`ucall`); uses Cargo for dependency management.  \n- **Go**: fetched with `go get github.com/unum-cloud/ucall/golang@main`.  \n- **Mojo**: installed through Pixi, enabling use in Mojo projects.  \n\nDocumentation is hosted on the official site (https://www.unum.cloud/docs/ucall.md) and includes quickstart guides for each language, performance benchmarks, and architectural explanations. The project’s source code is open under a permissive license that allows commercial and non-commercial use without restriction.\n\n# Use Cases\n- **Echo services** – Demonstrates raw throughput with a simple 1 KB echo endpoint.  \n- **Conditional key-value writes** – Shows how to implement atomic updates in a distributed store.  \n- **Atomic ledger transfers** – Illustrates transactionally safe money movement between accounts.  \n- **Batched inference** – Provides an example of grouping multiple GPU inference requests into a single batch to reduce per-request latency.  \n\nThese examples highlight UCall’s suitability for high-performance microservices, real-time data pipelines, and any application that requires secure, low-latency communication across language boundaries.",
+      "stack": [
+        "C",
+        "Cpython",
+        "Epoll",
+        "Fast Api",
+        "Flask"
+      ],
+      "updated": "1 year ago",
+      "pushedAt": "2025-09-16T07:07:15-06:00",
+      "license": "Apache-2.0",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 60,
+          "size": 0
+        },
+        {
+          "name": "C++",
+          "pct": 34,
+          "size": 0
+        },
+        {
+          "name": "Python",
+          "pct": 6,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/unum-cloud/UCall/releases/tag/v0.5.8",
+          "name": "v0.5.8"
+        },
+        {
+          "url": "https://github.com/unum-cloud/UCall/releases/tag/v0.5.7",
+          "name": "v0.5.7"
+        },
+        {
+          "url": "https://github.com/unum-cloud/UCall/releases/tag/v0.5.6",
+          "name": "v0.5.6"
+        },
+        {
+          "url": "https://github.com/unum-cloud/UCall/releases/tag/v0.5.5",
+          "name": "v0.5.5"
+        },
+        {
+          "url": "https://github.com/unum-cloud/UCall/releases/tag/v0.5.4",
+          "name": "v0.5.4"
+        }
+      ],
+      "topics": [
+        "cpython",
+        "epoll",
+        "fast-api",
+        "flask",
+        "io-uring",
+        "json",
+        "json-rpc",
+        "liburing",
+        "python",
+        "http",
+        "http-server",
+        "tcp"
+      ],
+      "forks": 54,
+      "issues": 14,
+      "watchers": 23,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "minicoro",
+      "name": "minicoro",
+      "fullName": "edubart/minicoro",
+      "category": "Libraries",
+      "stars": 1001,
+      "author": "edubart",
+      "avatar": "https://avatars.githubusercontent.com/u/322030?u=1cf0bdd819f869e49442c85ca591650da3f312be&v=4",
+      "desc": "Minicoro is a single-header C library that provides stackful asymmetric coroutines, supporting nesting, custom allocators, and cross-platform operation via assembly, ucontext, or fibers, with a lightweight API inspired by Lua and designed for use in multithreaded applications.",
+      "demo": null,
+      "repoUrl": "https://github.com/edubart/minicoro",
+      "long1": "Single header stackful cross-platform coroutine library in pure C. Maintained by edubart on GitHub, where it has earned 1,001 stars from the community.",
+      "long2": "It's actively developed around coroutine, c, coroutine-library, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nMinicoro is a single-file C library that implements stackful asymmetric coroutines. It provides an API inspired by Lua’s coroutine model while being designed for use in plain C programs. The library is intended primarily as the coroutine backend for the Nelua programming language, but it can be used independently in any C project that requires lightweight cooperative multitasking.\n\n# Key Features\n- **Stackful asymmetric coroutines** – each coroutine has its own stack and can suspend execution with `mco_yield` and resume later with `mco_resume`.  \n- **Cross-platform assembly implementation** – on supported CPUs the library uses hand-written assembly for creation, resumption, yielding, and destruction, giving only a few CPU cycles per context switch.  \n- **Fallback to ucontext or fibers** – if assembly is not available, Minicoro automatically falls back to POSIX `ucontext` or Windows fibers, ensuring compatibility on Android, iOS, Linux, macOS, WebAssembly, Raspberry Pi, and RISC-V.  \n- **Custom allocators and stack size** – users can supply their own memory allocator, set a custom stack size per coroutine, or enable a virtual-memory backed allocator that grows stacks to reduce peak memory usage.  \n- **Yield across any C function** – coroutines can be yielded from deep inside nested calls without passing the coroutine handle explicitly.  \n- **Data storage between yield and resume** – `mco_push`/`mco_pop` provide a LIFO buffer for passing temporary values, useful for initial arguments or return data.  \n- **Thread-safe usage guidelines** – while individual coroutines are not thread-safe, the library can be used in multithreaded applications when compiled with a C compiler that supports `thread_local`.  \n- **Minimal dependencies and header-only** – Minicoro is a single header file (`minicoro.h`) with no external libraries required. It compiles under most C89 compilers.  \n- **Debug support** – the API returns explicit error codes for misuse, and the library works with Valgrind, AddressSanitizer, and ThreadSanitizer.\n\n# Ecosystem and Community\nMinicoro is tightly integrated as the coroutine engine for the Nelua programming language, providing the low-level cooperative multitasking that Nelua scripts rely on. The library’s design mirrors Lua’s coroutine API, making it familiar to developers who have used Lua or other coroutine-based languages. Documentation is included in the header file and the README, with example code demonstrating creation, resumption, yielding, and destruction of coroutines. The project is distributed under an open-source license that allows free use in both commercial and non-commercial projects.\n\n# Use Cases\n- **Embedded systems** – lightweight cooperative multitasking without the overhead of OS threads.  \n- **Game engines or scripting runtimes** – providing a coroutine layer for game logic, AI, or UI scripts.  \n- **Concurrent I/O handling** – yielding while waiting for network or file operations to avoid blocking the main thread.  \n- **Educational tools** – demonstrating context switching and stack management in systems programming courses.",
+      "stack": [
+        "Coroutine",
+        "C",
+        "Coroutine Library",
+        "Coroutines"
+      ],
+      "updated": "2 years ago",
+      "pushedAt": "2024-12-07T04:36:17-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 94,
+          "size": 0
+        },
+        {
+          "name": "Makefile",
+          "pct": 6,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/edubart/minicoro/releases/tag/v0.1.2",
+          "name": "v0.1.2"
+        },
+        {
+          "url": "https://github.com/edubart/minicoro/releases/tag/v0.1.1",
+          "name": "v0.1.1"
+        },
+        {
+          "url": "https://github.com/edubart/minicoro/releases/tag/v0.1.0",
+          "name": "v0.1.0"
+        }
+      ],
+      "topics": [
+        "coroutine",
+        "c",
+        "coroutine-library",
+        "coroutines",
+        "lua",
+        "ucontext",
+        "yield",
+        "asymmetric-coroutines",
+        "nelua",
+        "fibers",
+        "assembly",
+        "header-only"
+      ],
+      "forks": 59,
+      "issues": 8,
+      "watchers": 20,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "agoo",
+      "name": "agoo",
+      "fullName": "ohler55/agoo",
+      "category": "Real-time",
+      "stars": 931,
+      "author": "ohler55",
+      "avatar": "https://avatars.githubusercontent.com/u/118856?v=4",
+      "desc": "Agoo is a high-performance HTTP server written in C that serves Ruby rack applications, static files, WebSockets and SSE, delivering hundreds of thousands of requests per second on Unix systems.",
+      "demo": null,
+      "repoUrl": "https://github.com/ohler55/agoo",
+      "long1": "A High Performance HTTP Server for Ruby. Maintained by ohler55 on GitHub, where it has earned 931 stars from the community.",
+      "long2": "It's actively developed around benchmark, clustering, clusters, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nAgoo is a high-performance HTTP server written in C for Ruby applications. It delivers static files and dynamic responses at hundreds of thousands of requests per second, outperforming common Ruby web servers such as Puma and Rails’ default WEBrick. Agoo implements the Rack API, allowing it to run any Rack-compatible framework—including Rails, Hanami, and Sinatra—without modification.\n\n# Key Features\n\n- **Ultra-fast request handling** – Benchmarks show over 100 000 requests per second for a simple Ruby handler on a desktop machine.\n- **Rack compatibility** – Supports the standard Rack interface, enabling direct use with Rails (`rails server -u agoo`) and other Rack libraries.\n- **WebSocket and Server-Sent Events (SSE)** – Built-in support for real-time communication channels.\n- **GraphQL integration** – Provides a lightweight GraphQL module; supports queries, mutations, and subscriptions. Example schemas can be loaded with `Agoo::GraphQL.load`.\n- **TLS/HTTPS support** – Adds secure connections in recent releases (≥ 2.11.0).\n- **Clustering** – Multiple worker processes can run on multi-core machines; the application must remain stateless between workers.\n- **Unix domain socket support** – Allows communication over local sockets for low-latency interprocess calls.\n- **Fast static asset serving** – Claims to serve Rails assets up to 8 000 times faster than Puma in documented tests.\n\n# Ecosystem and Community\n\nAgoo is distributed as a Ruby gem (`gem install agoo`) and is available on RubyGems. Documentation can be found at the project website and via rubydoc.info. The repository includes example applications demonstrating Rack usage, GraphQL endpoints, WebSocket streams, and Rails integration. Agoo is supported by Tidelift for security updates and maintenance. Related projects in the author’s ecosystem include WABuR (a web server framework) and Perfer (performance testing tools).\n\n# Use Cases\n\n- **High-traffic static sites** – Serve large numbers of static files with minimal latency.\n- **Real-time applications** – Implement WebSocket or SSE for live updates, such as chat or notification systems.\n- **GraphQL APIs** – Host GraphQL endpoints that require low overhead and support for subscriptions.\n- **Rails deployments** – Replace Puma in production Rails environments to achieve higher throughput on stateless workloads.",
+      "stack": [
+        "C",
+        "Benchmark",
+        "Clustering",
+        "Clusters",
+        "Fast"
+      ],
+      "updated": "7 months ago",
+      "pushedAt": "2026-05-09T14:54:31-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "benchmark",
+        "clustering",
+        "clusters",
+        "fast",
+        "graphql",
+        "graphql-server",
+        "http",
+        "https",
+        "ipv6",
+        "rack",
+        "rails",
+        "rails5",
+        "ruby",
+        "server",
+        "sse",
+        "unix-domain-socket",
+        "wabur",
+        "web",
+        "webserver",
+        "websocket"
+      ],
+      "forks": 40,
+      "issues": 3,
+      "watchers": 18,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "knowledge-kit",
+      "name": "knowledge-kit",
+      "fullName": "FantasticLBP/knowledge-kit",
+      "category": "Mobile",
+      "stars": 928,
+      "author": "FantasticLBP",
+      "avatar": "https://avatars.githubusercontent.com/u/20414278?u=42f996e3b8d270fc549f284286cc152337316346&v=4",
+      "desc": "knowledge-kit is a collection of technical essays and practical guides covering iOS, Web front-end, back-end, hybrid apps, networking, databases, design patterns, and engineering best practices.",
+      "demo": null,
+      "repoUrl": "https://github.com/FantasticLBP/knowledge-kit",
+      "long1": "iOS、Web前端、后端、数据库、计算机网络、设计模式经验总结. Maintained by FantasticLBP on GitHub, where it has earned 928 stars from the community.",
+      "long2": "It's actively developed around vue, nodejs, es6, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nknowledge-kit is a curated knowledge base that documents practical techniques and deep dives across the full front-end stack. It focuses on iOS development, Web front-end engineering, backend services, hybrid mobile solutions, Node.js applications, network protocols, SQL databases, and design patterns. The collection targets developers who need detailed explanations of platform internals, performance tuning, SDK architecture, and quality assurance practices.\n\n# Key Features\n- **Extensive article library** – Over a hundred markdown documents covering topics such as APM monitoring, data-reporting SDKs, Mach-O analysis, RunLoop behavior, block internals, runtime mechanics, fishhook, locking primitives, memory management, category implementation, and more.  \n- **Cross-platform coverage** – Guides for iOS (Objective-C/Swift), Web front-end (HTML5, ES6, React, Weex), hybrid SDK design, Electron desktop integration, and Node.js backend services.  \n- **Practical code snippets** – Each article includes ready-to-copy examples that illustrate concepts like dynamic library linking, APM instrumentation, HTTP/HTTPS details, and anti-scraping techniques.  \n- **Structured navigation** – A SUMMARY.md file provides a table of contents that groups chapters by platform or theme, enabling quick access to specific subjects such as browser rendering, sourceMap usage, or network debugging with Charles.  \n- **Continuous updates** – New posts are added regularly, covering emerging topics like Flutter-based UI thread management and multi-handle data reporting.\n\n# Ecosystem and Community\nknowledge-kit is organized around several key technologies that the author frequently works with:\n\n- **iOS / Objective-C** – Articles on compiler linking, static/dynamic libraries, memory management, and runtime manipulation.  \n- **Web Front-End (ES6, H5)** – Content on browser rendering pipelines, sourceMap generation, React internals, and hybrid SDK implementation.  \n- **Hybrid & Cross-Platform** – Discussions of Weex low-level design, Electron desktop solutions, and generic multi-handle data reporting SDKs.  \n- **Node.js / Server** – Guides covering backend architecture, network protocol details, and anti-scraping strategies.  \n- **SQL / Database** – Sections on database interaction patterns and performance considerations.  \nThe repository is open for issue reports and feedback; contributors can submit corrections or additional examples through GitHub issues. Community engagement also occurs via the author’s Weibo channel.\n\n# Use Cases\nDevelopers seeking in-depth explanations of platform internals often turn to knowledge-kit:\n\n- **Performance tuning** – Articles on iOS launch optimization, memory management, and offscreen rendering help reduce app start times and improve UI responsiveness.  \n- **SDK design** – Guides on building a configurable, multi-handle data reporting SDK provide architectural patterns for telemetry solutions.  \n- **Hybrid development** – Resources covering hybrid SDK implementation, Weex internals, and Electron integration support teams that blend native and web technologies.  \n- **Network debugging** – Posts on HTTP/HTTPS details and Charles usage equip engineers with tools to diagnose traffic issues.  \n- **Quality assurance** – Practical testing strategies and best-practice examples aid QA teams in raising application reliability.\n\nThese focused topics make knowledge-kit a valuable reference for professionals working across mobile, web, and backend domains.",
+      "stack": [
+        "C",
+        "Vue",
+        "Node",
+        "Es6",
+        "Sql"
+      ],
+      "updated": "7 months ago",
+      "pushedAt": "2026-04-26T10:11:48-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 95,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 3,
+          "size": 0
+        },
+        {
+          "name": "Objective-C",
+          "pct": 2,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "vue",
+        "nodejs",
+        "es6",
+        "sql",
+        "server",
+        "ios",
+        "hybrid",
+        "h5"
+      ],
+      "forks": 226,
+      "issues": 11,
+      "watchers": 28,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "libfiber",
+      "name": "libfiber",
+      "fullName": "iqiyi/libfiber",
+      "category": "Libraries",
+      "stars": 816,
+      "author": "iqiyi",
+      "avatar": "https://avatars.githubusercontent.com/u/32627384?v=4",
+      "desc": "libfiber is a high-performance C/C++ coroutine and fiber library that runs on Linux, FreeBSD, macOS, and Windows, supporting select, poll, epoll, kqueue, io-uring, IOCP, and even Windows GUI message handling for concurrent network and GUI applications.",
+      "demo": "https://deepwiki.com/iqiyi/libfiber",
+      "repoUrl": "https://github.com/iqiyi/libfiber",
+      "long1": "The high performance c/c++ coroutine/fiber library for Linux/FreeBSD/MacOS/Windows, supporting select/poll/epoll/kqueue/iouring/iocp/windows GUI. Maintained by iqiyi on GitHub, where it has earned 816 stars from the community.",
+      "long2": "It's actively developed around coroutines, epoll, kqueue, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nlibfiber is a high-performance C/C++ coroutine and fiber library that runs on Linux, FreeBSD, macOS, and Windows. It provides lightweight cooperative threads that can be scheduled over native I/O mechanisms such as select, poll, epoll, kqueue, io-uring, iocp, and even Windows GUI message loops. Developers use libfiber to write network services or GUI applications where thousands of concurrent connections are handled with minimal overhead compared to traditional event-driven frameworks.\n\nThe library exposes a C API that mirrors standard socket functions while automatically yielding control when I/O would block. It also offers a modern C++ interface for creating fibers, managing shared stacks, and synchronizing between fibers and threads. Sample programs in the repository demonstrate echo servers, clients, DNS resolution inside a coroutine, HTTP routing, and Windows GUI integration.\n\n# Key Features\n\n- **Cross-platform I/O support** – libfiber works on Linux, FreeBSD, macOS, and Windows, automatically selecting the most efficient kernel event source (epoll, kqueue, iocp) or falling back to select/poll when necessary.  \n- **Windows GUI message integration** – On Windows, fibers can wait for WM messages, allowing coroutine-based logic inside traditional MFC or WTL applications.  \n- **High concurrency with low memory footprint** – Fibers use stack sizes as small as 128 KB in the samples; thousands of fibers can coexist without exhausting system resources.  \n- **C and C++ APIs** – The library provides a pure C interface (`acl_fiber_create`, `acl_fiber_schedule_with`) and a C++ wrapper that supports lambda callbacks, shared stacks, and RAII-style resource management.  \n- **Built-in networking helpers** – Functions such as `socket_listen`, `socket_accept`, and `socket_connect` are included in the samples to simplify TCP server/client code.  \n- **Synchronization primitives** – libfiber supplies wait groups, channel APIs, and mutexes that work across fibers and threads, enabling coordinated shutdown or result collection.  \n- **Extensible event hooks** – The source mentions an “API Hook” section, indicating that developers can replace low-level I/O functions with custom implementations if needed.  \n\n# Use Cases\n\n- **High-throughput TCP servers** – Sample echo server shows how a single fiber accepts connections and spawns per-client fibers to handle traffic without blocking the main loop.  \n- **Coroutine-based HTTP routing** – The repository includes an HTTP server example that routes URLs inside fibers, demonstrating request handling with minimal context switches.  \n- **DNS resolution in coroutines** – A dedicated sample resolves domain names within a fiber, illustrating how blocking system calls can be wrapped without affecting other concurrent tasks.  \n- **Windows GUI applications** – The Windows GUI sample demonstrates integrating libfiber into an MFC or WTL program, allowing network logic to run cooperatively with the message pump.  \n\nThese examples illustrate libfiber’s suitability for building scalable network services and embedding coroutine logic in desktop applications across multiple operating systems.",
+      "stack": [
+        "C",
+        "Coroutines",
+        "Epoll",
+        "Kqueue",
+        "Iocp"
+      ],
+      "updated": "11 months ago",
+      "pushedAt": "2026-01-03T19:11:37-06:00",
+      "license": "LGPL-3.0",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 42,
+          "size": 0
+        },
+        {
+          "name": "C++",
+          "pct": 35,
+          "size": 0
+        },
+        {
+          "name": "Assembly",
+          "pct": 23,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/iqiyi/libfiber/releases/tag/v1.1.0",
+          "name": "v1.1.0"
+        },
+        {
+          "url": "https://github.com/iqiyi/libfiber/releases/tag/v1.0.0.0",
+          "name": "v1.0.0.0"
+        },
+        {
+          "url": "https://github.com/iqiyi/libfiber/releases/tag/v0.9.0.0",
+          "name": "v0.9.0.0"
+        }
+      ],
+      "topics": [
+        "coroutines",
+        "epoll",
+        "kqueue",
+        "iocp",
+        "select",
+        "poll",
+        "gui-coroutine",
+        "coroutine",
+        "fiber"
+      ],
+      "forks": 160,
+      "issues": 2,
+      "watchers": 46,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "jsquery",
+      "name": "jsquery",
+      "fullName": "postgrespro/jsquery",
+      "category": "Other",
+      "stars": 710,
+      "author": "postgrespro",
+      "avatar": "https://avatars.githubusercontent.com/u/12005770?v=4",
+      "desc": "JsQuery is a PostgreSQL extension that introduces a JSON query language for jsonb data, providing path-based expressions, comparison and type operators, and GIN index support to enable efficient nested object and array searches.",
+      "demo": null,
+      "repoUrl": "https://github.com/postgrespro/jsquery",
+      "long1": "JsQuery – json query language with GIN indexing support. Maintained by postgrespro on GitHub, where it has earned 710 stars from the community.",
+      "long2": "It's actively developed around jsonb, gin, query-language, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nJsQuery is a PostgreSQL extension that introduces a dedicated JSON query language for the `jsonb` data type. It defines a new `jsquery` datatype, similar to `tsquery`, and adds an immutable `@@` match operator that evaluates expressions against JSON documents. The extension targets developers who need advanced search capabilities inside nested objects and arrays in PostgreSQL 9.4 or later.\n\nJsQuery provides syntax for path selection, comparison operators, and logical composition, enabling queries such as `*.color = \"red\"` or `numbers.#: IS NUMERIC`. By integrating GIN-style indexing support, the extension allows these expressions to be evaluated efficiently on indexed columns, improving performance for complex JSON searches.\n\n# Key Features\n\n- **Dedicated query language** – The `jsquery` datatype stores a full JSON query expression that can be reused across queries.\n- **Path selection syntax** – Paths use dot notation with placeholders (`#`, `%`, `*`, `@#`, `$`) to target array indices, object keys, or the entire document.\n- **Rich operator set** – Supports equality (`=`), numeric comparisons (`>`, `<`), list membership (`IN`), array containment (`&&`, `@>`, `<@`), existence checks (`= *`), and type tests (`IS ARRAY`, `IS NUMERIC`, `IS OBJECT`, `IS STRING`, `IS BOOLEAN`).\n- **Logical composition** – Expressions can be combined with `AND`, `OR`, `NOT`, and grouped using parentheses for complex predicates.\n- **Prefix expressions** – Allow subexpressions to be applied to values selected by a path, e.g., `#(a = 1 AND b = 2)`.\n- **Every-semantics placeholders** – `#:`, `%:`, `*:` enable conditions that must hold for all elements of an array or object.\n- **GIN indexing support** – The extension is designed to work with PostgreSQL’s GIN indexes, enabling fast evaluation of `jsquery` predicates on indexed columns.\n- **Open source under PostgreSQL license** – Distributed under the same permissive license as PostgreSQL, facilitating integration into existing projects.\n\n# Ecosystem and Community\n\nJsQuery is distributed as a standard PostgreSQL extension. Installation requires PostgreSQL 9.4 or newer, development headers, and build tools such as `flex` and `bison`. The source repository on GitHub contains the full C implementation, build scripts (`Makefile` with `USE_PGXS=1`), and unit tests that can be run with `make installcheck`. Documentation is embedded in the README and includes syntax examples, path placeholder explanations, and operator descriptions. The project is licensed under the PostgreSQL license, allowing free use and modification within commercial or open-source databases.",
+      "stack": [
+        "C",
+        "Jsonb",
+        "Gin",
+        "Query Language",
+        "Json"
+      ],
+      "updated": "3 months ago",
+      "pushedAt": "2026-09-17T09:15:27-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 85,
+          "size": 0
+        },
+        {
+          "name": "Lex",
+          "pct": 8,
+          "size": 0
+        },
+        {
+          "name": "Yacc",
+          "pct": 7,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/postgrespro/jsquery/releases/tag/ver_1.1",
+          "name": "ver_1.1"
+        },
+        {
+          "url": "https://github.com/postgrespro/jsquery/releases/tag/ver_1.0.1",
+          "name": "ver_1.0.1"
+        },
+        {
+          "url": "https://github.com/postgrespro/jsquery/releases/tag/ver_1.0.0",
+          "name": "ver_1.0.0"
+        }
+      ],
+      "topics": [
+        "jsonb",
+        "gin",
+        "query-language",
+        "json",
+        "json-query"
+      ],
+      "forks": 50,
+      "issues": 14,
+      "watchers": 60,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "dukpy",
+      "name": "dukpy",
+      "fullName": "amol-/dukpy",
+      "category": "Libraries",
+      "stars": 521,
+      "author": "amol-",
+      "avatar": "https://avatars.githubusercontent.com/u/601423?v=4",
+      "desc": "DukPy is a lightweight JavaScript interpreter for Python that runs without external runtimes and includes built-in transpilers for TypeScript, JSX/React, and LESS, enabling seamless integration into Python projects.",
+      "demo": null,
+      "repoUrl": "https://github.com/amol-/dukpy",
+      "long1": "Simple JavaScript interpreter for Python. Maintained by amol- on GitHub, where it has earned 521 stars from the community.",
+      "long2": "It's actively developed around babel, coffeescript, es6, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nDukPy is a lightweight JavaScript interpreter written in C that can be used directly from Python. It evaluates JavaScript code and returns the result as JSON-serialisable data, allowing Python programs to run scripts, manipulate objects, or embed dynamic logic without requiring an external runtime such as Node.js.\n\nThe interpreter supports modern language features and includes built-in transpilers for TypeScript, JSX (React), and LESS. With DukPy you can compile source code on the fly, execute it in a persistent interpreter, or run entire JavaScript files from Python scripts.\n\n# Key Features\n- **Zero external dependencies** – DukPy ships with its own JavaScript engine, so installing the package is all that’s needed to evaluate or transpile code.\n- **Built-in TypeScript compiler** – `dukpy.typescript_compile` converts TypeScript source into plain JavaScript. The compiler accepts only built-in options and does not require a separate TypeScript installation.\n- **JSX to React conversion** – `dukpy.jsx_compile` transforms JSX syntax into `React.createElement` calls, enabling integration with React projects that use server-side rendering or build pipelines.\n- **LESS compilation** – `dukpy.less_compile` turns LESS stylesheets into standard CSS strings, useful for generating styles in Python web applications.\n- **WebAssets filters** – DukPy provides ready-made filters (`typescript`, `babeljsx`, `lessc`) that can be registered with the WebAssets library to automatically compile assets during a build process.\n- **Persistent interpreter support** – The `dukpy.JSInterpreter` class lets you reuse an interpreter across multiple evaluations, reducing bootstrap overhead for repeated script execution.\n- **Module loading via `require`** – When using a persistent interpreter, modules can be loaded with CommonJS `require`, and the loader searches registered paths to resolve dependencies.\n- **File execution** – `dukpy.run` or `JSInterpreter.run` executes JavaScript files, automatically determining whether they are ES modules (`.mjs`), CommonJS (`.cjs`), or standard `.js` based on surrounding package metadata.\n\n# Ecosystem and Community\nDukPy integrates with the Python webassets framework through its custom filters:\n- **TypeScript filter** – registered as `typescript`.\n- **Babel JSX filter** – registered as `babeljsx`, supporting `systemjs` or `umd` module loaders.\n- **LESS filter** – registered as `lessc`.\n\nThese integrations allow developers to incorporate DukPy’s transpilation capabilities into existing asset pipelines without adding external build tools.\n\n# Use Cases\n- **Server-side rendering of React components** – Compile JSX to React code and evaluate it in Python to generate HTML strings for templating engines.\n- **Dynamic script execution** – Run arbitrary JavaScript snippets from a Python application, such as evaluating user-supplied scripts or performing calculations that are easier expressed in JS.\n- **Transpiling TypeScript on the fly** – Convert TypeScript modules within a Python service before sending them to clients or storing compiled output.\n- **Generating CSS from LESS** – Compile LESS files into CSS strings during runtime, useful for theme generation or dynamic styling in web frameworks.\n- **Embedding JavaScript logic in data pipelines** – Use `dukpy.evaljs` to manipulate JSON objects with JavaScript syntax inside Python ETL scripts.",
+      "stack": [
+        "C",
+        "Babel",
+        "Coffeescript",
+        "Es6",
+        "Jsx"
+      ],
+      "updated": "5 months ago",
+      "pushedAt": "2026-07-11T13:52:51-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 93.6159175785846,
+          "size": 2779216
+        },
+        {
+          "name": "Python",
+          "pct": 4.096717028048571,
+          "size": 121621
+        },
+        {
+          "name": "JavaScript",
+          "pct": 2.1700430114698377,
+          "size": 64423
+        },
+        {
+          "name": "Batchfile",
+          "pct": 0.11678343325777947,
+          "size": 3467
+        },
+        {
+          "name": "Less",
+          "pct": 0.0005389486392052124,
+          "size": 16
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "babel",
+        "coffeescript",
+        "es6",
+        "javascript",
+        "jsx",
+        "less",
+        "python",
+        "react"
+      ],
+      "forks": 42,
+      "issues": 13,
+      "watchers": 16,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "payload-sdk",
+      "name": "Payload-SDK",
+      "fullName": "dji-sdk/Payload-SDK",
+      "category": "Libraries",
+      "stars": 519,
+      "author": "dji-sdk",
+      "avatar": "https://avatars.githubusercontent.com/u/11917623?v=4",
+      "desc": "The DJI Payload SDK (PSDK) is an MIT-licensed C library that lets developers create payloads for DJI drones, offering APIs for flight control, sensor data access, and custom mission logic through X-Port, SkyPort or extension adapters.",
+      "demo": "https://github.com/dji-sdk/Payload-SDK",
+      "repoUrl": "https://github.com/dji-sdk/Payload-SDK",
+      "long1": "DJI Payload SDK Official Repository. Maintained by dji-sdk on GitHub, where it has earned 519 stars from the community.",
+      "long2": "It's actively developed around camera, collision-avoidance, dji, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nDJI Payload SDK (PSDK) is a C-based development kit that lets developers create payloads for DJI drones. By connecting through X-Port, SkyPort or an extension port adapter, the SDK exposes drone telemetry and sensor data to external hardware. PSDK supports automated flight control, video analysis, mapping cameras, megaphones, searchlights, and other custom payload functions.\n\n# Key Features\n- **Cross-platform support** for Linux and RTOS environments, enabling integration with a wide range of embedded systems.\n- **Real-time telemetry access** to drone flight data, allowing payloads to react instantly to changes in altitude, speed, or orientation.\n- **Sensor interface** for cameras, lidar, gimbals, and other sensors mounted on the drone, facilitating synchronized operation between the payload and the aircraft.\n- **Collision avoidance integration**, enabling payloads to participate in the drone’s obstacle detection and avoidance logic.\n- **Modular API design** that separates payload control from flight-controller logic, simplifying development of independent modules such as automated controllers or image-processing pipelines.\n- **Open source MIT license**, allowing developers to modify and redistribute code without licensing restrictions.\n\n# Ecosystem and Community\nThe SDK is documented on DJI’s Developer website, where full tutorials and API references are available. Support channels include the DJI SDK Developer Forum (both Chinese and English), official developer support tickets, and a Stack Overflow tag `dji-sdk`. The repository contains example projects that demonstrate how to interface with X-Port and SkyPort hardware, providing practical starting points for new developers.",
+      "stack": [
+        "C",
+        "Camera",
+        "Collision Avoidance",
+        "Dji",
+        "Dji Sdk"
+      ],
+      "updated": "8 months ago",
+      "pushedAt": "2026-04-01T02:41:33-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "camera",
+        "collision-avoidance",
+        "dji",
+        "dji-sdk",
+        "drone",
+        "flight-controller",
+        "gimbal",
+        "lidar",
+        "m300",
+        "m300-rtk",
+        "payload",
+        "payload-sdk",
+        "psdk",
+        "robotics",
+        "sensors",
+        "skyport",
+        "skyportv2",
+        "uav",
+        "xport"
+      ],
+      "forks": 209,
+      "issues": 324,
+      "watchers": 20,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "fastwsgi",
+      "name": "fastwsgi",
+      "fullName": "jamesroberts/fastwsgi",
+      "category": "Libraries",
+      "stars": 512,
+      "author": "jamesroberts",
+      "avatar": "https://avatars.githubusercontent.com/u/37839840?u=e3454f7565a0011989078c3469be6b78f15ce7c0&v=4",
+      "desc": "FastWSGI is a high-performance WSGI server written in C that serves Python 3 applications using libuv for event handling and llhttp for HTTP parsing.",
+      "demo": null,
+      "repoUrl": "https://github.com/jamesroberts/fastwsgi",
+      "long1": "An ultra fast WSGI server for Python 3. Maintained by jamesroberts on GitHub, where it has earned 512 stars from the community.",
+      "long2": "It's actively developed around wsgi-server, wsgi, python, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nFastWSGI is an ultra-fast WSGI server written in C for Python 3.  \nIt uses libuv and llhttp to deliver high performance HTTP handling on Linux, macOS, and Windows.  \nDevelopers building Flask or other WSGI applications can run their code with minimal overhead by installing FastWSGI via pip.\n\n# Key Features\n- **High throughput** – built on libuv for non-blocking I/O and llhttp for fast HTTP parsing.  \n- **Cross-platform support** – works on Linux, macOS, and Windows without platform-specific changes.  \n- **Python 3 only** – fully compatible with the latest Python releases.  \n- **Simple API** – expose a WSGI callable and start the server with `fastwsgi.run(wsgi_app=app)`.  \n- **CLI entry point** – run an application directly from the command line: `fastwsgi example:app`.  \n- **Lightweight binary** – compiled C code keeps memory usage low compared to pure-Python servers.  \n- **Extensible via WSGI** – any framework that follows the WSGI spec (e.g., Flask, Django) can be served.\n\n# Ecosystem and Community\nFastWSGI supports all major operating systems: Linux, macOS, and Windows.  \nThe project is distributed on PyPI and can be installed with `pip install fastwsgi`.  \nDocumentation includes a quick-start guide, example usage with Flask, and performance benchmarks in the repository’s `performance_benchmarks` folder.\n\n# Use Cases\n- Serving small to medium Flask applications where startup time and request latency matter.  \n- Running WSGI workloads on servers that require minimal dependencies and fast response times.",
+      "stack": [
+        "Wsgi Server",
+        "Wsgi",
+        "Python",
+        "C"
+      ],
+      "updated": "2 years ago",
+      "pushedAt": "2025-02-06T16:19:23-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 79,
+          "size": 0
+        },
+        {
+          "name": "Python",
+          "pct": 19,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 2,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "wsgi-server",
+        "wsgi",
+        "python",
+        "c",
+        "flask",
+        "django",
+        "server",
+        "werkzeug",
+        "web-server"
+      ],
+      "forks": 19,
+      "issues": 15,
+      "watchers": 17,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "linux-facerecognition-facelivenessdetection",
+      "name": "Linux-FaceRecognition-FaceLivenessDetection",
+      "fullName": "recognito-vision/Linux-FaceRecognition-FaceLivenessDetection",
+      "category": "Apps",
+      "stars": 366,
+      "author": "recognito-vision",
+      "avatar": "https://avatars.githubusercontent.com/u/153883951?v=4",
+      "desc": "Recognito-Vision provides a Linux server SDK for enterprise face recognition and liveness detection, enabling fast 1:1 verification, 1:N identification, and attribute analysis with NIST FRVT-top performance.",
+      "demo": "https://recognito.vision/",
+      "repoUrl": "https://github.com/recognito-vision/Linux-FaceRecognition-FaceLivenessDetection",
+      "long1": "NIST_FRVT Top 1🏆 Face Recognition, Liveness Detection(Face Anti-Spoof), Face Attribute Analysis Linux Server SDK Demo ☑️ Face Recognition ☑️ Face Matching ☑️ Face Liveness Detection ☑️ Face Identification (1:N Face Search) ☑️ Face Attribute Analysis. Maintained by recognito-vision on GitHub, where it has earned 366 stars from the community.",
+      "long2": "It's actively developed around age-estimation, ekyc-verification, face-anti-spoofing, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nLinux-FaceRecognition-FaceLivenessDetection is an open-source Python package that implements high-performance face recognition and liveness detection for Linux servers. It provides a lightweight, on-premise solution for identity verification workflows such as eKYC, employee onboarding, and access control. The library is designed to run in production environments where low latency and high throughput are required, making it suitable for financial institutions, telecom operators, and government agencies.\n\nThe package exposes a simple API that accepts image data and returns confidence scores for face matching, age estimation, gender recognition, mask detection, and liveness status. It integrates with Recognito’s enterprise-grade SDKs to deliver NIST FRVT-tested accuracy while remaining fully offline on Linux platforms.\n\n# Key Features\n- **1:1 Face Verification** – Compute similarity between two facial embeddings with sub-millisecond latency.\n- **1:N Identification** – Search a local database of millions of faces for the best match within milliseconds.\n- **Age, Gender, and Mask Estimation** – Extract demographic attributes and detect face masks in real time.\n- **Passive & Active Liveness Detection** – Detect presentation attacks using motion cues or challenge-response techniques.\n- **Offline Deployment** – All models run locally; no external API calls are required.\n- **Cross-Platform Support** – Compiles on Linux distributions with Python 3.8+ and CUDA for GPU acceleration.\n- **Compliance Ready** – Designed to meet GDPR, CCPA, and other privacy regulations by keeping all data on premises.\n\n# Ecosystem and Community\nRecognito offers comprehensive documentation that covers installation, model download, API usage, and deployment best practices. The SDK is licensed under a commercial license with flexible terms for cloud, on-premise, or fully offline use. Support includes enterprise-grade assistance, regular security patches, and access to the latest NIST FRVT benchmark results.\n\nThe project integrates with Recognito’s broader identity verification suite:\n- **Face Recognition SDK** – Provides 1:1/1:N face matching.\n- **Face Liveness Detection SDK** – Detects spoofing attacks.\n- **ID Document Recognition SDK** – Extracts data from passports, IDs, and driver licenses.\n- **Document Liveness Detection SDK** – Verifies authenticity of scanned documents.\n\nDocumentation is available online with code samples in Python, and a community forum allows users to discuss deployment strategies and share performance metrics. The library can be extended by adding custom models or integrating with existing authentication pipelines via RESTful endpoints or gRPC services.\n\n# Use Cases\n- **Digital Onboarding** – Verify new customers during account creation for banks and fintechs.\n- **Employee Verification** – Authenticate staff in secure facilities or remote work environments.\n- **Travel & Border Control** – Speed up passenger verification at airports with biometric checks.\n- **Healthcare Access** – Secure patient login to electronic health records using face authentication.\n- **Retail & eCommerce** – Reduce fraud by verifying shoppers before high-value purchases.\n\nThese scenarios demonstrate how the Linux-FaceRecognition-FaceLivenessDetection package supports real-world identity verification workflows while maintaining strict privacy and compliance standards.",
+      "stack": [
+        "C",
+        "Age Estimation",
+        "Ekyc Verification",
+        "Face Anti Spoofing",
+        "Face Attributes"
+      ],
+      "updated": "6 months ago",
+      "pushedAt": "2026-05-27T09:52:34-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 75,
+          "size": 0
+        },
+        {
+          "name": "Python",
+          "pct": 23,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 2,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "age-estimation",
+        "ekyc-verification",
+        "face-anti-spoofing",
+        "face-attributes",
+        "face-compare",
+        "face-identification",
+        "face-liveness-detection-sdk",
+        "face-matching",
+        "face-recoginition",
+        "face-recognition-attendance-system",
+        "face-verification",
+        "facial-recognition"
+      ],
+      "forks": 85,
+      "watchers": 7,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "tina",
+      "name": "Tina",
+      "fullName": "slembcke/Tina",
+      "category": "Libraries",
+      "stars": 296,
+      "author": "slembcke",
+      "avatar": "https://avatars.githubusercontent.com/u/153633?v=4",
+      "desc": "Tina is a tiny header-only C library that implements lightweight fibers and coroutines for multiple ABIs, providing symmetric and asymmetric coroutine APIs, minimal assembly support, and an optional job system built on top of the fiber engine.",
+      "demo": null,
+      "repoUrl": "https://github.com/slembcke/Tina",
+      "long1": "Tina is a teeny tiny, header only, coroutine and job library. Maintained by slembcke on GitHub, where it has earned 296 stars from the community.",
+      "long2": "It's actively developed around c, coroutines, fiber, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nTina is a tiny, header-only C library that implements lightweight fibers and coroutines. It provides user-space threading primitives that can be used to run multiple pieces of code concurrently without relying on operating system threads. Developers who need simple state machines, script execution in games, or amortized long algorithms will find Tina useful because it offers both symmetric and asymmetric coroutine APIs while keeping the code footprint under 700 lines.\n\n# Key Features\n\n- **Header-only design** – include `tina.h` and start using fibers without any external dependencies.  \n- **Lightweight stacks** – each fiber owns its own stack; memory can be supplied by the user or allocated automatically with `malloc()`.  \n- **Symmetric coroutines** – use `init()` to create a coroutine and `swap()` to switch between any two coroutines.  \n- **Asymmetric coroutines** – call `resume()` to start or continue a coroutine and `yield()` to return control to the caller.  \n- **Cross-platform assembly** – fast, ABI-specific code supports x86 (32/64), ARM (32/64), and RISC-V (RV32/RV64) on Windows, macOS, Linux, OpenBSD, FreeBSD, Haiku, iOS, Android, and many microcontroller environments.  \n- **Minimal runtime cost** – only a few dozen instructions are needed to switch contexts; the library is about 650 SLOC in total.  \n- **Job system layer (Tina Jobs)** – a lightweight fiber-based job scheduler that lets you enqueue tasks on serial or parallel queues, with optional priority and queue switching. The job subsystem adds roughly 300 SLOC.  \n\n# Use Cases\n\n- Implementing state machines directly as code blocks that can pause and resume.  \n- Running scripted cut scenes in video games where each script is a fiber.  \n- Splitting long algorithms into smaller steps to avoid blocking the main thread.  \n- Building simple, high-throughput job queues on embedded devices such as Raspberry Pi or microcontrollers.",
+      "stack": [
+        "C",
+        "Coroutines",
+        "Fiber",
+        "Jobs"
+      ],
+      "updated": "11 months ago",
+      "pushedAt": "2026-01-08T14:43:52-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 100,
+          "size": 0
+        },
+        {
+          "name": "Assembly",
+          "pct": 0,
+          "size": 0
+        },
+        {
+          "name": "Makefile",
+          "pct": 0,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "c",
+        "coroutines",
+        "fiber",
+        "jobs",
+        "single-file",
+        "header-only",
+        "assembly",
+        "arm",
+        "arm64",
+        "x86-64",
+        "win64",
+        "raspberry-pi"
+      ],
+      "forks": 12,
+      "watchers": 10,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "cobaltstrike-openbeacon",
+      "name": "CobaltStrike_OpenBeacon",
+      "fullName": "ElJaviLuki/CobaltStrike_OpenBeacon",
+      "category": "Other",
+      "stars": 270,
+      "author": "ElJaviLuki",
+      "avatar": "https://avatars.githubusercontent.com/u/42473691?v=4",
+      "desc": "CobaltStrike_OpenBeacon is a fully functional, from-scratch open-source implementation of the Cobalt Strike Beacon that provides transparent and flexible command-and-control capabilities for security professionals and enthusiasts.",
+      "demo": null,
+      "repoUrl": "https://github.com/ElJaviLuki/CobaltStrike_OpenBeacon",
+      "long1": "Fully functional, from-scratch alternative to the Cobalt Strike Beacon (red teaming tool), offering transparency and flexibility for security professionals and enthusiasts. Maintained by ElJaviLuki on GitHub, where it has earned 270 stars from the community.",
+      "long2": "It's actively developed around beacon, c, c2, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nCobaltStrike_OpenBeacon is an open-source implementation of the Cobalt Strike Beacon, written in C. It provides a fully functional command-and-control (C2) agent that can be built from scratch, giving security professionals and enthusiasts full visibility into the code and flexibility to customize their own beacon profiles. The project targets Windows environments and requires Visual Studio for compilation, along with the libtommath and libtomcrypt libraries for cryptographic operations.\n\n# Key Features\n- **From-scratch C2 agent** – Unlike reverse-engineered binaries, this implementation is built entirely from source, allowing developers to audit every line of code.  \n- **Customizable C2 profiles** – The `settings.h` header contains macros that define the beacon’s communication parameters; users supply their own configuration file to tailor the connection to any infrastructure.  \n- **Cross-platform cryptography** – Integration with libtomcrypt and libtommath provides a portable, high-performance toolkit for encryption, hashing, and number theory operations required by the beacon protocol.  \n- **Visual Studio project** – A ready-to-open solution file is included, simplifying build setup on Windows systems that have Visual Studio installed.  \n- **MIT license** – The code is released under a permissive license, enabling modification and redistribution for both research and commercial use.\n\n# Ecosystem and Community\nThe project’s ecosystem revolves around its dependencies and documentation. It relies on the open-source libraries libtommath (a fast multiple-precision integer library) and libtomcrypt (a modular cryptographic toolkit). Both are linked during the Visual Studio build process, and their source repositories are referenced in the README for easy access. Documentation is provided directly in the repository through a detailed README that explains prerequisites, build steps, and configuration of `settings.h`. The project’s license file confirms its MIT licensing terms, ensuring clarity on usage rights. No external plugins or integrations are listed; users configure the beacon solely via the supplied header template and Visual Studio build system.",
+      "stack": [
+        "Beacon",
+        "C",
+        "C2",
+        "Cobalt Strike"
+      ],
+      "updated": "3 years ago",
+      "pushedAt": "2024-03-12T22:32:57-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "beacon",
+        "c",
+        "c2",
+        "cobalt-strike",
+        "cobaltstrike",
+        "cybersecurity",
+        "payload"
+      ],
+      "forks": 54,
+      "issues": 2,
+      "watchers": 3,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "ecewo",
+      "name": "ecewo",
+      "fullName": "ecewo/ecewo",
+      "category": "DevTools",
+      "stars": 248,
+      "author": "ecewo",
+      "avatar": "https://avatars.githubusercontent.com/u/254168763?v=4",
+      "desc": "ecewo is an asynchronous, single-threaded web framework written in C that provides an Express.js-style API for building HTTP/1.1 servers. It uses libuv for the event loop, llhttp for parsing, and a radix-tree router, all exposed through a single header and designed to be FFI-friendly.",
+      "demo": null,
+      "repoUrl": "https://github.com/ecewo/ecewo",
+      "long1": "Asynchronous web framework for C. Maintained by ecewo on GitHub, where it has earned 248 stars from the community.",
+      "long2": "It's actively developed around async, c, framework, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\necewo is an asynchronous web framework written in C that provides a lightweight, single-threaded event loop powered by libuv. It offers an Express.js-style API with routes, middleware, and handlers while keeping the public interface minimal through a single header file `ecewo.h`. Designed for performance and FFI friendliness, ecewo allows developers to build high-throughput HTTP/1.1 servers in pure C without manual memory management or complex boilerplate.\n\n# Key Features\n- **Event loop & async I/O** – Built on libuv with a custom arena allocator that frees request data automatically after the response is sent.\n- **HTTP/1.1 parsing** – Uses llhttp for fast, compliant request parsing and supports buffered bodies by default with optional streaming via middleware.\n- **Radix-tree router** – O(1) average route lookup using rax; supports dynamic parameters (`/users/:id`) and wildcard routes.\n- **Middleware system** – Global, path-prefix, and route-specific chains; per-request context storage for data passing between middleware and handlers.\n- **Typed response helpers** – `ecewo_send_text`, `ecewo_send_html`, `ecewo_send_json` and a generic send function with full status code support.\n- **Memory model** – Per-request arenas, app-lifetime arena, and pooled scratch arenas reduce heap churn; no manual frees required in user code.\n- **Extensibility** – Plugin loader (`ecewo_add`) allows adding functionality such as clustering, cookies, CORS, static file serving, WebSocket support, PostgreSQL integration, and more.\n- **Configuration knobs** – Max connections, backlog, idle timeout, request timeout, shutdown drain timeout, and listen address can be tuned before the server starts.\n\n# Ecosystem and Community\necewo supports a rich plugin ecosystem that extends core capabilities:\n- `ecewo-cluster` for multi-threading\n- `ecewo-cookie`, `ecewo-cors`, `ecewo-helmet`\n- `ecewo-fs`, `ecewo-static`, `ecewo-multipart`\n- `ecewo-https` for TLS, `ecewo-session` for session handling\n- `ecewo-ws` for WebSocket upgrades\n- `ecewo-postgres` for asynchronous PostgreSQL access\n- `ecewo-mock` for request mocking\n\nDocumentation is available in the `/docs` directory and includes sections on configuration, FFI bindings, and advanced integration patterns. The project is released under an open-source license that permits commercial use.\n\n# Use Cases\nDevelopers can quickly spin up a production-ready HTTP server with minimal code:\n\n```c\n#include \"ecewo.h\"\nvoid hello(ecewo_request_t *req, ecewo_response_t *res) {\n    ecewo_send_text(res, ECEWO_OK, \"Hello, World!\");\n}\nint main(void) {\n    ecewo_app_t *app = ecewo_create();\n    ECEWO_GET(app, \"/\", hello);\n    ecewo_listen(app, 3000);\n}\n```\n\nThe framework powers example applications such as a blog platform that combines ecewo with PostgreSQL for data persistence. Its single-threaded design and efficient memory handling make it suitable for microservices, API gateways, or embedded web servers where C performance is required.",
+      "stack": [
+        "Async",
+        "C",
+        "Framework",
+        "Web"
+      ],
+      "updated": "5 months ago",
+      "pushedAt": "2026-06-24T13:31:33-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 95,
+          "size": 0
+        },
+        {
+          "name": "CMake",
+          "pct": 4,
+          "size": 0
+        },
+        {
+          "name": "Makefile",
+          "pct": 1,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/ecewo/ecewo/releases/tag/v4.1.0",
+          "name": "v4.1.0"
+        },
+        {
+          "url": "https://github.com/ecewo/ecewo/releases/tag/v4.0.0",
+          "name": "v4.0.0"
+        },
+        {
+          "url": "https://github.com/ecewo/ecewo/releases/tag/v3.6.1",
+          "name": "v3.6.1"
+        },
+        {
+          "url": "https://github.com/ecewo/ecewo/releases/tag/v3.6.0",
+          "name": "v3.6.0"
+        },
+        {
+          "url": "https://github.com/ecewo/ecewo/releases/tag/v3.5.0",
+          "name": "v3.5.0"
+        }
+      ],
+      "topics": [
+        "async",
+        "c",
+        "framework",
+        "web",
+        "web-framework",
+        "express"
+      ],
+      "forks": 12,
+      "watchers": 8,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "book-note",
+      "name": "book-note",
+      "fullName": "lcp0578/book-note",
+      "category": "DevTools",
+      "stars": 161,
+      "author": "lcp0578",
+      "avatar": "https://avatars.githubusercontent.com/u/10859621?u=abc84d40c3d41168dfab5169d1dfa74994670092&v=4",
+      "desc": "Book-note is a personal knowledge-management repository that collects, organizes, and annotates reading materials across diverse subjects such as AI, water resources, and engineering.",
+      "demo": null,
+      "repoUrl": "https://github.com/lcp0578/book-note",
+      "long1": ":open_book: book note,读书笔记. Maintained by lcp0578 on GitHub, where it has earned 161 stars from the community.",
+      "long2": "It's actively developed around note, books, php, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nbook-note is a personal reading-management system written in C that helps users keep track of books, notes, and learning progress. The project was started on June 6 2017 by an individual who had accumulated many printed and electronic copies of books but lacked a coherent way to organize them. book-note provides a simple command-line interface for adding books, creating reading lists, and attaching notes to specific titles or chapters.\n\nThe repository contains a rich collection of categorized book references organized into folders such as **AI**, **Water**, **BIM**, **Mathematics**, **WebGL & three.js**, **Fortran**, **Computer Technology Exams**, and **PHP**. Each category hosts its own README that lists relevant titles, often with links to the books’ own documentation or supplementary resources. This structure turns book-note into a lightweight knowledge base where each entry can be expanded with personal annotations, making it useful for students, researchers, and lifelong learners who want a single place to store reading material and related insights.\n\n# Key Features\n- **Hierarchical Book Catalog** – Books are grouped by subject area (e.g., AI, Water Resources, BIM) and stored in nested directories. Each book folder contains a README that lists the title, author, publication details, and sometimes links to external resources or PDFs.\n- **Custom Reading Lists** – Users can create their own reading lists by adding books to dedicated folders. The README for each list can include goals, deadlines, or progress notes, allowing readers to track completion status.\n- **Note Attachment** – Within a book’s folder, users may add plain-text files that serve as personal annotations or summaries. These notes are versioned alongside the book metadata, ensuring that insights stay tied to the correct edition.\n- **Cross-Reference Links** – Some README files include hyperlinks to related books or external documentation (e.g., links to online courses or official manuals), enabling quick navigation between resources.\n- **Language and Platform Flexibility** – Although the core is written in C, the project relies only on standard POSIX utilities. It can be compiled on any Unix-like system with a C compiler, making it portable across Linux distributions, macOS, and other Unix variants.\n- **Extensible Structure** – The folder hierarchy is intentionally simple: top-level categories, subfolders for individual books, and optional note files. Users can add new categories or books without modifying code, simply by creating directories and README files.\n\nThe combination of a minimal C implementation with an organized directory layout gives book-note a lightweight footprint while still offering a structured way to manage large collections of reading material.",
+      "stack": [
+        "C",
+        "Note",
+        "Books",
+        "Php",
+        "Mysql"
+      ],
+      "updated": "7 months ago",
+      "pushedAt": "2026-05-07T04:43:11-06:00",
+      "license": "Apache-2.0",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 98,
+          "size": 0
+        },
+        {
+          "name": "Go",
+          "pct": 2,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "note",
+        "books",
+        "php",
+        "mysql",
+        "gis",
+        "redis",
+        "symfony",
+        "awk",
+        "javascript",
+        "webgis",
+        "unix",
+        "go"
+      ],
+      "forks": 43,
+      "watchers": 7,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "nginx-jwt-module",
+      "name": "nginx-jwt-module",
+      "fullName": "max-lt/nginx-jwt-module",
+      "category": "Authentication",
+      "stars": 110,
+      "author": "max-lt",
+      "avatar": "https://avatars.githubusercontent.com/u/9805205?v=4",
+      "desc": "The NGINX jwt module validates JSON Web Tokens within nginx, offering a lightweight, simple solution that can be used via headers or cookies and is distributed as a small Docker image or pre-built package.",
+      "demo": null,
+      "repoUrl": "https://github.com/max-lt/nginx-jwt-module",
+      "long1": "NGINX module to check for a valid JWT. Maintained by max-lt on GitHub, where it has earned 110 stars from the community.",
+      "long2": "It's actively developed around alpine, jwt, light, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nnginx-jwt-module is an NGINX module that validates JSON Web Tokens (JWT) for HTTP requests. It provides a lightweight solution that can be added to any NGINX deployment, allowing developers to protect routes with JWT authentication without installing large third-party libraries. The module supports both HMAC and RSA signatures and can extract claims or headers from the token into NGINX variables.\n\n# Key Features\n- **Lightweight Docker images** – Two official images are available: a standard build based on `nginx:alpine` (~400 KB larger than the base image) and a slim variant derived from `nginx:alpine-slim`. Both can be pulled from GitHub Container Registry.  \n- **Simple configuration directives** – `auth_jwt`, `auth_jwt_key`, `auth_jwt_alg`, and `auth_jwt_require` let you enable authentication, specify the key (hex, utf8, base64, or a PEM file), pin the expected algorithm, and add claim-based checks.  \n- **Variable extraction** – The module exposes `$jwt_claim_*`, `$jwt_header_*`, `$jwt_headers`, and `$jwt_payload` variables, all JSON-encoded, so claims can be used in access control or logging.  \n- **Pre-built Debian/Ubuntu packages** – Packages are available from the GetPageSpeed repository for Debian 12/13 and Ubuntu 20.04/22.04/24.04 (amd64 and arm64). Installing `nginx-module-jwt` automatically loads the module.  \n- **Dockerfile and Make support** – The source includes a Dockerfile that builds the image from the official NGINX Alpine base, and a Makefile with `make build`, `make test`, and `make docker` targets for local development.\n\n# Ecosystem and Community\nThe project provides several integration points:\n- **Docker Hub / GitHub Container Registry** – Images are built automatically by GitHub Actions (`docker.yml`).  \n- **APT repository** – The GetPageSpeed extras repository hosts pre-built packages; installation steps are documented in the README.  \n- **Documentation** – A comprehensive README contains a table of contents, quick start instructions, directive reference, and example configurations for header or cookie based authentication.  \n- **License** – The module is released under an open source license (see LICENSE file).  \n\n# Use Cases\nnginx-jwt-module can be used in scenarios where JWTs are already issued by an identity provider:\n- Protecting API endpoints that require a bearer token in the `Authorization` header.  \n- Validating tokens stored in cookies for web applications.  \n- Enforcing claim-based access control, such as requiring an `admin` role or a specific scope before allowing requests to sensitive routes.  \n- Redirecting unauthenticated users to a login page by using `error_page 401 = @login_err_redirect;`.  \n\nThese examples demonstrate how the module integrates directly into NGINX configuration files without additional runtime dependencies.",
+      "stack": [
+        "C",
+        "Alpine",
+        "Jwt",
+        "Light",
+        "Nginx"
+      ],
+      "updated": "10 months ago",
+      "pushedAt": "2026-02-03T14:37:47-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "alpine",
+        "jwt",
+        "light",
+        "nginx",
+        "nginx-jwt",
+        "nginx-module",
+        "nginx-proxy"
+      ],
+      "forks": 42,
+      "issues": 1,
+      "watchers": 2,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "cs50",
+      "name": "cs50",
+      "fullName": "endiliey/cs50",
+      "category": "Examples",
+      "stars": 99,
+      "author": "endiliey",
+      "avatar": "https://avatars.githubusercontent.com/u/17883920?u=0c9bcb0ad70e3ceb7eb10a8116f0a976c46624fa&v=4",
+      "desc": "A collection of C, Python, JavaScript, and Flask solutions to Harvard CS50 problem sets, including classic programming exercises, cryptography tools, image forensics utilities, a spellchecker, sentiment analysis scripts, and a stock-trading web app.",
+      "demo": null,
+      "repoUrl": "https://github.com/endiliey/cs50",
+      "long1": ":green_book: Problem sets for CS50 course by Harvard University. Maintained by endiliey on GitHub, where it has earned 99 stars from the community.",
+      "long2": "It's actively developed around cs, python, javascript, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nCS50 is a collection of problem sets from Harvard University’s introductory computer science course, CS50x. The repository contains C programs that solve classic algorithmic challenges—such as coin change, Caesar and Vigenère ciphers, the Game of Fifteen, image forensics, and spell checking—as well as Python rewrites of those exercises. It also includes Flask-based web projects that demonstrate data visualization, stock trading simulations, and map-based article searches. The project is aimed at students and educators who want ready-to-run examples that illustrate core CS50 concepts in both low-level C and high-level Python.\n\n# Key Features\n- **Comprehensive problem set implementations**  \n  - C programs for weeks 1–4: water bottle calculator, half-pyramid printer, greedy coin counter, Caesar and Vigenère ciphers, Game of Fifteen, image forensic tools (whodunit, resize, recover).  \n  - Python equivalents for the same exercises, enabling easier experimentation in a higher-level language.\n\n- **Flask web applications**  \n  - *Sentiments*: a Flask site that pulls a user’s recent tweets via the Twitter API, classifies them as positive or negative, and displays a pie chart.  \n  - *Finance*: a stock trading simulation built with Flask and SQLite, allowing users to buy and sell stocks in a mock market.  \n  - *Mashup*: a map-centric article search powered by Google Maps API, served through Flask.\n\n- **Cross-language learning resources**  \n  The repository juxtaposes C and Python solutions side-by-side, helping learners see how the same algorithm translates between languages.\n\n- **Command-line utilities**  \n  Each problem set includes a small executable that can be run from the terminal, with clear usage examples in the README.  \n\n- **Python dependencies listed**  \n  The `requirements.txt` files for each Flask project specify the exact packages needed (`flask`, `requests`, etc.), making setup straightforward.\n\n# Ecosystem and Community\nThe CS50 repository is maintained by the course’s official GitHub account, ensuring that all code reflects the latest curriculum. Documentation is embedded in the README with executable examples, and the projects rely on standard libraries such as SQLite for data persistence and the Twitter API for real-world data access. The Flask applications are compatible with any platform that supports Python 3 and can be run locally or deployed to services like Heroku or Render.",
+      "stack": [
+        "Cs",
+        "Python",
+        "C",
+        "Flask"
+      ],
+      "updated": "9 years ago",
+      "pushedAt": "2018-05-10T06:59:18-05:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 56,
+          "size": 0
+        },
+        {
+          "name": "Python",
+          "pct": 30,
+          "size": 0
+        },
+        {
+          "name": "HTML",
+          "pct": 14,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "cs",
+        "python",
+        "javascript",
+        "c",
+        "flask"
+      ],
+      "forks": 114,
+      "issues": 2,
+      "watchers": 16,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "flyarocket-gnc",
+      "name": "FlyARocket_GNC",
+      "fullName": "dmalyuta/FlyARocket_GNC",
+      "category": "Other",
+      "stars": 64,
+      "author": "dmalyuta",
+      "avatar": "https://avatars.githubusercontent.com/u/12475811?v=4",
+      "desc": "Fly-A-Rocket is a C-based flight software that controls a model rocket’s vertical attitude using a Reaction Control System (RCS), enabling stabilization around apogee during low-velocity flight.",
+      "demo": null,
+      "repoUrl": "https://github.com/dmalyuta/FlyARocket_GNC",
+      "long1": "Control software for a model rocket vertical stabilization Reaction Control System. Maintained by dmalyuta on GitHub, where it has earned 64 stars from the community.",
+      "long2": "It's actively developed around control-systems, filtering, gnc, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nFly-A-Rocket flight software is a C-based control system designed to stabilize a model rocket using a Reaction Control System (RCS). The project implements the FALCO-4 rocket’s attitude control, keeping the vehicle perfectly vertical around apogee at low velocities. It targets aerospace engineering students and hobbyists who need an open-source reference for RCS design, filtering, and guidance, navigation, and control (GNC) on small rockets.\n\nThe repository contains the complete source code, avionics firmware, and supporting tools required to fly the FALCO-4 rocket. The software runs on a Veroboard-based flight computer that interfaces with gyros, accelerometers, and RCS thrusters. Documentation, schematic layouts, and deployment instructions are provided in the `doc` directory, making it straightforward for users to replicate or adapt the system for their own model rockets.\n\n# Key Features\n- **Linear attitude control** – Implements a linear controller (FALCO-4) that processes inertial sensor data to generate RCS thrust commands, maintaining vertical orientation during low-velocity phases.\n- **Sensor filtering** – Uses Kalman or complementary filters (as described in the codebase) to fuse gyro and accelerometer readings, reducing noise and improving attitude estimation accuracy.\n- **Embedded C firmware** – Written entirely in C for portability across microcontrollers commonly used in hobbyist rockets; no external dependencies beyond standard libraries.\n- **Modular avionics layout** – The Veroboard schematic (`veroboard_layouts.svg`) shows a clear separation of power, sensor interfaces, and RCS control lines, facilitating hardware replication or modification.\n- **Open-source licensing** – All source files are released under an open license (as indicated in the repository headers), allowing free use, modification, and redistribution for educational or experimental purposes.\n- **Comprehensive documentation** – The `doc` folder contains design notes, flight test results, and hardware schematics, providing a complete reference for developers building similar RCS systems.\n\nThe codebase is organized into modules that handle sensor acquisition, state estimation, control law computation, and actuator command generation. Each module can be tested independently, enabling incremental development or integration with alternative sensors or actuators. The firmware also includes safety checks to prevent over-thrusting and to shut down the RCS if sensor data becomes unreliable.\n\nBy combining proven filtering techniques with a lightweight linear controller, Fly-A-Rocket offers a practical example of how to achieve stable vertical flight in a small rocket without relying on parachutes or aerodynamic fins. The project demonstrates that an actively controlled landing is feasible at model-rocket scales, providing a valuable learning platform for students and hobbyists interested in reusable launch vehicles and powered descent technologies.",
+      "stack": [
+        "C",
+        "Control Systems",
+        "Filtering",
+        "Gnc",
+        "Rocket"
+      ],
+      "updated": "10 years ago",
+      "pushedAt": "2017-03-03T12:33:26-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "control-systems",
+        "filtering",
+        "gnc",
+        "rocket"
+      ],
+      "forks": 20,
+      "watchers": 3,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "projects",
+      "name": "Projects",
+      "fullName": "zhonghuasheng/Projects",
+      "category": "DevTools",
+      "stars": 54,
+      "author": "zhonghuasheng",
+      "avatar": "https://avatars.githubusercontent.com/u/16185320?u=7a9de32f4adac8d055e3f955ad62ad24c952e830&v=4",
+      "desc": "A collection of practical Java/C projects including a seckill demo, music store upgrades, Redis source-code annotations, and microservices scaffolding built with Spring Cloud Alibaba.",
+      "demo": "http://musicstore.anythy.cn",
+      "repoUrl": "https://github.com/zhonghuasheng/Projects",
+      "long1": "秒杀，音乐商店项目实战，Redis源码，推荐系统. Maintained by zhonghuasheng on GitHub, where it has earned 54 stars from the community.",
+      "long2": "It's actively developed around jsp-servlet-mysql, jdbc, mysql, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nProjects is a collection of practical Java-based web applications that demonstrate common e-commerce patterns such as flash sales, music store catalogs, and real-time recommendation systems. The repository showcases how to combine Spring Boot, Redis, RabbitMQ, Thymeleaf, Bootstrap, and MySQL to build scalable, high-throughput services. It also includes a Redis 6.2.6 source code annotation module for educational purposes, illustrating internal data structures and command handling.\n\n# Key Features\n- **Flash Sale (Seckill) Engine** – Implements a high-concurrency purchase flow using Redis distributed locks and message queues to prevent overselling while maintaining low latency.\n- **Music Store Catalogs** – Two versions: a Spring Boot + Vue front end for modern single-page applications, and an older Java/JDBC + Servlet + JSP implementation that demonstrates classic MVC patterns with MySQL persistence.\n- **Recommendation System Skeleton** – Provides Spark Streaming integration to process user activity streams, feed data into Redis, and expose recommendations through REST endpoints.\n- **Redis Source Code Annotations** – A line-by-line commentary of the 6.2.6 Redis codebase, useful for developers who want to understand how commands are parsed, executed, and persisted internally.\n- **Microservices Scaffold (Spring Cloud Alibaba)** – A lightweight starter that can be forked to create a microservice architecture with service discovery, circuit breakers, and distributed configuration.\n- **Message-Driven Architecture** – Uses RabbitMQ for decoupling order processing from inventory updates, ensuring reliable delivery even under peak load.\n- **Front-end Integration** – Bootstrap styling and Thymeleaf templates provide responsive user interfaces without heavy JavaScript frameworks, keeping the stack lightweight.\n\nThese components illustrate how to build end-to-end e-commerce solutions with proven open-source technologies.",
+      "stack": [
+        "C",
+        "Jsp Servlet Mysql",
+        "Jdbc",
+        "Mysql",
+        "Jquery"
+      ],
+      "updated": "4 years ago",
+      "pushedAt": "2023-02-02T13:21:03-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 82,
+          "size": 0
+        },
+        {
+          "name": "Java",
+          "pct": 9,
+          "size": 0
+        },
+        {
+          "name": "Tcl",
+          "pct": 9,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "jsp-servlet-mysql",
+        "jdbc",
+        "mysql",
+        "jquery",
+        "redis",
+        "springcloud",
+        "springcloudalibaba",
+        "spark-streaming"
+      ],
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "nodevfee-phoenixminer",
+      "name": "nodevfee-phoenixminer",
+      "fullName": "jess-cyber777/nodevfee-phoenixminer",
+      "category": "Other",
+      "stars": 44,
+      "author": "jess-cyber777",
+      "avatar": "https://avatars.githubusercontent.com/u/84282681?v=4",
+      "desc": "DevFeeCut is a lightweight C program that runs alongside PhoenixMiner to intercept devfee mining periods and redirect shares to the user’s wallet, supporting Ethermine and Nanopool without SSL.",
+      "demo": null,
+      "repoUrl": "https://github.com/jess-cyber777/nodevfee-phoenixminer",
+      "long1": "NoDevFee - Redirect devfee shares into your wallet using DevFeeCut v0.1 for PhoenixMiner. Maintained by jess-cyber777 on GitHub, where it has earned 44 stars from the community.",
+      "long2": "It's actively developed around cryptocurrency, devfee, devfee-remove, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nnodevfee-phoenixminer is a lightweight Windows utility that redirects devfee mining shares from PhoenixMiner into the user’s own wallet address. Designed for Ethereum miners using Ethermine or Nanopool, it intercepts TCP packets during devfee periods and rewrites them so the pool receives the shares instead of the default devfee account. The tool works with PhoenixMiner versions up to 5.6d and requires .NET Framework 4.7.2.\n\n# Key Features\n- **DevFee interception** – Captures devfee mining packets in real time and redirects them to a user-specified wallet address.\n- **On-the-fly pool modification** – Alters the destination of shares without restarting PhoenixMiner, keeping mining uninterrupted.\n- **WinDivert integration** – Utilizes the WinDivert library for packet capture and modification, ensuring low overhead on Windows systems.\n- **Easy startup sequence** – Run `divert.exe` before launching PhoenixMiner; the tool automatically hooks into the mining process.\n- **Compatibility** – Supports Ethermine and Nanopool pools with non-SSL Ethereum traffic.\n- **Visual confirmation** – Screenshots in the README show success messages and wallet address changes, allowing quick verification.\n\n# Use Cases\n- **Maximizing miner revenue** – Miners who normally lose devfee shares can redirect those earnings to their own wallet, increasing overall profitability.\n- **Testing pool behavior** – By observing the `eth1.0` worker in a personal pool after starting the tool, miners can confirm that devfee packets are being rerouted correctly.\n- **Automated deployment** – Using tools like Startup Delayer, users can configure the utility to launch before PhoenixMiner on system boot, ensuring consistent operation across sessions.",
+      "stack": [
+        "C",
+        "Cryptocurrency",
+        "Devfee",
+        "Devfee Remove",
+        "Devfee Removed"
+      ],
+      "updated": "6 years ago",
+      "pushedAt": "2021-05-20T15:55:11-05:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "cryptocurrency",
+        "devfee",
+        "devfee-remove",
+        "devfee-removed",
+        "eth",
+        "ethereum",
+        "ethermine",
+        "nanopool",
+        "nodevfee",
+        "nodevfee-mining",
+        "nofee",
+        "phoenix",
+        "phoenix-miner",
+        "phoenixminer"
+      ],
+      "forks": 25,
+      "issues": 5,
+      "watchers": 7,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "mtk-payloads",
+      "name": "mtk-payloads",
+      "fullName": "shomykohai/mtk-payloads",
+      "category": "Other",
+      "stars": 42,
+      "author": "shomykohai",
+      "avatar": "https://avatars.githubusercontent.com/u/61943525?v=4",
+      "desc": "shomykohai/mtk-payloads provides a collection of C payloads and libraries for MediaTek Download Agents, enabling tasks such as unlocking, flashing, and security bypass on V5/V6 devices, intended solely for educational use.",
+      "demo": null,
+      "repoUrl": "https://github.com/shomykohai/mtk-payloads",
+      "long1": "Payloads for MediaTek Download Agents. Maintained by shomykohai on GitHub, where it has earned 42 stars from the community.",
+      "long2": "It's actively developed around mediatek, mtk, payload, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nMTK Payloads is a collection of C-based payloads and libraries designed for MediaTek Download Agents. It provides tools that enable developers to unlock, flash, and manipulate MTK devices for educational purposes. The repository includes extensions for V5/XFlash and V6/XML agents, a small loader that adds the `boot_to` command, and specialized payloads such as a tethered BROM defuser for Legacy and V5 devices and a heap exploitation payload for V6 devices.\n\n# Key Features\n- **DA Extensions** – Separate directories (`da_x`, `da_xml`) supply extensions tailored to V5/XFlash and V6/XML MediaTek Download Agents.  \n- **Extloader Loader** – A lightweight loader that injects the `boot_to` command, simplifying the integration of additional DA extensions.  \n- **BROM Defuse Payload** – The `brom_defuse` payload disables security on Legacy and V5 devices while remaining tethered to the host system.  \n- **Heap Exploit Payload** – `hakujoudai` exploits the heapb8 vulnerability in V6 agents, providing a targeted attack vector for research.  \n- **SLA Skip Payload** – The `sla_xml` payload bypasses the DA SLA check on V6 Download Agents, allowing uninterrupted operation.  \n- **Open-Source Licensing** – Distributed under AGPL-3.0 with individual file licenses where applicable, ensuring compliance and transparency.\n\n# Use Cases\nDevelopers working with MediaTek hardware can use MTK Payloads to:\n- Unlock devices for custom firmware flashing or recovery mode access.  \n- Flash new images onto V5/XFlash and V6/XML agents without relying on proprietary tools.  \n- Test security defenses by deploying the BROM defuser or heap exploitation payloads in controlled environments.  \n- Skip SLA checks during automated testing or deployment pipelines with the `sla_xml` helper.  \n\nThese use cases demonstrate how MTK Payloads supports both educational research and practical device manipulation for MediaTek platforms.",
+      "stack": [
+        "C",
+        "Mediatek",
+        "Mtk",
+        "Payload",
+        "Penumbra"
+      ],
+      "updated": "5 months ago",
+      "pushedAt": "2026-07-01T17:01:25-06:00",
+      "license": "AGPL-3.0",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 94.36573790858304,
+          "size": 350162
+        },
+        {
+          "name": "Makefile",
+          "pct": 3.215574461892532,
+          "size": 11932
+        },
+        {
+          "name": "Linker Script",
+          "pct": 1.495948192923688,
+          "size": 5551
+        },
+        {
+          "name": "Shell",
+          "pct": 0.4090883366705384,
+          "size": 1518
+        },
+        {
+          "name": "Assembly",
+          "pct": 0.27056962451727307,
+          "size": 1004
+        },
+        {
+          "name": "Nix",
+          "pct": 0.24308147541292857,
+          "size": 902
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "mediatek",
+        "mtk",
+        "payload",
+        "penumbra"
+      ],
+      "forks": 8,
+      "issues": 1,
+      "watchers": 1,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "cs50x",
+      "name": "CS50x",
+      "fullName": "yasingunay/CS50x",
+      "category": "Examples",
+      "stars": 37,
+      "author": "yasingunay",
+      "avatar": "https://avatars.githubusercontent.com/u/88950012?u=a75ba3864453ad1233afea723a9a43e9f136576f&v=4",
+      "desc": "CS50x is Harvard University’s free introductory course on computer science and programming, taught by David J. Malan; it teaches algorithmic thinking, problem solving, and fundamentals of C, Python, SQL, HTML/CSS/JavaScript through hands-on projects.",
+      "demo": "https://cs50.harvard.edu/x/2023/",
+      "repoUrl": "https://github.com/yasingunay/CS50x",
+      "long1": "This is CS50x , Harvard University's introduction to the intellectual enterprises of computer science and the art of programming for majors and non-majors alike, with or without prior programming experience. An entry-level course taught by David J. Malan, CS50x teaches students how to think algorithmically and solve problems efficiently. Maintained by yasingunay on GitHub, where it has earned 37 stars from the community.",
+      "long2": "It's actively developed around algorithms, c, css, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nCS50x is Harvard University’s free, open-source introduction to computer science. The course covers computational thinking, abstraction, algorithms, data structures, and software engineering fundamentals. It teaches programming in C, then transitions to Python, SQL, HTML, CSS, and JavaScript, giving students a full stack skill set. CS50x is designed for anyone—students, self-learners, or educators—who wants to understand how computers work and how to solve problems with code.\n\n# Key Features\n\n- **Comprehensive curriculum**: Eleven weeks of lectures, problem sets, and projects that progress from low-level C programming to high-level web development.\n- **Language progression**: Starts with C to build a foundation in memory management and control flow, then moves to Python for easier syntax and rapid prototyping.\n- **Full stack exposure**: Introduces SQL for database interaction and HTML/CSS/JavaScript for building interactive web pages.\n- **OpenCourseWare format**: All materials are freely available online, allowing anyone to follow the course at their own pace.\n- **Community support**: Students can create an edX account to submit problem sets and receive feedback; discussion forums and social media channels (Facebook, Twitter, Reddit) provide additional help.\n- **Certification options**: Optional verified certificates through edX for those who want formal recognition of completion.\n\n# Ecosystem and Community\n\nCS50x is released under a permissive license that allows adaptation and reuse in other courses. Detailed documentation is available on the course website, including lecture notes, problem set instructions, and project guidelines. The course community engages via multiple channels:\n\n- **edX discussion forums** for assignment help and peer interaction.\n- **Social media groups** (Facebook, Twitter, Reddit) where students share insights and resources.\n- **GitHub repository** hosts the source code for lectures and assignments, enabling contributors to review or fork materials.\n\nThese resources create a supportive learning environment that extends beyond the classroom, encouraging collaboration and continuous improvement of the course content.",
+      "stack": [
+        "Algorithms",
+        "C",
+        "Css",
+        "Data Structures"
+      ],
+      "updated": "3 years ago",
+      "pushedAt": "2023-09-02T11:33:52-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 50,
+          "size": 0
+        },
+        {
+          "name": "HTML",
+          "pct": 31,
+          "size": 0
+        },
+        {
+          "name": "Python",
+          "pct": 19,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "algorithms",
+        "c",
+        "css",
+        "data-structures",
+        "html",
+        "javascript",
+        "python",
+        "sql",
+        "abstraction",
+        "encapsulation",
+        "security",
+        "software-engineering"
+      ],
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "flipper-zero-ghost-camera-detector",
+      "name": "Flipper-Zero-Ghost-Camera-Detector",
+      "fullName": "sacriphanius/Flipper-Zero-Ghost-Camera-Detector",
+      "category": "Apps",
+      "stars": 37,
+      "author": "sacriphanius",
+      "avatar": "https://avatars.githubusercontent.com/u/70727291?u=44b5296cce3acaaac94854f39ab5a6bdb02fbe83&v=4",
+      "desc": "Sobe turns a Flipper Zero into an infrared camera detector that passively scans for 38 kHz IR modulation and actively sends pulses to detect lens reflections, providing real-time probability scores using only the device’s internal hardware.",
+      "demo": null,
+      "repoUrl": "https://github.com/sacriphanius/Flipper-Zero-Ghost-Camera-Detector",
+      "long1": "Sobe is a research and educational anti-surveillance tool for Flipper Zero. It turns your device into an infrared camera detector using only internal hardware. Maintained by sacriphanius on GitHub, where it has earned 37 stars from the community.",
+      "long2": "It's actively developed around camera, detector, flipper-zero, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nSobe is an infrared camera detector application for the Flipper Zero that turns the device into a professional-grade IR surveillance countermeasure tool. It scans for the 38 kHz modulation common in night-vision cameras and can actively sweep with IR pulses to detect lens backscatter. The app runs entirely on the Flipper’s internal hardware, but also supports optional external IR transmitters or receivers for advanced users.\n\n# Key Features\n- **Passive surveillance** – continuously monitors ambient IR noise at 38 kHz, displaying a real-time ambient level.\n- **Active reflection sweep** – emits short IR pulses and measures reflected signals to reveal camera lenses.\n- **Hardware selection menu** – choose between Internal Loop (safe, no extra hardware), External TX (torch mode) or External RX (sensor mode).\n- **Peak hold indicator** – remembers the highest recent reflection spike for easier visual confirmation.\n- **Probability scoring** – heuristic algorithm outputs a 0-100 % confidence score that a camera is present.\n- **High-speed scanning** – ~40 Hz scan rate with a 100 ms analysis window, enabling near real-time feedback.\n\n# Use Cases\nSobe can be used by security researchers and privacy advocates to detect hidden infrared cameras in environments such as offices, homes, or public spaces. Typical scenarios include:\n- **Remote-control testing** – pointing a TV or AC remote at the Flipper raises the probability score due to 38 kHz modulation.\n- **Mirror reflection test** – directing the active sweep at a mirror produces a high reflect spike that simulates lens backscatter.\n- **Room sweeps** – using External TX mode with an IR torch allows sweeping large areas quickly, while Internal Loop mode provides a safe baseline scan without additional equipment.",
+      "stack": [
+        "C",
+        "Camera",
+        "Detector",
+        "Flipper Zero",
+        "Flipper Zero Application"
+      ],
+      "updated": "10 months ago",
+      "pushedAt": "2026-02-12T03:17:45-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/sacriphanius/Flipper-Zero-Ghost-Camera-Detector/releases/tag/V2.00",
+          "name": "V2.00"
+        },
+        {
+          "url": "https://github.com/sacriphanius/Flipper-Zero-Ghost-Camera-Detector/releases/tag/V_1.0.0",
+          "name": "V_1.0.0"
+        }
+      ],
+      "topics": [
+        "camera",
+        "detector",
+        "flipper-zero",
+        "flipper-zero-application",
+        "flipperzero",
+        "ghost",
+        "infrared",
+        "infrared-sensors",
+        "ir"
+      ],
+      "forks": 3,
+      "watchers": 1,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "ps4-ftp",
+      "name": "ps4-ftp",
+      "fullName": "hippie68/ps4-ftp",
+      "category": "DevTools",
+      "stars": 35,
+      "author": "hippie68",
+      "avatar": "https://avatars.githubusercontent.com/u/65259318?v=4",
+      "desc": "ps4-ftp is a C-based FTP server payload for PlayStation 4 that fixes numerous bugs from FTPS4 and adds full command support; it also provides an anonymous FTP server for Linux, with logging, debugging, and optional read-only mode.",
+      "demo": null,
+      "repoUrl": "https://github.com/hippie68/ps4-ftp",
+      "long1": "Improved FTP server payload for PS4 and command line FTP server for Linux. Maintained by hippie68 on GitHub, where it has earned 35 stars from the community.",
+      "long2": "It's actively developed around ftp, linux, payload, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nps4-ftp is an FTP server payload designed for the PlayStation 4 and a command-line FTP server that also runs on Linux. It improves upon the original FTPS4 payload by fixing several critical bugs, adding new FTP commands, and enabling anonymous file serving from any Unix-like system. The project targets developers who need a lightweight, reliable FTP service on PS4 hardware or in a Linux environment, especially for testing, debugging, or data transfer tasks that require compatibility with standard FTP clients.\n\nThe server is written in C and compiled with the PS4 payload SDK or GCC for Linux. It supports anonymous access by default, can be switched to read-only mode, and logs full client/server dialogues for troubleshooting. The codebase includes a set of bug fixes that address memory leaks, integer overflows, incorrect file size reporting, and other issues that previously caused crashes or data corruption.\n\n# Key Features\n\n- **Cross-platform support** – runs as a PS4 payload or as a native Linux binary on any Unix-like system.\n- **Full FTP command set** – implements NLST, MDTM, MLSD, MLST, OPTS, SITE CHMOD, and SITE UMASK in addition to standard commands.\n- **Resume handling** – supports REST markers for both uploads and downloads, with correct behavior after cancellations or errors.\n- **Large file support** – fixes integer overflow that affected files larger than 4 GiB, ensuring proper resumption and size reporting.\n- **Debug output** – optional compilation flag `DEBUG_PS4` (or `-DDEBUG`) enables detailed client/server logs sent to a specified port for real-time inspection.\n- **Memory management improvements** – eliminates leaks caused by repeated payload loads or long command sequences; uses unique temporary files per transfer to avoid decryption corruption.\n- **Graceful shutdown** – accepts the custom FTP command `SHUTDOWN` to terminate the server cleanly, whether running on PS4 or Linux.\n- **Logging and diagnostics** – prints connection events, command responses, and error messages to standard output; can be redirected for persistent logs.\n\n# Use Cases\n\n- **PS4 development testing** – developers can load the payload into a PS4 console to verify FTP transfer reliability during firmware or game development cycles.\n- **Linux file sharing** – deploy the compiled binary on a server to provide anonymous FTP access to a directory, useful for distributing build artifacts or large datasets without requiring authentication.\n- **Debugging network tools** – the debug mode allows engineers to capture detailed traffic between an FTP client and the payload, aiding in troubleshooting protocol compliance issues.\n- **Educational projects** – students learning about embedded systems or network protocols can study the source code to understand how a minimal FTP server operates on constrained hardware.\n\nThe project is maintained under the open-source license specified in its repository, with documentation available in the README and accompanying scripts for testing common FTP client behaviors.",
+      "stack": [
+        "C",
+        "Ftp",
+        "Linux",
+        "Payload",
+        "Ps4"
+      ],
+      "updated": "10 months ago",
+      "pushedAt": "2026-01-26T11:23:13-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "ftp",
+        "linux",
+        "payload",
+        "ps4",
+        "server"
+      ],
+      "forks": 4,
+      "issues": 2,
+      "watchers": 2,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "nip44",
+      "name": "nip44",
+      "fullName": "paulmillr/nip44",
+      "category": "DevTools",
+      "stars": 34,
+      "author": "paulmillr",
+      "avatar": "https://avatars.githubusercontent.com/u/574696?v=4",
+      "desc": "paulmillr/nip44 implements the NIP-44 specification for encrypted messages on the Nostr network, providing libraries and tools to encode and decode secure communications between users.",
+      "demo": "https://nostr.com",
+      "repoUrl": "https://github.com/paulmillr/nip44",
+      "long1": "NIP44 encrypted messages for nostr. Spec and implementations. Maintained by paulmillr on GitHub, where it has earned 34 stars from the community.",
+      "long2": "It's actively developed around encrypted, encryption, fsharp, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nnip44 is an open-source specification that defines how to encrypt and decrypt messages on the Nostr protocol. It provides a standard, user-controlled encryption scheme so that private conversations can be sent through public relays without exposing content to intermediaries. Developers building Nostr clients or libraries can use nip44 to add end-to-end encryption for direct messaging, channel posts, or any payload that requires confidentiality.\n\n# Key Features\n- **Standardized Encryption**: Implements the NIP-44 algorithm for symmetric key exchange and message protection.\n- **Cross-Language Support**: Reference implementations are available in F#, Go, Kotlin, Rust, and TypeScript, enabling integration across web, mobile, and backend platforms.\n- **Relay Compatibility**: Works with any Nostr relay that accepts standard events; encrypted messages can be published to relays such as `relay.nostr.com`, `relay.damus.io`, or `nostr.bitcoiner.social`.\n- **User-Controlled Keys**: Encryption keys are derived from the sender’s private key and a shared secret, ensuring only intended recipients can decrypt.\n- **Lightweight Integration**: The specification is concise, making it easy to embed into existing Nostr libraries without significant overhead.\n\n# Use Cases\n- Secure direct messaging between Nostr users.  \n- Protect sensitive content in public channels while still using the decentralized relay network.  \n- Implement encrypted data streams for applications that rely on Nostr as a transport layer.",
+      "stack": [
+        "C",
+        "Encrypted",
+        "Encryption",
+        "Fsharp",
+        "Go"
+      ],
+      "updated": "2 years ago",
+      "pushedAt": "2024-12-04T13:17:19-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "encrypted",
+        "encryption",
+        "fsharp",
+        "go",
+        "kotlin",
+        "nip44",
+        "nostr",
+        "payload",
+        "rust",
+        "secure",
+        "typescript"
+      ],
+      "forks": 11,
+      "issues": 2,
+      "watchers": 2,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "cordova-plugin-sip",
+      "name": "cordova-plugin-sip",
+      "fullName": "sezerkorkmaz/cordova-plugin-sip",
+      "category": "Mobile",
+      "stars": 30,
+      "author": "sezerkorkmaz",
+      "avatar": "https://avatars.githubusercontent.com/u/25198118?u=64f21ef111b35bff9db98e8041bc26f167d81472&v=4",
+      "desc": "Cordova-plugin-sip provides SIP call functionality for Cordova/PhoneGap apps on iOS and Android using the Linphone framework, enabling registration, calling, answering, hanging up, and event handling via JavaScript.",
+      "demo": null,
+      "repoUrl": "https://github.com/sezerkorkmaz/cordova-plugin-sip",
+      "long1": "Cordova Plugin For SIP Calls (IOS, Android) (Linphone Framework). Maintained by sezerkorkmaz on GitHub, where it has earned 30 stars from the community.",
+      "long2": "It's actively developed around cordova-plugin, android, ios, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\ncordova-plugin-sip is a Cordova plugin that enables SIP voice calls on iOS and Android devices using the Linphone framework. It provides a JavaScript API for registering with a SIP server, making and receiving calls, and handling call events within hybrid mobile applications.\n\nThe plugin exposes methods such as `login`, `call`, `listenCall`, `hangup`, and event callbacks that allow developers to integrate real-time voice communication into Cordova or PhoneGap projects. It supports common SIP features like registration success notifications, incoming call prompts, and connection state handling.\n\n# Key Features\n\n- **Cross-platform SIP support** – Works on both iOS and Android with the same JavaScript interface.\n- **Linphone integration** – Utilizes the Linphone SDK for media streaming, providing reliable audio codecs and NAT traversal.\n- **Event callbacks** – `events` function receives status strings (`RegistrationSuccess`, `Incoming`, `Connected`, `Error`, `End`) to drive UI logic.\n- **Call control** – Methods to initiate a call (`call`), accept an incoming call (`accept`), and terminate a session (`hangup`).\n- **TypeScript support** – Partial TypeScript definitions are available, easing integration in modern codebases.\n- **Permission guidance** – Documentation lists required iOS permissions for camera and microphone access.\n\n# Ecosystem and Community\n\nThe plugin is documented with clear build instructions for iOS, including header search paths and bridging header imports for Linphone headers. Android usage requires only deployment and execution steps as described in the README. The repository includes example JavaScript code that demonstrates registration, call initiation, listening for events, and handling user prompts on incoming calls. No additional external plugins or libraries are required beyond Cordova’s standard runtime and the bundled Linphone framework.",
+      "stack": [
+        "C",
+        "Cordova Plugin",
+        "Android",
+        "Ios",
+        "Sip"
+      ],
+      "updated": "6 years ago",
+      "pushedAt": "2021-05-07T01:27:57-05:00",
+      "license": "GPL-3.0",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 91,
+          "size": 0
+        },
+        {
+          "name": "C++",
+          "pct": 8,
+          "size": 0
+        },
+        {
+          "name": "Java",
+          "pct": 1,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/sezerkorkmaz/cordova-plugin-sip/releases/tag/1.0.0",
+          "name": "1.0.0"
+        }
+      ],
+      "topics": [
+        "cordova-plugin",
+        "android",
+        "ios",
+        "sip",
+        "sip-server",
+        "linphone",
+        "onsip",
+        "ionic"
+      ],
+      "forks": 44,
+      "issues": 12,
+      "watchers": 5,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "ghostinjector",
+      "name": "GhostInjector",
+      "fullName": "woldann/GhostInjector",
+      "category": "Apps",
+      "stars": 29,
+      "author": "woldann",
+      "avatar": "https://avatars.githubusercontent.com/u/201442086?u=e66d2c23fd4009d0305ac680c40278eb4643043d&v=4",
+      "desc": "GhostInjector stealthily injects a DLL into another process by hijacking an existing thread and invoking LoadLibraryA through remote gadgets, avoiding OpenProcess, CreateRemoteThread, and WriteProcessMemory.",
+      "demo": null,
+      "repoUrl": "https://github.com/woldann/GhostInjector",
+      "long1": "Stealthy DLL injector using thread hijacking and remote gadgets — no OpenProcess or CreateRemoteThread. Maintained by woldann on GitHub, where it has earned 29 stars from the community.",
+      "long2": "It's actively developed around dll-hijacking, dllinjector, game-hacking, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nGhostInjector is a stealthy DLL injector written in C that bypasses common Windows injection APIs such as `OpenProcess`, `CreateRemoteThread`, and `WriteProcessMemory`. It achieves silent code execution by hijacking an existing thread in the target process and using pre-existing remote gadgets to call `LoadLibraryA`. The tool is designed for developers who need a low-visibility method of injecting DLLs into Windows applications, especially for game hacking or reverse engineering scenarios where detection must be minimized.\n\nThe injector accepts either a thread ID or a process ID followed by the path to the DLL to load. It locates a suitable thread, finds `LoadLibraryA` inside the target, allocates memory for the DLL path using the target’s own `malloc`, writes the path with functions like `memset` or `fread`, and then redirects the chosen thread to execute `LoadLibraryA`. Because it never opens the process handle directly or creates a new thread, standard anti-inject tools that monitor these API calls are bypassed.\n\n# Key Features\n\n- **No OpenProcess** – The injector does not request a process handle; it operates solely through thread manipulation.\n- **No CreateRemoteThread** – Thread hijacking replaces the need for remote thread creation.\n- **Thread Hijacking with LoadLibraryA** – Directly redirects an existing thread to load the DLL, keeping the target’s execution flow intact.\n- **Remote Gadget Utilization** – Uses gadgets already present in the target process (e.g., `malloc`, `memset`, `fread`) for memory allocation and writing.\n- **Self-Contained Memory Management** – Allocates and writes the DLL path inside the target using its own memory functions, avoiding external memory operations.\n- **Silent Operation** – Avoids common detection vectors by not calling monitored APIs or creating new threads.\n- **Cross-Architecture Support** – Works with both 32-bit and 64-bit targets (injector-x64 support).\n- **Command-Line Interface** – Simple usage: `ghostinjector.exe  `.\n\nThese characteristics make GhostInjector a focused solution for scenarios that demand minimal footprint while still achieving reliable DLL injection into Windows processes.",
+      "stack": [
+        "C",
+        "Dll Hijacking",
+        "Dllinjector",
+        "Game Hacking",
+        "Hacking Tools"
+      ],
+      "updated": "1 year ago",
+      "pushedAt": "2025-11-30T22:57:27-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 74,
+          "size": 0
+        },
+        {
+          "name": "CMake",
+          "pct": 26,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/woldann/GhostInjector/releases/tag/latest",
+          "name": "latest"
+        }
+      ],
+      "topics": [
+        "dll-hijacking",
+        "dllinjector",
+        "game-hacking",
+        "hacking-tools",
+        "injector-x64",
+        "silent",
+        "windows",
+        "dll-injection",
+        "dll-injector",
+        "ghost",
+        "injection",
+        "injector"
+      ],
+      "forks": 3,
+      "issues": 1,
+      "watchers": 3,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "bfpilot",
+      "name": "BFpilot",
+      "fullName": "ItsBlurf/BFpilot",
+      "category": "UI Kits",
+      "stars": 27,
+      "author": "ItsBlurf",
+      "avatar": "https://avatars.githubusercontent.com/u/192821704?v=4",
+      "desc": "BFpilot is a lightweight web-based file manager for the PS5 that runs as a single ELF payload and provides browsing, editing, uploading, downloading, archive extraction, SMB sharing, and PKG installation via the console browser or any networked device.",
+      "demo": null,
+      "repoUrl": "https://github.com/ItsBlurf/BFpilot",
+      "long1": "Lightweight PS5 file manager that is browser based. Maintained by ItsBlurf on GitHub, where it has earned 27 stars from the community.",
+      "long2": "It's actively developed around file-manager, homebrew, payload, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nBFpilot is a lightweight web-based file manager designed for the PlayStation 5. It runs as a single `bfpilot.elf` payload that can be loaded onto the console and accessed from any browser on the same network. Developers who need to organize, transfer, or modify files on a PS5 firmware build will find BFpilot useful because it provides a familiar file-browser interface without requiring additional software on the host machine.\n\nThe project is written in C and built with the PS5 payload SDK 0.45 and LLVM 23.1.4. It supports firmware 11.60 and can be deployed by sending the ELF to the console over port 9021, after which the user opens `http://:5905/` in a browser. BFpilot automatically registers as a Media tile on the PS5 home screen, so no separate installer is needed.\n\n# Key Features\n\nBFpilot offers a comprehensive set of file-management operations that are typically missing from the native PS5 interface:\n\n- **Basic file actions** – Browse directories; copy, move, rename, delete, and change permissions for files and folders.\n- **Upload and download** – Transfer single files or entire folders. Downloads can be requested individually or as a TAR archive.\n- **Network shares** – Connect to SMB 2/3 servers for direct file transfers, editing, and PKG access. The payload handles authentication and mounts the share over the local network.\n- **Archive extraction** – Support for ZIP/ZIPX, RAR, 7z, and additional formats listed in the documentation. Encrypted and split archives are extracted when possible.\n- **Batch processing** – Queue multiple extractions, merge folders, and review operation results after completion.\n- **Search and editing** – Index paths for quick search; edit text files directly within the browser; view image thumbnails.\n- **Payload loading** – Load ELF/BIN/JS payloads from local storage or SMB hosts. Submit PKG files for installation without leaving the web UI.\n- **Controller integration** – The PS5 controller can be used to navigate: R1 opens items, Square toggles selection, and X performs normal browser actions.\n\nThe interface is responsive and works on both the console’s built-in browser and external devices such as PCs or mobile phones. BFpilot stores configuration and logs in `/data/BFpilot` on the PS5, and binary checksums are provided via `SHA256SUMS`.\n\nDocumentation covers archive extraction details, installation procedures, temporary file handling, transfer performance, and a folder-size API. The project is released under the MIT license, with third-party notices listed in `NOTICE.md`. Support for the tool can be requested through PayPal or cryptocurrency addresses supplied in the README.",
+      "stack": [
+        "C",
+        "File Manager",
+        "Homebrew",
+        "Payload",
+        "Ps5"
+      ],
+      "updated": "5 months ago",
+      "pushedAt": "2026-07-13T13:56:24-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 46.74343918142763,
+          "size": 211192
+        },
+        {
+          "name": "HTML",
+          "pct": 19.11108848611477,
+          "size": 86346
+        },
+        {
+          "name": "C++",
+          "pct": 16.212310014585746,
+          "size": 73249
+        },
+        {
+          "name": "Python",
+          "pct": 13.246025439840995,
+          "size": 59847
+        },
+        {
+          "name": "Makefile",
+          "pct": 3.6891532078678915,
+          "size": 16668
+        },
+        {
+          "name": "Shell",
+          "pct": 0.9623493009245017,
+          "size": 4348
+        },
+        {
+          "name": "Batchfile",
+          "pct": 0.035634369238464754,
+          "size": 161
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "file-manager",
+        "homebrew",
+        "payload",
+        "ps5",
+        "web-ui"
+      ],
+      "forks": 2,
+      "issues": 3,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "flight-controller-v2",
+      "name": "flight-controller-v2",
+      "fullName": "hiteshbhoyar03/flight-controller-v2",
+      "category": "Blogs",
+      "stars": 26,
+      "author": "hiteshbhoyar03",
+      "avatar": "https://avatars.githubusercontent.com/u/124064638?v=4",
+      "desc": "Flight Controller Rev2 is an open-source dual-MCU system built around STM32H753VI processors that integrates IMU, GPS, barometer and magnetometer sensors, supports PWM outputs for ESCs/servos, and provides UART, SPI, I²C interfaces for UAV telemetry.",
+      "demo": null,
+      "repoUrl": "https://github.com/hiteshbhoyar03/flight-controller-v2",
+      "long1": "Open-source dual-mcu flight controller designed with Stm32H7, featuring full sensor integration (IMU, GPS,baro, mag ), PWM protocol support , and UAV interfaces . Hardware and firmware developed for learning and portfolio purposes. Maintained by hiteshbhoyar03 on GitHub, where it has earned 26 stars from the community.",
+      "long2": "It's actively developed around bmi088, drone, drones, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\n**Flight Controller Rev2** is an open-source dual-MCU flight controller built around two STM32H753VI Cortex-M7 processors. It delivers full sensor integration—including IMU (BMI088, ICM-42688-P, ICM-45686), barometers (MS5611, ICP-20100), magnetometer (MMC5983MA) and a NEO-M9N GPS module—alongside comprehensive PWM and RC protocols for drones, UAVs or hobby rockets. The design is aimed at embedded systems developers who want a complete hardware-software co-design example that can be studied, modified, or used as a learning platform.\n\n# Key Features\n\n- **Dual-Processor Architecture** – Main Processor handles flight logic; Co-Processor manages sensor acquisition and preprocessing via UART and shared GPIOs.\n- **High-Performance STM32H7 MCUs** – 400 MHz Cortex-M7 cores with 2 MB flash and 1 MB RAM per chip, enabling real-time control loops.\n- **Extensive Sensor Suite** – Integrated IMU (BMI088, ICM series), barometers (MS5611, ICP-20100), magnetometer (MMC5983MA) and NEO-M9N GPS for full attitude, altitude and position data.\n- **Modular Firmware Architecture** – Layered design in STM32CubeIDE with completed modules: sensor drivers, GPS parsing, PWM protocols (Oneshot42/125, Multishot, DShot 150/300/600/1200), RC protocols (IBUS, SBUS, CRSF), SPI abstraction, EEPROM configuration.\n- **PWM and RC Support** – 16 PWM channels for ESCs or servos; support for popular RC links used in hobby UAVs.\n- **Communication Interfaces** – UART, I2C, SPI, USB OTG FS for firmware upload, debugging, and telemetry.\n- **Altium Designer PCB Design** – 100 mm × 76 mm 4-layer layout with detailed schematics; ready for fabrication if desired.\n- **Open Source Licensing** – MIT License allows free use, modification, and redistribution.\n\n# Ecosystem and Community\n\nThe project is documented in a comprehensive README that outlines hardware specifications, firmware status, and development tools. The repository includes:\n\n- **Altium Designer files** for schematic and PCB layout.\n- **STM32CubeIDE project** with source code, build scripts, and peripheral configuration.\n- **Documentation** on sensor initialization, protocol implementation, and EEPROM handling.\n- **MIT License** file ensuring permissive use.\n\n# Use Cases\n\n- **Educational Demonstration** – A complete flight controller design for students or hobbyists to study embedded systems, PCB layout, and real-time control.\n- **Portfolio Showcase** – Developers can present a fully integrated hardware-software system in their portfolios.\n- **Prototype Development** – The dual-MCU architecture and modular firmware allow rapid prototyping of UAVs or small rockets before moving to production hardware.",
+      "stack": [
+        "C",
+        "Bmi088",
+        "Drone",
+        "Drones",
+        "Embedded"
+      ],
+      "updated": "1 year ago",
+      "pushedAt": "2025-11-03T08:33:13-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "bmi088",
+        "drone",
+        "drones",
+        "embedded",
+        "embedded-systems",
+        "flight-controller",
+        "icm45686",
+        "ms5611",
+        "rocket",
+        "stm32",
+        "uav",
+        "uavs"
+      ],
+      "forks": 7,
+      "issues": 1,
+      "watchers": 1,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "bin2js",
+      "name": "bin2js",
+      "fullName": "hippie68/bin2js",
+      "category": "Other",
+      "stars": 20,
+      "author": "hippie68",
+      "avatar": "https://avatars.githubusercontent.com/u/65259318?v=4",
+      "desc": "bin2js is a fast C tool that converts PS4 binary payload files (.bin) into JavaScript payloads (.js), supporting single-file and batch conversion with optional compression and recursive directory traversal.",
+      "demo": null,
+      "repoUrl": "https://github.com/hippie68/bin2js",
+      "long1": "Fast .bin to .js converter for use with sleirsgoevy's PS4 jailbreaks. Maintained by hippie68 on GitHub, where it has earned 20 stars from the community.",
+      "long2": "It's actively developed around bin, bin2js, converter, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nbin2js is a command-line tool written in C that converts PS4 binary payload files (.bin) into JavaScript payloads (.js). It targets developers working with sleirsgoevy's PS4 jailbreaks, allowing them to embed binary data directly into JavaScript for use in custom firmware or exploits. The utility accepts single files or batches of files and directories, making it suitable for both quick tests and large payload collections.\n\n# Key Features\n- **Fast conversion** – bin2js processes .bin files quickly, producing equivalent .js files with minimal overhead.\n- **Batch support** – specify multiple files or directories on the command line; all matching *.bin files are converted automatically.\n- **Recursive traversal** – use the `-r` flag to walk subdirectories and convert every payload found.\n- **Output control** – default output is `filename.js`; the `-o` option lets you name a single output file explicitly.\n- **Compression mode** – the `-c` flag compresses the generated JavaScript into one line, reducing file size for environments where space matters.\n- **Cross-platform builds** – source code compiles with standard C toolchains; Windows binaries are available in the releases section.\n\n# Use Cases\nbin2js is primarily used by PS4 jailbreak developers to prepare payloads for injection. Typical workflows include:\n- Converting a single firmware patch (`goldhen.bin`) into `goldhen.js` for inclusion in a custom exploit script.\n- Batch-converting an entire directory of payloads (`payloads/`) so that each binary becomes a JavaScript module ready for deployment on the console.\n- Compressing large payloads into a single line with `-c` to fit within strict size limits imposed by certain jailbreak frameworks.\n\nThese scenarios demonstrate how bin2js simplifies the preparation of PS4 payloads, enabling developers to focus on exploitation logic rather than file format conversion.",
+      "stack": [
+        "C",
+        "Bin",
+        "Bin2Js",
+        "Converter",
+        "Jailbreak"
+      ],
+      "updated": "5 years ago",
+      "pushedAt": "2021-08-07T15:03:36-05:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "bin",
+        "bin2js",
+        "converter",
+        "jailbreak",
+        "javascript",
+        "js",
+        "payload",
+        "ps4"
+      ],
+      "forks": 5,
+      "watchers": 1,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "libaco-sched",
+      "name": "libaco-sched",
+      "fullName": "guangqianpeng/libaco-sched",
+      "category": "Libraries",
+      "stars": 18,
+      "author": "guangqianpeng",
+      "avatar": "https://avatars.githubusercontent.com/u/19160151?u=63576e268c6375160435b48e0e42f737701ef669&v=4",
+      "desc": "libaco-sched is a C library that provides an N:1 cooperative coroutine scheduler and lightweight networking primitives built on libaco, enabling developers to write concurrent network applications such as echo servers and proxies.",
+      "demo": null,
+      "repoUrl": "https://github.com/guangqianpeng/libaco-sched",
+      "long1": "A coroutine scheduler and lightweight network library for libaco. Maintained by guangqianpeng on GitHub, where it has earned 18 stars from the community.",
+      "long2": "It's actively developed around c, coroutine, coroutine-library, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nlibaco-sched is a C library that provides an N:1 cooperative coroutine scheduler and lightweight network utilities built on top of libaco. It enables developers to create concurrent network applications with minimal overhead by running many tasks in a single operating-system thread. The library supplies nonblocking I/O primitives, timeout support, and a simple API for managing socket connections.\n\n# Key Features\n- **Cooperative multitasking** – schedule thousands of coroutines without context switches between OS threads.\n- **Built on libaco** – inherits low-level coroutine primitives such as `aco_create`, `aco_yield`, and stack management.\n- **Nonblocking I/O helpers** – functions like `aco_read_timeout` and `aco_write` wrap socket operations with timeout handling.\n- **Connection lifecycle control** – `aco_socket_close` and `aco_exit` cleanly terminate coroutines tied to network sockets.\n- **Configurable task pool** – set a maximum number of concurrent tasks (`task_pool_size`) when initializing the application.\n- **Simple server template** – `app_template_run` starts an event loop that accepts connections and dispatches user-supplied handlers.\n- **Cross-platform build** – uses CMake for building on Linux, macOS, and Windows with minimal dependencies.\n\n# Use Cases\nlibaco-sched is suited for high-concurrency network services such as:\n- **Echo servers** – the provided example handles up to 1 024 simultaneous TCP connections.\n- **Proxy implementations** – a socks4 proxy example demonstrates how to forward traffic between clients and upstream hosts.\n- **Lightweight HTTP or WebSocket servers** – by extending the socket read/write helpers, developers can build protocol handlers that run in coroutines.\n- **Testing environments** – its low overhead makes it useful for simulating many concurrent connections during load testing.",
+      "stack": [
+        "C",
+        "Coroutine",
+        "Coroutine Library",
+        "Fiber"
+      ],
+      "updated": "8 years ago",
+      "pushedAt": "2019-04-01T01:55:46-06:00",
+      "license": "Apache-2.0",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 92,
+          "size": 0
+        },
+        {
+          "name": "Assembly",
+          "pct": 6,
+          "size": 0
+        },
+        {
+          "name": "CMake",
+          "pct": 2,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "c",
+        "coroutine",
+        "coroutine-library",
+        "fiber",
+        "network-library"
+      ],
+      "forks": 5,
+      "watchers": 4,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "ps4offsets-with-payloads",
+      "name": "PS4Offsets-With-Payloads",
+      "fullName": "iHaiDeeZ/PS4Offsets-With-Payloads",
+      "category": "Docs",
+      "stars": 15,
+      "author": "iHaiDeeZ",
+      "avatar": "https://avatars.githubusercontent.com/u/23220202?v=4",
+      "desc": "The repository provides up-to-date PS4 kernel offsets and payload snippets for firmware versions 1.76 through 5.05, enabling users to patch kernel functions such as syscalls, ASLR, and privilege escalation hooks.",
+      "demo": null,
+      "repoUrl": "https://github.com/iHaiDeeZ/PS4Offsets-With-Payloads",
+      "long1": "PS4 Offsets Documentation. Maintained by iHaiDeeZ on GitHub, where it has earned 15 stars from the community.",
+      "long2": "It's actively developed around c, offsets, payload, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nPS4Offsets-With-Payloads is a C library that supplies up-to-date kernel offset tables and helper code for popular PlayStation 4 firmware versions (1.76/4.05/4.55/5.01/5.05). The project provides pre-defined constants such as `KERN_XFAST_SYSCALL`, `KERN_PRISON_0`, `KERN_ROOTVNODE` and others, along with small snippets that demonstrate how to read the kernel base from a privileged context and apply common payload patches. Developers building custom PS4 exploits or jailbreaks can copy these offsets into their own code to avoid hard-coding addresses for each firmware release.\n\n# Key Features\n- **Comprehensive offset tables** for multiple PS4 firmware releases, including 1.76, 4.05, 4.55, 5.01 and 5.05. Each table lists critical kernel symbols such as `KERN_XFAST_SYSCALL`, `KERN_PRISON_0`, `KERN_ROOTVNODE`, `KERN_PTRACE_CHECK` and others.\n- **Kernel base resolution helper**: a ready-to-use snippet that reads the current MSR value to calculate the kernel base address, then derives pointers to key structures (`got_prison0`, `got_rootvnode`) for exploitation.\n- **Payload patch examples**: code fragments that show how to modify kernel memory to enable features such as:\n  - Unlimited system privileges by writing to `sonyCred`, `sceProcType`, and `sceProcCap`.\n  - Disabling write protection, enabling UART output, and disabling PFS signatures on firmware 5.01.\n  - Enabling the permission browser and mapping all SELF files on firmware 5.01.\n- **Version-specific patch data**: for each supported firmware, the README lists exact offsets used in patches (e.g., `kernelBase[0x1B6D086] |= 0x14` for 4.55 or `*(uint32_t *)(kernel_base + 0x4F8C78) = 0;` for 5.01).\n- **Cross-firmware compatibility**: the same source file can be compiled against any of the listed firmware versions by defining the appropriate macro (`PS4_4_05`, `PS4_4_55`, `PS4_5_01`, etc.), allowing developers to maintain a single codebase.\n\n# Use Cases\n- **Custom PS4 payload development**: copy the offset definitions into an exploit project to quickly adapt to new firmware releases without manual reverse-engineering.\n- **Kernel patching for homebrew**: use the provided snippets to enable debugging, UART output, or disable security checks in a running kernel during a jailbreak session.\n- **Educational research**: study how kernel offsets change across firmware updates by comparing the tables and patch examples supplied in this repository.",
+      "stack": [
+        "C",
+        "Offsets",
+        "Payload",
+        "Ps4"
+      ],
+      "updated": "8 years ago",
+      "pushedAt": "2018-07-04T11:48:00-05:00",
+      "license": "GPL-3.0",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "c",
+        "offsets",
+        "payload",
+        "ps4"
+      ],
+      "forks": 4,
+      "issues": 1,
+      "watchers": 1,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "cordetfw",
+      "name": "cordetfw",
+      "fullName": "pnp-software/cordetfw",
+      "category": "Apps",
+      "stars": 15,
+      "author": "pnp-software",
+      "avatar": "https://avatars.githubusercontent.com/u/11188576?v=4",
+      "desc": "CORDET Framework is a C implementation that provides a service-oriented architecture for embedded spacecraft software, defining commands and reports, supporting ESA PUS services, with minimal memory footprint, high reliability, and formal verification.",
+      "demo": null,
+      "repoUrl": "https://github.com/pnp-software/cordetfw",
+      "long1": "C Implementation of a Software Framework for Service-Oriented Applications with PUS Support. Maintained by pnp-software on GitHub, where it has earned 15 stars from the community.",
+      "long2": "It's actively developed around astrophysics, c, esa, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nCORDET Framework is a C-language implementation of the CORDET service-oriented application framework. It defines an application by the services it offers to other applications and the services it consumes from them, using commands and reports as the primary interaction mechanisms. The framework is designed for embedded and mission-critical systems, providing well-defined semantics, minimal memory usage (≈20 kB core footprint), low CPU demand, excellent scalability, high reliability through a 100 % coverage test suite, formal specification, requirement traceability, and fully documented code with Doxygen.\n\nCORDET Framework is used in space payload software development. The Department of Astrophysics at the University of Vienna has employed it for the CHEOPS satellite payload; it is also being used on the SMILE satellite and is baselined for the ARIEL satellite payload application. The framework’s design aligns with ESA’s Packet Utilization Standard (PUS), enabling integration of PUS services through an upcoming PUS Extension that will provide implementations for commonly used PUS services.\n\n# Key Features\n\n- **Service-oriented architecture** – defines applications by the commands they expose and the reports they generate, supporting distributed systems where nodes exchange services.\n- **Minimal footprint** – core module occupies around 20 kB of memory, suitable for constrained embedded environments.\n- **Low CPU usage** – efficient C implementation ensures small processor load.\n- **Scalability** – memory and CPU requirements remain independent of the number of supported services.\n- **Reliability** – test suite achieves 100 % code, branch, and condition coverage; formal specification links user requirements to implementation and verification evidence.\n- **Documentation** – complete Doxygen documentation for all source files.\n- **License** – free use under Mozilla Public Licence v2, facilitating open-source adoption.\n\n# Ecosystem and Community\n\nThe CORDET Framework is maintained by P&P Software GmbH. The project provides two official releases: 1.0.0 and 1.1.0, available for download from the vendor’s website. Documentation, including an introduction to the framework and detailed API references, can be found on the official site. A PUS Extension is under development; access to its current version is available upon request via email (pnp-software@pnp-software.com). The framework integrates with ESA’s PUS for on-board application communication and has been adopted in real satellite payloads such as CHEOPS, SMILE, and ARIEL.",
+      "stack": [
+        "Astrophysics",
+        "C",
+        "Esa",
+        "Footprint"
+      ],
+      "updated": "6 months ago",
+      "pushedAt": "2026-06-06T11:01:05-06:00",
+      "license": "MPL-2.0",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "astrophysics",
+        "c",
+        "esa",
+        "footprint",
+        "payload",
+        "payload-application",
+        "satellite",
+        "space"
+      ],
+      "forks": 3,
+      "issues": 33,
+      "watchers": 6,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "ps4api-5-0x-server",
+      "name": "PS4API_5.0x_Server",
+      "fullName": "iHaiDeeZ/PS4API_5.0x_Server",
+      "category": "APIs",
+      "stars": 11,
+      "author": "iHaiDeeZ",
+      "avatar": "https://avatars.githubusercontent.com/u/23220202?v=4",
+      "desc": "PS4API 5.0x Server is a C-based API that enables remote control of PS4 game memory for reading and writing, allowing RTE/RTM tool development on firmware 5.01.",
+      "demo": null,
+      "repoUrl": "https://github.com/iHaiDeeZ/PS4API_5.0x_Server",
+      "long1": "PS4 API for 5.0x Firmware. Originally Developed By Bisoon for 4.55. Maintained by iHaiDeeZ on GitHub, where it has earned 11 stars from the community.",
+      "long2": "It's actively developed around 50x, api, payload, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nPS4API 5.0x Server is a C-based server that exposes an API for controlling PS4 game memory on firmware 5.x. It allows developers to attach to the running game process, read and write arbitrary memory addresses, and manage the process state with simple single-character commands. The server is designed for use with the XVortex SDK payload framework, enabling quick compilation of a custom PS4 payload that communicates with the API over USB or network. By providing low-level memory manipulation functions, PS4API 5.0x Server serves as the core component behind runtime editing tools such as RTE/RTM utilities and other memory-hacking applications.\n\n# Key Features\n- **Process control** – Attach to `eboot.bin`, continue, suspend, resume, or detach the game process using commands `'a'`, `'c'`, `'s'`, `'u'`, `'d'`.  \n- **Memory access** – Read (`'r'`) and write (`'w'`) arbitrary memory blocks by specifying length, address, and data payload.  \n- **Command interface** – A single `char sendCommand(char command, void* args)` function handles all operations, keeping the API lightweight and easy to integrate into custom payloads.  \n- **Notification support** – Send text notifications (`'n'`) from the server to the host for debugging or status updates.  \n- **Compatibility with XVortex SDK** – The project includes build instructions that rely on the XVortex PS4 payload SDK, ensuring straightforward compilation and deployment on supported hardware.  \n- **Cross-firmware support** – While the master tree targets firmware 5.01, a separate branch provides API support for 5.05, extending usability across recent PS4 releases.  \n\nThe server’s design focuses on minimalism: it exposes only essential commands needed for runtime memory manipulation, making integration into custom tools straightforward and reducing potential attack surface.",
+      "stack": [
+        "C",
+        "50X",
+        "Api",
+        "Payload",
+        "Ps4"
+      ],
+      "updated": "9 years ago",
+      "pushedAt": "2018-06-09T02:43:35-05:00",
+      "license": "GPL-3.0",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "50x",
+        "api",
+        "payload",
+        "ps4",
+        "server"
+      ],
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "telemetry-system",
+      "name": "telemetry-system",
+      "fullName": "cvetaevvitaliy/telemetry-system",
+      "category": "Other",
+      "stars": 10,
+      "author": "cvetaevvitaliy",
+      "avatar": "https://avatars.githubusercontent.com/u/26421560?v=4",
+      "desc": "A C-based telemetry system for high-altitude vehicles such as balloons and rockets, featuring a LoRa ground station with STM32F405, OLED display, SD logging, and a modular transmitter that logs GPS, IMU data and supports servo control.",
+      "demo": null,
+      "repoUrl": "https://github.com/cvetaevvitaliy/telemetry-system",
+      "long1": "Telemetry system for balloon, rocket and other things that can fly high. Maintained by cvetaevvitaliy on GitHub, where it has earned 10 stars from the community.",
+      "long2": "It's actively developed around e19, e19-868m30s, ebyte, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nTelemetry System is an open-source firmware suite designed to transmit flight data from high-altitude platforms such as balloons and rockets. It provides a complete ground station (receiver) and a modular transmitting unit that can be expanded with GPS, IMU, servo control and power management boards. The system uses the E19-868M30S LoRa transceiver at 1 W output, an STM32F405 microcontroller, and a lightweight UBX-based protocol for short, reliable packets.\n\n# Key Features\n- **Modular architecture** – Separate PCB modules (GPS, IMU, servo, power) allow scaling the transmitter to match mission requirements.  \n- **LoRa communication** – 868 MHz E19 transceiver delivers long-range links with low power consumption.  \n- **STM32F405 firmware** – Runs on a single core MCU that handles packet assembly, logging and USB data streaming.  \n- **OLED status display** – Shows service information on the ground station while telemetry is sent to a PC via USB.  \n- **MicroSD black-box logging** – Both transmitter and receiver log received packets for post-flight analysis.  \n- **Simplified UBX protocol** – Six-block packet structure removes ACK/NAK overhead, keeping air latency minimal.  \n- **Cross-platform build system** – CMake with `gcc-arm-none-eabi` supports building ground station, TX module and servo module from the same source tree.\n\n# Use Cases\nTelemetry System is tailored for high-altitude research and hobbyist projects that require real-time data transmission:\n- **Balloon flights** – The transmitter can be mounted on a weather balloon to send altitude, GPS position and sensor readings back to the ground station.  \n- **Rocket launches** – The modular design lets developers add IMU and servo control for flight stabilization while maintaining a lightweight telemetry payload.  \n- **Other high-altitude platforms** – Any vehicle that benefits from LoRa links can integrate the firmware by swapping or adding modules.\n\nThe system’s open source nature allows users to modify packet formats, add new sensors or adapt the ground station GUI without changing the core firmware.",
+      "stack": [
+        "C",
+        "E19",
+        "E19 868M30S",
+        "Ebyte",
+        "Lora"
+      ],
+      "updated": "5 years ago",
+      "pushedAt": "2022-04-23T03:12:27-05:00",
+      "license": "GPL-3.0",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "e19",
+        "e19-868m30s",
+        "ebyte",
+        "lora",
+        "lora-transceiver",
+        "rocket",
+        "stm32",
+        "sx1276",
+        "telemetry"
+      ],
+      "forks": 1,
+      "watchers": 1,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "codex-cli-zh-binary-skill",
+      "name": "codex-cli-zh-binary-skill",
+      "fullName": "gzy3894-png/codex-cli-zh-binary-skill",
+      "category": "Mobile",
+      "stars": 10,
+      "author": "gzy3894-png",
+      "avatar": "https://avatars.githubusercontent.com/u/289564658?v=4",
+      "desc": "Codex for TUI is an Android terminal app that bundles ReTerminal with Alpine/proot, pre-installs the ARM64 musl build of Codex CLI in Chinese, checks dependencies, and guides users through Responses API configuration and recovery.",
+      "demo": "https://linux.do",
+      "repoUrl": "https://github.com/gzy3894-png/codex-cli-zh-binary-skill",
+      "long1": "Android 上开箱可用的 Codex CLI TUI：基于 ReTerminal + Alpine/proot，内置 Codex 中文版 ARM64 musl 安装、依赖检测、Responses API 配置和恢复流程。. Maintained by gzy3894-png on GitHub, where it has earned 10 stars from the community.",
+      "long2": "It's actively developed around alpine, android, android-app, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nCodex for TUI is an Android terminal application that bundles the Codex CLI with a pre-configured Alpine/proot environment. It installs automatically on ARM64 devices and provides a ready-to-use Chinese version of Codex, including dependency checks, Responses API setup, and a file tray for browsing. Users launch the APK, follow the prompts to configure dependencies and API keys, and immediately access a terminal where Codex commands run without manual Termux or rootfs setup.\n\n# Key Features\n- **One-click installation** – The APK contains an Alpine/proot root filesystem that extracts on first launch while preserving app sandbox ownership. No external storage permission is required.\n- **Built-in Chinese Codex binary** – The ARM64 musl build of Codex CLI (0.144.1-zh.1) installs automatically, along with a launcher and configuration engine that migrates legacy settings to the new layout.\n- **Responses API support** – Third-party providers are recognized as “OpenAI” for compatibility but do not use official authentication. The app enforces local compression for non-official providers and allows remote compression only for official OpenAI or Azure endpoints.\n- **Session isolation** – Each session is prefixed with `codex-`, `claude-`, or `shell-`. Renaming a session does not affect its UUID, ensuring that resumed sessions remain linked to the correct runtime database.\n- **Automatic recovery and rollback** – If an installation lock remains after a crash, the app detects the deadlock, cleans incomplete directories, and retries extraction. Overlays of new APK versions roll back on failure, preventing corrupted states.\n- **Integrated diagnostics** – Commands such as `codex-doctor`, `codex-clean scan`, and `codex-ops status` provide in-app logging, cleanup tasks, and resume hints without leaving the terminal.\n- **File tray and browser integration** – The app includes a file tray that keeps temporary images, videos, text, and browser screenshots across restarts. Browser snapshots are captured automatically when opening URLs.\n\n# Ecosystem and Community\nThe project is released under the Apache-2.0 license. Documentation is available in Markdown files within the repository, covering release notes for each version (e.g., 2.5.29, 2.4.10) and detailed usage guides for commands like `codex-context report`. The APK is signed with a GitHub Secrets–based key, ensuring that only official builds are distributed. Community interaction occurs through the repository’s issue tracker, where users can report bugs or request clarifications on configuration steps.\n\n# Use Cases\n- **Mobile AI development** – Developers can run Codex commands directly from an Android device without setting up Termux or a separate Linux environment.\n- **On-the-go code assistance** – The terminal interface allows quick access to Codex for code generation, debugging hints, and documentation lookup while traveling.\n- **Educational demonstrations** – Instructors can install the APK on student devices to showcase AI coding tools in a controlled, self-contained environment.",
+      "stack": [
+        "C",
+        "Alpine",
+        "Android",
+        "Android App",
+        "Arm64"
+      ],
+      "updated": "5 months ago",
+      "pushedAt": "2026-07-13T09:54:17-06:00",
+      "license": "Apache-2.0",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 38.15184661678313,
+          "size": 1124742
+        },
+        {
+          "name": "Shell",
+          "pct": 26.02919133113325,
+          "size": 767358
+        },
+        {
+          "name": "Kotlin",
+          "pct": 22.919390909365355,
+          "size": 675679
+        },
+        {
+          "name": "Python",
+          "pct": 9.560705370671698,
+          "size": 281856
+        },
+        {
+          "name": "Java",
+          "pct": 2.6700546493685526,
+          "size": 78715
+        },
+        {
+          "name": "CMake",
+          "pct": 0.3309626273758364,
+          "size": 9757
+        },
+        {
+          "name": "Makefile",
+          "pct": 0.2738404520657095,
+          "size": 8073
+        },
+        {
+          "name": "Assembly",
+          "pct": 0.04097600224146873,
+          "size": 1208
+        },
+        {
+          "name": "Awk",
+          "pct": 0.02303204099499774,
+          "size": 679
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "alpine",
+        "android",
+        "android-app",
+        "arm64",
+        "chinese",
+        "codex",
+        "codex-chinese",
+        "codex-cli",
+        "codex-for-tui",
+        "linux-do",
+        "mobile",
+        "musl",
+        "openai-codex",
+        "proot",
+        "responses-api",
+        "reterminal",
+        "terminal",
+        "termux",
+        "tui",
+        "zh-cn"
+      ],
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "slug": "monica",
-  "scrapedAt": "2026-12-04T08:39:00.633835+00:00",
+  "scrapedAt": "2026-12-07T18:22:23.604796+00:00",
   "source": "scrapy-github",
-  "totalRepos": 12,
+  "totalRepos": 9,
   "projects": [
     {
       "slug": "docker",
@@ -12,12 +12,12 @@
       "stars": 257,
       "author": "monicahq",
       "avatar": "https://avatars.githubusercontent.com/u/25832602?v=4",
-      "desc": "docker image of Monica",
+      "desc": "Monica is an open-source personal relationship manager that runs as a Docker image, providing a full Laravel application with optional Apache or FPM setups and support for external MySQL/MariaDB databases.",
       "demo": "https://hub.docker.com/_/monica/",
       "repoUrl": "https://github.com/monicahq/docker",
       "long1": "docker image of Monica. Maintained by monicahq on GitHub, where it has earned 257 stars from the community.",
       "long2": "It's actively developed around docker, docker-image, docker-images, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nDocker is an official image for running the Monica personal relationship management system in containers. It bundles a full Laravel-based application with either Apache or PHP-FPM, allowing quick deployment on any Docker-enabled host. The image supports multiple tags such as `4.1.2-apache`, `5.0.0-beta.5-fpm-alpine`, and the default `latest`. Users can pull the image from Docker Hub and run it with simple commands or compose files that include a MariaDB database container.\n\n# Key Features\n- **Multiple runtime variants** – Apache web server, PHP-FPM, and Alpine Linux builds for smaller footprints.  \n- **Persistent storage** – Volumes for `/var/www/html/storage` keep user data across restarts.  \n- **Database flexibility** – Supports MySQL/MariaDB; can link to an external database container or use Docker Compose with a MariaDB service.  \n- **Environment-driven configuration** – Set `APP_KEY`, `DB_HOST`, `DB_USERNAME`, and `DB_PASSWORD` via environment variables during container launch.  \n- **Laravel artisan access** – Run commands inside the container with `docker exec CONTAINER_ID php artisan COMMAND`.  \n- **Official Docker Hub maintenance** – Tags are updated by the Monica team, with documentation hosted in the repository’s `.examples/full` directory.\n\n# Ecosystem and Community\nThe image is maintained by the official Monica Team. Support channels include the Docker Community Slack, Server Fault, Unix & Linux, and Stack Overflow. Issues can be filed at `https://github.com/monicahq/docker/issues`. The project is distributed under an open-source license (not specified in the source but implied by the repository). Documentation for deployment, environment variables, and Docker Compose examples is available directly in the GitHub repo.\n\n# Use Cases\n- **Quick local development** – Run `docker run --name monica -d -p 8080:80 monica` to spin up a full Monica instance on port 8080.  \n- **Production deployment with reverse proxy** – Combine the `monica:fpm` image with an Nginx container that proxies HTTP requests to port 9000, as shown in the provided compose example.  \n- **Database isolation** – Deploy a separate MariaDB container and link it to the Monica app using Docker Compose, ensuring data persistence across application restarts.  \n- **SSL termination via host proxy** – Expose the instance publicly by setting `APP_ENV=production` and configuring an external reverse proxy with SSL support.",
       "stack": [
         "Dockerfile",
         "Docker",
@@ -52,97 +52,6 @@
       "addedAt": "2026-07-15T22:28:33.034495+00:00"
     },
     {
-      "slug": "googlemonicasync",
-      "name": "GoogleMonicaSync",
-      "fullName": "antonplagemann/GoogleMonicaSync",
-      "category": "Other",
-      "stars": 27,
-      "author": "antonplagemann",
-      "avatar": "https://avatars.githubusercontent.com/u/54081139?v=4",
-      "desc": "Script for syncing Google contacts to Monica.",
-      "demo": null,
-      "repoUrl": "https://github.com/antonplagemann/GoogleMonicaSync",
-      "long1": "Script for syncing Google contacts to Monica. Maintained by antonplagemann on GitHub, where it has earned 27 stars from the community.",
-      "long2": "It's actively developed around contact-sync, contacts, google, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Python",
-        "Contact Sync",
-        "Contacts",
-        "Google",
-        "Monica"
-      ],
-      "updated": "2 years ago",
-      "pushedAt": "2024-06-17T08:07:40-06:00",
-      "license": "GPL-3.0",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "contact-sync",
-        "contacts",
-        "google",
-        "monica",
-        "monicahq"
-      ],
-      "forks": 8,
-      "issues": 1,
-      "addedAt": "2026-07-15T22:28:33.034495+00:00"
-    },
-    {
-      "slug": "friends",
-      "name": "FRIENDS",
-      "fullName": "puneeth019/FRIENDS",
-      "category": "Dashboards",
-      "stars": 24,
-      "author": "puneeth019",
-      "avatar": "https://avatars.githubusercontent.com/u/19242212?v=4",
-      "desc": "Descriptive analytics on F.R.I.E.N.D.S TV series.",
-      "demo": null,
-      "repoUrl": "https://github.com/puneeth019/FRIENDS",
-      "long1": "Descriptive analytics on F.R.I.E.N.D.S TV series. Maintained by puneeth019 on GitHub, where it has earned 24 stars from the community.",
-      "long2": "It's actively developed around chandler, data-analysis, descriptive-analytics, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "R",
-        "Chandler",
-        "Data Analysis",
-        "Descriptive Analytics",
-        "Friends"
-      ],
-      "updated": "7 years ago",
-      "pushedAt": "2019-12-30T06:15:40-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "R",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "chandler",
-        "data-analysis",
-        "descriptive-analytics",
-        "friends",
-        "joey",
-        "monica",
-        "phoebe",
-        "rachel",
-        "ross",
-        "tv"
-      ],
-      "forks": 4,
-      "watchers": 3,
-      "addedAt": "2026-07-15T22:28:33.034495+00:00"
-    },
-    {
       "slug": "monica-ynh",
       "name": "monica_ynh",
       "fullName": "YunoHost-Apps/monica_ynh",
@@ -150,12 +59,12 @@
       "stars": 21,
       "author": "YunoHost-Apps",
       "avatar": "https://avatars.githubusercontent.com/u/18501020?v=4",
-      "desc": "Monica package for YunoHost",
+      "desc": "Monica is an open-source personal CRM and database that lets users store contacts, possessions, events, and reminders privately on their own server. The YunoHost package installs Monica automatically, enabling self-hosted, ad-free use.",
       "demo": "https://www.monicahq.com/",
       "repoUrl": "https://github.com/YunoHost-Apps/monica_ynh",
       "long1": "Monica package for YunoHost. Maintained by YunoHost-Apps on GitHub, where it has earned 21 stars from the community.",
       "long2": "It's actively developed around monica, yunohost, yunohost-apps, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nmonica_ynh is a self-hosted personal CRM and database solution designed to keep track of people, possessions, events, and notes in one private space. It bundles the open-source Monica application into a YunoHost app package, allowing users to install it on their own server with minimal configuration. The goal is to give individuals full control over their data while providing a feature-rich interface for managing relationships, reminders, and personal knowledge.\n\n# Key Features\n- **Self-hostable installation** – Deploy the application directly on a YunoHost server using the monica_ynh package; no external hosting required.  \n- **Privacy by design** – All data resides locally; there are no advertisements or data resale mechanisms built into the system.  \n- **Comprehensive contact management** – Store contacts with categories (Family, Friend, Acquaintance), custom fields, and multiple communication channels such as email and phone numbers.  \n- **Life events & reminders** – Create detailed life events tied to specific dates and people; set recurring or one-time reminders that can be viewed in a calendar or timeline view.  \n- **Personal vaults** – Organize data into separate “vaults” (e.g., Personal, Work) with customizable templates for contacts, events, and notes.  \n- **Knowledge base** – Maintain folders, notes, and lists that can be searched by keyword; each note shows its heading for quick navigation.  \n- **Asset tracking** – Log possessions with location, value, and category (e.g., Kitchen tools, Living room furniture).  \n- **Group management** – Create groups of contacts (e.g., Central Perk regulars) to share information or events among members.  \n- **Export & import** – Export an entire vault as a single file that includes contacts, relationships, events, reminders, and files; the export is available for download for seven days.  \n\n# Ecosystem and Community\nmonica_ynh is distributed under the open-source license used by Monica (MIT). The project’s documentation is hosted on GitHub and includes installation instructions specific to YunoHost, as well as a user guide covering contact creation, event scheduling, and vault management. Support channels are available through the GitHub issue tracker and the YunoHost community forums.\n\n# Use Cases\n- **Personal relationship manager** – Keep track of family birthdays, friend anniversaries, and professional contacts in one place.  \n- **Home inventory system** – Log household items with value and location to aid insurance or estate planning.  \n- **Event planner** – Schedule personal milestones (e.g., weddings, graduations) and set reminders for preparation tasks.  \n- **Knowledge organizer** – Store notes on travel plans, book lists, or maintenance schedules that can be searched quickly.",
       "stack": [
         "Shell",
         "Monica",
@@ -191,12 +100,12 @@
       "stars": 19,
       "author": "naiba-archived",
       "avatar": "https://avatars.githubusercontent.com/u/48012269?v=4",
-      "desc": ":climbing: 您的私人社交关系管家。Monica with Lunar Calendar support and more security features.",
+      "desc": "Monica Fork is a PHP-based personal relationship manager that extends the original Monica app with Lunar calendar support and enhanced storage access controls for better security.",
       "demo": "https://monica.naibahq.com/register?lang=zh",
       "repoUrl": "https://github.com/naiba-archived/monica-fork",
       "long1": ":climbing: 您的私人社交关系管家。Monica with Lunar Calendar support and more security features. Maintained by naiba-archived on GitHub, where it has earned 19 stars from the community.",
       "long2": "It's actively developed around lunar-calendar, monica, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nMonica Fork is a PHP-based personal relationship manager that extends the original Monica experience with lunar calendar support and enhanced storage security. It allows users to track contacts, events, and reminders while receiving notifications for important dates on the Chinese lunar calendar. The project targets individuals who need culturally relevant reminder functionality and tighter control over media access.\n\n# Key Features\n- **Lunar Calendar Reminders** – Users can set reminders that trigger on specific lunar dates, such as traditional birthdays or anniversaries. The system converts lunar dates to Gregorian equivalents automatically.\n- **Secure Storage Access** – File uploads for photos and documents are protected by permission checks, preventing unauthorized enumeration of stored items.\n- **Docker-Ready Deployment** – A ready-made `docker-compose.yml` and `.env.example` file simplify installation on any host with Docker and Docker-Compose installed. The setup script creates the database, generates application keys, runs migrations, and installs Passport keys in a single sequence.\n- **Multi-Language Support** – The interface includes Chinese translations and an English fallback. Adding additional calendars (e.g., Buddhist, Islamic) involves editing language files and extending date conversion logic in `app/Helpers/DateHelper.php`.\n- **No CI or Style Linting** – The fork intentionally omits continuous integration pipelines and style linters to keep the repository lightweight for quick experimentation.\n- **Demo Availability** – A public demo is hosted at https://monica.naibahq.com, allowing users to register and try the application without local setup.\n\nThe project was forked from the original Monica repository in December 2020 and maintains compatibility with its core architecture while adding the features above.",
       "stack": [
         "PHP",
         "Lunar Calendar",
@@ -228,12 +137,12 @@
       "stars": 13,
       "author": "liangdabiao",
       "avatar": "https://avatars.githubusercontent.com/u/1232260?u=1394a7fb50c1eefec014370549176f3ea4551ced&v=4",
-      "desc": "聊天就是CRM - claude skill 做一个crm，直接通讯聊天管理crm - 在claude code , openclaw 方便使用  claude code , openclaw 是有记忆功能，但是crm往往比较复杂和严肃，如果有一个系统的crm整理客户信息，显然会更好",
+      "desc": "Monica CRM Claude Skill is a Python tool that integrates the Monica Personal CRM API into Claude chat, enabling users to manage contacts, notes, activities, tasks, reminders and tags directly through conversational commands.",
       "demo": null,
       "repoUrl": "https://github.com/liangdabiao/monica-crm-claude-skill",
       "long1": "聊天就是CRM - claude skill 做一个crm，直接通讯聊天管理crm - 在claude code , openclaw 方便使用  claude code , openclaw 是有记忆功能，但是crm往往比较复杂和严肃，如果有一个系统的crm整理客户信息，显然会更好. Maintained by liangdabiao on GitHub, where it has earned 13 stars from the community.",
       "long2": "It's actively developed and a solid reference for anyone building on this stack.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nmonica-crm-claude-skill is a Python tool that turns chat interactions into full-featured CRM operations. It provides a command-line interface and a reusable API client for managing contacts, notes, activities, tasks, reminders, and tags through the Monica Personal CRM REST endpoints. The project is designed for developers who want to integrate CRM capabilities directly into conversational agents or automation scripts without writing custom HTTP logic.\n\n# Key Features\n- **Automatic environment configuration** – Detects and loads a `.env` file in the current or parent directory, pulling `MONICA_API_TOKEN` and `MONICA_BASE_URL`.  \n- **Complete API coverage** – Supports every Monica CRM endpoint: contacts, notes, activities, tasks, reminders, tags, and contact fields.  \n- **Contact management** – List, search, create, update, delete, and find-or-create contacts with optional phone, email, note, and gender data.  \n- **Field handling** – Add or update telephone, email, and other custom fields on a contact.  \n- **Note integration** – Create notes attached to a specific contact; includes a workaround for the Monica Notes API bug by storing notes in the contact description when necessary.  \n- **Activity logging** – Record interactions such as phone calls or meetings with activity type, summary, date, and associated contacts.  \n- **Task creation and listing** – Set due dates, associate tasks with contacts, and retrieve task lists.  \n- **Reminder scheduling** – Create reminders tied to a contact, specifying title, date, and optional contact association.  \n- **Tag management** – Create tags, list existing tags, delete tags, and assign multiple tags to a contact.  \n- **CLI convenience** – Each operation is exposed as a subcommand (`contacts`, `tasks`, `reminders`, `tags`, etc.) with clear options for pagination, filtering, and output formatting.  \n- **Python API wrapper** – The `MonicaAPI` class can be imported into other projects, automatically loading configuration from `.env`.  \n\n# Ecosystem and Community\nThe project is released under the MIT license, allowing free use in commercial or personal applications. Documentation is bundled with the source: a Markdown file (`monica-api-documentation.md`) explains API endpoints, and `skill.md` describes how to deploy the skill within Claude’s OpenAI-compatible framework. The repository includes a `.claude/skills/crm/` directory that follows Claude's skill structure, enabling direct installation into a Claude environment. A sample `.env.example` file demonstrates required variables (`MONICA_API_TOKEN`, `MONICA_BASE_URL`) and optional rate-limit settings. Community interaction occurs through the GitHub issue tracker; contributors can submit bug reports or feature requests directly to the repository owner.\n\n# Use Cases\n- **Chat-based CRM** – Integrate the skill into a conversational agent so users can add contacts, log notes, or schedule tasks by speaking.  \n- **Automation scripts** – Use the CLI or Python API in cron jobs or CI pipelines to keep contact data up to date from external sources.  \n- **Rapid prototyping** – Quickly spin up a local test environment with `.env.example` and explore all Monica endpoints without writing boilerplate HTTP code.",
       "stack": [
         "Python"
       ],
@@ -259,12 +168,12 @@
       "stars": 12,
       "author": "Underpath",
       "avatar": "https://avatars.githubusercontent.com/u/9411234?v=4",
-      "desc": "A guide to installing Monica on a Synology NAS.",
+      "desc": "Underpath/Monica_on_Synology is a step-by-step guide that shows how to install and configure the Monica personal relationship manager on a Synology NAS, covering MariaDB setup, storage permissions, Docker container deployment, and environment variable tuning.",
       "demo": null,
       "repoUrl": "https://github.com/Underpath/Monica_on_Synology",
       "long1": "A guide to installing Monica on a Synology NAS. Maintained by Underpath on GitHub, where it has earned 12 stars from the community.",
       "long2": "It's actively developed around guide, monica, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\n\nMonica_on_Synology is a step-by-step guide that shows how to install the Monica personal relationship manager on a Synology NAS. The guide walks users through setting up MariaDB, configuring database credentials, creating dedicated storage folders, and deploying the official Monica Docker image with the correct environment variables. It targets developers or system administrators who want to run Monica locally on their own hardware while keeping data persistent across container updates.\n\n# Key Features\n\n- **MariaDB installation** – Detailed instructions for installing MariaDB via Synology’s Package Center, enabling TCP/IP connections, and setting a root password.\n- **Database configuration** – Commands to create a dedicated database (`monica_db`) and user (`monica_user`), with guidance on granting privileges and restricting access by IP if desired. The guide also points to the MariaDB error log for troubleshooting.\n- **Persistent storage setup** – Steps to create a Synology user group, assign read/write permissions to a folder, and note the UID/GID needed for Docker volume mapping. This ensures that media files and uploads survive container recreation.\n- **Monica Docker deployment** – Instructions for pulling the latest `monica` image from Docker Hub, importing a provided JSON configuration or creating one manually, and editing environment variables such as `MAIL_`, `HASH_SALT`, `APP_ENV`, `DB_*`, `PUID`, and `PGID`. The guide explains how to map an unused NAS port to the container’s port 80.\n- **Container initialization monitoring** – Guidance on accessing the container terminal after launch to observe database migrations, which can take up to twenty minutes. It also shows how to test email configuration with `php artisan monica:test-email`.\n- **Update procedure** – A concise update workflow that involves downloading a newer image, clearing the existing container (while preserving the database), and restarting the container to apply updates without losing stored files.\n\nThese features provide a complete, reproducible process for running Monica on Synology hardware while maintaining data integrity across Docker updates.",
       "stack": [
         "JavaScript",
         "Guide",
@@ -303,12 +212,12 @@
       "stars": 10,
       "author": "Jacob-Stokes",
       "avatar": "https://avatars.githubusercontent.com/u/43408863?v=4",
-      "desc": "Model Context Protocol server for Monica CRM with comprehensive tool coverage",
+      "desc": "Monica MCP is a TypeScript server that implements the Model Context Protocol for Monica CRM version 4, providing tools to search, create, update and delete contacts, notes, activities, reminders, tasks, gifts, media, and more, while handling name resolution, rate limiting, and safe edits.",
       "demo": null,
       "repoUrl": "https://github.com/Jacob-Stokes/monica-mcp",
       "long1": "Model Context Protocol server for Monica CRM with comprehensive tool coverage. Maintained by Jacob-Stokes on GitHub, where it has earned 10 stars from the community.",
       "long2": "It's actively developed and a solid reference for anyone building on this stack.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\n\nMonica MCP is a Model Context Protocol server that connects any MCP client to a Monica personal CRM instance. It targets Monica 4, the classic version (currently 4.1.2), through its REST API and provides a lightweight interface for creating, reading, updating, and deleting contacts, notes, activities, reminders, tasks, gifts, media, and more. The server is written in TypeScript and can run as a command-line tool or an HTTP service, making it suitable for desktop clients that use stdio or for applications that prefer a networked API.\n\nThe project requires Node.js 20.12 or newer, a Monica 4 instance (self-hosted or hosted at monicahq.com), and an API token from the CRM. It includes a Docker image that bundles the server with optional HTTPS support and can be deployed alongside a self-hosted Monica stack using a single `docker compose` file.\n\n# Key Features\n\n- **Unified tool set** – Fourteen MCP tools cover all core Monica entities: contacts, contact info, relationships, notes, activities, calls, conversations, reminders, tasks, gifts/debts, journal entries, reference data, media, and status checks. Each tool performs a single action per request, simplifying client logic.\n\n- **Name-based access** – Tools accept a contact’s name or ID. When multiple matches exist, the server returns candidate IDs and details to avoid ambiguity. Types, genders, and countries are also resolved by name.\n\n- **Safe editing workflow** – Updates modify only supplied fields; missing data is preserved by first reading the record. Deletions require explicit confirmation (`confirm: true`) to prevent accidental loss.\n\n- **Rate-limit handling** – Monica’s default limit of 60 requests per minute is respected. The server caches resolved names and retries when a “slow down” response is received, keeping client interactions smooth.\n\n- **Compact responses** – Results are trimmed to essential information: plain dates, names instead of nested objects, and no extraneous API noise, reducing payload size for clients.\n\n- **Multiple transport options** – Run the server in stdio mode for local MCP clients or expose it over HTTP with bearer token authentication. Optional OAuth 2.1 support is available through environment variables (`MCP_OAUTH_ISSUER`, `MCP_OAUTH_CANONICAL_URL`, etc.).\n\n- **Docker-ready deployment** – A ready-to-run Docker image and a sample `compose.example.yml` allow quick setup of the server alongside a Monica container, including automatic token renewal and optional HTTPS.\n\n- **End-to-end testing** – The CI pipeline spins up a fresh Monica 4.1.2 instance and runs every tool against it, ensuring reliability across all operations.",
       "stack": [
         "TypeScript"
       ],
@@ -350,49 +259,6 @@
       "addedAt": "2026-08-05T04:38:16.308654+00:00"
     },
     {
-      "slug": "monica2neo4j",
-      "name": "monica2neo4j",
-      "fullName": "jmcker/monica2neo4j",
-      "category": "DevTools",
-      "stars": 6,
-      "author": "jmcker",
-      "avatar": "https://avatars.githubusercontent.com/u/25001741?v=4",
-      "desc": "Create a Neo4j graph database using details and relationships from Monica.",
-      "demo": null,
-      "repoUrl": "https://github.com/jmcker/monica2neo4j",
-      "long1": "Create a Neo4j graph database using details and relationships from Monica. Maintained by jmcker on GitHub, where it has earned 6 stars from the community.",
-      "long2": "It's actively developed around family-data, family-tree, monica, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Python",
-        "Family Data",
-        "Family Tree",
-        "Monica",
-        "Monicahq"
-      ],
-      "updated": "3 years ago",
-      "pushedAt": "2024-01-07T21:23:45-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "family-data",
-        "family-tree",
-        "monica",
-        "monicahq",
-        "neo4j",
-        "relationship-graph"
-      ],
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:33.034495+00:00"
-    },
-    {
       "slug": "monica-client",
       "name": "monica-client",
       "fullName": "tmbo/monica-client",
@@ -400,12 +266,12 @@
       "stars": 5,
       "author": "tmbo",
       "avatar": "https://avatars.githubusercontent.com/u/1098412?u=8e53b71657f2a6ffc1b51ecced191124efdd3c0d&v=4",
-      "desc": "A client to Monica CRM's HTTP API using python. Allows easy access to the api methods.",
+      "desc": "Monica Python Client is a lightweight library that wraps Monica CRM’s HTTP API, allowing developers to authenticate with an access token and easily invoke endpoints such as retrieving the authenticated user’s profile.",
       "demo": null,
       "repoUrl": "https://github.com/tmbo/monica-client",
       "long1": "A client to Monica CRM's HTTP API using python. Allows easy access to the api methods. Maintained by tmbo on GitHub, where it has earned 5 stars from the community.",
       "long2": "It's actively developed and a solid reference for anyone building on this stack.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nMonica-Python-Client is a lightweight Python library that connects to the Monica CRM HTTP API. It provides an easy-to-use interface for authenticating with an access token and calling API endpoints from any Python application. The client supports both the default public Monica server and custom self-hosted instances by allowing the user to specify an `api_url`. Designed for developers who need programmatic access to Monica data, it simplifies tasks such as retrieving user profiles or interacting with other CRM resources.\n\n# Key Features\n- **Simple authentication** – Pass a single `access_token` when creating a `MonicaClient` instance.  \n- **Custom API endpoint support** – Override the default URL with `api_url=\"http://yourapi.com/api\"` for self-hosted deployments.  \n- **Convenient user lookup** – Call `client.me()` to fetch the authenticated user's profile, returning a JSON dictionary that includes personal details, timezone, currency, and account information.  \n- **Pythonic API design** – Methods mirror the underlying HTTP endpoints, making it intuitive to work with Monica’s REST interface.  \n- **Open-source license** – Distributed under the Apache License 2.0, allowing free use in commercial or open projects.\n\n# Ecosystem and Community\nThe project is released on PyPI as `monica-client` and can be installed with `pip install monica-client`. Documentation is available through the repository README, which includes installation steps, usage examples, and a changelog. The library is licensed under Apache 2.0, providing clear terms for modification and redistribution.",
       "stack": [
         "Python"
       ],

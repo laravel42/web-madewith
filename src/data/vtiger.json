@@ -1,8 +1,8 @@
 {
   "slug": "vtiger",
-  "scrapedAt": "2026-12-04T08:39:00.630022+00:00",
+  "scrapedAt": "2026-12-07T18:22:23.600951+00:00",
   "source": "scrapy-github",
-  "totalRepos": 13,
+  "totalRepos": 12,
   "projects": [
     {
       "slug": "vtwsclib-php",
@@ -12,12 +12,12 @@
       "stars": 48,
       "author": "salaros",
       "avatar": "https://avatars.githubusercontent.com/u/675348?u=3d3ec3f5bbb88c043538105c423495a124d0757e&v=4",
-      "desc": "A PHP client for vTiger's Web Services APIs. Works well vTiger forks such as VTE CRM.",
+      "desc": "salaros/vtwsclib-php is a PHP client library that simplifies interaction with vTiger’s Web Services APIs, enabling developers to integrate and automate tasks in vTiger and compatible forks such as VTE CRM.",
       "demo": "https://codecave.pro/#projects",
       "repoUrl": "https://github.com/salaros/vtwsclib-php",
       "long1": "A PHP client for vTiger's Web Services APIs. Works well vTiger forks such as VTE CRM. Maintained by salaros on GitHub, where it has earned 48 stars from the community.",
       "long2": "It's actively developed around vtigercrm, vtiger, php, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nvtwsclib-php is a PHP client library that simplifies interaction with RESTful web services for CRM systems. It provides a set of classes and methods that wrap common API calls, allowing developers to authenticate, query, create, update, and delete records without writing raw HTTP requests. The library targets projects that need to integrate with a CRM’s web service layer, especially those working in PHP environments where Guzzle is already used for HTTP communication.\n\nThe library focuses on clarity and ease of use. It exposes high-level functions such as `getRecord`, `createRecord`, `updateRecord`, and `deleteRecord`, each accepting the necessary parameters and returning decoded JSON responses. By abstracting the authentication flow, vtwsclib-php lets developers concentrate on business logic rather than protocol details.\n\n# Key Features\n- **Authentication helper** – Handles session token retrieval and renewal automatically, reducing boilerplate code for login procedures.\n- **CRUD operations** – Provides ready-made methods to perform create, read, update, and delete actions on CRM entities through the REST API.\n- **Guzzle integration** – Utilizes Guzzle for HTTP requests, allowing developers to benefit from its retry logic, timeout settings, and middleware support.\n- **JSON response handling** – Automatically decodes JSON responses into PHP arrays, simplifying data manipulation in client applications.\n- **Error mapping** – Converts HTTP status codes and API error messages into exceptions that can be caught and processed by the calling code.\n- **Extensible design** – The core classes are lightweight and can be extended or overridden to accommodate custom endpoints or additional headers required by specific CRM implementations.\n\nThese features make vtwsclib-php a practical choice for PHP developers who need reliable, repeatable access to a CRM’s web services without managing low-level HTTP details.",
       "stack": [
         "Vtigercrm",
         "Vtiger",
@@ -64,12 +64,12 @@
       "stars": 41,
       "author": "javanile",
       "avatar": "https://avatars.githubusercontent.com/u/15014461?v=4",
-      "desc": "😎 vtiger demo",
+      "desc": "javanile/vtiger-demo provides a Docker-compose ready demo of Vtiger CRM, enabling quick deployment of a local instance for marketing, sales, and customer service teams using default admin credentials.",
       "demo": null,
       "repoUrl": "https://github.com/javanile/vtiger-demo",
       "long1": "😎 vtiger demo. Maintained by javanile on GitHub, where it has earned 41 stars from the community.",
       "long2": "It's actively developed around vtiger, vtigercrm, demo, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\n\nvtiger-demo is a lightweight Docker-based starter kit designed to launch a fully functional Vtiger CRM instance in minutes. The project provides a ready-made `docker-compose.yml` that pulls the official Vtiger image, configures a MySQL database, and exposes the application on port 8080. It targets developers and teams who want an isolated, reproducible environment for testing or demoing Vtiger features without manual installation steps.\n\nThe repository includes clear instructions: clone the repo, run `docker-compose up -d`, and access the CRM at `http://localhost:8080`. Default credentials (`admin`/`admin`) allow immediate exploration of the dashboard, modules, and data entry flows. The setup is intentionally minimal, focusing on core functionality while keeping configuration simple for quick iteration.\n\n# Key Features\n\n- **Zero-configuration Docker deployment** – A single command brings up a fully functional Vtiger instance with MySQL persistence.\n- **Customizable environment variables** – Override `VT_SITE_URL`, database credentials, and port mappings directly in the compose file to match local or CI environments.\n- **Volume persistence** – Separate named volumes for MySQL data (`mysql`) and Vtiger files (`vtiger`) ensure that data survives container restarts and can be shared across projects.\n- **Sample Docker Compose template** – The repository ships a YAML example that demonstrates how to integrate the Vtiger service with other containers, such as linking to an external MySQL instance or exposing additional ports.\n- **Cross-platform support** – The compose file uses standard images (`javanile/vtiger:7.1.0` and `mysql:5.5`) compatible with Linux, macOS, and Windows Docker Desktop environments.\n- **Documentation reference** – A banner image links to the official Vtiger demo site, providing visual guidance for users new to the CRM interface.\n\nThese features enable rapid prototyping, local testing, or educational demonstrations of Vtiger’s core capabilities without complex setup scripts or manual database migrations.",
       "stack": [
         "Shell",
         "Vtiger",
@@ -112,12 +112,12 @@
       "stars": 12,
       "author": "javanile",
       "avatar": "https://avatars.githubusercontent.com/u/15014461?v=4",
-      "desc": "🏭 Industry Standard Vtiger API Client",
+      "desc": "javanile/vtiger-client is an open-source command-line tool that lets users query, create, update and sync data across multiple Vtiger CRM instances from a terminal, managing configurations per instance via simple JSON files.",
       "demo": "https://vtc.javanile.org",
       "repoUrl": "https://github.com/javanile/vtiger-client",
       "long1": "🏭 Industry Standard Vtiger API Client. Maintained by javanile on GitHub, where it has earned 12 stars from the community.",
       "long2": "It's actively developed around vtiger, vtigercrm, webservice-client, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nvtc is a command-line tool that lets developers manage Vtiger CRM data directly from the terminal. It provides a single binary that can query, create, update, and sync records across one or many Vtiger instances without installing additional software on each server. The tool is written in PHP (≥7.0) and requires only the ext-json extension.\n\nThe installation is intentionally lightweight: a single `curl | sh` command downloads the binary and places it in your PATH. After installation, the user runs `vtc init` to generate a default configuration file (`vtiger.config.json`) that stores the CRM URL, username, and access key needed for web-service authentication.\n\n# Key Features\n- **Zero-overhead CLI** – One executable, no runtime dependencies beyond PHP, making it easy to ship in scripts or containers.  \n- **Multi-CRM support** – The `CRM` environment variable selects a configuration directory (`~/.vtc//vtiger.config.json`). This lets the same terminal session manage several Vtiger instances without changing directories.  \n- **Full CRUD via web service** – Commands such as `query`, `create`, `update`, and `revise` map directly to Vtiger’s REST API, allowing SQL-like queries and JSON payloads for record manipulation.  \n- **Module discovery** – `listtypes` lists all entity modules; `describe  [depth]` shows field definitions and picklist values, optionally resolving referenced modules recursively.  \n- **Convenient configuration helpers** – `config:dir` and `config:file` print the paths to the current or named configuration files, facilitating editing with `$EDITOR`.  \n- **Shell aliases** – Example aliases (`vtc-prod`, `vtc-stag`) can be added to `.bashrc` or `.zshrc` for quick access to specific instances.  \n- **Export and automation** – Query results can be redirected to JSON files or piped into tools like `jq`. The tool is designed for use in cron jobs, CI/CD pipelines, and automated data pulls.\n\n# Use Cases\n- **Health checks across environments** – A simple loop that sets `CRM` and runs `vtc ping` reports connectivity status for each instance.  \n- **Data export for reporting** – Running `vtc query \"SELECT * FROM Contacts\"` and redirecting to a file provides raw JSON suitable for analysis or archival.  \n- **Scheduled data pulls** – A cron entry can execute `vtc query \"SELECT * FROM Leads WHERE createdtime > '2024-01-01'\"` every six hours, appending results to a log file.  \n- **CI/CD validation** – Before deployment steps, a script exports the `CRM` variable and runs `vtc ping`; failure aborts the pipeline.  \n- **Bulk creation from JSON files** – A directory of record files can be processed with a loop: `for f in records/*.json; do vtc create Leads @$f; done`.  \n- **Module exploration** – Listing all modules (`vtc listtypes`) and inspecting field names (`vtc describe Accounts | jq '.result.fields[].name'`) helps developers understand the schema before building integrations.",
       "stack": [
         "PHP",
         "Vtiger",
@@ -183,12 +183,12 @@
       "stars": 10,
       "author": "roovyshapiro",
       "avatar": "https://avatars.githubusercontent.com/u/26315321?v=4",
-      "desc": "A Django-powered web-based dashboard which gathers stats from VTiger API to track users' activity throughout the day. Easily view how well your sales and support teams are doing.",
+      "desc": "VTiger_KPI_Dashboard is a Django web app that pulls live data from VTiger and Redmine APIs every ten minutes to display daily activity metrics for sales and support teams on a large monitor or mobile device, with Google authentication.",
       "demo": null,
       "repoUrl": "https://github.com/roovyshapiro/VTiger_KPI_Dashboard",
       "long1": "A Django-powered web-based dashboard which gathers stats from VTiger API to track users' activity throughout the day. Easily view how well your sales and support teams are doing. Maintained by roovyshapiro on GitHub, where it has earned 10 stars from the community.",
       "long2": "It's actively developed around vtiger, vtigercrm, vtiger-api, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nVTiger_KPI_Dashboard is a Django web application that displays live performance metrics from VTiger Cloud CRM and Redmine. It collects data via the VTiger REST API and Redmine’s REST endpoints every ten minutes using Celery, storing cases, deals, phone calls, and issues in a local database. The dashboard shows daily, weekly, and monthly activity for sales and support teams, making it easy to spot top performers on a large monitor or from mobile devices.\n\n# Key Features\n- **Real-time data collection** – Celery Beat schedules API pulls every ten minutes; results are persisted in Django’s ORM.\n- **Comprehensive KPI panels** – Separate views for cases, sales opportunities, phone calls, and Redmine issues with per-user breakdowns and group segmentation.\n- **Sales point system** – Phone calls count as one point; each deal stage has a configurable value. The dashboard tracks points toward a daily 100-point target.\n- **Google authentication** – Django-AllAuth restricts access to users signed in through Google accounts, ensuring only authorized team members can view the data.\n- **Mobile-friendly UI** – Responsive design allows managers to monitor activity from any device.\n- **Custom workflow support** – Instructions for adding read-only fields and multi-path workflows in VTiger to capture stage change timestamps.\n- **Celery monitoring** – Flower provides a web interface to observe task execution and worker status.\n- **Easy deployment** – A `startapps.sh` script launches Redis, Celery workers, Celery Beat, and the Django development server.\n\n# Use Cases\n- **Daily performance review** – Managers glance at the dashboard on a large screen to see which team members resolved the most cases or closed deals in real time.\n- **Sales incentive tracking** – The point system motivates sales staff to reach daily targets by combining phone calls with stage progress.\n- **Issue backlog monitoring** – Redmine issues updated within the last month are displayed, helping support teams prioritize work without leaving the dashboard.\n- **Remote supervision** – The mobile-friendly interface lets leaders check team activity from anywhere, ensuring accountability even when offsite.\n- **Process improvement analysis** – By visualizing stage change timestamps, managers can identify bottlenecks in the sales pipeline and adjust workflows accordingly.",
       "stack": [
         "Python",
         "Vtiger",
@@ -236,12 +236,12 @@
       "stars": 10,
       "author": "Kayoti",
       "avatar": "https://avatars.githubusercontent.com/u/3899197?u=7844670556be6ae286da083c33fa2bcd7a07312a&v=4",
-      "desc": "Vtiger REST API PHP Wrapper (webservices), Vtiger open source v5,v6, v7, v8",
+      "desc": "Kayoti/Vtiger-API-PHP is a PSR-4 compliant PHP wrapper that simplifies interaction with Vtiger CRM’s REST webservices across versions 5 through 8, providing CRUD operations and utility views for record management.",
       "demo": null,
       "repoUrl": "https://github.com/Kayoti/Vtiger-API-PHP",
       "long1": "Vtiger REST API PHP Wrapper (webservices), Vtiger open source v5,v6, v7, v8. Maintained by Kayoti on GitHub, where it has earned 10 stars from the community.",
       "long2": "It's actively developed around vtigercrm, vtiger, php, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction  \nVtiger-API-PHP is a PHP wrapper that simplifies interaction with Vtiger REST APIs across versions 5, 6, 7, and 8. It provides an object-oriented interface for common CRM operations such as creating, reading, updating, and deleting records. Developers building integrations or custom applications can use this library to communicate with the webservice endpoint of a Vtiger installation without writing raw SOAP or REST calls.\n\n# Key Features  \n- **PSR-4 compliant autoloading** – compatible with Composer for easy dependency management.  \n- **CRUD operations** – dedicated classes (`CrmCrudOperations.php`) handle single and multi-record actions.  \n- **Webservice abstraction** – `CrmWebService.php` encapsulates authentication, session handling, and request formatting.  \n- **Environment variable configuration** – endpoints, usernames, and API keys are read from PHP environment variables for secure deployment.  \n- **Sample views** – prebuilt PHP scripts in the `View/` folder demonstrate record creation, reading, updating, and deletion.  \n- **Error debugging helper** – a short snippet toggles full error reporting during development.\n\n# Ecosystem and Community  \nThe project is released under the GNU license, ensuring that users can modify and redistribute the code freely. Documentation is provided in the repository README and through inline comments within the source files. The library relies on cURL for HTTP communication, so it requires a PHP environment with the cURL extension enabled. Composer is used to manage autoloading and dependencies, making integration into existing PHP projects straightforward.\n\n# Use Cases  \n- **CRM data migration** – scripts can batch-create or update records in Vtiger from external sources.  \n- **Custom web portals** – embed CRUD functionality within a custom front-end that interacts with the same Vtiger backend.  \n- **Automation workflows** – trigger record operations from scheduled jobs or event listeners in PHP applications.",
       "stack": [
         "Vtigercrm",
         "Vtiger",
@@ -273,62 +273,6 @@
       "addedAt": "2026-07-15T22:28:33.031105+00:00"
     },
     {
-      "slug": "vtiger-smsnotifier-module",
-      "name": "vTiger-SMSNotifier-module",
-      "fullName": "InnoDevTM/vTiger-SMSNotifier-module",
-      "category": "Libraries",
-      "stars": 8,
-      "author": "InnoDevTM",
-      "avatar": "https://avatars.githubusercontent.com/u/25765256?v=4",
-      "desc": "SMS Notifier module for vTiger CRM & SalesPlatform fork",
-      "demo": null,
-      "repoUrl": "https://github.com/InnoDevTM/vTiger-SMSNotifier-module",
-      "long1": "SMS Notifier module for vTiger CRM & SalesPlatform fork. Maintained by InnoDevTM on GitHub, where it has earned 8 stars from the community.",
-      "long2": "It's actively developed around vtigercrm, vtiger, crm, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "PHP",
-        "Vtigercrm",
-        "Vtiger",
-        "Crm",
-        "Module"
-      ],
-      "updated": "9 years ago",
-      "pushedAt": "2017-07-05T05:02:23-05:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "PHP",
-          "pct": 85,
-          "size": 0
-        },
-        {
-          "name": "JavaScript",
-          "pct": 9,
-          "size": 0
-        },
-        {
-          "name": "Smarty",
-          "pct": 6,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/InnoDevTM/vTiger-SMSNotifier-module/releases/tag/1.9.0",
-          "name": "1.9.0"
-        }
-      ],
-      "topics": [
-        "vtigercrm",
-        "vtiger",
-        "crm",
-        "module"
-      ],
-      "forks": 4,
-      "addedAt": "2026-07-15T22:28:33.031105+00:00"
-    },
-    {
       "slug": "sistemagestiondecasoscrm",
       "name": "SistemaGestionDeCasosCRM",
       "fullName": "DanielRivera03/SistemaGestionDeCasosCRM",
@@ -336,12 +280,12 @@
       "stars": 8,
       "author": "DanielRivera03",
       "avatar": "https://avatars.githubusercontent.com/u/44457989?u=cf104b60147136c865ec18d30b8cc7ffc1c2079d&v=4",
-      "desc": "Sistema gestión de casos CRM desarrollado en php Puro bajo el patrón modelo vista controlador MVC + MySQL",
+      "desc": "The project implements a pure PHP MVC CRM for case management, using MySQL stored procedures for all data operations, supporting user roles, CRUD, export to CSV/Excel/PDF, and role-based access control.",
       "demo": null,
       "repoUrl": "https://github.com/DanielRivera03/SistemaGestionDeCasosCRM",
       "long1": "Sistema gestión de casos CRM desarrollado en php Puro bajo el patrón modelo vista controlador MVC + MySQL. Maintained by DanielRivera03 on GitHub, where it has earned 8 stars from the community.",
       "long2": "It's actively developed around php, mysql, mysql-database, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nSistemaGestionDeCasosCRM is a PHP-based customer relationship management system that follows the Model–View–Controller (MVC) pattern without using any framework. It was created for academic purposes and offers a complete set of CRUD operations, reporting, and export options for all core entities such as users, clients, cases, products, and more. The application supports two user roles—Administrators and Administrative Employees—and provides role-specific interfaces and permissions.\n\n# Key Features\n- **Pure PHP MVC architecture**: Keeps business logic, presentation, and data access separate while avoiding external frameworks.\n- **Stored procedure driven database layer**: All CRUD actions call MySQL stored procedures; no inline SQL appears in the codebase.\n- **Role-based user management**: Administrators can create, read, update, delete, and export users; employees have limited access to their own data.\n- **Comprehensive entity support**: Manage administrators, administrative employees, clients, cases, cities, products, brands, branches, vendors, sales, employees, companies, lines, and problem reports.\n- **Export capabilities**: Each entity can be copied, exported as CSV or Excel, printed, and for many entities PDF reports are generated using the FPDF PHP library.\n- **Problem reporting module**: Employees can log platform issues; administrators can view, filter, and export all reports. Advanced search filters allow quick retrieval of specific problem records.\n- **User interface enhancements**: Input masks enforce data integrity, tooltips provide contextual guidance, and form validation ensures required fields are completed before submission.\n- **Responsive design with CSS Grid and jQuery**: The front-end uses modern CSS techniques for layout and JavaScript for interactive elements.\n\n# Use Cases\n- A sales manager logs a new client case, assigns it to an employee, and exports the case history as PDF for audit purposes.\n- An administrator adds a new product brand, updates its details, and prints a catalog of all brands in Excel format.\n- An administrative employee reports a software bug; the issue appears in the admin dashboard where it can be filtered by status and exported for compliance records.\n- A branch manager reviews all sales transactions, filters them by date range, and copies the table to clipboard for immediate reporting to headquarters.",
       "stack": [
         "Php",
         "Mysql",
@@ -387,6 +331,62 @@
       "addedAt": "2026-07-15T22:28:33.031105+00:00"
     },
     {
+      "slug": "vtiger-smsnotifier-module",
+      "name": "vTiger-SMSNotifier-module",
+      "fullName": "InnoDevTM/vTiger-SMSNotifier-module",
+      "category": "Libraries",
+      "stars": 8,
+      "author": "InnoDevTM",
+      "avatar": "https://avatars.githubusercontent.com/u/25765256?v=4",
+      "desc": "The SMS Notifier module for vTiger CRM and its Russian fork SalesPlatform enables users to send automated text messages directly from the CRM interface using PHP.",
+      "demo": null,
+      "repoUrl": "https://github.com/InnoDevTM/vTiger-SMSNotifier-module",
+      "long1": "SMS Notifier module for vTiger CRM & SalesPlatform fork. Maintained by InnoDevTM on GitHub, where it has earned 8 stars from the community.",
+      "long2": "It's actively developed around vtigercrm, vtiger, crm, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nSMS Notifier Module is a PHP extension designed to send SMS notifications from a CRM system. It targets developers who need an easy way to trigger text alerts for sales or customer service workflows. The module works with any PHP-based application that can integrate external libraries, and it includes configuration options for common SMS gateways.\n\n# Key Features\n- **PHP 5.3+ compatibility** – the code base requires a minimum of PHP 5.3, ensuring broad server support.  \n- **Modular design** – separate classes handle message formatting, gateway communication, and error handling, making the module easy to extend or replace parts of it.  \n- **Open-source license** – distributed under an MIT-style licence, allowing free use in commercial projects.  \n- **Telegram support channel** – a dedicated Telegram group (@TemaSM) provides community assistance and quick updates.\n\n# Ecosystem and Community\nThe project is released under a permissive licence that encourages reuse. Documentation links to the original sourceforge Vtiger CRM page for reference, and a Telegram support channel offers real-time help from users and maintainers.",
+      "stack": [
+        "PHP",
+        "Vtigercrm",
+        "Vtiger",
+        "Crm",
+        "Module"
+      ],
+      "updated": "9 years ago",
+      "pushedAt": "2017-07-05T05:02:23-05:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 85,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 9,
+          "size": 0
+        },
+        {
+          "name": "Smarty",
+          "pct": 6,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/InnoDevTM/vTiger-SMSNotifier-module/releases/tag/1.9.0",
+          "name": "1.9.0"
+        }
+      ],
+      "topics": [
+        "vtigercrm",
+        "vtiger",
+        "crm",
+        "module"
+      ],
+      "forks": 4,
+      "addedAt": "2026-07-15T22:28:33.031105+00:00"
+    },
+    {
       "slug": "vtiger-node-api",
       "name": "vtiger-node-api",
       "fullName": "canguruhh/vtiger-node-api",
@@ -394,12 +394,12 @@
       "stars": 7,
       "author": "canguruhh",
       "avatar": "https://avatars.githubusercontent.com/u/21195529?u=f8168f6d32e93d322654fe6d8ac49f36383041a4&v=4",
-      "desc": "Inofficial client for the Vtiger Webservice API",
+      "desc": "vtiger-node-api is an unofficial TypeScript client that enables developers to authenticate and perform CRUD operations, queries, and relationship management against a vTiger CRM instance via its Webservice API.",
       "demo": null,
       "repoUrl": "https://github.com/canguruhh/vtiger-node-api",
       "long1": "Inofficial client for the Vtiger Webservice API. Maintained by canguruhh on GitHub, where it has earned 7 stars from the community.",
       "long2": "It's actively developed around vtiger, vtigercrm, crm, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nvtiger-node-api is an unofficial client library written in TypeScript that connects to the Vtiger Webservice API. It allows developers to authenticate, query, create, update, and delete records programmatically from Node.js applications. The library targets teams building integrations or automation scripts around Vtiger CRM data, providing a typed interface for common CRUD operations and advanced queries.\n\n# Key Features\n- **TypeScript support** – All public APIs are fully typed, giving compile-time safety and IntelliSense in editors.\n- **Authentication flow** – A `Connection` object handles login with username and access key, returning a promise that resolves when the session is established.\n- **CRUD operations** – Methods for `create`, `retrieve`, `update`, and `delete` records by entity type or ID.\n- **Query execution** – Execute arbitrary SQL-style queries against Vtiger tables via the `query` method.\n- **Relationship handling** – Functions such as `listTypes`, `describe`, `retrieveRelated`, `relatedTypes`, `queryRelated`, `deleteRelated`, and `addRelated` enable navigation of linked records.\n- **Promise based API** – All operations return promises, allowing chaining with `.then()` and error handling with `.catch()`.\n- **Lightweight dependency** – The package has no external runtime requirements beyond Node.js, making it easy to add to existing projects.\n\n# Ecosystem and Community\nThe library is distributed on npm under the name `vtiger` and is released under the MIT license, granting permission for free use, modification, and distribution. Documentation is provided in the README with code snippets that illustrate typical usage patterns such as logging in, creating a product, retrieving an entity by ID, updating fields, deleting records, and running custom queries. The project includes a badge indicating support for Vtiger 7.x, ensuring compatibility with recent versions of the CRM’s webservice API. No additional plugins or integrations are bundled; developers can extend functionality by composing the provided methods with their own logic.",
       "stack": [
         "TypeScript",
         "Vtiger",
@@ -428,85 +428,6 @@
       "addedAt": "2026-07-15T22:28:33.031105+00:00"
     },
     {
-      "slug": "helix-ai-virtual-receptionist",
-      "name": "helix-ai-virtual-receptionist",
-      "fullName": "BB-AI-Arena/helix-ai-virtual-receptionist",
-      "category": "AI & ML",
-      "stars": 7,
-      "author": "BB-AI-Arena",
-      "avatar": "https://avatars.githubusercontent.com/u/85533977?v=4",
-      "desc": "Helix AI Virtual Receptionist: self-hosted multilingual AI phone system with Asterisk ARI, live agent routing, translation, scheduling, voicemail, dashboard, and API.",
-      "demo": null,
-      "repoUrl": "https://github.com/BB-AI-Arena/helix-ai-virtual-receptionist",
-      "long1": "Helix AI Virtual Receptionist: self-hosted multilingual AI phone system with Asterisk ARI, live agent routing, translation, scheduling, voicemail, dashboard, and API. Maintained by BB-AI-Arena on GitHub, where it has earned 7 stars from the community.",
-      "long2": "It's actively developed around ai-receptionist, call-center, speech-to-text, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Python",
-        "Ai Receptionist",
-        "Call Center",
-        "Speech To Text",
-        "Telephony"
-      ],
-      "updated": "1 week ago",
-      "pushedAt": "2026-11-26T22:09:16-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 48,
-          "size": 0
-        },
-        {
-          "name": "TypeScript",
-          "pct": 42,
-          "size": 0
-        },
-        {
-          "name": "Shell",
-          "pct": 10,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "name": "v2.0.6",
-          "url": "https://github.com/BB-AI-Arena/helix-ai-virtual-receptionist/releases/tag/v2.0.6"
-        },
-        {
-          "name": "v2.0.5",
-          "url": "https://github.com/BB-AI-Arena/helix-ai-virtual-receptionist/releases/tag/v2.0.5"
-        },
-        {
-          "name": "v2.0.4",
-          "url": "https://github.com/BB-AI-Arena/helix-ai-virtual-receptionist/releases/tag/v2.0.4"
-        },
-        {
-          "name": "v2.0.3",
-          "url": "https://github.com/BB-AI-Arena/helix-ai-virtual-receptionist/releases/tag/v2.0.3"
-        },
-        {
-          "name": "v2.0.2",
-          "url": "https://github.com/BB-AI-Arena/helix-ai-virtual-receptionist/releases/tag/v2.0.2"
-        }
-      ],
-      "topics": [
-        "ai-receptionist",
-        "call-center",
-        "speech-to-text",
-        "telephony",
-        "text-to-speech",
-        "translation",
-        "voice-ai",
-        "vtiger",
-        "ari",
-        "asterisk",
-        "fastapi",
-        "google-calendar"
-      ],
-      "addedAt": "2026-12-04T00:14:59.665477+00:00"
-    },
-    {
       "slug": "vtiger-crm-vulnerabilities",
       "name": "Vtiger-CRM-Vulnerabilities",
       "fullName": "EmreOvunc/Vtiger-CRM-Vulnerabilities",
@@ -514,12 +435,12 @@
       "stars": 6,
       "author": "EmreOvunc",
       "avatar": "https://avatars.githubusercontent.com/u/15659223?u=39daa098c0ee0ba81c8946215f1e32e1af2a5e3c&v=4",
-      "desc": "Vtiger CRM v7.2.0 has Cross-Site Scripting (XSS) and directory listing vulnerabilities.",
+      "desc": "This repository documents that Vtiger CRM v7.2.0 is vulnerable to reflected XSS (CVE-2020-19362) and directory listing exposures (CVE-2020-19363), providing PoCs and remediation guidance.",
       "demo": null,
       "repoUrl": "https://github.com/EmreOvunc/Vtiger-CRM-Vulnerabilities",
       "long1": "Vtiger CRM v7.2.0 has Cross-Site Scripting (XSS) and directory listing vulnerabilities. Maintained by EmreOvunc on GitHub, where it has earned 6 stars from the community.",
       "long2": "It's actively developed around vtiger, vtigercrm, vtiger-crm-exploit, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction  \nVtiger-CRM-Vulnerabilities is a concise repository that documents two critical security issues affecting Vtiger CRM version 7.2.0: Cross-Site Scripting (XSS) and directory listing vulnerabilities identified as CVE-2020-19362 and CVE-2020-19363. The project provides clear proof-of-concept requests, example payloads, and screenshots that demonstrate how an attacker can exploit the reflected XSS flaw by manipulating the `view` parameter in a GET request to trigger JavaScript execution in a victim’s browser. It also shows how directory listings for `/libraries/` and `/layouts/` expose sensitive files when accessed directly through a web server.\n\n# Key Features  \n- **CVE Documentation** – The repository lists both CVE identifiers (CVE-2020-19362, CVE-2020-19363) with links to the official MITRE pages for reference.  \n- **Proof-of-Concept Exploits** – Detailed GET request examples illustrate how to trigger the XSS vulnerability by encoding a malicious script in the `view` query parameter.  \n- **Visual Evidence** – Screenshots capture the alert dialog that appears when the payload is executed, confirming the reflected XSS flaw.  \n- **Directory Listing Demonstration** – Simple URLs (`/vtigercrm/libraries/`, `/vtigercrm/layouts/`) are shown to reveal directory contents, highlighting the exposure of potentially sensitive files.  \n- **Remediation Guidance** – The README advises restricting directory listings through web server configuration or ensuring that directories do not contain confidential information, providing a straightforward mitigation path for administrators.",
       "stack": [
         "Vtiger",
         "Vtigercrm",
@@ -569,12 +490,12 @@
       "stars": 5,
       "author": "javanile",
       "avatar": "https://avatars.githubusercontent.com/u/15014461?v=4",
-      "desc": "📚 Modern database library for vtiger",
+      "desc": "Hamper DB is a developer-friendly PHP library that simplifies database access for Vtiger, providing concise methods for querying, fetching, inserting, updating and deleting records while replacing legacy code patterns.",
       "demo": "https://hamper.javanile.org",
       "repoUrl": "https://github.com/javanile/hamper",
       "long1": "📚 Modern database library for vtiger. Maintained by javanile on GitHub, where it has earned 5 stars from the community.",
       "long2": "It's actively developed around adodb, vtigercrm, database-library, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nHamper is a modern PHP database library designed to simplify data access for developers working with Vtiger CRM environments. It replaces legacy ADOdb calls with clean, parameterized methods that return associative arrays or single values, improving code readability and maintainability. The library targets PHP 8 and focuses on developer friendliness by providing intuitive functions such as `fetch`, `insert`, `update`, and `delete`. Hamper is distributed via Composer (`composer require javanile/hamper`) and can be instantiated with a singleton pattern: `$hdb = Hamper::getInstance();`.\n\n# Key Features\n- **Parameter-safe queries** – All methods accept SQL strings with bound parameters, reducing injection risk.  \n- **Convenient data retrieval** – `fetch`, `fetchAll`, `fetchValue` return results as associative arrays or single values for quick use in loops.  \n- **Single-record operations** – `insert`, `update`, and `delete` work on individual rows with minimal boilerplate.  \n- **Existence checks** – `exists` verifies a record’s presence by key column, while `value` fetches a specific field value directly.  \n- **Table management** – `create` allows creation of new tables through a simple method call.  \n- **Last insert ID** – `lastInsertId` retrieves the auto-incremented identifier after an insert operation.  \n- **Legacy replacement guidance** – Documentation lists legacy Vtiger code snippets alongside Hamper equivalents, helping developers migrate existing projects.\n\n# Ecosystem and Community\nHamper is released under the MIT License, encouraging reuse in both open-source and commercial projects. The library’s documentation provides a comprehensive list of functions with example usage, including comparisons to legacy ADOdb calls. Contributions are accepted through GitHub pull requests, and security issues should be reported via email to bianco@javanile.org.\n\n# Use Cases\n- **Data migration scripts** – Replace long loops over `$adb->pquery` results with `fetchAll`.  \n- **Single-record updates** – Simplify user language changes using `$hdb->update('vtiger_users', ['language' => 'en_us'], ['user_name' => 'admin']);`.  \n- **Conditional inserts** – Check for existing records with `$hdb->exists` before calling `insert`.  \n- **Dynamic table creation** – Generate new tables during runtime with `$hdb->create($sql);`.  \n- **Legacy code refactoring** – Swap out ADOdb calls in existing Vtiger modules with Hamper’s clearer method names.",
       "stack": [
         "PHP",
         "Adodb",
