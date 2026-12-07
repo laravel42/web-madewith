@@ -1,0 +1,18 @@
+---
+// The shared fonts, served from this site instead of Google Fonts: the
+// @font-face rules are inlined (no render-blocking stylesheet request) and the
+// files live under /assets/fonts/ with a year-long immutable cache.
+// Regenerate with: node workers/utils/fetch-fonts.mjs
+import { FONT_FACES, FONT_PRELOAD, type FontKey } from "../lib/self-hosted-fonts";
+
+interface Props {
+  families: FontKey[];
+  /** Families whose latin file is preloaded: the ones used above the fold. */
+  preload?: FontKey[];
+}
+
+const { families, preload = [] } = Astro.props;
+const css = families.map((f) => FONT_FACES[f]).join("\n");
+---
+{preload.map((f) => <link rel="preload" href={FONT_PRELOAD[f]} as="font" type="font/woff2" crossorigin />)}
+<style is:inline set:html={css}></style>

@@ -4,6 +4,7 @@ import type { Theme } from "../config/domains";
 import { readableOnDark, readableOnLight, solidSurface } from "../config/accessible-color";
 import { themeWrapperClass, themeWrapperStyle } from "../lib/theme-tokens";
 import { canonicalUrl } from "../config/domain-settings";
+import SelfHostedFonts from "../components/SelfHostedFonts.astro";
 import Header from "../components/Header.astro";
 import Analytics from "../components/Analytics.astro";
 import Footer from "../components/Footer.astro";
@@ -68,10 +69,7 @@ const wrapperStyle = themeWrapperStyle(theme);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href={theme.fontHref} rel="stylesheet" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap"
-      rel="stylesheet"
-    />
+    <SelfHostedFonts families={["bricolage"]} />
     <Analytics />
 
     <style is:global>
