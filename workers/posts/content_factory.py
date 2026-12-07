@@ -964,6 +964,8 @@ STRUCTURE RULES (mechanically checked)
 - Every section starts with a real Markdown heading: "## Section name". Never
   write a bare line such as "Executive answer" or "Limitations" as a section
   label — an unheaded label has no anchor and disappears from navigation.
+- Headings are plain text: no emoji. Number sections, if at all, as
+  "## 2. Deployment" — never keycap emoji such as "2️⃣".
 - Do NOT write a table of contents. One is generated from your headings; a
   hand-written one only adds anchors that do not resolve.
 - Exactly one FAQ section, headed "## FAQ", each question an H3 ("### ...").
@@ -1539,6 +1541,36 @@ def is_pseudo_heading(text: str) -> bool:
     return any(re.match(pattern, lowered) for pattern in PSEUDO_HEADING_PREFIXES)
 
 
+# Keycap digits ("2️⃣", "10️⃣": digits, optional VS16, U+20E3) and pictographs.
+KEYCAP_RE = re.compile(r"(\d+)\ufe0f?\u20e3\s*")
+EMOJI_RE = re.compile(
+    "[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2300-\u23FF\ufe0f\u200d]+\\s*"
+)
+
+
+def clean_heading_emoji(body: str) -> str:
+    """Strip emoji from headings ("## 2️⃣ Deployment" -> "## 2. Deployment").
+
+    Models sometimes number sections with keycap emoji. Besides looking odd in
+    the article and its table of contents, a decorated heading slips past the
+    pattern-based passes (an emoji-numbered Sources section is never deduped).
+    A trailing colon goes too: "## Assumptions:" is a label, not a title."""
+    lines = body.splitlines()
+    fence = False
+    for index, line in enumerate(lines):
+        if line.strip().startswith("```"):
+            fence = not fence
+            continue
+        match = None if fence else re.match(r"^(#{1,6})\s+(.*)$", line)
+        if not match:
+            continue
+        text = KEYCAP_RE.sub(lambda m: f"{m.group(1)}. ", match.group(2))
+        text = EMOJI_RE.sub("", text).strip().rstrip(":").strip()
+        if text:
+            lines[index] = f"{match.group(1)} {text}"
+    return "\n".join(lines)
+
+
 def promote_pseudo_headings(body: str) -> str:
     """Turn standalone section labels into real H2s.
 
@@ -1883,6 +1915,7 @@ def finalize_article(
     # contents last so it lists the sections that actually shipped.
     body = clean_typography(str(article["body_markdown"])).strip()
     body = drop_title_h1(body)
+    body = clean_heading_emoji(body)
     body = promote_pseudo_headings(body)
     body = strip_meta_blocks(body)
     body = normalize_image_embeds(body, image_paths)

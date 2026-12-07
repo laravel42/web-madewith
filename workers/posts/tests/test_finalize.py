@@ -71,6 +71,29 @@ def run(check) -> None:
     check("every TOC anchor resolves", bool(anchors) and anchors <= heads, f"dangling={anchors - heads}")
 
     # pseudo-headings ------------------------------------------------------
+    # emoji headings ---------------------------------------------------------
+    emoji_body = (
+        "## 1\ufe0f\u20e3 Architectural Overview\n\nText.\n\n"
+        "## \U0001F680 Deployment\n\nText.\n\n"
+        "```\n## 2\ufe0f\u20e3 kept inside code\n```\n\n"
+        "## Assumptions:\n\n- one\n\n"
+        "## 10\ufe0f\u20e3 Sources\n\n1. [a](https://a.example)\n\n"
+        "## Sources\n\n- [a](https://a.example)\n"
+    )
+    cleaned = cf.dedupe_sources_sections(cf.clean_heading_emoji(emoji_body))
+    check(
+        "keycap emoji become plain section numbers",
+        "## 1. Architectural Overview" in cleaned and "## Deployment" in cleaned,
+        cleaned,
+    )
+    check("emoji inside code fences are left alone", "## 2\ufe0f\u20e3 kept inside code" in cleaned, cleaned)
+    check("trailing colon dropped from headings", "## Assumptions\n" in cleaned, cleaned)
+    check(
+        "emoji-numbered Sources section is deduped",
+        cleaned.count("Sources") == 1 and "## 10." not in cleaned,
+        cleaned,
+    )
+
     promoted = cf.promote_pseudo_headings("Executive answer\n\nText.\n\nNot a heading, just prose.\n")
     check("promotes a bare section label", "## Executive answer" in promoted)
     check("leaves ordinary prose alone", "## Not a heading" not in promoted)

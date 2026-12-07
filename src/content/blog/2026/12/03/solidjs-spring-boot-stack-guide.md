@@ -38,17 +38,15 @@ jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headl
 ## Table of contents
 
 - [Executive answer](#executive-answer)
-- [1️⃣ Architectural Overview](#1-architectural-overview)
-- [2️⃣ Deployment Topology](#2-deployment-topology)
-- [3️⃣ Observability & Monitoring](#3-observability-monitoring)
-- [4️⃣ Security Boundaries](#4-security-boundaries)
-- [5️⃣ Staged Implementation Plan](#5-staged-implementation-plan)
-- [6️⃣ Sample Code Snippets](#6-sample-code-snippets)
-- [7️⃣ Mermaid Diagram of Data Flow](#7-mermaid-diagram-of-data-flow)
-- [8️⃣ Decision Checklist](#8-decision-checklist)
-- [9️⃣ Evidence, Assumptions, and Limitations](#9-evidence-assumptions-and-limitations)
-- [Assumptions:](#assumptions)
-- [10️⃣ Sources](#10-sources)
+- [1. Architectural Overview](#1-architectural-overview)
+- [2. Deployment Topology](#2-deployment-topology)
+- [3. Observability & Monitoring](#3-observability-monitoring)
+- [4. Security Boundaries](#4-security-boundaries)
+- [5. Staged Implementation Plan](#5-staged-implementation-plan)
+- [6. Sample Code Snippets](#6-sample-code-snippets)
+- [7. Mermaid Diagram of Data Flow](#7-mermaid-diagram-of-data-flow)
+- [8. Decision Checklist](#8-decision-checklist)
+- [9. Evidence, Assumptions, and Limitations](#9-evidence-assumptions-and-limitations)
 - [FAQ](#faq)
 - [Sources](#sources)
 
@@ -57,7 +55,7 @@ SolidJS offers a fine-grained, compile-time reactive UI that compiles JSX direct
 
 When combined, SolidJS can serve highly interactive SPAs while Spring Boot exposes REST/GraphQL endpoints, handles persistence, security and observability. The resulting stack is lightweight on the client, strongly typed on the server, and fully deployable to cloud or container platforms.
 
-## 1️⃣ Architectural Overview
+## 1. Architectural Overview
 
 The stack is split into two logical layers:
 
@@ -95,7 +93,7 @@ SolidJS components declare signals that are updated when the server responds. Be
 
 The boundaries are defined by well-documented OpenAPI specs or GraphQL SDLs. SolidJS can generate TypeScript types from these contracts to keep the front-end type-safe.
 
-## 2️⃣ Deployment Topology
+## 2. Deployment Topology
 
 A typical deployment uses two containers:
 
@@ -119,7 +117,7 @@ A typical deployment uses two containers:
 > [!TIP]
 > Use a single `docker-compose.yml` for local development, with volumes for source code and an external DB. In production, deploy to Kubernetes or Cloud Run with autoscaling.
 
-## 3️⃣ Observability & Monitoring
+## 3. Observability & Monitoring
 
 | Aspect | Tool | Implementation |
 |--------|------|----------------|
@@ -131,7 +129,7 @@ A typical deployment uses two containers:
 > [!WARNING]
 > Ensure that the Spring Boot actuator endpoints are secured. Expose only `/actuator/health` and `/actuator/prometheus` to trusted networks.
 
-## 4️⃣ Security Boundaries
+## 4. Security Boundaries
 
 1. **CORS** – Configure `CorsConfigurationSource` in Spring to allow requests from the front-end origin.
 2. **Authentication** – Use JWT issued by Spring Security (`spring-boot-starter-oauth2-resource-server`). Store tokens in HttpOnly cookies or localStorage (with CSP).
@@ -142,7 +140,7 @@ A typical deployment uses two containers:
 > [!NOTE]
 > The SolidJS app should never store the secret key used to sign JWTs. It only needs to read and forward the token.
 
-## 5️⃣ Staged Implementation Plan
+## 5. Staged Implementation Plan
 
 | Phase | Goal | Milestones |
 |-------|------|------------|
@@ -168,7 +166,7 @@ A typical deployment uses two containers:
 > [!TIP]
 > Roll out the back-end first; keep the front-end in a feature flag until API is stable.
 
-## 6️⃣ Sample Code Snippets
+## 6. Sample Code Snippets
 
 ### 6.1 SolidJS Component Using `fetch`
 ```tsx
@@ -205,7 +203,7 @@ public class UserController {
 }
 ```
 
-## 7️⃣ Mermaid Diagram of Data Flow
+## 7. Mermaid Diagram of Data Flow
 ```mermaid
 flowchart TD
   A[Browser] -->|fetch /api/users| B(Spring Boot)
@@ -214,7 +212,7 @@ flowchart TD
   B -->|JSON| A
 ```
 
-## 8️⃣ Decision Checklist
+## 8. Decision Checklist
 - [ ] Vite + SolidJS build pipeline set up.
 - [ ] Spring Boot starter with Actuator and security.
 - [ ] OpenAPI spec in repo, TS types generated.
@@ -222,26 +220,20 @@ flowchart TD
 - [ ] Metrics endpoints exposed & scraped by Prometheus.
 - [ ] Deployment manifests ready for Kubernetes.
 
-## 9️⃣ Evidence, Assumptions, and Limitations
+## 9. Evidence, Assumptions, and Limitations
 | Source | Observation |
 |--------|-------------|
-| SolidJS repo | Published 37084 stars; latest release `@solidjs/signals@2.0.4` (2026-11-25)【1】 |
-| Spring Boot repo | 81971 stars; latest release v4.2.0 (2026-11-19)【2】 |
+| SolidJS repo | Published 37084 stars; latest release `@solidjs/signals@2.0.4` (2026-11-25) |
+| Spring Boot repo | 81971 stars; latest release v4.2.0 (2026-11-19) |
 
-## Assumptions:
+### Assumptions
 - The back-end uses JWT for stateless auth.
 - CORS is configured to allow the front-end origin.
 - Both projects are containerized using Docker.
 
-Limitations:
+### Limitations
 - The guide does not cover GraphQL integration; only REST is illustrated.
 - Security hardening beyond JWT and basic CORS is outside scope.
-
-## 10️⃣ Sources
-1. [SolidJS canonical repository](https://github.com/solidjs/solid)
-2. [Spring Boot canonical repository](https://github.com/spring-projects/spring-boot)
-3. [SolidJS latest GitHub release](https://github.com/solidjs/solid/releases/tag/%40solidjs/signals%402.0.4)
-4. [Spring Boot latest GitHub release](https://github.com/spring-projects/spring-boot/releases/tag/v4.2.0)
 
 ![data flow diagram](/assets/2026/09/14/stack-guide-solidjs-springboot-2-data.jpg)
 
@@ -266,3 +258,4 @@ No cross-technology incompatibilities exist; the two layers communicate only ove
 - [SolidJS canonical repository](https://github.com/solidjs/solid)
 - [SolidJS latest GitHub release](https://github.com/solidjs/solid/releases/tag/%40solidjs/signals%402.0.4)
 - [Spring Boot canonical repository](https://github.com/spring-projects/spring-boot)
+- [Spring Boot latest GitHub release](https://github.com/spring-projects/spring-boot/releases/tag/v4.2.0)
