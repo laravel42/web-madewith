@@ -14,6 +14,10 @@ const SLUG_OVERRIDES: Record<string, string> = {
   OctoberCMS: "octobercms",
   "Twenty CRM": "twenty",
   Phoenix: "phoenixframework",
+  Java: "openjdk",
+  "C#": "dotnet",
+  "C++": "cplusplus",
+  Shell: "gnubash",
 };
 
 const AVAILABLE = new Set([
@@ -24,6 +28,8 @@ const AVAILABLE = new Set([
   "ghost", "octobercms", "statamic", "payloadcms", "odoo", "erpnext", "dolibarr", "twenty",
   "monica", "prestashop", "woocommerce", "shopware", "medusa", "ollama", "langchain", "dify",
   "haystack", "vllm",
+  "javascript", "typescript", "python", "go", "rust", "openjdk", "cplusplus", "c", "php", "ruby",
+  "gnubash", "docker",
 ]);
 
 export function networkIconSlug(techName: string): string {

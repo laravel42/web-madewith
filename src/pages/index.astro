@@ -1,43 +1,60 @@
 ---
 import { safeJsonForScript } from "../lib/json-script";
-import { GROUP_META, getResolvedTheme, networkCardBlurb, networkMetaFor, NETWORK_DOMAINS, type DomainGroup } from "../config/domains";
+import { getResolvedTheme, networkCardBlurb, networkMetaFor, NETWORK_DOMAINS } from "../config/domains";
+import { readableOnLight, solidSurface } from "../config/accessible-color";
 import { getCatalog } from "../lib/catalog";
-import { expandForMarquee, marqueeDuration } from "../lib/marquee-rows";
-import NetworkCard from "../components/NetworkCard.astro";
+import { hasNetworkIcon, networkIconHref } from "../lib/network-icons";
 import NetworkFooter from "../components/NetworkFooter.astro";
 import ChatWidget from "../components/ChatWidget.astro";
 import PageShell from "../components/PageShell.astro";
-import PostHog from "../components/PostHog.astro";
+import Analytics from "../components/Analytics.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import "../styles/marquee-rows.css";
 
+// The homepage lists galleries without grouping them: groups like "Backend"
+// misled (Docker is not a backend). The largest galleries lead, then an A–Z
+// index of all of them.
 function siteCard(slug: string) {
   const d = getResolvedTheme(slug);
   const data = getCatalog(d.slug);
-  const net = networkMetaFor(d);
+  const { accent, accentInk } = networkMetaFor(d);
+  const icon = networkIconHref(d.techName);
   return {
     slug: d.slug,
     techName: d.techName,
     href: `/${d.slug}/`,
     count: data.projects.length,
     blurb: networkCardBlurb(d),
-    ...net,
+    accent,
+    accentInk,
+    // Solid plate that keeps accentInk readable (raw brand accents can fall
+    // under 4.5:1 against their own ink).
+    plate: solidSurface(accent, accentInk),
+    // The accent darkened until it reads on the white A–Z list.
+    onLight: readableOnLight(accent),
+    letter: d.techName.replace(/[^A-Za-z0-9]/g, "").charAt(0).toUpperCase(),
+    iconMask: hasNetworkIcon(d.techName)
+      ? `-webkit-mask-image:url(${icon}); mask-image:url(${icon});`
+      : null,
   };
 }
 
-const groups: DomainGroup[] = ["frameworks", "frontend", "backend", "cms-crm", "commerce", "ai-llm"];
-const sections = groups
-  .map((group) => ({
-    group,
-    meta: GROUP_META[group],
-    sites: NETWORK_DOMAINS.filter((d) => getResolvedTheme(d.slug).group === group).map((d) => siteCard(d.slug)),
-  }))
-  .filter((s) => s.sites.length > 0);
+const galleries = NETWORK_DOMAINS.map((d) => siteCard(d.slug));
+const totalProjects = galleries.reduce((sum, g) => sum + g.count, 0);
+const fmt = (n: number) => n.toLocaleString("en-US");
+const largest = [...galleries].sort((a, b) => b.count - a.count).slice(0, 8);
+const alphabetical = [...galleries].sort((a, b) => a.techName.localeCompare(b.techName, "en", { sensitivity: "base" }));
+const letters: { key: string; items: typeof galleries }[] = [];
+for (const g of alphabetical) {
+  const key = /[A-Za-z]/.test(g.techName[0]) ? g.techName[0].toUpperCase() : "#";
+  const last = letters.at(-1);
+  if (last?.key === key) last.items.push(g);
+  else letters.push({ key, items: [g] });
+}
 
 const site = Astro.site ?? new URL("https://madewithwhat.net");
 const canonical = new URL("/", site).href;
 const seoTitle = "MadeWithWhat — open-source project galleries for every stack";
-const seoDescription = `Browse ${NETWORK_DOMAINS.length} daily-updated showcase galleries across frameworks, frontends, backends, CMS/CRM, commerce, and AI/LLM — indexed from GitHub and ranked by stars.`;
+const seoDescription = `Browse ${galleries.length} daily-updated galleries of open-source projects — frameworks, libraries, platforms and languages — indexed from GitHub and ranked by stars.`;
 const ogImage = new URL("/favicon.svg", site).href;
 const ogCard = new URL("/og.png", site).href;
 const jsonLd = {
@@ -67,17 +84,17 @@ const jsonLd = {
       description: seoDescription,
       inLanguage: "en",
       isPartOf: { "@id": `${canonical}#website` },
-      about: sections.map(({ meta, sites }) => ({
+      mainEntity: {
         "@type": "ItemList",
-        name: meta.label,
-        numberOfItems: sites.length,
-        itemListElement: sites.map((s, i) => ({
+        name: "Every gallery, A–Z",
+        numberOfItems: alphabetical.length,
+        itemListElement: alphabetical.map((s, i) => ({
           "@type": "ListItem",
           position: i + 1,
           name: `Made with ${s.techName}`,
           url: new URL(s.href, site).href,
         })),
-      })),
+      },
     },
   ],
 };
@@ -120,7 +137,7 @@ const FONT_HREF =
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href={FONT_HREF} rel="stylesheet" />
-    <PostHog />
+    <Analytics />
     <style>
       * { box-sizing: border-box; }
       body {
@@ -138,45 +155,110 @@ const FONT_HREF =
       a { text-decoration: none; color: inherit; }
       .wrap { max-width: 1100px; margin: 0 auto; padding: 0 28px; width: 100%; }
       .disp { font-family: "Bricolage Grotesque", sans-serif; }
-      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
-      .section { scroll-margin-top: 24px; padding-top: 34px; }
+      .section { scroll-margin-top: 24px; padding-top: 48px; }
       .section-head {
         display: flex;
-        align-items: center;
-        gap: 12px;
-        padding-top: 6px;
-        margin-bottom: 22px;
-      }
-      .section-icon {
-        width: 30px;
-        height: 30px;
-        border-radius: 9px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 14px;
-        flex-shrink: 0;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px 16px;
+        margin-bottom: 16px;
       }
       .section-label {
         font-family: "Bricolage Grotesque", sans-serif;
-        font-size: 23px;
+        font-size: 24px;
         font-weight: 800;
         color: #12161a;
         letter-spacing: -0.02em;
         margin: 0;
         line-height: 1.2;
       }
-      .section-count {
-        font-size: 12px;
+      .section-link { font-size: 14px; font-weight: 600; color: #1f4fb8; }
+      .section-link:hover { text-decoration: underline; }
+      .section-note { margin: 0 0 18px; font-size: 14.5px; line-height: 1.5; color: #5c6169; }
+
+      /* Largest galleries: solid brand-colour cards */
+      .top-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+      .top-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 22px;
+        min-height: 150px;
+        padding: 20px;
+        border-radius: 16px;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .top-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(18, 22, 26, 0.16); }
+      .top-card__chip {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-size: 17px;
+        font-weight: 800;
+      }
+      .top-card__logo,
+      .az-item__logo {
+        background-color: currentColor;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+      }
+      .top-card__logo { width: 24px; height: 24px; }
+      .top-card__name { display: block; font-family: "Bricolage Grotesque", sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.01em; }
+      .top-card__count { display: block; margin-top: 4px; font-size: 14px; font-weight: 600; }
+
+      /* A–Z index */
+      .az-letters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 26px; padding: 0; list-style: none; }
+      .az-letters a {
+        min-width: 36px;
+        min-height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+        background: #ffffff;
+        border: 1px solid #e3e6ea;
+        font-size: 14px;
         font-weight: 700;
-        padding: 3px 10px;
-        border-radius: 20px;
-        flex-shrink: 0;
+        color: #2a2f36;
       }
-      .section-rule {
-        flex: 1;
-        height: 1px;
+      .az-letters a:hover { border-color: #2c68dd; color: #1f4fb8; }
+      .az-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 26px 32px; }
+      .az-group { scroll-margin-top: 24px; }
+      .az-group h3 {
+        margin: 0 0 6px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid #e3e6ea;
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-size: 18px;
+        font-weight: 800;
       }
+      .az-list { list-style: none; margin: 0; padding: 0; }
+      .az-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 36px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #1f2329;
+      }
+      .az-item:hover .az-item__name { color: #1f4fb8; text-decoration: underline; }
+      .az-item__mark { flex: none; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; }
+      .az-item__logo { width: 18px; height: 18px; }
+      .az-item__dot { width: 10px; height: 10px; border-radius: 3px; }
+      .az-item__name { flex: 1; min-width: 0; }
+      .az-item__count { font-size: 13px; font-weight: 500; color: #6b7079; }
       .hero { max-width: 920px; margin: 0 auto; padding: 64px 28px 30px; text-align: center; }
       .hero-eyebrow {
         font-size: 12px;
@@ -201,34 +283,84 @@ const FONT_HREF =
         line-height: 1.55;
         max-width: 560px;
       }
-      .filter-row {
+      .ask {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        max-width: 640px;
+        margin: 30px auto 0;
+        padding: 7px 7px 7px 18px;
+        background: #ffffff;
+        border: 1.5px solid color-mix(in srgb, #6366f1 35%, #ffffff);
+        border-radius: 999px;
+        box-shadow: 0 6px 24px color-mix(in srgb, #6366f1 14%, transparent);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+      .ask:focus-within {
+        border-color: #6366f1;
+        box-shadow: 0 6px 28px color-mix(in srgb, #6366f1 24%, transparent);
+      }
+      .ask-icon { color: #6366f1; font-size: 16px; }
+      .ask-input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        font: inherit;
+        font-size: 16px;
+        color: #1a1d23;
+        padding: 8px 0;
+      }
+      .ask-input::placeholder { color: #8a8f98; }
+      .ask-send {
+        flex: none;
+        border: 0;
+        border-radius: 999px;
+        background: #6366f1;
+        color: #ffffff;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 11px 20px;
+        cursor: pointer;
+        transition: background 0.15s ease;
+      }
+      .ask-send:hover { background: #4f46e5; }
+      .ask-chips {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
         justify-content: center;
-        margin-top: 30px;
-        max-width: 100%;
+        max-width: 680px;
+        margin: 14px auto 0;
       }
-      .filter-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        font-size: 12px;
-        font-weight: 600;
+      .ask-chip {
+        border: 1px solid #e3e5ea;
+        background: #ffffff;
+        color: #4a4f57;
+        font: inherit;
+        font-size: 13px;
         padding: 6px 12px;
-        border-radius: 18px;
-        white-space: nowrap;
-        transition: transform 0.12s ease;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: border-color 0.12s ease, color 0.12s ease;
       }
-      .filter-pill:hover { transform: translateY(-2px); }
-      .network { padding: 24px 0 40px; }
+      .ask-chip:hover { border-color: #6366f1; color: #4f46e5; }
+      @media (max-width: 560px) {
+        .ask { margin: 24px 16px 0; }
+        .ask-send { padding: 10px 14px; }
+        .ask-chips { padding: 0 16px; }
+      }
+      .network { padding: 0 0 64px; }
       @media (max-width: 860px) {
         .hero { padding: 40px 0 0; }
-        .grid { grid-template-columns: 1fr 1fr; }
       }
       @media (max-width: 560px) {
         .wrap { padding: 0; }
-        .grid { display: none; }
+        .top-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+        .top-card { min-height: 128px; padding: 16px; gap: 16px; }
+        .top-card__name { font-size: 17px; }
       }
     </style>
   </head>
@@ -238,105 +370,105 @@ const FONT_HREF =
 
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-eyebrow">The MadeWithWhat network</div>
-      <h1 class="hero-title" id="hero-title">One catalog engine.<br />A showcase site for every stack.</h1>
-      <p class="hero-copy">Each site is a daily-updated gallery of the best open-source projects for a technology, scraped live from GitHub and ranked by stars — themed to its own brand identity.</p>
-      <nav class="filter-row" aria-label="Jump to stack category">
-        {sections.map(({ group, meta, sites }) => (
-          <a
-            href={`#${group}`}
-            class="filter-pill"
-            style={`color:${meta.ink}; background:color-mix(in srgb, ${meta.color} 9%, #ffffff); border:1px solid color-mix(in srgb, ${meta.color} 22%, #ffffff);`}
-          >
-            <span aria-hidden="true">{meta.icon}</span>
-            {meta.label}
-          </a>
-        ))}
-      </nav>
+      <h1 class="hero-title" id="hero-title">Find open-source projects<br />by what they’re built with.</h1>
+      <p class="hero-copy">{fmt(totalProjects)} projects across {galleries.length} galleries, refreshed from GitHub every day and ranked by stars.</p>
+      <form class="ask" id="hero-ask" action="#chat" role="search" aria-label="Ask the MadeWithWhat assistant">
+        <span class="ask-icon" aria-hidden="true">✦</span>
+        <input
+          class="ask-input"
+          name="q"
+          type="text"
+          maxlength="1000"
+          autocomplete="off"
+          placeholder="Ask about any open-source stack…"
+          aria-label="Your question"
+        />
+        <button class="ask-send" type="submit">Ask AI</button>
+      </form>
+      <div class="ask-chips" aria-label="Example questions">
+        {[
+          "Best open-source ChatGPT alternatives?",
+          "Self-hosted RAG with Ollama",
+          "Laravel SaaS starter kits",
+          "React vs Svelte for a dashboard",
+        ].map((q) => <button type="button" class="ask-chip" data-ask={q}>{q}</button>)}
+      </div>
     </section>
 
     <main id="network" class="wrap network" aria-label="Technology galleries">
-      {sections.map(({ group, meta, sites }) => {
-        const rowA = expandForMarquee(sites.filter((_, i) => i % 2 === 0));
-        const rowB = expandForMarquee(sites.filter((_, i) => i % 2 === 1));
-        const rows = [rowA, rowB].filter((row) => row.length > 0);
-        return (
-        <section class="section" id={group} aria-labelledby={`section-${group}`}>
-          <div class="section-head">
-            <span class="section-icon" style={`background:${meta.bg}; color:${meta.ink};`} aria-hidden="true">{meta.icon}</span>
-            <h2 class="section-label" id={`section-${group}`}>{meta.label}</h2>
-            <span class="section-count" style={`color:${meta.ink}; background:color-mix(in srgb, ${meta.color} 12%, #ffffff);`}>
-              {sites.length} {sites.length === 1 ? "site" : "sites"}
-            </span>
-            <span class="section-rule" style={`background:linear-gradient(90deg, color-mix(in srgb, ${meta.color} 30%, #ffffff), transparent);`}></span>
-          </div>
-          <div class="grid">
-            {sites.map((s) => (
-              <NetworkCard
-                href={s.href}
-                techName={s.techName}
-                count={s.count}
-                blurb={s.blurb}
-                accent={s.accent}
-                accentInk={s.accentInk}
-                card={s.card}
-              />
-            ))}
-          </div>
-          <div class="grid-slideshow is-active" data-marquee>
-            {rows.map((row, rowIndex) => (
-              <div
-                class:list={["grid-slideshow__row", rowIndex === 1 && "grid-slideshow__row--reverse"]}
-                data-marquee-row
-                data-reverse={rowIndex === 1 ? "true" : undefined}
-                style={`--marquee-duration:${marqueeDuration(row.length)};`}
-              >
-                <div class="grid-slideshow__track">
-                  <div class="grid-slideshow__set">
-                    {row.map((s) => (
-                      <div class="grid-slideshow__item">
-                        <NetworkCard
-                          href={s.href}
-                          techName={s.techName}
-                          count={s.count}
-                          blurb={s.blurb}
-                          accent={s.accent}
-                          accentInk={s.accentInk}
-                          card={s.card}
-                        />
-                      </div>
-                    ))}
-                  </div>
-                  <div class="grid-slideshow__set" aria-hidden="true">
-                    {row.map((s) => (
-                      <div class="grid-slideshow__item">
-                        <NetworkCard
-                          href={s.href}
-                          techName={s.techName}
-                          count={s.count}
-                          blurb={s.blurb}
-                          accent={s.accent}
-                          accentInk={s.accentInk}
-                          card={s.card}
-                          decorative
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-        );
-      })}
+      <section class="section" aria-labelledby="largest-title">
+        <div class="section-head">
+          <h2 class="section-label" id="largest-title">Largest galleries</h2>
+          <a class="section-link" href="#az">All {galleries.length} galleries, A–Z</a>
+        </div>
+        <div class="top-grid">
+          {largest.map((g) => (
+            <a class="top-card" href={g.href} title={g.blurb} style={`background:${g.plate}; color:${g.accentInk};`}>
+              <span class="top-card__chip" aria-hidden="true">
+                {g.iconMask ? <span class="top-card__logo" style={g.iconMask}></span> : g.letter}
+              </span>
+              <span>
+                <span class="top-card__name">Made with {g.techName}</span>
+                <span class="top-card__count">{fmt(g.count)} projects</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="section" id="az" aria-labelledby="az-title">
+        <h2 class="section-label" id="az-title">Every gallery, A–Z</h2>
+        <p class="section-note">Frameworks, libraries, platforms and languages side by side. The number is how many projects each gallery holds.</p>
+        <nav aria-label="Jump to a letter">
+          <ul class="az-letters">
+            {letters.map((l) => <li><a href={`#letter-${l.key === "#" ? "0-9" : l.key}`}>{l.key}</a></li>)}
+          </ul>
+        </nav>
+        <div class="az-grid">
+          {letters.map((l) => (
+            <div class="az-group" id={`letter-${l.key === "#" ? "0-9" : l.key}`}>
+              <h3>{l.key}</h3>
+              <ul class="az-list">
+                {l.items.map((g) => (
+                  <li>
+                    <a class="az-item" href={g.href} title={g.blurb}>
+                      <span class="az-item__mark" aria-hidden="true">
+                        {g.iconMask
+                          ? <span class="az-item__logo" style={`${g.iconMask} color:${g.onLight};`}></span>
+                          : <span class="az-item__dot" style={`background:${g.onLight};`}></span>}
+                      </span>
+                      <span class="az-item__name">{g.techName}</span>
+                      <span class="az-item__count">{fmt(g.count)}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
     </main>
 
     <NetworkFooter />
     </PageShell>
     <ChatWidget />
     <script>
-      import { bindAllMarqueeRows } from "../scripts/marquee-rows";
-      bindAllMarqueeRows();
+      // Hand the hero question to the Infobip assistant (astro-chat-widget's
+      // acw:ask event opens the panel and sends it).
+      const ask = (text: string) => {
+        const t = text.trim();
+        if (t) document.dispatchEvent(new CustomEvent("acw:ask", { detail: { text: t } }));
+      };
+      const form = document.getElementById("hero-ask") as HTMLFormElement | null;
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = form.elements.namedItem("q") as HTMLInputElement;
+        ask(input.value);
+        input.value = "";
+      });
+      document.querySelectorAll<HTMLButtonElement>(".ask-chip").forEach((b) =>
+        b.addEventListener("click", () => ask(b.dataset.ask || "")),
+      );
     </script>
   </body>
 </html>

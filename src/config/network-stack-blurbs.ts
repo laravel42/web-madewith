@@ -149,4 +149,31 @@ export const NETWORK_STACK_BLURBS: Record<string, string> = {
     "Haystack is an open-source framework for building production search and RAG pipelines.",
   vllm:
     "vLLM is a high-throughput inference engine for serving large language models at scale.",
+  // Languages
+  javascript:
+    "JavaScript is the language of the web, running in every browser and on servers through Node.js.",
+  typescript:
+    "TypeScript is JavaScript with static types, used for large web apps, tools, and Node services.",
+  python:
+    "Python is a general-purpose language behind automation scripts, data tools, AI, and web backends.",
+  go:
+    "Go is Google’s compiled language for fast network services, CLIs, and cloud infrastructure.",
+  rust:
+    "Rust is a memory-safe systems language for fast CLIs, servers, and low-level software.",
+  java:
+    "Java is the JVM language behind enterprise backends, Android apps, and large-scale services.",
+  csharp:
+    "C# is Microsoft’s language for .NET apps, games, desktop software, and cloud services.",
+  cpp:
+    "C++ is the high-performance language for games, engines, embedded systems, and native apps.",
+  c:
+    "C is the low-level systems language behind operating systems, firmware, and embedded tools.",
+  php:
+    "PHP is the server-side scripting language that powers much of the web’s sites and apps.",
+  ruby:
+    "Ruby is a dynamic, developer-friendly language for web apps, scripts, and tooling.",
+  shell:
+    "Shell scripts automate servers, installs, and developer workflows on Linux and macOS.",
+  docker:
+    "Docker packages apps into containers: images, compose stacks, and self-hosting setups.",
 };

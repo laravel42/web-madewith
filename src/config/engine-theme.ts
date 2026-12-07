@@ -82,6 +82,20 @@ export const ENGINE_TOKENS: Record<string, EngineTokens> = {
   anythingllm: { accent: "#36B37E", accentInk: "#04231a", radius: 10, arch: "band", gradient: "linear-gradient(135deg,#1d6b4c,#36B37E)" },
   haystack: { accent: "#C6E42A", accentInk: "#1a2200", radius: 12, arch: "browser", mockHero: "linear-gradient(135deg,#7f9410,#C6E42A)" },
   vllm: { accent: "#5B8DEF", accentInk: "#ffffff", radius: 6, arch: "terminal" },
+  // Language galleries: projects written in a language rather than built with a framework.
+  javascript: { accent: "#F7DF1E", accentInk: "#1d1a00", radius: 8, arch: "band", gradient: "linear-gradient(135deg,#323330,#F7DF1E)" },
+  typescript: { accent: "#3178C6", accentInk: "#ffffff", radius: 10, arch: "browser", mockHero: "linear-gradient(135deg,#1b4a80,#3178C6)" },
+  python: { accent: "#3776AB", accentInk: "#ffffff", radius: 12, arch: "band", gradient: "linear-gradient(135deg,#3776AB,#FFD43B)" },
+  go: { accent: "#00ADD8", accentInk: "#04222c", radius: 16, arch: "phone", mockHero: "linear-gradient(135deg,#007d9c,#00ADD8)" },
+  rust: { accent: "#B7410E", accentInk: "#ffffff", radius: 4, arch: "terminal" },
+  java: { accent: "#E76F00", accentInk: "#ffffff", radius: 8, arch: "banner" },
+  csharp: { accent: "#68217A", accentInk: "#ffffff", radius: 12, arch: "band", gradient: "linear-gradient(135deg,#390a47,#9B4F96)" },
+  cpp: { accent: "#00599C", accentInk: "#ffffff", radius: 6, arch: "terminal" },
+  c: { accent: "#283593", accentInk: "#ffffff", radius: 4, arch: "banner" },
+  php: { accent: "#777BB4", accentInk: "#ffffff", radius: 14, arch: "band", gradient: "linear-gradient(135deg,#4F5B93,#8892BF)" },
+  ruby: { accent: "#CC342D", accentInk: "#ffffff", radius: 10, arch: "browser", mockHero: "linear-gradient(135deg,#7a1712,#CC342D)" },
+  shell: { accent: "#4EAA25", accentInk: "#06210a", radius: 4, arch: "terminal" },
+  docker: { accent: "#2496ED", accentInk: "#ffffff", radius: 14, arch: "band", gradient: "linear-gradient(135deg,#0d4d8c,#2496ED)" },
 };
 
 const BESPOKE_SLUGS = new Set(["nuxt", "node", "next", "ionic", "statamic", "twill"]);
