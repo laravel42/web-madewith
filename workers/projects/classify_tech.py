@@ -414,6 +414,18 @@ def classify(repo: Repo, slug: str, tech_name: str) -> Verdict:
     if content and not hard:
         score -= 80; ev.append(f"−80 content repo ({content!r})")
 
+    # Galleries whose topic is stuffed (spec "topic_alone": False): a topic tag
+    # with nothing else that ties the repo to the tech counts for nothing, so
+    # the repo falls below KEEP_FLOOR and moves to its language gallery.
+    # A weak file (readme.txt, functions.php) still ties it, as does a main PHP
+    # file named after the repo (kirki/kirki.php): the WordPress plugin layout.
+    root_names = {n.lower() for n in repo.trees.get("", [])}
+    main_file = f"{repo.name.lower()}.php" in root_names
+    if spec.get("topic_alone") is False and not hard and not main_file \
+            and any(e.startswith(("+35 topic", "+12 topic")) for e in ev) \
+            and not any(e.startswith(("+20 named", "+15 desc", "+15 README", "+60 official", "+45 README", "+35 has")) for e in ev):
+        score = min(score, 0); ev.append(f"only the {tech_name} topic ties it to {tech_name}: not enough")
+
     status = "verified" if score >= VERIFIED else "rejected" if score < REJECTED else "uncertain"
     if alt:
         status = "rejected"

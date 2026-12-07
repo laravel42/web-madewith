@@ -82,8 +82,23 @@ SPEC: dict[str, dict] = {
     # ---- CMS / content platforms ----
     "wordpress": {"composer": ["johnpbloch/wordpress", "roots/wordpress", "wpackagist-plugin/", "wpackagist-theme/"],
                   "composer_types": ["wordpress-plugin", "wordpress-theme", "wordpress-muplugin"],
-                  "files": ["wp-config.php", "wp-content/", "functions.php", "readme.txt"],
-                  "langs": PHP + ["JavaScript", "CSS", "HTML"], "orgs": ["wordpress", "automattic"]},
+                  "files": ["wp-config.php", "wp-content/", ".wp-env.json", "functions.php", "readme.txt"],
+                  "langs": PHP + ["JavaScript", "CSS", "HTML"],
+                  "orgs": ["wordpress", "automattic", "wp-cli", "woocommerce", "humanmade", "10up", "roots",
+                           "wpmetabox", "wpbp", "wordpress-mobile"],
+                  # The ecosystem's own names: a WooCommerce gateway or a WP-CLI
+                  # command is WordPress work even when it never says "WordPress".
+                  "text": ["wp", "woocommerce", "gutenberg", "acf", "advanced custom fields", "wpackagist",
+                           "elementor", "divi", "bricks builder", "genesis framework", "timber", "cmb2",
+                           "buddypress", "bbpress", "multisite", "block theme", "full site editing",
+                           "roots/sage", "roots sage", "sage9", "sage 9", "sage 10", "acorn", "bedrock", "mainwp",
+                           "gravity forms", "frontity", "contact form 7", "easy digital downloads", "edd",
+                           "meta box", "generateblocks", "generatepress", "themosis", "eightshift",
+                           "-wp", "wp-", "woo-"],
+                  # The "wordpress" topic is stuffed onto hosting scripts, other
+                  # CMSs and SEO lists: without a file, dependency or one of the
+                  # words above it does not make a repo a WordPress project.
+                  "topic_alone": False},
     "drupal": {"composer": ["drupal/"], "composer_types": ["drupal-module", "drupal-theme", "drupal-profile"],
                "files": ["*.info.yml"], "langs": PHP + ["Twig"], "orgs": ["drupal"], "ecosystem": "composer"},
     "joomla": {"composer": ["joomla/"], "composer_types": ["joomla-component", "joomla-module", "joomla-plugin"],
