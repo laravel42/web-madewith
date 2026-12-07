@@ -1,8 +1,8 @@
 {
   "slug": "go",
-  "scrapedAt": "2026-12-07T18:22:24.098150+00:00",
+  "scrapedAt": "2026-12-07T19:16:59.156854+00:00",
   "source": "scrapy-github",
-  "totalRepos": 127,
+  "totalRepos": 128,
   "projects": [
     {
       "slug": "fiber",
@@ -2677,47 +2677,6 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
-      "slug": "pencode",
-      "name": "pencode",
-      "fullName": "ffuf/pencode",
-      "category": "Other",
-      "stars": 244,
-      "author": "ffuf",
-      "avatar": "https://avatars.githubusercontent.com/u/42502069?v=4",
-      "desc": "pencode is a Go tool that builds chains of payload encoders and decoders for automation, allowing users to apply multiple transformations such as base64, hex, URL, HTML, XML, UTF-16, and hashing functions, with optional templating support.",
-      "demo": null,
-      "repoUrl": "https://github.com/ffuf/pencode",
-      "long1": "Complex payload encoder. Maintained by ffuf on GitHub, where it has earned 244 stars from the community.",
-      "long2": "It's actively developed around hacktoberfest, http, payload, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\n\npencode is a command-line tool and Go library that builds complex payload encoding chains. It lets developers apply multiple encoders or decoders—such as Base64, URL, hex, HTML, JSON, XML, UTF-16, or hash functions—to input data in a single pipeline. Designed for automation, pencode reads from stdin by default, making it easy to pipe output from other tools into the encoder chain. The tool also supports templating: any file ending with `.tmpl` is treated as a template and has `#PAYLOAD#` replaced with the processed payload.\n\n# Key Features\n\n- **Chainable encoders/decoders** – Specify an arbitrary sequence of functions (e.g., `urlencode b64encode hexencode`) to transform data step by step.  \n- **Wide encoder set** – Built-in support for Base64, hex, URL, HTML, JSON, XML, UTF-16 (LE and BE), Unicode escape, and common hash algorithms (MD5, SHA1, SHA224/256/384/512).  \n- **Decoders** – Reverse operations for Base64, hex, URL, HTML, JSON, XML, and Unicode escapes.  \n- **Templating integration** – Files with a `.tmpl` extension are read and the placeholder `#PAYLOAD#` is replaced by the current payload during processing.  \n- **Shell completion** – Auto-completion scripts for Bash, Zsh, and Fish provide quick access to available encoders, decoders, and templates.  \n- **Library API** – The Go package exposes a `NewChain()` constructor that accepts a slice of encoder names, initializes the chain, and returns encoded bytes, enabling programmatic use in other projects.\n\n# Use Cases\n\npencode is useful when scripting security testing or data manipulation workflows that require layered encoding. For example:\n\n```bash\necho 'what%ever' | pencode urlencode b64encode hexencode\n```\n\nproduces a fully URL-encoded, Base64-encoded, and then hex-encoded string ready for injection into web requests.  \nIn automated fuzzing pipelines, the library API can be embedded in Go programs to generate payloads that pass through UTF-16 encoding followed by Base64 before being sent to a target endpoint. The templating feature allows inserting the transformed payload directly into configuration files or request bodies that use `#PAYLOAD#` placeholders.",
-      "stack": [
-        "Go",
-        "Http",
-        "Payload",
-        "Url Encoder"
-      ],
-      "updated": "3 years ago",
-      "pushedAt": "2024-01-20T04:49:27-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "hacktoberfest",
-        "http",
-        "payload",
-        "url-encoder"
-      ],
-      "forks": 29,
-      "watchers": 9,
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
       "slug": "tue",
       "name": "tue",
       "fullName": "norunners/tue",
@@ -2759,6 +2718,47 @@
       "forks": 13,
       "issues": 1,
       "watchers": 12,
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
+      "slug": "pencode",
+      "name": "pencode",
+      "fullName": "ffuf/pencode",
+      "category": "Other",
+      "stars": 244,
+      "author": "ffuf",
+      "avatar": "https://avatars.githubusercontent.com/u/42502069?v=4",
+      "desc": "pencode is a Go tool that builds chains of payload encoders and decoders for automation, allowing users to apply multiple transformations such as base64, hex, URL, HTML, XML, UTF-16, and hashing functions, with optional templating support.",
+      "demo": null,
+      "repoUrl": "https://github.com/ffuf/pencode",
+      "long1": "Complex payload encoder. Maintained by ffuf on GitHub, where it has earned 244 stars from the community.",
+      "long2": "It's actively developed around hacktoberfest, http, payload, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\npencode is a command-line tool and Go library that builds complex payload encoding chains. It lets developers apply multiple encoders or decoders—such as Base64, URL, hex, HTML, JSON, XML, UTF-16, or hash functions—to input data in a single pipeline. Designed for automation, pencode reads from stdin by default, making it easy to pipe output from other tools into the encoder chain. The tool also supports templating: any file ending with `.tmpl` is treated as a template and has `#PAYLOAD#` replaced with the processed payload.\n\n# Key Features\n\n- **Chainable encoders/decoders** – Specify an arbitrary sequence of functions (e.g., `urlencode b64encode hexencode`) to transform data step by step.  \n- **Wide encoder set** – Built-in support for Base64, hex, URL, HTML, JSON, XML, UTF-16 (LE and BE), Unicode escape, and common hash algorithms (MD5, SHA1, SHA224/256/384/512).  \n- **Decoders** – Reverse operations for Base64, hex, URL, HTML, JSON, XML, and Unicode escapes.  \n- **Templating integration** – Files with a `.tmpl` extension are read and the placeholder `#PAYLOAD#` is replaced by the current payload during processing.  \n- **Shell completion** – Auto-completion scripts for Bash, Zsh, and Fish provide quick access to available encoders, decoders, and templates.  \n- **Library API** – The Go package exposes a `NewChain()` constructor that accepts a slice of encoder names, initializes the chain, and returns encoded bytes, enabling programmatic use in other projects.\n\n# Use Cases\n\npencode is useful when scripting security testing or data manipulation workflows that require layered encoding. For example:\n\n```bash\necho 'what%ever' | pencode urlencode b64encode hexencode\n```\n\nproduces a fully URL-encoded, Base64-encoded, and then hex-encoded string ready for injection into web requests.  \nIn automated fuzzing pipelines, the library API can be embedded in Go programs to generate payloads that pass through UTF-16 encoding followed by Base64 before being sent to a target endpoint. The templating feature allows inserting the transformed payload directly into configuration files or request bodies that use `#PAYLOAD#` placeholders.",
+      "stack": [
+        "Go",
+        "Http",
+        "Payload",
+        "Url Encoder"
+      ],
+      "updated": "3 years ago",
+      "pushedAt": "2024-01-20T04:49:27-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "hacktoberfest",
+        "http",
+        "payload",
+        "url-encoder"
+      ],
+      "forks": 29,
+      "watchers": 9,
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -2989,6 +2989,80 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
+      "slug": "foundry",
+      "name": "Foundry",
+      "fullName": "sphireinc/Foundry",
+      "category": "Blogs",
+      "stars": 189,
+      "author": "sphireinc",
+      "avatar": "https://avatars.githubusercontent.com/u/11651459?v=4",
+      "desc": "Foundry is a Markdown-first CMS written in Go that stores content as files, supports themes and both compiled and RPC plugins, and offers an integrated admin UI for editing, media management, and editorial workflows.",
+      "demo": "https://sphireinc.github.io/Foundry/",
+      "repoUrl": "https://github.com/sphireinc/Foundry",
+      "long1": "A Markdown-first CMS written in Go with themes, plugins, and an integrated admin UI. Maintained by sphireinc on GitHub, where it has earned 189 stars from the community.",
+      "long2": "It's actively developed around cms, content-management-system, markdown, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nFoundry is a Markdown-first content management system written in Go that stores pages and posts as files with frontmatter. It provides a file-based content model, theme support, and first-class compiled or out-of-process RPC plugins. Developers who prefer static-site generation workflows can use Foundry to build sites where content lives in the repository, versioned with Git, and rebuilt automatically when changes are committed.\n\nFoundry’s architecture separates content, themes, and extensions into distinct directories. The admin interface includes a Quill-powered rich text editor, image uploads, audit logs, and a runtime/debug dashboard that exposes authenticated pprof access. The system tracks dependencies between taxonomy outputs and document outputs, enabling incremental rebuilds that target only affected pages.\n\n# Key Features\n- **Markdown-first content** – Pages and posts are plain Markdown files with frontmatter; version control is native.\n- **File-based configuration** – `content/config/site.yaml` holds every setting; the full reference is documented in the site guide.\n- **Theme system** – Themes live under `themes/`, provide layouts, partials, and satisfy a slot contract that validates the finished package.\n- **Plugin architecture** – First-class Go plugins or out-of-process RPC plugins can register hooks, declare permissions, and validate results. Built-in plugins are documented in the guide.\n- **Rich text admin editor** – A Quill editor with fullscreen Zen mode, image uploads to Foundry media, restore-preview workflows, and a command palette.\n- **Dependency-aware rebuilds** – The dependency graph tracks taxonomy outputs as well as document outputs for efficient incremental builds.\n- **JavaScript SDKs** – Official Admin and Frontend SDKs expose public APIs; examples are available in the SDK guide.\n- **Content bundles** – Portable export and validated import of content via `content-bundles/` support.\n- **Docker & Compose** – Guides for running Foundry locally or in production with Docker, including stricter compose setups.\n\n# Ecosystem and Community\nFoundry’s documentation is comprehensive, covering installation, architecture, plugin authoring, theme authoring, and the CLI contract. The site includes:\n- **CLI Contract** – Defines command wording, output conventions, validation scope, and mutation guidance.\n- **API Documentation** – Admin and frontend APIs are described in raw Markdown (`api-documentation.md`) and an OpenAPI spec is available.\n- **Coverage Reports** – Continuous integration publishes HTML coverage reports for the Go codebase.\n- **Extension Starters & Scaffolds** – Runnable examples, diagnostics, and installation-update guides help developers bootstrap new plugins or themes.\n- **Community Channels** – While no specific forums are listed in the source, the documentation encourages interaction through issue tracking and plugin contribution guidelines.\n\nFoundry is released under an open-source license (not specified in the source) and supports deployment on any platform that can run Go binaries, including Docker environments.",
+      "stack": [
+        "Go",
+        "Cms",
+        "Content Management System",
+        "Markdown",
+        "Wordpress"
+      ],
+      "updated": "4 months ago",
+      "pushedAt": "2026-08-09T17:42:50-06:00",
+      "license": "AGPL-3.0",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 71,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 22,
+          "size": 0
+        },
+        {
+          "name": "HTML",
+          "pct": 7,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/sphireinc/Foundry/releases/tag/v1.4.4",
+          "name": "v1.4.4"
+        },
+        {
+          "url": "https://github.com/sphireinc/Foundry/releases/tag/v1.4.3",
+          "name": "v1.4.3"
+        },
+        {
+          "url": "https://github.com/sphireinc/Foundry/releases/tag/v1.4.2",
+          "name": "v1.4.2"
+        },
+        {
+          "url": "https://github.com/sphireinc/Foundry/releases/tag/v1.4.1",
+          "name": "v1.4.1"
+        },
+        {
+          "url": "https://github.com/sphireinc/Foundry/releases/tag/v1.4.0",
+          "name": "v1.4.0"
+        }
+      ],
+      "topics": [
+        "cms",
+        "content-management-system",
+        "markdown",
+        "wordpress"
+      ],
+      "forks": 7,
+      "issues": 17,
+      "watchers": 2,
+      "addedAt": "2026-12-07T19:16:59.156854+00:00"
+    },
+    {
       "slug": "ai-video-generator",
       "name": "ai-video-generator",
       "fullName": "ccallazans/ai-video-generator",
@@ -3201,6 +3275,62 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
+      "slug": "ark-admin-zero",
+      "name": "ark-admin-zero",
+      "fullName": "arklnk/ark-admin-zero",
+      "category": "Dashboards",
+      "stars": 169,
+      "author": "arklnk",
+      "avatar": "https://avatars.githubusercontent.com/u/90560497?v=4",
+      "desc": "ark-admin-zero is a lightweight permission management system built with Go-Zero on the backend and Vue3, TypeScript, Element-Plus on the frontend. It provides role-based access control, user and menu administration, and integrates MySQL and Redis for data persistence.",
+      "demo": "https://docs.arklnk.com",
+      "repoUrl": "https://github.com/arklnk/ark-admin-zero",
+      "long1": "🚀 基于Go-Zero + Vue3 + TypeScript + Element-Plus开发的简单高效权限管理系统。 A simple and efficient permission management system based on Go-Zero + Vue3 + TypeScript + Element-Plus. Maintained by arklnk on GitHub, where it has earned 169 stars from the community.",
+      "long2": "It's actively developed around admin, go-zero, vue, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nark-admin-zero is a lightweight permission management system that combines a Go-Zero back-end with a modern Vue 3 front-end written in TypeScript and styled with Element-Plus. It delivers user authentication, role-based access control, and CRUD interfaces for administrators. The project targets developers who need a quick start to build secure admin dashboards without extensive boilerplate.\n\n# Key Features\n- **Go-Zero powered API** – fast, type-safe services written in Go that expose REST endpoints for users, roles, permissions, and menus.\n- **Vue 3 + TypeScript UI** – a responsive single-page application built with the Composition API, providing a clean separation of logic and template.\n- **Element-Plus component library** – ready-made form controls, tables, and navigation elements that reduce development time.\n- **Role & permission management** – hierarchical menus, button permissions, and role assignment interfaces.\n- **Docker-Compose deployment** – a single command (`docker-compose up -d`) spins up MySQL, Redis, and the Go server for instant testing.\n- **Demo credentials** – built-in demo accounts (demo/123456) allow immediate exploration of all features.\n- **Browser support** – works on modern browsers and Internet Explorer 10+.\n\n# Ecosystem and Community\nDocumentation is available at [https://docs.arklnk.com](https://docs.arklnk.com), covering installation, configuration, and API usage. The source code is split into two repositories: the back-end (`ark-admin-zero`) and the front-end (`ark-admin-vuenext`). Docker images are provided through `docker-compose`, simplifying local development and CI pipelines. Redis is used for session caching, while MySQL stores user and permission data. The project integrates with Go-Zero’s built-in validation and copier utilities, and relies on Element-Plus for UI components. Community interaction occurs via GitHub issues and pull requests; contributors can submit enhancements or bug fixes directly to the repository.",
+      "stack": [
+        "Go",
+        "Admin",
+        "Go Zero",
+        "Vue",
+        "Mysql"
+      ],
+      "updated": "4 years ago",
+      "pushedAt": "2023-06-01T23:15:37-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 66,
+          "size": 0
+        },
+        {
+          "name": "Smarty",
+          "pct": 34,
+          "size": 0
+        },
+        {
+          "name": "Makefile",
+          "pct": 0,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/arklnk/ark-admin-zero/releases/tag/v1.0.0",
+          "name": "v1.0.0"
+        }
+      ],
+      "topics": [
+        "admin",
+        "go-zero",
+        "vue",
+        "mysql",
+        "redis"
+      ],
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
       "slug": "trellis-cli",
       "name": "trellis-cli",
       "fullName": "roots/trellis-cli",
@@ -3273,62 +3403,6 @@
       "forks": 31,
       "issues": 22,
       "watchers": 13,
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
-      "slug": "ark-admin-zero",
-      "name": "ark-admin-zero",
-      "fullName": "arklnk/ark-admin-zero",
-      "category": "Dashboards",
-      "stars": 169,
-      "author": "arklnk",
-      "avatar": "https://avatars.githubusercontent.com/u/90560497?v=4",
-      "desc": "ark-admin-zero is a lightweight permission management system built with Go-Zero on the backend and Vue3, TypeScript, Element-Plus on the frontend. It provides role-based access control, user and menu administration, and integrates MySQL and Redis for data persistence.",
-      "demo": "https://docs.arklnk.com",
-      "repoUrl": "https://github.com/arklnk/ark-admin-zero",
-      "long1": "🚀 基于Go-Zero + Vue3 + TypeScript + Element-Plus开发的简单高效权限管理系统。 A simple and efficient permission management system based on Go-Zero + Vue3 + TypeScript + Element-Plus. Maintained by arklnk on GitHub, where it has earned 169 stars from the community.",
-      "long2": "It's actively developed around admin, go-zero, vue, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nark-admin-zero is a lightweight permission management system that combines a Go-Zero back-end with a modern Vue 3 front-end written in TypeScript and styled with Element-Plus. It delivers user authentication, role-based access control, and CRUD interfaces for administrators. The project targets developers who need a quick start to build secure admin dashboards without extensive boilerplate.\n\n# Key Features\n- **Go-Zero powered API** – fast, type-safe services written in Go that expose REST endpoints for users, roles, permissions, and menus.\n- **Vue 3 + TypeScript UI** – a responsive single-page application built with the Composition API, providing a clean separation of logic and template.\n- **Element-Plus component library** – ready-made form controls, tables, and navigation elements that reduce development time.\n- **Role & permission management** – hierarchical menus, button permissions, and role assignment interfaces.\n- **Docker-Compose deployment** – a single command (`docker-compose up -d`) spins up MySQL, Redis, and the Go server for instant testing.\n- **Demo credentials** – built-in demo accounts (demo/123456) allow immediate exploration of all features.\n- **Browser support** – works on modern browsers and Internet Explorer 10+.\n\n# Ecosystem and Community\nDocumentation is available at [https://docs.arklnk.com](https://docs.arklnk.com), covering installation, configuration, and API usage. The source code is split into two repositories: the back-end (`ark-admin-zero`) and the front-end (`ark-admin-vuenext`). Docker images are provided through `docker-compose`, simplifying local development and CI pipelines. Redis is used for session caching, while MySQL stores user and permission data. The project integrates with Go-Zero’s built-in validation and copier utilities, and relies on Element-Plus for UI components. Community interaction occurs via GitHub issues and pull requests; contributors can submit enhancements or bug fixes directly to the repository.",
-      "stack": [
-        "Go",
-        "Admin",
-        "Go Zero",
-        "Vue",
-        "Mysql"
-      ],
-      "updated": "4 years ago",
-      "pushedAt": "2023-06-01T23:15:37-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 66,
-          "size": 0
-        },
-        {
-          "name": "Smarty",
-          "pct": 34,
-          "size": 0
-        },
-        {
-          "name": "Makefile",
-          "pct": 0,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/arklnk/ark-admin-zero/releases/tag/v1.0.0",
-          "name": "v1.0.0"
-        }
-      ],
-      "topics": [
-        "admin",
-        "go-zero",
-        "vue",
-        "mysql",
-        "redis"
-      ],
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -3914,6 +3988,48 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
+      "slug": "go-deliver",
+      "name": "go-deliver",
+      "fullName": "0x09AL/go-deliver",
+      "category": "Other",
+      "stars": 114,
+      "author": "0x09AL",
+      "avatar": "https://avatars.githubusercontent.com/u/25826294?v=4",
+      "desc": "Go-deliver is a Go-based tool that delivers various payloads over HTTP/HTTPS to specified IPs or subnets, supports whitelisting and blacklisting, and provides a command-line interface for managing payload and host objects.",
+      "demo": null,
+      "repoUrl": "https://github.com/0x09AL/go-deliver",
+      "long1": "Go-deliver is a payload delivery tool coded in Go. Maintained by 0x09AL on GitHub, where it has earned 114 stars from the community.",
+      "long2": "It's actively developed around delivery, payload, pentesting, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\ngo-deliver is a Go-based payload delivery tool designed for penetration testers and red-team operators. It hosts HTTP or HTTPS endpoints that serve custom payloads to targeted IP addresses or subnets, enabling controlled distribution of malicious code during security assessments. The tool stores payload definitions and host rules in an SQLite database, allowing users to add, delete, or list payloads and host objects through a command-line interface.\n\n# Key Features\n- **Multi-type payload support** – Define payloads as `mshta`, `regsrv32`, `powershell`, `javascript`, `html`, `text`, or `exe`.  \n- **Host filtering** – Attach a whitelist or blacklist host object to any payload, restricting delivery to specific IP addresses or subnets.  \n- **Database persistence** – All payloads and hosts are stored in an SQLite database (`go-sqlite3`), ensuring quick retrieval and modification.  \n- **Configurable HTTP/HTTPS servers** – Enable or disable servers via `config.conf`, set ports, and specify custom 404 templates. HTTPS support includes public and private key files for TLS.  \n- **Command-line management** – Use simple commands (`Add`, `Delete`, `List`) to manage payloads and hosts without editing configuration files directly.  \n- **Content type specification** – Set the HTTP header content type for each payload, ensuring proper handling by client browsers or scripts.  \n- **Base64 and file delivery** – Deliver payload data either from a local file (`Data File`) or as Base64-encoded string (`Data B64`).  \n- **Unique identifiers** – Each payload receives a GUID, providing an unchangeable reference for tracking and auditing.  \n\nThe tool relies on well-known Go libraries such as `gorilla/mux` for routing, `readline` for interactive CLI input, `tablewriter` for formatted output tables, and `gcfg.v1` for parsing the configuration file. These dependencies are listed in the repository’s README and can be installed with standard Go module tooling.",
+      "stack": [
+        "Go",
+        "Delivery",
+        "Payload",
+        "Pentesting",
+        "Red Team"
+      ],
+      "updated": "8 years ago",
+      "pushedAt": "2018-06-18T12:05:26-05:00",
+      "license": "Apache-2.0",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "delivery",
+        "payload",
+        "pentesting",
+        "red-team"
+      ],
+      "forks": 21,
+      "watchers": 6,
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
       "slug": "pia-tun",
       "name": "pia-tun",
       "fullName": "x0lie/pia-tun",
@@ -3964,48 +4080,6 @@
       "forks": 1,
       "issues": 1,
       "watchers": 1,
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
-      "slug": "go-deliver",
-      "name": "go-deliver",
-      "fullName": "0x09AL/go-deliver",
-      "category": "Other",
-      "stars": 114,
-      "author": "0x09AL",
-      "avatar": "https://avatars.githubusercontent.com/u/25826294?v=4",
-      "desc": "Go-deliver is a Go-based tool that delivers various payloads over HTTP/HTTPS to specified IPs or subnets, supports whitelisting and blacklisting, and provides a command-line interface for managing payload and host objects.",
-      "demo": null,
-      "repoUrl": "https://github.com/0x09AL/go-deliver",
-      "long1": "Go-deliver is a payload delivery tool coded in Go. Maintained by 0x09AL on GitHub, where it has earned 114 stars from the community.",
-      "long2": "It's actively developed around delivery, payload, pentesting, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\ngo-deliver is a Go-based payload delivery tool designed for penetration testers and red-team operators. It hosts HTTP or HTTPS endpoints that serve custom payloads to targeted IP addresses or subnets, enabling controlled distribution of malicious code during security assessments. The tool stores payload definitions and host rules in an SQLite database, allowing users to add, delete, or list payloads and host objects through a command-line interface.\n\n# Key Features\n- **Multi-type payload support** – Define payloads as `mshta`, `regsrv32`, `powershell`, `javascript`, `html`, `text`, or `exe`.  \n- **Host filtering** – Attach a whitelist or blacklist host object to any payload, restricting delivery to specific IP addresses or subnets.  \n- **Database persistence** – All payloads and hosts are stored in an SQLite database (`go-sqlite3`), ensuring quick retrieval and modification.  \n- **Configurable HTTP/HTTPS servers** – Enable or disable servers via `config.conf`, set ports, and specify custom 404 templates. HTTPS support includes public and private key files for TLS.  \n- **Command-line management** – Use simple commands (`Add`, `Delete`, `List`) to manage payloads and hosts without editing configuration files directly.  \n- **Content type specification** – Set the HTTP header content type for each payload, ensuring proper handling by client browsers or scripts.  \n- **Base64 and file delivery** – Deliver payload data either from a local file (`Data File`) or as Base64-encoded string (`Data B64`).  \n- **Unique identifiers** – Each payload receives a GUID, providing an unchangeable reference for tracking and auditing.  \n\nThe tool relies on well-known Go libraries such as `gorilla/mux` for routing, `readline` for interactive CLI input, `tablewriter` for formatted output tables, and `gcfg.v1` for parsing the configuration file. These dependencies are listed in the repository’s README and can be installed with standard Go module tooling.",
-      "stack": [
-        "Go",
-        "Delivery",
-        "Payload",
-        "Pentesting",
-        "Red Team"
-      ],
-      "updated": "8 years ago",
-      "pushedAt": "2018-06-18T12:05:26-05:00",
-      "license": "Apache-2.0",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "delivery",
-        "payload",
-        "pentesting",
-        "red-team"
-      ],
-      "forks": 21,
-      "watchers": 6,
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -4190,83 +4264,6 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
-      "slug": "reward",
-      "name": "reward",
-      "fullName": "rewardenv/reward",
-      "category": "DevTools",
-      "stars": 101,
-      "author": "rewardenv",
-      "avatar": "https://avatars.githubusercontent.com/u/78220732?v=4",
-      "desc": "Reward is a CLI tool that orchestrates Docker-based development environments, enabling multiple local setups to run concurrently without port conflicts by proxying requests through Traefik and managing shared services such as databases and SSL certificates.",
-      "demo": "https://rewardenv.readthedocs.io",
-      "repoUrl": "https://github.com/rewardenv/reward",
-      "long1": "Reward is a Swiss Army knife CLI utility for orchestrating Docker based development environments. Maintained by rewardenv on GitHub, where it has earned 101 stars from the community.",
-      "long2": "It's actively developed around magento2, magento, magento1, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nReward is a command-line utility written in Go that orchestrates Docker-based development environments. It allows developers to spin up and manage multiple local sites simultaneously without port conflicts by routing requests through a shared proxy layer. Reward targets teams working with PHP frameworks, eCommerce platforms, and content management systems such as Magento 1, Magento 2, PWA Studio, Laravel, Symfony, Shopware 6, and WordPress.\n\n# Key Features\n- **Docker Compose orchestration** – every environment is defined in a single `docker-compose.yml` file that Reward generates and controls.\n- **Shared services proxy** – Traefik handles SSL termination and routes traffic to the correct container based on domain names like `*.test`, eliminating the need for manual `/etc/hosts` edits.\n- **Wildcard HTTPS support** – Reward issues self-signed wildcard certificates so all local domains can be accessed over HTTPS out of the box.\n- **Database connectivity helpers** – an SSH tunnel is automatically established, enabling tools such as Sequel Pro or TablePlus to connect to any running database container.\n- **Common admin interfaces** – Portainer gives quick visibility into running containers; PHPMyAdmin (or Adminer) and ElasticHQ provide database and Elasticsearch management from a single UI.\n- **Multi-platform support** – Reward runs on Linux, macOS, Windows (including WSL2), and Docker Desktop for Linux.\n- **Extensible environment definitions** – developers can override or extend the default configuration per project, allowing custom services or additional packages to be added without affecting other environments.\n- **Advanced tooling integration** – optional support for Blackfire profiling, Allure reporting, Xdebug, and LiveReload enhances debugging and testing workflows.\n\n# Ecosystem and Community\nReward integrates with a range of popular development stacks:\n- **Magento 1 & Magento 2** – dedicated initialization scripts set up the required PHP, Composer, and database services.\n- **PWA Studio** – Node environments are automatically provisioned for front-end development.\n- **Laravel, Symfony, Shopware 6** – standard PHP frameworks receive preconfigured Docker images and environment variables.\n- **WordPress** – a ready-to-use WordPress container is available, complete with database and admin tools.\nReward’s documentation includes step-by-step guides for each platform, command references, and troubleshooting tips. A Slack community channel exists where users can ask questions and share configuration snippets.\n\n# Use Cases\n- **Local multi-site development** – Run several Magento or WordPress sites on the same machine without port clashes; each site receives its own domain under `*.test`.\n- **Rapid environment provisioning** – Spin up a fresh Laravel or Symfony project with a single command, automatically installing dependencies and configuring services.\n- **Database debugging across projects** – Connect to any running MySQL or PostgreSQL instance from a GUI client via the SSH tunnel provided by Reward.\n- **Testing and CI integration** – Use Reward’s Docker Compose files in continuous-integration pipelines to spin up consistent test environments for functional tests, including Magento 2 functional testing frameworks.",
-      "stack": [
-        "Go",
-        "Magento2",
-        "Magento",
-        "Magento1",
-        "Wordpress"
-      ],
-      "updated": "2 weeks ago",
-      "pushedAt": "2026-11-23T23:03:17-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 54,
-          "size": 0
-        },
-        {
-          "name": "Shell",
-          "pct": 37,
-          "size": 0
-        },
-        {
-          "name": "Dockerfile",
-          "pct": 9,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.15",
-          "name": "v0.7.15"
-        },
-        {
-          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.14",
-          "name": "v0.7.14"
-        },
-        {
-          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.13",
-          "name": "v0.7.13"
-        },
-        {
-          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.12",
-          "name": "v0.7.12"
-        },
-        {
-          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.11",
-          "name": "v0.7.11"
-        }
-      ],
-      "topics": [
-        "magento2",
-        "magento",
-        "magento1",
-        "wordpress",
-        "development",
-        "golang",
-        "itgcommerce"
-      ],
-      "forks": 15,
-      "issues": 8,
-      "watchers": 4,
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
       "slug": "apispec",
       "name": "apispec",
       "fullName": "ehabterra/apispec",
@@ -4346,6 +4343,83 @@
       "forks": 2,
       "issues": 1,
       "watchers": 1,
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
+      "slug": "reward",
+      "name": "reward",
+      "fullName": "rewardenv/reward",
+      "category": "DevTools",
+      "stars": 101,
+      "author": "rewardenv",
+      "avatar": "https://avatars.githubusercontent.com/u/78220732?v=4",
+      "desc": "Reward is a CLI tool that orchestrates Docker-based development environments, enabling multiple local setups to run concurrently without port conflicts by proxying requests through Traefik and managing shared services such as databases and SSL certificates.",
+      "demo": "https://rewardenv.readthedocs.io",
+      "repoUrl": "https://github.com/rewardenv/reward",
+      "long1": "Reward is a Swiss Army knife CLI utility for orchestrating Docker based development environments. Maintained by rewardenv on GitHub, where it has earned 101 stars from the community.",
+      "long2": "It's actively developed around magento2, magento, magento1, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nReward is a command-line utility written in Go that orchestrates Docker-based development environments. It allows developers to spin up and manage multiple local sites simultaneously without port conflicts by routing requests through a shared proxy layer. Reward targets teams working with PHP frameworks, eCommerce platforms, and content management systems such as Magento 1, Magento 2, PWA Studio, Laravel, Symfony, Shopware 6, and WordPress.\n\n# Key Features\n- **Docker Compose orchestration** – every environment is defined in a single `docker-compose.yml` file that Reward generates and controls.\n- **Shared services proxy** – Traefik handles SSL termination and routes traffic to the correct container based on domain names like `*.test`, eliminating the need for manual `/etc/hosts` edits.\n- **Wildcard HTTPS support** – Reward issues self-signed wildcard certificates so all local domains can be accessed over HTTPS out of the box.\n- **Database connectivity helpers** – an SSH tunnel is automatically established, enabling tools such as Sequel Pro or TablePlus to connect to any running database container.\n- **Common admin interfaces** – Portainer gives quick visibility into running containers; PHPMyAdmin (or Adminer) and ElasticHQ provide database and Elasticsearch management from a single UI.\n- **Multi-platform support** – Reward runs on Linux, macOS, Windows (including WSL2), and Docker Desktop for Linux.\n- **Extensible environment definitions** – developers can override or extend the default configuration per project, allowing custom services or additional packages to be added without affecting other environments.\n- **Advanced tooling integration** – optional support for Blackfire profiling, Allure reporting, Xdebug, and LiveReload enhances debugging and testing workflows.\n\n# Ecosystem and Community\nReward integrates with a range of popular development stacks:\n- **Magento 1 & Magento 2** – dedicated initialization scripts set up the required PHP, Composer, and database services.\n- **PWA Studio** – Node environments are automatically provisioned for front-end development.\n- **Laravel, Symfony, Shopware 6** – standard PHP frameworks receive preconfigured Docker images and environment variables.\n- **WordPress** – a ready-to-use WordPress container is available, complete with database and admin tools.\nReward’s documentation includes step-by-step guides for each platform, command references, and troubleshooting tips. A Slack community channel exists where users can ask questions and share configuration snippets.\n\n# Use Cases\n- **Local multi-site development** – Run several Magento or WordPress sites on the same machine without port clashes; each site receives its own domain under `*.test`.\n- **Rapid environment provisioning** – Spin up a fresh Laravel or Symfony project with a single command, automatically installing dependencies and configuring services.\n- **Database debugging across projects** – Connect to any running MySQL or PostgreSQL instance from a GUI client via the SSH tunnel provided by Reward.\n- **Testing and CI integration** – Use Reward’s Docker Compose files in continuous-integration pipelines to spin up consistent test environments for functional tests, including Magento 2 functional testing frameworks.",
+      "stack": [
+        "Go",
+        "Magento2",
+        "Magento",
+        "Magento1",
+        "Wordpress"
+      ],
+      "updated": "2 weeks ago",
+      "pushedAt": "2026-11-23T23:03:17-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 54,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 37,
+          "size": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 9,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.15",
+          "name": "v0.7.15"
+        },
+        {
+          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.14",
+          "name": "v0.7.14"
+        },
+        {
+          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.13",
+          "name": "v0.7.13"
+        },
+        {
+          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.12",
+          "name": "v0.7.12"
+        },
+        {
+          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.11",
+          "name": "v0.7.11"
+        }
+      ],
+      "topics": [
+        "magento2",
+        "magento",
+        "magento1",
+        "wordpress",
+        "development",
+        "golang",
+        "itgcommerce"
+      ],
+      "forks": 15,
+      "issues": 8,
+      "watchers": 4,
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -4564,6 +4638,49 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
+      "slug": "gorailsyourself",
+      "name": "goRailsYourself",
+      "fullName": "mattetti/goRailsYourself",
+      "category": "Authentication",
+      "stars": 95,
+      "author": "mattetti",
+      "avatar": "https://avatars.githubusercontent.com/u/113?v=4",
+      "desc": "goRailsYourself is a Go library that supplies helper functions for integrating and migrating between Ruby on Rails and Go applications, including authentication cookie support for Rails 5.2+ and utilities such as inflection and cryptographic helpers.",
+      "demo": null,
+      "repoUrl": "https://github.com/mattetti/goRailsYourself",
+      "long1": "A suite of useful functions needed when porting/mixing Go/Rails code. Maintained by mattetti on GitHub, where it has earned 95 stars from the community.",
+      "long2": "It's actively developed around authentication, golang, inflector, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\ngoRailsYourself is a Go library that supplies helper functions for developers working with Ruby on Rails applications or migrating from Ruby to Go. It focuses on authentication cookie handling, providing shared support for Rails 5.2+ sessions, and includes an inflector package that translates strings using transliteration via the unidecode library.\n\n# Key Features\n- **Rails-compatible authentication** – cryptographic helpers generate derived keys with PBKDF2, enabling Go services to read and write Rails session cookies.\n- **Inflection utilities** – convert between naming conventions (e.g., snake_case to CamelCase) using a transliteration engine that supports Unicode characters.\n- **Lightweight dependencies** – relies only on `unidecode` for string conversion and the standard `x/crypto/pbkdf2` package for key derivation, keeping runtime overhead minimal.\n- **Test-driven examples** – the test suite demonstrates usage patterns with Goblin, a minimal testing framework, offering clear reference code for integration.",
+      "stack": [
+        "Go",
+        "Authentication",
+        "Golang",
+        "Inflector",
+        "Rails"
+      ],
+      "updated": "6 years ago",
+      "pushedAt": "2021-04-01T23:12:43-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "authentication",
+        "golang",
+        "inflector",
+        "rails"
+      ],
+      "forks": 12,
+      "issues": 2,
+      "watchers": 5,
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
       "slug": "cloudness",
       "name": "cloudness",
       "fullName": "cloudness-io/cloudness",
@@ -4640,49 +4757,6 @@
         "templ",
         "heroku"
       ],
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
-      "slug": "gorailsyourself",
-      "name": "goRailsYourself",
-      "fullName": "mattetti/goRailsYourself",
-      "category": "Authentication",
-      "stars": 95,
-      "author": "mattetti",
-      "avatar": "https://avatars.githubusercontent.com/u/113?v=4",
-      "desc": "goRailsYourself is a Go library that supplies helper functions for integrating and migrating between Ruby on Rails and Go applications, including authentication cookie support for Rails 5.2+ and utilities such as inflection and cryptographic helpers.",
-      "demo": null,
-      "repoUrl": "https://github.com/mattetti/goRailsYourself",
-      "long1": "A suite of useful functions needed when porting/mixing Go/Rails code. Maintained by mattetti on GitHub, where it has earned 95 stars from the community.",
-      "long2": "It's actively developed around authentication, golang, inflector, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\ngoRailsYourself is a Go library that supplies helper functions for developers working with Ruby on Rails applications or migrating from Ruby to Go. It focuses on authentication cookie handling, providing shared support for Rails 5.2+ sessions, and includes an inflector package that translates strings using transliteration via the unidecode library.\n\n# Key Features\n- **Rails-compatible authentication** – cryptographic helpers generate derived keys with PBKDF2, enabling Go services to read and write Rails session cookies.\n- **Inflection utilities** – convert between naming conventions (e.g., snake_case to CamelCase) using a transliteration engine that supports Unicode characters.\n- **Lightweight dependencies** – relies only on `unidecode` for string conversion and the standard `x/crypto/pbkdf2` package for key derivation, keeping runtime overhead minimal.\n- **Test-driven examples** – the test suite demonstrates usage patterns with Goblin, a minimal testing framework, offering clear reference code for integration.",
-      "stack": [
-        "Go",
-        "Authentication",
-        "Golang",
-        "Inflector",
-        "Rails"
-      ],
-      "updated": "6 years ago",
-      "pushedAt": "2021-04-01T23:12:43-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "authentication",
-        "golang",
-        "inflector",
-        "rails"
-      ],
-      "forks": 12,
-      "issues": 2,
-      "watchers": 5,
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -5379,146 +5453,6 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
-      "slug": "native-image",
-      "name": "native-image",
-      "fullName": "paketo-buildpacks/native-image",
-      "category": "Apps",
-      "stars": 58,
-      "author": "paketo-buildpacks",
-      "avatar": "https://avatars.githubusercontent.com/u/61302265?v=4",
-      "desc": "Paketo Buildpacks' native-image buildpack compiles Java applications into standalone executables using GraalVM Native Image, optionally compressing them with UPX or gzexe, and is activated via BP_NATIVE_IMAGE or build-plan requests.",
-      "demo": null,
-      "repoUrl": "https://github.com/paketo-buildpacks/native-image",
-      "long1": "A Cloud Native Buildpack that creates native images from Java applications. Maintained by paketo-buildpacks on GitHub, where it has earned 58 stars from the community.",
-      "long2": "It's actively developed around cnb, spring-boot, native-image, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\n\nPaketo Buildpack for Native Image is a Cloud Native Buildpack that compiles Java applications into standalone executables using GraalVM’s `native-image` tool. The buildpack accepts an executable JAR, runs the native-image builder, and outputs a self-contained binary that can be run without a JVM. It is written in Go and designed to integrate with Cloud Native Buildpacks (CNB) ecosystems such as Paketo stacks.\n\nThe buildpack activates when `$BP_NATIVE_IMAGE` is set, or when an upstream buildpack requests `native-image-application` or provides `native-processed`. When activated it automatically pulls the GraalVM Native Image builder and, if requested, UPX for binary compression. The resulting image removes Java bytecode, leaving only the compiled native executable.\n\n# Key Features\n\n- **Automatic dependency resolution** – Requires `native-image-builder` in the build plan; installs the GraalVM Native Image tool automatically.\n- **Optional binary compression** – Supports `upx`, `gzexe`, or no compression via `$BP_BINARY_COMPRESSION_METHOD`. Compression can reduce image size but may have platform limitations (e.g., `gzexe` not supported on Paketo Tiny stacks, `upx` may fail on M1 Macs).\n- **Flexible build arguments** – Pass custom flags to the native-image command through `$BP_NATIVE_IMAGE_BUILD_ARGUMENTS` or a file via `$BP_NATIVE_IMAGE_BUILD_ARGUMENTS_FILE`. The file must follow Java’s argument-file format.\n- **Explicit artifact configuration** – Use `$BP_NATIVE_IMAGE_BUILT_ARTIFACT` to specify a particular JAR for building, useful when the workspace contains multiple artifacts.\n- **Support for exploded JARs** – By default builds from an exploded JAR in `/workspace`; can be overridden with the built-artifact variable.\n- **Cloud Native Buildpack compatibility** – Works within Paketo Java Native Image stack (`bp/java-native-image`) and any CNB-based build pipeline that supplies a native-image application requirement.\n\n# Ecosystem and Community\n\nThe buildpack is part of the Paketo Buildpacks project, which follows the Cloud Native Buildpacks specification. It is distributed via Docker Hub under `docker.io/paketobuildpacks/native-image` and released under Apache License 2.0. Documentation is available in the repository README, detailing environment variables, compression caveats, and build behavior. The project integrates with GraalVM’s native-image builder and optionally UPX for binary compression.",
-      "stack": [
-        "Go",
-        "Cnb",
-        "Spring Boot",
-        "Native Image",
-        "Jvm Applications"
-      ],
-      "updated": "4 months ago",
-      "pushedAt": "2026-08-01T21:05:03-06:00",
-      "license": "Apache-2.0",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 99,
-          "size": 0
-        },
-        {
-          "name": "Shell",
-          "pct": 1,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/paketo-buildpacks/native-image/releases/tag/v5.18.6",
-          "name": "v5.18.6"
-        },
-        {
-          "url": "https://github.com/paketo-buildpacks/native-image/releases/tag/v5.18.5",
-          "name": "v5.18.5"
-        },
-        {
-          "url": "https://github.com/paketo-buildpacks/native-image/releases/tag/v5.18.4",
-          "name": "v5.18.4"
-        },
-        {
-          "url": "https://github.com/paketo-buildpacks/native-image/releases/tag/v5.18.3",
-          "name": "v5.18.3"
-        },
-        {
-          "url": "https://github.com/paketo-buildpacks/native-image/releases/tag/v5.18.2",
-          "name": "v5.18.2"
-        }
-      ],
-      "topics": [
-        "cnb",
-        "spring-boot",
-        "native-image",
-        "jvm-applications",
-        "java",
-        "hacktoberfest"
-      ],
-      "forks": 11,
-      "issues": 16,
-      "watchers": 5,
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
-      "slug": "checker",
-      "name": "checker",
-      "fullName": "cinar/checker",
-      "category": "Libraries",
-      "stars": 58,
-      "author": "cinar",
-      "avatar": "https://avatars.githubusercontent.com/u/1754092?u=8607dff8a97e019b0a3924d1229d016e35f58deb&v=4",
-      "desc": "Checker is a zero-dependency Go library that validates and normalizes user input via struct tags or function calls, and can generate JSON Schema from those tags.",
-      "demo": null,
-      "repoUrl": "https://github.com/cinar/checker",
-      "long1": "Zero-dependency Go input validation, in-place normalization, and JSON Schema generation from struct tags. Maintained by cinar on GitHub, where it has earned 58 stars from the community.",
-      "long2": "It's actively developed around echo, fiber, gin, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nChecker is a lightweight Go library that validates and normalizes user input in a single pass. It uses struct tags or plain function calls to apply rules, mutating values in place without external dependencies. The core module imports only the standard library, making it easy to add to any Go project.\n\n# Key Features\n- **Zero-dependency core** – Checker’s main package contains no third-party imports; only optional locale packages add translated error messages.\n- **Declarative validation with struct tags** – Define rules such as `trim lower required email` directly on fields, and the library applies them automatically when a struct is validated.\n- **In-place normalization** – Normalizers like `trim`, `lower`, and custom ones modify the original value, reducing the need for separate preprocessing steps.\n- **Cross-field and conditional rules** – Built-in checkers such as `eq-field` and `required-if` allow validation that depends on other fields’ values.\n- **JSON Schema generation** – The `checker.JSONSchema` function turns struct tags into a Draft 2020-12 JSON Schema, useful for API documentation or frontend validation.\n- **Framework adapters** – Separate modules (`gin`, `echo`, `nethttp`, `fiber`) provide thin bindings that bind an HTTP request to a struct and validate it in one call.\n- **Unicode normalization support** – The optional `nfkc` module folds compatibility characters, while the `strip-invisible` normalizer removes zero-width or bidirectional spoofing characters.\n- **Static analysis tool** – `checkerlint` detects unknown checker names, type mismatches, and dangling cross-field targets at compile time.\n- **Code generation** – `checkergen` produces reflection-free validation code for hot paths, improving performance.\n- **Command-line interface** – The `checker` binary runs any checker or normalizer from a script, CI pipeline, or Git hook without requiring Go code.\n\n# Use Cases\n- **API request validation** – In the library’s example, a signup request struct uses tags like `trim lower required email` and `eq-field:Password` to validate incoming JSON payloads before processing.\n- **Form input sanitization** – Normalizers such as `trim`, `lower`, and `alphanumeric` clean user-supplied strings in web forms or CLI tools.\n- **Cross-field consistency checks** – The `required-if` checker enforces that a field is present only when another field has a specific value, useful for conditional form sections.\n- **Generating frontend contracts** – By converting struct tags to JSON Schema, developers can share validation rules with JavaScript clients without duplicating logic.\n- **Integrating with web frameworks** – The thin adapters allow a developer to bind an HTTP request body directly to a struct and invoke `checker.Validate` in a single line within Gin, Echo, or Fiber handlers.\n\n# Ecosystem and Community\nChecker offers optional locale packages that provide translated error messages for 23 languages. Separate modules exist for popular web frameworks (`gin`, `echo`, `nethttp`, `fiber`) and for code generation (`checkergen`). The project is released under an open-source license, and its documentation includes examples, a quickstart guide, and detailed sections on normalizers, checkers, and JSON Schema usage.",
-      "stack": [
-        "Go",
-        "Echo",
-        "Fiber",
-        "Gin",
-        "Golang Library"
-      ],
-      "updated": "3 months ago",
-      "pushedAt": "2026-09-06T22:26:27-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/cinar/checker/releases/tag/v2.0.10",
-          "name": "v2.0.10"
-        },
-        {
-          "url": "https://github.com/cinar/checker/releases/tag/v2.0.9",
-          "name": "v2.0.9"
-        },
-        {
-          "url": "https://github.com/cinar/checker/releases/tag/v2.0.8",
-          "name": "v2.0.8"
-        },
-        {
-          "url": "https://github.com/cinar/checker/releases/tag/v2.0.7",
-          "name": "v2.0.7"
-        },
-        {
-          "url": "https://github.com/cinar/checker/releases/tag/v2.0.6",
-          "name": "v2.0.6"
-        }
-      ],
-      "topics": [
-        "echo",
-        "fiber",
-        "gin",
-        "golang-library",
-        "json-schema",
-        "sanitizer",
-        "validation-library",
-        "validators",
-        "zero-dependency",
-        "go",
-        "golang",
-        "i18n"
-      ],
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
       "slug": "gomarvin",
       "name": "gomarvin",
       "fullName": "tompston/gomarvin",
@@ -5600,6 +5534,146 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
+      "slug": "checker",
+      "name": "checker",
+      "fullName": "cinar/checker",
+      "category": "Libraries",
+      "stars": 58,
+      "author": "cinar",
+      "avatar": "https://avatars.githubusercontent.com/u/1754092?u=8607dff8a97e019b0a3924d1229d016e35f58deb&v=4",
+      "desc": "Checker is a zero-dependency Go library that validates and normalizes user input via struct tags or function calls, and can generate JSON Schema from those tags.",
+      "demo": null,
+      "repoUrl": "https://github.com/cinar/checker",
+      "long1": "Zero-dependency Go input validation, in-place normalization, and JSON Schema generation from struct tags. Maintained by cinar on GitHub, where it has earned 58 stars from the community.",
+      "long2": "It's actively developed around echo, fiber, gin, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nChecker is a lightweight Go library that validates and normalizes user input in a single pass. It uses struct tags or plain function calls to apply rules, mutating values in place without external dependencies. The core module imports only the standard library, making it easy to add to any Go project.\n\n# Key Features\n- **Zero-dependency core** – Checker’s main package contains no third-party imports; only optional locale packages add translated error messages.\n- **Declarative validation with struct tags** – Define rules such as `trim lower required email` directly on fields, and the library applies them automatically when a struct is validated.\n- **In-place normalization** – Normalizers like `trim`, `lower`, and custom ones modify the original value, reducing the need for separate preprocessing steps.\n- **Cross-field and conditional rules** – Built-in checkers such as `eq-field` and `required-if` allow validation that depends on other fields’ values.\n- **JSON Schema generation** – The `checker.JSONSchema` function turns struct tags into a Draft 2020-12 JSON Schema, useful for API documentation or frontend validation.\n- **Framework adapters** – Separate modules (`gin`, `echo`, `nethttp`, `fiber`) provide thin bindings that bind an HTTP request to a struct and validate it in one call.\n- **Unicode normalization support** – The optional `nfkc` module folds compatibility characters, while the `strip-invisible` normalizer removes zero-width or bidirectional spoofing characters.\n- **Static analysis tool** – `checkerlint` detects unknown checker names, type mismatches, and dangling cross-field targets at compile time.\n- **Code generation** – `checkergen` produces reflection-free validation code for hot paths, improving performance.\n- **Command-line interface** – The `checker` binary runs any checker or normalizer from a script, CI pipeline, or Git hook without requiring Go code.\n\n# Use Cases\n- **API request validation** – In the library’s example, a signup request struct uses tags like `trim lower required email` and `eq-field:Password` to validate incoming JSON payloads before processing.\n- **Form input sanitization** – Normalizers such as `trim`, `lower`, and `alphanumeric` clean user-supplied strings in web forms or CLI tools.\n- **Cross-field consistency checks** – The `required-if` checker enforces that a field is present only when another field has a specific value, useful for conditional form sections.\n- **Generating frontend contracts** – By converting struct tags to JSON Schema, developers can share validation rules with JavaScript clients without duplicating logic.\n- **Integrating with web frameworks** – The thin adapters allow a developer to bind an HTTP request body directly to a struct and invoke `checker.Validate` in a single line within Gin, Echo, or Fiber handlers.\n\n# Ecosystem and Community\nChecker offers optional locale packages that provide translated error messages for 23 languages. Separate modules exist for popular web frameworks (`gin`, `echo`, `nethttp`, `fiber`) and for code generation (`checkergen`). The project is released under an open-source license, and its documentation includes examples, a quickstart guide, and detailed sections on normalizers, checkers, and JSON Schema usage.",
+      "stack": [
+        "Go",
+        "Echo",
+        "Fiber",
+        "Gin",
+        "Golang Library"
+      ],
+      "updated": "3 months ago",
+      "pushedAt": "2026-09-06T22:26:27-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/cinar/checker/releases/tag/v2.0.10",
+          "name": "v2.0.10"
+        },
+        {
+          "url": "https://github.com/cinar/checker/releases/tag/v2.0.9",
+          "name": "v2.0.9"
+        },
+        {
+          "url": "https://github.com/cinar/checker/releases/tag/v2.0.8",
+          "name": "v2.0.8"
+        },
+        {
+          "url": "https://github.com/cinar/checker/releases/tag/v2.0.7",
+          "name": "v2.0.7"
+        },
+        {
+          "url": "https://github.com/cinar/checker/releases/tag/v2.0.6",
+          "name": "v2.0.6"
+        }
+      ],
+      "topics": [
+        "echo",
+        "fiber",
+        "gin",
+        "golang-library",
+        "json-schema",
+        "sanitizer",
+        "validation-library",
+        "validators",
+        "zero-dependency",
+        "go",
+        "golang",
+        "i18n"
+      ],
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
+      "slug": "native-image",
+      "name": "native-image",
+      "fullName": "paketo-buildpacks/native-image",
+      "category": "Apps",
+      "stars": 58,
+      "author": "paketo-buildpacks",
+      "avatar": "https://avatars.githubusercontent.com/u/61302265?v=4",
+      "desc": "Paketo Buildpacks' native-image buildpack compiles Java applications into standalone executables using GraalVM Native Image, optionally compressing them with UPX or gzexe, and is activated via BP_NATIVE_IMAGE or build-plan requests.",
+      "demo": null,
+      "repoUrl": "https://github.com/paketo-buildpacks/native-image",
+      "long1": "A Cloud Native Buildpack that creates native images from Java applications. Maintained by paketo-buildpacks on GitHub, where it has earned 58 stars from the community.",
+      "long2": "It's actively developed around cnb, spring-boot, native-image, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nPaketo Buildpack for Native Image is a Cloud Native Buildpack that compiles Java applications into standalone executables using GraalVM’s `native-image` tool. The buildpack accepts an executable JAR, runs the native-image builder, and outputs a self-contained binary that can be run without a JVM. It is written in Go and designed to integrate with Cloud Native Buildpacks (CNB) ecosystems such as Paketo stacks.\n\nThe buildpack activates when `$BP_NATIVE_IMAGE` is set, or when an upstream buildpack requests `native-image-application` or provides `native-processed`. When activated it automatically pulls the GraalVM Native Image builder and, if requested, UPX for binary compression. The resulting image removes Java bytecode, leaving only the compiled native executable.\n\n# Key Features\n\n- **Automatic dependency resolution** – Requires `native-image-builder` in the build plan; installs the GraalVM Native Image tool automatically.\n- **Optional binary compression** – Supports `upx`, `gzexe`, or no compression via `$BP_BINARY_COMPRESSION_METHOD`. Compression can reduce image size but may have platform limitations (e.g., `gzexe` not supported on Paketo Tiny stacks, `upx` may fail on M1 Macs).\n- **Flexible build arguments** – Pass custom flags to the native-image command through `$BP_NATIVE_IMAGE_BUILD_ARGUMENTS` or a file via `$BP_NATIVE_IMAGE_BUILD_ARGUMENTS_FILE`. The file must follow Java’s argument-file format.\n- **Explicit artifact configuration** – Use `$BP_NATIVE_IMAGE_BUILT_ARTIFACT` to specify a particular JAR for building, useful when the workspace contains multiple artifacts.\n- **Support for exploded JARs** – By default builds from an exploded JAR in `/workspace`; can be overridden with the built-artifact variable.\n- **Cloud Native Buildpack compatibility** – Works within Paketo Java Native Image stack (`bp/java-native-image`) and any CNB-based build pipeline that supplies a native-image application requirement.\n\n# Ecosystem and Community\n\nThe buildpack is part of the Paketo Buildpacks project, which follows the Cloud Native Buildpacks specification. It is distributed via Docker Hub under `docker.io/paketobuildpacks/native-image` and released under Apache License 2.0. Documentation is available in the repository README, detailing environment variables, compression caveats, and build behavior. The project integrates with GraalVM’s native-image builder and optionally UPX for binary compression.",
+      "stack": [
+        "Go",
+        "Cnb",
+        "Spring Boot",
+        "Native Image",
+        "Jvm Applications"
+      ],
+      "updated": "4 months ago",
+      "pushedAt": "2026-08-01T21:05:03-06:00",
+      "license": "Apache-2.0",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 99,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 1,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/paketo-buildpacks/native-image/releases/tag/v5.18.6",
+          "name": "v5.18.6"
+        },
+        {
+          "url": "https://github.com/paketo-buildpacks/native-image/releases/tag/v5.18.5",
+          "name": "v5.18.5"
+        },
+        {
+          "url": "https://github.com/paketo-buildpacks/native-image/releases/tag/v5.18.4",
+          "name": "v5.18.4"
+        },
+        {
+          "url": "https://github.com/paketo-buildpacks/native-image/releases/tag/v5.18.3",
+          "name": "v5.18.3"
+        },
+        {
+          "url": "https://github.com/paketo-buildpacks/native-image/releases/tag/v5.18.2",
+          "name": "v5.18.2"
+        }
+      ],
+      "topics": [
+        "cnb",
+        "spring-boot",
+        "native-image",
+        "jvm-applications",
+        "java",
+        "hacktoberfest"
+      ],
+      "forks": 11,
+      "issues": 16,
+      "watchers": 5,
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
       "slug": "go-embeddings",
       "name": "go-embeddings",
       "fullName": "milosgajdos/go-embeddings",
@@ -5673,6 +5747,74 @@
       ],
       "issues": 1,
       "watchers": 2,
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
+      "slug": "unchained",
+      "name": "unchained",
+      "fullName": "alexandrevicenzi/unchained",
+      "category": "Libraries",
+      "stars": 57,
+      "author": "alexandrevicenzi",
+      "avatar": "https://avatars.githubusercontent.com/u/2637672?u=0af369f57f60a1313a51164494f43ade9d6983cc&v=4",
+      "desc": "Unchained is a Go library that implements secure password hashers compatible with Django’s password hashing framework, supporting algorithms such as Argon2, BCrypt, PBKDF2, MD5 and SHA1, and enabling validation against legacy Django databases.",
+      "demo": null,
+      "repoUrl": "https://github.com/alexandrevicenzi/unchained",
+      "long1": "Secure password hashers for Go compatible with Django. Maintained by alexandrevicenzi on GitHub, where it has earned 57 stars from the community.",
+      "long2": "It's actively developed around hashes, django, django-hashers, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nUnchained is a Go library that provides secure password hashers compatible with Django’s password hashing framework. It allows Go applications to encode passwords and validate them against legacy or shared Django databases, ensuring cross-platform authentication consistency. The package supports popular algorithms such as Argon2, BCrypt, PBKDF2 (SHA1 and SHA256), MD5, SHA1, and their unsalted variants.\n\n# Key Features\n- **Django compatibility** – Implements the same password hash format used by Django, enabling direct validation of passwords stored in a Django database.  \n- **Multiple algorithm support** – Includes Argon2, BCrypt (with SHA256 variant), PBKDF2 (SHA1/SHA256), MD5, SHA1, and unsalted versions.  \n- **Encoding & decoding** – Provides `MakePassword` for hashing and `CheckPassword` for verification, handling the full Django hash string format.  \n- **Random salt generation** – Offers a helper to create random strings suitable as salts when calling `MakePassword`.  \n- **Pure Go implementation** – Relies on standard or well-maintained Go crypto packages (`golang.org/x/crypto/...`) without external dependencies beyond those for the chosen hashers.  \n- **BSD license** – Permissive licensing allows integration into commercial and open-source projects alike.\n\n# Ecosystem and Community\nUnchained is documented through GoDoc, with a dedicated package page that explains API usage and examples. The project includes a README with build status badges (Travis CI), a Go Report Card badge, and links to the source repository on GitHub. It follows standard Go conventions for imports and testing, making it straightforward to add to existing Go projects.\n\n# Use Cases\n- **Password migration** – Validate user passwords stored in a Django database while transitioning to a Go-based authentication system without forcing users to reset credentials.  \n- **Cross-language authentication** – Enable a Go service to authenticate against a shared user store managed by a Django application, maintaining a single source of truth for passwords.  \n- **Legacy support** – Decode and verify historical password hashes (e.g., MD5 or SHA1) that were previously stored in Django, allowing gradual upgrade to stronger algorithms.",
+      "stack": [
+        "Go",
+        "Hashes",
+        "Django",
+        "Django Hashers",
+        "Golang"
+      ],
+      "updated": "7 years ago",
+      "pushedAt": "2020-04-03T05:35:25-06:00",
+      "license": "BSD-3-Clause",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 100,
+          "size": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 0,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/alexandrevicenzi/unchained/releases/tag/v1.3.0",
+          "name": "v1.3.0"
+        },
+        {
+          "url": "https://github.com/alexandrevicenzi/unchained/releases/tag/v1.2.0",
+          "name": "v1.2.0"
+        },
+        {
+          "url": "https://github.com/alexandrevicenzi/unchained/releases/tag/v1.1.0",
+          "name": "v1.1.0"
+        },
+        {
+          "url": "https://github.com/alexandrevicenzi/unchained/releases/tag/v1.0.0",
+          "name": "v1.0.0"
+        }
+      ],
+      "topics": [
+        "hashes",
+        "django",
+        "django-hashers",
+        "golang",
+        "go",
+        "pbkdf2",
+        "bcrypt",
+        "argon2",
+        "password-hash",
+        "password"
+      ],
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -5754,74 +5896,6 @@
       ],
       "forks": 1,
       "issues": 8,
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
-      "slug": "unchained",
-      "name": "unchained",
-      "fullName": "alexandrevicenzi/unchained",
-      "category": "Libraries",
-      "stars": 57,
-      "author": "alexandrevicenzi",
-      "avatar": "https://avatars.githubusercontent.com/u/2637672?u=0af369f57f60a1313a51164494f43ade9d6983cc&v=4",
-      "desc": "Unchained is a Go library that implements secure password hashers compatible with Django’s password hashing framework, supporting algorithms such as Argon2, BCrypt, PBKDF2, MD5 and SHA1, and enabling validation against legacy Django databases.",
-      "demo": null,
-      "repoUrl": "https://github.com/alexandrevicenzi/unchained",
-      "long1": "Secure password hashers for Go compatible with Django. Maintained by alexandrevicenzi on GitHub, where it has earned 57 stars from the community.",
-      "long2": "It's actively developed around hashes, django, django-hashers, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nUnchained is a Go library that provides secure password hashers compatible with Django’s password hashing framework. It allows Go applications to encode passwords and validate them against legacy or shared Django databases, ensuring cross-platform authentication consistency. The package supports popular algorithms such as Argon2, BCrypt, PBKDF2 (SHA1 and SHA256), MD5, SHA1, and their unsalted variants.\n\n# Key Features\n- **Django compatibility** – Implements the same password hash format used by Django, enabling direct validation of passwords stored in a Django database.  \n- **Multiple algorithm support** – Includes Argon2, BCrypt (with SHA256 variant), PBKDF2 (SHA1/SHA256), MD5, SHA1, and unsalted versions.  \n- **Encoding & decoding** – Provides `MakePassword` for hashing and `CheckPassword` for verification, handling the full Django hash string format.  \n- **Random salt generation** – Offers a helper to create random strings suitable as salts when calling `MakePassword`.  \n- **Pure Go implementation** – Relies on standard or well-maintained Go crypto packages (`golang.org/x/crypto/...`) without external dependencies beyond those for the chosen hashers.  \n- **BSD license** – Permissive licensing allows integration into commercial and open-source projects alike.\n\n# Ecosystem and Community\nUnchained is documented through GoDoc, with a dedicated package page that explains API usage and examples. The project includes a README with build status badges (Travis CI), a Go Report Card badge, and links to the source repository on GitHub. It follows standard Go conventions for imports and testing, making it straightforward to add to existing Go projects.\n\n# Use Cases\n- **Password migration** – Validate user passwords stored in a Django database while transitioning to a Go-based authentication system without forcing users to reset credentials.  \n- **Cross-language authentication** – Enable a Go service to authenticate against a shared user store managed by a Django application, maintaining a single source of truth for passwords.  \n- **Legacy support** – Decode and verify historical password hashes (e.g., MD5 or SHA1) that were previously stored in Django, allowing gradual upgrade to stronger algorithms.",
-      "stack": [
-        "Go",
-        "Hashes",
-        "Django",
-        "Django Hashers",
-        "Golang"
-      ],
-      "updated": "7 years ago",
-      "pushedAt": "2020-04-03T05:35:25-06:00",
-      "license": "BSD-3-Clause",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 100,
-          "size": 0
-        },
-        {
-          "name": "Dockerfile",
-          "pct": 0,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/alexandrevicenzi/unchained/releases/tag/v1.3.0",
-          "name": "v1.3.0"
-        },
-        {
-          "url": "https://github.com/alexandrevicenzi/unchained/releases/tag/v1.2.0",
-          "name": "v1.2.0"
-        },
-        {
-          "url": "https://github.com/alexandrevicenzi/unchained/releases/tag/v1.1.0",
-          "name": "v1.1.0"
-        },
-        {
-          "url": "https://github.com/alexandrevicenzi/unchained/releases/tag/v1.0.0",
-          "name": "v1.0.0"
-        }
-      ],
-      "topics": [
-        "hashes",
-        "django",
-        "django-hashers",
-        "golang",
-        "go",
-        "pbkdf2",
-        "bcrypt",
-        "argon2",
-        "password-hash",
-        "password"
-      ],
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -7056,74 +7130,6 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
-      "slug": "gomicro",
-      "name": "gomicro",
-      "fullName": "afteracademy/gomicro",
-      "category": "DevTools",
-      "stars": 34,
-      "author": "afteracademy",
-      "avatar": "https://avatars.githubusercontent.com/u/251824625?v=4",
-      "desc": "gomicro is a Go microservices architecture built with the GoServe framework that splits a blogging platform into independent services using Kong API Gateway, NATS messaging, PostgreSQL, MongoDB, Redis, and Docker, providing authentication, authorization, and API key protection.",
-      "demo": null,
-      "repoUrl": "https://github.com/afteracademy/gomicro",
-      "long1": "gomicro is a Go microservices architecture using goserve micro framework. The blogging platform example is built using Kong API gateway, NATS, Mongo, Redis, and Docker. It implements authentication, authorization, and apikey protection. Maintained by afteracademy on GitHub, where it has earned 34 stars from the community.",
-      "long2": "It's actively developed around backend, devops, docker, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nGoMicro is a production-ready microservices architecture written in Go that demonstrates how to split a monolithic blogging platform into independent services. It uses the GoServe framework for service scaffolding, Kong API Gateway for request routing and API key validation, NATS for inter-service messaging, PostgreSQL for authentication data, MongoDB for blog content, and Redis for caching. The stack is designed for developers who need a fully isolated, scalable, and secure microservices foundation that can be deployed with Docker Compose or in a load-balanced production environment.\n\n# Key Features\n- **GoServe v2 Microframework** – Provides routing, middleware, and service discovery out of the box.\n- **Kong API Gateway** – Single entry point with a custom Go plugin for API key validation.\n- **NATS Messaging** – Asynchronous request/reply patterns between services.\n- **Service Isolation** – Each microservice owns its own database (PostgreSQL or MongoDB) and Redis instance, enabling independent scaling and fault tolerance.\n- **JWT Authentication & Refresh Tokens** – Auth service issues tokens; middleware validates them across services via NATS.\n- **Role-Based Authorization** – Fine-grained access control stored in PostgreSQL.\n- **Docker Compose Ready** – Full stack, development, and load-balanced configurations included.\n- **Health Checks & Auto Migrations** – Services perform dependency checks at startup and run database migrations automatically.\n- **Development Tools** – pgAdmin, Mongo Express, and Redis Commander containers are available for local debugging.\n\n# Ecosystem and Community\nGoMicro integrates with several open-source tools that enhance its functionality:\n- **Kong API Gateway** – Handles routing, rate limiting, and custom plugin execution.\n- **NATS** – Provides lightweight messaging for inter-service communication.\n- **PostgreSQL (pgx)** – Stores authentication credentials and role data.\n- **MongoDB (mongo-driver)** – Persists blog posts and related content.\n- **Redis (go-redis)** – Caches session and token information.\n- **golang-migrate** – Manages database schema migrations on service start.\nDocumentation is available through the GoServe website, Postman API docs, and a dedicated Docker guide. The project includes example configurations for development, testing, and production deployments.\n\n# Use Cases\nGoMicro serves as a template for building distributed applications that require:\n- **Independent Service Deployment** – Each microservice can be updated or scaled without affecting others.\n- **Secure API Exposure** – Kong with an API key plugin ensures only authorized clients reach services.\n- **Scalable Messaging** – NATS allows services to communicate asynchronously, improving resilience.\n- **Full-Stack Blogging Platform** – The included auth and blog services demonstrate a complete content management workflow, from user registration to post creation and retrieval.",
-      "stack": [
-        "Backend",
-        "Devops",
-        "Docker",
-        "Go"
-      ],
-      "updated": "10 months ago",
-      "pushedAt": "2026-01-29T05:39:36-06:00",
-      "license": "Apache-2.0",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 98,
-          "size": 0
-        },
-        {
-          "name": "Dockerfile",
-          "pct": 2,
-          "size": 0
-        },
-        {
-          "name": "JavaScript",
-          "pct": 0,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/afteracademy/gomicro/releases/tag/v1.1.0",
-          "name": "v1.1.0"
-        },
-        {
-          "url": "https://github.com/afteracademy/gomicro/releases/tag/v1.0.0",
-          "name": "v1.0.0"
-        }
-      ],
-      "topics": [
-        "backend",
-        "devops",
-        "docker",
-        "go",
-        "golang",
-        "goserve",
-        "kong",
-        "load-balancer",
-        "microservices",
-        "mongo",
-        "nats",
-        "redis"
-      ],
-      "forks": 9,
-      "watchers": 2,
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
       "slug": "unolog",
       "name": "unolog",
       "fullName": "happytoolin/unolog",
@@ -7199,6 +7205,74 @@
         "zap",
         "zerolog"
       ],
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
+      "slug": "gomicro",
+      "name": "gomicro",
+      "fullName": "afteracademy/gomicro",
+      "category": "DevTools",
+      "stars": 34,
+      "author": "afteracademy",
+      "avatar": "https://avatars.githubusercontent.com/u/251824625?v=4",
+      "desc": "gomicro is a Go microservices architecture built with the GoServe framework that splits a blogging platform into independent services using Kong API Gateway, NATS messaging, PostgreSQL, MongoDB, Redis, and Docker, providing authentication, authorization, and API key protection.",
+      "demo": null,
+      "repoUrl": "https://github.com/afteracademy/gomicro",
+      "long1": "gomicro is a Go microservices architecture using goserve micro framework. The blogging platform example is built using Kong API gateway, NATS, Mongo, Redis, and Docker. It implements authentication, authorization, and apikey protection. Maintained by afteracademy on GitHub, where it has earned 34 stars from the community.",
+      "long2": "It's actively developed around backend, devops, docker, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nGoMicro is a production-ready microservices architecture written in Go that demonstrates how to split a monolithic blogging platform into independent services. It uses the GoServe framework for service scaffolding, Kong API Gateway for request routing and API key validation, NATS for inter-service messaging, PostgreSQL for authentication data, MongoDB for blog content, and Redis for caching. The stack is designed for developers who need a fully isolated, scalable, and secure microservices foundation that can be deployed with Docker Compose or in a load-balanced production environment.\n\n# Key Features\n- **GoServe v2 Microframework** – Provides routing, middleware, and service discovery out of the box.\n- **Kong API Gateway** – Single entry point with a custom Go plugin for API key validation.\n- **NATS Messaging** – Asynchronous request/reply patterns between services.\n- **Service Isolation** – Each microservice owns its own database (PostgreSQL or MongoDB) and Redis instance, enabling independent scaling and fault tolerance.\n- **JWT Authentication & Refresh Tokens** – Auth service issues tokens; middleware validates them across services via NATS.\n- **Role-Based Authorization** – Fine-grained access control stored in PostgreSQL.\n- **Docker Compose Ready** – Full stack, development, and load-balanced configurations included.\n- **Health Checks & Auto Migrations** – Services perform dependency checks at startup and run database migrations automatically.\n- **Development Tools** – pgAdmin, Mongo Express, and Redis Commander containers are available for local debugging.\n\n# Ecosystem and Community\nGoMicro integrates with several open-source tools that enhance its functionality:\n- **Kong API Gateway** – Handles routing, rate limiting, and custom plugin execution.\n- **NATS** – Provides lightweight messaging for inter-service communication.\n- **PostgreSQL (pgx)** – Stores authentication credentials and role data.\n- **MongoDB (mongo-driver)** – Persists blog posts and related content.\n- **Redis (go-redis)** – Caches session and token information.\n- **golang-migrate** – Manages database schema migrations on service start.\nDocumentation is available through the GoServe website, Postman API docs, and a dedicated Docker guide. The project includes example configurations for development, testing, and production deployments.\n\n# Use Cases\nGoMicro serves as a template for building distributed applications that require:\n- **Independent Service Deployment** – Each microservice can be updated or scaled without affecting others.\n- **Secure API Exposure** – Kong with an API key plugin ensures only authorized clients reach services.\n- **Scalable Messaging** – NATS allows services to communicate asynchronously, improving resilience.\n- **Full-Stack Blogging Platform** – The included auth and blog services demonstrate a complete content management workflow, from user registration to post creation and retrieval.",
+      "stack": [
+        "Backend",
+        "Devops",
+        "Docker",
+        "Go"
+      ],
+      "updated": "10 months ago",
+      "pushedAt": "2026-01-29T05:39:36-06:00",
+      "license": "Apache-2.0",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 98,
+          "size": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 2,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 0,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/afteracademy/gomicro/releases/tag/v1.1.0",
+          "name": "v1.1.0"
+        },
+        {
+          "url": "https://github.com/afteracademy/gomicro/releases/tag/v1.0.0",
+          "name": "v1.0.0"
+        }
+      ],
+      "topics": [
+        "backend",
+        "devops",
+        "docker",
+        "go",
+        "golang",
+        "goserve",
+        "kong",
+        "load-balancer",
+        "microservices",
+        "mongo",
+        "nats",
+        "redis"
+      ],
+      "forks": 9,
+      "watchers": 2,
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -7421,69 +7495,51 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
-      "slug": "pomdok",
-      "name": "pomdok",
-      "fullName": "jolicode/pomdok",
-      "category": "Libraries",
+      "slug": "certexfil",
+      "name": "certexfil",
+      "fullName": "sourcefrenchy/certexfil",
+      "category": "Other",
       "stars": 26,
-      "author": "jolicode",
-      "avatar": "https://avatars.githubusercontent.com/u/1436371?v=4",
-      "desc": "pomdok is a Go-based wrapper that automates Symfony’s local server binary for multi-app projects, installing the binary if missing and managing per-project domains, paths and ports via a simple YAML configuration.",
+      "author": "sourcefrenchy",
+      "avatar": "https://avatars.githubusercontent.com/u/1182482?v=4",
+      "desc": "Certexfil is a Go tool that embeds arbitrary payloads into custom X509 certificates for mutual TLS exfiltration, providing CA generation, client certificate creation with embedded data, and a listener to extract the payload.",
       "demo": null,
-      "repoUrl": "https://github.com/jolicode/pomdok",
-      "long1": "🍏 Simple wrapper to Symfony Go Binary for multi-app. Maintained by jolicode on GitHub, where it has earned 26 stars from the community.",
-      "long2": "It's actively developed around symfony, local-server, multi-apps, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\n\npomdok is a lightweight Go wrapper that simplifies running multiple Symfony applications locally. By managing the Symfony CLI binary behind the scenes, it lets developers spin up several projects with a single command while handling domain routing and port allocation automatically. The tool is aimed at teams or solo developers who need to test several micro-services or front-end/back-office stacks on their local machine without juggling separate server processes.\n\nThe configuration lives in a `pomdok.yaml` file placed at the root of your repository. It defines a top-level domain suffix and a list of projects, each with a domain, path, and optional port. When you run `pomdok start`, the wrapper launches the Symfony proxy if necessary and starts every listed application through the Symfony CLI. Stopping all services is as simple as `pomdok stop`. The binary also offers commands to initialise configuration (`init`), check system prerequisites (`check`), or install required dependencies (`install`) with a single sudo call.\n\n# Key Features\n\n- **Single-command orchestration** – `pomdok start` and `pomdok stop` control all applications, while the wrapper automatically installs the Symfony CLI binary if it is missing.\n- **Declarative configuration** – A concise YAML file specifies domains, paths, and ports for each project, supporting aliases by duplicating entries with different domain names.\n- **Automatic proxy management** – The tool starts the Symfony local web server proxy when needed, ensuring that all configured domains resolve correctly on `127.0.0.1`.\n- **Cross-platform support** – Works on macOS (Darwin) and Linux; installation instructions include Homebrew taps for Mac and a downloadable release for Linux.\n- **Dependency handling** – The `check` command verifies the presence of PHP, Symfony CLI, and the operating system, while `install` can fetch PHP via apt or brew and download the Symfony binary automatically.\n- **Convenient initialization** – Running `pomdok init` from anywhere inside a project tree walks up directories until it finds the root configuration, simplifying setup in nested repositories.\n\nThese features let developers focus on coding rather than server plumbing, keeping local environments consistent across team members.",
+      "repoUrl": "https://github.com/sourcefrenchy/certexfil",
+      "long1": "Exfiltration based on custom X509 certificates. Maintained by sourcefrenchy on GitHub, where it has earned 26 stars from the community.",
+      "long2": "It's actively developed around certificate, certs, exfiltration, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nCertexfil is a Go-based tool that demonstrates how to hide data inside custom X509 certificates for exfiltration or covert communication. By embedding a payload into the certificate’s fields, Certexfil enables an attacker or red-team operator to transmit information over mutual TLS (mTLS) channels without raising suspicion. The project offers three modes: CA generation, client certificate creation with embedded payloads, and a listener that validates mTLS clients and extracts the hidden data.\n\nThe tool is designed for security researchers, penetration testers, and red-team analysts who need a lightweight method to test certificate-based exfiltration defenses or to simulate advanced adversary techniques. Certexfil supports ECDSA curves (e.g., P521) for strong cryptographic guarantees and can be deployed on any platform that runs Go binaries.\n\n# Key Features\n\n- **CA Generation** – `certexfil -ca` creates a self-signed certificate authority, producing the necessary key pair and CA certificate for signing client certificates. The command accepts an ECDSA curve parameter (`--ecdsa-curve`) and a host name (`--host`) to tailor the CA to a target domain.\n\n- **Payload Embedding** – `certexfil --payload` reads arbitrary data from a file or stdin, encodes it into a new client certificate, and outputs the PEM files. The payload is stored in the certificate’s extensions, allowing it to travel with standard TLS handshakes.\n\n- **mTLS Listener** – Running `certexfil --listen` starts an HTTPS server that requires mutual authentication. Upon successful client verification, the listener parses the client certificate, extracts the embedded payload, and makes it available for analysis or further processing.\n\n- **Cross-Platform Go Binary** – Compiled binaries are portable across Linux, macOS, and Windows, enabling quick deployment on remote servers or compromised hosts without additional dependencies.\n\n- **Documentation & Examples** – The README includes step-by-step instructions for setting up a CA, launching the listener on a remote server, and generating client certificates with payloads. Sample command lines illustrate how to pipe data into the tool and observe the resulting certificate generation logs.\n\n- **Open Source License** – The project is released under an open source license (as indicated in the repository), allowing researchers to modify or extend the code for their own testing environments.\n\nThese features provide a concise, focused framework for exploring certificate-based exfiltration techniques within controlled penetration testing scenarios.",
       "stack": [
         "Go",
-        "Symfony",
-        "Local Server",
-        "Multi Apps"
+        "Certificate",
+        "Certs",
+        "Exfiltration",
+        "Leakage"
       ],
-      "updated": "5 years ago",
-      "pushedAt": "2022-01-21T03:39:43-06:00",
+      "updated": "3 years ago",
+      "pushedAt": "2024-02-23T09:30:21-06:00",
       "license": "MIT",
       "langs": [
         {
           "name": "Go",
-          "pct": 94,
-          "size": 0
-        },
-        {
-          "name": "Ruby",
-          "pct": 6,
-          "size": 0
+          "pct": 100,
+          "size": 100
         }
       ],
-      "versions": [
-        {
-          "url": "https://github.com/jolicode/pomdok/releases/tag/v1.3.1",
-          "name": "v1.3.1"
-        },
-        {
-          "url": "https://github.com/jolicode/pomdok/releases/tag/v1.3.0",
-          "name": "v1.3.0"
-        },
-        {
-          "url": "https://github.com/jolicode/pomdok/releases/tag/v1.2.1",
-          "name": "v1.2.1"
-        },
-        {
-          "url": "https://github.com/jolicode/pomdok/releases/tag/v1.2.0",
-          "name": "v1.2.0"
-        },
-        {
-          "url": "https://github.com/jolicode/pomdok/releases/tag/v1.1.0",
-          "name": "v1.1.0"
-        }
-      ],
+      "versions": [],
       "topics": [
-        "symfony",
-        "local-server",
-        "multi-apps"
+        "certificate",
+        "certs",
+        "exfiltration",
+        "leakage",
+        "mtls",
+        "payload",
+        "pem",
+        "pentesting",
+        "redteam",
+        "redteaming"
       ],
-      "forks": 2,
-      "watchers": 13,
+      "forks": 4,
+      "watchers": 2,
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -7567,94 +7623,141 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
-      "slug": "certexfil",
-      "name": "certexfil",
-      "fullName": "sourcefrenchy/certexfil",
-      "category": "Other",
+      "slug": "pomdok",
+      "name": "pomdok",
+      "fullName": "jolicode/pomdok",
+      "category": "Libraries",
       "stars": 26,
-      "author": "sourcefrenchy",
-      "avatar": "https://avatars.githubusercontent.com/u/1182482?v=4",
-      "desc": "Certexfil is a Go tool that embeds arbitrary payloads into custom X509 certificates for mutual TLS exfiltration, providing CA generation, client certificate creation with embedded data, and a listener to extract the payload.",
+      "author": "jolicode",
+      "avatar": "https://avatars.githubusercontent.com/u/1436371?v=4",
+      "desc": "pomdok is a Go-based wrapper that automates Symfony’s local server binary for multi-app projects, installing the binary if missing and managing per-project domains, paths and ports via a simple YAML configuration.",
       "demo": null,
-      "repoUrl": "https://github.com/sourcefrenchy/certexfil",
-      "long1": "Exfiltration based on custom X509 certificates. Maintained by sourcefrenchy on GitHub, where it has earned 26 stars from the community.",
-      "long2": "It's actively developed around certificate, certs, exfiltration, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\n\nCertexfil is a Go-based tool that demonstrates how to hide data inside custom X509 certificates for exfiltration or covert communication. By embedding a payload into the certificate’s fields, Certexfil enables an attacker or red-team operator to transmit information over mutual TLS (mTLS) channels without raising suspicion. The project offers three modes: CA generation, client certificate creation with embedded payloads, and a listener that validates mTLS clients and extracts the hidden data.\n\nThe tool is designed for security researchers, penetration testers, and red-team analysts who need a lightweight method to test certificate-based exfiltration defenses or to simulate advanced adversary techniques. Certexfil supports ECDSA curves (e.g., P521) for strong cryptographic guarantees and can be deployed on any platform that runs Go binaries.\n\n# Key Features\n\n- **CA Generation** – `certexfil -ca` creates a self-signed certificate authority, producing the necessary key pair and CA certificate for signing client certificates. The command accepts an ECDSA curve parameter (`--ecdsa-curve`) and a host name (`--host`) to tailor the CA to a target domain.\n\n- **Payload Embedding** – `certexfil --payload` reads arbitrary data from a file or stdin, encodes it into a new client certificate, and outputs the PEM files. The payload is stored in the certificate’s extensions, allowing it to travel with standard TLS handshakes.\n\n- **mTLS Listener** – Running `certexfil --listen` starts an HTTPS server that requires mutual authentication. Upon successful client verification, the listener parses the client certificate, extracts the embedded payload, and makes it available for analysis or further processing.\n\n- **Cross-Platform Go Binary** – Compiled binaries are portable across Linux, macOS, and Windows, enabling quick deployment on remote servers or compromised hosts without additional dependencies.\n\n- **Documentation & Examples** – The README includes step-by-step instructions for setting up a CA, launching the listener on a remote server, and generating client certificates with payloads. Sample command lines illustrate how to pipe data into the tool and observe the resulting certificate generation logs.\n\n- **Open Source License** – The project is released under an open source license (as indicated in the repository), allowing researchers to modify or extend the code for their own testing environments.\n\nThese features provide a concise, focused framework for exploring certificate-based exfiltration techniques within controlled penetration testing scenarios.",
+      "repoUrl": "https://github.com/jolicode/pomdok",
+      "long1": "🍏 Simple wrapper to Symfony Go Binary for multi-app. Maintained by jolicode on GitHub, where it has earned 26 stars from the community.",
+      "long2": "It's actively developed around symfony, local-server, multi-apps, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\npomdok is a lightweight Go wrapper that simplifies running multiple Symfony applications locally. By managing the Symfony CLI binary behind the scenes, it lets developers spin up several projects with a single command while handling domain routing and port allocation automatically. The tool is aimed at teams or solo developers who need to test several micro-services or front-end/back-office stacks on their local machine without juggling separate server processes.\n\nThe configuration lives in a `pomdok.yaml` file placed at the root of your repository. It defines a top-level domain suffix and a list of projects, each with a domain, path, and optional port. When you run `pomdok start`, the wrapper launches the Symfony proxy if necessary and starts every listed application through the Symfony CLI. Stopping all services is as simple as `pomdok stop`. The binary also offers commands to initialise configuration (`init`), check system prerequisites (`check`), or install required dependencies (`install`) with a single sudo call.\n\n# Key Features\n\n- **Single-command orchestration** – `pomdok start` and `pomdok stop` control all applications, while the wrapper automatically installs the Symfony CLI binary if it is missing.\n- **Declarative configuration** – A concise YAML file specifies domains, paths, and ports for each project, supporting aliases by duplicating entries with different domain names.\n- **Automatic proxy management** – The tool starts the Symfony local web server proxy when needed, ensuring that all configured domains resolve correctly on `127.0.0.1`.\n- **Cross-platform support** – Works on macOS (Darwin) and Linux; installation instructions include Homebrew taps for Mac and a downloadable release for Linux.\n- **Dependency handling** – The `check` command verifies the presence of PHP, Symfony CLI, and the operating system, while `install` can fetch PHP via apt or brew and download the Symfony binary automatically.\n- **Convenient initialization** – Running `pomdok init` from anywhere inside a project tree walks up directories until it finds the root configuration, simplifying setup in nested repositories.\n\nThese features let developers focus on coding rather than server plumbing, keeping local environments consistent across team members.",
       "stack": [
         "Go",
-        "Certificate",
-        "Certs",
-        "Exfiltration",
-        "Leakage"
+        "Symfony",
+        "Local Server",
+        "Multi Apps"
       ],
-      "updated": "3 years ago",
-      "pushedAt": "2024-02-23T09:30:21-06:00",
+      "updated": "5 years ago",
+      "pushedAt": "2022-01-21T03:39:43-06:00",
       "license": "MIT",
       "langs": [
         {
           "name": "Go",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "certificate",
-        "certs",
-        "exfiltration",
-        "leakage",
-        "mtls",
-        "payload",
-        "pem",
-        "pentesting",
-        "redteam",
-        "redteaming"
-      ],
-      "forks": 4,
-      "watchers": 2,
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
-      "slug": "hono-go",
-      "name": "hono.go",
-      "fullName": "evex-dev/hono.go",
-      "category": "DevTools",
-      "stars": 25,
-      "author": "evex-dev",
-      "avatar": "https://avatars.githubusercontent.com/u/172874894?v=4",
-      "desc": "hono.go is a Go web framework inspired by Honojs that offers routing, middleware, and server support for local and Vercel deployments, delivering roughly 1.5× the speed of gin.",
-      "demo": "https://hono.go.evex.land",
-      "repoUrl": "https://github.com/evex-dev/hono.go",
-      "long1": "Web framework based on Honojs in Golang. Maintained by evex-dev on GitHub, where it has earned 25 stars from the community.",
-      "long2": "It's actively developed around golang, hono, honojs, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nhono.go is a lightweight web framework written in Go that follows the routing style of Honojs. It provides a simple API for defining routes, applying middleware, and serving HTTP responses. The framework targets developers who need fast request handling with minimal boilerplate while staying within the Go ecosystem.\n\n# Key Features\n- **Fast routing**: Handles requests 1.5× faster than gin in benchmark tests reported by the author.  \n- **Middleware support**: Register functions that run before or after route handlers using `Use`.  \n- **Fluent API**: Chain route definitions (`Get`, `Post`) and response helpers (`Text`, `Html`, `Body`).  \n- **Built-in server**: Create an instance with `server.Create()`, configure host/port, and start with `Init().Fire()`.  \n- **Vercel compatibility**: Export a handler that can be deployed to Vercel or any platform supporting the standard `http.Handler` interface.  \n- **Local development**: Run on localhost with customizable port via `SetHost` and `SetPort`.\n\n# Use Cases\nhono.go is suited for building small to medium-sized HTTP services, API endpoints, or microservices that require quick startup times and straightforward routing logic.\n\n- **Minimal hello world service**\n  ```go\n  app.GET(\"/\", func(c *context.Context) {\n      c.Status(200)\n      c.WriteString(\"Hello World\")\n  })\n  ```\n- **Route chaining with options**\n  ```go\n  app.Get(\"/\").Get(\"/2\").Post(\"/3\")\n  ```\n- **Global middleware for logging or security headers**\n  ```go\n  app.Use(\"/*\", func(c *context.Context) {\n      fmt.Println(\"Request:\", c.URL().Path)\n      c.Next()\n  })\n  ```\n- **Deploying to Vercel**\n  ```go\n  func Handler(w http.ResponseWriter, r *http.Request) {\n      app.ServeHTTP(w, r)\n  }\n  ```\n\nThese patterns demonstrate how hono.go can be used for quick prototyping, API development, and serverless deployment.",
-      "stack": [
-        "Go",
-        "Golang",
-        "Hono",
-        "Honojs",
-        "Honogo"
-      ],
-      "updated": "2 years ago",
-      "pushedAt": "2024-08-15T04:32:34-06:00",
-      "license": "MIT",
-      "langs": [
+          "pct": 94,
+          "size": 0
+        },
         {
-          "name": "Go",
-          "pct": 100,
+          "name": "Ruby",
+          "pct": 6,
           "size": 0
         }
       ],
-      "versions": [],
-      "topics": [
-        "golang",
-        "hono",
-        "honojs",
-        "honogo",
-        "web-framework"
+      "versions": [
+        {
+          "url": "https://github.com/jolicode/pomdok/releases/tag/v1.3.1",
+          "name": "v1.3.1"
+        },
+        {
+          "url": "https://github.com/jolicode/pomdok/releases/tag/v1.3.0",
+          "name": "v1.3.0"
+        },
+        {
+          "url": "https://github.com/jolicode/pomdok/releases/tag/v1.2.1",
+          "name": "v1.2.1"
+        },
+        {
+          "url": "https://github.com/jolicode/pomdok/releases/tag/v1.2.0",
+          "name": "v1.2.0"
+        },
+        {
+          "url": "https://github.com/jolicode/pomdok/releases/tag/v1.1.0",
+          "name": "v1.1.0"
+        }
       ],
-      "issues": 2,
-      "watchers": 1,
+      "topics": [
+        "symfony",
+        "local-server",
+        "multi-apps"
+      ],
+      "forks": 2,
+      "watchers": 13,
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
+      "slug": "chat-demo",
+      "name": "chat-demo",
+      "fullName": "mgjules/chat-demo",
+      "category": "Real-time",
+      "stars": 25,
+      "author": "mgjules",
+      "avatar": "https://avatars.githubusercontent.com/u/38979769?u=b2833510bd1a461f85a692481cf26567b7d8d969&v=4",
+      "desc": "chat-demo is a real-time WebSocket chat demo built with Go on the backend and HTMX, Templ, and AlpineJS on the frontend, featuring JWT authentication, profanity filtering, abuse limits, and a responsive design.",
+      "demo": "https://chat-demo.mgjules.dev/",
+      "repoUrl": "https://github.com/mgjules/chat-demo",
+      "long1": "Websocket chat demo made in HTMX, Templ, AlpineJS and Go. Maintained by mgjules on GitHub, where it has earned 25 stars from the community.",
+      "long2": "It's actively developed around go, htmx, websocket-chat, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nchat-demo is a real-time websocket chat application written in Go that demonstrates how to combine HTMX, Templ and AlpineJS for dynamic front-end interactions. The demo shows how a lightweight Go server can serve an HTML interface that updates instantly as users send messages. It targets developers who want a minimal example of building a live chat with modern web technologies without a heavy JavaScript framework.\n\n# Key Features\n- **WebSocket communication** – Messages are transmitted over websockets, giving instant delivery and low latency.\n- **JWT authentication** – Users authenticate with JSON Web Tokens; the server validates tokens before allowing message exchange.\n- **Rate limiting** – The application limits message frequency to prevent abuse of the chat channel.\n- **Profanity filtering** – A simple filter removes offensive words from messages before broadcasting them to other clients.\n- **Responsive design** – The UI adapts to mobile and desktop browsers, ensuring a consistent experience across devices.\n- **HTMX integration** – HTMX is used for dynamic content updates without full page reloads, keeping the interface fast and lightweight.\n- **Templ templating** – Go’s Templ library generates secure HTML templates at compile time, reducing runtime overhead and guarding against injection attacks.\n- **AlpineJS usage** – AlpineJS handles small reactive components on the client side, such as toggling UI elements or managing local state during a chat session.\n- **Docker support** – A Dockerfile is provided; building and running the container exposes port 8080 and requires only an environment variable for `JWT_SECRET`.\n- **Apache License 2.0** – The project is released under a permissive open-source license, allowing modification and redistribution with minimal restrictions.\n\nThe README supplies detailed installation steps for both local development (using Go 1.23+) and Docker deployment, including how to set the required environment variables. The source code includes a `preview.png` illustrating the chat interface, and the repository contains a LICENSE file that documents the Apache License 2.0 terms.",
+      "stack": [
+        "Go",
+        "Htmx",
+        "Websocket Chat",
+        "Templ"
+      ],
+      "updated": "2 years ago",
+      "pushedAt": "2025-03-02T10:52:41-06:00",
+      "license": "Apache-2.0",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 66,
+          "size": 0
+        },
+        {
+          "name": "templ",
+          "pct": 31,
+          "size": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 3,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.2.0",
+          "name": "v0.2.0"
+        },
+        {
+          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.1.0",
+          "name": "v0.1.0"
+        },
+        {
+          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.0.5",
+          "name": "v0.0.5"
+        },
+        {
+          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.0.4",
+          "name": "v0.0.4"
+        },
+        {
+          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.0.3",
+          "name": "v0.0.3"
+        }
+      ],
+      "topics": [
+        "go",
+        "htmx",
+        "websocket-chat",
+        "templ",
+        "alpinejs",
+        "demo"
+      ],
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -7729,75 +7832,46 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
-      "slug": "chat-demo",
-      "name": "chat-demo",
-      "fullName": "mgjules/chat-demo",
-      "category": "Real-time",
+      "slug": "hono-go",
+      "name": "hono.go",
+      "fullName": "evex-dev/hono.go",
+      "category": "DevTools",
       "stars": 25,
-      "author": "mgjules",
-      "avatar": "https://avatars.githubusercontent.com/u/38979769?u=b2833510bd1a461f85a692481cf26567b7d8d969&v=4",
-      "desc": "chat-demo is a real-time WebSocket chat demo built with Go on the backend and HTMX, Templ, and AlpineJS on the frontend, featuring JWT authentication, profanity filtering, abuse limits, and a responsive design.",
-      "demo": "https://chat-demo.mgjules.dev/",
-      "repoUrl": "https://github.com/mgjules/chat-demo",
-      "long1": "Websocket chat demo made in HTMX, Templ, AlpineJS and Go. Maintained by mgjules on GitHub, where it has earned 25 stars from the community.",
-      "long2": "It's actively developed around go, htmx, websocket-chat, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nchat-demo is a real-time websocket chat application written in Go that demonstrates how to combine HTMX, Templ and AlpineJS for dynamic front-end interactions. The demo shows how a lightweight Go server can serve an HTML interface that updates instantly as users send messages. It targets developers who want a minimal example of building a live chat with modern web technologies without a heavy JavaScript framework.\n\n# Key Features\n- **WebSocket communication** – Messages are transmitted over websockets, giving instant delivery and low latency.\n- **JWT authentication** – Users authenticate with JSON Web Tokens; the server validates tokens before allowing message exchange.\n- **Rate limiting** – The application limits message frequency to prevent abuse of the chat channel.\n- **Profanity filtering** – A simple filter removes offensive words from messages before broadcasting them to other clients.\n- **Responsive design** – The UI adapts to mobile and desktop browsers, ensuring a consistent experience across devices.\n- **HTMX integration** – HTMX is used for dynamic content updates without full page reloads, keeping the interface fast and lightweight.\n- **Templ templating** – Go’s Templ library generates secure HTML templates at compile time, reducing runtime overhead and guarding against injection attacks.\n- **AlpineJS usage** – AlpineJS handles small reactive components on the client side, such as toggling UI elements or managing local state during a chat session.\n- **Docker support** – A Dockerfile is provided; building and running the container exposes port 8080 and requires only an environment variable for `JWT_SECRET`.\n- **Apache License 2.0** – The project is released under a permissive open-source license, allowing modification and redistribution with minimal restrictions.\n\nThe README supplies detailed installation steps for both local development (using Go 1.23+) and Docker deployment, including how to set the required environment variables. The source code includes a `preview.png` illustrating the chat interface, and the repository contains a LICENSE file that documents the Apache License 2.0 terms.",
+      "author": "evex-dev",
+      "avatar": "https://avatars.githubusercontent.com/u/172874894?v=4",
+      "desc": "hono.go is a Go web framework inspired by Honojs that offers routing, middleware, and server support for local and Vercel deployments, delivering roughly 1.5× the speed of gin.",
+      "demo": "https://hono.go.evex.land",
+      "repoUrl": "https://github.com/evex-dev/hono.go",
+      "long1": "Web framework based on Honojs in Golang. Maintained by evex-dev on GitHub, where it has earned 25 stars from the community.",
+      "long2": "It's actively developed around golang, hono, honojs, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nhono.go is a lightweight web framework written in Go that follows the routing style of Honojs. It provides a simple API for defining routes, applying middleware, and serving HTTP responses. The framework targets developers who need fast request handling with minimal boilerplate while staying within the Go ecosystem.\n\n# Key Features\n- **Fast routing**: Handles requests 1.5× faster than gin in benchmark tests reported by the author.  \n- **Middleware support**: Register functions that run before or after route handlers using `Use`.  \n- **Fluent API**: Chain route definitions (`Get`, `Post`) and response helpers (`Text`, `Html`, `Body`).  \n- **Built-in server**: Create an instance with `server.Create()`, configure host/port, and start with `Init().Fire()`.  \n- **Vercel compatibility**: Export a handler that can be deployed to Vercel or any platform supporting the standard `http.Handler` interface.  \n- **Local development**: Run on localhost with customizable port via `SetHost` and `SetPort`.\n\n# Use Cases\nhono.go is suited for building small to medium-sized HTTP services, API endpoints, or microservices that require quick startup times and straightforward routing logic.\n\n- **Minimal hello world service**\n  ```go\n  app.GET(\"/\", func(c *context.Context) {\n      c.Status(200)\n      c.WriteString(\"Hello World\")\n  })\n  ```\n- **Route chaining with options**\n  ```go\n  app.Get(\"/\").Get(\"/2\").Post(\"/3\")\n  ```\n- **Global middleware for logging or security headers**\n  ```go\n  app.Use(\"/*\", func(c *context.Context) {\n      fmt.Println(\"Request:\", c.URL().Path)\n      c.Next()\n  })\n  ```\n- **Deploying to Vercel**\n  ```go\n  func Handler(w http.ResponseWriter, r *http.Request) {\n      app.ServeHTTP(w, r)\n  }\n  ```\n\nThese patterns demonstrate how hono.go can be used for quick prototyping, API development, and serverless deployment.",
       "stack": [
         "Go",
-        "Htmx",
-        "Websocket Chat",
-        "Templ"
+        "Golang",
+        "Hono",
+        "Honojs",
+        "Honogo"
       ],
       "updated": "2 years ago",
-      "pushedAt": "2025-03-02T10:52:41-06:00",
-      "license": "Apache-2.0",
+      "pushedAt": "2024-08-15T04:32:34-06:00",
+      "license": "MIT",
       "langs": [
         {
           "name": "Go",
-          "pct": 66,
-          "size": 0
-        },
-        {
-          "name": "templ",
-          "pct": 31,
-          "size": 0
-        },
-        {
-          "name": "Dockerfile",
-          "pct": 3,
+          "pct": 100,
           "size": 0
         }
       ],
-      "versions": [
-        {
-          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.2.0",
-          "name": "v0.2.0"
-        },
-        {
-          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.1.0",
-          "name": "v0.1.0"
-        },
-        {
-          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.0.5",
-          "name": "v0.0.5"
-        },
-        {
-          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.0.4",
-          "name": "v0.0.4"
-        },
-        {
-          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.0.3",
-          "name": "v0.0.3"
-        }
-      ],
+      "versions": [],
       "topics": [
-        "go",
-        "htmx",
-        "websocket-chat",
-        "templ",
-        "alpinejs",
-        "demo"
+        "golang",
+        "hono",
+        "honojs",
+        "honogo",
+        "web-framework"
       ],
+      "issues": 2,
+      "watchers": 1,
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -7999,55 +8073,6 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
-      "slug": "wpsecadv",
-      "name": "wpsecadv",
-      "fullName": "typisttech/wpsecadv",
-      "category": "Libraries",
-      "stars": 23,
-      "author": "typisttech",
-      "avatar": "https://avatars.githubusercontent.com/u/25708257?v=4",
-      "desc": "TypistTech/wpsecadv is a Composer repository that publishes WordPress security advisories, enabling developers to audit installed packages for known vulnerabilities via composer audit.",
-      "demo": "https://repo-wpsecadv.typist.tech",
-      "repoUrl": "https://github.com/typisttech/wpsecadv",
-      "long1": "Composer repository for WordPress security advisories. Maintained by typisttech on GitHub, where it has earned 23 stars from the community.",
-      "long2": "It's actively developed around composer, wordpress, vulnerability, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nwpsecadv is a Composer repository that publishes security advisories for WordPress packages. It allows PHP developers to integrate vulnerability data directly into their dependency management workflow. By adding the wpsecadv repository to a Composer configuration, projects can run `composer audit` and receive a detailed report of known CVEs affecting installed packages.\n\n# Key Features\n- **Composer-native advisory feed** – The repository is served as a standard Composer package source, enabling automatic inclusion in any Composer-based project.\n- **Comprehensive vulnerability data** – Each advisory includes severity, Advisory ID, CVE identifier, title, affected versions, and links to the original WordPress security notice. Example entries cover core vulnerabilities such as `CVE-2022-3590` (Blind Server Side Request) and theme issues like `CVE-2015-3429` (Cross-Site Scripting in Twenty Fifteen).\n- **Audit integration** – Running `composer audit` after adding the repository produces a table of all advisories that match the current dependency set, showing package name, severity, and advisory details.\n- **Open source licensing** – The project is distributed under the MIT license, allowing unrestricted use and modification in other projects.\n\n# Ecosystem and Community\nwpsecadv is maintained by Typist Tech and released under the MIT license. Documentation is provided in the repository’s README, which explains how to add the repository via Composer commands or manual `composer.json` edits. The project includes a Dockerfile for containerized builds, a Fly.io configuration (`fly.toml`) for deployment, and CI files such as `.github/workflows`. Community interaction occurs through GitHub issues and pull requests; contributors can submit new advisories or improvements to the audit output format.\n\n# Use Cases\n- **Bedrock projects** – A typical workflow involves creating a fresh Bedrock installation with `composer create-project roots/bedrock bedrock`, adding vulnerable packages (e.g., `wp-theme/twentyfifteen:1.1`), then running `composer audit` to identify security gaps.\n- **Continuous integration pipelines** – By including the wpsecadv repository in CI scripts, teams can automatically fail builds when new advisories are detected for their dependencies.\n- **Security audits for custom WordPress setups** – Developers who manage bespoke WordPress installations can use Composer’s audit feature to keep track of all third-party packages and ensure they remain free from known vulnerabilities.",
-      "stack": [
-        "Go",
-        "Composer",
-        "Wordpress",
-        "Vulnerability"
-      ],
-      "updated": "4 months ago",
-      "pushedAt": "2026-08-11T00:33:32-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 97,
-          "size": 0
-        },
-        {
-          "name": "Go Template",
-          "pct": 2,
-          "size": 0
-        },
-        {
-          "name": "Dockerfile",
-          "pct": 1,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "composer",
-        "wordpress",
-        "vulnerability"
-      ],
-      "forks": 1,
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
       "slug": "wpds",
       "name": "wpds",
       "fullName": "PeterBooker/wpds",
@@ -8106,6 +8131,55 @@
         "plugins",
         "themes"
       ],
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
+      "slug": "wpsecadv",
+      "name": "wpsecadv",
+      "fullName": "typisttech/wpsecadv",
+      "category": "Libraries",
+      "stars": 23,
+      "author": "typisttech",
+      "avatar": "https://avatars.githubusercontent.com/u/25708257?v=4",
+      "desc": "TypistTech/wpsecadv is a Composer repository that publishes WordPress security advisories, enabling developers to audit installed packages for known vulnerabilities via composer audit.",
+      "demo": "https://repo-wpsecadv.typist.tech",
+      "repoUrl": "https://github.com/typisttech/wpsecadv",
+      "long1": "Composer repository for WordPress security advisories. Maintained by typisttech on GitHub, where it has earned 23 stars from the community.",
+      "long2": "It's actively developed around composer, wordpress, vulnerability, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nwpsecadv is a Composer repository that publishes security advisories for WordPress packages. It allows PHP developers to integrate vulnerability data directly into their dependency management workflow. By adding the wpsecadv repository to a Composer configuration, projects can run `composer audit` and receive a detailed report of known CVEs affecting installed packages.\n\n# Key Features\n- **Composer-native advisory feed** – The repository is served as a standard Composer package source, enabling automatic inclusion in any Composer-based project.\n- **Comprehensive vulnerability data** – Each advisory includes severity, Advisory ID, CVE identifier, title, affected versions, and links to the original WordPress security notice. Example entries cover core vulnerabilities such as `CVE-2022-3590` (Blind Server Side Request) and theme issues like `CVE-2015-3429` (Cross-Site Scripting in Twenty Fifteen).\n- **Audit integration** – Running `composer audit` after adding the repository produces a table of all advisories that match the current dependency set, showing package name, severity, and advisory details.\n- **Open source licensing** – The project is distributed under the MIT license, allowing unrestricted use and modification in other projects.\n\n# Ecosystem and Community\nwpsecadv is maintained by Typist Tech and released under the MIT license. Documentation is provided in the repository’s README, which explains how to add the repository via Composer commands or manual `composer.json` edits. The project includes a Dockerfile for containerized builds, a Fly.io configuration (`fly.toml`) for deployment, and CI files such as `.github/workflows`. Community interaction occurs through GitHub issues and pull requests; contributors can submit new advisories or improvements to the audit output format.\n\n# Use Cases\n- **Bedrock projects** – A typical workflow involves creating a fresh Bedrock installation with `composer create-project roots/bedrock bedrock`, adding vulnerable packages (e.g., `wp-theme/twentyfifteen:1.1`), then running `composer audit` to identify security gaps.\n- **Continuous integration pipelines** – By including the wpsecadv repository in CI scripts, teams can automatically fail builds when new advisories are detected for their dependencies.\n- **Security audits for custom WordPress setups** – Developers who manage bespoke WordPress installations can use Composer’s audit feature to keep track of all third-party packages and ensure they remain free from known vulnerabilities.",
+      "stack": [
+        "Go",
+        "Composer",
+        "Wordpress",
+        "Vulnerability"
+      ],
+      "updated": "4 months ago",
+      "pushedAt": "2026-08-11T00:33:32-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 97,
+          "size": 0
+        },
+        {
+          "name": "Go Template",
+          "pct": 2,
+          "size": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 1,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "composer",
+        "wordpress",
+        "vulnerability"
+      ],
+      "forks": 1,
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -8190,6 +8264,48 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
+      "slug": "nostarch-evasion-engineering",
+      "name": "nostarch-evasion-engineering",
+      "fullName": "dc401/nostarch-evasion-engineering",
+      "category": "Blogs",
+      "stars": 16,
+      "author": "dc401",
+      "avatar": "https://avatars.githubusercontent.com/u/4706268?v=4",
+      "desc": "This repository hosts all code, references, and extras from the book *Evasion Engineering* by Dennis Chow and Michael LaSalvia, providing Go implementations for custom red-team tools that bypass modern detection.",
+      "demo": null,
+      "repoUrl": "https://github.com/dc401/nostarch-evasion-engineering",
+      "long1": "This is the companion repo for a copy of all code, references, and extras noted by the Evasion Engineering book from NoStarch Publishing by Dennis Chow and Michael LaSalvia. Maintained by dc401 on GitHub, where it has earned 16 stars from the community.",
+      "long2": "It's actively developed around evasion, go, nostarchpress, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nnostarch-evasion-engineering is a companion repository for the book *Evasion Engineering* by Dennis Chow and Michael LaSalvia, offering a curated collection of Go-based tools, code samples, and reference material that illustrate advanced evasion techniques for red team operations. The project supplies ready-to-run binaries and source files that demonstrate how to build custom payloads, command-and-control implants, lateral movement worms, and covert exfiltration pipelines without relying on common living-off-the-land binaries. It is aimed at penetration testers who want to transition into full-scale red team engagements and need practical guidance on creating resilient, low-detection tools in Go.\n\nThe repository contains a structured chapter outline that mirrors the book’s ten recipes of evasion engineering. Each chapter provides code snippets, configuration files, and deployment scripts for cloud services such as AWS CloudFormation, Lambda, Tailscale, and Google Cloud Firestore. The goal is to give readers hands-on experience with real-world scenarios—traffic redirection, custom C2 implants, SSH worms, local enumeration without LOLBins, hybrid packing, covert staging, and detection validation—all implemented in a single language that compiles to native binaries.\n\n# Key Features\n\n- **Go-centric toolset** – All examples are written in Go, enabling cross-platform compilation and minimal runtime dependencies.  \n- **Cloud-native deployment scripts** – Includes AWS CloudFormation templates for automated scanner provisioning, Lambda functions for traffic redirection, and GCP Firestore integration for command queuing.  \n- **Custom C2 implant** – A lightweight Go binary that communicates with a Firestore backend using decimal encoding to protect credentials and avoid obvious network patterns.  \n- **SSH worm with anti-reinfection logic** – Implements mutex files, honeypot detection, and exponential backoff for credential spraying, demonstrating lateral movement without standard exploits.  \n- **Local enumeration tools** – Five Go programs replace common utilities like `whoami` and `hostname`, avoiding shell execution by using runtime libraries and LDAP queries.  \n- **Hybrid packing workflow** – Converts executables to shellcode, compresses them, and disguises the payload as a list of benign IPv4 addresses for in-memory execution, illustrating multi-stage evasion.  \n- **Covert exfiltration pipeline** – Stages data into CAB files and exfiltrates it as hex-encoded entries in GCP Cloud Logging, bypassing typical DLP mechanisms.  \n- **Detection validation utilities** – A Go binary analyzer identifies suspicious packages, while a Python network detector applies statistical analysis to detect beaconing and scanning patterns.  \n- **Ransomware TTP simulation** – CloudFormation templates emulate ransomware behaviors and suspicious IAM operations, allowing users to test detection pipelines via CloudTrail and CloudWatch.  \n- **Structured learning path** – The repository’s chapter layout follows the book’s progression from design principles to hands-on tool development and finally testing and validation, making it a practical study guide for advanced red teamers.\n\nThese features provide a comprehensive toolkit for building, deploying, and validating sophisticated evasion techniques in a consistent Go environment.",
+      "stack": [
+        "Evasion",
+        "Go",
+        "Nostarchpress",
+        "Payload"
+      ],
+      "updated": "8 months ago",
+      "pushedAt": "2026-04-20T09:26:28-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "evasion",
+        "go",
+        "nostarchpress",
+        "payload",
+        "redteam-tools"
+      ],
+      "forks": 6,
+      "watchers": 1,
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
       "slug": "docker-hello-world",
       "name": "docker-hello-world",
       "fullName": "jonashackt/docker-hello-world",
@@ -8236,48 +8352,6 @@
       ],
       "forks": 26,
       "issues": 7,
-      "watchers": 1,
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
-      "slug": "nostarch-evasion-engineering",
-      "name": "nostarch-evasion-engineering",
-      "fullName": "dc401/nostarch-evasion-engineering",
-      "category": "Blogs",
-      "stars": 16,
-      "author": "dc401",
-      "avatar": "https://avatars.githubusercontent.com/u/4706268?v=4",
-      "desc": "This repository hosts all code, references, and extras from the book *Evasion Engineering* by Dennis Chow and Michael LaSalvia, providing Go implementations for custom red-team tools that bypass modern detection.",
-      "demo": null,
-      "repoUrl": "https://github.com/dc401/nostarch-evasion-engineering",
-      "long1": "This is the companion repo for a copy of all code, references, and extras noted by the Evasion Engineering book from NoStarch Publishing by Dennis Chow and Michael LaSalvia. Maintained by dc401 on GitHub, where it has earned 16 stars from the community.",
-      "long2": "It's actively developed around evasion, go, nostarchpress, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\n\nnostarch-evasion-engineering is a companion repository for the book *Evasion Engineering* by Dennis Chow and Michael LaSalvia, offering a curated collection of Go-based tools, code samples, and reference material that illustrate advanced evasion techniques for red team operations. The project supplies ready-to-run binaries and source files that demonstrate how to build custom payloads, command-and-control implants, lateral movement worms, and covert exfiltration pipelines without relying on common living-off-the-land binaries. It is aimed at penetration testers who want to transition into full-scale red team engagements and need practical guidance on creating resilient, low-detection tools in Go.\n\nThe repository contains a structured chapter outline that mirrors the book’s ten recipes of evasion engineering. Each chapter provides code snippets, configuration files, and deployment scripts for cloud services such as AWS CloudFormation, Lambda, Tailscale, and Google Cloud Firestore. The goal is to give readers hands-on experience with real-world scenarios—traffic redirection, custom C2 implants, SSH worms, local enumeration without LOLBins, hybrid packing, covert staging, and detection validation—all implemented in a single language that compiles to native binaries.\n\n# Key Features\n\n- **Go-centric toolset** – All examples are written in Go, enabling cross-platform compilation and minimal runtime dependencies.  \n- **Cloud-native deployment scripts** – Includes AWS CloudFormation templates for automated scanner provisioning, Lambda functions for traffic redirection, and GCP Firestore integration for command queuing.  \n- **Custom C2 implant** – A lightweight Go binary that communicates with a Firestore backend using decimal encoding to protect credentials and avoid obvious network patterns.  \n- **SSH worm with anti-reinfection logic** – Implements mutex files, honeypot detection, and exponential backoff for credential spraying, demonstrating lateral movement without standard exploits.  \n- **Local enumeration tools** – Five Go programs replace common utilities like `whoami` and `hostname`, avoiding shell execution by using runtime libraries and LDAP queries.  \n- **Hybrid packing workflow** – Converts executables to shellcode, compresses them, and disguises the payload as a list of benign IPv4 addresses for in-memory execution, illustrating multi-stage evasion.  \n- **Covert exfiltration pipeline** – Stages data into CAB files and exfiltrates it as hex-encoded entries in GCP Cloud Logging, bypassing typical DLP mechanisms.  \n- **Detection validation utilities** – A Go binary analyzer identifies suspicious packages, while a Python network detector applies statistical analysis to detect beaconing and scanning patterns.  \n- **Ransomware TTP simulation** – CloudFormation templates emulate ransomware behaviors and suspicious IAM operations, allowing users to test detection pipelines via CloudTrail and CloudWatch.  \n- **Structured learning path** – The repository’s chapter layout follows the book’s progression from design principles to hands-on tool development and finally testing and validation, making it a practical study guide for advanced red teamers.\n\nThese features provide a comprehensive toolkit for building, deploying, and validating sophisticated evasion techniques in a consistent Go environment.",
-      "stack": [
-        "Evasion",
-        "Go",
-        "Nostarchpress",
-        "Payload"
-      ],
-      "updated": "8 months ago",
-      "pushedAt": "2026-04-20T09:26:28-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "evasion",
-        "go",
-        "nostarchpress",
-        "payload",
-        "redteam-tools"
-      ],
-      "forks": 6,
       "watchers": 1,
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
@@ -8551,6 +8625,81 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
+      "slug": "agents",
+      "name": "agents",
+      "fullName": "eloylp/agents",
+      "category": "AI & ML",
+      "stars": 10,
+      "author": "eloylp",
+      "avatar": "https://avatars.githubusercontent.com/u/5852187?u=bc234300c949cbeac160ae82d8f0398d846a5f6a&v=4",
+      "desc": "Agents is a self-hosted orchestrator that runs multi-agent workflows on repositories. It composes agents from skills and memory, triggers them via events, cron, or inter-agent calls, and executes each in an isolated container while exposing dashboards, APIs, and MCP control.",
+      "demo": null,
+      "repoUrl": "https://github.com/eloylp/agents",
+      "long1": "A self-hosted, observable orchestrator for multi-agent workflows on your repos. Compose from skills and memory, run on events or cron, dispatch between agents. Maintained by eloylp on GitHub, where it has earned 10 stars from the community.",
+      "long2": "It's actively developed around agent-orchestration, agentic-ai, ai-agents, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nAgents is a self-hosted orchestrator written in Go that runs multi-agent workflows directly inside your code repositories. It composes prompts from skills, memory, and guardrails, then dispatches agents to GitHub issues, pull requests, or cron events using the native repository primitives. The daemon launches an isolated runner container for each run, invoking Claude Code, Codex, or a local LLM through a JSON-schema-enforced API. Agents is designed for developers who want full ownership of their agentic pipelines without relying on external cloud services.\n\n# Key Features\n- **Three interfaces** – a web dashboard for visual workflow design and trace inspection, an MCP server that lets Claude Code, Cursor, or any MCP client control the fleet, and a REST API for scripting.  \n- **Self-improving catalog** – mark review feedback with `/agents improve`; the daemon links it to signed run attribution, runs an analyst, and proposes editable prompt bundles for human approval.  \n- **Reactive inter-agent dispatch** – agents can invoke each other at runtime with depth, fanout, and dedup safety limits.  \n- **Observable pipeline** – every event from webhook receipt to runner execution to trace storage is visible in real time, enabling prompt tuning and debugging.  \n- **Self-hosted security** – built-in guardrails for injection resistance, public-action discretion, daemon-only memory scope, and GitHub tool usage (MCP first, `gh` fallback).  \n- **Multi-backend support** – choose Claude, Codex, or a local model per agent; different agents in the same fleet can use different providers.  \n- **Single-file SQLite state** – no external dependencies; YAML export/import is optional.  \n- **Scoped, versioned catalogs** – prompts, skills, and guardrails are global, workspace-scoped, or repo-scoped; edits publish immutable versions so traces record the exact text used per run.  \n- **Token budgets and leaderboard** – enforce daily/weekly/monthly caps before each run, with alerts and per-agent usage statistics.\n\n# Ecosystem and Community\nAgents integrates natively with GitHub through MCP tools and falls back to the `gh` CLI for complex local checkout or test loops. The daemon image is published on ghcr.io, and a prebuilt container named `agents-runner` provides the runtime environment. Documentation covers web UI design, MCP server usage, REST API endpoints, security guardrails, local model configuration, catalog versioning, and event triggers. The project is licensed under an open-source license (see LICENSE) and includes a comprehensive CONTRIBUTING guide for issue labeling, pull requests, and prompt contributions.\n\n# Use Cases\n- **Solo coder** – automate code reviews, linting, or documentation generation triggered by commits or labels.  \n- **Coder + reviewer** – split responsibilities between agents that write code and agents that review PRs, coordinated through inter-agent dispatch.  \n- **Autonomous fleet** – run a collection of agents that monitor repositories, triage issues, and generate fixes without human intervention.  \n- **Local LLM** – deploy a private model for sensitive projects while still using the same orchestration framework.  \n- **Multi-repo management** – orchestrate workflows across several repositories with shared skills and guardrails.",
+      "stack": [
+        "Go",
+        "Agent Orchestration",
+        "Agentic Ai",
+        "Ai Agents",
+        "Claude"
+      ],
+      "updated": "4 months ago",
+      "pushedAt": "2026-08-10T06:56:55-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 77,
+          "size": 0
+        },
+        {
+          "name": "TypeScript",
+          "pct": 22,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 1,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/eloylp/agents/releases/tag/v0.4.0",
+          "name": "v0.4.0"
+        },
+        {
+          "url": "https://github.com/eloylp/agents/releases/tag/v0.3.0",
+          "name": "v0.3.0"
+        },
+        {
+          "url": "https://github.com/eloylp/agents/releases/tag/v0.2.0",
+          "name": "v0.2.0"
+        },
+        {
+          "url": "https://github.com/eloylp/agents/releases/tag/v0.1.0",
+          "name": "v0.1.0"
+        }
+      ],
+      "topics": [
+        "agent-orchestration",
+        "agentic-ai",
+        "ai-agents",
+        "claude",
+        "claude-code",
+        "codex",
+        "github-automation",
+        "golang",
+        "llama-cpp",
+        "llm-tools",
+        "mcp",
+        "model-context-protocol"
+      ],
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
       "slug": "drcts",
       "name": "drcts",
       "fullName": "Piitschy/drcts",
@@ -8668,81 +8817,6 @@
       ],
       "issues": 1,
       "watchers": 1,
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
-      "slug": "agents",
-      "name": "agents",
-      "fullName": "eloylp/agents",
-      "category": "AI & ML",
-      "stars": 10,
-      "author": "eloylp",
-      "avatar": "https://avatars.githubusercontent.com/u/5852187?u=bc234300c949cbeac160ae82d8f0398d846a5f6a&v=4",
-      "desc": "Agents is a self-hosted orchestrator that runs multi-agent workflows on repositories. It composes agents from skills and memory, triggers them via events, cron, or inter-agent calls, and executes each in an isolated container while exposing dashboards, APIs, and MCP control.",
-      "demo": null,
-      "repoUrl": "https://github.com/eloylp/agents",
-      "long1": "A self-hosted, observable orchestrator for multi-agent workflows on your repos. Compose from skills and memory, run on events or cron, dispatch between agents. Maintained by eloylp on GitHub, where it has earned 10 stars from the community.",
-      "long2": "It's actively developed around agent-orchestration, agentic-ai, ai-agents, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nAgents is a self-hosted orchestrator written in Go that runs multi-agent workflows directly inside your code repositories. It composes prompts from skills, memory, and guardrails, then dispatches agents to GitHub issues, pull requests, or cron events using the native repository primitives. The daemon launches an isolated runner container for each run, invoking Claude Code, Codex, or a local LLM through a JSON-schema-enforced API. Agents is designed for developers who want full ownership of their agentic pipelines without relying on external cloud services.\n\n# Key Features\n- **Three interfaces** – a web dashboard for visual workflow design and trace inspection, an MCP server that lets Claude Code, Cursor, or any MCP client control the fleet, and a REST API for scripting.  \n- **Self-improving catalog** – mark review feedback with `/agents improve`; the daemon links it to signed run attribution, runs an analyst, and proposes editable prompt bundles for human approval.  \n- **Reactive inter-agent dispatch** – agents can invoke each other at runtime with depth, fanout, and dedup safety limits.  \n- **Observable pipeline** – every event from webhook receipt to runner execution to trace storage is visible in real time, enabling prompt tuning and debugging.  \n- **Self-hosted security** – built-in guardrails for injection resistance, public-action discretion, daemon-only memory scope, and GitHub tool usage (MCP first, `gh` fallback).  \n- **Multi-backend support** – choose Claude, Codex, or a local model per agent; different agents in the same fleet can use different providers.  \n- **Single-file SQLite state** – no external dependencies; YAML export/import is optional.  \n- **Scoped, versioned catalogs** – prompts, skills, and guardrails are global, workspace-scoped, or repo-scoped; edits publish immutable versions so traces record the exact text used per run.  \n- **Token budgets and leaderboard** – enforce daily/weekly/monthly caps before each run, with alerts and per-agent usage statistics.\n\n# Ecosystem and Community\nAgents integrates natively with GitHub through MCP tools and falls back to the `gh` CLI for complex local checkout or test loops. The daemon image is published on ghcr.io, and a prebuilt container named `agents-runner` provides the runtime environment. Documentation covers web UI design, MCP server usage, REST API endpoints, security guardrails, local model configuration, catalog versioning, and event triggers. The project is licensed under an open-source license (see LICENSE) and includes a comprehensive CONTRIBUTING guide for issue labeling, pull requests, and prompt contributions.\n\n# Use Cases\n- **Solo coder** – automate code reviews, linting, or documentation generation triggered by commits or labels.  \n- **Coder + reviewer** – split responsibilities between agents that write code and agents that review PRs, coordinated through inter-agent dispatch.  \n- **Autonomous fleet** – run a collection of agents that monitor repositories, triage issues, and generate fixes without human intervention.  \n- **Local LLM** – deploy a private model for sensitive projects while still using the same orchestration framework.  \n- **Multi-repo management** – orchestrate workflows across several repositories with shared skills and guardrails.",
-      "stack": [
-        "Go",
-        "Agent Orchestration",
-        "Agentic Ai",
-        "Ai Agents",
-        "Claude"
-      ],
-      "updated": "4 months ago",
-      "pushedAt": "2026-08-10T06:56:55-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 77,
-          "size": 0
-        },
-        {
-          "name": "TypeScript",
-          "pct": 22,
-          "size": 0
-        },
-        {
-          "name": "JavaScript",
-          "pct": 1,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/eloylp/agents/releases/tag/v0.4.0",
-          "name": "v0.4.0"
-        },
-        {
-          "url": "https://github.com/eloylp/agents/releases/tag/v0.3.0",
-          "name": "v0.3.0"
-        },
-        {
-          "url": "https://github.com/eloylp/agents/releases/tag/v0.2.0",
-          "name": "v0.2.0"
-        },
-        {
-          "url": "https://github.com/eloylp/agents/releases/tag/v0.1.0",
-          "name": "v0.1.0"
-        }
-      ],
-      "topics": [
-        "agent-orchestration",
-        "agentic-ai",
-        "ai-agents",
-        "claude",
-        "claude-code",
-        "codex",
-        "github-automation",
-        "golang",
-        "llama-cpp",
-        "llm-tools",
-        "mcp",
-        "model-context-protocol"
-      ],
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     }
   ]

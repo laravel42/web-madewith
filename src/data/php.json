@@ -1,8 +1,8 @@
 {
   "slug": "php",
-  "scrapedAt": "2026-12-07T18:22:24.140015+00:00",
+  "scrapedAt": "2026-12-07T19:16:59.220639+00:00",
   "source": "scrapy-github",
-  "totalRepos": 32,
+  "totalRepos": 47,
   "projects": [
     {
       "slug": "opencart",
@@ -917,6 +917,232 @@
       "addedAt": "2026-12-07T18:22:24.140015+00:00"
     },
     {
+      "slug": "core",
+      "name": "core",
+      "fullName": "berlindb/core",
+      "category": "DevTools",
+      "stars": 271,
+      "author": "berlindb",
+      "avatar": "https://avatars.githubusercontent.com/u/52792732?v=4",
+      "desc": "BerlinDB is a PHP library that supplies an ORM-like interface for custom database tables within WordPress, offering schema definitions, query builders, row objects, caching hooks and upgrade routines compatible with MySQL 5.7+ or MariaDB 10.2+.",
+      "demo": null,
+      "repoUrl": "https://github.com/berlindb/core",
+      "long1": "All of the required core code. Maintained by berlindb on GitHub, where it has earned 271 stars from the community.",
+      "long2": "It's actively developed around database, orm, wordpress, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nBerlinDB is an ORM-like library for PHP that provides a WordPress-native developer experience when working with custom database tables. It supplies `wpdb` compatibility, schema objects, query builders, row objects, caching hooks, and table upgrade routines so developers can store data outside of posts, taxonomies, or post meta while still using familiar WordPress patterns.\n\nThe library is designed for PHP 8.1+ projects that run on WordPress and use MySQL 5.7 or MariaDB 10.2 as the database engine. It ships via Composer and follows a clear installation workflow: `composer require berlindb/core`. Once installed, developers can define schemas, tables, rows, and queries in their own namespaces to create fully typed data models.\n\n# Key Features\n\n- **Schema definition** – Declare columns, types, defaults, indexes, and constraints in a PHP class that extends `BerlinDB\\Database\\Kern\\Schema`.\n- **Table management** – Create or upgrade tables with `install()` on classes extending `BerlinDB\\Database\\Kern\\Table`. The table version is tracked for smooth migrations.\n- **Row objects** – Shape query results into plain PHP objects by extending `BerlinDB\\Database\\Kern\\Row`, giving typed properties and easy access to data.\n- **Query builder** – Build complex SELECT, INSERT, UPDATE, DELETE statements through classes that extend `BerlinDB\\Database\\Kern\\Query`. The API supports filtering, ordering, pagination, and bulk operations.\n- **Caching hooks** – Integrate with WordPress transients or object cache via the `$cache_group` property to reduce database load.\n- **MySQL/MariaDB SQL generation** – Generates engine-specific SQL that works on MySQL 5.7+ and MariaDB 10.2+, with CI tests covering both engines.\n- **Composer-friendly** – Packagist package, semantic versioning, and autoload support make it easy to add to existing projects.\n\n# Ecosystem and Community\n\nBerlinDB is part of a set of core table libraries that target specific WordPress extensions:\n\n- **EDD Core Tables** – Provides database tables for Easy Digital Downloads.\n- **Sugar Calendar Core Tables** – Supplies tables for the Sugar Calendar plugin.\n- **WordPress Core Tables** – Implements tables used by WordPress itself.\n- **WooCommerce Core Tables** – Adds tables required by WooCommerce.\n\nEach of these integrations is available as a separate repository and shares the same naming convention, making it straightforward to discover related projects. Documentation is hosted on GitHub Wiki pages and includes detailed guides for adapters, interfaces, traits, parsers, operators, schemas, tables, and queries. The project follows an MIT license, allowing unrestricted use in commercial or open-source applications.\n\n# Use Cases\n\n- **Custom data storage** – Store structured data that does not fit into posts or meta, such as inventory records, event schedules, or user preferences.\n- **Performance tuning** – Replace WordPress post tables for high-volume datasets where custom indexing and query optimization are required.\n- **Plugin development** – Build plugins that need their own tables while maintaining a consistent API with the rest of the WordPress ecosystem.\n- **Data migration** – Upgrade legacy tables to new schemas using BerlinDB’s upgrade routines, ensuring data integrity during version bumps.\n\nThese scenarios illustrate how BerlinDB enables developers to manage custom database structures without abandoning familiar WordPress patterns.",
+      "stack": [
+        "PHP",
+        "Database",
+        "Orm",
+        "Wordpress"
+      ],
+      "updated": "4 months ago",
+      "pushedAt": "2026-08-08T08:07:28-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 100,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 0,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/berlindb/core/releases/tag/3.0.0",
+          "name": "3.0.0"
+        },
+        {
+          "url": "https://github.com/berlindb/core/releases/tag/2.0.2",
+          "name": "2.0.2"
+        },
+        {
+          "url": "https://github.com/berlindb/core/releases/tag/2.0.1",
+          "name": "2.0.1"
+        },
+        {
+          "url": "https://github.com/berlindb/core/releases/tag/2.0.0",
+          "name": "2.0.0"
+        },
+        {
+          "url": "https://github.com/berlindb/core/releases/tag/1.1.0",
+          "name": "1.1.0"
+        }
+      ],
+      "topics": [
+        "database",
+        "orm",
+        "wordpress"
+      ],
+      "forks": 27,
+      "issues": 32,
+      "watchers": 17,
+      "addedAt": "2026-12-07T19:16:59.220639+00:00"
+    },
+    {
+      "slug": "private-composer-installer",
+      "name": "private-composer-installer",
+      "fullName": "ffraenz/private-composer-installer",
+      "category": "Libraries",
+      "stars": 232,
+      "author": "ffraenz",
+      "avatar": "https://avatars.githubusercontent.com/u/1041468?u=4b866a48e3ab7d8b7331e1a963f1703b03daa889&v=4",
+      "desc": "ffraenz/private-composer-installer is a Composer plugin that allows private package URLs to contain placeholders for sensitive keys; during install it substitutes these placeholders with values from environment variables or a .env file, keeping credentials out of composer.json and composer.lock",
+      "demo": null,
+      "repoUrl": "https://github.com/ffraenz/private-composer-installer",
+      "long1": "Composer install helper outsourcing sensitive keys from the package URL into environment variables. Maintained by ffraenz on GitHub, where it has earned 232 stars from the community.",
+      "long2": "It's actively developed around composer, packagist, composer-plugin, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nprivate-composer-installer is a Composer plugin that lets you reference private package URLs in `composer.json` and `composer.lock` while keeping sensitive parts of the URL—such as license keys or tokens—out of version control. It works with both Composer 1.x and 2.x, replacing `{%VARIABLE}` placeholders in dist URLs with environment variables or values from a `.env` file that is normally ignored by Git. This approach is useful when you cannot use Private Packagist or HTTP Basic Auth because the package source is not under your control.\n\n# Key Features\n- **Environment-aware URL substitution** – `{%VARIABLE}` placeholders in dist URLs are replaced with environment variables before a package is downloaded, ensuring that keys never appear in `composer.lock`.  \n- **Automatic `.env` loading** – If an environment variable is missing, the plugin searches for a `.env` file in the current or parent directories and loads it via vlucas/phpdotenv.  \n- **Version placeholder support** – `{%VERSION}` placeholders are replaced with the package version during install or update, allowing dynamic URLs that include the requested release.  \n- **Composer-plugin compatibility** – The plugin registers itself as a Composer plugin, so no additional configuration is required beyond adding it to `require`.  \n- **WordPress plugin support** – When used with `composer/installers`, private WordPress plugins (e.g., ACF Pro) can be installed by specifying the package type `wordpress-plugin` and providing keys in `.env`.  \n\n# Ecosystem and Community\nprivate-composer-installer integrates closely with Composer, the PHP dependency manager. It relies on vlucas/phpdotenv for environment variable handling, and its compatibility table guides users on which phpdotenv version to use. The plugin is licensed under MIT, allowing unrestricted use in both open-source and commercial projects. Documentation is provided through the README, and the project’s GitHub repository hosts issue tracking and pull requests for community contributions.\n\n# Use Cases\n- **Private PHP libraries** – Add a private package as a `type: package` entry in `composer.json`, include `{%VARIABLE}` placeholders for tokens, and store the actual key in `.env`.  \n- **WordPress plugin deployment** – Install premium WordPress plugins like ACF Pro by defining them as `wordpress-plugin` packages, using `{%PLUGIN_ACF_KEY}` in the download URL, and keeping the license key in a protected `.env` file.  \n- **CI/CD pipelines** – In continuous integration environments, set environment variables for package URLs so that builds can fetch private dependencies without exposing secrets in repository history.",
+      "stack": [
+        "PHP",
+        "Composer",
+        "Packagist",
+        "Composer Plugin",
+        "Wordpress"
+      ],
+      "updated": "5 years ago",
+      "pushedAt": "2021-10-20T08:58:09-05:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 99,
+          "size": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 1,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 0,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/ffraenz/private-composer-installer/releases/tag/v5.0.1",
+          "name": "v5.0.1"
+        },
+        {
+          "url": "https://github.com/ffraenz/private-composer-installer/releases/tag/v5.0.0",
+          "name": "v5.0.0"
+        },
+        {
+          "url": "https://github.com/ffraenz/private-composer-installer/releases/tag/v4.0.0",
+          "name": "v4.0.0"
+        },
+        {
+          "url": "https://github.com/ffraenz/private-composer-installer/releases/tag/v3.0.1",
+          "name": "v3.0.1"
+        },
+        {
+          "url": "https://github.com/ffraenz/private-composer-installer/releases/tag/v3.0.0",
+          "name": "v3.0.0"
+        }
+      ],
+      "topics": [
+        "composer",
+        "packagist",
+        "composer-plugin",
+        "wordpress",
+        "acf",
+        "dotenv",
+        "hacktoberfest"
+      ],
+      "forks": 17,
+      "issues": 4,
+      "watchers": 5,
+      "addedAt": "2026-12-07T19:16:59.220639+00:00"
+    },
+    {
+      "slug": "hrcloud2",
+      "name": "HRCloud2",
+      "fullName": "zelon88/HRCloud2",
+      "category": "Apps",
+      "stars": 218,
+      "author": "zelon88",
+      "avatar": "https://avatars.githubusercontent.com/u/20216035?u=ded47539b06cef63d6dcc6ccef233a45f6b79024&v=4",
+      "desc": "HRCloud2 is a self-hosted PHP cloud platform that stores user files, offers file conversion, OCR, archiving, virus scanning, and an integrated app launcher, all managed via WordPress accounts.",
+      "demo": "https://www.HonestRepair.net",
+      "repoUrl": "https://github.com/zelon88/HRCloud2",
+      "long1": "A full-featured home hosted Cloud Drive, Personal Assistant, App Launcher, File Converter, Streamer, Share Tool & More!. Maintained by zelon88 on GitHub, where it has earned 218 stars from the community.",
+      "long2": "It's actively developed around self-hosted, cloud-drive, cms, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nHRCloud2 is a self-hosted cloud storage platform that doubles as a personal assistant. It lets users upload, manage, and share files on a home server while providing built-in tools for file conversion, OCR, archiving, virus scanning, media streaming, and app launching. Designed for developers, sysadmins, and power users who want full control over their data, HRCloud2 runs on PHP and integrates with WordPress for user authentication when available.\n\n# Key Features\n- **File management** – upload multiple files, create archives in chosen formats, copy, rename, or delete batches of files.  \n- **Conversion & OCR** – convert documents, images, audio, video, 3D models, vector drawings, presentations, disk images, and archives to other types; perform OCR on images or PDFs into editable office documents.  \n- **Security** – optional ClamAV virus scanning, server-side anti-virus app (PHP-AV), automatic updates from GitHub, and detailed logging of all actions.  \n- **Personal assistant** – HRAI plugin offers speech commands, text-to-speech output, and a simple command interface for routine tasks.  \n- **App launcher & ecosystem** – launch bundled apps such as Notes, Contacts, Bookmarks, Calculator, Grabber, ServStat, ServMonitor, Executor, Calendar, JSPaint, RSS reader, OpenJSCad, Uber Gallery, and Pell. Admins can install or uninstall additional apps from ZIP files.  \n- **Media streaming** – stream audio/video files and create playlists directly within the interface.  \n- **User experience** – multiple skins and color schemes, clipboard support for file copy/paste across locations, and a user-specific desktop client that compiles installers for Windows, Linux, and macOS on demand.  \n- **Backup & maintenance** – cron-driven auto-backups, manual backup triggers from the admin panel, and cache clearing utilities.  \n\n# Ecosystem and Community\nHRCloud2 is built in PHP and can run on any x86 or x64 machine that meets its dependency requirements. It supports Raspberry Pi and other Linux-capable maker boards, works behind CDNs, reverse proxies, multi-domain setups, WordPress multisite, and any combination of storage media—including removable devices, virtual machines, NAS, RAID arrays, or conventional drives. The project is licensed under an open-source license (details in the repository) and has comprehensive documentation available on its GitHub Wiki. Community interaction occurs through the GitHub issue tracker and pull requests.\n\n# Use Cases\n- **Home server storage** – host a private cloud for family or small teams with full control over data privacy.  \n- **Development environment** – run bash and command-line tools via the web interface, test file conversions, and perform OCR without leaving the browser.  \n- **Media hub** – stream music or video collections and organize playlists on a personal server.  \n- **Server monitoring** – use ServStat and ServMonitor apps to keep track of CPU, RAM, temperature, battery status, and other metrics in real time.  \n- **Remote administration** – execute Bash commands on the host machine through the Executor app for quick maintenance tasks.",
+      "stack": [
+        "PHP",
+        "Self Hosted",
+        "Cloud Drive",
+        "Cms",
+        "Paas"
+      ],
+      "updated": "5 years ago",
+      "pushedAt": "2022-04-21T21:12:07-05:00",
+      "license": "GPL-3.0",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 67,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 26,
+          "size": 0
+        },
+        {
+          "name": "CSS",
+          "pct": 7,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/zelon88/HRCloud2/releases/tag/v3.0",
+          "name": "v3.0"
+        },
+        {
+          "url": "https://github.com/zelon88/HRCloud2/releases/tag/v2.8",
+          "name": "v2.8"
+        },
+        {
+          "url": "https://github.com/zelon88/HRCloud2/releases/tag/v2.4",
+          "name": "v2.4"
+        },
+        {
+          "url": "https://github.com/zelon88/HRCloud2/releases/tag/v2.0",
+          "name": "v2.0"
+        },
+        {
+          "url": "https://github.com/zelon88/HRCloud2/releases/tag/v1.8.2",
+          "name": "v1.8.2"
+        }
+      ],
+      "topics": [
+        "self-hosted",
+        "cloud-drive",
+        "cms",
+        "paas",
+        "applauncher",
+        "personal-assistants",
+        "file-converter",
+        "streamer",
+        "share-tool",
+        "cloud-platform",
+        "cloud-storage",
+        "wordpress"
+      ],
+      "forks": 44,
+      "issues": 3,
+      "watchers": 21,
+      "addedAt": "2026-12-07T19:16:59.220639+00:00"
+    },
+    {
       "slug": "atropim",
       "name": "atropim",
       "fullName": "atrocore/atropim",
@@ -1129,6 +1355,196 @@
       "issues": 10,
       "watchers": 67,
       "addedAt": "2026-12-07T18:22:24.140015+00:00"
+    },
+    {
+      "slug": "uxdm",
+      "name": "uxdm",
+      "fullName": "Jord-JD/uxdm",
+      "category": "DevTools",
+      "stars": 164,
+      "author": "Jord-JD",
+      "avatar": "https://avatars.githubusercontent.com/u/650645?u=3aadc900e66b22d6a29c16577bddecde2c8ab6b3&v=4",
+      "desc": "UXDM is a PHP library that enables developers to migrate data between diverse formats and systems—such as databases, CSV, JSON, XML, WordPress, and Excel—by configuring source and destination objects and mapping fields.",
+      "demo": null,
+      "repoUrl": "https://github.com/Jord-JD/uxdm",
+      "long1": "🔀 UXDM helps developers migrate data from one system or format to another. Maintained by Jord-JD on GitHub, where it has earned 164 stars from the community.",
+      "long2": "It's actively developed around data-migrator, data-migration, pdo, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nUXDM is a PHP library that simplifies data migration between diverse formats and systems. It lets developers move records from one database or file type to another with minimal boilerplate, making it useful for tasks such as database upgrades, data imports, or format conversions.\n\nThe core idea of UXDM is to provide interchangeable source and destination objects. A single migrator instance can read rows from a CSV file, an array, JSON, XML, or a PDO connection, then write those rows into another PDO table, a WordPress post type, or any other supported destination. This flexibility reduces the need for custom scripts when moving data across platforms.\n\n# Key Features\n\n- **Multiple source and destination types** – Built-in support for PDO, CSV, Excel, JSON, XML, associative arrays, and WordPress posts or users.\n- **Field mapping and transformation** – Map field names from source to destination and apply transformer objects to modify data during migration.\n- **Validation integration** – Use the Omega Validator package to validate rows before insertion, with optional pre-validation of all data.\n- **Progress reporting** – `withProgressBar()` displays a CLI progress bar for long migrations.\n- **Extensible architecture** – Add new source or destination adapters as separate packages; UXDM ships with core adapters and can be extended via interfaces.\n\n# Ecosystem and Community\n\nUXDM is distributed through Composer (`jord-jd/uxdm`) and documented in the GitHub repository. The project includes a GitHub Actions workflow for PHPUnit tests and a Packagist download badge. It integrates with other PHP libraries such as:\n\n- **Omega Validator** – Provides validation rules used by UXDM.\n- **Laravel Eloquent** – Supported as a source or destination through an optional package.\n- **Symfony Doctrine** – Available as a destination adapter.\n\nThe repository contains comprehensive documentation, including sections on sources and destinations, examples for database-to-database migrations, CSV imports, and field mapping. Community interaction occurs via GitHub issues and pull requests; the README references the official Composer installation command and links to the Packagist statistics page.\n\n# Use Cases\n\n- **Database migration** – Move data from an old MySQL table to a new one, preserving primary keys and updating column names.\n- **CSV import** – Read user records from a CSV file and insert them into a WordPress database or another relational store.\n- **Data validation before load** – Validate email formats and numeric IDs in a source dataset, halting migration if any row fails.\n- **Field name transformation** – Map a `name` column to `full_name` in the destination while keeping other columns unchanged.\n- **Custom transformers** – Implement a transformer that changes case or adds computed fields during the migration process.",
+      "stack": [
+        "PHP",
+        "Data Migrator",
+        "Data Migration",
+        "Pdo",
+        "Csv"
+      ],
+      "updated": "5 months ago",
+      "pushedAt": "2026-07-18T04:19:33-06:00",
+      "license": "LGPL-3.0",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/Jord-JD/uxdm/releases/tag/v6.2.0",
+          "name": "v6.2.0"
+        },
+        {
+          "url": "https://github.com/Jord-JD/uxdm/releases/tag/v6.1.1",
+          "name": "v6.1.1"
+        },
+        {
+          "url": "https://github.com/Jord-JD/uxdm/releases/tag/v6.1.0",
+          "name": "v6.1.0"
+        },
+        {
+          "url": "https://github.com/Jord-JD/uxdm/releases/tag/v6.0.0",
+          "name": "v6.0.0"
+        },
+        {
+          "url": "https://github.com/Jord-JD/uxdm/releases/tag/v5.0.0",
+          "name": "v5.0.0"
+        }
+      ],
+      "topics": [
+        "data-migrator",
+        "data-migration",
+        "pdo",
+        "csv",
+        "array",
+        "json",
+        "xml",
+        "wordpress",
+        "markdown",
+        "data-conversion",
+        "php",
+        "php-library"
+      ],
+      "forks": 8,
+      "watchers": 4,
+      "addedAt": "2026-12-07T19:16:59.220639+00:00"
+    },
+    {
+      "slug": "teepay",
+      "name": "TeePay",
+      "fullName": "mhcyong/TeePay",
+      "category": "Blogs",
+      "stars": 124,
+      "author": "mhcyong",
+      "avatar": "https://avatars.githubusercontent.com/u/3815980?u=6b437a53044ba1a4661096167af87eacece0cf6f&v=4",
+      "desc": "TePay is a Typecho plugin that enables personal Alipay and WeChat payment for paid reading, providing order tracking, asynchronous callbacks, and a user center for membership management.",
+      "demo": "https://pangsuan.com/p/tepass.html",
+      "repoUrl": "https://github.com/mhcyong/TeePay",
+      "long1": "Typecho 个人支付宝、微信收款插件. Maintained by mhcyong on GitHub, where it has earned 124 stars from the community.",
+      "long2": "It's actively developed around typecho, alipay, wxpay, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nTeePay is a Typecho plugin that enables personal Alipay and WeChat payment for paid reading content. It provides an asynchronous callback system, user center, and membership management so authors can monetize articles directly through their own accounts. The plugin supports multiple payment methods—including official Alipay, WeChat Pay, payjs, and Tiger Pepper—while keeping all transactions within the author’s personal wallet. TeePay is designed for bloggers and content creators who run Typecho sites and want a simple, secure way to sell access to posts or pages.\n\n# Key Features\n- **Personal payment integration** – Accept payments via Alipay, WeChat Pay, payjs, and Tiger Pepper without needing merchant accounts.  \n- **Asynchronous callback notifications** – Securely receive transaction updates from payment providers and update order status automatically.  \n- **User center & membership management** – Create personal member areas, set VIP or lifetime memberships, and control content visibility based on subscription level.  \n- **Flexible purchase options** – Offer login-required access, VIP-only sections, or one-time paid articles with separate pricing tiers.  \n- **Social login support** – Users can register or log in through QQ, Weibo, WeChat, or GitHub to simplify account creation.  \n- **Reward and point systems** – Include tipping, point purchase, and conversion features for additional monetization paths.  \n- **Comprehensive documentation** – Installation guides, upgrade procedures, and troubleshooting steps are available on the official site.\n\n# Ecosystem and Community\nTeePay is compatible with Typecho 1.1+ and PHP 7.0-8.2 environments. It requires MySQL 5.5 or higher and the SG14 extension for certain payment integrations. The plugin is distributed under a commercial license that allows activation on one top-level domain, with optional domain change fees. Support channels include an online QQ group and email contact; technical assistance covers installation issues, bug fixes, and usage guidance but excludes server setup or theme conflicts. Documentation and updates are released through the official website, which also hosts tutorials for setting up SG11/SG14 extensions and V免签 payment interfaces.\n\n# Use Cases\n- **Paid article publishing** – Authors lock specific posts behind a paywall and sell access via Alipay or WeChat Pay.  \n- **Membership subscriptions** – Readers can purchase VIP or lifetime memberships to unlock all content, with the plugin handling renewal and status checks.  \n- **Tipping and rewards** – Writers add a reward button on articles; supporters send payments that trigger automatic callbacks and update user balances.  \n- **Point-based downloads** – Users earn points through activities like signing in or sharing, then redeem those points for paid content or services.  \n- **Social login integration** – New visitors register quickly using QQ, Weibo, WeChat, or GitHub accounts, reducing friction before purchasing.",
+      "stack": [
+        "PHP",
+        "Typecho",
+        "Alipay",
+        "Wxpay",
+        "Wechat"
+      ],
+      "updated": "3 years ago",
+      "pushedAt": "2024-01-09T20:37:08-06:00",
+      "license": "GPL-2.0",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 94,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 6,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/mhcyong/TeePay/releases/tag/v1.0.0",
+          "name": "v1.0.0"
+        }
+      ],
+      "topics": [
+        "typecho",
+        "alipay",
+        "wxpay",
+        "wechat",
+        "pay",
+        "plugin",
+        "weixin",
+        "wordpress",
+        "blog"
+      ],
+      "forks": 38,
+      "issues": 1,
+      "watchers": 3,
+      "addedAt": "2026-12-07T19:16:59.220639+00:00"
+    },
+    {
+      "slug": "args",
+      "name": "args",
+      "fullName": "johnbillion/args",
+      "category": "Other",
+      "stars": 118,
+      "author": "johnbillion",
+      "avatar": "https://avatars.githubusercontent.com/u/208434?v=4",
+      "desc": "johnbillion/args supplies typed, autocompletable classes that represent WordPress associative array arguments, enabling IDE support and strict typing for functions like WP_Query and register_post_type.",
+      "demo": "https://packagist.org/packages/johnbillion/args",
+      "repoUrl": "https://github.com/johnbillion/args",
+      "long1": "Array arguments made bearable. Maintained by johnbillion on GitHub, where it has earned 118 stars from the community.",
+      "long2": "It's actively developed around wordpress, phpstan, strict-types, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nArgs is a PHP library that transforms WordPress associative array arguments into typed objects. It provides classes for common WordPress functions such as `WP_Query`, `register_post_type`, and `wp_remote_get`. By using Args, developers can write code with autocompletion, strict typing, and static analysis support from PHPStan. The library targets PHP 8.0+ and is useful for anyone working on WordPress projects who wants to reduce runtime errors caused by incorrect array keys or values.\n\n# Key Features\n\n- **Typed argument objects** – Each WordPress function that accepts an associative array has a corresponding Args class (e.g., `Args\\WP_Query`, `Args\\register_post_type`). Properties are typed, so passing a wrong value triggers a fatal error under strict types.\n- **Autocompletion and intellisense** – IDEs can offer suggestions for all supported keys because they are defined as class properties.\n- **PHPStan integration** – The library ships with PHPStan-specific `@phpstan-var` tags that enforce value constraints, such as allowed string literals or numeric ranges.\n- **Structured query building** – Meta queries, tax queries, and date queries can be constructed with dedicated clause classes (`MetaQuery\\Clause`, `TaxQuery\\Clause`, `DateQuery\\Clause`). Nested queries are supported through `MetaQuery\\Query`.\n- **Array conversion helpers** – Each Args class has a `toArray()` method to produce the array expected by WordPress functions, and a static `fromArray()` method to rebuild an object from such an array.\n- **Comprehensive coverage** – The library includes Args classes for posts, taxonomies, users, comments, HTTP API calls, blocks, abilities, icons, tooltips, customizer components, pagination links, meta registration, REST fields, settings, navigation menus, and more.\n\n# Ecosystem and Community\n\nArgs is distributed under the GPL-2.0-or-later license, allowing free use and modification in both open-source and commercial projects. The project’s documentation resides in its README on GitHub, which details installation via Composer (`composer require johnbillion/args`), usage examples, and guidance for generating custom Args definitions. PHPStan support is documented through the included annotations, and the library depends on `phpstan/phpstan`, `phpstan/phpstan-phpunit`, and `szepeviktor/phpstan-wordpress` to provide strict rules.\n\n# Use Cases\n\n- **Building WP_Query objects** – Create a typed `$args = new Args\\WP_Query(); $args->posts_per_page = 10; $query = new WP_Query($args->toArray());`\n- **Defining custom post types** – `new Args\\register_post_type(); $args->show_in_rest = true; register_post_type('story', $args->toArray());`\n- **Constructing meta queries** – `$clause = new Args\\MetaQuery\\Clause(); $clause->key = 'my_meta_key'; $clause->value = 'value'; $args->meta_query->clauses[] = $clause;`\n- **Creating tax and date queries** – Similar patterns with `TaxQuery\\Clause` and `DateQuery\\Clause`.\n- **Rebuilding from arrays** – `$args = new Args\\WP_Query(); $args->meta_query = $args->meta_query::fromArray([['key'=>'my_meta_key','value'=>'value']]);`\n\nThese examples show how Args replaces raw associative arrays with strongly typed objects, improving code safety and editor support across a wide range of WordPress APIs.",
+      "stack": [
+        "PHP",
+        "Wordpress",
+        "Phpstan",
+        "Strict Types"
+      ],
+      "updated": "7 months ago",
+      "pushedAt": "2026-05-22T08:21:42-06:00",
+      "license": "GPL-2.0",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/johnbillion/args/releases/tag/2.5.0",
+          "name": "2.5.0"
+        },
+        {
+          "url": "https://github.com/johnbillion/args/releases/tag/2.4.0",
+          "name": "2.4.0"
+        },
+        {
+          "url": "https://github.com/johnbillion/args/releases/tag/2.3.1",
+          "name": "2.3.1"
+        },
+        {
+          "url": "https://github.com/johnbillion/args/releases/tag/2.3.0",
+          "name": "2.3.0"
+        },
+        {
+          "url": "https://github.com/johnbillion/args/releases/tag/2.2.3",
+          "name": "2.2.3"
+        }
+      ],
+      "topics": [
+        "wordpress",
+        "phpstan",
+        "strict-types"
+      ],
+      "forks": 6,
+      "watchers": 4,
+      "addedAt": "2026-12-07T19:16:59.220639+00:00"
     },
     {
       "slug": "gpt-api-integration-in-html-css-with-js-php",
@@ -1478,6 +1894,85 @@
       "addedAt": "2026-12-07T18:22:24.140015+00:00"
     },
     {
+      "slug": "generator-kittn",
+      "name": "generator-kittn",
+      "fullName": "kittn/generator-kittn",
+      "category": "DevTools",
+      "stars": 62,
+      "author": "kittn",
+      "avatar": "https://avatars.githubusercontent.com/u/23076506?v=4",
+      "desc": "Generator-Kittn is a Yeoman generator that scaffolds and prepares the Kittn Toolkit for web projects, setting up build tools like Webpack, Gulp, Sass, and providing commands for development, building, and module generation.",
+      "demo": "http://kittn.de",
+      "repoUrl": "https://github.com/kittn/generator-kittn",
+      "long1": "The Yeoman Kittn Generator. Maintained by kittn on GitHub, where it has earned 62 stars from the community.",
+      "long2": "It's actively developed around yeoman-generator, css, webpack, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nGenerator-Kittn is a Yeoman generator that scaffolds the Kittn Toolkit, a front-end development framework built with modern web technologies. It prepares projects for rapid development by installing and configuring Gulp, Webpack, Sass, PostCSS, Babel, BrowserSync, and other build tools. The generator targets developers who want a ready-to-use workflow for crafting responsive sites or applications.\n\n# Key Features\n- **Scaffolding** – Runs `yo kittn` to ask configuration questions and create a project structure with folders for assets, templates, and modules.\n- **Build scripts** – Provides NPM script commands such as `npm run init`, `dev`, `build`, `scripts`, `uiimages`, `htmlassets`, `template`, and `favicon`. These automate tasks from compiling Sass to generating favicons.\n- **Webpack integration** – Uses Webpack for bundling JavaScript, with a dedicated command line interface that replaces Gulp when preferred.\n- **Module generator** – Supports creating new modules or components via `yo kittn:module`, automatically generating corresponding Sass, JS, and template files.\n- **Content builders** – Includes ready-made plugins, CSS, and JS for Craft CMS or WordPress sites, easing the setup of content-heavy projects.\n- **Cross-platform tooling** – Requires Node ≥ 7.6 (or 8 for newer features), Gulp 3.9.1, Yeoman 2.0.0, Git CLI, Wget, WP-CLI, and MySQL CLI, ensuring compatibility with common development environments.\n\n# Ecosystem and Community\nGenerator-Kittn is released under the MIT license, allowing free use in commercial or personal projects. Documentation is available at , providing detailed guidance on installation, configuration, and advanced usage. The project integrates with popular build tools such as Gulp, Webpack, PostCSS, Sass, and Babel, and supports content management systems like Craft CMS and WordPress through its content-builder feature. Community interaction occurs primarily via the GitHub repository, where issues and pull requests are managed by the maintainers.",
+      "stack": [
+        "PHP",
+        "Yeoman Generator",
+        "Css",
+        "Webpack",
+        "Es6"
+      ],
+      "updated": "8 years ago",
+      "pushedAt": "2018-09-05T02:35:38-05:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 71,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 15,
+          "size": 0
+        },
+        {
+          "name": "HTML",
+          "pct": 14,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/kittn/generator-kittn/releases/tag/5.11.0",
+          "name": "5.11.0"
+        },
+        {
+          "url": "https://github.com/kittn/generator-kittn/releases/tag/5.10.0",
+          "name": "5.10.0"
+        },
+        {
+          "url": "https://github.com/kittn/generator-kittn/releases/tag/5.9.1",
+          "name": "5.9.1"
+        },
+        {
+          "url": "https://github.com/kittn/generator-kittn/releases/tag/5.8.0",
+          "name": "5.8.0"
+        },
+        {
+          "url": "https://github.com/kittn/generator-kittn/releases/tag/5.5.1",
+          "name": "5.5.1"
+        }
+      ],
+      "topics": [
+        "yeoman-generator",
+        "css",
+        "webpack",
+        "es6",
+        "gulp",
+        "kitten",
+        "craft",
+        "wordpress",
+        "prototype",
+        "sass",
+        "postcss",
+        "twig"
+      ],
+      "addedAt": "2026-12-07T19:16:59.220639+00:00"
+    },
+    {
       "slug": "web-based-clinic-appointment-system",
       "name": "Web-Based-Clinic-Appointment-System",
       "fullName": "yh-ong/Web-Based-Clinic-Appointment-System",
@@ -1579,6 +2074,78 @@
       "issues": 2,
       "watchers": 10,
       "addedAt": "2026-12-07T18:22:24.140015+00:00"
+    },
+    {
+      "slug": "troy",
+      "name": "troy",
+      "fullName": "sybrew/troy",
+      "category": "Libraries",
+      "stars": 52,
+      "author": "sybrew",
+      "avatar": "https://avatars.githubusercontent.com/u/7662236?u=040a9b1507e8c311acd4e91528848b1c9f35d4a0&v=4",
+      "desc": "Sybrew/Troy is an open-source plugin suite that lets WordPress developers host and distribute their plugins from a private server, keeping code ownership, privacy, and control while providing automatic dependency resolution and secure HTTPS delivery.",
+      "demo": "https://deploytroy.org/",
+      "repoUrl": "https://github.com/sybrew/troy",
+      "long1": "Ride your own code. Maintained by sybrew on GitHub, where it has earned 52 stars from the community.",
+      "long2": "It's actively developed around distribution, repository, wordpress, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nTroy is an open-source plugin suite that lets developers host and distribute WordPress plugins from their own server. It replaces the need for a centralized directory by providing a single upload point with full control over distribution, updates, and analytics. Troy is designed for plugin authors who want to keep ownership of their code, protect user privacy, and avoid gatekeeper restrictions.\n\n# Key Features\n- **Independent sideloader** – One-click client installation that pulls plugins from your server without contacting external repositories.  \n- **Privacy-first architecture** – No domain or user data is sent; connections are HTTPS-only and the client uses a rotating UUID each week to keep identities anonymous.  \n- **Dependency resolution** – Chain-linked plugins automatically detect and load required dependencies, with header-based resolution and repository inheritance.  \n- **Health monitoring** – Site Health displays connection status at a glance, while native admin integration lists registered plugins for quick management.  \n- **Auto-sync to GitHub releases** – Tagging a release on GitHub triggers an automatic sync to Troy’s server, enabling hands-free publishing.  \n- **Anonymous usage statistics** – Collects anonymous metrics about plugin adoption without revealing user identities.  \n- **RESTful metadata endpoints** – Exposes version information and distribution data over TLS-protected REST APIs for scalable hosting.\n\n# Ecosystem and Community\nTroy is released under the MIT license, encouraging reuse and modification. Documentation covers client installation, server setup, API reference, and troubleshooting. The project maintains an active Discord channel for real-time support and a GitHub repository that hosts issues, discussions, and releases. All communication and data exchange occur over HTTPS, ensuring secure distribution of plugins from your own infrastructure.",
+      "stack": [
+        "PHP",
+        "Distribution",
+        "Repository",
+        "Wordpress",
+        "Wordpress Plugin Development"
+      ],
+      "updated": "8 months ago",
+      "pushedAt": "2026-04-14T22:19:36-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 74,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 23,
+          "size": 0
+        },
+        {
+          "name": "CSS",
+          "pct": 3,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/sybrew/troy/releases/tag/v1.7.1184",
+          "name": "v1.7.1184"
+        },
+        {
+          "url": "https://github.com/sybrew/troy/releases/tag/v1.6.1184",
+          "name": "v1.6.1184"
+        },
+        {
+          "url": "https://github.com/sybrew/troy/releases/tag/v1.5.1184",
+          "name": "v1.5.1184"
+        },
+        {
+          "url": "https://github.com/sybrew/troy/releases/tag/v1.4.1184",
+          "name": "v1.4.1184"
+        },
+        {
+          "url": "https://github.com/sybrew/troy/releases/tag/v1.3.1184",
+          "name": "v1.3.1184"
+        }
+      ],
+      "topics": [
+        "distribution",
+        "repository",
+        "wordpress",
+        "wordpress-plugin-development",
+        "wordpress-plugins"
+      ],
+      "addedAt": "2026-12-07T19:16:59.220639+00:00"
     },
     {
       "slug": "docker-mail-server",
@@ -1721,6 +2288,54 @@
       "addedAt": "2026-12-07T18:22:24.140015+00:00"
     },
     {
+      "slug": "mygalgame",
+      "name": "mygalgame",
+      "fullName": "Beats0/mygalgame",
+      "category": "UI Kits",
+      "stars": 50,
+      "author": "Beats0",
+      "avatar": "https://avatars.githubusercontent.com/u/29087203?u=816d2db2be1b224cc23f8ac0beb52476883c5250&v=4",
+      "desc": "mygalgame is a WordPress theme derived from ZanBlog V2, restructured for personal use, providing a galgame-style layout with essential plugins such as Akismet, infinite scroll, and breadcrumb navigation.",
+      "demo": null,
+      "repoUrl": "https://github.com/Beats0/mygalgame",
+      "long1": "基于ZanBlog对Mygalgame的重构计划. Maintained by Beats0 on GitHub, where it has earned 50 stars from the community.",
+      "long2": "It's actively developed around mygalgame, wordpress, wordpress-theme, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nmygalgame is a WordPress theme that re-implements the design of the Mygalgame site using the ZanBlog V2 framework as its starting point. The theme is intended for developers who want a ready-made layout that mimics the visual style of Mygalgame while retaining the flexibility of WordPress. It focuses on clean typography, responsive images, and easy navigation.\n\nThe theme ships with a set of recommended plugins that enhance core functionality: Akismet for comment moderation, auto-highslide for image galleries, breadcrumb-navxt for breadcrumb trails, custom-field-template for advanced fields, external-featured-image to link featured images externally, infinite-scroll for lazy loading posts, wp-mail-smtp for SMTP configuration, and wp-postviews for view counts. These plugins are listed in the repository so users can copy them into `wp-content/plugins`.\n\n# Key Features\n- **ZanBlog-inspired layout**: The theme adopts the grid and color scheme from ZanBlog V2, providing a familiar look for sites that previously used ZanBlog.\n- **Responsive design**: Images and text scale automatically across devices, ensuring readability on phones, tablets, and desktops.\n- **Plugin compatibility**: The included plugin list covers essential features such as comment protection, image handling, navigation aids, and analytics.\n- **Easy installation**: Copy the `themes` folder into `wp-content/themes`, activate it from the WordPress admin, and copy the `plugins` folder into `wp-content/plugins`. No additional configuration is required beyond enabling the theme.\n- **MIT license**: The project is released under the MIT License, allowing free use, modification, and distribution.\n\n# Ecosystem and Community\nThe theme relies on a curated set of WordPress plugins that are either mandatory or optional. Mandatory plugins include Akismet, auto-highslide, breadcrumb-navxt, custom-field-template, external-featured-image, infinite-scroll, and wp-postviews. Optional plugins such as gravatar-china, syntaxhighlighter, and wp-mail-smtp can be added to extend functionality. All these plugins are listed in the repository’s `plugins` directory for straightforward deployment.\n\nThe theme’s source code is hosted on GitHub under the Beats0 organization. Documentation is provided in the README, with additional usage guidance available in a separate Usage.md file. The project’s license and copyright information are clearly stated, ensuring developers understand their rights and responsibilities when using or modifying the theme.",
+      "stack": [
+        "PHP",
+        "Mygalgame",
+        "Wordpress",
+        "Wordpress Theme"
+      ],
+      "updated": "6 years ago",
+      "pushedAt": "2020-08-15T02:19:30-05:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 63,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 21,
+          "size": 0
+        },
+        {
+          "name": "CSS",
+          "pct": 16,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "mygalgame",
+        "wordpress",
+        "wordpress-theme"
+      ],
+      "addedAt": "2026-12-07T19:16:59.220639+00:00"
+    },
+    {
       "slug": "climber",
       "name": "climber",
       "fullName": "alwaysblank/climber",
@@ -1758,6 +2373,221 @@
         "wordpress"
       ],
       "addedAt": "2026-12-07T18:22:24.140015+00:00"
+    },
+    {
+      "slug": "ddless-engine",
+      "name": "ddless-engine",
+      "fullName": "behindSolution/ddless-engine",
+      "category": "DevTools",
+      "stars": 45,
+      "author": "behindSolution",
+      "avatar": "https://avatars.githubusercontent.com/u/251672789?v=4",
+      "desc": "ddless-engine is a PHP debugging engine that instruments code via AST without extensions, injecting runtime checks and communicating with a desktop debugger through file-based IPC. It supports breakpoints, step control, variable inspection, and works across major frameworks.",
+      "demo": "https://ddless.com",
+      "repoUrl": "https://github.com/behindSolution/ddless-engine",
+      "long1": "PHP debug engine that works without extensions — AST instrumentation + file-based IPC. Powers DDLess. Maintained by behindSolution on GitHub, where it has earned 45 stars from the community.",
+      "long2": "It's actively developed around php, ast, breakpoints, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nddless-engine is a PHP debug engine that enables visual step-through debugging without requiring any extensions. It parses PHP source code with nikic/PHP-Parser, injects `ddless_step_check()` calls before each executable line via a custom stream wrapper, and communicates with the desktop debugger through file-based IPC. The original files remain untouched on disk, making it safe to use in production or development environments.\n\n# Key Features\n- **AST-based instrumentation** – Parses code into an abstract syntax tree and injects debug hooks without modifying source files.\n- **File-based IPC** – Exchanges state with the desktop UI through temporary files, avoiding network dependencies.\n- **Breakpoint support** – Conditional breakpoints, logpoints, and dumppoints can be set on any line.\n- **Step control** – Step-in, step-over, step-out, continue, and pause commands are available in a terminal playground or via the desktop app.\n- **Watch expressions & variable inspection** – View current values of variables during execution.\n- **Trace mode** – Record every executed line for later replay to any point in time.\n- **Framework adapters** – Built-in support for CakePHP, CodeIgniter 4, Drupal, Laravel, Slim 4, Symfony, Tempest, Vanilla PHP, WordPress, and Yii2 through dedicated request handlers.\n- **CLI, HTTP, method, task, and SSH triggers** – Multiple entry points allow debugging of scripts, web requests, framework commands, and remote sessions.\n\n# Ecosystem and Community\nddless-engine integrates with the DDLess visual debugger, which provides a desktop UI and AI Copilot for enhanced debugging workflows. The engine is distributed as source-available PHP code with no external dependencies beyond the standard `json` extension. Documentation resides in the repository’s README and contributing guidelines, while tests are run against PHP 7.4 to 8.5 on GitHub Actions.\n\n# Use Cases\n- **Local development** – Run `php src/playground/test_trigger.php --code '$x = 1; $y = 2; echo $x + $y;' --bp 1` to pause execution at a specified line and interact via the terminal prompt.\n- **Framework debugging** – The engine’s framework adapters allow developers to debug Laravel, WordPress, or Symfony applications without modifying their codebase.\n- **Remote debugging** – `ssh_proxy_router.php` enables debugging of PHP scripts running on remote servers through SSH.",
+      "stack": [
+        "Php",
+        "Ast",
+        "Breakpoints",
+        "Debugger"
+      ],
+      "updated": "5 months ago",
+      "pushedAt": "2026-07-20T04:41:21-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/behindSolution/ddless-engine/releases/tag/v1.7.0",
+          "name": "v1.7.0"
+        },
+        {
+          "url": "https://github.com/behindSolution/ddless-engine/releases/tag/v1.6.0",
+          "name": "v1.6.0"
+        },
+        {
+          "url": "https://github.com/behindSolution/ddless-engine/releases/tag/v1.5.0",
+          "name": "v1.5.0"
+        },
+        {
+          "url": "https://github.com/behindSolution/ddless-engine/releases/tag/v1.2.0",
+          "name": "v1.2.0"
+        },
+        {
+          "url": "https://github.com/behindSolution/ddless-engine/releases/tag/v1.0.2",
+          "name": "v1.0.2"
+        }
+      ],
+      "topics": [
+        "php",
+        "ast",
+        "breakpoints",
+        "debugger",
+        "debugging",
+        "developer-tools",
+        "laravel",
+        "php-parser",
+        "wordpress",
+        "xdebug"
+      ],
+      "forks": 2,
+      "issues": 1,
+      "watchers": 1,
+      "addedAt": "2026-12-07T19:16:59.220639+00:00"
+    },
+    {
+      "slug": "dbsr",
+      "name": "DBSR",
+      "fullName": "DvdGiessen/DBSR",
+      "category": "DevTools",
+      "stars": 37,
+      "author": "DvdGiessen",
+      "avatar": "https://avatars.githubusercontent.com/u/954385?u=5000f5670e371ce6678761d7a6f369d03568cc28&v=4",
+      "desc": "DBSR is a PHP tool that performs search-and-replace operations on MySQL databases, parsing and repairing PHP serialized strings common in WordPress, and offering both CLI and web-based GUI interfaces for safe bulk updates.",
+      "demo": null,
+      "repoUrl": "https://github.com/DvdGiessen/DBSR",
+      "long1": "DBSR: Database Search & Replace. Maintained by DvdGiessen on GitHub, where it has earned 37 stars from the community.",
+      "long2": "It's actively developed around database, search-replace, mysql, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nDBSR (Database Search & Replace) is a PHP tool designed to perform efficient search-and-replace operations on MySQL databases. It targets developers and site administrators who need to update database content while preserving data integrity, especially in environments that store PHP serialized strings such as WordPress installations.\n\nThe core advantage of DBSR over plain SQL `REPLACE()` statements is its ability to parse and repair PHP serialized values. When a search-replace operation touches a serialized string, DBSR updates the string’s contents and automatically adjusts length prefixes, preventing corruption that can break plugins or themes. The tool supports both command-line and web-based GUI interfaces, allowing users to choose the workflow that best fits their setup.\n\n# Key Features\n- **Serialized String Handling** – Parses PHP `serialize()` data, updates values, and rewrites length prefixes so the database remains consistent.\n- **Corruption Repair** – Detects malformed serialized strings and corrects them before performing replacements, a common issue when using less advanced scripts.\n- **Flexible Search Options** – Supports case-insensitive searches, extensive row processing, and configurable page sizes to balance speed and memory usage.\n- **Type Preservation** – Casts replacement values back to the original PHP type (string, int, float, array, object) so data types are not unintentionally altered.\n- **Character Set Conversion** – Automatically converts character sets during operations when needed, reducing encoding errors.\n- **CLI & GUI Modes** – The CLI version (`DBSearchReplace-CLI.php`) offers a JSON configuration file and detailed help output; the GUI (`DBSearchReplace-GUI.php`) provides a four-step wizard with auto-detection of settings and safety checks.\n- **Safe Execution Controls** – Options to preview changes, disable database writes for dry runs, and delete the script after use to avoid accidental re-execution.\n\n# Ecosystem and Community\nDBSR is released under the GPLv3 license, ensuring that users can modify and redistribute the software freely. Documentation is provided in the repository’s README, which includes usage examples, configuration options, and a help command for the CLI tool. The project maintains an issue tracker on GitHub where contributors can report bugs or request enhancements. Community interaction occurs primarily through this issue system; no external forums or chat channels are listed.\n\n# Use Cases\n- **WordPress Database Migration** – Updating URLs, paths, or plugin identifiers across a WordPress site's database while preserving serialized options and transients.\n- **Bulk Content Replacement** – Changing product names, brand references, or custom field values in large MySQL tables without corrupting stored PHP objects.\n- **Data Cleanup** – Repairing corrupted serialized entries that cause theme or plugin failures after manual edits or partial migrations.\n\nThese scenarios demonstrate how DBSR enables reliable, type-safe search-and-replace operations on MySQL databases.",
+      "stack": [
+        "Database",
+        "Search Replace",
+        "Mysql",
+        "Php"
+      ],
+      "updated": "6 years ago",
+      "pushedAt": "2020-06-22T06:58:13-05:00",
+      "license": "GPL-3.0",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 95,
+          "size": 0
+        },
+        {
+          "name": "CSS",
+          "pct": 3,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 2,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/DvdGiessen/DBSR/releases/tag/2.2.0",
+          "name": "2.2.0"
+        },
+        {
+          "url": "https://github.com/DvdGiessen/DBSR/releases/tag/2.1.4",
+          "name": "2.1.4"
+        },
+        {
+          "url": "https://github.com/DvdGiessen/DBSR/releases/tag/2.1.3",
+          "name": "2.1.3"
+        },
+        {
+          "url": "https://github.com/DvdGiessen/DBSR/releases/tag/2.1.2",
+          "name": "2.1.2"
+        },
+        {
+          "url": "https://github.com/DvdGiessen/DBSR/releases/tag/2.1.1",
+          "name": "2.1.1"
+        }
+      ],
+      "topics": [
+        "database",
+        "search-replace",
+        "mysql",
+        "php",
+        "dbsr",
+        "search",
+        "replace",
+        "sql",
+        "wordpress"
+      ],
+      "addedAt": "2026-12-07T19:16:59.220639+00:00"
+    },
+    {
+      "slug": "blade",
+      "name": "blade",
+      "fullName": "fiskhandlarn/blade",
+      "category": "Libraries",
+      "stars": 36,
+      "author": "fiskhandlarn",
+      "avatar": "https://avatars.githubusercontent.com/u/680264?u=0e856070be6377a352f8551f5323f1cb47a6f689&v=4",
+      "desc": "fiskhandlarn/blade is a PHP library that enables rendering Laravel Blade templates within WordPress or WordPlate projects, providing helper functions and controller integration for seamless view management.",
+      "demo": null,
+      "repoUrl": "https://github.com/fiskhandlarn/blade",
+      "long1": ":runner: A library for using Laravel Blade templates in WordPlate. Maintained by fiskhandlarn on GitHub, where it has earned 36 stars from the community.",
+      "long2": "It's actively developed around blade, blade-template, wordplate, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nblade is a PHP library that brings Laravel Blade templating to WordPlate projects. It lets developers write Blade views in the familiar syntax of Laravel while running inside a WordPress-based environment. The package provides helper functions and a `Blade` class for rendering templates, integrating with WordPlate’s directory structure and caching system.\n\n# Key Features\n\n- **Blade rendering in WordPlate** – Use the global `blade()` helper to render a view file located under `/resources/views`. The rendered output is echoed automatically and cached to `/storage/views`, or a custom cache path can be supplied.\n- **Explicit Blade class** – Instantiate `Fiskhandlarn\\Blade` with one or more view directories and a cache directory. Call `$blade->render('view', $data)` for fine-grained control over rendering.\n- **Controller integration** – The helper `blade_controller()` (or `$blade->renderController()`) renders a view using data supplied by a controller class that extends `Fiskhandlarn\\BladeController`. Controllers can be organized under any namespace, configurable via the `blade/controller/namespace` filter.\n- **Custom directives and composers** – Define Blade directives with `blade_directive()` or `$blade->directive()`, and create view composers with `blade_composer()` or `$blade->composer()`. These helpers expose Laravel’s directive and composer APIs directly to WordPlate projects.\n- **Variable sharing** – Share data across all views using `blade_share()` or `$blade->share()`.\n- **Cache control** – When `WP_DEBUG` is true, templates are always re-rendered. Cache directories can be customized with the `blade/cache/path` filter, and cache creation can be toggled with `blade/cache/create`.\n- **Multisite support** – On WordPress Multisite installations, cached files are stored in subfolders named after each site’s blog ID.\n- **Filter hooks for paths** – The `blade/view/paths` filter allows adding additional directories where Blade looks for templates. This is useful when extending or overriding view locations.\n\n# Ecosystem and Community\n\nblade integrates tightly with WordPlate, a lightweight WordPress framework that follows Laravel conventions. It relies on Composer for dependency management and adheres to the GNU GPL 3.0+ license. Documentation is available in the repository’s README and links to Laravel Blade documentation for reference. The package exposes WordPress filter hooks (`blade/view/paths`, `blade/cache/path`, `blade/cache/create`, `blade/controller/namespace`) so developers can adapt paths, cache behavior, and controller namespaces to fit their project structure.",
+      "stack": [
+        "PHP",
+        "Blade",
+        "Blade Template",
+        "Wordplate",
+        "Wordpress"
+      ],
+      "updated": "4 years ago",
+      "pushedAt": "2022-07-14T07:31:09-05:00",
+      "license": "GPL-3.0",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 99,
+          "size": 0
+        },
+        {
+          "name": "Blade",
+          "pct": 1,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/fiskhandlarn/blade/releases/tag/v0.6.2",
+          "name": "v0.6.2"
+        },
+        {
+          "url": "https://github.com/fiskhandlarn/blade/releases/tag/v0.6.1",
+          "name": "v0.6.1"
+        },
+        {
+          "url": "https://github.com/fiskhandlarn/blade/releases/tag/v0.6.0",
+          "name": "v0.6.0"
+        },
+        {
+          "url": "https://github.com/fiskhandlarn/blade/releases/tag/v0.5.0",
+          "name": "v0.5.0"
+        },
+        {
+          "url": "https://github.com/fiskhandlarn/blade/releases/tag/v0.4.2",
+          "name": "v0.4.2"
+        }
+      ],
+      "topics": [
+        "blade",
+        "blade-template",
+        "wordplate",
+        "wordpress",
+        "wordpress-php-library",
+        "laravel",
+        "template",
+        "view",
+        "render"
+      ],
+      "addedAt": "2026-12-07T19:16:59.220639+00:00"
     },
     {
       "slug": "youtube-downloader",
@@ -1805,6 +2635,193 @@
         "yt-downloader"
       ],
       "addedAt": "2026-12-07T18:22:24.140015+00:00"
+    },
+    {
+      "slug": "templates",
+      "name": "templates",
+      "fullName": "micropackage/templates",
+      "category": "Libraries",
+      "stars": 29,
+      "author": "micropackage",
+      "avatar": "https://avatars.githubusercontent.com/u/59565604?v=4",
+      "desc": "Micropackage/Templates is a lightweight PHP template engine designed for WordPress that loads template files from multiple storage locations and provides simple variable injection without parsing or caching.",
+      "demo": null,
+      "repoUrl": "https://github.com/micropackage/templates",
+      "long1": "Simple PHP template engine which is easy to use. Maintained by micropackage on GitHub, where it has earned 29 stars from the community.",
+      "long2": "It's actively developed around micropackage, wordpress, template-engine, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nTemplates is a lightweight PHP template engine designed for quick integration into projects that need simple file-based rendering with variable support. It loads plain PHP files from multiple storage directories, passes data to them, and renders the output without parsing or caching. The engine targets developers who prefer straightforward templating over more complex systems like Blade or Twig.\n\n# Key Features\n- **Multi-storage support** – Register several template folders (e.g., `admin` and `frontend`) with `Micropackage\\Templates\\Storage::add()` and reference them by name when creating a template instance.  \n- **Direct PHP templates** – Templates are ordinary `.php` files that can use standard PHP syntax, making them familiar to any PHP developer.  \n- **Variable handling** – Pass an associative array of variables at construction or via `set()`. Inside the template `$this` exposes methods such as `the()` and `get()` for printing or retrieving values. Shortcuts `$the()` and `$get()` are also available.  \n- **Default values** – When a variable is missing, supply a fallback directly in the call: `$the('name', 'Guest')`.  \n- **Convenient helpers** – Procedural functions `template()` and `get_template()` allow rendering or capturing output without instantiating the class manually.  \n- **No caching or parsing overhead** – The engine simply includes the file, keeping memory usage low and execution fast.  \n\n# Ecosystem and Community\nTemplates is distributed as a Composer package (`micropackage/templates`) and requires PHP 7.4 or newer. It is released under the GNU General Public License v3.0, ensuring that derivative works remain open source. Comprehensive documentation is available in the repository’s README, with code examples, method tables, and a changelog. The project is maintained by BracketSpace, a team focused on creating reusable micro-packages for WordPress development, though Templates itself does not depend on WordPress.\n\n# Use Cases\n- **WordPress plugin development** – Organize admin and front-end templates in separate directories, register them with `Storage::add()`, and render views from hooks or AJAX callbacks.  \n- **Standalone PHP applications** – Load view files from a configurable path and inject data without setting up a full templating engine.  \n- **Rapid prototyping** – Quickly swap template files during development; the engine reads the file on each request, reflecting changes immediately.  \n\nExamples in the README show how to register storage paths, create a `Template` instance with variables, and render a user profile page that lists posts retrieved via `get_posts()`. The same pattern applies to admin notices or settings screens, demonstrating Templates’ flexibility across different parts of an application.",
+      "stack": [
+        "PHP",
+        "Micropackage",
+        "Wordpress",
+        "Template Engine",
+        "Composer Library"
+      ],
+      "updated": "5 years ago",
+      "pushedAt": "2021-11-15T15:12:41-06:00",
+      "license": "GPL-3.0",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 75,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 25,
+          "size": 0
+        },
+        {
+          "name": "Hack",
+          "pct": 0,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/micropackage/templates/releases/tag/1.1.6",
+          "name": "1.1.6"
+        },
+        {
+          "url": "https://github.com/micropackage/templates/releases/tag/1.1.5",
+          "name": "1.1.5"
+        },
+        {
+          "url": "https://github.com/micropackage/templates/releases/tag/1.1.4",
+          "name": "1.1.4"
+        },
+        {
+          "url": "https://github.com/micropackage/templates/releases/tag/1.1.3",
+          "name": "1.1.3"
+        },
+        {
+          "url": "https://github.com/micropackage/templates/releases/tag/1.1.2",
+          "name": "1.1.2"
+        }
+      ],
+      "topics": [
+        "micropackage",
+        "wordpress",
+        "template-engine",
+        "composer-library",
+        "bracketspace"
+      ],
+      "addedAt": "2026-12-07T19:16:59.220639+00:00"
+    },
+    {
+      "slug": "gutengood-examples",
+      "name": "gutengood-examples",
+      "fullName": "yarovikov/gutengood-examples",
+      "category": "Examples",
+      "stars": 28,
+      "author": "yarovikov",
+      "avatar": "https://avatars.githubusercontent.com/u/30932012?u=f01802b15655e7099abaa04f29aee1e405fa7aa7&v=4",
+      "desc": "The Gutengood examples repository demonstrates how to quickly create Gutenberg blocks and custom post type sidebar panels using PHP and React components without requiring deep React knowledge, showcasing conditional logic, asset handling, and reusable field builders.",
+      "demo": null,
+      "repoUrl": "https://github.com/yarovikov/gutengood-examples",
+      "long1": "Gutengood Blocks and CPT Panels Examples. Maintained by yarovikov on GitHub, where it has earned 28 stars from the community.",
+      "long2": "It's actively developed around gutenberg, gutenberg-blocks, roots-bedrock, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nGutengood-Examples is a PHP library that demonstrates how to create Gutenberg blocks and Custom Post Type (CPT) sidebar panels using simple React components. It shows developers how to register blocks, add block options, and manage post meta without writing custom JavaScript for the editor. The examples target projects built with Roots Bedrock or Sage themes, providing ready-to-use code snippets that integrate directly into a WordPress theme’s architecture.\n\n# Key Features\n- **Quick block creation**: Register blocks and sidebar panels from PHP using GutengoodBuilder.\n- **Component library**: Text, textarea, toggle, select, color palette, image, link, message, section, repeater (based on @dnd-kit), time picker, range, rich text, and more.\n- **Conditional logic**: Show or hide fields based on other field values; works with toggles and selects.\n- **Asset management**: Enqueue front-end scripts only when a block is present; support for external dependencies and conditional loading.\n- **Post meta integration**: Mark components as `meta => true` to store data in postmeta automatically.\n- **CPT panels**: Example panel definitions that add custom options to the editor sidebar.\n\n# Ecosystem and Community\nGutengood-Examples relies on the Gutengood package, installed via Composer (`composer require yarovikov/gutengood`). It also requires the gutengood-js JavaScript bundle, added with Yarn or npm. The examples are designed for Roots Bedrock and Sage 11 themes; when using Sage 11 with Vite, set `IS_VITE='1'` in `.env`. Documentation is provided through inline code comments and screenshots that illustrate block options, field editing, and section grouping.\n\n# Use Cases\n- **Custom Gutenberg blocks**: Developers can copy the example classes to create new blocks that store data in postmeta.\n- **Sidebar panels for CPTs**: The example panel file shows how to add a page options panel that appears in the editor sidebar.\n- **Conditional asset loading**: Blocks that require JavaScript only when enabled demonstrate efficient front-end performance.\n- **Widget area integration**: A filter example shows how to pass widget content into Gutengood blocks, allowing block assets to load only when widgets are present.",
+      "stack": [
+        "PHP",
+        "Gutenberg",
+        "Gutenberg Blocks",
+        "Roots Bedrock",
+        "Wordpress"
+      ],
+      "updated": "1 year ago",
+      "pushedAt": "2025-06-09T12:08:59-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 69,
+          "size": 0
+        },
+        {
+          "name": "Blade",
+          "pct": 24,
+          "size": 0
+        },
+        {
+          "name": "CSS",
+          "pct": 7,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "gutenberg",
+        "gutenberg-blocks",
+        "roots-bedrock",
+        "wordpress",
+        "roots-sage"
+      ],
+      "addedAt": "2026-12-07T19:16:59.220639+00:00"
+    },
+    {
+      "slug": "bbcustomattributes",
+      "name": "BBCustomAttributes",
+      "fullName": "JasonTheAdams/BBCustomAttributes",
+      "category": "Libraries",
+      "stars": 26,
+      "author": "JasonTheAdams",
+      "avatar": "https://avatars.githubusercontent.com/u/2024145?v=4",
+      "desc": "JasonTheAdams/BBCustomAttributes is a WordPress plugin that lets users add custom attributes to Beaver Builder modules, columns, and rows via an Advanced tab field, supporting key/value pairs and target selectors for inner elements.",
+      "demo": null,
+      "repoUrl": "https://github.com/JasonTheAdams/BBCustomAttributes",
+      "long1": "Provides the ability to add custom attributes to any Beaver Builder module. Maintained by JasonTheAdams on GitHub, where it has earned 26 stars from the community.",
+      "long2": "It's actively developed around beaver-builder, wordpress, wordpress-plugin, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nBeaver Builder Custom Attributes is a lightweight PHP plugin that lets you add arbitrary HTML attributes—such as `id`, `class`, `title`, or any `aria-` attribute—to Beaver Builder modules, columns, and rows. The plugin extends the Advanced tab of each element with a new field where developers can define key/value pairs, target inner elements, and control attribute overriding. It is designed for WordPress sites that use Beaver Builder and need fine-grained control over markup without editing templates.\n\n# Key Features\n- **Custom Attribute Field** – A dedicated input appears below the Label in the Advanced tab of every module, column, and row.\n- **Key/Value Pair Input** – Define any attribute name and value (e.g., `data-role=\"slider\"`).\n- **Target Selector** – Apply an attribute to a specific inner element by CSS selector (`a`, `.button`, etc.). If multiple elements match, all receive the attribute.\n- **Override Control** – Choose whether the new attribute should replace an existing one or be added alongside it.\n- **JavaScript Injection** – Inner-element attributes are added client-side on `DOMContentLoaded`. A custom event (`customAttrsProcessed`) and flag (`window.customAttrsProcessingComplete`) let other scripts run after processing.\n- **Compatibility with Beaver Builder 2.11+** – When both the plugin and Beaver Builder’s native custom attributes are active, the plugin disables the native handler to avoid conflicts while preserving its Target Selector functionality.\n\n# Use Cases\nDevelopers can use Beaver Builder Custom Attributes in several scenarios:\n\n- Add `id` or `class` values to specific inner elements of a Button module so that CSS or JavaScript can target them directly.\n- Insert `aria-label` attributes on navigation links within a Row for improved accessibility without modifying the theme’s markup.\n- Apply `data-*` attributes to modules that will be referenced by front-end scripts, enabling dynamic behavior tied to specific layout sections.\n- Override existing attributes from other plugins or themes when a more precise value is required.\n\nThese use cases demonstrate how the plugin extends Beaver Builder’s flexibility while keeping the editing experience within the familiar WordPress admin interface.",
+      "stack": [
+        "PHP",
+        "Beaver Builder",
+        "Wordpress",
+        "Wordpress Plugin"
+      ],
+      "updated": "7 months ago",
+      "pushedAt": "2026-05-08T05:47:14-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 95,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 5,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/JasonTheAdams/BBCustomAttributes/releases/tag/v1.3.2",
+          "name": "v1.3.2"
+        },
+        {
+          "url": "https://github.com/JasonTheAdams/BBCustomAttributes/releases/tag/v1.3.1",
+          "name": "v1.3.1"
+        },
+        {
+          "url": "https://github.com/JasonTheAdams/BBCustomAttributes/releases/tag/1.3",
+          "name": "1.3"
+        },
+        {
+          "url": "https://github.com/JasonTheAdams/BBCustomAttributes/releases/tag/v1.2.1",
+          "name": "v1.2.1"
+        },
+        {
+          "url": "https://github.com/JasonTheAdams/BBCustomAttributes/releases/tag/v1.1.0",
+          "name": "v1.1.0"
+        }
+      ],
+      "topics": [
+        "beaver-builder",
+        "wordpress",
+        "wordpress-plugin"
+      ],
+      "addedAt": "2026-12-07T19:16:59.220639+00:00"
     },
     {
       "slug": "koreksubs-makina",
