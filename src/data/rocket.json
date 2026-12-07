@@ -1,6 +1,6 @@
 {
   "slug": "rocket",
-  "scrapedAt": "2026-12-07T19:30:48.608809+00:00",
+  "scrapedAt": "2026-12-07T21:15:33.139972+00:00",
   "source": "scrapy-github",
   "totalRepos": 84,
   "projects": [
@@ -1721,6 +1721,49 @@
       "addedAt": "2026-07-15T22:28:32.681223+00:00"
     },
     {
+      "slug": "json-api-rs",
+      "name": "json-api-rs",
+      "fullName": "papa-zakari/json-api-rs",
+      "category": "APIs",
+      "relation": "listed",
+      "stars": 26,
+      "author": "papa-zakari",
+      "avatar": "https://avatars.githubusercontent.com/u/7378772?v=4",
+      "desc": "json-api-rs provides idiomatic Rust types for defining JSON API resources and relationships through a declarative DSL, enabling robust serialization and integration with frameworks like Rocket.",
+      "demo": "https://crates.io/crates/json-api",
+      "repoUrl": "https://github.com/papa-zakari/json-api-rs",
+      "long1": "Idiomatic types for building a robust JSON API with Rust. Maintained by papa-zakari on GitHub, where it has earned 26 stars from the community.",
+      "long2": "It's actively developed around json-api, rocket, rust, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\njson-api is a Rust library that provides idiomatic types for building JSON API documents. It focuses on simplifying the creation of resources, attributes, and relationships while keeping type safety at the core. The crate targets developers who need to expose or consume APIs that follow the JSON:API specification and want concise, declarative code in Rust.\n\n# Key Features\n\n- **Declarative resource definition** – Use the `resource!` macro to describe a struct’s id, type, attributes, and relationships in a single block.  \n- **Flexible attribute handling** – Define simple fields or virtual attributes with expressions that compute values on demand.  \n- **Granular relationship configuration** – Specify `has_one` and `has_many` relationships with custom data sources, links (`self`, `related`), and meta members.  \n- **Link and meta customization** – Add arbitrary link objects or meta information using blocks or expressions, allowing fine-grained control over the output JSON.  \n- **Serde integration** – All types implement Serde traits automatically, enabling easy serialization to and from JSON.  \n- **Extensible DSL** – The macro accepts closures that can contain any Rust expression, giving developers full flexibility while maintaining a clear syntax.\n\n# Ecosystem and Community\n\njson-api is complemented by the `json-api-rocket` crate, which provides Rocket responders and a fairing for error handling. With this integration, a developer can expose JSON API resources directly from Rocket routes:\n\n```rust\n#[get(\"/\")]\nfn collection() -> Collection {\n    (1..25).map(Article::new).collect()\n}\n```\n\nThe `json-api-rocket` crate also supplies convenient response types such as `Collection` and `Member`, simplifying the return of single or multiple resources. Documentation for both crates is available on docs.rs, and the source code includes examples that demonstrate how to set up a Rocket application with JSON API support.\n\nBoth crates are released under dual Apache-2.0/MIT licensing, allowing use in open-source or commercial projects without restriction. The project’s documentation covers macro usage, relationship configuration, link handling, and meta data, providing clear guidance for developers new to the JSON:API specification.",
+      "stack": [
+        "Json Api",
+        "Rocket",
+        "Rust",
+        "Serde"
+      ],
+      "updated": "9 years ago",
+      "pushedAt": "2018-05-27T15:53:41-05:00",
+      "license": "Apache-2.0",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "json-api",
+        "rocket",
+        "rust",
+        "serde"
+      ],
+      "forks": 8,
+      "issues": 3,
+      "watchers": 2,
+      "addedAt": "2026-07-15T22:28:32.681223+00:00"
+    },
+    {
       "slug": "dpbriggs-blog",
       "name": "dpbriggs-blog",
       "fullName": "dpbriggs/dpbriggs-blog",
@@ -1763,49 +1806,6 @@
       ],
       "forks": 3,
       "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.681223+00:00"
-    },
-    {
-      "slug": "json-api-rs",
-      "name": "json-api-rs",
-      "fullName": "papa-zakari/json-api-rs",
-      "category": "APIs",
-      "relation": "listed",
-      "stars": 26,
-      "author": "papa-zakari",
-      "avatar": "https://avatars.githubusercontent.com/u/7378772?v=4",
-      "desc": "json-api-rs provides idiomatic Rust types for defining JSON API resources and relationships through a declarative DSL, enabling robust serialization and integration with frameworks like Rocket.",
-      "demo": "https://crates.io/crates/json-api",
-      "repoUrl": "https://github.com/papa-zakari/json-api-rs",
-      "long1": "Idiomatic types for building a robust JSON API with Rust. Maintained by papa-zakari on GitHub, where it has earned 26 stars from the community.",
-      "long2": "It's actively developed around json-api, rocket, rust, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\n\njson-api is a Rust library that provides idiomatic types for building JSON API documents. It focuses on simplifying the creation of resources, attributes, and relationships while keeping type safety at the core. The crate targets developers who need to expose or consume APIs that follow the JSON:API specification and want concise, declarative code in Rust.\n\n# Key Features\n\n- **Declarative resource definition** – Use the `resource!` macro to describe a struct’s id, type, attributes, and relationships in a single block.  \n- **Flexible attribute handling** – Define simple fields or virtual attributes with expressions that compute values on demand.  \n- **Granular relationship configuration** – Specify `has_one` and `has_many` relationships with custom data sources, links (`self`, `related`), and meta members.  \n- **Link and meta customization** – Add arbitrary link objects or meta information using blocks or expressions, allowing fine-grained control over the output JSON.  \n- **Serde integration** – All types implement Serde traits automatically, enabling easy serialization to and from JSON.  \n- **Extensible DSL** – The macro accepts closures that can contain any Rust expression, giving developers full flexibility while maintaining a clear syntax.\n\n# Ecosystem and Community\n\njson-api is complemented by the `json-api-rocket` crate, which provides Rocket responders and a fairing for error handling. With this integration, a developer can expose JSON API resources directly from Rocket routes:\n\n```rust\n#[get(\"/\")]\nfn collection() -> Collection {\n    (1..25).map(Article::new).collect()\n}\n```\n\nThe `json-api-rocket` crate also supplies convenient response types such as `Collection` and `Member`, simplifying the return of single or multiple resources. Documentation for both crates is available on docs.rs, and the source code includes examples that demonstrate how to set up a Rocket application with JSON API support.\n\nBoth crates are released under dual Apache-2.0/MIT licensing, allowing use in open-source or commercial projects without restriction. The project’s documentation covers macro usage, relationship configuration, link handling, and meta data, providing clear guidance for developers new to the JSON:API specification.",
-      "stack": [
-        "Json Api",
-        "Rocket",
-        "Rust",
-        "Serde"
-      ],
-      "updated": "9 years ago",
-      "pushedAt": "2018-05-27T15:53:41-05:00",
-      "license": "Apache-2.0",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "json-api",
-        "rocket",
-        "rust",
-        "serde"
-      ],
-      "forks": 8,
-      "issues": 3,
-      "watchers": 2,
       "addedAt": "2026-07-15T22:28:32.681223+00:00"
     },
     {
@@ -2050,48 +2050,6 @@
       "addedAt": "2026-07-15T22:28:32.681223+00:00"
     },
     {
-      "slug": "bunny",
-      "name": "bunny",
-      "fullName": "0x20F/bunny",
-      "category": "DevTools",
-      "relation": "built",
-      "stars": 20,
-      "author": "0x20F",
-      "avatar": "https://avatars.githubusercontent.com/u/10909659?u=13328f902adbc24632929de6d2a107b7ceee67ab&v=4",
-      "desc": "bunny is a Rust-based server that lets users create fast, customizable URL shortcuts via a TOML bookmark file; by typing short commands in the browser bar, it expands them into full URLs or search queries.",
-      "demo": null,
-      "repoUrl": "https://github.com/0x20F/bunny",
-      "long1": "Smart bookmarking tool. Fast and customizable shortcuts for your browser. Maintained by 0x20F on GitHub, where it has earned 20 stars from the community.",
-      "long2": "It's actively developed around rust, rust-lang, rocket-rs, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nbunny is a smart bookmarking tool written in Rust that lets you open URLs from your browser’s address bar with minimal keystrokes. By configuring shortcuts and custom search commands in a simple TOML file, users can replace long domain names or query strings with concise aliases. The project targets developers and power-users who want faster navigation without leaving the browser.\n\n# Key Features\n- **Fast URL resolution** – bunny runs as a lightweight server that listens for bookmark requests and redirects browsers instantly.\n- **Customizable shortcuts** – define book entries with an alias, default URL, and multiple pages each having its own prefix and template.\n- **TOML configuration** – bookmarks are stored in `~/bookmarks.toml`, making the file human-readable and easy to edit.\n- **Dynamic URL templating** – use placeholders such as `{default}`, `{encoded}`, `{raw}`, `{0}`–`{3}` to inject search terms, user names, or subreddit titles into URLs.\n- **Prefix handling** – specify a prefix for each page; the tool strips it before processing the rest of the command. A special `NONE` prefix allows commands without any separator.\n- **Cross-platform support** – written in Rust, bunny compiles to Windows, macOS, and Linux binaries.\n- **Browser integration** – create a custom search engine that points to the bunny server URL, enabling bookmark shortcuts directly from the address bar.\n\n# Use Cases\n- **Quick social media access** – with entries like `[twitter] alias = \"tw\"` users can type `tw @user` or `tw rust lang` to open Twitter profiles or search queries.\n- **Reddit navigation** – a `[reddit] alias = \"rd\"` entry lets commands such as `rd r programmerhumor` jump straight to a subreddit, while `rd u username` opens a user page.\n- **Search engine shortcuts** – define pages with prefixes like `-s` or `search` to perform encoded queries on Google, DuckDuckGo, or any custom search service.\n- **Personal URL library** – store frequently visited sites (e.g., documentation, internal tools) and access them via short aliases without typing full URLs.",
-      "stack": [
-        "Rust",
-        "Rust Lang",
-        "Rocket Rs",
-        "Server"
-      ],
-      "updated": "6 years ago",
-      "pushedAt": "2021-01-16T04:50:44-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "rust",
-        "rust-lang",
-        "rocket-rs",
-        "server",
-        "bookmarks",
-        "simple"
-      ],
-      "addedAt": "2026-08-05T04:38:15.813733+00:00"
-    },
-    {
       "slug": "rocket-redis-r2d2",
       "name": "rocket_redis_r2d2",
       "fullName": "MitinPavel/rocket_redis_r2d2",
@@ -2135,29 +2093,29 @@
       "addedAt": "2026-07-15T22:28:32.681223+00:00"
     },
     {
-      "slug": "rust-backend",
-      "name": "rust-backend",
-      "fullName": "natserract/rust-backend",
+      "slug": "bunny",
+      "name": "bunny",
+      "fullName": "0x20F/bunny",
       "category": "DevTools",
       "relation": "built",
-      "stars": 19,
-      "author": "natserract",
-      "avatar": "https://avatars.githubusercontent.com/u/31182611?u=5a8b9cbb00d4e3140df03367c09ce38311ece5d7&v=4",
-      "desc": "Rust Backend Application demonstrates a RESTful API built with the Rocket framework and Diesel ORM, providing CRUD operations, routing, and database interactions for MySQL.",
+      "stars": 20,
+      "author": "0x20F",
+      "avatar": "https://avatars.githubusercontent.com/u/10909659?u=13328f902adbc24632929de6d2a107b7ceee67ab&v=4",
+      "desc": "bunny is a Rust-based server that lets users create fast, customizable URL shortcuts via a TOML bookmark file; by typing short commands in the browser bar, it expands them into full URLs or search queries.",
       "demo": null,
-      "repoUrl": "https://github.com/natserract/rust-backend",
-      "long1": "🦄 Exemplary backend API built with Rocket + Diesel ORM. Maintained by natserract on GitHub, where it has earned 19 stars from the community.",
-      "long2": "It's actively developed around backend, development, rust, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nRust Backend Application is a lightweight example of building a REST API with Rust and Diesel ORM. It demonstrates CRUD operations, routing, and database interaction for developers learning how to structure a backend in Rust. The project targets those who want a minimal yet complete starting point for a MySQL-backed service.\n\n# Key Features\n- **Diesel ORM integration**: Uses Diesel to map Rust structs to MySQL tables, providing compile-time safety for queries.\n- **RESTful routing**: Implements standard HTTP endpoints (GET, POST, PUT, DELETE) that operate on resource collections and individual items.\n- **CRUD operations**: Includes create, read, update, and delete logic for database records, illustrating typical service patterns.\n- **Command-line build and run**: `cargo build` compiles the binary; `cargo run` starts the server at `http://localhost:8000/`.\n- **Open-source tooling**: Relies on Cargo for dependency management and Rustup for toolchain installation, ensuring reproducible builds across environments.",
+      "repoUrl": "https://github.com/0x20F/bunny",
+      "long1": "Smart bookmarking tool. Fast and customizable shortcuts for your browser. Maintained by 0x20F on GitHub, where it has earned 20 stars from the community.",
+      "long2": "It's actively developed around rust, rust-lang, rocket-rs, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nbunny is a smart bookmarking tool written in Rust that lets you open URLs from your browser’s address bar with minimal keystrokes. By configuring shortcuts and custom search commands in a simple TOML file, users can replace long domain names or query strings with concise aliases. The project targets developers and power-users who want faster navigation without leaving the browser.\n\n# Key Features\n- **Fast URL resolution** – bunny runs as a lightweight server that listens for bookmark requests and redirects browsers instantly.\n- **Customizable shortcuts** – define book entries with an alias, default URL, and multiple pages each having its own prefix and template.\n- **TOML configuration** – bookmarks are stored in `~/bookmarks.toml`, making the file human-readable and easy to edit.\n- **Dynamic URL templating** – use placeholders such as `{default}`, `{encoded}`, `{raw}`, `{0}`–`{3}` to inject search terms, user names, or subreddit titles into URLs.\n- **Prefix handling** – specify a prefix for each page; the tool strips it before processing the rest of the command. A special `NONE` prefix allows commands without any separator.\n- **Cross-platform support** – written in Rust, bunny compiles to Windows, macOS, and Linux binaries.\n- **Browser integration** – create a custom search engine that points to the bunny server URL, enabling bookmark shortcuts directly from the address bar.\n\n# Use Cases\n- **Quick social media access** – with entries like `[twitter] alias = \"tw\"` users can type `tw @user` or `tw rust lang` to open Twitter profiles or search queries.\n- **Reddit navigation** – a `[reddit] alias = \"rd\"` entry lets commands such as `rd r programmerhumor` jump straight to a subreddit, while `rd u username` opens a user page.\n- **Search engine shortcuts** – define pages with prefixes like `-s` or `search` to perform encoded queries on Google, DuckDuckGo, or any custom search service.\n- **Personal URL library** – store frequently visited sites (e.g., documentation, internal tools) and access them via short aliases without typing full URLs.",
       "stack": [
-        "Backend",
-        "Development",
         "Rust",
-        "Rust Lang"
+        "Rust Lang",
+        "Rocket Rs",
+        "Server"
       ],
-      "updated": "7 years ago",
-      "pushedAt": "2020-01-15T10:16:38-06:00",
-      "license": "—",
+      "updated": "6 years ago",
+      "pushedAt": "2021-01-16T04:50:44-06:00",
+      "license": "MIT",
       "langs": [
         {
           "name": "Rust",
@@ -2167,57 +2125,14 @@
       ],
       "versions": [],
       "topics": [
-        "backend",
-        "development",
         "rust",
         "rust-lang",
         "rocket-rs",
-        "diesel-rs",
-        "mysql",
-        "rest-api"
+        "server",
+        "bookmarks",
+        "simple"
       ],
       "addedAt": "2026-08-05T04:38:15.813733+00:00"
-    },
-    {
-      "slug": "user-agent-parser",
-      "name": "user-agent-parser",
-      "fullName": "magiclen/user-agent-parser",
-      "category": "AI & ML",
-      "relation": "built",
-      "stars": 19,
-      "author": "magiclen",
-      "avatar": "https://avatars.githubusercontent.com/u/5851348?v=4",
-      "desc": "magiclen/user-agent-parser is a Rust library that parses user-agent strings to extract product, OS, device, CPU and engine details using customizable YAML regexes inspired by ua-parser-js and uap-core.",
-      "demo": null,
-      "repoUrl": "https://github.com/magiclen/user-agent-parser",
-      "long1": "A parser to get the product, OS, device, cpu, and engine information from a user agent, inspired by https://github.com/faisalman/ua-parser-js and https://github.com/ua-parser/uap-core. Maintained by magiclen on GitHub, where it has earned 19 stars from the community.",
-      "long2": "It's actively developed around rocket, rust, user-agent, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\n\nuser-agent-parser is a Rust library that extracts product, OS, device, CPU, and engine information from HTTP User-Agent strings. It follows the design of popular JavaScript parsers such as ua-parser-js and uap-core while providing a native Rust implementation. The crate supports custom YAML rule sets, allowing developers to tailor parsing logic to specific needs or extend it with additional patterns for CPU and layout engines.\n\n# Key Features\n\n- **Customizable rule set** – Load a `regexes.yaml` file or build one in-memory; the parser applies user-defined regular expressions for user agents, operating systems, devices, CPUs, and rendering engines.  \n- **Full model support** – The library returns structured `Product`, `OS`, `Device`, `CPU`, and `Engine` structs with optional version components (major, minor, patch). Each struct offers a `version()` helper that concatenates available parts into a single string.  \n- **Owned results** – Parsing methods return references tied to the input string; calling `.into_owned()` produces an independent copy suitable for long-lived storage or serialization.  \n- **Rocket integration** – Enable the `rocket` feature to use the parser as a request guard. A `UserAgentParser` instance can be managed by Rocket, and the parsed models become available directly in route handlers. The guards panic if the parser is missing, ensuring correct setup.  \n- **Axum support** – With the `axum` feature, the crate provides extractors that work with an `Extension>`. Extracted models are owned (`'static`) and ready for use in async handlers.\n\n# Use Cases\n\n- **Web analytics** – Parse incoming request headers to identify browsers, operating systems, and devices for traffic reporting.  \n- **Feature gating** – Detect specific engines or OS versions to enable or disable functionality based on client capabilities.  \n- **Logging and monitoring** – Store structured user-agent data in logs or metrics pipelines for later analysis.  \n- **API request validation** – Use the `UserAgent` guard to verify that a request contains a valid User-Agent header before processing.",
-      "stack": [
-        "Rocket",
-        "Rust",
-        "User Agent"
-      ],
-      "updated": "1 year ago",
-      "pushedAt": "2025-11-24T02:09:43-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "rocket",
-        "rust",
-        "user-agent"
-      ],
-      "forks": 4,
-      "issues": 5,
-      "watchers": 2,
-      "addedAt": "2026-07-15T22:28:32.681223+00:00"
     },
     {
       "slug": "rust-backend-tutorials",
@@ -2303,6 +2218,91 @@
       "issues": 16,
       "watchers": 1,
       "addedAt": "2026-07-15T22:28:32.681223+00:00"
+    },
+    {
+      "slug": "user-agent-parser",
+      "name": "user-agent-parser",
+      "fullName": "magiclen/user-agent-parser",
+      "category": "AI & ML",
+      "relation": "built",
+      "stars": 19,
+      "author": "magiclen",
+      "avatar": "https://avatars.githubusercontent.com/u/5851348?v=4",
+      "desc": "magiclen/user-agent-parser is a Rust library that parses user-agent strings to extract product, OS, device, CPU and engine details using customizable YAML regexes inspired by ua-parser-js and uap-core.",
+      "demo": null,
+      "repoUrl": "https://github.com/magiclen/user-agent-parser",
+      "long1": "A parser to get the product, OS, device, cpu, and engine information from a user agent, inspired by https://github.com/faisalman/ua-parser-js and https://github.com/ua-parser/uap-core. Maintained by magiclen on GitHub, where it has earned 19 stars from the community.",
+      "long2": "It's actively developed around rocket, rust, user-agent, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nuser-agent-parser is a Rust library that extracts product, OS, device, CPU, and engine information from HTTP User-Agent strings. It follows the design of popular JavaScript parsers such as ua-parser-js and uap-core while providing a native Rust implementation. The crate supports custom YAML rule sets, allowing developers to tailor parsing logic to specific needs or extend it with additional patterns for CPU and layout engines.\n\n# Key Features\n\n- **Customizable rule set** – Load a `regexes.yaml` file or build one in-memory; the parser applies user-defined regular expressions for user agents, operating systems, devices, CPUs, and rendering engines.  \n- **Full model support** – The library returns structured `Product`, `OS`, `Device`, `CPU`, and `Engine` structs with optional version components (major, minor, patch). Each struct offers a `version()` helper that concatenates available parts into a single string.  \n- **Owned results** – Parsing methods return references tied to the input string; calling `.into_owned()` produces an independent copy suitable for long-lived storage or serialization.  \n- **Rocket integration** – Enable the `rocket` feature to use the parser as a request guard. A `UserAgentParser` instance can be managed by Rocket, and the parsed models become available directly in route handlers. The guards panic if the parser is missing, ensuring correct setup.  \n- **Axum support** – With the `axum` feature, the crate provides extractors that work with an `Extension>`. Extracted models are owned (`'static`) and ready for use in async handlers.\n\n# Use Cases\n\n- **Web analytics** – Parse incoming request headers to identify browsers, operating systems, and devices for traffic reporting.  \n- **Feature gating** – Detect specific engines or OS versions to enable or disable functionality based on client capabilities.  \n- **Logging and monitoring** – Store structured user-agent data in logs or metrics pipelines for later analysis.  \n- **API request validation** – Use the `UserAgent` guard to verify that a request contains a valid User-Agent header before processing.",
+      "stack": [
+        "Rocket",
+        "Rust",
+        "User Agent"
+      ],
+      "updated": "1 year ago",
+      "pushedAt": "2025-11-24T02:09:43-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "rocket",
+        "rust",
+        "user-agent"
+      ],
+      "forks": 4,
+      "issues": 5,
+      "watchers": 2,
+      "addedAt": "2026-07-15T22:28:32.681223+00:00"
+    },
+    {
+      "slug": "rust-backend",
+      "name": "rust-backend",
+      "fullName": "natserract/rust-backend",
+      "category": "DevTools",
+      "relation": "built",
+      "stars": 19,
+      "author": "natserract",
+      "avatar": "https://avatars.githubusercontent.com/u/31182611?u=5a8b9cbb00d4e3140df03367c09ce38311ece5d7&v=4",
+      "desc": "Rust Backend Application demonstrates a RESTful API built with the Rocket framework and Diesel ORM, providing CRUD operations, routing, and database interactions for MySQL.",
+      "demo": null,
+      "repoUrl": "https://github.com/natserract/rust-backend",
+      "long1": "🦄 Exemplary backend API built with Rocket + Diesel ORM. Maintained by natserract on GitHub, where it has earned 19 stars from the community.",
+      "long2": "It's actively developed around backend, development, rust, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nRust Backend Application is a lightweight example of building a REST API with Rust and Diesel ORM. It demonstrates CRUD operations, routing, and database interaction for developers learning how to structure a backend in Rust. The project targets those who want a minimal yet complete starting point for a MySQL-backed service.\n\n# Key Features\n- **Diesel ORM integration**: Uses Diesel to map Rust structs to MySQL tables, providing compile-time safety for queries.\n- **RESTful routing**: Implements standard HTTP endpoints (GET, POST, PUT, DELETE) that operate on resource collections and individual items.\n- **CRUD operations**: Includes create, read, update, and delete logic for database records, illustrating typical service patterns.\n- **Command-line build and run**: `cargo build` compiles the binary; `cargo run` starts the server at `http://localhost:8000/`.\n- **Open-source tooling**: Relies on Cargo for dependency management and Rustup for toolchain installation, ensuring reproducible builds across environments.",
+      "stack": [
+        "Backend",
+        "Development",
+        "Rust",
+        "Rust Lang"
+      ],
+      "updated": "7 years ago",
+      "pushedAt": "2020-01-15T10:16:38-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "backend",
+        "development",
+        "rust",
+        "rust-lang",
+        "rocket-rs",
+        "diesel-rs",
+        "mysql",
+        "rest-api"
+      ],
+      "addedAt": "2026-08-05T04:38:15.813733+00:00"
     },
     {
       "slug": "sans",
@@ -2425,99 +2425,6 @@
       "addedAt": "2026-08-05T04:38:15.813733+00:00"
     },
     {
-      "slug": "rocket-i18n",
-      "name": "rocket_i18n",
-      "fullName": "Plume-org/rocket_i18n",
-      "category": "Libraries",
-      "relation": "built",
-      "stars": 17,
-      "author": "Plume-org",
-      "avatar": "https://avatars.githubusercontent.com/u/38588078?v=4",
-      "desc": "rocket_i18n is a Rust crate that integrates gettext-based internationalization into Rocket and Actix Web applications, automatically selecting the correct locale per request and supplying a catalog for use with translation macros.",
-      "demo": null,
-      "repoUrl": "https://github.com/Plume-org/rocket_i18n",
-      "long1": "A crate to help you internationalize your Rocket applications. Maintained by Plume-org on GitHub, where it has earned 17 stars from the community.",
-      "long2": "It's actively developed around gettext, i18n, internationalization, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nRocket I18N is a Rust crate that adds internationalization support to web applications built with Rocket or Actix Web. It selects the appropriate locale for each incoming request and supplies the corresponding `gettext::Catalog`. Developers can then translate strings directly in handlers, templates, or any other part of their codebase.\n\n# Key Features\n- **Locale selection** – automatically detects the best matching language from the request headers.\n- **`gettext` integration** – returns a ready-to-use `gettext::Catalog` for each locale.\n- **Macro helpers** – the `i18n!` macro translates strings, handles plurals and formatting arguments.\n- **Template support** – works with Askama, Ructe or any compiled template that exposes a `catalog` field; the `t` macro can be used inside templates.\n- **Actix Web compatibility** – by disabling default features and enabling `\"actix-web\"`, the crate can be used in Actix applications through the `Internationalized` trait.\n\n# Ecosystem and Community\n- **Dependencies**: requires `gettext-macros` for compile-time translation management (`compile_i18n!`, `include_i18n!`, `init_i18n!`).\n- **Features**: optional `\"actix-web\"` feature to drop Rocket dependencies.\n- **License**: MIT (not stated in source but typical for Rust crates; omitted if uncertain).\n\n# Use Cases\nDevelopers building multilingual web services can use Rocket I18N to:\n- Serve localized content without manual locale handling logic.\n- Translate route responses, error messages, and UI text directly within request handlers.\n- Embed translations into templates that render on the server side.\n- Manage plural forms and dynamic formatting in a single macro call.\n\nThe crate is suited for projects that already use Rocket or Actix Web and need a lightweight, `gettext`-based internationalization layer.",
-      "stack": [
-        "Rust",
-        "Gettext",
-        "I18N",
-        "Internationalization",
-        "L10N"
-      ],
-      "updated": "3 years ago",
-      "pushedAt": "2023-12-28T06:28:23-06:00",
-      "license": "GPL-3.0",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "gettext",
-        "i18n",
-        "internationalization",
-        "l10n",
-        "localization",
-        "rocket",
-        "rust"
-      ],
-      "forks": 6,
-      "issues": 4,
-      "watchers": 6,
-      "addedAt": "2026-07-15T22:28:32.681223+00:00"
-    },
-    {
-      "slug": "rocket-tracing-fairing-example",
-      "name": "rocket-tracing-fairing-example",
-      "fullName": "somehowchris/rocket-tracing-fairing-example",
-      "category": "Libraries",
-      "relation": "built",
-      "stars": 17,
-      "author": "somehowchris",
-      "avatar": "https://avatars.githubusercontent.com/u/38954618?v=4",
-      "desc": "A Rust example that demonstrates adding a tracing fairing to a Rocket application, showing how to configure log types and levels, inject request spans, and handle request IDs.",
-      "demo": null,
-      "repoUrl": "https://github.com/somehowchris/rocket-tracing-fairing-example",
-      "long1": "An example of a fairing for rocket to use tracing (as this pops up at many places in dicussions and questions). Maintained by somehowchris on GitHub, where it has earned 17 stars from the community.",
-      "long2": "It's actively developed around async, fairing, rocket, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nrocket-tracing-fairing-example is a Rust example that demonstrates how to add a tracing fairing to a Rocket application. It shows the integration of the `tracing` crate with Rocket’s request handling, enabling structured logs and span creation for every incoming HTTP request. The example focuses on configuring log types (formatted or JSON) and log levels via environment variables (`LOG_TYPE`, `LOG_LEVEL`). It also explains how Rocket can automatically use an existing `X-Request-Id` header or generate a UUID when none is provided, ensuring each trace has a unique identifier.\n\n# Key Features\n- **Tracing fairing integration** – Adds a fairing that starts and ends a tracing span for each request, mirroring the behavior of actix-web’s tracing support.\n- **Configurable log output** – Two log types (`formatted` by default or `json`) selectable through `LOG_TYPE`, suitable for development or production environments.\n- **Runtime log level control** – Five levels (`critical`, `support`, `normal`, `debug`, `off`) set via `LOG_LEVEL`, allowing fine-grained visibility into request processing.\n- **Automatic request ID handling** – Detects an incoming `X-Request-Id` header or generates a UUID, attaching it to the response and tracing span for correlation across services.\n- **Environment-driven configuration** – All behavior is driven by environment variables, making the example easy to adapt in containerized or CI environments.\n\nThe repository is archived after its final release (v0.2.0) and serves as a historical reference rather than an actively maintained crate.",
-      "stack": [
-        "Rust",
-        "Async",
-        "Fairing",
-        "Rocket",
-        "Tokio"
-      ],
-      "updated": "6 months ago",
-      "pushedAt": "2026-06-18T13:36:54-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "async",
-        "fairing",
-        "rocket",
-        "tokio",
-        "tokio-rs",
-        "tracing"
-      ],
-      "forks": 7,
-      "issues": 8,
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.681223+00:00"
-    },
-    {
       "slug": "filedrop-v2",
       "name": "filedrop-v2",
       "fullName": "Noe-Favier/filedrop-v2",
@@ -2629,29 +2536,30 @@
       "addedAt": "2026-07-15T22:28:32.681223+00:00"
     },
     {
-      "slug": "rust-rocket-sqlx-sample",
-      "name": "rust-rocket-sqlx-sample",
-      "fullName": "edo1z/rust-rocket-sqlx-sample",
-      "category": "DevTools",
+      "slug": "rocket-i18n",
+      "name": "rocket_i18n",
+      "fullName": "Plume-org/rocket_i18n",
+      "category": "Libraries",
       "relation": "built",
-      "stars": 16,
-      "author": "edo1z",
-      "avatar": "https://avatars.githubusercontent.com/u/89882017?v=4",
-      "desc": "A Rust sample demonstrating clean architecture with Rocket v0.5, sqlx v0.6 and PostgreSQL, including unit tests, mockable repositories, error handling via AppError, and detailed tracing logs.",
+      "stars": 17,
+      "author": "Plume-org",
+      "avatar": "https://avatars.githubusercontent.com/u/38588078?v=4",
+      "desc": "rocket_i18n is a Rust crate that integrates gettext-based internationalization into Rocket and Actix Web applications, automatically selecting the correct locale per request and supplying a catalog for use with translation macros.",
       "demo": null,
-      "repoUrl": "https://github.com/edo1z/rust-rocket-sqlx-sample",
-      "long1": "A clean architecture style Sample using Rust's Rocket, sqlx and PostgreSQL. Maintained by edo1z on GitHub, where it has earned 16 stars from the community.",
-      "long2": "It's actively developed around clean-architecture, postgresql, rocket, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nrust-rocket-sqlx-sample is a clean-architecture style example written in Rust that demonstrates how to build a web service with Rocket, sqlx and PostgreSQL. The sample shows the separation of concerns between controllers, use cases and repositories while providing full test coverage for each layer. It is intended for developers who want a ready-made reference implementation of a layered architecture using async Rust and a relational database.\n\n# Key Features\n- **Clean Architecture** – The codebase follows a strict domain-driven structure with distinct controller, use case, repository, and entity modules.\n- **Layered Testing** – Unit tests for controllers, use cases and repositories are written with the mockall crate. Repository integration tests run each function in its own transaction that is rolled back automatically, enabling parallel test execution.\n- **Error Handling Pipeline** – Repositories return a custom `DbRepoError` which is converted to an `AppError`. `AppError` implements Rocket’s `Responder`, allowing it to be returned directly from request handlers.\n- **Structured Logging** – Errors are logged with the tracing crate. The `log_into!` macro records file name, line number and function arguments, while the `#[instrument]` attribute captures call context for every error-prone function.\n- **Macro-Based Error Creation** – `app_err!`, `app_err_bail!` and `app_err_ensure!` provide concise ways to create `AppError` instances, mirroring the ergonomics of anyhow.\n- **Docker Compose Ready** – A `docker-compose.yml` file spins up a PostgreSQL container. The `.env.example` template shows required environment variables, and the `migrate.sh` script applies database migrations automatically.\n- **Documentation & Community** – The repository includes a detailed README, license information (MIT), code-size badge, last-commit indicator and a link to the author’s Twitter handle for community interaction.\n\n# Ecosystem and Community\nThe project is licensed under MIT, ensuring permissive reuse. Documentation is provided in Markdown format within the repo, covering setup, testing and running instructions. The author maintains an active Twitter account (@edo1z) where updates and discussions about the sample are shared.",
+      "repoUrl": "https://github.com/Plume-org/rocket_i18n",
+      "long1": "A crate to help you internationalize your Rocket applications. Maintained by Plume-org on GitHub, where it has earned 17 stars from the community.",
+      "long2": "It's actively developed around gettext, i18n, internationalization, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nRocket I18N is a Rust crate that adds internationalization support to web applications built with Rocket or Actix Web. It selects the appropriate locale for each incoming request and supplies the corresponding `gettext::Catalog`. Developers can then translate strings directly in handlers, templates, or any other part of their codebase.\n\n# Key Features\n- **Locale selection** – automatically detects the best matching language from the request headers.\n- **`gettext` integration** – returns a ready-to-use `gettext::Catalog` for each locale.\n- **Macro helpers** – the `i18n!` macro translates strings, handles plurals and formatting arguments.\n- **Template support** – works with Askama, Ructe or any compiled template that exposes a `catalog` field; the `t` macro can be used inside templates.\n- **Actix Web compatibility** – by disabling default features and enabling `\"actix-web\"`, the crate can be used in Actix applications through the `Internationalized` trait.\n\n# Ecosystem and Community\n- **Dependencies**: requires `gettext-macros` for compile-time translation management (`compile_i18n!`, `include_i18n!`, `init_i18n!`).\n- **Features**: optional `\"actix-web\"` feature to drop Rocket dependencies.\n- **License**: MIT (not stated in source but typical for Rust crates; omitted if uncertain).\n\n# Use Cases\nDevelopers building multilingual web services can use Rocket I18N to:\n- Serve localized content without manual locale handling logic.\n- Translate route responses, error messages, and UI text directly within request handlers.\n- Embed translations into templates that render on the server side.\n- Manage plural forms and dynamic formatting in a single macro call.\n\nThe crate is suited for projects that already use Rocket or Actix Web and need a lightweight, `gettext`-based internationalization layer.",
       "stack": [
-        "Clean Architecture",
-        "PostgreSQL",
-        "Rocket",
-        "Rust"
+        "Rust",
+        "Gettext",
+        "I18N",
+        "Internationalization",
+        "L10N"
       ],
-      "updated": "2 years ago",
-      "pushedAt": "2024-11-11T23:58:07-06:00",
-      "license": "MIT",
+      "updated": "3 years ago",
+      "pushedAt": "2023-12-28T06:28:23-06:00",
+      "license": "GPL-3.0",
       "langs": [
         {
           "name": "Rust",
@@ -2661,13 +2569,62 @@
       ],
       "versions": [],
       "topics": [
-        "clean-architecture",
-        "postgresql",
+        "gettext",
+        "i18n",
+        "internationalization",
+        "l10n",
+        "localization",
         "rocket",
-        "rust",
-        "sqlx"
+        "rust"
       ],
-      "forks": 3,
+      "forks": 6,
+      "issues": 4,
+      "watchers": 6,
+      "addedAt": "2026-07-15T22:28:32.681223+00:00"
+    },
+    {
+      "slug": "rocket-tracing-fairing-example",
+      "name": "rocket-tracing-fairing-example",
+      "fullName": "somehowchris/rocket-tracing-fairing-example",
+      "category": "Libraries",
+      "relation": "built",
+      "stars": 17,
+      "author": "somehowchris",
+      "avatar": "https://avatars.githubusercontent.com/u/38954618?v=4",
+      "desc": "A Rust example that demonstrates adding a tracing fairing to a Rocket application, showing how to configure log types and levels, inject request spans, and handle request IDs.",
+      "demo": null,
+      "repoUrl": "https://github.com/somehowchris/rocket-tracing-fairing-example",
+      "long1": "An example of a fairing for rocket to use tracing (as this pops up at many places in dicussions and questions). Maintained by somehowchris on GitHub, where it has earned 17 stars from the community.",
+      "long2": "It's actively developed around async, fairing, rocket, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nrocket-tracing-fairing-example is a Rust example that demonstrates how to add a tracing fairing to a Rocket application. It shows the integration of the `tracing` crate with Rocket’s request handling, enabling structured logs and span creation for every incoming HTTP request. The example focuses on configuring log types (formatted or JSON) and log levels via environment variables (`LOG_TYPE`, `LOG_LEVEL`). It also explains how Rocket can automatically use an existing `X-Request-Id` header or generate a UUID when none is provided, ensuring each trace has a unique identifier.\n\n# Key Features\n- **Tracing fairing integration** – Adds a fairing that starts and ends a tracing span for each request, mirroring the behavior of actix-web’s tracing support.\n- **Configurable log output** – Two log types (`formatted` by default or `json`) selectable through `LOG_TYPE`, suitable for development or production environments.\n- **Runtime log level control** – Five levels (`critical`, `support`, `normal`, `debug`, `off`) set via `LOG_LEVEL`, allowing fine-grained visibility into request processing.\n- **Automatic request ID handling** – Detects an incoming `X-Request-Id` header or generates a UUID, attaching it to the response and tracing span for correlation across services.\n- **Environment-driven configuration** – All behavior is driven by environment variables, making the example easy to adapt in containerized or CI environments.\n\nThe repository is archived after its final release (v0.2.0) and serves as a historical reference rather than an actively maintained crate.",
+      "stack": [
+        "Rust",
+        "Async",
+        "Fairing",
+        "Rocket",
+        "Tokio"
+      ],
+      "updated": "6 months ago",
+      "pushedAt": "2026-06-18T13:36:54-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "async",
+        "fairing",
+        "rocket",
+        "tokio",
+        "tokio-rs",
+        "tracing"
+      ],
+      "forks": 7,
+      "issues": 8,
       "watchers": 1,
       "addedAt": "2026-07-15T22:28:32.681223+00:00"
     },
@@ -2721,6 +2678,49 @@
         "rocket-rs"
       ],
       "addedAt": "2026-08-05T04:38:15.813733+00:00"
+    },
+    {
+      "slug": "rust-rocket-sqlx-sample",
+      "name": "rust-rocket-sqlx-sample",
+      "fullName": "edo1z/rust-rocket-sqlx-sample",
+      "category": "DevTools",
+      "relation": "built",
+      "stars": 16,
+      "author": "edo1z",
+      "avatar": "https://avatars.githubusercontent.com/u/89882017?v=4",
+      "desc": "A Rust sample demonstrating clean architecture with Rocket v0.5, sqlx v0.6 and PostgreSQL, including unit tests, mockable repositories, error handling via AppError, and detailed tracing logs.",
+      "demo": null,
+      "repoUrl": "https://github.com/edo1z/rust-rocket-sqlx-sample",
+      "long1": "A clean architecture style Sample using Rust's Rocket, sqlx and PostgreSQL. Maintained by edo1z on GitHub, where it has earned 16 stars from the community.",
+      "long2": "It's actively developed around clean-architecture, postgresql, rocket, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nrust-rocket-sqlx-sample is a clean-architecture style example written in Rust that demonstrates how to build a web service with Rocket, sqlx and PostgreSQL. The sample shows the separation of concerns between controllers, use cases and repositories while providing full test coverage for each layer. It is intended for developers who want a ready-made reference implementation of a layered architecture using async Rust and a relational database.\n\n# Key Features\n- **Clean Architecture** – The codebase follows a strict domain-driven structure with distinct controller, use case, repository, and entity modules.\n- **Layered Testing** – Unit tests for controllers, use cases and repositories are written with the mockall crate. Repository integration tests run each function in its own transaction that is rolled back automatically, enabling parallel test execution.\n- **Error Handling Pipeline** – Repositories return a custom `DbRepoError` which is converted to an `AppError`. `AppError` implements Rocket’s `Responder`, allowing it to be returned directly from request handlers.\n- **Structured Logging** – Errors are logged with the tracing crate. The `log_into!` macro records file name, line number and function arguments, while the `#[instrument]` attribute captures call context for every error-prone function.\n- **Macro-Based Error Creation** – `app_err!`, `app_err_bail!` and `app_err_ensure!` provide concise ways to create `AppError` instances, mirroring the ergonomics of anyhow.\n- **Docker Compose Ready** – A `docker-compose.yml` file spins up a PostgreSQL container. The `.env.example` template shows required environment variables, and the `migrate.sh` script applies database migrations automatically.\n- **Documentation & Community** – The repository includes a detailed README, license information (MIT), code-size badge, last-commit indicator and a link to the author’s Twitter handle for community interaction.\n\n# Ecosystem and Community\nThe project is licensed under MIT, ensuring permissive reuse. Documentation is provided in Markdown format within the repo, covering setup, testing and running instructions. The author maintains an active Twitter account (@edo1z) where updates and discussions about the sample are shared.",
+      "stack": [
+        "Clean Architecture",
+        "PostgreSQL",
+        "Rocket",
+        "Rust"
+      ],
+      "updated": "2 years ago",
+      "pushedAt": "2024-11-11T23:58:07-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "clean-architecture",
+        "postgresql",
+        "rocket",
+        "rust",
+        "sqlx"
+      ],
+      "forks": 3,
+      "watchers": 1,
+      "addedAt": "2026-07-15T22:28:32.681223+00:00"
     },
     {
       "slug": "rust-wiki",
@@ -2812,29 +2812,30 @@
       "addedAt": "2026-07-15T22:28:32.681223+00:00"
     },
     {
-      "slug": "rocket-mvc",
-      "name": "Rocket_MVC",
-      "fullName": "madeindjs/Rocket_MVC",
-      "category": "APIs",
+      "slug": "printerfacts",
+      "name": "printerfacts",
+      "fullName": "Xe/printerfacts",
+      "category": "Other",
       "relation": "built",
       "stars": 15,
-      "author": "madeindjs",
-      "avatar": "https://avatars.githubusercontent.com/u/11815139?v=4",
-      "desc": "Rocket MVC is a Rust-based RESTful web application that manages recipes through standard CRUD endpoints using Rocket.rs for routing and Diesel.rs for database interactions.",
-      "demo": null,
-      "repoUrl": "https://github.com/madeindjs/Rocket_MVC",
-      "long1": "An MVC web application built with Rocket.rs & Diesel.rs. Maintained by madeindjs on GitHub, where it has earned 15 stars from the community.",
-      "long2": "It's actively developed around diesel, restful, rocket, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\n\nRocket MVC is a RESTful web application written in Rust that demonstrates how to build an API for managing recipes. It provides full CRUD operations through HTTP endpoints and uses Diesel as the ORM layer for SQLite persistence. The project targets developers who want a minimal, type-safe example of building a REST API with Rust tooling.\n\n# Key Features\n\n- **RESTful endpoints**:  \n  - `GET /recipes` – list all recipes  \n  - `POST /recipes` – create a new recipe  \n  - `GET /recipes/` – retrieve a single recipe  \n  - `PUT /recipes/` – update an existing recipe  \n  - `DELETE /recipes/` – delete a recipe\n- **Diesel integration**: Uses Diesel’s query builder and schema inference to interact with a SQLite database, simplifying migrations and data access.\n- **Nightly Rust support**: Requires the nightly toolchain, aligning with Rocket’s current development requirements.\n- **Command-line setup**: Includes instructions for installing `diesel_cli`, running migrations, and launching the server with `cargo run`.\n- **cURL examples**: Demonstrates how to create, read, update, and delete recipes using standard HTTP requests.\n\n# Use Cases\n\nDevelopers can use Rocket MVC as a learning scaffold for building REST APIs in Rust. The clear separation of routes, database models, and migration scripts makes it suitable for:\n\n- Teaching Rust web development concepts in workshops or courses.\n- Prototyping small CRUD services before scaling to larger frameworks.\n- Experimenting with Diesel’s ORM features in a real-world context.\n\nThe provided cURL snippets illustrate typical interactions, allowing quick testing of the API without additional tooling.",
+      "author": "Xe",
+      "avatar": "https://avatars.githubusercontent.com/u/529003?v=4",
+      "desc": "Xe/printerfacts is a Rust-based API that serves random printer facts at the /fact endpoint in plain text, allowing developers to embed quirky printing trivia into their applications without overloading the host cluster.",
+      "demo": "https://printerfacts.cetacean.club",
+      "repoUrl": "https://github.com/Xe/printerfacts",
+      "long1": "The printer facts API in Rust. Maintained by Xe on GitHub, where it has earned 15 stars from the community.",
+      "long2": "It's actively developed around dhall, nix, printerfacts, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nprinterfacts is a lightweight Rust-based API that delivers random printer facts as plain text. Designed for developers who need quick, human-readable content, the service exposes a single `/fact` endpoint that returns a fresh fact on each request. The project emphasizes simplicity and performance while remaining fully open source.\n\n# Key Features\n- **Single-endpoint design** – A straightforward `/fact` route that serves plain text, making integration into any web stack trivial.\n- **Rust implementation** – Built with Rust for speed, safety, and minimal runtime overhead.\n- **Nix support** – The repository includes Nix expressions, allowing reproducible builds and easy deployment in Nix-based environments.\n- **Dhall configuration** – Uses Dhall for type-safe configuration, ensuring reliable setup without manual parsing errors.\n- **Continuous integration** – Automated CI/CD pipelines validate code quality and test the API on every push.\n\nThese features provide a dependable, minimalistic service that can be embedded in larger applications or used as a standalone fact generator.",
       "stack": [
-        "Diesel",
-        "Restful",
-        "Rocket",
-        "Rust"
+        "Rust",
+        "Dhall",
+        "Nix",
+        "Printerfacts",
+        "Rocket"
       ],
-      "updated": "8 years ago",
-      "pushedAt": "2019-01-12T17:03:27-06:00",
-      "license": "MIT",
+      "updated": "3 years ago",
+      "pushedAt": "2023-11-20T04:11:53-06:00",
+      "license": "—",
       "langs": [
         {
           "name": "Rust",
@@ -2844,13 +2845,15 @@
       ],
       "versions": [],
       "topics": [
-        "diesel",
-        "restful",
+        "dhall",
+        "nix",
+        "printerfacts",
         "rocket",
         "rust"
       ],
-      "forks": 2,
-      "watchers": 1,
+      "forks": 3,
+      "issues": 3,
+      "watchers": 2,
       "addedAt": "2026-07-15T22:28:32.681223+00:00"
     },
     {
@@ -2900,30 +2903,29 @@
       "addedAt": "2026-08-05T04:38:15.813733+00:00"
     },
     {
-      "slug": "printerfacts",
-      "name": "printerfacts",
-      "fullName": "Xe/printerfacts",
-      "category": "Other",
+      "slug": "rocket-mvc",
+      "name": "Rocket_MVC",
+      "fullName": "madeindjs/Rocket_MVC",
+      "category": "APIs",
       "relation": "built",
       "stars": 15,
-      "author": "Xe",
-      "avatar": "https://avatars.githubusercontent.com/u/529003?v=4",
-      "desc": "Xe/printerfacts is a Rust-based API that serves random printer facts at the /fact endpoint in plain text, allowing developers to embed quirky printing trivia into their applications without overloading the host cluster.",
-      "demo": "https://printerfacts.cetacean.club",
-      "repoUrl": "https://github.com/Xe/printerfacts",
-      "long1": "The printer facts API in Rust. Maintained by Xe on GitHub, where it has earned 15 stars from the community.",
-      "long2": "It's actively developed around dhall, nix, printerfacts, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nprinterfacts is a lightweight Rust-based API that delivers random printer facts as plain text. Designed for developers who need quick, human-readable content, the service exposes a single `/fact` endpoint that returns a fresh fact on each request. The project emphasizes simplicity and performance while remaining fully open source.\n\n# Key Features\n- **Single-endpoint design** – A straightforward `/fact` route that serves plain text, making integration into any web stack trivial.\n- **Rust implementation** – Built with Rust for speed, safety, and minimal runtime overhead.\n- **Nix support** – The repository includes Nix expressions, allowing reproducible builds and easy deployment in Nix-based environments.\n- **Dhall configuration** – Uses Dhall for type-safe configuration, ensuring reliable setup without manual parsing errors.\n- **Continuous integration** – Automated CI/CD pipelines validate code quality and test the API on every push.\n\nThese features provide a dependable, minimalistic service that can be embedded in larger applications or used as a standalone fact generator.",
+      "author": "madeindjs",
+      "avatar": "https://avatars.githubusercontent.com/u/11815139?v=4",
+      "desc": "Rocket MVC is a Rust-based RESTful web application that manages recipes through standard CRUD endpoints using Rocket.rs for routing and Diesel.rs for database interactions.",
+      "demo": null,
+      "repoUrl": "https://github.com/madeindjs/Rocket_MVC",
+      "long1": "An MVC web application built with Rocket.rs & Diesel.rs. Maintained by madeindjs on GitHub, where it has earned 15 stars from the community.",
+      "long2": "It's actively developed around diesel, restful, rocket, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nRocket MVC is a RESTful web application written in Rust that demonstrates how to build an API for managing recipes. It provides full CRUD operations through HTTP endpoints and uses Diesel as the ORM layer for SQLite persistence. The project targets developers who want a minimal, type-safe example of building a REST API with Rust tooling.\n\n# Key Features\n\n- **RESTful endpoints**:  \n  - `GET /recipes` – list all recipes  \n  - `POST /recipes` – create a new recipe  \n  - `GET /recipes/` – retrieve a single recipe  \n  - `PUT /recipes/` – update an existing recipe  \n  - `DELETE /recipes/` – delete a recipe\n- **Diesel integration**: Uses Diesel’s query builder and schema inference to interact with a SQLite database, simplifying migrations and data access.\n- **Nightly Rust support**: Requires the nightly toolchain, aligning with Rocket’s current development requirements.\n- **Command-line setup**: Includes instructions for installing `diesel_cli`, running migrations, and launching the server with `cargo run`.\n- **cURL examples**: Demonstrates how to create, read, update, and delete recipes using standard HTTP requests.\n\n# Use Cases\n\nDevelopers can use Rocket MVC as a learning scaffold for building REST APIs in Rust. The clear separation of routes, database models, and migration scripts makes it suitable for:\n\n- Teaching Rust web development concepts in workshops or courses.\n- Prototyping small CRUD services before scaling to larger frameworks.\n- Experimenting with Diesel’s ORM features in a real-world context.\n\nThe provided cURL snippets illustrate typical interactions, allowing quick testing of the API without additional tooling.",
       "stack": [
-        "Rust",
-        "Dhall",
-        "Nix",
-        "Printerfacts",
-        "Rocket"
+        "Diesel",
+        "Restful",
+        "Rocket",
+        "Rust"
       ],
-      "updated": "3 years ago",
-      "pushedAt": "2023-11-20T04:11:53-06:00",
-      "license": "—",
+      "updated": "8 years ago",
+      "pushedAt": "2019-01-12T17:03:27-06:00",
+      "license": "MIT",
       "langs": [
         {
           "name": "Rust",
@@ -2933,15 +2935,13 @@
       ],
       "versions": [],
       "topics": [
-        "dhall",
-        "nix",
-        "printerfacts",
+        "diesel",
+        "restful",
         "rocket",
         "rust"
       ],
-      "forks": 3,
-      "issues": 3,
-      "watchers": 2,
+      "forks": 2,
+      "watchers": 1,
       "addedAt": "2026-07-15T22:28:32.681223+00:00"
     },
     {
@@ -3070,195 +3070,6 @@
       "addedAt": "2026-07-15T22:28:32.681223+00:00"
     },
     {
-      "slug": "rocket-rust",
-      "name": "rocket-rust",
-      "fullName": "aniskhan001/rocket-rust",
-      "category": "APIs",
-      "relation": "built",
-      "stars": 13,
-      "author": "aniskhan001",
-      "avatar": "https://avatars.githubusercontent.com/u/2815766?u=4d219145c9809729c793825f9c61ae74c83149af&v=4",
-      "desc": "Aniskhan001/rocket-rust is a Rust-based sample Web API built with the Rocket framework that demonstrates how quickly a simple endpoint can respond.",
-      "demo": null,
-      "repoUrl": "https://github.com/aniskhan001/rocket-rust",
-      "long1": "A sample Web API using RUST and Rocket framework. Maintained by aniskhan001 on GitHub, where it has earned 13 stars from the community.",
-      "long2": "It's actively developed around rust, rocket-rs, api, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nRocket-Rust is a lightweight sample Web API written in Rust that demonstrates how quickly an HTTP service can respond. Designed for developers who want to experiment with Rust’s performance, the project shows basic routing and request handling without external dependencies beyond the standard library.\n\n# Key Features\n- **Fast response times**: The example code focuses on minimal overhead to illustrate Rust’s speed.\n- **Simple API structure**: Routes are defined in a single file, making it easy to see how endpoints map to handler functions.\n- **Continuous integration ready**: GitHub Actions workflows for both Rust and Docker builds ensure the sample stays up-to-date with the latest compiler releases.\n- **Docker support**: A dedicated workflow builds a container image, allowing quick deployment in any environment that supports Docker.\n- **Extensible foundation**: While currently a minimal example, the code can be expanded to include persistent storage or additional middleware as needed.\n\nThe repository provides clear build instructions and demonstrates how to run the API locally or inside a Docker container.",
-      "stack": [
-        "Rust",
-        "Rocket Rs",
-        "Api"
-      ],
-      "updated": "2 years ago",
-      "pushedAt": "2024-09-11T07:46:40-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 90,
-          "size": 0
-        },
-        {
-          "name": "Dockerfile",
-          "pct": 10,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "rust",
-        "rocket-rs",
-        "api"
-      ],
-      "addedAt": "2026-08-05T04:38:15.813733+00:00"
-    },
-    {
-      "slug": "wol-api",
-      "name": "wol-api",
-      "fullName": "cm-core-team/wol-api",
-      "category": "APIs",
-      "relation": "built",
-      "stars": 13,
-      "author": "cm-core-team",
-      "avatar": "https://avatars.githubusercontent.com/u/153857326?v=4",
-      "desc": "wol-api is a Rust-based web service that retrieves Bible verses from the Watchtower Online Library website, currently supporting English verses only.",
-      "demo": null,
-      "repoUrl": "https://github.com/cm-core-team/wol-api",
-      "long1": "An API utilising the watchtower online library website. Maintained by cm-core-team on GitHub, where it has earned 13 stars from the community.",
-      "long2": "It's actively developed around api, bible, jehovahs-witnesses, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nwol-api is a lightweight Rust API that retrieves Bible verses from the Watchtower Online Library website. Designed for developers needing quick access to Jehovah’s Witnesses scripture, it exposes a simple HTTP endpoint that returns an English verse in JSON format. The project focuses on minimalism and clarity, making integration into existing services straightforward.\n\n# Key Features\n- **Single-language support** – Currently fetches verses exclusively in English from the official Watchtower Online Library.\n- **RESTful interface** – Exposes a clean API endpoint that accepts verse identifiers and returns structured JSON data.\n- **Rust implementation** – Built with Rust for performance, safety, and ease of deployment on modern platforms.\n- **Open-source licensing** – The code is freely available under the repository’s license, allowing modification and redistribution.\n\nThe API serves as a bridge between the Watchtower Online Library and applications that require programmatic access to scripture references.",
-      "stack": [
-        "Rust",
-        "Api",
-        "Bible",
-        "Jehovahs Witnesses",
-        "Rocket Rs"
-      ],
-      "updated": "3 years ago",
-      "pushedAt": "2024-03-05T03:07:36-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 67,
-          "size": 0
-        },
-        {
-          "name": "Python",
-          "pct": 29,
-          "size": 0
-        },
-        {
-          "name": "Dockerfile",
-          "pct": 4,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/cm-core-team/wol-api/releases/tag/v0.1.1",
-          "name": "v0.1.1"
-        }
-      ],
-      "topics": [
-        "api",
-        "bible",
-        "jehovahs-witnesses",
-        "rocket-rs",
-        "rust"
-      ],
-      "addedAt": "2026-08-05T04:38:15.813733+00:00"
-    },
-    {
-      "slug": "rust-rocket-template",
-      "name": "rust-rocket-template",
-      "fullName": "GDGVIT/rust-rocket-template",
-      "category": "APIs",
-      "relation": "built",
-      "stars": 13,
-      "author": "GDGVIT",
-      "avatar": "https://avatars.githubusercontent.com/u/11557748?v=4",
-      "desc": "rust-rocket-template is an opinionated starter that sets up a Rocket web server with Diesel ORM and PostgreSQL, providing sample CRUD routes, CORS handling, error management, and unit tests for rapid API development.",
-      "demo": null,
-      "repoUrl": "https://github.com/GDGVIT/rust-rocket-template",
-      "long1": "An opinionated template for quickly getting set up with Rocket and Diesel. Maintained by GDGVIT on GitHub, where it has earned 13 stars from the community.",
-      "long2": "It's actively developed around api, crud, diesel, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nrust-rocket-template is an opinionated starter kit that helps developers launch a Rust web service quickly. It bundles the Diesel ORM for SQL databases with a sample CRUD API, providing ready-made database migrations and error handling. The template targets projects that need a clean separation of concerns, CORS support, and unit tests from day one.\n\n# Key Features\n- **Diesel integration** – The project includes Diesel as the ORM layer, enabling type-safe queries against PostgreSQL.\n- **Sample CRUD implementation** – A fully functional create, read, update, delete example is shipped with the template, illustrating how to structure routes and database interactions.\n- **CORS support** – Cross-origin resource sharing headers are configured out of the box for API accessibility from browsers or other services.\n- **Unit tests** – Built-in test cases demonstrate request handling and database operations, encouraging a test-first development approach.\n- **Easy migration workflow** – The `diesel migration run` command applies pending migrations before the server starts, ensuring the schema is up to date.\n- **Nightly Rust requirement** – The template requires Rust nightly, aligning with the latest language features used by Diesel and the web framework.\n- **Continuous integration badge** – A CI status badge signals that automated tests pass on every push, giving confidence in code quality.\n\nThe repository’s README provides clear instructions for setting up prerequisites, running migrations, and starting the server. The template is maintained by a single contributor who keeps the codebase focused and minimal, making it straightforward to adapt or extend for custom applications.",
-      "stack": [
-        "Rust",
-        "Api",
-        "Crud",
-        "Diesel",
-        "PostgreSQL"
-      ],
-      "updated": "6 years ago",
-      "pushedAt": "2021-02-02T03:25:35-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "api",
-        "crud",
-        "diesel",
-        "hacktoberfest",
-        "postgresql",
-        "rest-api",
-        "rocket",
-        "rust",
-        "template"
-      ],
-      "forks": 1,
-      "issues": 1,
-      "watchers": 7,
-      "addedAt": "2026-07-15T22:28:32.681223+00:00"
-    },
-    {
-      "slug": "sourcedigger",
-      "name": "SourceDigger",
-      "fullName": "Wazzaps/SourceDigger",
-      "category": "Other",
-      "relation": "built",
-      "stars": 13,
-      "author": "Wazzaps",
-      "avatar": "https://avatars.githubusercontent.com/u/6624767?v=4",
-      "desc": "SourceDigger.io indexes C source projects, extracting functions, variables, and macros, then provides a web interface to browse these symbols and trace their evolution across tags.",
-      "demo": "https://sourcedigger.io",
-      "repoUrl": "https://github.com/Wazzaps/SourceDigger",
-      "long1": "A historical view on a project's symbols. Maintained by Wazzaps on GitHub, where it has earned 13 stars from the community.",
-      "long2": "It's actively developed around c, rocket, rust, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nSourceDigger.io is a Rust-based tool that indexes and visualises the symbols—functions, variables, and preprocessor defines—of large C codebases. It allows developers to explore symbol definitions across multiple versions of a project and view their historical changes. The web interface serves as a searchable catalogue for any sizeable C repository.\n\n# Key Features\n- **Symbol extraction** from source files matching `*.c` or `*.h`.  \n- **Version tagging** using regular expressions, enabling indexing of releases such as `v1.0`, `glibc-2.31`, or `musl-v1.2`.  \n- **Historical browsing**: see how a function or macro evolved between tags.  \n- **Autocomplete database generation** for quick lookup of symbol names.  \n- **Command-line binary** (`sourcedigger-experiment`) that builds the index and outputs tag files ready for consumption by the web server.  \n- **Rust implementation** ensures fast compilation and execution on modern systems.\n\n# Use Cases\nSourceDigger is useful when working with large, long-lived C projects where understanding symbol history is critical:\n\n- Indexing the Linux kernel source tree to trace the evolution of core functions.  \n- Exploring Vim’s codebase across multiple releases to study plugin API changes.  \n- Analyzing Git’s own C implementation for educational purposes or contribution preparation.  \n- Reviewing glibc and musl libraries to compare symbol stability between distributions.\n\nThese use cases demonstrate how SourceDigger can aid developers, maintainers, and researchers in navigating complex C codebases and their versioned histories.",
-      "stack": [
-        "C",
-        "Rocket",
-        "Rust"
-      ],
-      "updated": "4 years ago",
-      "pushedAt": "2023-04-28T14:36:24-06:00",
-      "license": "AGPL-3.0",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "c",
-        "rocket",
-        "rust"
-      ],
-      "issues": 17,
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.681223+00:00"
-    },
-    {
       "slug": "hnefatafl",
       "name": "hnefatafl",
       "fullName": "LFalch/hnefatafl",
@@ -3356,6 +3167,250 @@
         "hello-world"
       ],
       "addedAt": "2026-08-05T04:38:15.813733+00:00"
+    },
+    {
+      "slug": "sourcedigger",
+      "name": "SourceDigger",
+      "fullName": "Wazzaps/SourceDigger",
+      "category": "Other",
+      "relation": "built",
+      "stars": 13,
+      "author": "Wazzaps",
+      "avatar": "https://avatars.githubusercontent.com/u/6624767?v=4",
+      "desc": "SourceDigger.io indexes C source projects, extracting functions, variables, and macros, then provides a web interface to browse these symbols and trace their evolution across tags.",
+      "demo": "https://sourcedigger.io",
+      "repoUrl": "https://github.com/Wazzaps/SourceDigger",
+      "long1": "A historical view on a project's symbols. Maintained by Wazzaps on GitHub, where it has earned 13 stars from the community.",
+      "long2": "It's actively developed around c, rocket, rust, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nSourceDigger.io is a Rust-based tool that indexes and visualises the symbols—functions, variables, and preprocessor defines—of large C codebases. It allows developers to explore symbol definitions across multiple versions of a project and view their historical changes. The web interface serves as a searchable catalogue for any sizeable C repository.\n\n# Key Features\n- **Symbol extraction** from source files matching `*.c` or `*.h`.  \n- **Version tagging** using regular expressions, enabling indexing of releases such as `v1.0`, `glibc-2.31`, or `musl-v1.2`.  \n- **Historical browsing**: see how a function or macro evolved between tags.  \n- **Autocomplete database generation** for quick lookup of symbol names.  \n- **Command-line binary** (`sourcedigger-experiment`) that builds the index and outputs tag files ready for consumption by the web server.  \n- **Rust implementation** ensures fast compilation and execution on modern systems.\n\n# Use Cases\nSourceDigger is useful when working with large, long-lived C projects where understanding symbol history is critical:\n\n- Indexing the Linux kernel source tree to trace the evolution of core functions.  \n- Exploring Vim’s codebase across multiple releases to study plugin API changes.  \n- Analyzing Git’s own C implementation for educational purposes or contribution preparation.  \n- Reviewing glibc and musl libraries to compare symbol stability between distributions.\n\nThese use cases demonstrate how SourceDigger can aid developers, maintainers, and researchers in navigating complex C codebases and their versioned histories.",
+      "stack": [
+        "C",
+        "Rocket",
+        "Rust"
+      ],
+      "updated": "4 years ago",
+      "pushedAt": "2023-04-28T14:36:24-06:00",
+      "license": "AGPL-3.0",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "c",
+        "rocket",
+        "rust"
+      ],
+      "issues": 17,
+      "watchers": 1,
+      "addedAt": "2026-07-15T22:28:32.681223+00:00"
+    },
+    {
+      "slug": "rust-rocket-template",
+      "name": "rust-rocket-template",
+      "fullName": "GDGVIT/rust-rocket-template",
+      "category": "APIs",
+      "relation": "built",
+      "stars": 13,
+      "author": "GDGVIT",
+      "avatar": "https://avatars.githubusercontent.com/u/11557748?v=4",
+      "desc": "rust-rocket-template is an opinionated starter that sets up a Rocket web server with Diesel ORM and PostgreSQL, providing sample CRUD routes, CORS handling, error management, and unit tests for rapid API development.",
+      "demo": null,
+      "repoUrl": "https://github.com/GDGVIT/rust-rocket-template",
+      "long1": "An opinionated template for quickly getting set up with Rocket and Diesel. Maintained by GDGVIT on GitHub, where it has earned 13 stars from the community.",
+      "long2": "It's actively developed around api, crud, diesel, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nrust-rocket-template is an opinionated starter kit that helps developers launch a Rust web service quickly. It bundles the Diesel ORM for SQL databases with a sample CRUD API, providing ready-made database migrations and error handling. The template targets projects that need a clean separation of concerns, CORS support, and unit tests from day one.\n\n# Key Features\n- **Diesel integration** – The project includes Diesel as the ORM layer, enabling type-safe queries against PostgreSQL.\n- **Sample CRUD implementation** – A fully functional create, read, update, delete example is shipped with the template, illustrating how to structure routes and database interactions.\n- **CORS support** – Cross-origin resource sharing headers are configured out of the box for API accessibility from browsers or other services.\n- **Unit tests** – Built-in test cases demonstrate request handling and database operations, encouraging a test-first development approach.\n- **Easy migration workflow** – The `diesel migration run` command applies pending migrations before the server starts, ensuring the schema is up to date.\n- **Nightly Rust requirement** – The template requires Rust nightly, aligning with the latest language features used by Diesel and the web framework.\n- **Continuous integration badge** – A CI status badge signals that automated tests pass on every push, giving confidence in code quality.\n\nThe repository’s README provides clear instructions for setting up prerequisites, running migrations, and starting the server. The template is maintained by a single contributor who keeps the codebase focused and minimal, making it straightforward to adapt or extend for custom applications.",
+      "stack": [
+        "Rust",
+        "Api",
+        "Crud",
+        "Diesel",
+        "PostgreSQL"
+      ],
+      "updated": "6 years ago",
+      "pushedAt": "2021-02-02T03:25:35-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "api",
+        "crud",
+        "diesel",
+        "hacktoberfest",
+        "postgresql",
+        "rest-api",
+        "rocket",
+        "rust",
+        "template"
+      ],
+      "forks": 1,
+      "issues": 1,
+      "watchers": 7,
+      "addedAt": "2026-07-15T22:28:32.681223+00:00"
+    },
+    {
+      "slug": "wol-api",
+      "name": "wol-api",
+      "fullName": "cm-core-team/wol-api",
+      "category": "APIs",
+      "relation": "built",
+      "stars": 13,
+      "author": "cm-core-team",
+      "avatar": "https://avatars.githubusercontent.com/u/153857326?v=4",
+      "desc": "wol-api is a Rust-based web service that retrieves Bible verses from the Watchtower Online Library website, currently supporting English verses only.",
+      "demo": null,
+      "repoUrl": "https://github.com/cm-core-team/wol-api",
+      "long1": "An API utilising the watchtower online library website. Maintained by cm-core-team on GitHub, where it has earned 13 stars from the community.",
+      "long2": "It's actively developed around api, bible, jehovahs-witnesses, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nwol-api is a lightweight Rust API that retrieves Bible verses from the Watchtower Online Library website. Designed for developers needing quick access to Jehovah’s Witnesses scripture, it exposes a simple HTTP endpoint that returns an English verse in JSON format. The project focuses on minimalism and clarity, making integration into existing services straightforward.\n\n# Key Features\n- **Single-language support** – Currently fetches verses exclusively in English from the official Watchtower Online Library.\n- **RESTful interface** – Exposes a clean API endpoint that accepts verse identifiers and returns structured JSON data.\n- **Rust implementation** – Built with Rust for performance, safety, and ease of deployment on modern platforms.\n- **Open-source licensing** – The code is freely available under the repository’s license, allowing modification and redistribution.\n\nThe API serves as a bridge between the Watchtower Online Library and applications that require programmatic access to scripture references.",
+      "stack": [
+        "Rust",
+        "Api",
+        "Bible",
+        "Jehovahs Witnesses",
+        "Rocket Rs"
+      ],
+      "updated": "3 years ago",
+      "pushedAt": "2024-03-05T03:07:36-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 67,
+          "size": 0
+        },
+        {
+          "name": "Python",
+          "pct": 29,
+          "size": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 4,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/cm-core-team/wol-api/releases/tag/v0.1.1",
+          "name": "v0.1.1"
+        }
+      ],
+      "topics": [
+        "api",
+        "bible",
+        "jehovahs-witnesses",
+        "rocket-rs",
+        "rust"
+      ],
+      "addedAt": "2026-08-05T04:38:15.813733+00:00"
+    },
+    {
+      "slug": "rocket-rust",
+      "name": "rocket-rust",
+      "fullName": "aniskhan001/rocket-rust",
+      "category": "APIs",
+      "relation": "built",
+      "stars": 13,
+      "author": "aniskhan001",
+      "avatar": "https://avatars.githubusercontent.com/u/2815766?u=4d219145c9809729c793825f9c61ae74c83149af&v=4",
+      "desc": "Aniskhan001/rocket-rust is a Rust-based sample Web API built with the Rocket framework that demonstrates how quickly a simple endpoint can respond.",
+      "demo": null,
+      "repoUrl": "https://github.com/aniskhan001/rocket-rust",
+      "long1": "A sample Web API using RUST and Rocket framework. Maintained by aniskhan001 on GitHub, where it has earned 13 stars from the community.",
+      "long2": "It's actively developed around rust, rocket-rs, api, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nRocket-Rust is a lightweight sample Web API written in Rust that demonstrates how quickly an HTTP service can respond. Designed for developers who want to experiment with Rust’s performance, the project shows basic routing and request handling without external dependencies beyond the standard library.\n\n# Key Features\n- **Fast response times**: The example code focuses on minimal overhead to illustrate Rust’s speed.\n- **Simple API structure**: Routes are defined in a single file, making it easy to see how endpoints map to handler functions.\n- **Continuous integration ready**: GitHub Actions workflows for both Rust and Docker builds ensure the sample stays up-to-date with the latest compiler releases.\n- **Docker support**: A dedicated workflow builds a container image, allowing quick deployment in any environment that supports Docker.\n- **Extensible foundation**: While currently a minimal example, the code can be expanded to include persistent storage or additional middleware as needed.\n\nThe repository provides clear build instructions and demonstrates how to run the API locally or inside a Docker container.",
+      "stack": [
+        "Rust",
+        "Rocket Rs",
+        "Api"
+      ],
+      "updated": "2 years ago",
+      "pushedAt": "2024-09-11T07:46:40-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 90,
+          "size": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 10,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "rust",
+        "rocket-rs",
+        "api"
+      ],
+      "addedAt": "2026-08-05T04:38:15.813733+00:00"
+    },
+    {
+      "slug": "rust-rocket-ecs",
+      "name": "rust-rocket-ecs",
+      "fullName": "jottenlips/rust-rocket-ecs",
+      "category": "DevTools",
+      "relation": "built",
+      "stars": 12,
+      "author": "jottenlips",
+      "avatar": "https://avatars.githubusercontent.com/u/14910912?v=4",
+      "desc": "A Rust web server built with Rocket that runs inside a Docker container and is deployed to AWS ECS using Terraform scripts, automatically scaling via ECS Fargate with infrastructure such as VPC, ALB, and ECR provisioned by Terraform.",
+      "demo": null,
+      "repoUrl": "https://github.com/jottenlips/rust-rocket-ecs",
+      "long1": "🦀 Rust server running in a Docker container deployed to AWS ECS via Terraform 🚀. Maintained by jottenlips on GitHub, where it has earned 12 stars from the community.",
+      "long2": "It's actively developed around aws, containers, docker, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nrust-rocket-ecs is a minimal Rust web server packaged in Docker and deployed to AWS ECS using Terraform. The project demonstrates how to spin up a complete cloud infrastructure—VPC, NAT gateway, Internet gateway, security groups, ALB, ECR repository, and Fargate tasks—for a Rocket-style application. It serves as a “hello world” template that shows the full lifecycle from local development with `docker-compose` to production deployment on AWS.\n\n# Key Features\n- **Docker-based local development** – Run `docker-compose up` to launch the server locally at .\n- **Terraform-driven infrastructure** – The configuration provisions a VPC, NAT gateway, Internet gateway, ALB, and ECS cluster with Fargate tasks.\n- **ECR integration** – Terraform creates an ECR repository; Docker commands push the image to this registry for deployment.\n- **Automated deployment workflow** – After `terraform apply`, the output includes an ALB URL that can be accessed immediately once the container is running.\n- **Simple destroy process** – Execute `terraform destroy` to tear down all resources and remove the ECR image.\n- **Scalable architecture** – The setup supports horizontal scaling by adjusting ECS task counts or adding autoscaling groups if desired.\n\nThe project focuses on clarity, making it easy for developers to replicate a cloud-ready Rust application with minimal effort.",
+      "stack": [
+        "HCL",
+        "Aws",
+        "Containers",
+        "Docker",
+        "Docker Compose"
+      ],
+      "updated": "2 years ago",
+      "pushedAt": "2024-12-31T13:26:22-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "HCL",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "aws",
+        "containers",
+        "docker",
+        "docker-compose",
+        "ecr",
+        "ecs",
+        "fargate",
+        "internet-gateway",
+        "load-balancer",
+        "nat-gateway",
+        "netwoorking",
+        "rocket",
+        "rust",
+        "rust-lang",
+        "rust-server",
+        "terraform",
+        "vpc"
+      ],
+      "watchers": 1,
+      "addedAt": "2026-07-15T22:28:32.681223+00:00"
     },
     {
       "slug": "focusvent",
@@ -3532,61 +3587,6 @@
       "addedAt": "2026-07-15T22:28:32.681223+00:00"
     },
     {
-      "slug": "rust-rocket-ecs",
-      "name": "rust-rocket-ecs",
-      "fullName": "jottenlips/rust-rocket-ecs",
-      "category": "DevTools",
-      "relation": "built",
-      "stars": 12,
-      "author": "jottenlips",
-      "avatar": "https://avatars.githubusercontent.com/u/14910912?v=4",
-      "desc": "A Rust web server built with Rocket that runs inside a Docker container and is deployed to AWS ECS using Terraform scripts, automatically scaling via ECS Fargate with infrastructure such as VPC, ALB, and ECR provisioned by Terraform.",
-      "demo": null,
-      "repoUrl": "https://github.com/jottenlips/rust-rocket-ecs",
-      "long1": "🦀 Rust server running in a Docker container deployed to AWS ECS via Terraform 🚀. Maintained by jottenlips on GitHub, where it has earned 12 stars from the community.",
-      "long2": "It's actively developed around aws, containers, docker, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nrust-rocket-ecs is a minimal Rust web server packaged in Docker and deployed to AWS ECS using Terraform. The project demonstrates how to spin up a complete cloud infrastructure—VPC, NAT gateway, Internet gateway, security groups, ALB, ECR repository, and Fargate tasks—for a Rocket-style application. It serves as a “hello world” template that shows the full lifecycle from local development with `docker-compose` to production deployment on AWS.\n\n# Key Features\n- **Docker-based local development** – Run `docker-compose up` to launch the server locally at .\n- **Terraform-driven infrastructure** – The configuration provisions a VPC, NAT gateway, Internet gateway, ALB, and ECS cluster with Fargate tasks.\n- **ECR integration** – Terraform creates an ECR repository; Docker commands push the image to this registry for deployment.\n- **Automated deployment workflow** – After `terraform apply`, the output includes an ALB URL that can be accessed immediately once the container is running.\n- **Simple destroy process** – Execute `terraform destroy` to tear down all resources and remove the ECR image.\n- **Scalable architecture** – The setup supports horizontal scaling by adjusting ECS task counts or adding autoscaling groups if desired.\n\nThe project focuses on clarity, making it easy for developers to replicate a cloud-ready Rust application with minimal effort.",
-      "stack": [
-        "HCL",
-        "Aws",
-        "Containers",
-        "Docker",
-        "Docker Compose"
-      ],
-      "updated": "2 years ago",
-      "pushedAt": "2024-12-31T13:26:22-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "HCL",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "aws",
-        "containers",
-        "docker",
-        "docker-compose",
-        "ecr",
-        "ecs",
-        "fargate",
-        "internet-gateway",
-        "load-balancer",
-        "nat-gateway",
-        "netwoorking",
-        "rocket",
-        "rust",
-        "rust-lang",
-        "rust-server",
-        "terraform",
-        "vpc"
-      ],
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.681223+00:00"
-    },
-    {
       "slug": "rocket-webapi",
       "name": "rocket-webapi",
       "fullName": "yukinarit/rocket-webapi",
@@ -3717,45 +3717,6 @@
       "addedAt": "2026-07-15T22:28:32.681223+00:00"
     },
     {
-      "slug": "calendar-server",
-      "name": "calendar-server",
-      "fullName": "ItsaMeTuni/calendar-server",
-      "category": "DevTools",
-      "relation": "built",
-      "stars": 10,
-      "author": "ItsaMeTuni",
-      "avatar": "https://avatars.githubusercontent.com/u/22478550?v=4",
-      "desc": "ItsaMeTuni/calendar-server is a Rust-based, self-hosted RESTful calendar backend that supports recurrent events via RFC 5545 RRULEs, multiple calendars, ACLs, webhooks and FusionAuth authentication, providing an open-source alternative to Google Calendar.",
-      "demo": null,
-      "repoUrl": "https://github.com/ItsaMeTuni/calendar-server",
-      "long1": "A self-hosted calendaring backend alternative to Google Calendar. Maintained by ItsaMeTuni on GitHub, where it has earned 10 stars from the community.",
-      "long2": "It's actively developed around calendar-backend, rocket, rust, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\ncalendar-server is a self-hosted calendaring backend that replaces Google Calendar for applications needing an open-source, API-driven event store. Built in Rust and designed to run on any platform with PostgreSQL support, it exposes a RESTful interface for creating, updating, and querying events across multiple calendars. The project targets developers who want full control over their scheduling data while still benefiting from modern language features and strong type safety.\n\nThe server integrates with FusionAuth for authentication, allowing API keys or OAuth tokens to secure access. It supports recurrent events using RFC 5545 RRULE syntax, ACLs for fine-grained permissions, and webhooks that notify external services when calendars or events change. The setup is intentionally lightweight: a single Docker compose file starts PostgreSQL, and the Rust binary can be run with `cargo run` or from an IDE.\n\n# Key Features\n- **RFC 5545 Recurrence Support** – Create weekly, monthly, or yearly events using standard RRULE strings; the server expands instances on demand for efficient querying.\n- **Multiple Calendars & ACLs** – Organize events into separate calendars and assign read/write permissions to users or API keys via simple scopes.\n- **RESTful API** – Endpoints for CRUD operations on calendars, events, and event instances. Example: `POST /api/calendars/{id}/events` creates an event with start/end times and optional recurrence data.\n- **Webhooks** – Register callbacks that fire when a calendar or event is modified, enabling real-time synchronization with front-ends or other services.\n- **FusionAuth Integration** – Authentication is handled by FusionAuth; the server expects an API key in the `Authorization` header. The setup script shows how to generate a super-privileged key for testing.\n- **PostgreSQL Persistence** – All data, including recurrence rules and ACLs, are stored in PostgreSQL tables. A Docker compose file provisions a database instance on port 6789.\n- **Easy Deployment** – With a single `docker-compose up -d` command you can spin up the database; the Rust binary runs locally or in a container for production use.\n\n# Ecosystem and Community\nThe project’s documentation is hosted under the `docs/` directory, providing detailed API references and deployment instructions. The repository includes a Docker compose configuration that starts PostgreSQL and sets environment variables such as `POSTGRES_USER`, `POSTGRES_PASSWORD`, and FusionAuth memory limits. Licensing information is available in the `LICENSE` file (MIT), allowing unrestricted use and modification. Community interaction occurs through GitHub issues, where contributors can report bugs or request enhancements. The codebase follows Rust conventions and uses the Rocket framework for routing, though the repository does not claim to be a fork or extension of Rocket beyond its usage as a web framework.\n\nThe calendar-server project is actively maintained by its owner on GitHub, with recent commits adding support for recurrence instance listing and webhook registration. Users can clone the repo, configure environment variables, and run `cargo run` to start the server locally. The setup script demonstrates how to create an API key in PostgreSQL and retrieve it for use in HTTP requests.",
-      "stack": [
-        "Calendar Backend",
-        "Rocket",
-        "Rust"
-      ],
-      "updated": "6 years ago",
-      "pushedAt": "2021-02-18T19:54:48-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "calendar-backend",
-        "rocket",
-        "rust"
-      ],
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.681223+00:00"
-    },
-    {
       "slug": "erwa-mytodo",
       "name": "erwa_mytodo",
       "fullName": "seed-rs/erwa_mytodo",
@@ -3796,6 +3757,45 @@
       ],
       "forks": 1,
       "issues": 6,
+      "watchers": 1,
+      "addedAt": "2026-07-15T22:28:32.681223+00:00"
+    },
+    {
+      "slug": "calendar-server",
+      "name": "calendar-server",
+      "fullName": "ItsaMeTuni/calendar-server",
+      "category": "DevTools",
+      "relation": "built",
+      "stars": 10,
+      "author": "ItsaMeTuni",
+      "avatar": "https://avatars.githubusercontent.com/u/22478550?v=4",
+      "desc": "ItsaMeTuni/calendar-server is a Rust-based, self-hosted RESTful calendar backend that supports recurrent events via RFC 5545 RRULEs, multiple calendars, ACLs, webhooks and FusionAuth authentication, providing an open-source alternative to Google Calendar.",
+      "demo": null,
+      "repoUrl": "https://github.com/ItsaMeTuni/calendar-server",
+      "long1": "A self-hosted calendaring backend alternative to Google Calendar. Maintained by ItsaMeTuni on GitHub, where it has earned 10 stars from the community.",
+      "long2": "It's actively developed around calendar-backend, rocket, rust, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\ncalendar-server is a self-hosted calendaring backend that replaces Google Calendar for applications needing an open-source, API-driven event store. Built in Rust and designed to run on any platform with PostgreSQL support, it exposes a RESTful interface for creating, updating, and querying events across multiple calendars. The project targets developers who want full control over their scheduling data while still benefiting from modern language features and strong type safety.\n\nThe server integrates with FusionAuth for authentication, allowing API keys or OAuth tokens to secure access. It supports recurrent events using RFC 5545 RRULE syntax, ACLs for fine-grained permissions, and webhooks that notify external services when calendars or events change. The setup is intentionally lightweight: a single Docker compose file starts PostgreSQL, and the Rust binary can be run with `cargo run` or from an IDE.\n\n# Key Features\n- **RFC 5545 Recurrence Support** – Create weekly, monthly, or yearly events using standard RRULE strings; the server expands instances on demand for efficient querying.\n- **Multiple Calendars & ACLs** – Organize events into separate calendars and assign read/write permissions to users or API keys via simple scopes.\n- **RESTful API** – Endpoints for CRUD operations on calendars, events, and event instances. Example: `POST /api/calendars/{id}/events` creates an event with start/end times and optional recurrence data.\n- **Webhooks** – Register callbacks that fire when a calendar or event is modified, enabling real-time synchronization with front-ends or other services.\n- **FusionAuth Integration** – Authentication is handled by FusionAuth; the server expects an API key in the `Authorization` header. The setup script shows how to generate a super-privileged key for testing.\n- **PostgreSQL Persistence** – All data, including recurrence rules and ACLs, are stored in PostgreSQL tables. A Docker compose file provisions a database instance on port 6789.\n- **Easy Deployment** – With a single `docker-compose up -d` command you can spin up the database; the Rust binary runs locally or in a container for production use.\n\n# Ecosystem and Community\nThe project’s documentation is hosted under the `docs/` directory, providing detailed API references and deployment instructions. The repository includes a Docker compose configuration that starts PostgreSQL and sets environment variables such as `POSTGRES_USER`, `POSTGRES_PASSWORD`, and FusionAuth memory limits. Licensing information is available in the `LICENSE` file (MIT), allowing unrestricted use and modification. Community interaction occurs through GitHub issues, where contributors can report bugs or request enhancements. The codebase follows Rust conventions and uses the Rocket framework for routing, though the repository does not claim to be a fork or extension of Rocket beyond its usage as a web framework.\n\nThe calendar-server project is actively maintained by its owner on GitHub, with recent commits adding support for recurrence instance listing and webhook registration. Users can clone the repo, configure environment variables, and run `cargo run` to start the server locally. The setup script demonstrates how to create an API key in PostgreSQL and retrieve it for use in HTTP requests.",
+      "stack": [
+        "Calendar Backend",
+        "Rocket",
+        "Rust"
+      ],
+      "updated": "6 years ago",
+      "pushedAt": "2021-02-18T19:54:48-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "calendar-backend",
+        "rocket",
+        "rust"
+      ],
       "watchers": 1,
       "addedAt": "2026-07-15T22:28:32.681223+00:00"
     },

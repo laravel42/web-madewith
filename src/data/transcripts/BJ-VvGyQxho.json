@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 3,
+  "videoId": "BJ-VvGyQxho",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial explores Python’s class variables, contrasting them with instance variables to illustrate when shared data is appropriate. It walks through creating a raise‑amount variable, demonstrates accessing it via the class or an instance, explains attribute resolution order, and shows how changing a class variable affects all instances while per‑instance overrides remain local. The video also covers counting total employees with a class variable and previews class methods versus static methods for future lessons.",
+  "chapters": [
+    {
+      "title": "Recap of Instance Variables",
+      "description": "Review how instance variables are set per object.",
+      "startTime": 0.0,
+      "endTime": 35.5,
+      "slug": "recap-of-instance-variables"
+    },
+    {
+      "title": "Introducing Class Variables",
+      "description": "Define what a class variable is and why it’s useful.",
+      "startTime": 35.5,
+      "endTime": 81.0,
+      "slug": "introducing-class-variables"
+    },
+    {
+      "title": "Hard‑Coding Raise Logic",
+      "description": "Show the initial hard‑coded raise implementation and its problems.",
+      "startTime": 81.0,
+      "endTime": 130.5,
+      "slug": "hardcoding-raise-logic"
+    },
+    {
+      "title": "Problems with Hard‑Coding",
+      "description": "Explain why hard‑coding is inflexible and how to access raise amount.",
+      "startTime": 130.5,
+      "endTime": 179.0,
+      "slug": "problems-with-hardcoding"
+    },
+    {
+      "title": "Defining the Class Variable",
+      "description": "Move raise amount into a class variable at top of class.",
+      "startTime": 179.0,
+      "endTime": 234.5,
+      "slug": "defining-the-class-variable"
+    },
+    {
+      "title": "Accessing Class Variables",
+      "description": "Show accessing via class and instance, explaining attribute lookup.",
+      "startTime": 234.5,
+      "endTime": 280.0,
+      "slug": "accessing-class-variables"
+    },
+    {
+      "title": "Printing Class vs Instance Values",
+      "description": "Print class variable from both class and instances.",
+      "startTime": 280.0,
+      "endTime": 330.5,
+      "slug": "printing-class-vs-instance-values"
+    },
+    {
+      "title": "Attribute Resolution Order",
+      "description": "Explain how Python looks up attributes on instances.",
+      "startTime": 330.5,
+      "endTime": 382.0,
+      "slug": "attribute-resolution-order"
+    },
+    {
+      "title": "Namespace Inspection",
+      "description": "Show instance and class namespaces to illustrate lookup.",
+      "startTime": 382.0,
+      "endTime": 435.5,
+      "slug": "namespace-inspection"
+    },
+    {
+      "title": "Changing Class Variable Value",
+      "description": "Modify the class variable to show effect on all instances.",
+      "startTime": 435.5,
+      "endTime": 488.0,
+      "slug": "changing-class-variable-value"
+    },
+    {
+      "title": "Instance Override",
+      "description": "Show that setting on instance shadows class value.",
+      "startTime": 488.0,
+      "endTime": 540.5,
+      "slug": "instance-override"
+    },
+    {
+      "title": "Choosing `self` vs Class Access",
+      "description": "Decide whether to use instance or class reference for raise logic.",
+      "startTime": 540.5,
+      "endTime": 590.0,
+      "slug": "choosing-self-vs-class-access"
+    },
+    {
+      "title": "Class Variable Example: Counting Employees",
+      "description": "Use class variable to track total employee count.",
+      "startTime": 590.0,
+      "endTime": 642.5,
+      "slug": "class-variable-example-counting-employees"
+    },
+    {
+      "title": "Printing Total Employees",
+      "description": "Show updated count after creating instances.",
+      "startTime": 642.5,
+      "endTime": 690.0,
+      "slug": "printing-total-employees"
+    },
+    {
+      "title": "Wrap‑Up & Next Steps",
+      "description": "Summarize lessons and preview future topics.",
+      "startTime": 690.0,
+      "endTime": 701.0,
+      "slug": "wrapup-next-steps"
+    }
+  ],
+  "summary": "# Key Concepts\n\n## Class Variables vs Instance Variables\n- **Instance variables** are unique to each object (`self.name`, `self.email`).\n- **Class variables** are shared by all instances (e.g., `raise_amount`).\n\n## Creating and Using a Class Variable\n- Define at class level: `raise_amount = 0.04`.\n- Access via `Employee.raise_amount` or `instance.raise_amount`.\n- Attribute resolution checks instance first, then class.\n\n> [!TIP] When you modify the class variable, all instances see the change unless they have an overriding attribute of the same name.\n\n## Updating Class Variables\n- Changing via the class (`Employee.raise_amount = 0.05`) updates for every instance.\n- Setting on an instance (`emp1.raise_amount = 0.05`) creates a new instance attribute, shadowing the class value only for that object.\n\n## Counting Instances with a Class Variable\n- `num_of_employees = 0` at class level.\n- Increment in `__init__`: `Employee.num_of_employees += 1`.\n- This count reflects total created objects and is shared across all instances.\n\n> [!NOTE] Use class variables for data that logically belongs to the type, not a single object.\n\n## Future Topics\n- Class methods (`@classmethod`) and static methods (`@staticmethod`) will be covered next.\n\n---",
+  "transcription": "## Recap of Instance Variables\n\nHey there, how's it going everybody? In the last video we learned how to create a simple class and how to create instances of that class. We learned a lot about instance variables, which are used for data that is unique to each instance. Instance variables are these here that are set using the `self` argument that we saw before. So for example in the employee class that we created we set the names, the email and the pay in our `__init__` method and those are set for each instance of the employee that we create.\n\n## Introducing Class Variables\n\nIn the last video I briefly mentioned class variables but we didn't go into detail, and that's what we're going to learn about in this video. Class variables are variables that are shared among all instances of a class. While instance variables can be unique for each instance like our names, email, and pay, class variables should be the same for each instance. So if you look here at our employee class, what kind of data would we want to be shared among all employees? Well there's a lot of different ideas that we could probably come up with, but for this example let's say that our company gives annual raises every year. Now the amount can change from year to year, but whatever that amount is, it's going to be the same for all employees, so that would be a good candidate for a class variable.\n\n## Hard‑Coding Raise Logic\n\nNow before we actually create that class variable let's first hard code this in and see why the class variables would be a better use case. I'm going to create a method down here called `apply_raise` and remember our methods automatically take in the instance which we are going to call `self`. Now within this `apply_raise` I'm going to do a `self.pay` and I'm going to set this equal to an integer so that we have a whole number, and I'm gonna do `self.pay * 1.04`. Let's just make this 4%. So now if I was to test this down here on an instance then I can print out the employee1.dot pay and let me go ahead and copy this twice and between here I'm going to do an employee1.apply_raise. Now if I go ahead and run this, Oh actually forgot to put in the parentheses there, so now if I go ahead and run this you can see that I printed out the pay then we applied the raise and it added 4% onto our pay so we can see that it worked but there are a couple of things wrong here.\n\n## Problems with Hard‑Coding\n\nFirst it would be nice if we could access the raise amount by doing something like `employee1.raise_amount` or since it would apply to the entire class we should also be able to get the raise amount by doing `Employee.raise_amount`. Now that raise_amount attribute doesn't currently exist so we can't see that it is 4% and also what if I wanted to easily update that 4% amount? So right now it's kind of hidden within this method and for all I know it could be in multiple places throughout our code. We don't want to have to manually go in if we wanted to update this 4% we wouldn't want to have to manually go in and change these and multiple locations.\n\n## Defining the Class Variable\n\nSo let's instead pull this 4% out into a class variable and that's as easy as going up here to the top of the class and just saying that we want a raise_amount equal to one point and we'll just do that at 4%. So now instead of hard‑coding this 4% down here and our `apply_raise` method, let's go ahead and use this class variable. Now you might expect us to just be able to type in raise_amount here but if I save that and I'm going to comment out these lines so if I save that and run it you can see that I got a NameError and it says that raise_amount is not defined and that's because when we access these class variables we need to either access them through the class itself or an instance of the class.\n\n## Accessing Class Variables\n\nWithin the `apply_raise` I could either say `Employee.raise_amount` and if I save that and run it then you can see that that works or I can also access through the instance so I can do `self.raise_amount` and if I run that then you can see that that works as well. Now that might be a little confusing to you because if these are class variables and why can we access them from our instance? So let me print out a few lines here to get a better idea of what's going on.\n\n## Printing Class vs Instance Values\n\nI'm going to keep this and I'm going to print out the employee1.raise_amount and I'm also going to print the Employee.raise_amount and also just to see all of our instances here I'm going to also do the employee2.raise_amount so that we can see all of them together. Now if I go ahead and print these out you can see that I can access this class variable from both my class itself as well as from both instances.\n\n## Attribute Resolution Order\n\ninstances here they don't actually have that attribute themselves they're accessing the class's raiseamount attribute now there's a little trick that we can do here to get a better idea of what's going on so I'm going to go ahead and print out the namespace of employee one and we can do that by printing out employee one double underscore vicked it's now if I run this if I were to access these names or email or pay then these are the values that they would return but you can see that there's no raise amount here in this list now if I print it out the employee dict and run that now we're gonna get a few things here that we don't necessarily care about but if we look down here and we can see that the class does contain this raise amount attribute and\n\n## Namespace Inspection\n\nI'm going to go ahead and print out the namespace of employee1 and we can do that by printing out `employee1.__dict__`. It's now if I run this, if I were to access these names or email or pay then these are the values that they would return but you can see that there's no raise_amount here in this list. Now if I print it out the employee dict and run that we get a few things that we don't necessarily care about but if we look down here we can see that the class does contain this raise_amount attribute and that is the value that our instances see when we access that raise_amount attribute from our instances.\n\n## Changing Class Variable Value\n\nI'm going to comment this out and I'm going to take this employee raise_amount out and I'm going to set this equal to one point zero five and now I'm going to uncomment out our print statements here and rerun this code and you can see that it changed the raise amount for the class and all of the instances. Now what if I was to set the raise amount using an instance instead of using the class so instead of doing `Employee.raise_amount = 0.05` I'm going to say employee1.raise_amount = 0.05.\n\n## Instance Override\n\nIf I run this now it might be a little unexpected you can see that it only changed the raise amount for employee1 it's the only one that has this five percent. So why did it do that? Well when we made this assignment it actually created the raise_amount attribute within employee1 so if I go back up here and print back out employee1's namespace and I'm going to do this under the assignment. Now you can see that employee1 has raised amount within its name space equal to five percent and it finds this within its own namespace and returns that value before searching the class.\n\n## Choosing `self` vs Class Access\n\nThat's an important concept to understand because up here and our apply_raise method we can see that we could get different results depending on whether we did the `self` which is the instance raise_amount or the Employee class raise amount. So in this case I think I'm going to go ahead and leave this as `self.raise_amount` because that will give us the ability to change that amount for a single instance if we really wanted to.\n\n## Class Variable Example: Counting Employees\n\nNow let's look at another example of a class variable where it wouldn't really make sense to use self so let's say that we wanted to keep track of how many employees that we have. So the number of employees should be the same for all instances of our class. If I create a class variable up here I'm just going to call this num_of_employees equal to zero for now and each time we create a new employee I'm going to increment that by one and I can do that within the `__init__` method since the init method runs every time we create a new employee so within here I'm going to do Employee.num_of_employees += 1.\n\n## Printing Total Employees\n\nNow I'm definitely going to use Employee.num_of_employees here instead of self.num_of_employees because with the raises it's nice to have that constant class value that can be overridden per instance if we really need it, but in this case there's no use case I can think of where we would want our total number of employees to be different for any one instance. So I'm going to go down here to the bottom and go ahead and delete all of this and I'm going to print out Employee.num_of_employees so now if I run that you can see that it returned two because it was incremented twice when we instantiated both of our employees.\n\n## Wrap‑Up & Next Steps\n\nNow I know that was a lot to take in but hopefully now you better understand the difference between instance variables and class variables and when you would use each one. One of the obvious next questions is, well if we have class variables then are there also class methods? The answer is yes. There are these things called static methods and also class methods and we'll look at the difference between those in the next video."
+}
