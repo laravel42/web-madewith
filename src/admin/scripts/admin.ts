@@ -4,11 +4,10 @@ export const $ = (s: string, r: ParentNode = document) => r.querySelector(s) as 
 
 export const api = (p: string, opts?: RequestInit) =>
   fetch(`/admin/api/${p}`, opts).then(async (r) => {
-    // App-level auth: an unauthenticated call means the session expired / is absent.
-    if (r.status === 401 && !location.pathname.startsWith("/admin/login")) {
-      location.href = "/admin/login";
-      throw new Error("unauthorized");
-    }
+    // The admin runs only on the local dev server, which authorises these calls
+    // itself (astro.config.mjs devAdmin); a 401 means the API server was started
+    // some other way, without that token.
+    if (r.status === 401) throw new Error("the local API server rejected the call; restart `bun run dev`");
     const body = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error((body as { error?: string }).error || `HTTP ${r.status}`);
     return body;

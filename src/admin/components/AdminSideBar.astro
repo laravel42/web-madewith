@@ -1,11 +1,19 @@
 ---
 interface Props {
-  active: "overview" | "submissions" | "domains" | "posts" | "videos" | "newsletter" | "pipeline" | "settings";
+  active: "overview" | "submissions" | "domains" | "posts" | "videos" | "newsletter" | "pipeline" | "settings" | "blog-review" | "nightly" | "health";
 }
 const { active } = Astro.props;
 
 const groups: Array<{ title: string; items: Array<{ key: Props["active"]; icon: string; label: string; href: string; badge?: boolean }> }> = [
   { title: "Overview", items: [{ key: "overview", icon: "◧", label: "Overview", href: "/admin/" }] },
+  {
+    title: "Dev tools",
+    items: [
+      { key: "blog-review", icon: "✓", label: "Blog review", href: "/admin/blog-review/" },
+      { key: "nightly", icon: "☾", label: "Nightly runs", href: "/admin/nightly/" },
+      { key: "health", icon: "♥", label: "Content health", href: "/admin/health/" },
+    ],
+  },
   {
     title: "Content",
     items: [

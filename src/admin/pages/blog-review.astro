@@ -1,0 +1,140 @@
+---
+// Dev-only (injected by astro.config.mjs under `astro dev`).
+import AdminLayout from "../layouts/AdminLayout.astro";
+import { articles, reviewLog, topicIdeas, writtenTopics } from "../lib/dev-data";
+
+const all = articles();
+const drafts = all.filter((a) => a.draft);
+const latest = all.filter((a) => !a.draft).slice(0, 20);
+const verdicts = reviewLog(40);
+const topics = writtenTopics().slice(0, 30);
+const ideas = topicIdeas();
+const usedQueries = new Set(topics.map((t) => t.query.toLowerCase()));
+const fmt = (iso: string) => (iso ? iso.replace("T", " ").slice(0, 16) : "");
+---
+
+<AdminLayout title="Blog review" active="blog-review">
+  <p style="margin:0 0 18px; color:#5c6169; font-size:14px; max-width:760px;">
+    New articles start as drafts. The nightly job reviews them on its own (fixed rules, plus the local editor
+    for the LM Studio writer); here you can preview a draft, rerun the review, or decide yourself.
+    Drafts show on this dev server and never in a production build.
+  </p>
+
+  <section class="mw-card overflow-hidden" style="margin-bottom:22px;">
+    <div class="mw-card-head"><strong>Drafts</strong><span class="mw-count">{drafts.length}</span></div>
+    {drafts.length === 0 ? (
+      <div style="padding:28px 22px; color:#9aa0a6;">No drafts waiting. Everything written so far was published or rejected.</div>
+    ) : (
+      <div class="overflow-x-auto mw-scroll">
+        <table class="mw-table">
+          <thead><tr><th>Draft</th><th>Category</th><th>Words</th><th style="text-align:right; padding-right:22px;">Actions</th></tr></thead>
+          <tbody>
+            {drafts.map((d) => (
+              <tr>
+                <td>
+                  <div style="font-weight:700; color:#12161a;">{d.title}</div>
+                  <div style="font-size:11.5px; color:#9aa0a6;">{d.date} · {d.path}</div>
+                </td>
+                <td>{d.category} · {d.primary}</td>
+                <td class="mw-num">{d.words.toLocaleString()}</td>
+                <td style="text-align:right; padding-right:22px; white-space:nowrap;">
+                  <a class="dv-btn" href={`/blog/${d.slug}/`} target="_blank" rel="noopener">Preview ↗</a>
+                  <button class="dv-btn" data-action="review" data-slug={d.slug} data-rules-only="1">Check rules</button>
+                  <button class="dv-btn" data-action="review" data-slug={d.slug} data-rules-only="0">Full review</button>
+                  <button class="dv-btn dv-go" data-action="approve" data-slug={d.slug}>Publish</button>
+                  <button class="dv-btn dv-stop" data-action="reject" data-slug={d.slug} data-confirm={`Delete the draft "${d.title}"?`}>Reject</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+    <pre id="action-output" class="dv-out"></pre>
+  </section>
+
+  <div class="dv-grid">
+    <section class="mw-card overflow-hidden">
+      <div class="mw-card-head"><strong>Review verdicts</strong><span class="mw-count">{verdicts.length}</span></div>
+      <div class="overflow-x-auto mw-scroll" style="max-height:520px;">
+        <table class="mw-table">
+          <thead><tr><th>When</th><th>Article</th><th>Verdict</th></tr></thead>
+          <tbody>
+            {verdicts.map((v) => (
+              <tr>
+                <td class="mw-num" style="white-space:nowrap;">{fmt(v.at)}</td>
+                <td>
+                  <div style="font-weight:600; color:#12161a;">{v.slug}</div>
+                  <div style="font-size:12px;">{v.reasons.join(" · ")}</div>
+                </td>
+                <td><span class={`dv-pill ${v.decision === "publish" ? "dv-pill-ok" : "dv-pill-bad"}`}>{v.dry_run ? "dry run: " : ""}{v.decision}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mw-card overflow-hidden">
+      <div class="mw-card-head"><strong>Latest published</strong></div>
+      <div class="overflow-x-auto mw-scroll" style="max-height:520px;">
+        <table class="mw-table">
+          <thead><tr><th>Date</th><th>Article</th><th>Words</th></tr></thead>
+          <tbody>
+            {latest.map((a) => (
+              <tr>
+                <td class="mw-num" style="white-space:nowrap;">{a.date}</td>
+                <td><a href={`/blog/${a.slug}/`} target="_blank" rel="noopener" style="color:#12161a; font-weight:600;">{a.title}</a><div style="font-size:12px;">{a.category} · {a.primary}</div></td>
+                <td class="mw-num">{a.words.toLocaleString()}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="dv-grid" style="margin-top:22px;">
+    <section class="mw-card overflow-hidden">
+      <div class="mw-card-head"><strong>Topics written by the nightly writer</strong><span class="mw-count">{topics.length}</span></div>
+      {topics.length === 0 ? (
+        <div style="padding:22px; color:#9aa0a6;">None yet. The Fable writer logs each topic here after a nightly run.</div>
+      ) : (
+        <table class="mw-table">
+          <thead><tr><th>Date</th><th>Article</th><th>Target query</th></tr></thead>
+          <tbody>{topics.map((t) => <tr><td class="mw-num">{t.date}</td><td>{t.title}</td><td>{t.query}</td></tr>)}</tbody>
+        </table>
+      )}
+    </section>
+
+    <section class="mw-card overflow-hidden">
+      <div class="mw-card-head">
+        <strong>Search Console ideas</strong>
+        {ideas && <span style="font-size:12px; color:#9aa0a6;">{ideas.source} · {ideas.exported}</span>}
+      </div>
+      {!ideas ? (
+        <div style="padding:22px; color:#9aa0a6;">No query data. Run workers/posts/gsc_queries.py.</div>
+      ) : (
+        <div class="overflow-x-auto mw-scroll" style="max-height:420px;">
+          <table class="mw-table">
+            <thead><tr><th>Query</th><th>Impressions</th><th>Clicks</th></tr></thead>
+            <tbody>
+              {ideas.queries.slice(0, 60).map((q) => (
+                <tr><td>{q.query}{usedQueries.has(q.query.toLowerCase()) && <span class="dv-pill dv-pill-ok" style="margin-left:8px;">written</span>}</td><td class="mw-num">{q.impressions}</td><td class="mw-num">{q.clicks}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  </div>
+</AdminLayout>
+
+<style is:global>
+  @import "../styles/dev.css";
+</style>
+
+<script>
+  import { wireActionButtons } from "../scripts/dev-actions";
+  wireActionButtons();
+</script>

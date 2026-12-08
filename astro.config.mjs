@@ -3,6 +3,9 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import fs from "node:fs";
 import { Readable } from "node:stream";
+import { spawn, spawnSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
+import net from "node:net";
 import { multiGalleryRepos } from "./src/lib/repo-galleries.mjs";
 import { buildRedirectMap } from "./src/lib/redirect-map.mjs";
 import { pageFingerprint, readLastmod, writeLastmod } from "./src/lib/page-lastmod.mjs";
@@ -11,6 +14,8 @@ import { readLedger } from "./src/lib/content-ledger.mjs";
 // Sitemap data straight from the published catalogs: lastmod per page, and the
 // non-canonical copies of repos listed in several galleries (their pages point
 // a canonical link at the primary gallery, so they stay out of the sitemap).
+const fileURLToPathSafe = (url) => decodeURIComponent(url.pathname);
+
 const galleries = JSON.parse(fs.readFileSync(new URL("./src/config/domain-catalog.json", import.meta.url), "utf8"))
   .map((d) => {
     const file = new URL(`./src/data/${d.slug}.json`, import.meta.url);
@@ -75,6 +80,8 @@ function devApiProxy() {
           try {
             const target = new URL(apiServerUrl);
             const headers = { ...req.headers };
+            // Dev admin: the API server devAdmin started trusts this one-time token.
+            if (devAdminToken && req.url.startsWith("/admin/api/")) headers.authorization = `Bearer ${devAdminToken}`;
             for (const h of ["host", "connection", "accept-encoding", "content-length"]) delete headers[h];
             if (headers.origin) headers.origin = target.origin;
             if (headers.referer) headers.referer = target.origin + "/";
@@ -121,6 +128,119 @@ function devApiProxy() {
 // rendered by src/pages/[...redirect].astro from src/lib/redirect-map.mjs, as
 // one route; here they're only kept out of the sitemap.
 const redirectPaths = new Set(buildRedirectMap(new URL("./", import.meta.url), galleries, multi).keys());
+
+// The admin panel exists only under `astro dev`: its routes are injected here
+// for the dev server and never for a build, so no admin page, data or action can
+// reach the deployed site. Old pages live in src/pages/_admin (the underscore
+// keeps them out of normal routing); the dev tools in src/admin/pages and their
+// actions in src/admin/api/dev-actions.mjs (devAdminApi, a dev-server middleware).
+// The old admin pages read and write through the local API server (server/,
+// port 8787, which needs Redis on 6379). Under `astro dev` this starts Redis
+// (podman container "madewith-redis") and the API server when they are not
+// running, with a random ADMIN_TOKEN that lives only in memory for this dev
+// session; devApiProxy adds it to /admin/api calls, so no login is needed.
+let devAdminToken = "";
+let devApiChild = null;
+const portOpen = (port) =>
+  new Promise((resolve) => {
+    const sock = net.connect(port, "127.0.0.1");
+    sock.once("connect", () => { sock.destroy(); resolve(true); });
+    sock.once("error", () => resolve(false));
+  });
+
+function devAdmin() {
+  return {
+    name: "dev-admin",
+    hooks: {
+      "astro:server:setup": async ({ logger }) => {
+        const note = (m) => fs.appendFileSync(new URL("./workers/logs/dev-admin.log", import.meta.url), `${new Date().toISOString()} ${m}\n`);
+        note("dev server started");
+        if (!(await portOpen(6379))) {
+          const started = spawnSync("podman", ["start", "madewith-redis"], { stdio: "ignore" }).status === 0;
+          if (!started) {
+            const run = spawnSync("podman", ["run", "-d", "--name", "madewith-redis", "-p", "127.0.0.1:6379:6379", "docker.io/library/redis:7-alpine"], { encoding: "utf8" });
+            note(`redis: podman run exited ${run.status} ${run.error ?? ""} ${(run.stderr || "").trim().slice(0, 300)}`);
+          } else note("redis: started the existing madewith-redis container");
+        }
+        if (await portOpen(8787)) {
+          logger.info("admin: an API server is already running on :8787; stop it so dev can start one it can authorise");
+          return;
+        }
+        devAdminToken = randomBytes(24).toString("hex");
+        const apiLog = fs.openSync(new URL("./workers/logs/dev-api-server.log", import.meta.url), "a");
+        devApiChild = spawn("./node_modules/.bin/tsx", ["src/server.ts"], {
+          cwd: fileURLToPathSafe(new URL("./server/", import.meta.url)),
+          env: { ...process.env, ADMIN_TOKEN: devAdminToken },
+          stdio: ["ignore", apiLog, apiLog],
+        });
+        devApiChild.on("error", (err) => note(`api server: spawn failed ${err}`));
+        devApiChild.on("exit", (code) => { note(`api server: exited ${code}`); if (code) logger.warn(`admin: API server exited (${code})`); });
+        note("api server: spawned");
+        logger.info("admin: started the API server on :8787 for /admin/ (dev only)");
+      },
+      "astro:server:done": () => {
+        devApiChild?.kill();
+        devApiChild = null;
+      },
+      "astro:config:setup": ({ command, injectRoute, logger }) => {
+        if (command !== "dev") return;
+        const routes = {
+          "/admin": "src/pages/_admin/index.astro",
+          "/admin/newsletter": "src/pages/_admin/newsletter.astro",
+          "/admin/pipeline": "src/pages/_admin/pipeline.astro",
+          "/admin/posts": "src/pages/_admin/posts.astro",
+          "/admin/settings": "src/pages/_admin/settings.astro",
+          "/admin/submissions": "src/pages/_admin/submissions.astro",
+          "/admin/videos": "src/pages/_admin/videos.astro",
+          "/admin/domains": "src/pages/_admin/domains/index.astro",
+          "/admin/domains/[slug]": "src/pages/_admin/domains/[slug].astro",
+          "/admin/blog-review": "src/admin/pages/blog-review.astro",
+          "/admin/nightly": "src/admin/pages/nightly.astro",
+          "/admin/health": "src/admin/pages/health.astro",
+        };
+        for (const [pattern, entrypoint] of Object.entries(routes)) injectRoute({ pattern, entrypoint: `./${entrypoint}` });
+        logger.info("admin panel available at /admin/ (dev only)");
+      },
+    },
+  };
+}
+
+// The admin panel's actions (/admin/dev-api/*): a dev-server middleware placed at
+// the front of the stack like devApiProxy, so Astro's routing never sees it.
+function devAdminApi() {
+  return {
+    name: "madewith-dev-admin-api",
+    apply: "serve",
+    configureServer: {
+      order: "post",
+      handler(server) {
+        const root = fileURLToPathSafe(new URL("./", import.meta.url));
+        const handle = async (req, res, next) => {
+          if (!req.url?.startsWith("/admin/dev-api/")) return next();
+          try {
+            const { handleDevAdmin } = await import("./src/admin/api/dev-actions.mjs");
+            await handleDevAdmin(req, res, root);
+          } catch (err) {
+            server.config.logger.error(`dev admin API: ${req.method} ${req.url} failed: ${err}`);
+            if (!res.headersSent) res.statusCode = 500;
+            res.end();
+          }
+        };
+        const claimFront = () => {
+          const stack = server.middlewares.stack;
+          const i = stack.findIndex((m) => m.handle === handle);
+          if (i > 0) stack.splice(i, 1);
+          if (i !== 0) stack.unshift({ route: "", handle });
+        };
+        return () => {
+          claimFront();
+          server.httpServer?.once("listening", claimFront);
+          setTimeout(claimFront, 0);
+        };
+      },
+    },
+  };
+}
 
 // One /sitemap.xml for search engines (robots.txt points at it). @astrojs/sitemap
 // writes sitemap-index.xml + sitemap-N.xml chunks; while everything fits in one
@@ -197,6 +317,7 @@ export default defineConfig({
       },
     }),
     singleSitemap(),
+    devAdmin(),
   ],
   trailingSlash: "always",
   // Render pages 8 at a time instead of one by one (the default); the build
@@ -205,6 +326,6 @@ export default defineConfig({
   devToolbar: { enabled: false },
   vite: {
     // Astro dev doesn't serve the API; devApiProxy forwards those paths.
-    plugins: [devApiProxy(), tailwindcss()],
+    plugins: [devApiProxy(), devAdminApi(), tailwindcss()],
   },
 });

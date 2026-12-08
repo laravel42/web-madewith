@@ -3,7 +3,7 @@ import AdminSideBar from "../components/AdminSideBar.astro";
 
 interface Props {
   title: string;
-  active: "overview" | "submissions" | "domains" | "posts" | "videos" | "newsletter" | "pipeline" | "settings";
+  active: "overview" | "submissions" | "domains" | "posts" | "videos" | "newsletter" | "pipeline" | "settings" | "blog-review" | "nightly" | "health";
 }
 
 const { title, active } = Astro.props;
@@ -43,7 +43,7 @@ const { title, active } = Astro.props;
         <main class="mw-scroll" style="padding:26px 30px 44px; overflow-y:auto;">
           <slot />
           <footer class="pt-8 text-[12.5px]" style="color:#9aa0a6;">
-            MadeWithWhat Admin · protected by Cloudflare Access
+            MadeWithWhat Admin · local dev server only, never deployed
           </footer>
         </main>
       </div>

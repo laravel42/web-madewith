@@ -1,0 +1,82 @@
+---
+// Dev-only (injected by astro.config.mjs under `astro dev`).
+import AdminLayout from "../layouts/AdminLayout.astro";
+import { cronState, nightlyLogTail, nightlyRunning, nightlyRuns } from "../lib/dev-data";
+
+const runs = nightlyRuns();
+const cron = cronState();
+const running = nightlyRunning();
+const selected = Astro.url.searchParams.get("run") || runs[0]?.date || "";
+const log = selected ? nightlyLogTail(selected) : "";
+const last = runs[0];
+const outcomeLabel = { ok: "all steps OK", problems: "steps with problems", unfinished: "unfinished" } as const;
+const outcomeClass = { ok: "dv-pill-ok", problems: "dv-pill-bad", unfinished: "dv-pill-warn" } as const;
+---
+
+<AdminLayout title="Nightly runs" active="nightly">
+  <div class="dv-stats">
+    <div class="mw-card dv-stat">
+      <div class="dv-stat-label">Cron</div>
+      <div class="dv-stat-value"><span class={`dv-pill ${cron.state === "active" ? "dv-pill-ok" : "dv-pill-warn"}`}>{cron.state}</span></div>
+      <div class="dv-stat-sub">{cron.line || "no nightly.sh line in crontab"}</div>
+    </div>
+    <div class="mw-card dv-stat">
+      <div class="dv-stat-label">Right now</div>
+      <div class="dv-stat-value"><span class={`dv-pill ${running ? "dv-pill-warn" : "dv-pill-ok"}`}>{running ? "a run is in progress" : "idle"}</span></div>
+      <div class="dv-stat-sub">Runs never overlap: nightly.sh holds a lock.</div>
+    </div>
+    <div class="mw-card dv-stat">
+      <div class="dv-stat-label">Last run</div>
+      <div class="dv-stat-value">{last ? <span class={`dv-pill ${outcomeClass[last.outcome]}`}>{outcomeLabel[last.outcome]}</span> : "—"}</div>
+      <div class="dv-stat-sub">{last ? `${last.started} → ${last.ended || "…"}` : "no logs yet"}</div>
+    </div>
+  </div>
+
+  <section class="mw-card" style="margin:22px 0; padding:18px 22px;">
+    <strong>Start a run</strong>
+    <p style="margin:6px 0 14px; font-size:13.5px; color:#5c6169;">
+      Runs workers/nightly.sh in the background, exactly as cron would: new projects, 3 Fable articles,
+      videos, a content commit and a build. Its log appears below.
+    </p>
+    <button class="dv-btn" data-action="nightly-start" data-deploy="0" data-reload="0" disabled={running}>Start run (no deploy)</button>
+    <button class="dv-btn dv-stop" data-action="nightly-start" data-deploy="1" data-reload="0" disabled={running}
+      data-confirm="Start a full nightly run that ends by deploying to production (madewithwhat.net)?">Start run and deploy</button>
+    <pre id="action-output" class="dv-out"></pre>
+  </section>
+
+  <div class="dv-grid">
+    <section class="mw-card overflow-hidden">
+      <div class="mw-card-head"><strong>Runs</strong><span class="mw-count">{runs.length}</span></div>
+      <div class="overflow-x-auto mw-scroll" style="max-height:640px;">
+        <table class="mw-table">
+          <thead><tr><th>Date</th><th>Steps</th><th>Outcome</th></tr></thead>
+          <tbody>
+            {runs.map((r) => (
+              <tr style={r.date === selected ? "background:#f6f8ff;" : ""}>
+                <td class="mw-num" style="white-space:nowrap;"><a href={`?run=${r.date}`} style="color:#2F6FEB; font-weight:600;">{r.date}</a><div style="font-size:11.5px; color:#9aa0a6;">{r.started.slice(11)} → {r.ended.slice(11) || "…"}</div></td>
+                <td style="font-size:12.5px;">
+                  {r.steps.map((s) => <div style={s.failed ? "color:#b42318; font-weight:600;" : ""}>{s.time.slice(11)} {s.label}{s.failed ? " — failed" : ""}</div>)}
+                </td>
+                <td><span class={`dv-pill ${outcomeClass[r.outcome]}`}>{outcomeLabel[r.outcome]}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mw-card overflow-hidden">
+      <div class="mw-card-head"><strong>Log</strong><span style="font-size:12px; color:#9aa0a6;">{selected ? `workers/logs/nightly/${selected}.log, last 250 lines` : ""}</span></div>
+      <pre class="dv-log">{log || "No log selected."}</pre>
+    </section>
+  </div>
+</AdminLayout>
+
+<style is:global>
+  @import "../styles/dev.css";
+</style>
+
+<script>
+  import { wireActionButtons } from "../scripts/dev-actions";
+  wireActionButtons();
+</script>

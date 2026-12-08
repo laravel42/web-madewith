@@ -4,7 +4,13 @@
 @plugin "flowbite/plugin";
 
 @source "../admin/**/*.astro";
-@source "../pages/admin/**/*.astro";
+@source "../pages/_admin/**/*.astro";
+
+/* The admin layout is light only. Tailwind's `dark:` variants follow the OS
+   setting by default, which turned headings white and rows black on a light
+   page for anyone in dark mode; here they apply only under a .dark class,
+   which nothing sets. */
+@custom-variant dark (&:where(.dark, .dark *));
 @source "../../node_modules/flowbite";
 
 @theme {
