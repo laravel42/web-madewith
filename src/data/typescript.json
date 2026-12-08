@@ -1,6 +1,6 @@
 {
   "slug": "typescript",
-  "scrapedAt": "2026-12-07T21:15:34.130425+00:00",
+  "scrapedAt": "2026-12-07T21:50:13.310722+00:00",
   "source": "scrapy-github",
   "totalRepos": 271,
   "projects": [
@@ -264,7 +264,7 @@
         "Http",
         "Https"
       ],
-      "updated": "2 weeks ago",
+      "updated": "3 weeks ago",
       "pushedAt": "2026-11-20T03:45:59-06:00",
       "license": "MIT",
       "langs": [
@@ -6598,6 +6598,77 @@
       "forks": 5,
       "issues": 11,
       "watchers": 2,
+      "addedAt": "2026-12-07T18:22:24.058800+00:00"
+    },
+    {
+      "slug": "astroad",
+      "name": "astroad",
+      "fullName": "mooxl/astroad",
+      "category": "Apps",
+      "relation": "built",
+      "stars": 167,
+      "author": "mooxl",
+      "avatar": "https://avatars.githubusercontent.com/u/35741000?u=f9ff81df688961bea64e996e31fd537bedae5207&v=4",
+      "desc": "Astroad is a pre-configured Docker stack that bundles Astro and Payload CMS for rapid website development, providing a ready-to-run local environment and automated GitHub Actions deployment.",
+      "demo": null,
+      "repoUrl": "https://github.com/mooxl/astroad",
+      "long1": "A pre-configured setup for easy website development with Astro and Payload CMS using Docker. Maintained by mooxl on GitHub, where it has earned 167 stars from the community.",
+      "long2": "It's actively developed around astro, docker, mongodb, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nAstroad is a pre-configured development stack that combines Docker, Node.js, MongoDB and Payload CMS to give developers an instant, ready-to-run environment for building websites. The repository ships with a `docker-compose.yml` file that launches three containers: one for the Payload CMS backend, one for a MongoDB database, and one for a static Astro site served on port 3000. By running `yarn dev`, developers can start all services locally with a single command, allowing rapid iteration without manual setup of each component.\n\nThe stack is designed for teams that want to prototype or develop content-driven sites quickly while keeping the deployment pipeline simple. It includes GitHub Actions workflows that automate server deployment via SSH and trigger rebuilds when Payload content changes. The configuration files expose environment variables for secrets such as MongoDB credentials, Payload encryption keys, and host URLs, making it straightforward to adapt the setup to different hosting environments.\n\n# Key Features\n\n- **Docker-based isolation** – All services run in separate containers defined in `docker-compose.yml` and `docker-compose-dev.yml`. This guarantees consistent runtime environments across development machines.\n- **Zero-configuration local dev** – No manual installation of Payload, MongoDB or Astro is required; the Docker images pull the necessary binaries automatically.\n- **Automatic rebuild on content change** – A GitHub Actions workflow (`payload.yml`) listens for webhooks from Payload CMS. When a document is updated, the workflow triggers an Astro build and redeploys the static site to the server.\n- **SSH-based production deployment** – The `push.yml` workflow logs into a remote host using SSH keys stored as repository secrets, pulls or clones the latest code, and runs `yarn prod` to start the containers in production mode.\n- **Environment variable templating** – Secrets such as `USER`, `HOST`, `KEY`, `MONGODB_PW`, `PAYLOAD_PORT`, and others are injected into a `.env` file on the server during deployment, keeping sensitive data out of source control.\n- **Persistent storage** – Docker volumes mount the database and Payload data directories, ensuring that content is retained even when containers are restarted or rebuilt.\n\n# Ecosystem and Community\n\nAstroad relies on well-established open-source projects:\n\n- **Payload CMS** – Provides a headless content management system with a flexible schema API.\n- **MongoDB** – Stores Payload documents in a NoSQL database, accessed via Docker.\n- **Node.js & Yarn** – Runtime environment for running the build scripts and managing dependencies.\n- **Docker Compose** – Orchestrates multi-container deployments locally and on servers.\n\nThe repository includes comprehensive documentation in its `README.md`, detailing prerequisites (Docker, Node.js, Yarn), configuration steps, and deployment instructions. All source files are licensed under an open-source license that permits modification and redistribution, though the specific license text is not listed in the provided metadata. Community interaction occurs through GitHub issues and pull requests within the repository, where contributors can discuss improvements or report bugs.",
+      "stack": [
+        "TypeScript",
+        "Astro",
+        "Docker",
+        "MongoDB",
+        "Node"
+      ],
+      "updated": "3 years ago",
+      "pushedAt": "2023-12-19T06:04:27-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "TypeScript",
+          "pct": 61,
+          "size": 0
+        },
+        {
+          "name": "Astro",
+          "pct": 31,
+          "size": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 8,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/mooxl/astroad/releases/tag/v1.2",
+          "name": "v1.2"
+        },
+        {
+          "url": "https://github.com/mooxl/astroad/releases/tag/v1.1",
+          "name": "v1.1"
+        },
+        {
+          "url": "https://github.com/mooxl/astroad/releases/tag/v1.0",
+          "name": "v1.0"
+        }
+      ],
+      "topics": [
+        "astro",
+        "docker",
+        "mongodb",
+        "nodejs",
+        "payload-template",
+        "self-hosted",
+        "typesafety",
+        "typescript"
+      ],
+      "forks": 12,
+      "issues": 19,
+      "watchers": 5,
       "addedAt": "2026-12-07T18:22:24.058800+00:00"
     },
     {

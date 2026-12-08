@@ -139,14 +139,15 @@ def main() -> None:
                 # Hold back new repos over the nightly budget before ranking, so
                 # slugs are assigned only among what actually goes live.
                 repos = [r for r in repos if (r.get("full_name") or "").lower() in allowed]
-            projects = rank_and_keep(domain, repos, KEEP)
+            out = DATA_DIR / f"{slug}.json"
+            # Projects already live in this gallery keep their page (see filter_repos).
+            projects = rank_and_keep(domain, repos, KEEP, live=_published_names(out))
             if not projects:
                 print(f"• {slug:<14} no projects")
                 continue
 
             # Held-back repos still count towards the gallery's repo total.
             total = max(len(projects), len(all_repos))
-            out = DATA_DIR / f"{slug}.json"
             # scrapedAt only advances when projects/totalRepos actually changed —
             # otherwise every no-op publish (e.g. a build with no fresh GitHub
             # scrape) re-stamps "now" into 69 domains' llms.txt and RSS

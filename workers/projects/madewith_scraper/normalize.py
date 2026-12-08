@@ -164,16 +164,27 @@ def categorize_repo(repo: dict, domain: dict) -> bool:
     return fn(repo, rule)
 
 
-def filter_repos(domain: dict, repos: list[dict], relax_noise: bool = False) -> list[dict]:
+def filter_repos(domain: dict, repos: list[dict], relax_noise: bool = False,
+                 live: frozenset[str] | set[str] = frozenset()) -> list[dict]:
+    """The repos a gallery lists. `live` holds the lowercase full names already
+    published in this gallery: those stay whatever happens to them later (archived,
+    stars dropping under minStars, a stricter noise rule), because removing a page
+    search engines already know costs more than it gains. These filters only decide
+    what is added."""
     min_stars = domain["scrape"].get("minStars", 0)
+
+    def is_live(r: dict) -> bool:
+        return (r.get("full_name") or "").lower() in live
+
     base = [
         r for r in repos
-        if not r.get("fork") and not r.get("archived") and (r.get("stargazers_count") or 0) >= min_stars
+        if is_live(r)
+        or (not r.get("fork") and not r.get("archived") and (r.get("stargazers_count") or 0) >= min_stars)
     ]
     # Per-tech categorization: drop repos that are not actually built with the tech
     # even though they carry the topic tag (e.g. shadcn-ui/ui tagged 'laravel').
-    categorized = [r for r in base if categorize_repo(r, domain)]
-    curated = [r for r in categorized if not is_noise(r, domain)]
+    categorized = [r for r in base if is_live(r) or categorize_repo(r, domain)]
+    curated = [r for r in categorized if is_live(r) or not is_noise(r, domain)]
     if relax_noise or len(curated) >= 6:
         return curated
     return categorized
@@ -260,8 +271,9 @@ def normalise(repo: dict) -> dict:
     }
 
 
-def rank_and_keep(domain: dict, repos: list[dict], keep: int | None = None) -> list[dict]:
-    filtered = filter_repos(domain, dedupe_repos(repos))
+def rank_and_keep(domain: dict, repos: list[dict], keep: int | None = None,
+                  live: frozenset[str] | set[str] = frozenset()) -> list[dict]:
+    filtered = filter_repos(domain, dedupe_repos(repos), live=live)
     filtered.sort(key=lambda r: r.get("stargazers_count") or 0, reverse=True)
     if keep is not None:
         filtered = filtered[:keep]
