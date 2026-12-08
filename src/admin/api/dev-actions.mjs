@@ -25,7 +25,7 @@ export const JOBS = {
   "add-projects": { label: "Find, describe and publish new projects", group: "Projects", cmd: "bun run add:projects" },
   "publish-projects": { label: "Publish projects (Postgres → galleries)", group: "Projects", cmd: "bun run pipeline projects:publish" },
   // Resumable: each run checks the next 1,000 not checked yet, likeliest-wrong first.
-  "score-pages": { label: "Score SEO of articles and projects with 500+ stars", group: "Site", cmd: "node workers/utils/score-pages.mjs --min-stars 500", confirm: "Score about 7,900 pages with Gemini on the Neon AI Gateway? About $65 in Neon AI credits and an hour. Pages already scored and unchanged are skipped." },
+  "score-pages": { label: "Score SEO of articles and projects with 500+ stars", group: "Site", cmd: "bun workers/utils/score-pages.mjs --min-stars 500", confirm: "Score about 7,900 pages with Gemini on the Neon AI Gateway? About $65 in Neon AI credits and two hours. Pages already scored and unchanged are skipped." },
   "check-categories": { label: "Check project categories with AI (next 1,000)", group: "Projects", cmd: `${PY} workers/projects/category_check.py --limit 1000` },
   "videos-scrape": { label: "Find new videos", group: "Videos", cmd: "bun run pipeline videos:scrape" },
   "videos-publish": { label: "Transcribe, summarise and publish videos", group: "Videos", cmd: "bun run pipeline videos:publish" },
@@ -542,7 +542,8 @@ export async function handleDevAdmin(req, res, root) {
         const kind = String(body.type || "");
         const id = String(body.id || "");
         const input = { title: String(body.title || ""), description: String(body.description || ""), body: String(body.body || ""), keyphrase: "", context: String(body.context || "").slice(0, 300) };
-        input.contentKey = `${input.title.length}:${input.description.length}:${input.body.length}`;
+        // The editor compares its own field lengths to mark a score outdated.
+        input.contentKey = /^\d+:\d+:\d+$/.test(String(body.contentKey || "")) ? String(body.contentKey) : `${input.title.length}:${input.description.length}:${input.body.length}`;
         if (kind === "article") {
           if (!SLUG.test(id)) return send(res, 400, { error: "bad slug" });
           const files = articleFiles(root, id);
@@ -553,8 +554,9 @@ export async function handleDevAdmin(req, res, root) {
           // Grade the title tag the page really sends (src/pages/[domain]/project/[slug].astro,
           // src/pages/video/[slug].astro; fitTitle in src/lib/seo-text.ts, 60 characters).
           const tech = JSON.parse(fs.readFileSync(join(root, "src", "config", "domain-catalog.json"), "utf8")).find((d) => d.slug === String(body.gallery || ""))?.techName || String(body.gallery || "");
-          if (kind === "project") input.keyphrase = input.title;
-          input.title = pageTitleTag(kind, input.title, tech);
+          if (kind === "project") input.keyphrase = String(body.name || input.title);
+          // The editor sends the title tag read from the rendered page; otherwise rebuild it.
+          if (!body.titleIsTag) input.title = pageTitleTag(kind, input.title, tech);
         } else return send(res, 400, { error: "type must be article, project or video" });
         if (input.body.length < 200) return send(res, 400, { error: "the main text is too short to score" });
         return send(res, 200, await scoreContent(root, kind, scoreKey(kind, id), input));

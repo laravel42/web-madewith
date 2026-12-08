@@ -37,7 +37,6 @@ import AdminLayout from "../layouts/AdminLayout.astro";
         <div class="kf-body">
           <div id="seo-result"><p class="dv-muted-sm" style="margin:0;">Not scored yet.</p></div>
           <button class="dv-button dv-primary" id="seo-run" type="button" style="width:100%; margin-top:16px;">Score this page</button>
-          <p class="dv-muted-sm" style="margin:8px 0 0;">About $0.015 in Neon AI credits per score.</p>
         </div>
       </section>
       <section class="kf-card" aria-labelledby="hist-h">
@@ -219,7 +218,7 @@ import AdminLayout from "../layouts/AdminLayout.astro";
   }
 
   // ── SEO score (articles) ──
-  type SeoScore = { score: number; summary: string; checks: Array<{ name: string; status: "good" | "warn" | "bad"; detail: string }>; suggestions: string[]; scoredAt: string; model: string; contentKey: string };
+  type SeoScore = { rules?: number; score: number; summary: string; checks: Array<{ name: string; status: "good" | "warn" | "bad"; detail: string }>; suggestions: string[]; scoredAt: string; model: string; contentKey: string };
   // What the grader reads for each kind of page: title, meta description, main text.
   function scoreInput(): { title: string; description: string; body: string; gallery?: string; context?: string } {
     const v = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
@@ -240,7 +239,8 @@ import AdminLayout from "../layouts/AdminLayout.astro";
     if (!r) { box.innerHTML = `<p class="dv-muted-sm" style="margin:0;">Not scored yet.</p>`; return; }
     const tone = r.score >= 80 ? "var(--success, #22c55e)" : r.score >= 60 ? "var(--warning, #f59e0b)" : "var(--destructive)";
     const mark = { good: ["circle-check", "dv-seo-good"], warn: ["circle-alert", "dv-seo-warn"], bad: ["circle-x", "dv-seo-bad"] } as const;
-    const stale = r.contentKey !== currentKey();
+    // Outdated: edited since, or graded before the 2026-12-08 title and meta fixes (rules 2).
+    const stale = r.contentKey !== currentKey() || ((r as { rules?: number }).rules ?? 1) < 2;
     box.innerHTML = `
       <div class="flex items-center gap-4">
         <div class="dv-seo-ring" style="--p:${r.score};--c:${tone}" role="img" aria-label="SEO score ${r.score} out of 100"><span>${r.score}</span></div>
@@ -256,12 +256,30 @@ import AdminLayout from "../layouts/AdminLayout.astro";
     renderSeo(lastScore);
   }
   form.addEventListener("input", () => { if (lastScore) renderSeo(lastScore); });
+  // The title tag and meta description exactly as the page sends them (layout trims
+  // included), read from the dev server's rendered page; the editor's fields are the fallback.
+  async function pageHead(): Promise<{ title: string; description: string } | null> {
+    const href = openPage.getAttribute("href") || "";
+    if (!href.startsWith("/")) return null;
+    try {
+      const html = await (await fetch(href)).text();
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const title = doc.querySelector("title")?.textContent?.trim() ?? "";
+      const description = doc.querySelector('meta[name="description"]')?.getAttribute("content")?.trim() ?? "";
+      return title ? { title, description } : null;
+    } catch { return null; }
+  }
   document.getElementById("seo-run")!.addEventListener("click", async (e) => {
     const btn = e.currentTarget as HTMLButtonElement;
     btn.disabled = true;
     btn.textContent = "Scoring…";
     try {
-      lastScore = await devCall("seo-score", { type, id, ...scoreInput() });
+      const fields = scoreInput();
+      const head = await pageHead();
+      lastScore = await devCall("seo-score", {
+        type, id, ...fields, name: fields.title, contentKey: currentKey(),
+        ...(head ? { title: head.title, description: head.description || fields.description, titleIsTag: true } : {}),
+      });
       renderSeo(lastScore);
     } catch (err) {
       toast(`Could not score: ${(err as Error).message}`);

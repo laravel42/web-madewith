@@ -295,6 +295,9 @@ export async function searchVisits(root, maxAgeMs = 60 * 60 * 1000) {
 // last score per page is kept in workers/logs/seo/scores/ (an article by its slug,
 // a project or video as <kind>-<id>).
 export const SCORE_MODEL = "gemini-3-8-flash";
+// Bumped when what is graded changes, so older scores count as outdated:
+// 2 = real title tags and meta descriptions (2026-12-08 template fixes).
+export const SCORE_RULES = 2;
 
 const words = (s) => (s.match(/[\p{L}\p{N}][\p{L}\p{N}'.-]*/gu) || []);
 const has = (text, phrase) => !!phrase && text.toLowerCase().includes(phrase.toLowerCase());
@@ -413,7 +416,7 @@ ${String(input.body).slice(0, 60000)}`;
   if (!res.ok) throw new Error(`${opts.endpoint ? "model server" : "Neon AI Gateway"} ${res.status}: ${JSON.stringify(data).slice(0, 200)}`);
   const out = JSON.parse(data.choices?.[0]?.message?.content || "{}");
   const result = {
-    key, kind, model, scoredAt: new Date().toISOString(), seconds: Math.round((Date.now() - started) / 100) / 10,
+    key, kind, model, rules: SCORE_RULES, scoredAt: new Date().toISOString(), seconds: Math.round((Date.now() - started) / 100) / 10,
     score: Math.max(0, Math.min(100, Math.round(Number(out.score) || 0))),
     summary: String(out.summary || ""), checks: Array.isArray(out.checks) ? out.checks.slice(0, 12) : [],
     suggestions: Array.isArray(out.suggestions) ? out.suggestions.slice(0, 5) : [], facts,
