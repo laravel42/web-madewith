@@ -14,6 +14,9 @@ export const LASTMOD_FILE = new URL("../config/page-lastmod.json", import.meta.u
 
 export function pageFingerprint(p) {
   const fields = [p.name, p.desc, p.long1, p.long2, p.descriptionMd, p.category, p.demo, p.stack, p.topics, p.license];
+  // A hand-written title tag or meta description changes the page too; added only when set,
+  // so every other page keeps its fingerprint (and its date).
+  if (p.seoTitle || p.seoDescription) fields.push(p.seoTitle || "", p.seoDescription || "");
   return createHash("sha1").update(JSON.stringify(fields)).digest("hex").slice(0, 16);
 }
 

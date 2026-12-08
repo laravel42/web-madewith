@@ -5,7 +5,8 @@
     echo '{"repo": "owner/name", "field": "desc"}' | edit_content.py revert-project
     echo '{"id": "VIDEO_ID", "field": "title"}' | edit_content.py revert-video
 
-project — name, desc, descriptionMd (About text), category, demo. Stored in
+project — name, desc, descriptionMd (About text), category, demo, seoTitle and seoDescription
+          (the page's title tag and meta description; empty = generated). Stored in
           src/config/project-overrides.json (publish.py lays them over every
           publish) and written into the gallery data at once. The generated value
           a field had before its first edit is kept under "_original", so
@@ -27,7 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "src" / "config"
 DATA = ROOT / "src" / "data"
-PROJECT_FIELDS = {"name": 120, "desc": 400, "descriptionMd": 20000, "category": 60, "demo": 400}
+PROJECT_FIELDS = {"name": 120, "desc": 400, "descriptionMd": 20000, "category": 60, "demo": 400,
+                  "seoTitle": 70, "seoDescription": 200}
 
 
 def load(path: Path, default):
@@ -95,7 +97,7 @@ def save_project(payload: dict) -> str:
             touched.append(slug)
     if not touched:
         raise SystemExit(f"{repo} is not in any gallery")
-    entry = {**entry, **fields}
+    entry = {**entry, **fields, "editedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")}
     if originals:
         entry["_original"] = originals
     overrides[key] = entry
@@ -145,7 +147,7 @@ def revert_project(payload: dict) -> str:
     if field not in entry:
         raise SystemExit(f"{field} of {repo} was not edited by hand")
     originals = dict(entry.get("_original", {}))
-    entry = {k: v for k, v in entry.items() if k not in (field, "_original")}
+    entry = {k: v for k, v in entry.items() if k not in (field, "_original", "editedAt")}
     restored = field in originals
     if restored:
         value = originals.pop(field)
@@ -163,7 +165,8 @@ def revert_project(payload: dict) -> str:
                 path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     if originals:
         entry["_original"] = originals
-    if entry:
+    if any(not k.startswith("_") for k in entry):
+        entry["editedAt"] = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
         overrides[key] = entry
     else:
         overrides.pop(key, None)

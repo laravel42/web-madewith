@@ -22,7 +22,7 @@ import { join } from "node:path";
 import { prepareAboutMarkdown } from "../../src/lib/about-markdown.ts";
 import { projectMetaDescription, projectPageTitle, projectTitleName } from "../../src/lib/preview-text.ts";
 import { fitDescription, shortenTitle } from "../../src/lib/seo-text.ts";
-import { SCORE_RULES, readScore, scoreContent, scoreKey } from "../../src/admin/api/seo.mjs";
+import { SCORE_RULES, readScore, scoreContent, scoreKey, scoreProvider } from "../../src/admin/api/seo.mjs";
 
 const ROOT = new URL("../..", import.meta.url).pathname.replace(/\/$/, "");
 const args = process.argv.slice(2);
@@ -31,7 +31,8 @@ const flag = (name) => args.includes(name);
 const MIN_STARS = Number(opt("--min-stars", 500));
 const LIMIT = Number(opt("--limit", 0));
 const WORKERS = Math.max(1, Number(opt("--workers", 8)));
-const PRICE_IN = 1.5, PRICE_OUT = 7.5; // Neon AI Gateway, $ per million tokens
+const PROVIDER = scoreProvider(new URL("../..", import.meta.url).pathname.replace(/\/$/, ""));
+const PRICE_IN = PROVIDER?.priceIn ?? 1.5, PRICE_OUT = PROVIDER?.priceOut ?? 7.5; // $ per million tokens
 const DEV = process.env.DEV_SITE_URL || "http://localhost:4321";
 
 /** The title tag and meta description a page sends, read from the dev server. */
@@ -87,10 +88,10 @@ if (!flag("--no-projects")) {
     const name = p.name || "", body = prepareAboutMarkdown(p.descriptionMd || "", name);
     if (body.length < 200) continue;
     // As src/pages/[domain]/project/[slug].astro builds them and CatalogLayout trims them.
-    const titleTag = shortenTitle(projectPageTitle(p, projectTitleName(p, siblings), tech));
-    const meta = fitDescription(projectMetaDescription(p, tech));
+    const titleTag = shortenTitle(p.seoTitle?.trim() || projectPageTitle(p, projectTitleName(p, siblings), tech));
+    const meta = fitDescription(p.seoDescription?.trim() || projectMetaDescription(p, tech));
     pages.push({ kind: "project", id: p.fullName, input: {
-      title: titleTag, description: meta, body, keyphrase: name, contentKey: keyOf(name, p.desc || "", body),
+      title: titleTag, description: meta, body, keyphrase: name, contentKey: `${name.length + (p.seoTitle || "").length}:${(p.desc || "").length + (p.seoDescription || "").length}:${body.length}`,
       context: `${p.fullName} on GitHub, listed in the ${galleries.join(", ")} galler${galleries.length > 1 ? "ies" : "y"}; category ${p.category || ""}.`,
     } });
   }
@@ -106,7 +107,7 @@ const todo = pages.filter((pg) => {
 const queue = LIMIT ? todo.slice(0, LIMIT) : todo;
 const counts = pages.reduce((c, pg) => ({ ...c, [pg.kind]: (c[pg.kind] || 0) + 1 }), {});
 console.log(`${pages.length} pages (${counts.article || 0} articles, ${counts.project || 0} projects with ${MIN_STARS}+ stars); `
-  + `${pages.length - todo.length} already scored and unchanged; scoring ${queue.length}, ${WORKERS} at a time${flag("--dry-run") ? " (dry run)" : ""}.`);
+  + `${pages.length - todo.length} already scored and unchanged; scoring ${queue.length}, ${WORKERS} at a time on ${PROVIDER?.label ?? "no scorer"}${flag("--dry-run") ? " (dry run)" : ""}.`);
 if (flag("--dry-run")) {
   for (const pg of queue.slice(0, 10)) console.log(`  ${pg.kind} ${pg.id}: "${pg.input.title}" (${pg.input.body.length} chars)`);
   process.exit(0);
@@ -157,5 +158,5 @@ async function worker() {
 await Promise.all(Array.from({ length: WORKERS }, worker));
 const cost = (tokensIn * PRICE_IN + tokensOut * PRICE_OUT) / 1e6;
 console.log(`\n${done} scored, ${failed} failed${stopping ? ", stopped early" : ""}. Average score ${done ? (scoreSum / done).toFixed(1) : "—"}. `
-  + `${(tokensIn / 1e6).toFixed(2)}M tokens in, ${(tokensOut / 1e6).toFixed(2)}M out: about $${cost.toFixed(2)} in Neon AI credits.`);
+  + `${(tokensIn / 1e6).toFixed(2)}M tokens in, ${(tokensOut / 1e6).toFixed(2)}M out: about $${cost.toFixed(2)} on ${PROVIDER?.label ?? "the scorer"}.`);
 process.exit(failed && !done ? 1 : 0);

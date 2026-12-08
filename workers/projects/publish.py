@@ -55,7 +55,7 @@ def _hidden() -> set[str]:
 # Fields edited by hand in the dev control panel: {fullName lowercased: {field: value}},
 # laid over the generated record every time a gallery is published.
 OVERRIDES_FILE = ROOT / "src" / "config" / "project-overrides.json"
-EDITABLE_FIELDS = {"name", "desc", "descriptionMd", "category", "demo"}
+EDITABLE_FIELDS = {"name", "desc", "descriptionMd", "category", "demo", "seoTitle", "seoDescription"}
 
 
 def _apply_overrides(projects: list[dict]) -> list[dict]:
