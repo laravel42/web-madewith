@@ -1,8 +1,11 @@
 ---
 import type { VideoCardItem } from "../lib/video-view";
 
-interface Props { item: VideoCardItem; priority?: boolean; }
-const { item, priority = false } = Astro.props;
+// titleTag "p": the title is plain text, for strips where the cards would put H3s outside the
+// page's own heading outline (the gallery page's video strip, before its footer text's H2s).
+interface Props { item: VideoCardItem; priority?: boolean; titleTag?: "h3" | "p"; }
+const { item, priority = false, titleTag = "h3" } = Astro.props;
+const Title = titleTag;
 // White text (kind/duration badges) sits on this, so both stops come off the
 // AA-safe `accentCover` rather than the raw brand colour.
 const cover = `linear-gradient(135deg, color-mix(in srgb, ${item.accentCover} 82%, #000), ${item.accentCover})`;
@@ -37,7 +40,7 @@ const haystack = `${item.techName} ${item.title} ${item.channel} ${item.groupLab
     </div>
     <div class="video-card-body">
       <div class="video-card-tech" style={`color:${item.accentOnLight};`}>{item.techName}</div>
-      <h3 class="video-card-title">{item.title}</h3>
+      <Title class="video-card-title">{item.title}</Title>
       <div class="video-card-meta">
         <span class="video-card-avatar" style={`background:${item.accentSolid}; color:${item.accentInk};`}>{item.channelInitial}</span>
         <span class="video-card-metatext">{item.channel} · {item.viewsLabel} views · <time datetime={item.addedIso}>{item.addedLabel}</time></span>
