@@ -1,5 +1,7 @@
 """List the blog drafts the nightly writer left, or approve some for publishing.
 
+The nightly job reviews drafts automatically (review.py); this is for doing it by hand.
+
     workers/.venv/bin/python workers/posts/approve.py            # list drafts
     workers/.venv/bin/python workers/posts/approve.py <slug> ...  # publish them
     workers/.venv/bin/python workers/posts/approve.py --reject <slug> ...  # delete them
