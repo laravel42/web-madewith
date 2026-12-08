@@ -23,6 +23,8 @@ const PY = "workers/.venv/bin/python";
 export const JOBS = {
   "add-projects": { label: "Find, describe and publish new projects", group: "Projects", cmd: "bun run add:projects" },
   "publish-projects": { label: "Publish projects (Postgres → galleries)", group: "Projects", cmd: "bun run pipeline projects:publish" },
+  // Resumable: each run checks the next 1,000 not checked yet, likeliest-wrong first.
+  "check-categories": { label: "Check project categories with AI (next 1,000)", group: "Projects", cmd: `${PY} workers/projects/category_check.py --limit 1000` },
   "videos-scrape": { label: "Find new videos", group: "Videos", cmd: "bun run pipeline videos:scrape" },
   "videos-publish": { label: "Transcribe, summarise and publish videos", group: "Videos", cmd: "bun run pipeline videos:publish" },
   "fix-summaries": { label: "Rewrite malformed video summaries", group: "Videos", cmd: `${PY} workers/videos/summaries.py --fix` },

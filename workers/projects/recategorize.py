@@ -11,7 +11,8 @@ already-published src/data/<slug>.json files without a database or a re-crawl:
 
 It classifies from the same name / description / topics the site shows, and
 writes the files back in their existing format (2-space JSON, UTF-8, no
-trailing newline) so the diff is only the changed "category" lines.
+trailing newline) so the diff is only the changed "category" lines. Projects
+the AI check has a verdict for (src/config/project-categories.json) keep it.
 """
 from __future__ import annotations
 
@@ -26,6 +27,7 @@ ROOT = HERE.parents[1]
 DATA_DIR = ROOT / "src" / "data"
 sys.path.insert(0, str(HERE))
 
+from madewith_scraper import ai_categories  # noqa: E402
 from madewith_scraper.classify_engine import classify_detailed  # noqa: E402
 
 
@@ -50,7 +52,9 @@ def main() -> int:
 
         changed = 0
         for project in data["projects"]:
-            new = classify_detailed(project.get("name"), project.get("desc"), project.get("topics"))["category"]
+            # A category the AI check confirmed or corrected (category_check.py) stays.
+            new = (ai_categories.category_for(project.get("fullName"))
+                   or classify_detailed(project.get("name"), project.get("desc"), project.get("topics"))["category"])
             if new != project.get("category"):
                 moves[(project.get("category"), new)] += 1
                 project["category"] = new

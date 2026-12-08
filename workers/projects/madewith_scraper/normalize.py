@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from datetime import datetime, timezone
 
+from . import ai_categories
 from .classify_engine import classify as _engine_classify
 
 PRETTY = {
@@ -240,7 +241,9 @@ def normalise(repo: dict) -> dict:
         "slug": slug,
         "name": repo.get("name"),
         "fullName": repo.get("full_name"),
-        "category": classify(repo),
+        # The AI check's verdict (category_check.py), read from the drafted
+        # description, over the keyword classifier's guess from GitHub text.
+        "category": ai_categories.category_for(repo.get("full_name")) or classify(repo),
         "relation": gallery_relation(repo),
         "stars": stars,
         "author": owner,

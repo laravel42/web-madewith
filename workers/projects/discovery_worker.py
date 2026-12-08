@@ -1033,6 +1033,38 @@ def publish_domain(slug: str) -> bool:
     return post_publish()
 
 
+def check_project_category(client: OpenAI, repo: dict[str, Any], domain: dict[str, Any], full_name: str,
+                           abstract: str | None, markdown: str, *, save: bool = True) -> None:
+    """With the description drafted, have the model confirm the category or pick the
+    right one (category_check.py). Publishing applies the verdict; a failure only
+    leaves the keyword classifier's category in place."""
+    from category_check import check_category, manual_categories, record
+    from madewith_scraper import ai_categories
+    from madewith_scraper.normalize import classify
+
+    if full_name.lower() in manual_categories():
+        log.info("[5b/6] category: set by hand in the admin, not checked")
+        return
+    current = ai_categories.category_for(full_name) or classify(repo)
+    try:
+        result = check_category(client, name=repo.get("name") or "", full_name=full_name,
+                                gallery=domain.get("techName") or domain["slug"], topics=repo.get("topics"),
+                                abstract=abstract or repo.get("description") or "", readme=markdown,
+                                current=current, model=LLM_MODEL)
+    except Exception as exc:  # noqa: BLE001 — never lose a stored description over the category
+        log.warning("[5b/6] category: check failed (%s); keeping %s", exc, current)
+        return
+    if result is None:
+        log.warning("[5b/6] category: no usable answer; keeping %s", current)
+        return
+    if result["changed"]:
+        log.info("[5b/6] category: %s → %s (%s)", current, result["category"], result["reason"])
+    else:
+        log.info("[5b/6] category: %s confirmed", current)
+    if save:
+        record({full_name: (current, result)}, LLM_MODEL)
+
+
 # --- One cycle -----------------------------------------------------------------
 
 def run_one_cycle(*, github_token: str, client: OpenAI, conn,
@@ -1124,10 +1156,12 @@ def run_one_cycle(*, github_token: str, client: OpenAI, conn,
 
     if dry_run:
         log.info("[dry-run] not storing:\n\nABSTRACT: %s\n\n%s", abstract or "(failed)", markdown)
+        check_project_category(client, repo, domain, store_key, abstract, markdown, save=False)
         return True
 
     store_description(conn, store_key, markdown, source_label=source_label, abstract=abstract)
     log.info("stored description for %s", store_key)
+    check_project_category(client, repo, domain, store_key, abstract, markdown)
 
     if publish:
         publish_domain(domain["slug"])

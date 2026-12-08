@@ -104,7 +104,7 @@ run_step "add:projects" env NEW_PROJECTS_TARGET="$TARGET" ${PROJECTS:+NEW_PROJEC
 run_step "add:videos" env VIDEO_LIMIT="$VIDEOS" bun run add:videos </dev/null
 
 # --- commit the content (only content paths; your other work is untouched) ---
-CONTENT=(src/data src/content/blog public/assets workers/posts/data)
+CONTENT=(src/data src/content/blog public/assets workers/posts/data src/config/project-categories.json)
 section "commit content"
 git add -- "${CONTENT[@]}"
 if git diff --cached --quiet -- "${CONTENT[@]}"; then
