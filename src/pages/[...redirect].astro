@@ -3,10 +3,34 @@
 // as one route. Same markup Astro writes for a static `redirects` entry: an
 // instant meta refresh, noindex, and a canonical link to the destination.
 import { buildRedirectMap } from "../lib/redirect-map.mjs";
+import { readLedger, writeLedger, removedContentRedirects } from "../lib/content-ledger.mjs";
+import { getArticles } from "../lib/blog";
+import { blogTechFor } from "../lib/blog-tech";
+import { allVideoCards } from "../lib/video-view";
 
 export function getStaticPaths() {
   const root = new URL(`file://${process.cwd()}/`);
-  return [...buildRedirectMap(root)].map(([from, to]) => ({
+  const map = buildRedirectMap(root);
+
+  // Removed blog articles and video pages (src/lib/content-ledger.mjs): an article
+  // falls back to the gallery of its main technology, a video to the collection.
+  const current = new Map<string, string>();
+  for (const a of getArticles()) {
+    const gallery = blogTechFor(a.primaryTechnology).galleryHref;
+    current.set(`/blog/${a.slug}/`, gallery && gallery !== "/" ? gallery : "/blog/");
+  }
+  for (const v of allVideoCards()) current.set(v.href, "/video/");
+  const ledger = readLedger(root);
+  for (const [from, to] of removedContentRedirects(ledger, current)) if (!map.has(from)) map.set(from, to);
+  if (import.meta.env.PROD) {
+    let grew = false;
+    for (const [path, fallback] of current) {
+      if (ledger.get(path) !== fallback) { ledger.set(path, fallback); grew = true; }
+    }
+    if (grew) writeLedger(root, ledger);
+  }
+
+  return [...map].map(([from, to]) => ({
     params: { redirect: decodeURIComponent(from.replace(/^\/|\/$/g, "")) },
     props: { from, to },
   }));

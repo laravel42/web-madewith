@@ -6,6 +6,7 @@ import { Readable } from "node:stream";
 import { multiGalleryRepos } from "./src/lib/repo-galleries.mjs";
 import { buildRedirectMap } from "./src/lib/redirect-map.mjs";
 import { pageFingerprint, readLastmod, writeLastmod } from "./src/lib/page-lastmod.mjs";
+import { readLedger } from "./src/lib/content-ledger.mjs";
 
 // Sitemap data straight from the published catalogs: lastmod per page, and the
 // non-canonical copies of repos listed in several galleries (their pages point
@@ -141,7 +142,27 @@ function singleSitemap() {
           logger.warn(`sitemap has ${chunks.length} chunks: /sitemap.xml not written, use /sitemap-index.xml`);
           return;
         }
-        fs.copyFileSync(new URL(chunks[0], dir), new URL("sitemap.xml", dir));
+        // Removed blog/video pages are redirect pages now (src/lib/content-ledger.mjs);
+        // only the build knows which, so drop them from the sitemap here.
+        const chunk = new URL(chunks[0], dir);
+        const redirected = new Set(
+          [...readLedger(new URL("./", import.meta.url)).keys()].filter((path) => {
+            try {
+              return fs.readFileSync(new URL(`.${path}index.html`, dir), "utf8").includes('http-equiv="refresh"');
+            } catch {
+              return false;
+            }
+          }),
+        );
+        if (redirected.size) {
+          const xml = fs.readFileSync(chunk, "utf8").replace(/<url>.*?<\/url>/gs, (block) => {
+            const loc = block.match(/<loc>([^<]*)<\/loc>/)?.[1];
+            return loc && redirected.has(new URL(loc).pathname) ? "" : block;
+          });
+          fs.writeFileSync(chunk, xml);
+          logger.info(`${redirected.size} removed blog/video pages redirect and are left out of the sitemap`);
+        }
+        fs.copyFileSync(chunk, new URL("sitemap.xml", dir));
         const urls = (fs.readFileSync(new URL("sitemap.xml", dir), "utf8").match(/<loc>/g) || []).length;
         logger.info(`sitemap.xml written (${urls} URLs)`);
       },
