@@ -16,6 +16,17 @@ import { json, triggerRebuild } from "./util";
 import { baselineForSlug, mergeDomainSettings, type DomainSettingsPayload } from "./domain-settings";
 import { buildAdminSettings } from "./settings";
 import type { ObjectStore } from "./types";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+// The site reads each gallery's settings from src/data/config/<slug>.json at build time
+// (src/config/domain-settings.ts); a save writes that file as well as the API's own store.
+const SITE_CONFIG_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "src", "data", "config");
+function writeSiteConfig(slug: string, config: unknown): void {
+  mkdirSync(SITE_CONFIG_DIR, { recursive: true });
+  writeFileSync(join(SITE_CONFIG_DIR, `${slug}.json`), JSON.stringify(config, null, 2) + "\n");
+}
 
 const ghClient = (env: AppEnv) => new GitHub({ token: env.githubToken, etags: kvEtagStore(env.kv), log: (m) => console.log(m) });
 
@@ -186,6 +197,7 @@ export async function handleAdmin(req: Request, env: AppEnv, path: string): Prom
           pageUrl: strOrNull(body.pageUrl),
           seoTitle: strOrNull(body.seoTitle),
           seoDescription: strOrNull(body.seoDescription),
+          footerMd: strOrNull(body.footerMd)?.slice(0, 20000) ?? null,
           group: validGroup(body.group),
           visibleCategories: Array.isArray(body.visibleCategories) ? body.visibleCategories.map(String) : body.visibleCategories === null ? null : undefined,
         };
@@ -193,6 +205,7 @@ export async function handleAdmin(req: Request, env: AppEnv, path: string): Prom
         const baseline = baselineForSlug(slug);
         const merged = mergeDomainSettings(baseline, payload);
         await writeDomainConfig(store, slug, { slug, ...merged, updatedAt: nowIso });
+        writeSiteConfig(slug, { slug, ...merged, updatedAt: nowIso });
         void triggerRebuild(env);
         return json({ ok: true, merged });
       }

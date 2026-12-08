@@ -9,6 +9,8 @@ export interface DomainSettingsPayload {
   pageUrl?: string | null;
   seoTitle?: string | null;
   seoDescription?: string | null;
+  /** Markdown under the gallery (an SEO text section); {total} is the project count. */
+  footerMd?: string | null;
   /** Network landing page section */
   group?: "frameworks" | "frontend" | "backend" | "cms-crm" | "commerce" | "ai-llm" | null;
   /** null/undefined = auto (top by count); [] = none; non-empty = explicit allowlist order */

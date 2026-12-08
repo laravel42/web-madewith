@@ -1,0 +1,69 @@
+---
+// The gallery's own text under the cards: Markdown written in the admin's technology
+// editor (Footer text, theme.footerMd from src/data/config/<slug>.json), for readers and
+// search engines that need more than a list. {total} becomes the project count.
+import type { Theme } from "../config/domains";
+import { renderArticle } from "../lib/markdown";
+
+interface Props { theme: Theme; total: string; }
+const { theme, total } = Astro.props;
+const md = (theme.footerMd || "").replaceAll("{total}", total).trim();
+const html = md ? renderArticle(md) : "";
+// An accordion, one item per ## section: the H2 stays a real heading inside its <summary> (the
+// outline is unchanged and every section stays in the HTML), the first one starts open, and
+// any text before the first H2 is always shown.
+// split() puts text before the first H2 first; when the text starts with an H2 there is none.
+const chunks = html.split(/(?=<h2[\s>])/);
+const intro = chunks[0].trimStart().startsWith("<h2") ? "" : chunks[0];
+const parts = intro ? chunks.slice(1) : chunks;
+const sections = parts.map((part) => {
+  const end = part.indexOf("</h2>") + "</h2>".length;
+  return { heading: part.slice(0, end), body: part.slice(end) };
+});
+// Dark page shells (terminal variants, Next's black editorial shell) take the light ink, as
+// CategoryBrowse and LlmInfo do. On #000: ink 16.8:1, body 12.6:1; on #fbfcfb: 17.6:1 and 9.9:1.
+const dark = theme.variant === "terminal" || !!theme.darkShell;
+const textCol = dark ? "#ededed" : "#12161a";
+const bodyCol = dark ? "#c7d0ca" : "#3a443f";
+const border = dark ? "#1f2622" : "#eef0ef";
+---
+{html && (
+  <section class="mw-full-bleed gallery-footer-text" data-role="seo-footer" style={`background:${theme.bg}; border-top:1px solid ${border}; padding:48px 0 64px; --gft-ink:${textCol}; --gft-body:${bodyCol}; --gft-font:${theme.dispFont}; --gft-line:${border};`}>
+    <div class="shell-pad-x" style="max-width:1200px; margin:0 auto; padding:0 32px;">
+      <div class="gft">
+        {intro.trim() && <div class="gft-intro" set:html={intro} />}
+        {sections.map((s, i) => (
+          <details class="gft-item" open={i === 0}>
+            <summary><Fragment set:html={s.heading} /><span class="gft-chevron" aria-hidden="true"></span></summary>
+            <div class="gft-body" set:html={s.body} />
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .gft { color: var(--gft-body); font-size: 16px; line-height: 1.7; }
+  .gft :global(h1), .gft :global(h2) { font-family: var(--gft-font); color: var(--gft-ink); font-size: 26px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; margin: 36px 0 12px; }
+  .gft :global(h3) { font-family: var(--gft-font); color: var(--gft-ink); font-size: 19px; font-weight: 700; line-height: 1.3; margin: 28px 0 8px; }
+  .gft :global(:is(h1, h2, h3):first-child) { margin-top: 0; }
+  /* Accordion: a divider between items, the H2 as the clickable row, a chevron that turns. */
+  .gft-item { border-bottom: 1px solid var(--gft-line); }
+  .gft-item:first-of-type { border-top: 1px solid var(--gft-line); }
+  .gft-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+  .gft-item summary::-webkit-details-marker { display: none; }
+  .gft-item summary :global(h2) { margin: 0; font-size: 22px; }
+  .gft-item summary:focus-visible { outline: 2px solid var(--gft-ink); outline-offset: 4px; border-radius: 4px; }
+  .gft-chevron { flex: none; width: 10px; height: 10px; border-right: 2px solid var(--gft-ink); border-bottom: 2px solid var(--gft-ink); transform: rotate(45deg); transition: transform .2s ease; margin-right: 4px; }
+  .gft-item[open] .gft-chevron { transform: rotate(-135deg); }
+  .gft-body { padding: 0 0 20px; }
+  .gft-intro { margin-bottom: 20px; }
+  .gft :global(p) { margin: 0 0 14px; }
+  .gft :global(ul), .gft :global(ol) { margin: 0 0 14px; padding-left: 22px; }
+  .gft :global(li) { margin: 4px 0; }
+  .gft :global(a) { color: var(--gft-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .gft :global(strong) { color: var(--gft-ink); }
+  .gft :global(table) { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 14px; }
+  .gft :global(th), .gft :global(td) { border: 1px solid rgba(127, 127, 127, 0.35); padding: 6px 10px; text-align: left; }
+</style>

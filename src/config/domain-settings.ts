@@ -9,6 +9,8 @@ export interface DomainSettingsOverride {
   pageUrl?: string;
   seoTitle?: string;
   seoDescription?: string;
+  /** Markdown under the gallery (an SEO text section); {total} is the project count. */
+  footerMd?: string;
   group?: "frameworks" | "frontend" | "backend" | "cms-crm" | "commerce" | "ai-llm";
   visibleCategories?: string[] | null;
   updatedAt?: string;
@@ -39,6 +41,7 @@ export function applyThemeOverrides(theme: Theme, settings: DomainSettingsOverri
   if (settings.tagline) out.tagline = settings.tagline;
   if (settings.seoTitle) out.seoTitle = settings.seoTitle;
   if (settings.seoDescription) out.seoDescription = settings.seoDescription;
+  if (settings.footerMd) out.footerMd = settings.footerMd;
   if (settings.pageUrl) (out as Theme & { pageUrl?: string }).pageUrl = settings.pageUrl;
   if (settings.group) out.group = settings.group;
   if (settings.visibleCategories !== undefined) (out as Theme & { visibleCategories?: string[] | null }).visibleCategories = settings.visibleCategories;

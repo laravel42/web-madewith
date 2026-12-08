@@ -66,6 +66,8 @@ export interface Theme {
   tagline: string;
   seoTitle: string;
   seoDescription: string;
+  /** Markdown under the gallery, from the admin's technology editor (src/data/config). */
+  footerMd?: string;
   /** Set via admin domain settings (build-time from config/*.json). */
   pageUrl?: string;
   visibleCategories?: string[] | null;

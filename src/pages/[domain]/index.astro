@@ -9,6 +9,7 @@ import Hero from "../../components/Hero.astro";
 import ProjectGrid from "../../components/ProjectGrid.astro";
 import DomainBlogStrip from "../../components/DomainBlogStrip.astro";
 import DomainVideoStrip from "../../components/DomainVideoStrip.astro";
+import GalleryFooterText from "../../components/GalleryFooterText.astro";
 import { GALLERY_PAGE_SIZE, galleryPageCount } from "../../lib/gallery-pages";
 
 export function getStaticPaths() {
@@ -70,4 +71,5 @@ const jsonLd = {
   />
   <DomainBlogStrip theme={theme} />
   <DomainVideoStrip theme={theme} />
+  <GalleryFooterText theme={theme} total={total} />
 </CatalogLayout>
