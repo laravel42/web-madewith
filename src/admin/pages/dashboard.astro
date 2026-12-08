@@ -5,6 +5,7 @@ import { readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import AdminLayout from "../layouts/AdminLayout.astro";
 import { JOBS, listJobs } from "../api/dev-actions.mjs";
+import { readSeo, readVisits } from "../api/seo.mjs";
 import { allVideoEntries } from "../../lib/videos";
 import { icon, type IconName } from "../lib/icons";
 import { ROOT, cronState, deploys, envHas, nightlyRunning, nightlyRuns, parseLogDate, siteTotals } from "../lib/dev-data";
@@ -73,7 +74,10 @@ const events: Event[] = [
   }),
 ].filter((e) => !Number.isNaN(e.at.getTime())).sort((a, b) => b.at.getTime() - a.at.getTime()).slice(0, 8);
 
-const quick: Array<[string, string]> = [["add-projects", "Add projects"], ["publish-projects", "Publish projects"], ["videos-scrape", "Find new videos"], ["write-article", "Write an article"], ["build", "Build"], ["deploy", "Deploy"]];
+// SEO tile: the last DataForSEO snapshot (the SEO page refreshes it; reading is free).
+const visits = readVisits(ROOT) as { last30: number } | null;
+const seo = readSeo(ROOT) as { fetchedAt: string; overview: { keywords: number; traffic: number; isNew: number; lost: number } } | null;
+
 const tone: Record<string, string> = { ok: "dv-pill-ok", bad: "dv-pill-bad", warn: "dv-pill-warn", info: "dv-pill-info" };
 ---
 
@@ -82,6 +86,14 @@ const tone: Record<string, string> = { ok: "dv-pill-ok", bad: "dv-pill-bad", war
     <a class="dv-button" href="/admin/jobs/">Run a job</a>
     <button class="dv-button dv-primary" data-action="job-start" data-job="build-deploy" data-confirm={JOBS["build-deploy"].confirm}>Build and deploy</button>
   </Fragment>
+
+  <div class="dv-tiles xl:grid-cols-5">
+    <a class="mw-card dv-tile" href="/admin/projects/"><span class="dv-tile-label">Projects</span><span class="dv-tile-value">{n(totals.uniqueProjects)}</span><span class="dv-tile-sub">{n(totals.projectPages)} pages in {totals.galleries} galleries</span></a>
+    <a class="mw-card dv-tile" href="/admin/videos/"><span class="dv-tile-label">Videos</span><span class="dv-tile-value">{n(totals.videos)}</span><span class="dv-tile-sub">listed, with an English transcript</span></a>
+    <a class="mw-card dv-tile" href="/admin/blog/"><span class="dv-tile-label">Articles</span><span class="dv-tile-value">{n(totals.articles)}</span><span class="dv-tile-sub">{totals.drafts ? `${totals.drafts} draft(s) waiting` : "no drafts waiting"}</span></a>
+    <a class="mw-card dv-tile" href="/admin/nightly/"><span class="dv-tile-label">Nightly</span><span class="dv-tile-value">{running ? "Running" : cron.state === "active" ? "On" : cron.state === "paused" ? "Paused" : "Off"}</span><span class="dv-tile-sub">{lastRun ? `last run ${lastRun.date}, ${lastRun.outcome === "ok" ? "all steps OK" : lastRun.outcome}` : "no runs yet"}</span></a>
+    <a class="mw-card dv-tile" href="/admin/seo/"><span class="dv-tile-label">SEO</span><span class="dv-tile-value">{seo ? n(seo.overview.keywords) : "—"}</span><span class="dv-tile-sub">{seo ? `keywords${visits ? ` · ${n(visits.last30)} search visits in 30 days` : ""}` : "no data yet"}</span></a>
+  </div>
 
   <div class="dv-row">
     <section class="mw-card dv-wide" aria-labelledby="attention-h">
@@ -109,13 +121,6 @@ const tone: Record<string, string> = { ok: "dv-pill-ok", bad: "dv-pill-bad", war
     </section>
   </div>
 
-  <div class="dv-tiles">
-    <a class="mw-card dv-tile" href="/admin/projects/"><span class="dv-tile-label">Projects</span><span class="dv-tile-value">{n(totals.uniqueProjects)}</span><span class="dv-tile-sub">{n(totals.projectPages)} pages in {totals.galleries} galleries</span></a>
-    <a class="mw-card dv-tile" href="/admin/videos/"><span class="dv-tile-label">Videos</span><span class="dv-tile-value">{n(totals.videos)}</span><span class="dv-tile-sub">listed, with an English transcript</span></a>
-    <a class="mw-card dv-tile" href="/admin/blog/"><span class="dv-tile-label">Articles</span><span class="dv-tile-value">{n(totals.articles)}</span><span class="dv-tile-sub">{totals.drafts ? `${totals.drafts} draft(s) waiting` : "no drafts waiting"}</span></a>
-    <a class="mw-card dv-tile" href="/admin/nightly/"><span class="dv-tile-label">Nightly</span><span class="dv-tile-value">{running ? "Running" : cron.state === "active" ? "On" : cron.state === "paused" ? "Paused" : "Off"}</span><span class="dv-tile-sub">{lastRun ? `last run ${lastRun.date}, ${lastRun.outcome === "ok" ? "all steps OK" : lastRun.outcome}` : "no runs yet"}</span></a>
-  </div>
-
   <div class="dv-row">
     <section class="mw-card dv-wide" aria-labelledby="activity-h">
       <div class="mw-card-head"><h2 id="activity-h" class="dv-card-title">Activity</h2><span class="dv-muted-sm">Jobs, nightly runs and deploys</span><a class="dv-head-link" href="/admin/jobs/">All jobs</a></div>
@@ -130,20 +135,6 @@ const tone: Record<string, string> = { ok: "dv-pill-ok", bad: "dv-pill-bad", war
         ))}
         {events.length === 0 && <li class="dv-att-none">Nothing has run yet.</li>}
       </ul>
-    </section>
-
-    <section class="mw-card dv-narrow dv-run" aria-labelledby="run-h">
-      <div class="mw-card-head"><h2 id="run-h" class="dv-card-title">Run</h2><a class="dv-head-link" href="/admin/jobs/">All {Object.keys(JOBS).length} jobs</a></div>
-      <div class="dv-run-grid">
-        {quick.map(([id, label]) => {
-          const job = JOBS[id as keyof typeof JOBS] as { confirm?: string; param?: string };
-          if (job.param === "brief") return <a class="dv-button" href="/admin/blog/?write=1">{label}…</a>;
-          return job.param === "count"
-            ? <button class="dv-button" data-action="job-start" data-job={id} data-prompt="How many articles (1-10)?" data-prompt-default="3" data-prompt-into="param">{label}…</button>
-            : <button class="dv-button" data-action="job-start" data-job={id} data-confirm={job.confirm}>{label}</button>;
-        })}
-      </div>
-      <p class="dv-muted-sm" style="margin:0; padding:0 20px 18px;">Jobs keep running if the dev server restarts. Starting one opens its log on the Jobs page.</p>
     </section>
   </div>
   <pre id="action-output" class="dv-out"></pre>

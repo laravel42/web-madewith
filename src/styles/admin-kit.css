@@ -142,8 +142,6 @@
   .dv-kind { @apply bg-secondary text-secondary-foreground flex-none rounded-md px-2 py-0.5 text-xs font-medium; }
   .dv-what { @apply text-foreground min-w-0 flex-[1_1_200px] font-medium no-underline; }
   a.dv-what:hover { @apply underline underline-offset-4; }
-  .dv-run-grid { @apply grid grid-cols-2 gap-2 p-5; }
-  .dv-run-grid .dv-button { @apply h-auto min-h-9 justify-start text-left whitespace-normal; }
 
   /* ── Jobs, nightly, settings ── */
   .dv-jobs { @apply grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-4; }
@@ -384,6 +382,10 @@
 .mw-admin input[type="checkbox"].kf-switch { background-color: var(--input) !important; background-image: none !important; border-color: transparent !important; }
 .mw-admin input[type="checkbox"].kf-switch:checked { background-color: var(--primary) !important; }
 /* The kit's checkbox (ui/checkbox.tsx) and radio (ui/radio-group.tsx), drawn here. */
+/* Dropdowns: Flowbite's base paints <select> white; follow the theme like the inputs. */
+.mw-admin select.dv-input { background-color: transparent !important; color: var(--foreground) !important; }
+.dark .mw-admin select.dv-input { background-color: color-mix(in oklab, var(--input) 30%, transparent) !important; }
+.mw-admin select.dv-input option { background-color: var(--popover); color: var(--popover-foreground); }
 .mw-admin input.kf-checkbox, .mw-admin .dt-check input[type="checkbox"], .mw-admin .dv-check input[type="checkbox"] {
   appearance: none !important; width: 1rem; height: 1rem; flex: none; margin: 1px 0 0; padding: 0; cursor: pointer;
   border: 1px solid var(--input) !important; border-radius: 4px; background-color: transparent !important; background-image: none !important;

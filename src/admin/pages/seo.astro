@@ -1,0 +1,250 @@
+---
+// Dev-only control panel (injected by astro.config.mjs under `astro dev`): how
+// madewithwhat.net does in Google, from DataForSEO (src/admin/api/seo.mjs). The page
+// shows the last saved snapshot; "Refresh data" fetches a new one (paid).
+import AdminLayout from "../layouts/AdminLayout.astro";
+import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { readSeo, readVisits, searchVisits } from "../api/seo.mjs";
+import { icon } from "../lib/icons";
+
+type Month = { month: string; keywords: number; traffic: number };
+type Snapshot = {
+  fetchedAt: string; target: string; market: string; cost: number; balance: number | null; totalRanked: number;
+  overview: { keywords: number; traffic: number; value: number; top3: number; top10: number; page2: number; deeper: number; isNew: number; up: number; down: number; lost: number };
+  history: Month[];
+  keywords: Array<{ keyword: string; volume: number; intent: string; position: number | null; previous: number | null; change: string; traffic: number; url: string; path: string }>;
+  competitors: Array<{ domain: string; shared: number; avgPosition: number; keywords: number; traffic: number }>;
+};
+const seo = readSeo(process.cwd()) as Snapshot | null;
+const ROOT = process.cwd();
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+const catalog = JSON.parse(readFileSync(join(ROOT, "src", "config", "domain-catalog.json"), "utf8")) as Array<{ slug: string; techName?: string }>;
+const techOf = new Map(catalog.map((d) => [d.slug, d.techName || d.slug]));
+
+// Project pages → their repository, so "Improve page" opens the right editor.
+const repoByPath = new Map<string, string>();
+for (const g of new Set((seo?.keywords ?? []).map((k) => k.path.match(/^\/([^/]+)\/project\//)?.[1]).filter(Boolean) as string[])) {
+  const file = join(ROOT, "src", "data", `${g}.json`);
+  if (!existsSync(file)) continue;
+  for (const p of JSON.parse(readFileSync(file, "utf8")).projects ?? []) repoByPath.set(`/${g}/project/${p.slug}/`, p.fullName);
+}
+// An article helps only where people want an answer, not one project: not the project's
+// own name, informational or commercial, already near page 1 (4–30), with real demand.
+const keywordRows = (seo?.keywords ?? []).map((k) => {
+  const m = k.path.match(/^\/([^/]+)\/(project|video)?\/?([^/]*)\/?$/);
+  const isProject = k.path.includes("/project/");
+  const pageSlug = norm(k.path.split("/").filter(Boolean).at(-1) || "");
+  const searched = norm(k.keyword);
+  const projectName = isProject && !!pageSlug && !!searched && (pageSlug.includes(searched) || searched.includes(pageSlug));
+  const edit = isProject && repoByPath.get(k.path) ? `/admin/edit/?type=project&id=${encodeURIComponent(repoByPath.get(k.path)!)}`
+    : k.path.startsWith("/blog/") ? `/admin/edit/?type=article&id=${encodeURIComponent(k.path.split("/")[2] || "")}`
+    : m && !m[2] && techOf.has(m[1]) && !m[3] ? `/admin/domains/${m[1]}/` : "";
+  const article = !projectName && ["informational", "commercial"].includes(k.intent) && (k.position ?? 99) >= 4 && (k.position ?? 99) <= 30 && k.volume >= 50;
+  return { ...k, kind: projectName ? "project name" : isProject ? "project page" : k.path.startsWith("/blog/") ? "blog" : "gallery or other", edit, article };
+});
+
+const n = (v: number) => v.toLocaleString("en-US");
+const when = seo ? new Date(seo.fetchedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "";
+const monthLabel = (m: string) => new Date(`${m}-01T00:00:00Z`).toLocaleString("en-US", { month: "short", timeZone: "UTC" });
+
+// One single-series bar chart per measure (never two scales on one chart).
+type Point = { month: string; value: number; tip: string };
+function bars(points: Point[]) {
+  const W = 360, H = 150, top = 18, bottom = 22, gap = 10;
+  const max = Math.max(1, ...points.map((p) => p.value));
+  const bw = Math.max(8, (W - gap * (points.length + 1)) / Math.max(1, points.length));
+  return points.map((p, i) => {
+    const h = Math.round(((H - top - bottom) * p.value) / max);
+    return { x: gap + i * (bw + gap), y: H - bottom - h, w: bw, h, v: p.value, month: monthLabel(p.month), last: i === points.length - 1, tip: p.tip, W, H, bottom };
+  });
+}
+const monthTip = (m: string) => `${monthLabel(m)} ${m.slice(0, 4)}`;
+const kwBars = seo ? bars(seo.history.map((h) => ({ month: h.month, value: h.keywords, tip: `${monthTip(h.month)}: ${n(h.keywords)} keywords` }))) : [];
+
+// Real visits from search engines, measured by PostHog (free; refreshed at most hourly).
+type Visits = { fetchedAt: string; months: Array<{ month: string; total: number; engines: Record<string, number> }>; last30: number; engines30: Record<string, number> };
+const visits = (await searchVisits(ROOT).catch(() => readVisits(ROOT))) as Visits | null;
+const thisMonth = new Date().toISOString().slice(0, 7);
+const split = (e: Record<string, number>) => Object.entries(e).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${n(v)}`).join(", ");
+const trBars = visits ? bars(visits.months.map((m) => ({ month: m.month, value: m.total, tip: `${monthTip(m.month)}${m.month === thisMonth ? " (so far)" : ""}: ${n(m.total)} visits — ${split(m.engines)}` }))) : [];
+---
+
+<AdminLayout title="SEO" eyebrow="Site" description="How madewithwhat.net does in search: rankings and competitors from DataForSEO, real search visits from PostHog." active="seo">
+  <Fragment slot="actions">
+    <button class="dv-button dv-primary" type="button" id="seo-refresh"><Fragment set:html={icon("refresh-cw")} />Refresh data</button>
+  </Fragment>
+
+  {!seo ? (
+    <section class="mw-card p-6"><p class="dv-muted-sm m-0">No data yet. "Refresh data" fetches the first snapshot from DataForSEO (about $0.25).</p></section>
+  ) : (
+    <>
+      <p class="dv-muted-sm" style="margin:0 0 14px;">
+        Snapshot from {when} · {seo.market} · cost ${seo.cost.toFixed(2)}{seo.balance !== null && <> · DataForSEO balance <span id="seo-balance">${seo.balance.toFixed(2)}</span></>}.
+        Rankings are DataForSEO's estimates from its own crawl of Google, not Search Console. Visits are measured by PostHog{visits && <> (updated {new Date(visits.fetchedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })})</>}.
+      </p>
+
+      <div class="dv-tiles">
+        <div class="mw-card dv-tile"><span class="dv-tile-label">Ranking keywords</span><span class="dv-tile-value">{n(seo.overview.keywords)}</span><span class="dv-tile-sub">{n(seo.overview.isNew)} new · {n(seo.overview.lost)} lost</span></div>
+        {visits
+          ? <div class="mw-card dv-tile"><span class="dv-tile-label">Search visits, last 30 days</span><span class="dv-tile-value">{n(visits.last30)}</span><span class="dv-tile-sub">{split(visits.engines30)}</span></div>
+          : <div class="mw-card dv-tile"><span class="dv-tile-label">Search visits</span><span class="dv-tile-value">—</span><span class="dv-tile-sub">PostHog could not be read</span></div>}
+        <div class="mw-card dv-tile"><span class="dv-tile-label">On page 1</span><span class="dv-tile-value">{n(seo.overview.top3 + seo.overview.top10)}</span><span class="dv-tile-sub">{n(seo.overview.top3)} in the top 3</span></div>
+        <div class="mw-card dv-tile"><span class="dv-tile-label">Page 2 and deeper</span><span class="dv-tile-value">{n(seo.overview.page2 + seo.overview.deeper)}</span><span class="dv-tile-sub">{n(seo.overview.page2)} on page 2, the closest to page 1</span></div>
+      </div>
+
+      <div class="dv-row">
+        {[["Ranking keywords by month", kwBars], ["Search visits by month (PostHog)", trBars]].map(([title, list]) => (
+          <section class="mw-card dv-narrow seo-chart" style="flex-basis:360px;">
+            <div class="mw-card-head"><h2 class="dv-card-title">{title as string}</h2></div>
+            <svg viewBox={`0 0 ${(list as typeof kwBars)[0]?.W ?? 360} ${(list as typeof kwBars)[0]?.H ?? 150}`} role="img" aria-label={`${title}: ${(list as typeof kwBars).map((b) => b.tip).join("; ")}`} class="seo-svg">
+              <line x1="0" x2="100%" y1={((list as typeof kwBars)[0]?.H ?? 150) - 22} y2={((list as typeof kwBars)[0]?.H ?? 150) - 22} class="seo-base" />
+              {(list as typeof kwBars).map((b) => (
+                <g class="seo-bar" tabindex="0">
+                  <title>{b.tip}</title>
+                  <rect x={b.x - 4} y="0" width={b.w + 8} height={b.H} class="seo-hit" />
+                  {b.h > 0 && <path d={`M${b.x},${b.y + b.h} V${b.y + Math.min(4, b.h)} Q${b.x},${b.y} ${b.x + 4},${b.y} H${b.x + b.w - 4} Q${b.x + b.w},${b.y} ${b.x + b.w},${b.y + Math.min(4, b.h)} V${b.y + b.h} Z`} class="seo-fill" />}
+                  {b.last && <text x={b.x + b.w / 2} y={b.y - 5} text-anchor="middle" class="seo-value">{n(b.v)}</text>}
+                  <text x={b.x + b.w / 2} y={b.H - 6} text-anchor="middle" class="seo-axis">{b.month}</text>
+                </g>
+              ))}
+            </svg>
+          </section>
+        ))}
+
+        <section class="mw-card dv-wide" style="flex-basis:420px;">
+          <div class="mw-card-head"><h2 class="dv-card-title">Competing sites</h2><span class="dv-muted-sm">sharing the most keywords</span></div>
+          <table class="mw-table">
+            <thead><tr><th>Site</th><th style="text-align:right;">Shared keywords</th><th style="text-align:right;">Their avg. position</th><th style="text-align:right;">Their est. visits</th></tr></thead>
+            <tbody>
+              {seo.competitors.slice(0, 10).map((c) => (
+                <tr><td><a href={`https://${c.domain}/`} target="_blank" rel="noopener" style="color:var(--foreground);">{c.domain}</a></td><td class="mw-num" style="text-align:right;">{n(c.shared)}</td><td class="mw-num" style="text-align:right;">{c.avgPosition}</td><td class="mw-num" style="text-align:right;">{n(c.traffic)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <h2 class="mt-6 mb-3 text-lg font-medium tracking-tight">Keywords</h2>
+      <div id="seo-keywords"></div>
+      <script type="application/json" id="seo-data" set:html={JSON.stringify(keywordRows)} />
+    </>
+  )}
+</AdminLayout>
+
+<script>
+  import { devCall, esc, followJob, toast } from "../scripts/dev-actions";
+  import { createTable } from "../scripts/data-table";
+
+  type Row = { keyword: string; volume: number; intent: string; position: number | null; previous: number | null; change: string; traffic: number; url: string; path: string; kind: string; edit: string; article: boolean };
+  const n = (v: number) => v.toLocaleString("en-US");
+
+  // Refresh: free balance check first, then the paid fetch after a yes.
+  document.getElementById("seo-refresh")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    btn.disabled = true;
+    try {
+      const { balance } = await devCall("seo-balance", undefined, "GET");
+      if (!confirm(`Fetch fresh data from DataForSEO? It costs about $0.25. Balance: $${Number(balance).toFixed(2)}.`)) return;
+      toast("Fetching from DataForSEO…");
+      await devCall("seo-refresh", {});
+      location.reload();
+    } catch (err) {
+      toast(`Refresh failed: ${(err as Error).message}`);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  const data = document.getElementById("seo-data");
+  const mount = document.getElementById("seo-keywords");
+  if (data && mount) {
+    const rows = JSON.parse(data.textContent || "[]") as Row[];
+    const section = (r: Row) => r.path.split("/")[1] || "home";
+    const sections = [...new Set(rows.map(section))].sort();
+    const band = (p: number | null) => (p === null ? "" : p <= 3 ? "top3" : p <= 10 ? "page1" : p <= 20 ? "page2" : "deeper");
+    const change = (r: Row) => r.change === "new" ? `<span class="dv-pill dv-pill-info">new</span>`
+      : r.change === "up" ? `<span class="dv-pill dv-pill-ok">up from ${r.previous}</span>`
+      : r.change === "down" ? `<span class="dv-pill dv-pill-warn">down from ${r.previous}</span>` : "";
+    createTable<Row>({
+      id: "seo-keywords",
+      mount,
+      rowKey: (r) => `${r.keyword}|${r.url}`,
+      rows,
+      tabs: [
+        { key: "all", label: "All", count: rows.length },
+        { key: "page1", label: "Page 1", count: rows.filter((r) => (r.position ?? 99) <= 10).length, test: (r) => (r.position ?? 99) <= 10 },
+        { key: "page2", label: "Page 2", count: rows.filter((r) => band(r.position) === "page2").length, test: (r) => band(r.position) === "page2" },
+        { key: "new", label: "New", count: rows.filter((r) => r.change === "new").length, test: (r) => r.change === "new" },
+        { key: "article", label: "Article fits", count: rows.filter((r) => r.article).length, test: (r) => r.article },
+      ],
+      search: { placeholder: "Search keywords or pages", text: (r) => `${r.keyword} ${r.path}` },
+      filters: [
+        { key: "section", label: "Section", options: sections.map((s) => [s, s]), test: (r, v) => section(r) === v },
+        { key: "intent", label: "Intent", options: ["informational", "navigational", "commercial", "transactional"].map((i) => [i, i]), test: (r, v) => r.intent === v },
+      ],
+      initial: { tab: "all", sort: "traffic", dir: "desc" },
+      columns: [
+        { key: "keyword", label: "Keyword", fixed: true, sort: (r) => r.keyword, render: (r) => `<span class="dt-strong">${esc(r.keyword)}</span>` },
+        { key: "position", label: "Position", align: "right", sort: (r) => r.position ?? 999, render: (r) => `${r.position ?? "—"} ${change(r)}` },
+        { key: "volume", label: "Searches / mo", align: "right", sort: (r) => r.volume, render: (r) => n(r.volume) },
+        { key: "traffic", label: "Est. clicks", align: "right", sort: (r) => r.traffic, render: (r) => n(r.traffic) },
+        { key: "page", label: "Page", sort: (r) => r.path, render: (r) => `<a class="dt-sub hover:underline" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.path)}</a>` },
+        { key: "intent", label: "Intent", hidden: true, sort: (r) => r.intent, render: (r) => `<span class="dt-muted">${esc(r.intent)}</span>` },
+        { key: "kind", label: "Ranks with", hidden: true, sort: (r) => r.kind, render: (r) => `<span class="dt-muted">${esc(r.kind)}</span>` },
+        { key: "article", label: "", render: (r) => r.article
+          ? `<button type="button" class="dv-button seo-article" data-article="${esc(`${r.keyword}|${r.url}`)}" title="Have Fable 5.2 write an article to rank better for this search">Article</button>`
+          : r.edit ? `<a class="dv-button seo-article" href="${esc(r.edit)}" title="${r.kind === "project name" ? "People searching this want the project: improve its page" : "Improve the page that ranks"}">Improve page</a>` : "" },
+      ],
+      note: (q, total) => `${n(total)} keyword${total === 1 ? "" : "s"}${q.q || Object.values(q.filters).some(Boolean) ? " match" : ""}, the top ${n(rows.length)} by estimated clicks (DataForSEO).`,
+      empty: () => "No keywords match these filters.",
+    });
+
+    // "Article": a background job where Fable 5.2 writes a draft aimed at this keyword
+    // (workers/posts/write_article.py); it lands under Articles → Drafts for review.
+    const byKey = new Map(rows.map((r) => [`${r.keyword}|${r.url}`, r]));
+    const brief = (r: Row) => [
+      `Write an SEO-optimized article to improve madewithwhat.net's Google ranking for the keyword "${r.keyword}".`,
+      `Today the site ranks #${r.position ?? "?"} for it on Google US with ${r.url}. About ${n(r.volume)} people search it each month in the US${r.intent ? `; the search intent is ${r.intent}` : ""}.`,
+      `Make "${r.keyword}" the primary keyphrase: use it in the title, the description, the first paragraph and at least one H2, and answer the questions people searching it want answered, better than the pages ranking above us.`,
+      `Link to ${r.url} (the page that ranks today) and to the related gallery and project pages on the site, so the article strengthens that page instead of competing with it.`,
+    ].join("\n");
+    mount.addEventListener("click", async (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-article]");
+      const r = btn && byKey.get(btn.dataset.article || "");
+      if (!btn || !r) return;
+      e.stopPropagation();
+      startArticle(r.keyword, brief(r), btn);
+    });
+  }
+
+  // ── Article button (shared helper) ──
+  async function startArticle(keyword: string, brief: string, btn: HTMLButtonElement) {
+    if (!confirm(`Have Fable 5.2 write an article for "${keyword}"?\n\nIt runs in the background for several minutes and saves a draft under Articles → Drafts. Nothing is published until you approve it.`)) return;
+    btn.disabled = true;
+    btn.textContent = "Starting…";
+    try {
+      const job = await devCall("job-start", { job: "write-article", param: { brief, model: "claude-fable-5-2" } });
+      btn.textContent = "Writing…";
+      toast(`Writing an article for "${keyword}". The draft appears under Articles → Drafts.`);
+      followJob(job.unit, job.label);
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = "Article";
+      toast(`Could not start: ${(err as Error).message}`);
+    }
+  }
+
+</script>
+
+<style>
+  .seo-svg { display: block; width: 100%; height: auto; padding: 4px 16px 12px; }
+  .seo-base { stroke: var(--border); stroke-width: 1; }
+  .seo-fill { fill: var(--primary); }
+  .seo-hit { fill: transparent; }
+  .seo-bar:hover .seo-fill, .seo-bar:focus .seo-fill { opacity: 0.8; }
+  .seo-bar:focus { outline: none; }
+  .seo-value { fill: var(--foreground); font-size: 11px; font-weight: 600; }
+  .seo-axis { fill: var(--muted-foreground); font-size: 10px; }
+  .seo-article { height: 28px; padding: 0 10px; font-size: 12px; }
+</style>

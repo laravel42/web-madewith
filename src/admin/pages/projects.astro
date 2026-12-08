@@ -33,7 +33,7 @@ const hidden = readJsonFile<string[]>("src/config/hidden-projects.json", []);
   import { prepareAboutMarkdown } from "../../lib/about-markdown";
   import { icon } from "../lib/icons";
 
-  type Row = { repo: string; name: string; gallery: string; slug?: string; category?: string; stars?: number; addedAt?: string; desc?: string; website?: boolean; kind: "live" | "hidden" | "held" };
+  type Row = { repo: string; name: string; gallery: string; galleries?: string[]; mixed?: string[]; slug?: string; category?: string; stars?: number; addedAt?: string; desc?: string; website?: boolean; kind: "live" | "hidden" | "held" };
   const page = JSON.parse(document.getElementById("page-data")!.textContent || "{}") as { hidden: string[]; galleries: Array<[string, string]> };
   const panel = document.getElementById("panel")!;
   const backdrop = document.getElementById("sheet-backdrop")!;
@@ -98,8 +98,12 @@ const hidden = readJsonFile<string[]>("src/config/hidden-projects.json", []);
       { key: "name", label: "Project", fixed: true, sort: true, render: (r) => `<div class="dt-name">${avatar(r.repo)}<div class="min-w-0">${r.kind === "live"
         ? `<a class="dt-title" href="/admin/edit/?type=project&id=${encodeURIComponent(r.repo)}">${esc(r.name)}</a>`
         : `<a class="dt-title" href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener">${esc(r.name)}</a>`}<span class="dt-sub">${esc(r.repo)}</span></div></div>` },
-      { key: "gallery", label: "Gallery", sort: true, render: (r) => (r.gallery ? `<span class="dt-badge">${esc(r.gallery)}</span>` : `<span class="dt-muted">—</span>`) },
-      { key: "category", label: "Category", sort: true, render: (r) => (r.category ? `<span class="dt-strong">${esc(r.category)}</span>` : r.kind === "held" ? `<span class="dt-muted">${r.website ? "has a website" : "no website"}</span>` : `<span class="dt-muted">—</span>`) },
+      { key: "gallery", label: "Galleries", sort: true, render: (r) => {
+        const g = r.galleries ?? (r.gallery ? [r.gallery] : []);
+        if (!g.length) return `<span class="dt-muted">—</span>`;
+        return `<div class="flex flex-wrap items-center gap-1">${g.map((x) => `<span class="dt-badge">${esc(x)}</span>`).join("")}</div>`;
+      } },
+      { key: "category", label: "Category", sort: true, render: (r) => (r.category ? `<span class="dt-strong">${esc(r.category)}</span>${r.mixed?.length ? ` <span class="dt-muted" title="Other galleries list it as ${esc(r.mixed.join(", "))}">+${r.mixed.length}</span>` : ""}` : r.kind === "held" ? `<span class="dt-muted">${r.website ? "has a website" : "no website"}</span>` : `<span class="dt-muted">—</span>`) },
       { key: "stars", label: "Stars", align: "right", sort: true, render: (r) => (r.stars !== undefined ? n(r.stars) : `<span class="dt-muted">—</span>`) },
       { key: "added", label: "Added", sort: true, render: (r) => `<span class="dt-muted">${esc((r.addedAt || "").slice(0, 10)) || "—"}</span>` },
       { key: "desc", label: "Summary", hidden: true, render: (r) => `<span class="dt-sub" style="max-width:420px;">${esc(r.desc || "")}</span>` },
@@ -122,7 +126,7 @@ const hidden = readJsonFile<string[]>("src/config/hidden-projects.json", []);
     onRowClick: (r) => { if (r.kind === "live") showPanel(r.repo); },
     note: (q, total) => q.tab === "hidden" ? `${n(total)} hidden. They are never published; their pages redirect to the gallery. A restored project returns with the next project publish.`
       : q.tab === "held" ? `${n(total)} found by the crawl but not published: under ${heldMin || "…"} stars without a website, or no description. The bar is in Settings.`
-      : `${n(total)} project pages${q.q || Object.values(q.filters).some(Boolean) ? " match" : ""}.`,
+      : `${n(total)} project${total === 1 ? "" : "s"}${q.q || Object.values(q.filters).some(Boolean) ? " match" : ""}. A project listed in several galleries is one row.`,
     empty: (q) => q.tab === "hidden" ? "Nothing is hidden." : q.tab === "held" ? "Nothing is held back." : "No projects match these filters.",
     after: (body) => wireActionButtons(body),
   });

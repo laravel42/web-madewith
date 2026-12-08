@@ -215,6 +215,8 @@ function devAdmin() {
           "/admin/videos": "src/admin/pages/videos.astro",
           "/admin/blog": "src/admin/pages/blog.astro",
           "/admin/redirects": "src/admin/pages/redirects.astro",
+          "/admin/seo": "src/admin/pages/seo.astro",
+          "/admin/skills": "src/admin/pages/skills.astro",
           "/admin/settings": "src/admin/pages/settings.astro",
           "/admin/edit": "src/admin/pages/edit.astro",
           "/admin/login": "src/admin/pages/login.astro",

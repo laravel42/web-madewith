@@ -8,7 +8,7 @@ import { icon, type IconName } from "../lib/icons";
 import { cn, sidebarGroupLabel, sidebarMenuBadge, sidebarMenuButton } from "../lib/ui";
 
 interface Props {
-  active: "overview" | "jobs" | "nightly" | "projects" | "videos" | "blog" | "domains" | "redirects" | "submissions" | "newsletter" | "settings";
+  active: "overview" | "jobs" | "nightly" | "skills" | "projects" | "videos" | "blog" | "domains" | "seo" | "redirects" | "submissions" | "newsletter" | "settings";
 }
 const { active } = Astro.props;
 const counts = navCounts(() => allVideoEntries().length);
@@ -31,11 +31,13 @@ const groups: Array<{ title: string; items: Item[] }> = [
     items: [
       { key: "jobs", icon: "zap", label: "Jobs", href: "/admin/jobs/" },
       { key: "nightly", icon: "moon", label: "Nightly", href: "/admin/nightly/", count: counts.nightly === "active" ? undefined : counts.nightly, warn: counts.nightly !== "active" },
+      { key: "skills", icon: "sparkles", label: "Skills", href: "/admin/skills/" },
     ],
   },
   {
     title: "Site",
     items: [
+      { key: "seo", icon: "activity", label: "SEO", href: "/admin/seo/" },
       { key: "redirects", icon: "route", label: "Redirects", href: "/admin/redirects/" },
       { key: "submissions", icon: "inbox", label: "Submissions", href: "/admin/submissions/", badge: true },
       { key: "newsletter", icon: "mail", label: "Newsletter", href: "/admin/newsletter/" },

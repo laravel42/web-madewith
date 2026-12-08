@@ -32,7 +32,15 @@ import AdminLayout from "../layouts/AdminLayout.astro";
         <div class="kf-head"><h2 id="where-h" class="kf-title">Where it appears</h2><p class="kf-desc">The live pages that show it.</p></div>
         <div class="kf-body" id="where"></div>
       </section>
-      <section class="kf-card" aria-labelledby="save-h">
+      <section class="kf-card" aria-labelledby="seo-h" id="seo-card" hidden>
+        <div class="kf-head"><h2 id="seo-h" class="kf-title">SEO score</h2><p class="kf-desc">Graded by Gemini on the Neon AI Gateway, from the text in the editor (saved or not).</p></div>
+        <div class="kf-body">
+          <div id="seo-result"><p class="dv-muted-sm" style="margin:0;">Not scored yet.</p></div>
+          <button class="dv-button dv-primary" id="seo-run" type="button" style="width:100%; margin-top:16px;">Score this article</button>
+          <p class="dv-muted-sm" style="margin:8px 0 0;">About $0.015 in Neon AI credits per score.</p>
+        </div>
+      </section>
+      <section class="kf-card" aria-labelledby="save-h" id="save-card">
         <div class="kf-head"><h2 id="save-h" class="kf-title">When you save</h2><p class="kf-desc">What changes, and when it goes live.</p></div>
         <div class="kf-body">
           <ul id="on-save" class="dv-panel-list"></ul>
@@ -53,6 +61,7 @@ import AdminLayout from "../layouts/AdminLayout.astro";
 
 <script>
   import { devCall, esc, followJob, toast, wireActionButtons } from "../scripts/dev-actions";
+  import { icon } from "../lib/icons";
   import { mountMarkdownEditor } from "../scripts/markdown-editor";
   import { prepareBlogBody, renderBlogMarkdown } from "../../lib/blog-markdown";
   import { renderArticle } from "../../lib/markdown";
@@ -211,13 +220,59 @@ import AdminLayout from "../layouts/AdminLayout.astro";
     } else {
       where.innerHTML = `<ul class="dv-links"><li><a href="/blog/${esc(id)}/" target="_blank" rel="noopener">/blog/${esc(id)}/</a></li><li><code>${esc(data.path)}</code></li></ul>`
         + facts([["Words", n(data.words)], ["Published", day(data.fields.date) || "—"]]);
-      onSave.innerHTML = `<li>${Number(data.copies) > 1 ? `All ${data.copies} copies of the article are updated` : "The article file is updated"}, with today as its updated date.</li><li>The live page changes with the next deploy.</li>`;
+      // Articles show the SEO score in place of "When you save" (and its Save and deploy button).
+      document.getElementById("save-card")!.hidden = true;
+      document.getElementById("seo-card")!.hidden = false;
+      showSeo();
       history.innerHTML = `<p class="dv-muted-sm" style="margin:0;">${data.updated ? `Last updated ${esc(day(data.updated))}.` : "Not updated since it was published."}${data.draft ? " This is a draft: it shows on the dev server only." : ""}</p>`;
       dangerText.textContent = "Unpublishing deletes the article; its URL redirects to a path you choose, or to its technology gallery.";
       danger.textContent = "Unpublish…";
     }
     wireActionButtons(history);
   }
+
+  // ── SEO score (articles) ──
+  type SeoScore = { score: number; summary: string; checks: Array<{ name: string; status: "good" | "warn" | "bad"; detail: string }>; suggestions: string[]; scoredAt: string; model: string; contentKey: string };
+  const currentKey = () => {
+    const v = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    return `${(v.title ?? "").length}:${(v.description ?? "").length}:${(v.body ?? "").length}`;
+  };
+  function renderSeo(r: SeoScore | null) {
+    const box = document.getElementById("seo-result")!;
+    if (!r) { box.innerHTML = `<p class="dv-muted-sm" style="margin:0;">Not scored yet.</p>`; return; }
+    const tone = r.score >= 80 ? "var(--success, #22c55e)" : r.score >= 60 ? "var(--warning, #f59e0b)" : "var(--destructive)";
+    const mark = { good: ["circle-check", "dv-seo-good"], warn: ["circle-alert", "dv-seo-warn"], bad: ["circle-x", "dv-seo-bad"] } as const;
+    const stale = r.contentKey !== currentKey();
+    box.innerHTML = `
+      <div class="flex items-center gap-4">
+        <div class="dv-seo-ring" style="--p:${r.score};--c:${tone}" role="img" aria-label="SEO score ${r.score} out of 100"><span>${r.score}</span></div>
+        <div class="min-w-0 flex-1"><p class="m-0 text-sm">${esc(r.summary)}</p>
+          <p class="dv-muted-sm" style="margin:4px 0 0;">${esc(new Date(r.scoredAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }))}${stale ? ' · <span class="dv-pill dv-pill-warn">outdated</span>' : ""}</p></div>
+      </div>
+      <ul class="dv-seo-checks">${r.checks.map((c) => `<li><span class="${mark[c.status]?.[1] ?? ""}">${icon(mark[c.status]?.[0] ?? "circle-alert")}</span><div><strong>${esc(c.name)}</strong><span>${esc(c.detail)}</span></div></li>`).join("")}</ul>
+      ${r.suggestions.length ? `<div class="dv-label" style="margin-top:12px;">Suggestions</div><ul class="dv-panel-list">${r.suggestions.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`;
+  }
+  let lastScore: SeoScore | null = null;
+  async function showSeo() {
+    try { lastScore = (await devCall("seo-score", undefined, "GET", `?slug=${encodeURIComponent(id)}`)).score; } catch { lastScore = null; }
+    renderSeo(lastScore);
+  }
+  form.addEventListener("input", () => { if (type === "article" && lastScore) renderSeo(lastScore); });
+  document.getElementById("seo-run")!.addEventListener("click", async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    const v = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    btn.disabled = true;
+    btn.textContent = "Scoring…";
+    try {
+      lastScore = await devCall("seo-score", { slug: id, title: v.title ?? "", description: v.description ?? "", body: v.body ?? "" });
+      renderSeo(lastScore);
+    } catch (err) {
+      toast(`Could not score: ${(err as Error).message}`);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Score again";
+    }
+  });
 
   async function load() {
     try {
@@ -332,3 +387,19 @@ import AdminLayout from "../layouts/AdminLayout.astro";
   window.addEventListener("beforeunload", (e) => { if (!dirty.hidden) e.preventDefault(); });
   load();
 </script>
+
+<style is:global>
+  /* SEO score card (articles): a ring for the score, one line per check. */
+  .dv-seo-ring { --p: 0; --c: var(--primary); position: relative; flex: none; width: 64px; height: 64px; border-radius: 9999px;
+    background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--muted) 0); display: grid; place-items: center; }
+  .dv-seo-ring::before { content: ""; position: absolute; inset: 6px; border-radius: 9999px; background: var(--card); }
+  .dv-seo-ring span { position: relative; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--foreground); }
+  .dv-seo-checks { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .dv-seo-checks li { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; }
+  .dv-seo-checks li > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .dv-seo-checks li > div span { color: var(--muted-foreground); }
+  .dv-seo-checks li > span { flex: none; margin-top: 1px; }
+  .dv-seo-good { color: var(--success, #22c55e); }
+  .dv-seo-warn { color: var(--warning, #f59e0b); }
+  .dv-seo-bad { color: var(--destructive); }
+</style>

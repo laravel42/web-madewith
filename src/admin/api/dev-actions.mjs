@@ -10,6 +10,7 @@ import fs from "node:fs";
 import net from "node:net";
 import os from "node:os";
 import { join } from "node:path";
+import { findIdeas, readScore, readSeo, refreshSeo, scoreArticle, seoBalance } from "./seo.mjs";
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,180}$/;
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -209,22 +210,39 @@ function writeSettings(root, input) {
 // ── projects search ─────────────────────────────────────────────────────────
 let projectIndex = null;
 function projects(root, q, gallery, limit, offset = 0, opts = {}) {
-  const stamp = fs.statSync(join(root, "src", "data")).mtimeMs;
+  // One row per project, not per gallery entry: a repo listed in several galleries
+  // (nrwl/nx is in seven) is one project. Rebuilt when any gallery file changes; the
+  // directory's own mtime misses files rewritten in place.
+  const slugs = JSON.parse(fs.readFileSync(join(root, "src", "config", "domain-catalog.json"), "utf8")).map((d) => d.slug);
+  const files = slugs.map((slug) => [slug, join(root, "src", "data", `${slug}.json`)]).filter(([, f]) => fs.existsSync(f));
+  const stamp = files.reduce((m, [, f]) => Math.max(m, fs.statSync(f).mtimeMs), 0) + files.length;
   if (!projectIndex || projectIndex.stamp !== stamp) {
-    const slugs = JSON.parse(fs.readFileSync(join(root, "src", "config", "domain-catalog.json"), "utf8")).map((d) => d.slug);
-    const rows = [];
-    for (const slug of slugs) {
-      const file = join(root, "src", "data", `${slug}.json`);
-      if (!fs.existsSync(file)) continue;
+    const byRepo = new Map();
+    for (const [slug, file] of files) {
       for (const p of JSON.parse(fs.readFileSync(file, "utf8")).projects || []) {
-        rows.push({ gallery: slug, slug: p.slug, name: p.name, repo: p.fullName, stars: Number(p.stars) || 0, category: p.category, desc: (p.desc || "").slice(0, 140), addedAt: p.addedAt });
+        const key = (p.fullName || "").toLowerCase();
+        if (!key) continue;
+        let row = byRepo.get(key);
+        if (!row) {
+          row = { gallery: slug, galleries: [], slug: p.slug, name: p.name, repo: p.fullName, stars: 0, categories: {}, desc: (p.desc || "").slice(0, 140), addedAt: p.addedAt };
+          byRepo.set(key, row);
+        }
+        row.galleries.push(slug);
+        row.stars = Math.max(row.stars, Number(p.stars) || 0);
+        if (p.category) row.categories[p.category] = (row.categories[p.category] || 0) + 1;
+        if (p.addedAt && (!row.addedAt || p.addedAt < row.addedAt)) row.addedAt = p.addedAt;
       }
     }
+    const rows = [...byRepo.values()].map(({ categories, ...r }) => {
+      const ranked = Object.entries(categories).sort((a, b) => b[1] - a[1]).map(([c]) => c);
+      // `mixed` lists the other categories when galleries disagree.
+      return { ...r, category: ranked[0], ...(ranked.length > 1 ? { mixed: ranked.slice(1) } : {}) };
+    });
     projectIndex = { stamp, rows };
   }
   const needle = (q || "").toLowerCase();
   const category = opts.category || "";
-  const hit = projectIndex.rows.filter((r) => (!gallery || r.gallery === gallery) && (!category || r.category === category)
+  const hit = projectIndex.rows.filter((r) => (!gallery || r.galleries.includes(gallery)) && (!category || r.category === category)
     && (!needle || `${r.repo} ${r.name} ${r.desc}`.toLowerCase().includes(needle)));
   const dir = opts.dir === "asc" ? 1 : -1;
   const key = { name: (r) => r.name.toLowerCase(), gallery: (r) => r.gallery, category: (r) => r.category || "", added: (r) => r.addedAt || "", stars: (r) => r.stars }[opts.sort] || ((r) => r.stars);
@@ -242,7 +260,7 @@ function projects(root, q, gallery, limit, offset = 0, opts = {}) {
 // ── search (the Ctrl K palette) ─────────────────────────────────────────────
 const PAGES = [
   ["Home", "/admin/"], ["Projects", "/admin/projects/"], ["Videos", "/admin/videos/"], ["Articles", "/admin/blog/"],
-  ["Technologies", "/admin/domains/"], ["Jobs", "/admin/jobs/"], ["Nightly", "/admin/nightly/"], ["Redirects", "/admin/redirects/"],
+  ["Technologies", "/admin/domains/"], ["SEO", "/admin/seo/"], ["Skills", "/admin/skills/"], ["Jobs", "/admin/jobs/"], ["Nightly", "/admin/nightly/"], ["Redirects", "/admin/redirects/"],
   ["Submissions", "/admin/submissions/"], ["Newsletter", "/admin/newsletter/"], ["Settings", "/admin/settings/"],
 ];
 let searchIndex = null;
@@ -469,6 +487,9 @@ export async function handleDevAdmin(req, res, root) {
   try {
     if (req.method === "GET") {
       switch (action) {
+        case "seo": return send(res, 200, { snapshot: readSeo(root) });
+        case "seo-score": return send(res, 200, { score: SLUG.test(q.get("slug") || "") ? readScore(root, q.get("slug")) : null });
+        case "seo-balance": return send(res, 200, { balance: await seoBalance(root) });
         case "status": {
           const part = q.get("part") || "";
           if (!["videos", "projects"].includes(part)) return send(res, 400, { error: "part must be videos or projects" });
@@ -504,6 +525,48 @@ export async function handleDevAdmin(req, res, root) {
     const body = await readJson(req);
     const slug = String(body.slug || "");
     switch (action) {
+      case "seo-score": {
+        // Paid (about $0.015, Neon AI credits): Gemini grades the article as it is in the editor.
+        if (!SLUG.test(slug)) return send(res, 400, { error: "bad slug" });
+        const files = articleFiles(root, slug);
+        if (!files.length) return send(res, 404, { error: `no article with slug ${slug}` });
+        const { front } = splitArticle(fs.readFileSync(files.find((f) => f.includes("/src/content/blog/")) ?? files[0], "utf8"));
+        const input = { title: String(body.title || ""), description: String(body.description || ""), body: String(body.body || ""), keyphrase: fieldValue(front, "primaryKeyphrase") };
+        if (input.body.length < 200) return send(res, 400, { error: "the article is too short to score" });
+        return send(res, 200, await scoreArticle(root, slug, input));
+      }
+      case "content-skills": {
+        // The Skills page: which SEO skills the content generators apply (workers/utils/content_skills.py).
+        const file = join(root, "src", "config", "content-skills.json");
+        const config = JSON.parse(fs.readFileSync(file, "utf8"));
+        const generators = Object.keys(config.generators || {});
+        const skills = Array.isArray(body.skills) ? body.skills : null;
+        if (!skills) return send(res, 400, { error: "skills must be a list" });
+        const clean = [];
+        for (const sk of skills) {
+          const name = String(sk?.name || "");
+          if (!/^[a-z0-9][a-z0-9-]{0,63}$/.test(name) || !fs.existsSync(join(root, ".claude", "skills", name, "SKILL.md"))) return send(res, 400, { error: `skill not installed: ${name}` });
+          const gens = (Array.isArray(sk.generators) ? sk.generators : []).map(String);
+          if (gens.some((g) => !generators.includes(g))) return send(res, 400, { error: `unknown generator for ${name}` });
+          const digest = String(sk.digest ?? "");
+          if (digest.length > 3000) return send(res, 400, { error: `${name}: keep the digest under 3,000 characters` });
+          clean.push({ name, source: String(sk.source || ""), enabled: Boolean(sk.enabled), generators: gens, digest });
+        }
+        fs.writeFileSync(file, JSON.stringify({ ...config, skills: clean }, null, 2) + "\n");
+        return send(res, 200, { ok: true, saved: clean.length });
+      }
+      case "seo-ideas": {
+        // Paid (about $0.04 a gallery): article ideas for one gallery's technology.
+        const gallery = JSON.parse(fs.readFileSync(join(root, "src", "config", "domain-catalog.json"), "utf8")).find((d) => d.slug === slug);
+        if (!gallery) return send(res, 400, { error: "unknown gallery" });
+        const saved = await findIdeas(root, gallery.slug, gallery.techName || gallery.slug);
+        return send(res, 200, { ok: true, count: saved.ideas.length, fits: saved.ideas.filter((i) => i.fits).length, cost: saved.cost });
+      }
+      case "seo-refresh": {
+        // Paid (about $0.25): the SEO page asks the editor first.
+        const snapshot = await refreshSeo(root);
+        return send(res, 200, { ok: true, snapshot });
+      }
       case "schedule-article": {
         // Approve a draft for a time (ISO 8601 with offset), or now; "now" also starts a build and deploy.
         if (!SLUG.test(slug)) return send(res, 400, { error: "bad slug" });
