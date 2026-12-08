@@ -1,4 +1,5 @@
 ---
+import "../styles/large-screens.css";
 import NetworkFooter from "../components/NetworkFooter.astro";
 import ChatWidget from "../components/ChatWidget.astro";
 import PageShell from "../components/PageShell.astro";
@@ -53,7 +54,7 @@ const ogImage = image ?? new URL("/og.png", site).href;
         margin: 0;
         padding-left: 20px;
         padding-right: 20px;
-        min-height: 100vh;
+        min-height: calc(100vh / var(--page-zoom, 1));
         display: flex;
         flex-direction: column;
         overflow-x: clip;

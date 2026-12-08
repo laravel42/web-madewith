@@ -1,0 +1,11 @@
+/* Large screens. The layouts are drawn for about 1,100–1,280px of content, so on
+   a 1920px monitor 40% of the width was empty margin and the text looked small.
+   Past 1600px the whole page is scaled up instead (type, cards, spacing and
+   containers together, so the design keeps its proportions). Media queries still
+   see the real viewport. `min-height: 100vh` rules divide by --page-zoom so a
+   short page does not grow past the screen. */
+:root { --page-zoom: 1; }
+@media (min-width: 1600px) { :root { --page-zoom: 1.05; } }
+@media (min-width: 1880px) { :root { --page-zoom: 1.1; } }
+@media (min-width: 2400px) { :root { --page-zoom: 1.2; } }
+html { zoom: var(--page-zoom); }

@@ -1,4 +1,5 @@
 ---
+import "../styles/large-screens.css";
 import { fitDescription, shortenTitle } from "../lib/seo-text";
 import type { Theme } from "../config/domains";
 import { readableOnDark, readableOnLight, solidSurface } from "../config/accessible-color";
@@ -80,7 +81,7 @@ const wrapperStyle = themeWrapperStyle(theme);
       a { color: inherit; }
 
       .mw {
-        min-height: 100vh;
+        min-height: calc(100vh / var(--page-zoom, 1));
         display: flex;
         flex-direction: column;
         font-family: var(--body);

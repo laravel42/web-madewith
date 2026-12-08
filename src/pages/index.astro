@@ -1,4 +1,5 @@
 ---
+import "../styles/large-screens.css";
 import { safeJsonForScript } from "../lib/json-script";
 import { getResolvedTheme, networkCardBlurb, networkMetaFor, NETWORK_DOMAINS } from "../config/domains";
 import { readableOnLight, solidSurface } from "../config/accessible-color";
@@ -141,7 +142,7 @@ const jsonLd = {
         margin: 0;
         padding-left: 20px;
         padding-right: 20px;
-        min-height: 100vh;
+        min-height: calc(100vh / var(--page-zoom, 1));
         display: flex;
         flex-direction: column;
         overflow-x: clip;
