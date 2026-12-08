@@ -1,6 +1,6 @@
 {
   "slug": "open-webui",
-  "scrapedAt": "2026-12-07T21:50:13.108799+00:00",
+  "scrapedAt": "2026-12-08T13:03:36.574774+00:00",
   "source": "scrapy-github",
   "totalRepos": 90,
   "projects": [
@@ -685,7 +685,7 @@
         "JavaScript",
         "Open Webui"
       ],
-      "updated": "4 days ago",
+      "updated": "5 days ago",
       "pushedAt": "2026-12-03T15:36:08-06:00",
       "license": "—",
       "langs": [
@@ -736,7 +736,7 @@
         "Letta",
         "Llm"
       ],
-      "updated": "5 weeks ago",
+      "updated": "6 weeks ago",
       "pushedAt": "2026-10-30T16:04:51-06:00",
       "license": "MIT",
       "langs": [
@@ -865,7 +865,7 @@
         "Claude Desktop",
         "Homelab"
       ],
-      "updated": "4 days ago",
+      "updated": "5 days ago",
       "pushedAt": "2026-12-03T05:12:18-06:00",
       "license": "MIT",
       "langs": [
@@ -2091,7 +2091,7 @@
         "Claude Code",
         "Cloudflare Tunnel"
       ],
-      "updated": "4 days ago",
+      "updated": "5 days ago",
       "pushedAt": "2026-12-03T04:07:25-06:00",
       "license": "GPL-3.0",
       "langs": [
@@ -2435,6 +2435,59 @@
       "addedAt": "2026-08-05T04:38:16.578542+00:00"
     },
     {
+      "slug": "open-webui-n8n-pipe",
+      "name": "open-webui-n8n-pipe",
+      "fullName": "sboily/open-webui-n8n-pipe",
+      "category": "Other",
+      "relation": "built",
+      "stars": 40,
+      "author": "sboily",
+      "avatar": "https://avatars.githubusercontent.com/u/5470187?u=16ddf501271c8e69feaa99efbf89b14a24dc4beb&v=4",
+      "desc": "The n8n Pipe for Open-WebUI is a Python plugin that forwards chat messages, images and files from an Open-WebUI interface to an n8n workflow via webhook, then streams the workflow’s response back into the chat with optional heartbeats and retry logic.",
+      "demo": null,
+      "repoUrl": "https://github.com/sboily/open-webui-n8n-pipe",
+      "long1": "Asynchronous connector linking Open-WebUI chat interfaces with n8n workflows. Maintained by sboily on GitHub, where it has earned 40 stars from the community.",
+      "long2": "It's actively developed around n8n, open-webui, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nopen-webui-n8n-pipe is an asynchronous connector that forwards chat messages from Open-WebUI to n8n workflows via a webhook node, then streams the workflow response back into the chat. It supports text, images and uploaded files, allowing developers to integrate any n8n automation—such as AI agents, data processing or notification services—directly into an Open-WebUI conversation.\n\nThe pipe runs as a single Python file that can be installed through the Open-WebUI hub, imported from a URL, or built from source. It relies only on `httpx` and `pydantic`, which are bundled with Open-WebUI, so no additional dependencies are required.\n\n# Key Features\n\n- **Asynchronous HTTP calls** – Uses `httpx` to send requests without blocking the chat interface; timeouts apply per request.\n- **Retry logic** – Retries on connection errors and HTTP 502/503/504 responses, but never after a timeout, preventing duplicate slow workflow executions.\n- **Heartbeat status** – Emits periodic “Waiting for n8n…” messages while a workflow is running, with translated error descriptions in English or French.\n- **Stable session IDs** – Generates a unique `sessionId` per chat (`__chat_id__`) and isolates background tasks with separate task identifiers.\n- **Attachment handling** – Sends images (data URLs or optional remote URLs) and uploaded documents as multipart/form-data; limits each attachment to 10 MB by default.\n- **Streaming responses** – When the n8n webhook is configured for streaming, the pipe reads newline-delimited JSON tokens and displays them in real time.\n- **Metadata forwarding** – Includes user ID, chat ID, message ID, task name and model name in the payload sent to n8n.\n- **Configurable valves** – Exposes a set of parameters (e.g., `n8n_host`, `n8n_webhook_id`, `timeout`, `max_retries`) that can be adjusted from the Open-WebUI admin panel.\n\n# Use Cases\n\n- **AI Agent Integration** – Connect an n8n workflow that runs an LLM to answer user queries, with the pipe handling message routing and response streaming.\n- **Data Processing Pipelines** – Forward chat logs or uploaded files to an n8n workflow that performs transformations, analytics, or database updates, then return results to the user.\n- **Automated Notifications** – Trigger email, Slack, or webhook notifications from within a conversation by sending messages to an n8n workflow that handles outbound communication.\n- **Custom Workflow Triggers** – Use the pipe to start any n8n automation—such as image generation, file conversion, or external API calls—from Open-WebUI without leaving the chat interface.",
+      "stack": [
+        "Python",
+        "N8N",
+        "Open Webui"
+      ],
+      "updated": "3 months ago",
+      "pushedAt": "2026-08-29T06:50:49-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Python",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/sboily/open-webui-n8n-pipe/releases/tag/0.4.0",
+          "name": "0.4.0"
+        },
+        {
+          "url": "https://github.com/sboily/open-webui-n8n-pipe/releases/tag/0.3",
+          "name": "0.3"
+        },
+        {
+          "url": "https://github.com/sboily/open-webui-n8n-pipe/releases/tag/0.2",
+          "name": "0.2"
+        }
+      ],
+      "topics": [
+        "n8n",
+        "open-webui"
+      ],
+      "forks": 4,
+      "issues": 2,
+      "watchers": 3,
+      "addedAt": "2026-07-15T22:28:33.178349+00:00"
+    },
+    {
       "slug": "nan-open-webui",
       "name": "NaN-Open-WebUI",
       "fullName": "686f6c61/NaN-Open-WebUI",
@@ -2614,7 +2667,7 @@
         "Function Calling",
         "Llm"
       ],
-      "updated": "1 week ago",
+      "updated": "2 weeks ago",
       "pushedAt": "2026-11-27T09:25:35-06:00",
       "license": "MIT",
       "langs": [
@@ -2660,59 +2713,6 @@
         "tool-calling"
       ],
       "addedAt": "2026-09-12T02:22:14.142546+00:00"
-    },
-    {
-      "slug": "open-webui-n8n-pipe",
-      "name": "open-webui-n8n-pipe",
-      "fullName": "sboily/open-webui-n8n-pipe",
-      "category": "Other",
-      "relation": "built",
-      "stars": 40,
-      "author": "sboily",
-      "avatar": "https://avatars.githubusercontent.com/u/5470187?u=16ddf501271c8e69feaa99efbf89b14a24dc4beb&v=4",
-      "desc": "The n8n Pipe for Open-WebUI is a Python plugin that forwards chat messages, images and files from an Open-WebUI interface to an n8n workflow via webhook, then streams the workflow’s response back into the chat with optional heartbeats and retry logic.",
-      "demo": null,
-      "repoUrl": "https://github.com/sboily/open-webui-n8n-pipe",
-      "long1": "Asynchronous connector linking Open-WebUI chat interfaces with n8n workflows. Maintained by sboily on GitHub, where it has earned 40 stars from the community.",
-      "long2": "It's actively developed around n8n, open-webui, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\n\nopen-webui-n8n-pipe is an asynchronous connector that forwards chat messages from Open-WebUI to n8n workflows via a webhook node, then streams the workflow response back into the chat. It supports text, images and uploaded files, allowing developers to integrate any n8n automation—such as AI agents, data processing or notification services—directly into an Open-WebUI conversation.\n\nThe pipe runs as a single Python file that can be installed through the Open-WebUI hub, imported from a URL, or built from source. It relies only on `httpx` and `pydantic`, which are bundled with Open-WebUI, so no additional dependencies are required.\n\n# Key Features\n\n- **Asynchronous HTTP calls** – Uses `httpx` to send requests without blocking the chat interface; timeouts apply per request.\n- **Retry logic** – Retries on connection errors and HTTP 502/503/504 responses, but never after a timeout, preventing duplicate slow workflow executions.\n- **Heartbeat status** – Emits periodic “Waiting for n8n…” messages while a workflow is running, with translated error descriptions in English or French.\n- **Stable session IDs** – Generates a unique `sessionId` per chat (`__chat_id__`) and isolates background tasks with separate task identifiers.\n- **Attachment handling** – Sends images (data URLs or optional remote URLs) and uploaded documents as multipart/form-data; limits each attachment to 10 MB by default.\n- **Streaming responses** – When the n8n webhook is configured for streaming, the pipe reads newline-delimited JSON tokens and displays them in real time.\n- **Metadata forwarding** – Includes user ID, chat ID, message ID, task name and model name in the payload sent to n8n.\n- **Configurable valves** – Exposes a set of parameters (e.g., `n8n_host`, `n8n_webhook_id`, `timeout`, `max_retries`) that can be adjusted from the Open-WebUI admin panel.\n\n# Use Cases\n\n- **AI Agent Integration** – Connect an n8n workflow that runs an LLM to answer user queries, with the pipe handling message routing and response streaming.\n- **Data Processing Pipelines** – Forward chat logs or uploaded files to an n8n workflow that performs transformations, analytics, or database updates, then return results to the user.\n- **Automated Notifications** – Trigger email, Slack, or webhook notifications from within a conversation by sending messages to an n8n workflow that handles outbound communication.\n- **Custom Workflow Triggers** – Use the pipe to start any n8n automation—such as image generation, file conversion, or external API calls—from Open-WebUI without leaving the chat interface.",
-      "stack": [
-        "Python",
-        "N8N",
-        "Open Webui"
-      ],
-      "updated": "3 months ago",
-      "pushedAt": "2026-08-29T06:50:49-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/sboily/open-webui-n8n-pipe/releases/tag/0.4.0",
-          "name": "0.4.0"
-        },
-        {
-          "url": "https://github.com/sboily/open-webui-n8n-pipe/releases/tag/0.3",
-          "name": "0.3"
-        },
-        {
-          "url": "https://github.com/sboily/open-webui-n8n-pipe/releases/tag/0.2",
-          "name": "0.2"
-        }
-      ],
-      "topics": [
-        "n8n",
-        "open-webui"
-      ],
-      "forks": 4,
-      "issues": 2,
-      "watchers": 3,
-      "addedAt": "2026-07-15T22:28:33.178349+00:00"
     },
     {
       "slug": "open-webui-docker-extension",
@@ -3053,7 +3053,7 @@
         "Mlir",
         "Mlir Aie"
       ],
-      "updated": "5 days ago",
+      "updated": "6 days ago",
       "pushedAt": "2026-12-02T13:42:35-06:00",
       "license": "—",
       "langs": [
@@ -3884,7 +3884,7 @@
         "Llm",
         "Ollama"
       ],
-      "updated": "4 days ago",
+      "updated": "5 days ago",
       "pushedAt": "2026-12-03T15:35:22-06:00",
       "license": "Apache-2.0",
       "langs": [
@@ -3929,6 +3929,70 @@
       "addedAt": "2026-12-04T00:14:59.901821+00:00"
     },
     {
+      "slug": "openclaw-openwebui-integration",
+      "name": "openclaw-openwebui-integration",
+      "fullName": "Eliav2/openclaw-openwebui-integration",
+      "category": "AI & ML",
+      "relation": "listed",
+      "stars": 17,
+      "author": "Eliav2",
+      "avatar": "https://avatars.githubusercontent.com/u/47307889?u=d0da4ac4b0c27f142f33da17844bb38205947afc&v=4",
+      "desc": "Eliav2/openclaw-openwebui-integration connects OpenClaw agents to Open WebUI, enabling chat interaction and real-time visualization of tool calls as cards, questions as dialogs, and sub-agents in a live panel.",
+      "demo": "https://eliav2.github.io/openclaw-openwebui-integration/",
+      "repoUrl": "https://github.com/Eliav2/openclaw-openwebui-integration",
+      "long1": "Chat with your OpenClaw agents from Open WebUI and watch them work: tool calls as cards, questions as dialogs, sub-agents in a live panel. Maintained by Eliav2 on GitHub, where it has earned 17 stars from the community.",
+      "long2": "It's actively developed around ai-agents, llm, open-webui, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nopenclaw-openwebui-integration is a Python-based bridge that lets you run OpenClaw agents directly from an Open WebUI chat interface. The integration exposes two core functions: a Pipe that streams agent output into the chat, and a Status Action that adds a status button to the composer. It supports live tool calls rendered as cards, question dialogs, sub-agent panels, and cron job replies—all within the same conversation window. Designed for self-hosted deployments, it works over WebSocket connections and can be paired with any OpenClaw Gateway that exposes its model list.\n\n# Key Features\n- **Live Tool Cards** – Every command issued by an agent appears as a card that updates in real time, allowing users to see progress without leaving the chat.\n- **Question Dialogs** – When an agent asks a question, the interface presents a card with options or a secret field instead of raw text, keeping the conversation clean and interactive.\n- **Sub-Agent Management** – Sub-agents run in parallel and their results are displayed in a live panel; cron jobs and background tasks also reply directly to the chat.\n- **Model Picker Integration** – The model selector lists all models available through the connected Gateway, with one session per chat and support for rate limits.\n- **Persistence Across Restarts** – If the WebSocket or Gateway restarts, the integration reloads and reconnects automatically, picking up where it left off without losing conversation history.\n- **Status Button & Rate-Limit Plugin** – A composer button shows current status, including sub-agent lists and a compact view; rate limits are handled by an optional plugin.\n- **Device Pairing & Identity Management** – Devices are approved on the Gateway, with identity persisted in `STATE_DIR` or a temporary fallback, ensuring secure communication between agent and UI.\n- **Extensible Documentation** – The project ships Markdown documentation for each page, summarizing purpose, applicable valves, and usage notes, making it easy to understand how to configure pipes and actions.",
+      "stack": [
+        "Python",
+        "Ai Agents",
+        "Llm",
+        "Open Webui",
+        "Openclaw"
+      ],
+      "updated": "5 days ago",
+      "pushedAt": "2026-12-03T01:42:07-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Python",
+          "pct": 98,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 1,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 1,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/Eliav2/openclaw-openwebui-integration/releases/tag/v1.1.0",
+          "name": "v1.1.0"
+        },
+        {
+          "url": "https://github.com/Eliav2/openclaw-openwebui-integration/releases/tag/v1.0.0",
+          "name": "v1.0.0"
+        }
+      ],
+      "topics": [
+        "ai-agents",
+        "llm",
+        "open-webui",
+        "openclaw",
+        "python",
+        "self-hosted",
+        "websocket",
+        "openwebui-function"
+      ],
+      "addedAt": "2026-12-04T00:14:59.901821+00:00"
+    },
+    {
       "slug": "agmind-macos",
       "name": "AGmind-macos",
       "fullName": "botAGI/AGmind-macos",
@@ -3950,7 +4014,7 @@
         "Local Llm",
         "Macos"
       ],
-      "updated": "8 months ago",
+      "updated": "9 months ago",
       "pushedAt": "2026-03-24T12:01:42-06:00",
       "license": "Apache-2.0",
       "langs": [
@@ -4031,124 +4095,6 @@
       "forks": 5,
       "issues": 2,
       "watchers": 1,
-      "addedAt": "2026-07-15T22:28:33.178349+00:00"
-    },
-    {
-      "slug": "openclaw-openwebui-integration",
-      "name": "openclaw-openwebui-integration",
-      "fullName": "Eliav2/openclaw-openwebui-integration",
-      "category": "AI & ML",
-      "relation": "listed",
-      "stars": 17,
-      "author": "Eliav2",
-      "avatar": "https://avatars.githubusercontent.com/u/47307889?u=d0da4ac4b0c27f142f33da17844bb38205947afc&v=4",
-      "desc": "Eliav2/openclaw-openwebui-integration connects OpenClaw agents to Open WebUI, enabling chat interaction and real-time visualization of tool calls as cards, questions as dialogs, and sub-agents in a live panel.",
-      "demo": "https://eliav2.github.io/openclaw-openwebui-integration/",
-      "repoUrl": "https://github.com/Eliav2/openclaw-openwebui-integration",
-      "long1": "Chat with your OpenClaw agents from Open WebUI and watch them work: tool calls as cards, questions as dialogs, sub-agents in a live panel. Maintained by Eliav2 on GitHub, where it has earned 17 stars from the community.",
-      "long2": "It's actively developed around ai-agents, llm, open-webui, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nopenclaw-openwebui-integration is a Python-based bridge that lets you run OpenClaw agents directly from an Open WebUI chat interface. The integration exposes two core functions: a Pipe that streams agent output into the chat, and a Status Action that adds a status button to the composer. It supports live tool calls rendered as cards, question dialogs, sub-agent panels, and cron job replies—all within the same conversation window. Designed for self-hosted deployments, it works over WebSocket connections and can be paired with any OpenClaw Gateway that exposes its model list.\n\n# Key Features\n- **Live Tool Cards** – Every command issued by an agent appears as a card that updates in real time, allowing users to see progress without leaving the chat.\n- **Question Dialogs** – When an agent asks a question, the interface presents a card with options or a secret field instead of raw text, keeping the conversation clean and interactive.\n- **Sub-Agent Management** – Sub-agents run in parallel and their results are displayed in a live panel; cron jobs and background tasks also reply directly to the chat.\n- **Model Picker Integration** – The model selector lists all models available through the connected Gateway, with one session per chat and support for rate limits.\n- **Persistence Across Restarts** – If the WebSocket or Gateway restarts, the integration reloads and reconnects automatically, picking up where it left off without losing conversation history.\n- **Status Button & Rate-Limit Plugin** – A composer button shows current status, including sub-agent lists and a compact view; rate limits are handled by an optional plugin.\n- **Device Pairing & Identity Management** – Devices are approved on the Gateway, with identity persisted in `STATE_DIR` or a temporary fallback, ensuring secure communication between agent and UI.\n- **Extensible Documentation** – The project ships Markdown documentation for each page, summarizing purpose, applicable valves, and usage notes, making it easy to understand how to configure pipes and actions.",
-      "stack": [
-        "Python",
-        "Ai Agents",
-        "Llm",
-        "Open Webui",
-        "Openclaw"
-      ],
-      "updated": "5 days ago",
-      "pushedAt": "2026-12-03T01:42:07-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 98,
-          "size": 0
-        },
-        {
-          "name": "JavaScript",
-          "pct": 1,
-          "size": 0
-        },
-        {
-          "name": "Shell",
-          "pct": 1,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/Eliav2/openclaw-openwebui-integration/releases/tag/v1.1.0",
-          "name": "v1.1.0"
-        },
-        {
-          "url": "https://github.com/Eliav2/openclaw-openwebui-integration/releases/tag/v1.0.0",
-          "name": "v1.0.0"
-        }
-      ],
-      "topics": [
-        "ai-agents",
-        "llm",
-        "open-webui",
-        "openclaw",
-        "python",
-        "self-hosted",
-        "websocket",
-        "openwebui-function"
-      ],
-      "addedAt": "2026-12-04T00:14:59.901821+00:00"
-    },
-    {
-      "slug": "open-webui-pipeline-wisdom-synthesizer",
-      "name": "open-webui-pipeline-wisdom-synthesizer",
-      "fullName": "Fu-Jie/open-webui-pipeline-wisdom-synthesizer",
-      "category": "AI & ML",
-      "relation": "listed",
-      "stars": 16,
-      "author": "Fu-Jie",
-      "avatar": "https://avatars.githubusercontent.com/u/33599649?u=1a8e936f584a8618a3581f2b23934885894df22e&v=4",
-      "desc": "The Wisdom Synthesizer is an external pipeline filter for Open WebUI that intercepts aggregate requests, extracts individual model responses, and produces structured expert analysis reports featuring consensus, divergences, unique insights, and actionable synthesis.",
-      "demo": null,
-      "repoUrl": "https://github.com/Fu-Jie/open-webui-pipeline-wisdom-synthesizer",
-      "long1": "An external pipeline filter for Open WebUI that refactors aggregate requests with collective wisdom to output structured expert analysis reports. Maintained by Fu-Jie on GitHub, where it has earned 16 stars from the community.",
-      "long2": "It's actively developed around ai, filter, mixture-of-agents, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\n\n**Wisdom Synthesizer** is an external pipeline filter designed to work with the Open WebUI pipelines framework. The tool intercepts aggregate requests that combine responses from multiple large-language models and transforms them into structured expert analysis reports. By parsing the original user query and each model’s output, Wisdom Synthesizer re-routes the summarization task to a dedicated “Chief Analyst” prompt, ensuring that the final response highlights consensus, divergences, unique insights, and actionable recommendations. The filter is written in Python and can be added to any Open WebUI backend that has an active pipelines runner. It requires no additional dependencies beyond the official pipelines package and operates through a single-file import via a raw GitHub URL.\n\n# Key Features\n\n- **Smart Interception** – Detects Open WebUI’s “Summarize various models' responses” requests automatically, without manual configuration.\n- **Dynamic Parsing** – Removes generic formatting from aggregate outputs and extracts the original user query along with each model’s individual response using configurable markers (`query_start_marker`, `query_end_marker`, `response_start_marker`).\n- **Wisdom Fusion Workflow** – Directs the summary model to act as a “Chief Analyst”, enforcing a critical evaluation process instead of simple merging.\n- **Standardized Report Structure** – Guarantees that every output contains four distinct sections:\n  - 【Core Consensus】 – Aggregated common ground across models.\n  - 【Key Divergences】 – Comparative breakdown of differing perspectives or approaches.\n  - 【Unique Insights】 – Highlights innovative points found in a single model’s answer.\n  - 【Synthesis & Recommendation】 – Presents an action-oriented, blended strategy.\n- **Flexible Targeting** – The `pipelines` valve accepts any model ID (`[\"*\"]` by default), allowing the filter to adapt to any aggregator models chosen on the fly. An optional `model_id` can force the summarization job onto a dedicated high-spec summary model.\n- **Priority Control** – Set the `priority` valve to determine the execution order of this filter relative to other pipeline components; lower numbers run first.\n- **Trigger Phrase Customization** – The `trigger_prefix` valve holds the pre-set phrase that initiates interception, which can be adjusted if needed.\n- **One-Click Installation** – Add the filter by pasting the raw URL of `wisdom_synthesizer.py` into Open WebUI’s Admin → Pipelines tab. A visual guide (`install.gif`) demonstrates the process.\n- **MIT License** – The project is released under an open source MIT license, allowing free use and modification.\n\nThese features enable developers to transform simple multi-model aggregation into a rich, expert-level analysis workflow within Open WebUI pipelines.",
-      "stack": [
-        "Python",
-        "Ai",
-        "Filter",
-        "Mixture Of Agents",
-        "Moa"
-      ],
-      "updated": "9 months ago",
-      "pushedAt": "2026-03-22T10:43:34-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/Fu-Jie/open-webui-pipeline-wisdom-synthesizer/releases/tag/v0.1.0",
-          "name": "v0.1.0"
-        }
-      ],
-      "topics": [
-        "ai",
-        "filter",
-        "mixture-of-agents",
-        "moa",
-        "open-webui",
-        "pipeline",
-        "prompt-engineering",
-        "collective-wisdom",
-        "agents",
-        "aggregation",
-        "llm",
-        "summary"
-      ],
       "addedAt": "2026-07-15T22:28:33.178349+00:00"
     },
     {
@@ -4381,6 +4327,60 @@
       "addedAt": "2026-12-04T00:14:59.901821+00:00"
     },
     {
+      "slug": "open-webui-pipeline-wisdom-synthesizer",
+      "name": "open-webui-pipeline-wisdom-synthesizer",
+      "fullName": "Fu-Jie/open-webui-pipeline-wisdom-synthesizer",
+      "category": "AI & ML",
+      "relation": "listed",
+      "stars": 16,
+      "author": "Fu-Jie",
+      "avatar": "https://avatars.githubusercontent.com/u/33599649?u=1a8e936f584a8618a3581f2b23934885894df22e&v=4",
+      "desc": "The Wisdom Synthesizer is an external pipeline filter for Open WebUI that intercepts aggregate requests, extracts individual model responses, and produces structured expert analysis reports featuring consensus, divergences, unique insights, and actionable synthesis.",
+      "demo": null,
+      "repoUrl": "https://github.com/Fu-Jie/open-webui-pipeline-wisdom-synthesizer",
+      "long1": "An external pipeline filter for Open WebUI that refactors aggregate requests with collective wisdom to output structured expert analysis reports. Maintained by Fu-Jie on GitHub, where it has earned 16 stars from the community.",
+      "long2": "It's actively developed around ai, filter, mixture-of-agents, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\n**Wisdom Synthesizer** is an external pipeline filter designed to work with the Open WebUI pipelines framework. The tool intercepts aggregate requests that combine responses from multiple large-language models and transforms them into structured expert analysis reports. By parsing the original user query and each model’s output, Wisdom Synthesizer re-routes the summarization task to a dedicated “Chief Analyst” prompt, ensuring that the final response highlights consensus, divergences, unique insights, and actionable recommendations. The filter is written in Python and can be added to any Open WebUI backend that has an active pipelines runner. It requires no additional dependencies beyond the official pipelines package and operates through a single-file import via a raw GitHub URL.\n\n# Key Features\n\n- **Smart Interception** – Detects Open WebUI’s “Summarize various models' responses” requests automatically, without manual configuration.\n- **Dynamic Parsing** – Removes generic formatting from aggregate outputs and extracts the original user query along with each model’s individual response using configurable markers (`query_start_marker`, `query_end_marker`, `response_start_marker`).\n- **Wisdom Fusion Workflow** – Directs the summary model to act as a “Chief Analyst”, enforcing a critical evaluation process instead of simple merging.\n- **Standardized Report Structure** – Guarantees that every output contains four distinct sections:\n  - 【Core Consensus】 – Aggregated common ground across models.\n  - 【Key Divergences】 – Comparative breakdown of differing perspectives or approaches.\n  - 【Unique Insights】 – Highlights innovative points found in a single model’s answer.\n  - 【Synthesis & Recommendation】 – Presents an action-oriented, blended strategy.\n- **Flexible Targeting** – The `pipelines` valve accepts any model ID (`[\"*\"]` by default), allowing the filter to adapt to any aggregator models chosen on the fly. An optional `model_id` can force the summarization job onto a dedicated high-spec summary model.\n- **Priority Control** – Set the `priority` valve to determine the execution order of this filter relative to other pipeline components; lower numbers run first.\n- **Trigger Phrase Customization** – The `trigger_prefix` valve holds the pre-set phrase that initiates interception, which can be adjusted if needed.\n- **One-Click Installation** – Add the filter by pasting the raw URL of `wisdom_synthesizer.py` into Open WebUI’s Admin → Pipelines tab. A visual guide (`install.gif`) demonstrates the process.\n- **MIT License** – The project is released under an open source MIT license, allowing free use and modification.\n\nThese features enable developers to transform simple multi-model aggregation into a rich, expert-level analysis workflow within Open WebUI pipelines.",
+      "stack": [
+        "Python",
+        "Ai",
+        "Filter",
+        "Mixture Of Agents",
+        "Moa"
+      ],
+      "updated": "9 months ago",
+      "pushedAt": "2026-03-22T10:43:34-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Python",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/Fu-Jie/open-webui-pipeline-wisdom-synthesizer/releases/tag/v0.1.0",
+          "name": "v0.1.0"
+        }
+      ],
+      "topics": [
+        "ai",
+        "filter",
+        "mixture-of-agents",
+        "moa",
+        "open-webui",
+        "pipeline",
+        "prompt-engineering",
+        "collective-wisdom",
+        "agents",
+        "aggregation",
+        "llm",
+        "summary"
+      ],
+      "addedAt": "2026-07-15T22:28:33.178349+00:00"
+    },
+    {
       "slug": "openwebui-skill-creator",
       "name": "openwebui-skill-creator",
       "fullName": "ianustec/openwebui-skill-creator",
@@ -4500,109 +4500,6 @@
       "forks": 11,
       "issues": 2,
       "watchers": 1,
-      "addedAt": "2026-07-15T22:28:33.178349+00:00"
-    },
-    {
-      "slug": "open-webui-tools-ay4t",
-      "name": "open-webui-tools",
-      "fullName": "ay4t/open-webui-tools",
-      "category": "AI & ML",
-      "relation": "listed",
-      "stars": 13,
-      "author": "ay4t",
-      "avatar": "https://avatars.githubusercontent.com/u/87152520?u=65c795b19d402cc2b92f236ea7c18e24d410e11f&v=4",
-      "desc": "Open WebUI Tools is a Python collection that adds memory management via Pinecone and web interaction utilities to Open WebUI, enabling retrieval-augmented generation, context-aware responses, and efficient content extraction.",
-      "demo": "https://github.com/ay4t/open-webui-tools",
-      "repoUrl": "https://github.com/ay4t/open-webui-tools",
-      "long1": "A collection of custom tools and extensions for Open WebUI that enhance its capabilities. Maintained by ay4t on GitHub, where it has earned 13 stars from the community.",
-      "long2": "It's actively developed around ai, functions, llm, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction  \nopen-webui-tools is a collection of Python tools designed to extend the capabilities of AI chat applications. The repository offers ready-to-use components that enable Retrieval-Augmented Generation (RAG) and web interaction, making it easier for developers to build memory-aware and content-rich chatbot experiences.\n\nThe project focuses on two main areas: memory management with Pinecone and enhanced web data extraction. By integrating these tools into an existing chat framework, users can store contextual information in a vector database and retrieve relevant snippets during conversation, reducing hallucinations and improving answer accuracy.\n\n# Key Features  \n- **Memory Management Tools** – Two scripts provide full RAG support using Pinecone:\n  - `add_to_memory_pinecone.py` stores arbitrary text into the vector index.\n  - `memory_filter_pinecone.py` retrieves stored entries based on similarity to the current context, allowing dynamic knowledge injection.  \n- **Web Interaction Tools** – Scripts that simplify external data gathering:\n  - `better_web_scrape.py` performs efficient web scraping through a Jina service, returning clean text for downstream processing.\n  - `youtube_transcript_tools.py` extracts and processes YouTube video transcripts, enabling chatbots to reference video content.  \n- **Python-based Implementation** – All tools are written in Python, making them straightforward to integrate into existing projects that use standard LLM frameworks.\n\n# Ecosystem and Community  \nThe repository is released under the MIT License, allowing unrestricted modification and redistribution. Documentation is provided within each tool’s directory, detailing file paths (`filters/` and `tools/`) and usage examples. The project encourages contributions through pull requests, with clear instructions on adding new tools or improving existing ones. A PayPal donation link is included for supporters who wish to support ongoing maintenance.\n\nThe collection targets developers building AI chat solutions that require dynamic memory and web content retrieval, offering a modular approach that can be adapted to various LLM backends.",
-      "stack": [
-        "Python",
-        "Ai",
-        "Functions",
-        "Llm",
-        "Open Webui"
-      ],
-      "updated": "2 years ago",
-      "pushedAt": "2024-12-11T13:52:05-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "ai",
-        "functions",
-        "llm",
-        "open-webui",
-        "tools"
-      ],
-      "forks": 1,
-      "watchers": 3,
-      "addedAt": "2026-07-15T22:28:33.178349+00:00"
-    },
-    {
-      "slug": "gen-ai-template",
-      "name": "gen-ai-template",
-      "fullName": "FranzDiebold/gen-ai-template",
-      "category": "AI & ML",
-      "relation": "listed",
-      "stars": 13,
-      "author": "FranzDiebold",
-      "avatar": "https://avatars.githubusercontent.com/u/35296779?u=6e615298b2c3d5ad33a7794824c48b4c54118aee&v=4",
-      "desc": "GenAI template provides a ready-to-run stack for building generative AI applications, integrating Docker Model Runner, LangChain/LangGraph, marimo notebooks, Open WebUI, n8n workflows, Agent Chat UI, and Agent Inbox.",
-      "demo": null,
-      "repoUrl": "https://github.com/FranzDiebold/gen-ai-template",
-      "long1": "A template for your kickstart into GenAI!. Maintained by FranzDiebold on GitHub, where it has earned 13 stars from the community.",
-      "long2": "It's actively developed around gen-ai, genai, langchain, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nGen-AI Template is a starter kit that bundles Docker Model Runner, LangChain/LangGraph, marimo, Open WebUI, n8n, Agent Chat UI, and Agent Inbox into a single development environment. It allows developers to spin up all services with one command and experiment with generative AI workflows without configuring each component separately.\n\n# Key Features\n- **One-click deployment** – `make run` launches Docker containers for marimo, Open WebUI, n8n, LangGraph Server API, Agent Chat UI, Agent Inbox, Qdrant, and MCP Inspector.  \n- **Modular architecture** – Each service runs in its own container, making it easy to replace or upgrade individual components.  \n- **Integrated notebooks** – The `marimo` folder stores Jupyter-style notebooks; adding packages to `marimo/requirements.txt` installs them automatically in the marimo container.  \n- **Custom LangGraph graphs** – Define a graph inside the `langgraph_server` directory; dependencies are installed from `langgraph_server/requirements.txt`.  \n- **Unified API access** – The LangGraph Server exposes an API on port 2024, while Agent Chat UI and Agent Inbox provide user interfaces on ports 3000 and 3001.  \n\n# Ecosystem and Community\nGen-AI Template connects several open-source projects that are popular in the generative AI space:\n\n- **Docker Model Runner** – Provides a lightweight runtime for LLMs inside Docker containers.  \n- **LangChain / LangGraph** – Enables building complex conversational agents with Python.  \n- **marimo** – Interactive notebook platform for data science and AI experiments.  \n- **Open WebUI** – Web interface for interacting with language models, hosted on port 8080.  \n- **n8n** – Workflow automation engine available at port 5678.  \n- **Agent Chat UI** – Front-end for LangGraph agents on port 3000.  \n- **Agent Inbox** – Message queue and inbox system for agents on port 3001.  \n- **Qdrant** – Vector search engine accessible via the dashboard at `http://localhost:6333/dashboard`.  \n- **MCP Inspector** – Tool for inspecting Model Context Protocol data, served on port 6274.\n\nThe project’s documentation is included in the repository and describes how to add requirements, define LangGraph graphs, and run the full stack. The integration of these tools provides a cohesive environment for building, testing, and deploying generative AI applications.",
-      "stack": [
-        "Python",
-        "Gen Ai",
-        "Genai",
-        "Langchain",
-        "Langgraph"
-      ],
-      "updated": "8 months ago",
-      "pushedAt": "2026-04-10T11:40:23-06:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 94,
-          "size": 0
-        },
-        {
-          "name": "Shell",
-          "pct": 3,
-          "size": 0
-        },
-        {
-          "name": "Dockerfile",
-          "pct": 3,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "gen-ai",
-        "genai",
-        "langchain",
-        "langgraph",
-        "open-webui",
-        "agent-inbox",
-        "mcp",
-        "marimo",
-        "n8n",
-        "docker-model-runner"
-      ],
-      "forks": 1,
-      "watchers": 3,
       "addedAt": "2026-07-15T22:28:33.178349+00:00"
     },
     {
@@ -4766,6 +4663,109 @@
       "addedAt": "2026-12-04T00:14:59.901821+00:00"
     },
     {
+      "slug": "gen-ai-template",
+      "name": "gen-ai-template",
+      "fullName": "FranzDiebold/gen-ai-template",
+      "category": "AI & ML",
+      "relation": "listed",
+      "stars": 13,
+      "author": "FranzDiebold",
+      "avatar": "https://avatars.githubusercontent.com/u/35296779?u=6e615298b2c3d5ad33a7794824c48b4c54118aee&v=4",
+      "desc": "GenAI template provides a ready-to-run stack for building generative AI applications, integrating Docker Model Runner, LangChain/LangGraph, marimo notebooks, Open WebUI, n8n workflows, Agent Chat UI, and Agent Inbox.",
+      "demo": null,
+      "repoUrl": "https://github.com/FranzDiebold/gen-ai-template",
+      "long1": "A template for your kickstart into GenAI!. Maintained by FranzDiebold on GitHub, where it has earned 13 stars from the community.",
+      "long2": "It's actively developed around gen-ai, genai, langchain, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nGen-AI Template is a starter kit that bundles Docker Model Runner, LangChain/LangGraph, marimo, Open WebUI, n8n, Agent Chat UI, and Agent Inbox into a single development environment. It allows developers to spin up all services with one command and experiment with generative AI workflows without configuring each component separately.\n\n# Key Features\n- **One-click deployment** – `make run` launches Docker containers for marimo, Open WebUI, n8n, LangGraph Server API, Agent Chat UI, Agent Inbox, Qdrant, and MCP Inspector.  \n- **Modular architecture** – Each service runs in its own container, making it easy to replace or upgrade individual components.  \n- **Integrated notebooks** – The `marimo` folder stores Jupyter-style notebooks; adding packages to `marimo/requirements.txt` installs them automatically in the marimo container.  \n- **Custom LangGraph graphs** – Define a graph inside the `langgraph_server` directory; dependencies are installed from `langgraph_server/requirements.txt`.  \n- **Unified API access** – The LangGraph Server exposes an API on port 2024, while Agent Chat UI and Agent Inbox provide user interfaces on ports 3000 and 3001.  \n\n# Ecosystem and Community\nGen-AI Template connects several open-source projects that are popular in the generative AI space:\n\n- **Docker Model Runner** – Provides a lightweight runtime for LLMs inside Docker containers.  \n- **LangChain / LangGraph** – Enables building complex conversational agents with Python.  \n- **marimo** – Interactive notebook platform for data science and AI experiments.  \n- **Open WebUI** – Web interface for interacting with language models, hosted on port 8080.  \n- **n8n** – Workflow automation engine available at port 5678.  \n- **Agent Chat UI** – Front-end for LangGraph agents on port 3000.  \n- **Agent Inbox** – Message queue and inbox system for agents on port 3001.  \n- **Qdrant** – Vector search engine accessible via the dashboard at `http://localhost:6333/dashboard`.  \n- **MCP Inspector** – Tool for inspecting Model Context Protocol data, served on port 6274.\n\nThe project’s documentation is included in the repository and describes how to add requirements, define LangGraph graphs, and run the full stack. The integration of these tools provides a cohesive environment for building, testing, and deploying generative AI applications.",
+      "stack": [
+        "Python",
+        "Gen Ai",
+        "Genai",
+        "Langchain",
+        "Langgraph"
+      ],
+      "updated": "8 months ago",
+      "pushedAt": "2026-04-10T11:40:23-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Python",
+          "pct": 94,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 3,
+          "size": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 3,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "gen-ai",
+        "genai",
+        "langchain",
+        "langgraph",
+        "open-webui",
+        "agent-inbox",
+        "mcp",
+        "marimo",
+        "n8n",
+        "docker-model-runner"
+      ],
+      "forks": 1,
+      "watchers": 3,
+      "addedAt": "2026-07-15T22:28:33.178349+00:00"
+    },
+    {
+      "slug": "open-webui-tools-ay4t",
+      "name": "open-webui-tools",
+      "fullName": "ay4t/open-webui-tools",
+      "category": "AI & ML",
+      "relation": "listed",
+      "stars": 13,
+      "author": "ay4t",
+      "avatar": "https://avatars.githubusercontent.com/u/87152520?u=65c795b19d402cc2b92f236ea7c18e24d410e11f&v=4",
+      "desc": "Open WebUI Tools is a Python collection that adds memory management via Pinecone and web interaction utilities to Open WebUI, enabling retrieval-augmented generation, context-aware responses, and efficient content extraction.",
+      "demo": "https://github.com/ay4t/open-webui-tools",
+      "repoUrl": "https://github.com/ay4t/open-webui-tools",
+      "long1": "A collection of custom tools and extensions for Open WebUI that enhance its capabilities. Maintained by ay4t on GitHub, where it has earned 13 stars from the community.",
+      "long2": "It's actively developed around ai, functions, llm, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction  \nopen-webui-tools is a collection of Python tools designed to extend the capabilities of AI chat applications. The repository offers ready-to-use components that enable Retrieval-Augmented Generation (RAG) and web interaction, making it easier for developers to build memory-aware and content-rich chatbot experiences.\n\nThe project focuses on two main areas: memory management with Pinecone and enhanced web data extraction. By integrating these tools into an existing chat framework, users can store contextual information in a vector database and retrieve relevant snippets during conversation, reducing hallucinations and improving answer accuracy.\n\n# Key Features  \n- **Memory Management Tools** – Two scripts provide full RAG support using Pinecone:\n  - `add_to_memory_pinecone.py` stores arbitrary text into the vector index.\n  - `memory_filter_pinecone.py` retrieves stored entries based on similarity to the current context, allowing dynamic knowledge injection.  \n- **Web Interaction Tools** – Scripts that simplify external data gathering:\n  - `better_web_scrape.py` performs efficient web scraping through a Jina service, returning clean text for downstream processing.\n  - `youtube_transcript_tools.py` extracts and processes YouTube video transcripts, enabling chatbots to reference video content.  \n- **Python-based Implementation** – All tools are written in Python, making them straightforward to integrate into existing projects that use standard LLM frameworks.\n\n# Ecosystem and Community  \nThe repository is released under the MIT License, allowing unrestricted modification and redistribution. Documentation is provided within each tool’s directory, detailing file paths (`filters/` and `tools/`) and usage examples. The project encourages contributions through pull requests, with clear instructions on adding new tools or improving existing ones. A PayPal donation link is included for supporters who wish to support ongoing maintenance.\n\nThe collection targets developers building AI chat solutions that require dynamic memory and web content retrieval, offering a modular approach that can be adapted to various LLM backends.",
+      "stack": [
+        "Python",
+        "Ai",
+        "Functions",
+        "Llm",
+        "Open Webui"
+      ],
+      "updated": "2 years ago",
+      "pushedAt": "2024-12-11T13:52:05-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "Python",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "ai",
+        "functions",
+        "llm",
+        "open-webui",
+        "tools"
+      ],
+      "forks": 1,
+      "watchers": 3,
+      "addedAt": "2026-07-15T22:28:33.178349+00:00"
+    },
+    {
       "slug": "omnifeed",
       "name": "omnifeed",
       "fullName": "kinorai/omnifeed",
@@ -4787,7 +4787,7 @@
         "Llm",
         "Mcp"
       ],
-      "updated": "4 days ago",
+      "updated": "5 days ago",
       "pushedAt": "2026-12-03T09:43:07-06:00",
       "license": "MIT",
       "langs": [

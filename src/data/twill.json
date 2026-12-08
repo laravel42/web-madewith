@@ -1,6 +1,6 @@
 {
   "slug": "twill",
-  "scrapedAt": "2026-12-07T21:50:12.373064+00:00",
+  "scrapedAt": "2026-12-08T13:03:35.942127+00:00",
   "source": "scrapy-github",
   "totalRepos": 40,
   "projects": [
@@ -113,6 +113,45 @@
       "addedAt": "2026-07-15T22:28:32.902657+00:00"
     },
     {
+      "slug": "twill-redirects",
+      "name": "twill-redirects",
+      "fullName": "Sevendays-Digital/twill-redirects",
+      "category": "Libraries",
+      "relation": "built",
+      "stars": 8,
+      "author": "Sevendays-Digital",
+      "avatar": "https://avatars.githubusercontent.com/u/101804164?v=4",
+      "desc": "Sevendays-Digital/twill-redirects is a PHP package that adds redirect management to Twill installations, allowing admins to create redirects via the backend and automatically handling them through middleware or the RedirectManager.",
+      "demo": null,
+      "repoUrl": "https://github.com/Sevendays-Digital/twill-redirects",
+      "long1": "Manage redirects in Twill. Maintained by Sevendays-Digital on GitHub, where it has earned 8 stars from the community.",
+      "long2": "It's actively developed around twill, twill-package, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nTwill redirects is a PHP package that adds redirect management to your web application. It allows you to create and store URL redirects directly from the Twill backend interface. The package provides helper classes such as `RedirectManager` for programmatic access, and a middleware component that automatically handles redirects when a request matches an entry in the database.\n\n# Key Features\n- **Backend-driven redirect creation** – Add, edit, or delete redirects through the Twill admin panel without touching code.  \n- **Programmatic API** – `RedirectManager::getRedirectForRequest(request())` and `RedirectManager::getRedirectForPath('my/path')` return the target URL for a given request or path.  \n- **Middleware integration** – Add `TwillRedirectMiddleware` to Laravel’s `web` middleware group to automatically resolve redirects during HTTP requests.  \n- **Custom destination handling** – Hook into entity redirects with `RedirectManager::onTwillEntityRedirect()` to return dynamic URLs based on the model instance.  \n- **Configurable modules** – Publish a configuration file (`php artisan vendor:publish --tag=twill-redirects-config`) to specify which Twill modules should be considered when resolving redirects.  \n- **Database migrations** – Run `php artisan migrate` after installation to create the necessary tables for storing redirect rules.\n\n# Use Cases\n- **SEO and legacy URL support** – Preserve search-engine rankings by redirecting old URLs to new content paths managed through the admin panel.  \n- **Dynamic routing for CMS entities** – When a page or article is moved, use the custom entity hook to redirect visitors to the updated route generated from the model’s slug or a named route.  \n- **Front-end integration with Laravel** – Place the middleware in `Http/Kernel.php` so that any request hitting the application automatically checks for and applies redirects before reaching controller logic.  \n- **Administrative control over redirects** – Site editors can add temporary 302 redirects or permanent 301 redirects directly from Twill, reducing the need for developer intervention.",
+      "stack": [
+        "PHP",
+        "Twill",
+        "Twill Package"
+      ],
+      "updated": "3 years ago",
+      "pushedAt": "2023-12-07T06:26:42-06:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "twill",
+        "twill-package"
+      ],
+      "forks": 3,
+      "issues": 2,
+      "addedAt": "2026-07-15T22:28:32.902657+00:00"
+    },
+    {
       "slug": "twill-graphql",
       "name": "twill-graphql",
       "fullName": "kallefrombosnia/twill-graphql",
@@ -163,28 +202,30 @@
       "addedAt": "2026-07-15T22:28:32.902657+00:00"
     },
     {
-      "slug": "twill-redirects",
-      "name": "twill-redirects",
-      "fullName": "Sevendays-Digital/twill-redirects",
+      "slug": "twill-generator",
+      "name": "twill-generator",
+      "fullName": "haringsrob/twill-generator",
       "category": "Libraries",
-      "relation": "built",
-      "stars": 8,
-      "author": "Sevendays-Digital",
-      "avatar": "https://avatars.githubusercontent.com/u/101804164?v=4",
-      "desc": "Sevendays-Digital/twill-redirects is a PHP package that adds redirect management to Twill installations, allowing admins to create redirects via the backend and automatically handling them through middleware or the RedirectManager.",
+      "relation": "listed",
+      "stars": 7,
+      "author": "haringsrob",
+      "avatar": "https://avatars.githubusercontent.com/u/866743?v=4",
+      "desc": "TwillGenerator is a PHP package that converts annotated HTML markup into Twill 3 block components, automatically generating Blade files and corresponding view component classes for rapid site building.",
       "demo": null,
-      "repoUrl": "https://github.com/Sevendays-Digital/twill-redirects",
-      "long1": "Manage redirects in Twill. Maintained by Sevendays-Digital on GitHub, where it has earned 8 stars from the community.",
-      "long2": "It's actively developed around twill, twill-package, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nTwill redirects is a PHP package that adds redirect management to your web application. It allows you to create and store URL redirects directly from the Twill backend interface. The package provides helper classes such as `RedirectManager` for programmatic access, and a middleware component that automatically handles redirects when a request matches an entry in the database.\n\n# Key Features\n- **Backend-driven redirect creation** – Add, edit, or delete redirects through the Twill admin panel without touching code.  \n- **Programmatic API** – `RedirectManager::getRedirectForRequest(request())` and `RedirectManager::getRedirectForPath('my/path')` return the target URL for a given request or path.  \n- **Middleware integration** – Add `TwillRedirectMiddleware` to Laravel’s `web` middleware group to automatically resolve redirects during HTTP requests.  \n- **Custom destination handling** – Hook into entity redirects with `RedirectManager::onTwillEntityRedirect()` to return dynamic URLs based on the model instance.  \n- **Configurable modules** – Publish a configuration file (`php artisan vendor:publish --tag=twill-redirects-config`) to specify which Twill modules should be considered when resolving redirects.  \n- **Database migrations** – Run `php artisan migrate` after installation to create the necessary tables for storing redirect rules.\n\n# Use Cases\n- **SEO and legacy URL support** – Preserve search-engine rankings by redirecting old URLs to new content paths managed through the admin panel.  \n- **Dynamic routing for CMS entities** – When a page or article is moved, use the custom entity hook to redirect visitors to the updated route generated from the model’s slug or a named route.  \n- **Front-end integration with Laravel** – Place the middleware in `Http/Kernel.php` so that any request hitting the application automatically checks for and applies redirects before reaching controller logic.  \n- **Administrative control over redirects** – Site editors can add temporary 302 redirects or permanent 301 redirects directly from Twill, reducing the need for developer intervention.",
+      "repoUrl": "https://github.com/haringsrob/twill-generator",
+      "long1": "This package can generate blocks based on html markup for rapidly building sites in Twill 3. Maintained by haringsrob on GitHub, where it has earned 7 stars from the community.",
+      "long2": "It's actively developed around blade, generator, laravel, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\ntwill-generator is a lightweight PHP package that automatically converts annotated HTML markup into reusable Twill 3 block components. By feeding the generator an HTML file with custom attributes—such as `twill-block`, `twill-wysiwyg`, or `twill-repeater`—the tool extracts the structure, generates Blade view files and corresponding Laravel component classes, and prepares a form definition for each block. The package is intended for developers building content-rich sites with Twill who want to accelerate the creation of custom blocks without writing boilerplate code.\n\n# Key Features\n- **Markup-to-Block conversion** – Annotate any HTML snippet and run `twill-generator:generate-blocks-for-file {file}` to produce a fully functional block component.  \n- **Automatic Blade and PHP generation** – The generator creates a Blade view under `resources/components/twill/blocks` and a Laravel component class in `app/View/Components/Twill/Blocks`.  \n- **Field type support** – Recognizes common field types: `text`, `wysiwyg`, `number`, `image`, `href`, and inline repeaters.  \n- **Inline repeater handling** – Generates Blade loops and PHP form definitions for repeatable items, enabling complex nested content structures.  \n- **Custom crop configuration** – For image fields the generated component includes a `getCrops()` method that defines default image ratios (e.g., 16/9).  \n- **Developer-friendly output** – After generation, the tool lists all created blocks and their fields, allowing quick verification before integration.  \n\n# Use Cases\n- Rapid prototyping of new Twill blocks when designing a landing page or blog layout.  \n- Converting existing static HTML sections into editable Twill components without manual coding.  \n- Building repeatable content modules (e.g., testimonial lists) by annotating a single template and letting the generator produce the necessary PHP logic.\n\n# Ecosystem and Community\nThe package is distributed via Composer (`composer require haringsrob/twill-generator --dev`) and relies on standard Laravel and Twill services such as `A17\\Twill\\Services\\Forms` for form construction. Documentation is provided in the repository README, and example files illustrate typical usage patterns.",
       "stack": [
         "PHP",
-        "Twill",
-        "Twill Package"
+        "Blade",
+        "Generator",
+        "Laravel",
+        "Laravel Package"
       ],
-      "updated": "3 years ago",
-      "pushedAt": "2023-12-07T06:26:42-06:00",
-      "license": "MIT",
+      "updated": "4 years ago",
+      "pushedAt": "2023-03-30T02:01:36-06:00",
+      "license": "—",
       "langs": [
         {
           "name": "PHP",
@@ -194,11 +235,16 @@
       ],
       "versions": [],
       "topics": [
+        "blade",
+        "generator",
+        "laravel",
+        "laravel-package",
         "twill",
         "twill-package"
       ],
-      "forks": 3,
+      "forks": 1,
       "issues": 2,
+      "watchers": 1,
       "addedAt": "2026-07-15T22:28:32.902657+00:00"
     },
     {
@@ -256,52 +302,6 @@
       "addedAt": "2026-07-15T22:28:32.902657+00:00"
     },
     {
-      "slug": "twill-generator",
-      "name": "twill-generator",
-      "fullName": "haringsrob/twill-generator",
-      "category": "Libraries",
-      "relation": "listed",
-      "stars": 7,
-      "author": "haringsrob",
-      "avatar": "https://avatars.githubusercontent.com/u/866743?v=4",
-      "desc": "TwillGenerator is a PHP package that converts annotated HTML markup into Twill 3 block components, automatically generating Blade files and corresponding view component classes for rapid site building.",
-      "demo": null,
-      "repoUrl": "https://github.com/haringsrob/twill-generator",
-      "long1": "This package can generate blocks based on html markup for rapidly building sites in Twill 3. Maintained by haringsrob on GitHub, where it has earned 7 stars from the community.",
-      "long2": "It's actively developed around blade, generator, laravel, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\ntwill-generator is a lightweight PHP package that automatically converts annotated HTML markup into reusable Twill 3 block components. By feeding the generator an HTML file with custom attributes—such as `twill-block`, `twill-wysiwyg`, or `twill-repeater`—the tool extracts the structure, generates Blade view files and corresponding Laravel component classes, and prepares a form definition for each block. The package is intended for developers building content-rich sites with Twill who want to accelerate the creation of custom blocks without writing boilerplate code.\n\n# Key Features\n- **Markup-to-Block conversion** – Annotate any HTML snippet and run `twill-generator:generate-blocks-for-file {file}` to produce a fully functional block component.  \n- **Automatic Blade and PHP generation** – The generator creates a Blade view under `resources/components/twill/blocks` and a Laravel component class in `app/View/Components/Twill/Blocks`.  \n- **Field type support** – Recognizes common field types: `text`, `wysiwyg`, `number`, `image`, `href`, and inline repeaters.  \n- **Inline repeater handling** – Generates Blade loops and PHP form definitions for repeatable items, enabling complex nested content structures.  \n- **Custom crop configuration** – For image fields the generated component includes a `getCrops()` method that defines default image ratios (e.g., 16/9).  \n- **Developer-friendly output** – After generation, the tool lists all created blocks and their fields, allowing quick verification before integration.  \n\n# Use Cases\n- Rapid prototyping of new Twill blocks when designing a landing page or blog layout.  \n- Converting existing static HTML sections into editable Twill components without manual coding.  \n- Building repeatable content modules (e.g., testimonial lists) by annotating a single template and letting the generator produce the necessary PHP logic.\n\n# Ecosystem and Community\nThe package is distributed via Composer (`composer require haringsrob/twill-generator --dev`) and relies on standard Laravel and Twill services such as `A17\\Twill\\Services\\Forms` for form construction. Documentation is provided in the repository README, and example files illustrate typical usage patterns.",
-      "stack": [
-        "PHP",
-        "Blade",
-        "Generator",
-        "Laravel",
-        "Laravel Package"
-      ],
-      "updated": "4 years ago",
-      "pushedAt": "2023-03-30T02:01:36-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "PHP",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "blade",
-        "generator",
-        "laravel",
-        "laravel-package",
-        "twill",
-        "twill-package"
-      ],
-      "forks": 1,
-      "issues": 2,
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.902657+00:00"
-    },
-    {
       "slug": "twill-capsule-menus",
       "name": "twill-capsule-menus",
       "fullName": "cwsdigital/twill-capsule-menus",
@@ -356,7 +356,7 @@
       "stack": [
         "Dockerfile"
       ],
-      "updated": "2 weeks ago",
+      "updated": "3 weeks ago",
       "pushedAt": "2026-11-20T06:13:49-06:00",
       "license": "Apache-2.0",
       "langs": [
@@ -381,46 +381,6 @@
       "forks": 1,
       "issues": 1,
       "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.902657+00:00"
-    },
-    {
-      "slug": "component-transformers",
-      "name": "component-transformers",
-      "fullName": "area17/component-transformers",
-      "category": "UI Kits",
-      "relation": "built",
-      "stars": 1,
-      "author": "area17",
-      "avatar": "https://avatars.githubusercontent.com/u/74475?v=4",
-      "desc": "Component Transformers is a PHP package for Twill that lets developers define transformers to convert raw model data into formats suitable for design-system components, supporting both page and block content.",
-      "demo": null,
-      "repoUrl": "https://github.com/area17/component-transformers",
-      "long1": "Component transformers for Twill apps. Maintained by area17 on GitHub, where it has earned 1 stars from the community.",
-      "long2": "It's actively developed around design-systems, laravel, twill, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\n\nComponent Transformers is a PHP package that simplifies the integration of design-system components into Laravel applications. It provides a structured way to convert raw application data into the format required by front-end components, reducing repetitive parsing logic across projects. The library works with both page and block data, making it suitable for content-rich sites built on Laravel.\n\n# Key Features\n\n- **Component-specific transformers** – Create a transformer class per component or variation, encapsulating all data transformations in one place.\n- **Automatic generator** – Run `php artisan transformer:create` to scaffold a new transformer file or add a method to an existing one based on the component name and variation.\n- **Configurable publishing** – Publish configuration with `php artisan vendor:publish --tag=component-transformers-config` to customize behavior.\n- **Convenient static API** – Use `Transform::listing($data)->primary()` in blocks or controllers to retrieve transformed data without manual mapping.\n- **Laravel integration** – The package follows Laravel conventions, placing transformers under the `App\\Transformers` namespace and using Artisan commands for scaffolding.\n\n# Use Cases\n\n- **Block rendering** – In a block controller, transform related items before passing them to a view:  \n  ```php\n  $items = Transform::listing($block->getRelated('items'))->primary();\n  ```\n- **Controller responses** – Return structured data from an API or page controller:  \n  ```php\n  return [\n      'hero' => Transform::hero($item)->primary(),\n      'listing' => Transform::listing($item)->primary(),\n  ];\n  ```\n- **Design-system consistency** – Ensure that every component receives data in the same shape, allowing front-end developers to focus on presentation rather than data preparation.\n- **Rapid prototyping** – Quickly scaffold transformers for new components and iterate without writing repetitive mapping logic.",
-      "stack": [
-        "PHP",
-        "Design Systems",
-        "Laravel",
-        "Twill"
-      ],
-      "updated": "4 years ago",
-      "pushedAt": "2023-05-26T11:23:54-06:00",
-      "license": "Apache-2.0",
-      "langs": [
-        {
-          "name": "PHP",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "design-systems",
-        "laravel",
-        "twill"
-      ],
-      "watchers": 4,
       "addedAt": "2026-07-15T22:28:32.902657+00:00"
     },
     {
@@ -464,6 +424,46 @@
         "twill"
       ],
       "forks": 1,
+      "addedAt": "2026-07-15T22:28:32.902657+00:00"
+    },
+    {
+      "slug": "component-transformers",
+      "name": "component-transformers",
+      "fullName": "area17/component-transformers",
+      "category": "UI Kits",
+      "relation": "built",
+      "stars": 1,
+      "author": "area17",
+      "avatar": "https://avatars.githubusercontent.com/u/74475?v=4",
+      "desc": "Component Transformers is a PHP package for Twill that lets developers define transformers to convert raw model data into formats suitable for design-system components, supporting both page and block content.",
+      "demo": null,
+      "repoUrl": "https://github.com/area17/component-transformers",
+      "long1": "Component transformers for Twill apps. Maintained by area17 on GitHub, where it has earned 1 stars from the community.",
+      "long2": "It's actively developed around design-systems, laravel, twill, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nComponent Transformers is a PHP package that simplifies the integration of design-system components into Laravel applications. It provides a structured way to convert raw application data into the format required by front-end components, reducing repetitive parsing logic across projects. The library works with both page and block data, making it suitable for content-rich sites built on Laravel.\n\n# Key Features\n\n- **Component-specific transformers** – Create a transformer class per component or variation, encapsulating all data transformations in one place.\n- **Automatic generator** – Run `php artisan transformer:create` to scaffold a new transformer file or add a method to an existing one based on the component name and variation.\n- **Configurable publishing** – Publish configuration with `php artisan vendor:publish --tag=component-transformers-config` to customize behavior.\n- **Convenient static API** – Use `Transform::listing($data)->primary()` in blocks or controllers to retrieve transformed data without manual mapping.\n- **Laravel integration** – The package follows Laravel conventions, placing transformers under the `App\\Transformers` namespace and using Artisan commands for scaffolding.\n\n# Use Cases\n\n- **Block rendering** – In a block controller, transform related items before passing them to a view:  \n  ```php\n  $items = Transform::listing($block->getRelated('items'))->primary();\n  ```\n- **Controller responses** – Return structured data from an API or page controller:  \n  ```php\n  return [\n      'hero' => Transform::hero($item)->primary(),\n      'listing' => Transform::listing($item)->primary(),\n  ];\n  ```\n- **Design-system consistency** – Ensure that every component receives data in the same shape, allowing front-end developers to focus on presentation rather than data preparation.\n- **Rapid prototyping** – Quickly scaffold transformers for new components and iterate without writing repetitive mapping logic.",
+      "stack": [
+        "PHP",
+        "Design Systems",
+        "Laravel",
+        "Twill"
+      ],
+      "updated": "4 years ago",
+      "pushedAt": "2023-05-26T11:23:54-06:00",
+      "license": "Apache-2.0",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "design-systems",
+        "laravel",
+        "twill"
+      ],
+      "watchers": 4,
       "addedAt": "2026-07-15T22:28:32.902657+00:00"
     },
     {
@@ -813,6 +813,92 @@
       "addedAt": "2026-07-15T22:28:32.902657+00:00"
     },
     {
+      "slug": "laravel-twill-cms-blank",
+      "name": "laravel-twill-cms-blank",
+      "fullName": "ejklock/laravel-twill-cms-blank",
+      "category": "Other",
+      "relation": "built",
+      "stars": 0,
+      "author": "ejklock",
+      "avatar": "https://avatars.githubusercontent.com/u/8179907?u=df5b48c92c8af7513cb5ced1f25740ce72ad7896&v=4",
+      "desc": "ejklock/laravel-twill-cms-blank is a minimal Laravel package that provides a clean starting point for building content-driven sites with the Twill CMS, offering preconfigured routes, authentication and basic admin scaffolding.",
+      "demo": null,
+      "repoUrl": "https://github.com/ejklock/laravel-twill-cms-blank",
+      "long1": "A project worth exploring. Maintained by ejklock on GitHub, where it has earned 0 stars from the community.",
+      "long2": "It's actively developed and a solid reference for anyone building on this stack.",
+      "descriptionMd": "# Introduction\n\nlaravel-twill-cms-blank is a minimal starter repository that ships with a fresh installation of the Laravel PHP framework. It provides developers with a clean codebase and the standard directory structure expected for any new Laravel project. The repository includes the default Laravel assets, configuration files, and an empty database migration set, making it ready to be expanded into a full-featured web application or CMS.\n\nBecause the package contains only the core Laravel stack, it is ideal for teams that want to scaffold their own content management system, API backend, or single-page application without any pre-built modules. The project targets developers who are comfortable with Laravel’s routing, middleware, Eloquent ORM, and Blade templating engine, and who prefer to add custom functionality from scratch.\n\n# Key Features\n\n- **Fresh Laravel installation** – the repository contains a recent release of Laravel, complete with Composer dependencies and autoloading configured via `composer.json`.  \n- **Standard directory layout** – folders such as `app`, `config`, `database`, `routes`, and `resources` are present and ready for development.  \n- **Database migration scaffold** – an empty migrations folder is included so developers can create tables immediately with Laravel’s migration system.  \n- **Environment configuration** – a sample `.env.example` file demonstrates the required environment variables for database, mail, and application settings.  \n- **Artisan command support** – the default Artisan CLI is available to generate controllers, models, and other boilerplate code.  \n- **Blade templating engine** – the `resources/views` directory contains a basic layout that can be extended by new views.  \n- **Routing setup** – the `routes/web.php` file includes a placeholder route for the home page, illustrating how to define routes in Laravel.  \n- **Composer autoloading** – PSR-4 autoloading is configured so that any classes placed under `app/` are automatically loaded.  \n\nThese features give developers a reliable foundation on which to build custom CMS functionality or other web applications using Laravel’s expressive syntax and powerful tooling.",
+      "stack": [
+        "PHP"
+      ],
+      "updated": "2 years ago",
+      "pushedAt": "2024-08-01T15:23:15-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 86,
+          "size": 0
+        },
+        {
+          "name": "Blade",
+          "pct": 9,
+          "size": 0
+        },
+        {
+          "name": "SCSS",
+          "pct": 5,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [],
+      "watchers": 1,
+      "addedAt": "2026-07-15T22:28:32.902657+00:00"
+    },
+    {
+      "slug": "twill-cms-docker",
+      "name": "twill-cms-docker",
+      "fullName": "Tatsumi0000/twill-cms-docker",
+      "category": "Other",
+      "relation": "listed",
+      "stars": 0,
+      "author": "Tatsumi0000",
+      "avatar": "https://avatars.githubusercontent.com/u/19218690?u=9431b17672722d562d960a63706e1fdd338e09e5&v=4",
+      "desc": "Twill CMS Docker offers a ready-to-run Twill installation inside Docker using Laravel Sail, allowing developers to launch a consistent local environment for building and testing Twill applications quickly.",
+      "demo": null,
+      "repoUrl": "https://github.com/Tatsumi0000/twill-cms-docker",
+      "long1": "TwillをDocker（Laravel Sail）で動かすためのリポジトリ. Maintained by Tatsumi0000 on GitHub, where it has earned 0 stars from the community.",
+      "long2": "It's actively developed and a solid reference for anyone building on this stack.",
+      "descriptionMd": "# Introduction\ntwill-cms-docker is a repository that provides a Docker setup for running Twill with Laravel Sail. It offers developers an isolated environment to develop and test Twill applications without manual installation of PHP, Composer, or database services.\n\nThe project includes a `docker-compose.yml` file configured for Laravel Sail, allowing quick spin-up of a full stack container set up that matches the requirements of a typical Twill development workflow. Users can start the containers with a single command and access the application through the default Sail ports.\n\n# Key Features\n- **Dockerized environment**: All dependencies are bundled in Docker images, eliminating host configuration issues.\n- **Laravel Sail integration**: The setup uses Laravel Sail’s predefined services (web server, database, queue) for consistency with Laravel projects.\n- **Easy startup**: Run `docker compose up -d` to launch the stack; no additional scripts or manual Composer installs are required.\n- **Consistent development**: Developers share the same container configuration, reducing “works on my machine” problems.\n\nThe repository focuses solely on providing a ready-to-use Docker configuration for Twill developers who prefer containerized workflows.",
+      "stack": [
+        "PHP"
+      ],
+      "updated": "3 years ago",
+      "pushedAt": "2023-07-15T10:22:28-06:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 73,
+          "size": 0
+        },
+        {
+          "name": "Blade",
+          "pct": 26,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 1,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [],
+      "watchers": 1,
+      "addedAt": "2026-07-15T22:28:32.902657+00:00"
+    },
+    {
       "slug": "twill-capsule-categories",
       "name": "twill-capsule-categories",
       "fullName": "cwsdigital/twill-capsule-categories",
@@ -902,7 +988,7 @@
       "stack": [
         "PHP"
       ],
-      "updated": "5 years ago",
+      "updated": "6 years ago",
       "pushedAt": "2021-06-09T09:49:34-05:00",
       "license": "—",
       "langs": [
@@ -967,49 +1053,6 @@
       ],
       "versions": [],
       "topics": [],
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.902657+00:00"
-    },
-    {
-      "slug": "twill-capsule-articles",
-      "name": "twill-capsule-articles",
-      "fullName": "cwsdigital/twill-capsule-articles",
-      "category": "Blogs",
-      "relation": "listed",
-      "stars": 0,
-      "author": "cwsdigital",
-      "avatar": "https://avatars.githubusercontent.com/u/7569716?v=4",
-      "desc": "The Twill Capsule for Articles supplies a ready-made module that lets sites add blog and news sections within the Twill CMS framework that integrates seamlessly with Twill's content management features.",
-      "demo": null,
-      "repoUrl": "https://github.com/cwsdigital/twill-capsule-articles",
-      "long1": "Articles Capsule for Twilll CMS to provide a base for site blogs/news. Maintained by cwsdigital on GitHub, where it has earned 0 stars from the community.",
-      "long2": "It's actively developed around twill, laravel, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\ntwill-capsule-articles is a PHP package that provides an Articles Capsule for the Twill CMS. It supplies a ready-made structure for creating and managing blog or news content within a Laravel application. The capsule includes database migrations, Eloquent models, and basic CRUD interfaces that integrate with Twill’s admin panel.\n\n# Key Features\n- **Predefined Article Model** – A Laravel model with common article fields such as title, slug, body, and publication date.\n- **Database Migrations** – Scripts to create the necessary tables for storing articles and related metadata.\n- **Admin UI Integration** – Forms and list views that work automatically within Twill’s backend, allowing editors to add, edit, or delete articles without custom code.\n- **Slug Generation** – Automatic creation of URL-friendly slugs from article titles, ensuring consistent routing.\n- **Publish Scheduling** – Fields for setting a publication date, enabling scheduled publishing directly from the admin interface.\n\nThe package focuses on delivering a minimal yet functional foundation for blog and news sections in Laravel projects that use Twill.",
-      "stack": [
-        "PHP",
-        "Twill",
-        "Laravel"
-      ],
-      "updated": "5 years ago",
-      "pushedAt": "2021-09-30T07:33:33-05:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "PHP",
-          "pct": 85,
-          "size": 0
-        },
-        {
-          "name": "Blade",
-          "pct": 15,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "twill",
-        "laravel"
-      ],
       "watchers": 1,
       "addedAt": "2026-07-15T22:28:32.902657+00:00"
     },
@@ -1265,6 +1308,49 @@
       "versions": [],
       "topics": [
         "twill"
+      ],
+      "watchers": 1,
+      "addedAt": "2026-07-15T22:28:32.902657+00:00"
+    },
+    {
+      "slug": "twill-capsule-articles",
+      "name": "twill-capsule-articles",
+      "fullName": "cwsdigital/twill-capsule-articles",
+      "category": "Blogs",
+      "relation": "listed",
+      "stars": 0,
+      "author": "cwsdigital",
+      "avatar": "https://avatars.githubusercontent.com/u/7569716?v=4",
+      "desc": "The Twill Capsule for Articles supplies a ready-made module that lets sites add blog and news sections within the Twill CMS framework that integrates seamlessly with Twill's content management features.",
+      "demo": null,
+      "repoUrl": "https://github.com/cwsdigital/twill-capsule-articles",
+      "long1": "Articles Capsule for Twilll CMS to provide a base for site blogs/news. Maintained by cwsdigital on GitHub, where it has earned 0 stars from the community.",
+      "long2": "It's actively developed around twill, laravel, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\ntwill-capsule-articles is a PHP package that provides an Articles Capsule for the Twill CMS. It supplies a ready-made structure for creating and managing blog or news content within a Laravel application. The capsule includes database migrations, Eloquent models, and basic CRUD interfaces that integrate with Twill’s admin panel.\n\n# Key Features\n- **Predefined Article Model** – A Laravel model with common article fields such as title, slug, body, and publication date.\n- **Database Migrations** – Scripts to create the necessary tables for storing articles and related metadata.\n- **Admin UI Integration** – Forms and list views that work automatically within Twill’s backend, allowing editors to add, edit, or delete articles without custom code.\n- **Slug Generation** – Automatic creation of URL-friendly slugs from article titles, ensuring consistent routing.\n- **Publish Scheduling** – Fields for setting a publication date, enabling scheduled publishing directly from the admin interface.\n\nThe package focuses on delivering a minimal yet functional foundation for blog and news sections in Laravel projects that use Twill.",
+      "stack": [
+        "PHP",
+        "Twill",
+        "Laravel"
+      ],
+      "updated": "5 years ago",
+      "pushedAt": "2021-09-30T07:33:33-05:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 85,
+          "size": 0
+        },
+        {
+          "name": "Blade",
+          "pct": 15,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "twill",
+        "laravel"
       ],
       "watchers": 1,
       "addedAt": "2026-07-15T22:28:32.902657+00:00"
@@ -1532,92 +1618,6 @@
         {
           "name": "Vue",
           "pct": 0,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [],
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.902657+00:00"
-    },
-    {
-      "slug": "laravel-twill-cms-blank",
-      "name": "laravel-twill-cms-blank",
-      "fullName": "ejklock/laravel-twill-cms-blank",
-      "category": "Other",
-      "relation": "built",
-      "stars": 0,
-      "author": "ejklock",
-      "avatar": "https://avatars.githubusercontent.com/u/8179907?u=df5b48c92c8af7513cb5ced1f25740ce72ad7896&v=4",
-      "desc": "ejklock/laravel-twill-cms-blank is a minimal Laravel package that provides a clean starting point for building content-driven sites with the Twill CMS, offering preconfigured routes, authentication and basic admin scaffolding.",
-      "demo": null,
-      "repoUrl": "https://github.com/ejklock/laravel-twill-cms-blank",
-      "long1": "A project worth exploring. Maintained by ejklock on GitHub, where it has earned 0 stars from the community.",
-      "long2": "It's actively developed and a solid reference for anyone building on this stack.",
-      "descriptionMd": "# Introduction\n\nlaravel-twill-cms-blank is a minimal starter repository that ships with a fresh installation of the Laravel PHP framework. It provides developers with a clean codebase and the standard directory structure expected for any new Laravel project. The repository includes the default Laravel assets, configuration files, and an empty database migration set, making it ready to be expanded into a full-featured web application or CMS.\n\nBecause the package contains only the core Laravel stack, it is ideal for teams that want to scaffold their own content management system, API backend, or single-page application without any pre-built modules. The project targets developers who are comfortable with Laravel’s routing, middleware, Eloquent ORM, and Blade templating engine, and who prefer to add custom functionality from scratch.\n\n# Key Features\n\n- **Fresh Laravel installation** – the repository contains a recent release of Laravel, complete with Composer dependencies and autoloading configured via `composer.json`.  \n- **Standard directory layout** – folders such as `app`, `config`, `database`, `routes`, and `resources` are present and ready for development.  \n- **Database migration scaffold** – an empty migrations folder is included so developers can create tables immediately with Laravel’s migration system.  \n- **Environment configuration** – a sample `.env.example` file demonstrates the required environment variables for database, mail, and application settings.  \n- **Artisan command support** – the default Artisan CLI is available to generate controllers, models, and other boilerplate code.  \n- **Blade templating engine** – the `resources/views` directory contains a basic layout that can be extended by new views.  \n- **Routing setup** – the `routes/web.php` file includes a placeholder route for the home page, illustrating how to define routes in Laravel.  \n- **Composer autoloading** – PSR-4 autoloading is configured so that any classes placed under `app/` are automatically loaded.  \n\nThese features give developers a reliable foundation on which to build custom CMS functionality or other web applications using Laravel’s expressive syntax and powerful tooling.",
-      "stack": [
-        "PHP"
-      ],
-      "updated": "2 years ago",
-      "pushedAt": "2024-08-01T15:23:15-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "PHP",
-          "pct": 86,
-          "size": 0
-        },
-        {
-          "name": "Blade",
-          "pct": 9,
-          "size": 0
-        },
-        {
-          "name": "SCSS",
-          "pct": 5,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [],
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.902657+00:00"
-    },
-    {
-      "slug": "twill-cms-docker",
-      "name": "twill-cms-docker",
-      "fullName": "Tatsumi0000/twill-cms-docker",
-      "category": "Other",
-      "relation": "listed",
-      "stars": 0,
-      "author": "Tatsumi0000",
-      "avatar": "https://avatars.githubusercontent.com/u/19218690?u=9431b17672722d562d960a63706e1fdd338e09e5&v=4",
-      "desc": "Twill CMS Docker offers a ready-to-run Twill installation inside Docker using Laravel Sail, allowing developers to launch a consistent local environment for building and testing Twill applications quickly.",
-      "demo": null,
-      "repoUrl": "https://github.com/Tatsumi0000/twill-cms-docker",
-      "long1": "TwillをDocker（Laravel Sail）で動かすためのリポジトリ. Maintained by Tatsumi0000 on GitHub, where it has earned 0 stars from the community.",
-      "long2": "It's actively developed and a solid reference for anyone building on this stack.",
-      "descriptionMd": "# Introduction\ntwill-cms-docker is a repository that provides a Docker setup for running Twill with Laravel Sail. It offers developers an isolated environment to develop and test Twill applications without manual installation of PHP, Composer, or database services.\n\nThe project includes a `docker-compose.yml` file configured for Laravel Sail, allowing quick spin-up of a full stack container set up that matches the requirements of a typical Twill development workflow. Users can start the containers with a single command and access the application through the default Sail ports.\n\n# Key Features\n- **Dockerized environment**: All dependencies are bundled in Docker images, eliminating host configuration issues.\n- **Laravel Sail integration**: The setup uses Laravel Sail’s predefined services (web server, database, queue) for consistency with Laravel projects.\n- **Easy startup**: Run `docker compose up -d` to launch the stack; no additional scripts or manual Composer installs are required.\n- **Consistent development**: Developers share the same container configuration, reducing “works on my machine” problems.\n\nThe repository focuses solely on providing a ready-to-use Docker configuration for Twill developers who prefer containerized workflows.",
-      "stack": [
-        "PHP"
-      ],
-      "updated": "3 years ago",
-      "pushedAt": "2023-07-15T10:22:28-06:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "PHP",
-          "pct": 73,
-          "size": 0
-        },
-        {
-          "name": "Blade",
-          "pct": 26,
-          "size": 0
-        },
-        {
-          "name": "JavaScript",
-          "pct": 1,
           "size": 0
         }
       ],
