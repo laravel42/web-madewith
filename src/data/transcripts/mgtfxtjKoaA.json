@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 3,
+  "videoId": "mgtfxtjKoaA",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial guides developers through connecting a local database to a Windows Forms application in Visual Studio 2019, covering project setup, adding service‑based databases, configuring data sources and datasets, binding controls via the BindingSource component, handling events, troubleshooting common errors, and understanding how debug builds affect data persistence. The step‑by‑step walkthrough equips programmers with practical skills for building data‑driven desktop apps using C#, SQL Server Express LocalDB, and Visual Studio’s designer tools.",
+  "chapters": [
+    {
+      "title": "Introduction and Overview",
+      "description": "Introduces the video purpose and sets up the Windows Forms project.",
+      "startTime": 0.0,
+      "endTime": 19.0,
+      "slug": "introduction-and-overview"
+    },
+    {
+      "title": "Adding a Service‑Based Database",
+      "description": "Shows how to create and add a new service‑based database to the project.",
+      "startTime": 19.0,
+      "endTime": 47.0,
+      "slug": "adding-a-servicebased-database"
+    },
+    {
+      "title": "Connecting to LocalDB and Creating Tables",
+      "description": "Describes connecting to the local database and adding a simple customer table.",
+      "startTime": 47.0,
+      "endTime": 146.0,
+      "slug": "connecting-to-localdb-and-creating-tables"
+    },
+    {
+      "title": "Adding Data Sources to the Project",
+      "description": "Adds new data sources and configures connection strings and tables.",
+      "startTime": 146.0,
+      "endTime": 180.0,
+      "slug": "adding-data-sources-to-the-project"
+    },
+    {
+      "title": "Defining a Typed Data Source",
+      "description": "Defines a typed data source within the project.",
+      "startTime": 180.0,
+      "endTime": 183.0,
+      "slug": "defining-a-typed-data-source"
+    },
+    {
+      "title": "Dragging Fields onto the Form",
+      "description": "Illustrates dragging items from the Data Sources window into the form.",
+      "startTime": 183.0,
+      "endTime": 190.0,
+      "slug": "dragging-fields-onto-the-form"
+    },
+    {
+      "title": "Bound Controls on the Form",
+      "description": "Explains how dragged items become bound controls.",
+      "startTime": 190.0,
+      "endTime": 226.0,
+      "slug": "bound-controls-on-the-form"
+    },
+    {
+      "title": "BindingSource Component Addition",
+      "description": "Shows automatic addition of BindingSource when dragging fields.",
+      "startTime": 226.0,
+      "endTime": 234.0,
+      "slug": "bindingsource-component-addition"
+    },
+    {
+      "title": "Purpose of BindingSource – Indirection",
+      "description": "Describes the first purpose of BindingSource: providing a layer of indirection.",
+      "startTime": 234.0,
+      "endTime": 238.0,
+      "slug": "purpose-of-bindingsource-indirection"
+    },
+    {
+      "title": "Binding Workflow with BindingSource",
+      "description": "Shows how controls bind to the BindingSource rather than directly to the data source.",
+      "startTime": 238.0,
+      "endTime": 243.0,
+      "slug": "binding-workflow-with-bindingsource"
+    },
+    {
+      "title": "Data Operations via BindingSource",
+      "description": "Explains navigation, sorting, filtering, and updating through BindingSource.",
+      "startTime": 243.0,
+      "endTime": 252.0,
+      "slug": "data-operations-via-bindingsource"
+    },
+    {
+      "title": "BindingSource as Strongly Typed Data Source",
+      "description": "Highlights second purpose: acting as a strongly typed source.",
+      "startTime": 252.0,
+      "endTime": 262.0,
+      "slug": "bindingsource-as-strongly-typed-data-source"
+    },
+    {
+      "title": "Modifying Layout After Dragging Fields",
+      "description": "Shows that layout changes are possible after dragging items onto the form.",
+      "startTime": 262.0,
+      "endTime": 268.0,
+      "slug": "modifying-layout-after-dragging-fields"
+    },
+    {
+      "title": "Handling Gender CheckBox Events",
+      "description": "Adds a CheckedChanged event to update text based on gender value.",
+      "startTime": 268.0,
+      "endTime": 322.0,
+      "slug": "handling-gender-checkbox-events"
+    },
+    {
+      "title": "Fixing DataSet Errors",
+      "description": "Guides through opening the DataSet and setting auto‑increment for ID fields.",
+      "startTime": 322.0,
+      "endTime": 473.0,
+      "slug": "fixing-dataset-errors"
+    },
+    {
+      "title": "Locating the Local Database File",
+      "description": "Shows where the local database resides and its lifecycle during builds.",
+      "startTime": 473.0,
+      "endTime": 476.0,
+      "slug": "locating-the-local-database-file"
+    },
+    {
+      "title": "Data Persistence During Rebuilds",
+      "description": "Warns that rebuilding deletes data in the debug folder.",
+      "startTime": 476.0,
+      "endTime": 561.0,
+      "slug": "data-persistence-during-rebuilds"
+    },
+    {
+      "title": "Closing Remarks",
+      "description": "Ends with thanks and a reminder to subscribe.",
+      "startTime": 561.0,
+      "endTime": 587.32,
+      "slug": "closing-remarks"
+    }
+  ],
+  "summary": "## Key Concepts\n> **LocalDB** – a lightweight version of SQL Server used for local development.\n\n### Project Setup\n- Create a Windows Forms application in VS 2019.\n- Add a *Service‑Based Database* to the project (creates .mdf file).\n\n### Connecting to the Database\n- Use *Data Sources* window to add a new data source.\n- Enter the connection string name and select desired tables.\n\n### DataSet Configuration\n- A typed DataSet is generated from the selected tables.\n- Drag table fields into the form to auto‑create bound controls.\n\n### BindingSource Component\n> **Purpose** – acts as an intermediary between UI controls and data.\n> - Enables navigation, sorting, filtering, and updates through a single object.\n> - Can be strongly typed to simplify code.\n\n### Event Handling\n- Example: `GenderCheckBox_CheckedChanged` changes label text based on gender value.\n\n### Debug Folder Notes\n> **Data Persistence** – the .mdf file resides in the debug folder; rebuilding deletes its contents.\n\n### Troubleshooting\n- Open the DataSet to resolve binding errors.\n- Set *Auto Increment* for ID fields to ensure unique keys.\n\n> [!NOTE] All steps are performed using Visual Studio’s designer, minimizing manual code.",
+  "transcription": "## Introduction and Overview\n\nWelcome to FoxLearn. In this tutorial, I’ll show you how to connect and use a local database in Visual Studio 2019.\n\n## Adding a Service‑Based Database\n\nTo play the demo, you should create a new Windows Forms application, then add the service‑based database to your project.\n\n## Connecting to LocalDB and Creating Tables\n\nNext, you need to connect to the local database from Visual Studio, then add a simple Customer table to the local database.\n\n## Adding Data Sources to the Project\n\nYou need to add new data sources to your project, then enter the connection string name and select the table you want to add to your DataSet.\n\n## Defining a Typed Data Source\n\nAfter you have defined a data type as a data source in a project.\n\n## Dragging Fields onto the Form\n\nYou can create forms that display model data by dragging items from the Data Sources window into your WinForm.\n\n## Bound Controls on the Form\n\nThese items become controls on the form that are bound to the data source.\n\n## BindingSource Component Addition\n\nAs you can see, the BindingSource component will automatically add to your form when dragging items from the Data Source window into your form.\n\n## Purpose of BindingSource – Indirection\n\nThe BindingSource component serves two purposes. First, it provides a layer of indirection when binding the controls on a form to data.\n\n## Binding Workflow with BindingSource\n\nThis is accomplished by binding the BindingSource component to your data source, and then binding the controls on your form to the BindingSource component.\n\n## Data Operations via BindingSource\n\nAll further interaction with the data, including navigating, sorting, filtering, and updating, is accomplished with calls to the BindingSource component.\n\n## BindingSource as Strongly Typed Data Source\n\nSecond, the BindingSource component can act as a strongly typed data source.\n\n## Modifying Layout After Dragging Fields\n\nYou can easily modify your layout after dragging items from the Data Source window into your WinForm.\n\n## Handling Gender CheckBox Events\n\nYou can add CheckedChanged event handlers to the GenderCheckBox control. It allows you to change text to male or female based on the gender value.\n\n## Fixing DataSet Errors\n\nTo fix the error, you need to open the DataSet. Next, set the automatic increase value for the ID field.\n\n## Locating the Local Database File\n\nYou can find your local database in the debug folder.\n\n## Data Persistence During Rebuilds\n\nRemember that each time you rebuild your project, all data in the debug folder will be deleted.\n\n## Closing Remarks\n\nThank you for watching this video and don’t forget to subscribe to my channel."
+}

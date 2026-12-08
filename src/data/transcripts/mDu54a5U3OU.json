@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 3,
+  "videoId": "mDu54a5U3OU",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial explores how to pass and type basic props in React with TypeScript, covering number, boolean, object, and array prop types. Viewers learn to add new prop keys, leverage VS Code autocomplete, use ternary operators for conditional rendering, define prop interfaces, and map arrays safely—essential skills for building type‑safe components.",
+  "chapters": [
+    {
+      "title": "Adding a Number Prop",
+      "description": "Introduce a numeric prop for unread messages and demonstrate autocomplete support.",
+      "startTime": 0.0,
+      "endTime": 30.0,
+      "slug": "adding-a-number-prop"
+    },
+    {
+      "title": "Using the Number Prop in UI",
+      "description": "Render the numeric prop within the component, showing TypeScript validation of missing props.",
+      "startTime": 30.0,
+      "endTime": 60.0,
+      "slug": "using-the-number-prop-in-ui"
+    },
+    {
+      "title": "Introducing a Boolean Prop",
+      "description": "Add a boolean flag to control conditional rendering between guest and logged‑in views.",
+      "startTime": 60.0,
+      "endTime": 90.0,
+      "slug": "introducing-a-boolean-prop"
+    },
+    {
+      "title": "Conditional Rendering with Boolean",
+      "description": "Implement ternary logic in the component based on the boolean prop value.",
+      "startTime": 90.0,
+      "endTime": 120.0,
+      "slug": "conditional-rendering-with-boolean"
+    },
+    {
+      "title": "Defining an Object Prop Type",
+      "description": "Create a TypeScript interface for a nested name object to be passed as a prop.",
+      "startTime": 120.0,
+      "endTime": 150.0,
+      "slug": "defining-an-object-prop-type"
+    },
+    {
+      "title": "Passing and Using the Object Prop",
+      "description": "Invoke the component with a name object from App and render its fields.",
+      "startTime": 150.0,
+      "endTime": 180.0,
+      "slug": "passing-and-using-the-object-prop"
+    },
+    {
+      "title": "Typing Object Props in Component",
+      "description": "Show how to annotate the component’s props parameter with the defined interface for type safety.",
+      "startTime": 180.0,
+      "endTime": 210.0,
+      "slug": "typing-object-props-in-component"
+    },
+    {
+      "title": "Introducing an Array Prop",
+      "description": "Set up a PersonList component that expects an array of name objects as its prop.",
+      "startTime": 210.0,
+      "endTime": 240.0,
+      "slug": "introducing-an-array-prop"
+    },
+    {
+      "title": "Passing the Array from App",
+      "description": "Create and pass a names array to the PersonList component, handling TypeScript complaints.",
+      "startTime": 240.0,
+      "endTime": 270.0,
+      "slug": "passing-the-array-from-app"
+    },
+    {
+      "title": "Typing and Mapping Over the Array",
+      "description": "Define the array prop type, map over it in JSX, and ensure each item has a unique key.",
+      "startTime": 270.0,
+      "endTime": 300.0,
+      "slug": "typing-and-mapping-over-the-array"
+    },
+    {
+      "title": "Recap of Basic Prop Types",
+      "description": "Summarize number, boolean, object, and array prop usage and their importance for type‑safe React components.",
+      "startTime": 300.0,
+      "endTime": 497.56,
+      "slug": "recap-of-basic-prop-types"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!NOTE]\n> **TypeScript** augments React by enforcing prop types at compile time.\n>\n### Number Props\n- Define a numeric prop (e.g., `messageCount: number`).\n- VS Code highlights missing props and offers autocomplete.\n\n### Boolean Props\n- Use a boolean flag (`isLoggedIn: boolean`) to toggle UI with ternary operators.\n- Allows conditional rendering of user data vs. guest welcome text.\n\n### Object Props\n- Create an interface for nested objects:\n  ```ts\n  type PersonProps = {\n    name: { first: string; last: string };\n  };\n  ```\n- Pass a `name` object and access its fields via `props.name.first`.\n\n### Array Props\n- Define an array of objects:\n  ```ts\n  type PersonListProps = {\n    names: { first: string; last: string }[];\n  };\n  ```\n- Map over the array with `props.names.map(name => ...)`, ensuring each item has a unique `key`.\n\n### Practical Tips\n> [!TIP]\n> Always declare prop types before using them to avoid TypeScript errors.\n>\n> [!IMPORTANT]\n> VS Code’s type inference works inside JSX, providing real‑time suggestions for object keys and array elements.",
+  "transcription": "## Adding a Number Prop\n\nin this video let's take a look at a few more basic prop types i'm going to continue our work on the greet component from the previous video for our next step let's convert the number of unread messages into a prop in greed props i'm going to add a new key message count and set this to a number\n\n## Using the Number Prop in UI\n\nwhen i do this we see a red flag in our app component if you hover on the red squiggly line typescript is telling us that message count is missing as a prop please add it so now if i just type the letter m autocomplete to the rescue because of typescript so message count and let's set it to 20.\n\n## Introducing a Boolean Prop\n\nback in greet component we can render props dot and you can see the autocomplete once again helping us message count so this is an example of the number type next let's take a look at a boolean type we want the text welcome guest to be displayed the user is not logged in if the user is logged in we display the name and the message\n\n## Conditional Rendering with Boolean\n\ncount so to the grid props add a new key is logged in and set this to the type boolean in app.tsx add is logged in is equal to false back in the greet component we can now use the ease logged in prop with the ternary operator so props dot is logged in\n\n## Defining an Object Prop Type\n\nwe render the name and message count else we display the text welcome guest if we take a look at the browser we should see welcome guest so this is an example of the boolean type let's quickly take a look at two more types\n\n## Passing and Using the Object Prop\n\nfor our next component let's look at the person component which i've created beforehand it's a very simple component that returns the text bruce wayne which is first name followed by last name instead of the name being hard-coded i want a name object to be passed in as props and the name object should contain first and last as properties let's see how to do that\n\n## Typing Object Props in Component\n\nin app.tsx i'm going to import and invoke the person component i'm going to create a new object called person name with first and last as the two properties i'm going to pass in name as a prop and set it to person name\n\n## Introducing an Array Prop\n\ntypescript is going to complain we haven't specified the component prop type so back in person.tsx let's define the type at the top type person props this is always an object we have one prop called name which is in turn an object object contains first and last as keys\n\n## Passing the Array from App\n\nwhich are of type string we can now add props within parentheses and specify the type person props in the jsx we render props dot name dot first followed by props dot name dot last typescript is now happy i'm not going to go to the browser as\n\n## Typing and Mapping Over the Array\n\ntypescript doesn't really affect what we see in the browser typescript is for vs code so as long as we don't see any errors we are good so this is about typing an object prop next let's take a look at typing an array for this example let's take a look at the person list component which again i have created beforehand within the component we have a list of\n\n## Recap of Basic Prop Types\n\nthree names instead of hard coding it let's pass them in as props in app.tsx i'm going to copy paste an array of three objects each containing first and last as properties the const name list is an array of three objects and each object contains first and last as properties next i'm going to import and invoke the person list component and pass in names as a prop which is equal to the name list array typescript is complaining so let's fix that in person list.tsx at the top we defined the prop type so type person list props and it has one key called names which is an array of objects the way we specify that is object literal followed by square brackets but this object itself has a structure we have first as a property which is of type string and last as a property which is once again a string we can now make use of props so within parentheses props of type person list props and within the jsx we can now type props dot names dot map and we get access to each name object in the array typescript is smart enough to infer the type of the individual name object so when returning if i type name dot you can see it suggests first or last let's return them both name dot first and name dot last we also need the key prop so let's set it to name dot first our typescript error has also disappeared so this is how you work with an array but to be more precise an array of objects in our case of course you could have an area of strings numbers etc but this is pretty much how you do it to recollect we worked with the number type the boolean type objects and arrays some of the more simpler props that you tend to pass into a component in the next video let's take a look at a few advanced examples advanced of course from a beginner's perspective i'll see you in the next one"
+}

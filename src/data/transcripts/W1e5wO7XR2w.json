@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 3,
+  "videoId": "W1e5wO7XR2w",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial continues building a classic snake game in C++, covering rendering the snake head and fruit, handling keyboard input via conio.h, debugging movement logic, enforcing map boundaries to end the game, detecting fruit consumption to increase score, and previewing how to add a growing tail. It guides through practical code snippets, common pitfalls, and future extensions, making it valuable for beginners learning console graphics, event loops, and basic game mechanics in C++.",
+  "chapters": [
+    {
+      "title": "Initializing the Game Field",
+      "description": "Sets up map dimensions, snake head coordinates, fruit position, and prints the initial layout.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "initializing-the-game-field"
+    },
+    {
+      "title": "Handling Keyboard Input with conio.h",
+      "description": "Introduces non‑blocking input functions from <conio.h> and maps key presses to snake direction changes.",
+      "startTime": 60.5,
+      "endTime": 120.0,
+      "slug": "handling-keyboard-input-with-conio-h"
+    },
+    {
+      "title": "Debugging Movement Logic",
+      "description": "Shows a bug where movement commands are placed after break statements and how to fix it.",
+      "startTime": 120.0,
+      "endTime": 180.0,
+      "slug": "debugging-movement-logic"
+    },
+    {
+      "title": "Enforcing Map Boundaries",
+      "description": "Adds logic to end the game when the snake exits the map limits.",
+      "startTime": 180.0,
+      "endTime": 240.0,
+      "slug": "enforcing-map-boundaries"
+    },
+    {
+      "title": "Eating Fruit and Scoring",
+      "description": "Detects fruit collision, increases score, respawns fruit, and displays score.",
+      "startTime": 240.0,
+      "endTime": 300.0,
+      "slug": "eating-fruit-and-scoring"
+    },
+    {
+      "title": "Wrapping Up and Next Steps",
+      "description": "Summarizes progress, previews adding the tail, and invites viewer interaction.",
+      "startTime": 300.0,
+      "endTime": 360.0,
+      "slug": "wrapping-up-and-next-steps"
+    },
+    {
+      "title": "Closing Remarks",
+      "description": "Encourages subscription and thanks viewers for watching.",
+      "startTime": 360.0,
+      "endTime": 744.0,
+      "slug": "closing-remarks"
+    }
+  ],
+  "summary": "## Game Field Rendering\n- The snake head is drawn at coordinates `(x, y)` as a large **O**.\n- Fruit is rendered as an **F** when the loop indices match its coordinates.\n- Blank spaces are printed elsewhere.\n\n## Keyboard Input with `conio.h`\n- Include `<conio.h>` for non‑blocking input.\n- Use `kbhit()` to test if a key is pressed; `getch()` retrieves the character.\n- Switch on **W**, **A**, **S**, **D** to change the snake’s direction and **Q/X** to end the game.\n\n## Movement Logic & Debugging\n- Direction changes update the `x` or `y` coordinate before the break statement.\n- A common bug is placing the movement command *after* a `break`; move it above.\n- After updating coordinates, check for wall collisions: if `x < 0 || x >= width || y < 0 || y >= height`, set `gameOver = true`.\n\n## Fruit Eating and Scoring\n- When `x == fruitX && y == fruitY`, increase `score += 10`.\n- Re‑spawn the fruit at a random map location (copy logic from the setup function).\n- Display the score in the draw routine.\n\n> [!NOTE] The game currently has no tail; only the head and fruit are managed.\n\n## Next Steps\n- Part 3 will introduce the snake’s **tail** and handle growth when eating fruit.\n- Code size is ~100 lines now, expected to grow to around 200 with tail logic.",
+  "transcription": "## Initializing the Game Field\n\nHello and welcome to part two of our 18‑part tutorial about the simple snake game. We left here the we finished the last tutorial here and we need to print the snake's head that's defined by X and Y coordinates and the fruit on the map. Instead of just printing the blank space we’re going to check if the i height is equal to y coordinate and j is going to equal x coordinate, and if that’s so we are going to print The Head and the head will be a big O; else we are going to… We also need an else‑if for fruit: if j equals fruit y coordinate and i equals fruit x coordinate you’re going to print the fruit. The fruit is going to be F. So let's try it. Now as you see there's our head and this is our fruit so it works.\n\n## Handling Keyboard Input with conio.h\n\nNow let's get on the input. The input is a little bit different; we need to include a library: conio.h. It has two synchronous functions that we're going to use. They don’t block the program. First we check if a keyboard key is pressed using kbhit(), which returns a Boolean or a positive number if a character is pressed and zero otherwise. Then we call getch() to get the value of the character that was pressed. We switch on this value and move our snake: W for up, A for left, S for down, D for right. We also add Q or X to terminate the game by setting gameOver to true.\n\n## Debugging Movement Logic\n\nNow we need to move to the logic part. We first switch the direction variable; Visual Studio is smart but we delete the stop one so if we go left we are going to decrease our x coordinate, right we increase it, up we decrease y, down we increase it. That’s basically it. When we run a program and press D it works, but pressing A goes through a wall or S does nothing. We debug: set a breakpoint; when we change direction to up the variable updates, but no movement occurs because in the switch case for up we put the action after break. The command should be above break.\n\n## Enforcing Map Boundaries\n\nvalue of our character that was pressed so we're going to switch this and by doing that we're going to move our snake on um v a s and D so we is up W is up a is um left s is right and D um no no D is uh right and S is down so we're going to do this case um we press a let's break it and we're going to say that direction is going to be equal left in case um it's um uh it's D it's going to be right\n\n## Eating Fruit and Scoring\n\nWe also need to do something else: if we eat the fruit we increase our tail size but currently don't have a tail so we can only increase the score. If x coordinate equals fruit x and y equals fruit y, we increase score by 10 and spawn fruit at another location using code from setup. We print the score in the draw function.\n\n## Wrapping Up and Next Steps\n\nHere we will finish this tutorial in the third one. We are going to add the key part of the snake game and that's the tail. That will be the probably last tutorial about this simple game. It’s not too big; it has about 100 lines of code now, maybe 200 later. If you have any questions please ask them in the comments or send me a message.\n\n## Closing Remarks\n\ngoes left it goes through a wall and it goes somewhere and if we press s it doesn't do anything so we have a problem with with uh S I guess s is Direction down and Direction up so um I guess there's a simple problem here nothing too much let's see the draw function probably it's not drawing correctly let's check it out so umon J is X it kind of looks okay it goes left it goes right but it doesn't go up or done yeah here is our little bug oh no no no this is okay huh interesting enough I really know let's uh put the break point here and debug our program if we change the direction at all so if you press up yep the direction changed but we don't see any movement so why is that happening H interesting um let's try again up yep the direction is already up as you can see oh yeah this is a simple error you see um we said case up and we broke the switch but then we executed the command and that's not good so the command should be above the break I didn't see it immediately so this will be our oh yeah the break point this will be our basic movement so it goes up right down left right it works we go over the fruit nothing happens as you can see nothing happens we go out of the map nothing happens uh so we can add something in the logic so if uh to set the game over to true so we're going to terminate the game if we go out of the map with our head so our head has the X and Y coordinates and the um x coordinate um if it's um greater than the width of the map um or um if the x is small smaller uh than zero we are going to um say that it's game over also we can um check if the y coordinate is uh smaller than uh is greater than the height of the map or the Y is um smaller than zero it's going to be game over so when we hit the wall or go out of the bounds of the map the game will terminate so whop you see game terminates you see game terminates we go out of the map game terminates pretty much does the thing um so this handles the movement inside the map and the logic function we also need um to um do something else and and that will be uh if we eat the fruit we increase our tail size but now we currently don't have a tail so we can only increase the score so let's check if we eat the fruit so if x coordinate is equal to x uh fruit x coordinate and our y coordinate is equal to fruit y coordinate we we can increase the score for now and spawn our fruit on the on the another location so the score is going to be equal + 10 and we can copy this code from the setup function that will randomly place the fruit somewhere in the map and this will able enable us to eat the fruit we currently don't see the score but we can print it and we're going to do that in the draw function currently but is you can see it works so here we're going to print score and we're going to print the score on line as you can see when we eat something we increase our score and but I hit the wall so the game terminated okay um here we will we will finish this tutorial in in the third one we are going to add the key part of the snake game and that's the tail and that will be the uh probably the last tutorial about this simple game um as you can see it's um not too big it has has about 100 lines of code but um you can uh we we will add this and probably it will be about 200 lines of code maybe less even less um if you have any questions please uh ask them in the comments or uh send me a message in inbox I will try to answer it if I have time and thanks for watching this tutorial uh please subscribe and see you in the next part"
+}

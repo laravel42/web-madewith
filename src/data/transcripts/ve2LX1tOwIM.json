@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 3,
+  "videoId": "ve2LX1tOwIM",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "A practical guide to building a basic TCP/IP client and server in C#, featuring step‑by‑step UI design, an explanation of the Transmission Control Protocol and Internet Protocol layers, and hands‑on use of a lightweight NuGet library for line‑based messaging. The tutorial covers installing dependencies, configuring message delimiters, handling binary and string data, and demonstrates how to send and receive messages reliably over a network connection.",
+  "chapters": [
+    {
+      "title": "Introduction and UI Design",
+      "description": "Introduces the project goal and outlines the user interface for sending and receiving messages.",
+      "startTime": 0.0,
+      "endTime": 258.0,
+      "slug": "introduction-and-ui-design"
+    },
+    {
+      "title": "Explaining TCP/IP Layers",
+      "description": "Details the functions of the Transmission Control Protocol and Internet Protocol in packetized data transfer.",
+      "startTime": 258.0,
+      "endTime": 342.0,
+      "slug": "explaining-tcp-ip-layers"
+    },
+    {
+      "title": "Installing and Using the Simple TCP Library",
+      "description": "Shows how to add the NuGet package and set up basic client/server functionality.",
+      "startTime": 342.0,
+      "endTime": 609.0,
+      "slug": "installing-and-using-the-simple-tcp-library"
+    },
+    {
+      "title": "Conclusion",
+      "description": "Wraps up the tutorial and thanks viewers.",
+      "startTime": 609.0,
+      "endTime": 614.44,
+      "slug": "conclusion"
+    }
+  ],
+  "summary": "## User Interface Design\n- Build a lightweight console or Windows Forms app that lets the user **type** and **display** messages.\n- Keep the UI simple: an input box for outgoing text, a read‑only area for received data, and two buttons – *Send* and *Connect/Disconnect*.\n- The interface demonstrates how network traffic is captured in real time, which helps when debugging protocol issues.\n\n## TCP/IP Layer Basics\n- **TCP** (Transmission Control Protocol) handles **reliable sequencing** of packets; it breaks data into chunks, sends them, and reassembles at the destination. \n- **IP** (Internet Protocol) provides the **addressing** layer that routes each packet to its host.\n- Even if fragments take different paths through routers, TCP guarantees they arrive in order so the application receives a coherent message.\n- Understanding these two layers is crucial when designing a client‑server pair: you’ll use TCP sockets for reliability and IP addresses for routing.\n\n## SimpleTCP Library Usage\n- Install via NuGet:\n  ```bash\n  dotnet add package SimpleTCP\n  ```\n- The library exposes `TcpClient` and `TcpServer` classes that work with **line‑delimited** text or binary data.\n- It automatically trims whitespace and recognizes a default end‑of‑message delimiter (`\\r\\n`).\n- Example of creating a server:\n  ```csharp\n  var server = new SimpleTCP.Server();\n  server.Start(5000);\n  server.DataReceived += (sender, e) => Console.WriteLine(e.MessageString);\n  ```\n- Example client:\n  ```csharp\n  var client = new SimpleTCP.Client();\n  client.Connect(\"127.0.0.1\", 5000);\n  client.Send(\"Hello, server!\\r\\n\");\n  ```\n- The library abstracts socket handling so you can focus on message logic rather than low‑level plumbing.\n\n## Practical Tips & Takeaways\n> [!TIP]\n> When debugging, enable `Console.WriteLine` in the `DataReceived` event to see raw packet payloads and confirm that reassembly works as expected.\n>\n- Always **flush** or send a clear delimiter so the server knows when one message ends.\n- Use `async/await` patterns if you need non‑blocking UI updates; SimpleTCP supports both sync and async operations.\n- Remember to close sockets on application exit: `client.Disconnect();` and `server.Stop();`.\n\n## Key Takeaways\n- A **simple UI** coupled with the SimpleTCP library lets you quickly prototype a reliable TCP client/server.\n- Grasping the two‑layer nature of TCP/IP clarifies why packets may arrive out of order but still form correct messages.\n- The NuGet package streamlines development, offering line‑based parsing and automatic trimming.\n- Debugging is made easier by logging received data and ensuring proper delimiters.",
+  "transcription": "## Introduction and UI Design\n\nWelcome to the FoxLearn Today we will learn How to Create a simple TCP/IP Client and Server First, We will design a simple UI that allows you to send and receive messages We will use TCP/IP to transfer data between client and server TCP/IP is a two-layer program. The higher layer, Transmission Control Protocol manages the assembling of a message or file into smaller packets that are transmitted over the Internet and received by a TCP layer that reassembles the packets into the original message The lower layer, Internet Protocol, handles the address part of each packet so that it gets to the right destination Each gateway computer on the network checks this address to see where to forward the message Even though some packets from the same message are routed differently than others, they'll be reassembled at the destination.\n\n## Explaining TCP/IP Layers\n\nWe will use TCP/IP to transfer data between client and server.\nTCP/IP is a two-layer program. The higher layer, Transmission Control Protocol, manages the assembling of a message or file into smaller packets that are transmitted over the Internet and received by a TCP layer that reassembles the packets into the original message.\nThe lower layer, Internet Protocol, handles the address part of each packet so that it gets to the right destination.\nEach gateway computer on the network checks this address to see where to forward the message.\nEven though some packets from the same message are routed differently than others, they'll be reassembled at the destination.\n\n## Installing and Using the Simple TCP Library\n\nYou need to install simple TCP client/server from nuget.\nThis is a Simple and straightforward library for TCP client and servers.\nExtremely useful for reading/writing with line-by-line command interfaces.\nSupports binary and string messages, automatic string trimming, and end-of-message delimiter.\n\n## Conclusion\n\nThank you for watching this video."
+}

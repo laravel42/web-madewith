@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 3,
+  "videoId": "dC2Q_cyzgjg",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This guide teaches how to self‑host n8n locally using Docker Desktop, covering installation, image pulling, container setup with volume mapping and port configuration, launching the web UI, managing workflows, stopping and restarting containers, and hints on migrating cloud workflows. It also previews extending the setup for AI workloads with open‑source models and vector stores—all without writing code or using a terminal.",
+  "chapters": [
+    {
+      "title": "Introduction & Self‑Hosting Overview",
+      "description": "Sets context, explains self‑hosting benefits, and introduces Docker as the chosen method.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-selfhosting-overview"
+    },
+    {
+      "title": "Why Docker?",
+      "description": "Explains what Docker is and why it benefits n8n hosting.",
+      "startTime": 60.5,
+      "endTime": 120.0,
+      "slug": "why-docker"
+    },
+    {
+      "title": "Docker Installation",
+      "description": "Walks through downloading and installing Docker Desktop on different OSes.",
+      "startTime": 120.0,
+      "endTime": 180.0,
+      "slug": "docker-installation"
+    },
+    {
+      "title": "Preparing Local Data Folder",
+      "description": "Creates a host directory for persisting n8n data.",
+      "startTime": 180.0,
+      "endTime": 240.0,
+      "slug": "preparing-local-data-folder"
+    },
+    {
+      "title": "Pulling the n8n Image",
+      "description": "Shows how to search for and pull the official n8n Docker image.",
+      "startTime": 240.0,
+      "endTime": 300.0,
+      "slug": "pulling-the-n8n-image"
+    },
+    {
+      "title": "Running the Container",
+      "description": "Configures container settings like name, port, volume mapping.",
+      "startTime": 300.0,
+      "endTime": 360.0,
+      "slug": "running-the-container"
+    },
+    {
+      "title": "Accessing the n8n UI",
+      "description": "Shows how to open the web interface and set up credentials.",
+      "startTime": 360.0,
+      "endTime": 420.0,
+      "slug": "accessing-the-n8n-ui"
+    },
+    {
+      "title": "Migrating Cloud Workflows",
+      "description": "Describes exporting from cloud and importing into local instance.",
+      "startTime": 420.0,
+      "endTime": 480.0,
+      "slug": "migrating-cloud-workflows"
+    },
+    {
+      "title": "Stopping & Starting Containers",
+      "description": "Demonstrates Docker Desktop controls for container lifecycle.",
+      "startTime": 480.0,
+      "endTime": 540.0,
+      "slug": "stopping-starting-containers"
+    },
+    {
+      "title": "Using n8n Without Re‑Login",
+      "description": "Highlights how persistence avoids re‑authentication.",
+      "startTime": 540.0,
+      "endTime": 600.0,
+      "slug": "using-n8n-without-relogin"
+    },
+    {
+      "title": "Next Steps: AI Starter Kit",
+      "description": "Teases upcoming tutorial on local AI models and vector store.",
+      "startTime": 600.0,
+      "endTime": 660.0,
+      "slug": "next-steps-ai-starter-kit"
+    },
+    {
+      "title": "Wrap‑Up & Call to Action",
+      "description": "Summarizes the tutorial and encourages engagement.",
+      "startTime": 660.0,
+      "endTime": 720.0,
+      "slug": "wrapup-call-to-action"
+    },
+    {
+      "title": "Final Notes",
+      "description": "Encourages subscription and feedback.",
+      "startTime": 720.0,
+      "endTime": 780.0,
+      "slug": "final-notes"
+    },
+    {
+      "title": "Outro Music",
+      "description": "Closing music cue.",
+      "startTime": 780.0,
+      "endTime": 838.87,
+      "slug": "outro-music"
+    }
+  ],
+  "summary": "## Key Concepts\n> **Docker** – Platform that packages applications and dependencies into isolated *containers*.\n\n### Self‑hosting Advantages\n- **Data control**: Keeps all data on your local machine, avoiding third‑party cloud storage.\n- **Portability**: Same container runs consistently across environments.\n- **Isolation**: Containers run independently, preventing conflicts.\n- **Scalability**: Easy to spin up multiple containers for higher workloads.\n\n### Docker Desktop Workflow\n1. **Download & install** – Get the correct version for your OS (Windows/Linux/Mac, including Apple Silicon).\n2. **Create a data folder** – Store n8n persistence outside the container.\n3. **Pull image** – Search `n8n.io/n8n` and ensure you pull the official image.\n4. **Run container** – Set:\n   - *Name*: e.g., `n8n_container`\n   - *Host port*: 5678 (maps to container’s internal port)\n   - *Volume*: Map host folder (`/path/to/n8n-data`) to `/root/.n8n` inside the container.\n5. **Access UI** – Navigate to `http://localhost:5678`. Create username/password for local access.\n6. **Workflow migration** – Export JSON from cloud, then import via *Import from file* in the web UI.\n7. **Stop/Start** – Use Docker Desktop’s container controls; stopping preserves data and credentials.\n\n> [!NOTE] The first time you run the container, Docker pulls ~100 MB of image layers.\n\n### Future Extensions\n- Next tutorial will cover installing an *AI starter kit* (e.g., Llama‑based models and a vector store) via command line for advanced local AI workflows.\n\n> [!TIP] Keeping the volume mapped ensures your data survives container recreation or removal.",
+  "transcription": "## Introduction & Self‑Hosting Overview\n\nIn this tutorial I'm going to show you a very easy way to self-host n8n on your local machine using Docker Desktop. If you're not familiar with Docker don't worry I'll explain everything step by step. This is going to be a completely no-code solution meaning that we're going to utilize Docker Desktop from start to finish.\n\nIf you watched my previous video I showed how to self‑host n8n via npm or the package manager through the terminal, so in this one I'm going to focus solely on Docker and the desktop application. That way if you don't know how to code or if you're not familiar with the terminal this would be a really good way for you to host self‑host n8n onto your local computer using Docker.\n\nSelf‑hosting has a lot of advantages: first, you have complete control over your data so if you're worried about privacy issues or leaking your data to third parties and you don't want to use the cloud account, self‑hosting will be a great option for you.\n\n## Why Docker?\n\nDocker is just a platform and it's extremely popular in the developer community that allows you to package an application and all of their dependencies into one standardized unit called a container. Think of it as a tool that packages all of your application like n8n and all its dependencies—libraries, system tools, settings—into one single unit called a container.\n\nDocker lets you deploy this consistently across other platforms. If you want to self‑host on a cloud provider you can do that and it will behave exactly the same as if it were running locally. For n8n the benefit is that Docker bundles all necessary components into one package so you don't need to manually configure anything or worry about environment issues.\n\n## Docker Installation\n\nallows for you is to put all of that in one container or in one unit and then you can basically depl deploy this um and run it consistently across other platforms so that way if you want to self-host yourself in a cloud account and a cloud provider then you can do that and it will behave exactly just like it would be in your locer machine so when it comes to nnn and self-hosting the reason why darkware is so beneficial is because it really simplifies the process of getting N1 up and running and because it bundles all of the necessary components into one package so that way you don't need to manually configure anything or worry about any kind of issues or environments uh that you might run into so that's what has a huge Advantage when it comes to the Simplicity in the process of running idence on your local computer and then another big Advantage is the portability meaning that um when you deploy Docker in other environments so let's say if you want to um deploy it on a another hosting platform um what this will do is\n\n## Preparing Local Data Folder\n\nwill make sure that it consistently behaves the way it will behave in your local computer and then another thing is the isolation of each container meaning that these containers run independently of each other uh meaning that if uh if you have several operations or several application NN would operate in its own isolated environments and again this uh removes any conflicts or with other applications that might be running so that's what gives it a huge Advantage ensuring it's really stable and reliable and another big Advantage is the SC scalability so as you scale your operations in nadn a Docker really will allow you to uh scale and deploy multiple containers based on what your needs are right so this really makes it simple to handle increased workloads and if you're creating complex uh workflows and automation this really allows you to be able to scale as you go without the need to configure or manually change any of the settings so so that was kind of\n\n## Pulling the n8n Image\n\nthe overall gist of what uh Docker is and how that helps you when it comes to self-hosting NN so let's go ahead and get started um and install Docker application the desktop application on our computer and then we'll go ahead and run NN through the docker application so the first thing you need to do is you need to go over to doer. and you need to download it for your machine so um whatever you're using whether you using Windows Linux or Mac make sure you're downloading the correct version one important thing if you're using Mac make sure you're the newer ones especially the uh M1 M2 M3 chips make sure you're downloading this version and not the Intel chip because this is not going to work otherwise so I'm going to go ahead and double click on this it's going to download my application so once you do that you're going to go to your downloads and then double click on doer. DMG and once you do that it's going to ask you a few questions to install and once you install that then you can go over to your applications and then uh initiate Docker I've already done that so I'm\n\n## Running the Container\n\ngoing to go ahead and open the docker desktop application all right so once you do that this is what it's going to look like so this is their uh desktop application it has a really nice user interface let me get rid of that all right let me maximize this so that way you can see this really well all right perfect so this is what the initial it might give you some uh tour but go ahead and skip that but you will have containers images volumes builds we're going to focus on images and containers actually before we do that let's go ahead and create a folder so that way we can put all of our nend data into that folder so that way uh we can keep track of the data that we use all right so I'm going to go to my finder so go to your homepage and right click new folder and then we're going to call this nn- dat all right so right now the folder is empty all right we're good to go here okay so let's minimize this so now I'm going to come to my images\n\n## Accessing the n8n UI\n\nand we're going to go ahead and click on search images to run so here what we're going to do is search for NN io/ NN I've already done that but let's go ahead and do it we're going to type n8n io/ n8n okay and the first one as you can see right here it says 100 million plus 293 Stars so make sure that you're downloading this image because otherwise it's going to give you not downloading sorry you got to pull this um so make sure that you're on the correct one and I'm going to click on pull and once you click on pull now as you can see it's loading so now this is going to pull all of that data um into your local desktop app and it will be saved under the images tab and again we'll take a look at that in a little bit so now that you have the correct image download here so now you can see here it says the size and now on the right hand side here it says run so for the first time when you click on run we need to set a few optional settings so once you click on run it's going to open up this this popup where it says run a\n\n## Migrating Cloud Workflows\n\nnew container optional settings you're going to click on the right hand side here you're going to put a container name cuz otherwise it will select a random name so I'm just going to say n8n container Das container so that way I can recognize it all right so the host Port so this is where uh you want to host on your local computer what port which in a little bit I'll show you what that means but for now just put 5678 and this will map uh this Docker container to to your local Port so that way you can access it through your um local machine and again like I said in a little bit I'll show you how to do that all right so the volume this is where you want n it and to um store its data so that way if uh the container stopped or even it's deleted then all of your data will persist so this one you're going to click on this uh three dots here and you're going to go ahead and select um the folder that you created right so earlier we went to our homepage and created this folder called in- data\n\n## Stopping & Starting Containers\n\nso you're just going to double click select that and click on open so for the container pad you need to enter slome slash node and then slash. n8n and then so what this does is this ensures that uh the data the data on your host machine is synced to and itn's directory inside the container of this Docker container so this basically ensures that all of the data is saved in the right in the correct area okay that's good environment variable this is optional so if you want to do any kind of authentication this is where you will enter so if you want to do that you can go ahead and like you know use J GPT to put uh variables here but I'm going to just leave it as it is so now that we're done with that all I have to do is click on run and as soon as I do that you can see now with bring s to The Container Tab and it runs all this stuff and then on the bottom as you can see now it says editor is now accessible via Local Host post 5678 and this is exactly what we\n\n## Using n8n Without Re‑Login\n\ntyped earlier like the port so the 5678 which means that now on the port in your local machine the port 5678 you'll be able to have access to n8n so I'm just going to copy this and go to a new tab come here on top and paste it and there you go so now you can uh set up your email account so as soon as you uh paste that in your local machine you'll it will it will take you to the form where now you would have to set up a new username and password and again this has nothing to do with your uh cloud account so therefore there is no migration here so go ahead and enter your information I'm going to go ahead and enter mine okay so once you do that click on next and now you have to just customize the NN it'll just ask you a few question go through it software the service you I'm just going to say oh whatever it doesn't really matter myself\n\n## Next Steps: AI Starter Kit\n\nthat's fine Google get started all right so now it presents you the blank workflows and again it's the same environment or the same user interface just like if you were to access from your cloud account you have your templates over here you have your accounts uh you have NN your credentials and start from scratch means that now you can just jump into your workflow and again same thing you have ability to access everything from your Local Host here um your Advanced AIS AI agents whatever you need all of this will be accessed uh one thing is if you want to import your workflows from your cloud account go to your cloud account come to the top right hand corner here and you're going to click on download and then you can come back here and click on import from file and then you'll just basically select that downloaded Json file and then that will import all of your workflows here and then obviously you have to um add your credentials because it's not going to migrate over the credentials because now you're using your local machine to run everything and\n\n## Wrap‑Up & Call to Action\n\nthat's pretty much it so if you already have a bunch of workflows on your cloud account you can migrate them over very easily all right so now let's go ahead and actually um stop this so that way you see um how that works as well so now if you are done with your workflows and you want to stop uh the container that's running all you have to do is come to the container and then right here it says stop click on this and it says stopping n8n as you can see in the bottom here and it stopped and as you can see now there's that option of play button that appears so now if we go back to our local host and refresh this or enter this again reload now it says that this site can't be reached because obviously our um Ed end container is not running so if you want to run it again you'll come back click on start and now it says running right so go back to your tab and reload and there you go so that's that's kind of the beauty of kind of setting it up once for your account so that way you're not going to be able to to you don't have to log in there again because\n\n## Final Notes\n\nwe didn't set any kind of authentication um so this just makes the process really really smooth so on the next uh tutorial what I'm going to do is go through uh setting up the selfhosted AI starter kit so this is going to be basically similar to what we did earlier but now we're going to use our um command line um because we'll be able to install everything within our local machine including AMA and quadrant which AMA is um a software that gives you the ability to run um and interact with large language models that are open source like Mata AI llama languages on your local machine we can actually download these large language models on our local machine and through um llama will be able to interact with them and then also quadrant is another Vector store database uh that you can self host and be able to therefore interact with everything within your local environment so we'll go ahead and do that tutorial\n\n## Outro Music\n\nnext because this will give you like an entire package uh for self-hosting your AI workflows all right well hopefully you found this helpful again this is a super easy way to uh set up and run an andent through your local machine without the need to ever touch the terminal or put any kind of code because a desktop version of Docker is amazing it just really gives you a great user interface to be able to interact with it and stop or uh start your container every time you want to run n then from your local machine machine all right well thanks for watching don't forget to subscribe and like the video because there's a lot of upcoming great tutorials that I have in mind if you have any particular automation or tutorial that you want me to do please go ahead and put it in the comments below and I'll see you on the next one [Music]"
+}

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 3,
+  "videoId": "9726Yq3Scjk",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This video demonstrates how to implement a user authentication context in a React application using TypeScript. It covers creating a context with `createContext`, defining provider components, typing state with union types, resolving common TypeScript errors, and optimizing the context usage by eliminating null checks through type assertions.",
+  "chapters": [
+    {
+      "title": "Introduction to TypeScript Context",
+      "description": "Overview of the tutorial and setup of the user component.",
+      "startTime": 0.0,
+      "endTime": 12.0,
+      "slug": "introduction-to-typescript-context"
+    },
+    {
+      "title": "User Context Type Definition",
+      "description": "Defining the AuthUser type and creating a separate file for it.",
+      "startTime": 12.0,
+      "endTime": 33.0,
+      "slug": "user-context-type-definition"
+    },
+    {
+      "title": "Creating the Context",
+      "description": "Initializing the context with a null value and explaining its purpose.",
+      "startTime": 33.0,
+      "endTime": 72.0,
+      "slug": "creating-the-context"
+    },
+    {
+      "title": "Provider Component Props",
+      "description": "Defining props for the provider component.",
+      "startTime": 72.0,
+      "endTime": 110.0,
+      "slug": "provider-component-props"
+    },
+    {
+      "title": "Managing Auth State with useState",
+      "description": "Using a union type for user state and initializing it.",
+      "startTime": 110.0,
+      "endTime": 170.0,
+      "slug": "managing-auth-state-with-usestate"
+    },
+    {
+      "title": "Providing Value to Context",
+      "description": "Passing both user data and updater function via the provider.",
+      "startTime": 170.0,
+      "endTime": 240.0,
+      "slug": "providing-value-to-context"
+    },
+    {
+      "title": "Typing the Context Value",
+      "description": "Defining an interface for the context shape and updating createContext.",
+      "startTime": 240.0,
+      "endTime": 300.0,
+      "slug": "typing-the-context-value"
+    },
+    {
+      "title": "Using Context in App",
+      "description": "Wrapping components with the provider and importing it.",
+      "startTime": 300.0,
+      "endTime": 360.0,
+      "slug": "using-context-in-app"
+    },
+    {
+      "title": "Consuming Context in User Component",
+      "description": "Using useContext to access login/logout functions.",
+      "startTime": 360.0,
+      "endTime": 420.0,
+      "slug": "consuming-context-in-user-component"
+    },
+    {
+      "title": "Testing the Context",
+      "description": "Demonstrating login/logout behavior in the browser.",
+      "startTime": 420.0,
+      "endTime": 480.0,
+      "slug": "testing-the-context"
+    },
+    {
+      "title": "Improving Null Checks",
+      "description": "Using type assertion to avoid null checks against context value.",
+      "startTime": 480.0,
+      "endTime": 540.0,
+      "slug": "improving-null-checks"
+    },
+    {
+      "title": "Explanation of Type Assertion Pattern",
+      "description": "Why and how type assertions bridge the gap between static and dynamic values.",
+      "startTime": 540.0,
+      "endTime": 600.0,
+      "slug": "explanation-of-type-assertion-pattern"
+    },
+    {
+      "title": "Wrap-Up",
+      "description": "Final thoughts and call to action.",
+      "startTime": 600.0,
+      "endTime": 704.44,
+      "slug": "wrap-up"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!TIP]\n> Use **union types** (`AuthUser | null`) for state that may be absent.\n>\n> **createContext<T>(initialValue)** – pass a generic to inform TypeScript of the context shape.\n>\n> **Provider component** – wrap children and expose both data and updater functions via `value`.\n>\n> **useContext** – consume the provider’s value inside components.\n>\n> Avoid repetitive null checks by initializing the context with an empty object cast to the context type (`{} as UserContextType`).\n\n## Common Pitfalls\n- Mismatched context type and initial value leads to `Property 'value' is missing but required` errors.\n- Forgetting to type the provider’s `children` prop can cause TypeScript warnings.\n\n## Takeaways\n- Keep context values **type‑safe**: declare a dedicated interface (`UserContextType`).\n- Use **ES6 shorthand** for object literals when passing functions.\n- When initialising context, consider an empty object with type assertion to eliminate null checks downstream.\n\n## Code Highlights\n```tsx\n// create context\nexport const UserContext = createContext<UserContextType | null>(null);\n\n// provider component\nexport const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {\n  const [user, setUser] = useState<AuthUser | null>(null);\n  return (\n    <UserContext.Provider value={{ user, setUser }}>\n      {children}\n    </UserContext.Provider>\n  );\n};\n\n// consuming context\nconst { user, setUser } = useContext(UserContext)!;\n```",
+  "transcription": "## Introduction to TypeScript Context\n\nIn this video let’s learn how to deal with TypeScript and the useContext hook with a future value. For this example I have created a new file in the context folder. The file name is user.tsx and it is very similar to the component we looked at when learning about the useState hook.\n\nLet me quickly go over this component code. In the JSX we have two buttons: login and log out, whose handlers are to be defined. We also have div tags which are supposed to render the logged in user’s name and email address.\n\n## User Context Type Definition\n\nI’ve also created a second file, usercontext.tsx. At the moment it only contains the type of the authenticated user. It is an object with name and email as string values. Let us now finish the user context code and understand how to make it work with TypeScript.\n\n## Creating the Context\n\nStep 1 we create a new context so at the top import createContext from react. Then we create and export a context to manage a user in our application: `export const UserContext = createContext(null);` The initial value is null since we don’t know what the value of this context outside a component.\n\n## Provider Component Props\n\nNow that we have the context, step two is to create the component that provides the user context value. Let’s begin with the prop type: `type UserContextProviderProps = { children: React.ReactNode; };` Next we define the provider component: `export const UserContextProvider = (props: UserContextProviderProps) => { const { children } = props; ... }`. This component is responsible for managing authentication state.\n\n## Managing Auth State with useState\n\nWe’re going to maintain a user state whose value will be null if the user is logged out and will be an object if the user is logged in. Import `useState` from react and invoke it: `const [user, setUser] = useState<AuthUser | null>(null);`. The initial value is null because a user is logged out to begin with.\n\n## Providing Value to Context\n\nthe authenticated state of the user in simpler words a user should be able to log in and log out of your application if they're logged in the context should hold user information like name email address user id etc for our example we want the context to provide a function which can be used to log in and log out as well as an object that is of type auth user if they are logged in so for the first part of this provider component we are going to maintain a user state whose value will be null if the user is logged out and will be an object if the user is logged in we've already learned how to type the use state hook in one of the earlier videos so let's dive straight into this at the top import use state from react and then within the context provider component invoke use state let's call the state variable user the setter function as set user and the\n\n## Typing the Context Value\n\ninitial value is null a user is logged out to begin with and hence null as the initial value however we also know that in the future the user could log in and the value can be an object of type authuser so let's make use of the union type to specify that use state angle brackets the type is auth user or null next we return children wrapping it with the context provider so return user context dot provider we pass in the children prop we now see our first context api related typescript editor property value is missing but required\n\n## Using Context in App\n\nso we need to pass in the value prop to this context provider and if you remember i mentioned we want to provide the logged in user and the function to set the user when they log in or log out which is pretty much what you state returns in our case so value is going to be an object where we set user set to user and set user which is set to set user i have used the es6 shorthand syntax when we do this we get another error type user of auth user or null and set user of type react.dispatch is not assignable to type null so typescript is basically telling us hey you told me that context value is\n\n## Consuming Context in User Component\n\nnull on line 12 when you created the context however you're now trying to pass in an object as the value i cannot allow that so for our step 3 we need to specify the type for our context value so type user context type it's an object with two properties the first one is user and we already know what a user can be if we refer to the use state call either auth user or null the second property is set user which would be the type of the set user function and what would that be well we just hover on set user and copy what vs code tells us it is copy and paste i recommend you do this whenever\n\n## Testing the Context\n\npossible saves you a lot of time all right now that we have the context type we mention it when creating the context hey typescript the context type will be null initially however in the future it could be user context type so use a context type or null and when we do that you can see our red squiggly for value is gone typescript is happy once again for step four let's wrap our user component with user context provider in app.esx at the top import both the components from their respective files so use a context provider from user context so this component right here and the user component from user.tsx\n\n## Improving Null Checks\n\nAt the moment you can see that we have to check if userContext exists every time we need to use its value. Instead, when creating context set the initial value as an empty object cast to `UserContextType`. This allows us to get rid of null checks against userContext.\n\n## Explanation of Type Assertion Pattern\n\nA context always has to be created outside a component whereas its future value will always be set inside a component. There is that gap that needs to be plugged in, and type assertion is how you do it.\n\n## Wrap-Up\n\nnow there is one detail that we can improve in this example at the moment you can see that we have to check if user context exists every time we need to use its value so if user context if user context and optional chaining with user context this is because we specify null as the initial value what we can do instead is use type assertion again so when creating context the initial value is an empty object as user context type this will allow us to get rid of the null check against user context this is a pretty common thing to do when working with typescript and the context api if you think about it a context always has to be created outside the component whereas its future value will always be set inside a component so there is that gap that needs to be plugged in and type assertion is how you do it alright i hope you now have an idea of how to use the context api with typescript thank you all for watching please do make sure to subscribe to the channel and leave a like if you're enjoying the content i'll see you in the next video"
+}

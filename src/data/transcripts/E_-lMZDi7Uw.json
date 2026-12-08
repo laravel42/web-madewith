@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 3,
+  "videoId": "E_-lMZDi7Uw",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial walks through building a classic Snake game in C++ without using classes or advanced libraries, focusing on procedural design and console output. It covers setting up the main loop, initializing global state, defining map dimensions, handling snake direction with an enum, positioning food randomly, and rendering the game board with clear screen calls for Windows and Linux.",
+  "chapters": [
+    {
+      "title": "Introduction & Project Overview",
+      "description": "Sets the stage for building a non‑object‑oriented Snake game in C++.",
+      "startTime": 0.0,
+      "endTime": 12.5,
+      "slug": "introduction-project-overview"
+    },
+    {
+      "title": "Game Structure: Core Functions",
+      "description": "Explains the four main functions that structure the game loop.",
+      "startTime": 12.5,
+      "endTime": 32.0,
+      "slug": "game-structure-core-functions"
+    },
+    {
+      "title": "Global Variables & Setup",
+      "description": "Introduces global state variables and their initialization in `setup()`.",
+      "startTime": 32.0,
+      "endTime": 55.5,
+      "slug": "global-variables-setup"
+    },
+    {
+      "title": "Game Variables & Direction Enum",
+      "description": "Defines map size, snake position, fruit, score, and direction enumeration.",
+      "startTime": 55.5,
+      "endTime": 115.0,
+      "slug": "game-variables-direction-enum"
+    },
+    {
+      "title": "Drawing the Map",
+      "description": "Clears screen and prints top/bottom borders and grid cells.",
+      "startTime": 115.0,
+      "endTime": 190.5,
+      "slug": "drawing-the-map"
+    },
+    {
+      "title": "Debugging Rendering Issues",
+      "description": "Addresses common mistakes like missing newlines and incorrect width handling.",
+      "startTime": 190.5,
+      "endTime": 260.0,
+      "slug": "debugging-rendering-issues"
+    },
+    {
+      "title": "Wrap‑Up & Next Steps",
+      "description": "Concludes Part 1 and previews what will be added in Part 2.",
+      "startTime": 260.0,
+      "endTime": 678.6,
+      "slug": "wrapup-next-steps"
+    }
+  ],
+  "summary": "## Game Structure and Core Functions\nThe tutorial starts by outlining a simple game loop that mirrors classic game architecture:\n- **setup()** – initialise variables.\n- **draw()** – render the current frame.\n- **input()** – handle user keystrokes.\n- **logic()** – update game state.\nIn `main()` these functions are called in sequence inside a `while (!gameOver)` loop. The only global flag is `bool gameOver`, set to `false` in `setup()`.\n\n## Global State and Map Dimensions\nA 20x20 console grid is used:\n```cpp\nconst int width = 20;\nconst int height = 20;\n```\nSnake head coordinates (`headX`, `headY`) start at the map centre:\n```cpp\nheadX = width / 2;\nheadY = height / 2;\n```\nThe fruit’s position is random each game:\n```cpp\nfruitX = rand() % width;\nfruitY = rand() % height;\n```\nAn optional `score` variable can track points.\n\n## Direction Enumeration\nMovement direction is stored in an enum to keep the snake moving automatically after a key press:\n```cpp\nenum Direction { STOP = 0, LEFT, RIGHT, UP, DOWN };\nDirection dir = STOP; // initial state\n```\nWhen a key like `'a'` is pressed, `dir` changes and the snake continues in that direction until another input.\n\n## Rendering the Map\nThe `draw()` function clears the console (`system(\"cls\")` on Windows or `system(\"clear\")` on Linux) then prints borders and empty space:\n- Top/bottom walls are printed with a loop over `width`.\n- For each row, left/right walls are printed at columns `0` and `width‑1`, the interior is filled with spaces.\nThe code uses nested loops to build a 20×20 matrix of characters. A common pitfall mentioned is off‑by‑two errors when adding wall characters; adjusting the width by `+2` ensures the grid fits correctly.\n\n> [!NOTE] \n> Clearing the screen each frame can cause flicker in console output, but it suffices for this beginner project.\n\n## Next Steps and Future Enhancements\nThe video ends with a preview of upcoming parts: improving rendering to display the fruit and snake head, adding movement logic, and handling collisions. The current part focuses solely on setting up the framework; later tutorials will fill in the missing pieces.",
+  "transcription": "## Introduction & Project Overview\n\nHello and welcome to my 18th tutorial. In this tutorial we will do a fun project and create a simple snake game in C++. This game will not involve classes, so it will not be object‑oriented; it's just a simple snake game just to have fun.\n\n## Game Structure: Core Functions\n\nThe first thing you should do when making games generally or something similar to games is create a few functions. The first function should be `setup()`, the second `draw()`, the third `input()`, and the fourth `logic()`. So every function will do something, so let's start.\n\n## Global Variables & Setup\n\nYou're going to just create these functions. The blank functions. Sorry for the typos. We are going to have one variable that will be Global and it will be Boolean; it's going to be `gameOver`. In the `setup()` function, we're going to say that `gameOver` will be false. And in the main function, we're going to call a setup function first, open a while loop, and while it's not game over we are going to run `draw()`, then `input()`, and `logic()`.\n\n## Game Variables & Direction Enum\n\nWe need variables for the map dimensions. We're going to create a constant int values: width will be 20 blocks and height will be 20 blocks. Now we need variables for our head position X and Y, and we also need the variables for the fruit position; they will hold the coordinates. We need a score variable but that's optional. And we need to track the direction of the snake so you know when you press a key, for example 'a', the snake will go left and it will go constantly left. We'll use an enumeration called `Direction` with values: STOP=0, LEFT, RIGHT, UP, DOWN. In setup, we'll set `dir = STOP`. We can set the head position to center: `headX = width / 2`, `headY = height / 2`. For the fruit we randomly place it: `fruitX = rand() % width; fruitY = rand() % height;` and set score to zero.\n\n## Drawing the Map\n\nIn the draw method we should clear the screen first. We're making a game in the console window; it will flicker a little bit but it'll do the job. We'll use `system(\"cls\")` on Windows or `system(\"clear\")` on Linux. Then we display the top border: loop from 0 to width, print a wall character. Repeat for bottom border. Next, for each row from 0 to height, and within that, for each column from 0 to width, check if it's the first or last column to print walls; otherwise print space.\n\n## Debugging Rendering Issues\n\nvalues it's going to be width and we're going to initialize it 20 blocks and it's going to be height and it's going to be 20 blocks so the map will have those Dimensions um now uh we need variables for our head position X and Y and we also need the variables for the fruit position they will hold the coordinates so our coordinate system is 20 by 20 also we need a score variable but that's optional and um we need to track the direction of the snakes so you know when you press for example a the snake will go uh left uh and the snake will go constantly left you do not need to press a multiple times in order to move it left so we need to somehow track the direction so when we uh press the keys we're going to\n\n## Wrap‑Up & Next Steps\n\nchange the D direction of the snake uh and we're going to use an numeration for this it's um it's typed like this anom and we're going to call it Direction and it can have only the values from here so we're going to say stop is the first value it's going to be equal to zero the second is left right up and down and we're going to also make a variable a direction there that will hold the direction of the snake so in the setup we're going to say that uh the direction is going to equal to stop so the snake will not move until we start moving it um we can set the position of the head uh like uh let's say x is going to be um width divided by two so it will be on the middle and and height divid by two so the snake head will be centered on the map uh for the fruit we should randomly place it some somewhere on the map so we are going to say fruit random and mod the width so this will create a random number from um zero to uh width minus one and um fruit brand height so we made the basic oh yes we can set the score to zero also so let's get on with drawing in the draw method we should draw a map the first thing we should do is to clear the screen so we're going to use as we make we're making game in the console window uh it's going to flicker a little bit but um it will do the job for now so we're going to use the system and call the Windows command CLS that will clear the screen if you're on Linux you should type system clear and that will clear your console window terminal now we're going to uh we're going to um display the top um top border of our map with this so WID i++ and we're going to print this will be a character for the map wall top wall we're printing top wall with this also we're going to do that for the bottom wall it's the same code code and yes we should move to the next line and now we are going to here is a good thing to move to next line also and here we are going to um print the map so let's do it like this four and is going toal to zero until it's the is going to be height and the J is going to be width so we need two for Loops it's just like printing a matrix and this will also and this will print the map so how are we going to print the map in the inner J for Loop we are going to check if it's a first um if it's uh first field so if we have a map something like this for example map should look like this so if it's if J is equal to zero that's the first character we are going to print this this character so we're going to print the wall character and if it's not zero we are going to print we're going to print a blank space and if J is equal to J is equal to width minus one because we go to width minus one we're going to print the wall on the next side and this will print our print our walls so when we run a program oh we have some build erws oh yeah I should have deleted this when we run our program now uh we get something that's not good uh probably I made a mistake somewhere so yes we should just do it like this without the else nope nope huh it doesn't work like that so I guess oh yeah we don't print the end line here we need to go to the next line so when we exit this Loop this is printing the first row only and when you exit the rows only and when we exit the rows we should get something like that and notice that it flickers a little bit and also uh we have some characters missing because we printed 20 spaces uh we need to add two more characters and one character for the wall the right wall and one character for the left wall we need to add some characters here so we're going to fix this by doing plus two plus two on the width and now when we run the program it will be good okay um we'll finish this tutorial here and in the next tutorial we are going to uh improve our drawing uh method so we can print the fruit and print the snake head and we'll move to the movement thanks for watching and please subscribe see you in the next part"
+}

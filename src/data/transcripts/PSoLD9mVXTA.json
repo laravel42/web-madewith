@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 3,
+  "videoId": "PSoLD9mVXTA",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial extends a simple C++ snake game by adding tail management, collision detection with walls and the snake’s own body, and optional wrap‑around movement across screen edges. Viewers learn how to maintain dynamic arrays for tail coordinates, update them each frame, render the snake correctly, handle scoring, and improve gameplay speed with sleep functions on Windows or Linux. The video demonstrates practical C++ concepts—arrays, loops, conditionals, and platform‑specific headers—in an engaging, step‑by‑step coding session.",
+  "chapters": [
+    {
+      "title": "Introduction & Overview",
+      "description": "Sets the stage for adding a snake tail and explains the current game state.",
+      "startTime": 0.0,
+      "endTime": 20.0,
+      "slug": "introduction-overview"
+    },
+    {
+      "title": "Understanding Tail Mechanics",
+      "description": "Explains how a snake’s tail follows its head using coordinates.",
+      "startTime": 20.0,
+      "endTime": 70.0,
+      "slug": "understanding-tail-mechanics"
+    },
+    {
+      "title": "Data Structures for Tail",
+      "description": "Shows how to declare arrays for tail coordinates and length counter.",
+      "startTime": 70.0,
+      "endTime": 120.0,
+      "slug": "data-structures-for-tail"
+    },
+    {
+      "title": "Growing the Tail on Fruit Eaten",
+      "description": "Increments tail length when fruit is consumed.",
+      "startTime": 120.0,
+      "endTime": 170.0,
+      "slug": "growing-the-tail-on-fruit-eaten"
+    },
+    {
+      "title": "Updating Tail Positions",
+      "description": "Shifts all tail segments to follow the head.",
+      "startTime": 170.0,
+      "endTime": 240.0,
+      "slug": "updating-tail-positions"
+    },
+    {
+      "title": "Rendering the Tail",
+      "description": "Draws each tail segment onto the game board.",
+      "startTime": 240.0,
+      "endTime": 320.0,
+      "slug": "rendering-the-tail"
+    },
+    {
+      "title": "Debugging Rendering Issues",
+      "description": "Fixes problems where the tail didn’t appear or moved incorrectly.",
+      "startTime": 320.0,
+      "endTime": 400.0,
+      "slug": "debugging-rendering-issues"
+    },
+    {
+      "title": "Collision Detection with Walls & Self",
+      "description": "Ends game if snake hits walls or its own tail.",
+      "startTime": 400.0,
+      "endTime": 480.0,
+      "slug": "collision-detection-with-walls-self"
+    },
+    {
+      "title": "Optional Wrap‑Around Logic",
+      "description": "Allows snake to exit one side of the screen and appear on the other.",
+      "startTime": 480.0,
+      "endTime": 560.0,
+      "slug": "optional-wraparound-logic"
+    },
+    {
+      "title": "Performance & Sleep Functions",
+      "description": "Introduces platform‑specific sleep calls to control game speed.",
+      "startTime": 560.0,
+      "endTime": 640.0,
+      "slug": "performance-sleep-functions"
+    },
+    {
+      "title": "Polishing & Extensions",
+      "description": "Encourages customization of characters, adding bonuses, and further improvements.",
+      "startTime": 640.0,
+      "endTime": 720.0,
+      "slug": "polishing-extensions"
+    },
+    {
+      "title": "Wrap‑Up",
+      "description": "Summarizes what was achieved and invites feedback.",
+      "startTime": 720.0,
+      "endTime": 981.44,
+      "slug": "wrapup"
+    }
+  ],
+  "summary": "## Tail Mechanics\nA snake’s tail is a sequence of segments that follow the head. Each segment takes the previous coordinates of the element ahead of it during every move. When the head moves, the first tail segment adopts the head’s former position, the second adopts the first segment’s former position, and so on.\n\n## Data Structures for the Tail\n- `int tailX[100];` – X‑coordinates of up to 100 segments.\n- `int tailY[100];` – Y‑coordinates of up to 100 segments.\n- `int nTail;` – Current length of the tail, used to control loops that draw or check collisions.\n\nThese arrays are updated in the game loop after handling input and before rendering.\n\n## Growing the Tail on Fruit Consumption\nWhen the snake eats a fruit:\n1. Increment `nTail` by one.\n2. Store the previous coordinates of the first segment (`preToX`, `preToY`).\n3. In each frame, shift every segment forward: the last segment takes the second‑last’s position, and so on, until the first segment copies the head’s old position.\n\n> [!TIP] If you want a longer snake at start, set `nTail` to an initial value before the loop.\n\n## Rendering and Collision Checks\n- **Drawing**: Iterate from `i = 1` to `nTail` and print each segment at `(tailX[i], tailY[i])`. Use a flag (`print`) to ensure the head or a segment is drawn only once per cell.\n- **Self‑collision**: After moving the head, loop through all tail segments; if any segment’s coordinates match the head’s, terminate the game.\n- **Wall collision**: If the head moves beyond the grid bounds, end the game unless wrap‑around logic is enabled.\n\n## Optional Wrap‑Around Logic\nInstead of ending on a wall hit, you can let the snake appear on the opposite side:\n```cpp\nif (x >= width)  x = 0;\nelse if (x < 0)   x = width - 1;\n```\nApply similar logic for Y coordinates. This keeps tail movement intact while giving a more fluid experience.\n\n## Performance Tweaks\nOn fast CPUs the loop may run too quickly, causing flicker. Add a sleep delay:\n- **Windows**: `#include <windows.h>` and use `Sleep(ms);`.\n- **Linux**: include `<unistd.h>` and call `usleep(useconds);`.\n\nAdjust the delay to balance speed and visual smoothness.\n\n## Common Pitfalls\n- Forgetting to update `tailX[0]` and `tailY[0]` with the head’s previous position leads to a lagging tail.\n- Using an incorrect loop bound (e.g., starting from 0 instead of 1) can skip drawing the first segment or double‑draw cells.\n\n> [!NOTE] The provided code uses three nested loops for rendering; simplifying them can reduce complexity and potential bugs.\n\n## Extending the Game\n- Change characters for walls, head, tail, or fruit to customize appearance.\n- Add bonus items that increase score without growing the tail.\n- Implement a “slip” function (slow‑motion) by increasing the sleep delay during certain conditions.\n\nWith these concepts mastered, you can build a complete, playable C++ snake game that handles movement, growth, collision detection, and optional wrap‑around behavior in under 200 lines of code.",
+  "transcription": "## Introduction & Overview\n\nHello and welcome to the third part of the 18th tutorial about simple snake game. As I promised, now we’re going to implement the tail to the snake. We currently have this implemented so we can move, eat the fruit; the fruit changes location when we eat more fruits, score increases pieces, and if we hit the wall the game ends.\n\n## Understanding Tail Mechanics\n\nThe tail is maybe a little bit complicated to understand at first. The tails consist of a few segments. For example, if this is our head and we have these segments, so we have four tail segments. When we move the snake—for instance, if the O moves down—the head moves down, and the tail should follow. In the first step it will look like… in the second step the snake will look like… Basically, each segment of the tail takes the previous coordinates of the element ahead of it.\n\n## Data Structures for Tail\n\nWe need two arrays: one for the x coordinate of the tail, called `tailX`, and another for the y coordinate, called `tailY`. Each will have a maximum of 100 elements. We also need an integer value called `nTail` that specifies the length of the tail so we know how many segments to iterate over when printing or checking collisions.\n\n## Growing the Tail on Fruit Eaten\n\nWhen you eat a fruit, increase `nTail` by one. In the logic part at the top, remember the previous x and y coordinates of the first segment: store them in temporary variables (`preToX`, `preToY`). These will be used to shift the tail positions during each update.\n\n## Updating Tail Positions\n\ngoing to be y coordinate of the tail and they're going to go in pairs so uh the first we're going to create it uh it's going to be int um tail X and for example it will have 100 maximum of 100 elements um in this array and tail Y is going to also have 100 also we need one int value that is going to be called n Tail and it will specify the length of the tail so we know um for how long so should be run the for Loop in order to print all the segments and of the tail and to check if there's a collision so if um so we made this um if we um let's uh start implementing the tail and what should we do so if we if we in the logic part if you eat the fruit we are going to increase the tail\n\n## Rendering the Tail\n\nwe are going to increase the tail so let's do this let's increase the with uh the the tail of the snake by one and in the logic part on the top of the logic part we are going to um remember the previous x coordinate of the tail of the segment first segment the tail X and previous y coordinate of the tail first element of the tail also we going to have uh pre to X and pre to Y and you're going to see in the moment why we need them and this is how are we going to print the um to move the tail we're going to print it afterwards so um I is going to be equal to from one because we already have the first one and it's going to go to the length of the tail the for Loop will go from one to for example if the tail is two uh if the\n\n## Debugging Rendering Issues\n\ntail is three it will go one two and it will end um now we're going to remember in these values the current position of our segment so the first segment the second segment we're going to remember its position in these two values variables and now we're going to change them to the prev X and to the prev Y and now we're going to update the prev X prev 2 X and prev Y to prev to Y and it's going to be clear in a moment what this does um when we run the program there's a tail but you don't see it currently because we don't draw it so we need to draw it we're going to go up a little bit and here where we draw the fruit on the\n\n## Collision Detection with Walls & Self\n\nelse we're going to open our curly brackets and we are going to uh create a for Loop for INT K is going to zero and the K is going to be the length of the tail k++ so we are going to we're going through every element of our tail and going to draw it so if tail x k is equal to our current um uh our current uh x coordinate that we're Printing and the tail Y is equal to our current y coordinate we are going to print our our tail and we're going to print the space so when we run our program now it will work but it will have some very difficult consequences as you see it doesn't actually work as we want it do it prints our tail somewhere else and\n\n## Optional Wrap‑Around Logic\n\nthat's not good uh we need to add um a Boolean variable that will uh keep track whether we printed the I'm going to call it print and it will be false whether we printed the head uh the the tail segment or we didn't print the tail segment and when we print it we say the print is equal to true and here if the print uh if we didn't print the segment and this should go here if you didn't print the segment we are going to print uh blank space so this um should work now but actually we're going to try it oh yeah as I thought uh we don't print any blank spaces now and that can cause a problem in our program so uh we can move but as you can see you don't see the movement left right or anything else and\n\n## Performance & Sleep Functions\n\nthat and ah we should move this up because uh we need the print in after every row and this should go out and now it should print good yeah it prints good but as you can see it still doesn't our tail doesn't follow us and probably the error is in the logic part now and that's because uh we need to set the first tail x uh sorry uh tail X the first element to follow the head so the tail y should follow the head and now when we move our snake as you can see it follows so we actually made simple snake game in C++ plus and I guess it's not larger than 160 lines of code but we're going to check that in the moment I'm just playing a little bit it works but we\n\n## Polishing & Extensions\n\ncannot kill ourselves so as you can see we can go through our tail it only works on the wall as you can see there's a bug if you go in the direction that we aren't aren't supposed to go so I go down there's a bug while printing and we should fix those things the first thing that we're going to do let's see it's 144 lines uh we're going to we're going to check uh for uh we're going to check here in the logic part if we hit ourself or our tail with the head uh it's similar to the wall and just we're going to Loop through all tail segments and we're going to check if tail X current tail X segment is equal to X and the current tail y segment is equal to our head coordinates and if that is the case then we're going to turn the game off it will be a game\n\n## Wrap‑Up\n\nover I like this ination so let's run it and we're going to collect some some fruits as you can see it works how can we check if we can kill ourself by going into the tail let's try it now oh yeah we the game terminates when we hit our tail so that's basically it you made simple SN game you can polish it a little bit add a slip function for example if you want to slow down the game a little bit uh probably on some faster CPUs it's going to run faster so in order to add the sleep you should if you're on Windows you should include windows. AG library and this will work if you're in Linux you should use the sleep command as you can see it will go a little bit slower but it will flicker more uh on some CPUs on some computers it will flicker more it all depends on how fast your CPU is so uh that's it um as you can see the snake game is complete it works you can move around you can kill yourself you have score uh you can change the characters of the walls and of the snake head and tail and fruit if you don't like them you can add some bonus bonus things the code isn't big that at all it's simple to understand maybe it's a little bit complicated in the printing section because we have three four Loops one in another and but if you have questions you can post them in the comments I will try to clarify it um the much as I can and one fun thing that I I like in the snake games um is that we can add in the logic part instead of hitting the wall and the game is over uh we can check if um for example if we went right if we go right the the game doesn't uh the game won't terminate but we go from the left side you're going to see uh it's a simple code snippet it's not that hard so if x is is um larger or equal to the width then the x is going to be zero else if if the x is smaller than zero X is going to be equal to width minus one and this we we're going to do this is for the Y coordinates and I'm going to change it only the height and we're going to comment this section so we will not get the game over if we hit the wall rather than that we are going to go through a wall and exit on the other side of the wall it's cooler than the regular snake game and it still follows the tail still follows you um and it looks very nice as you can see and then the only uh the only thing that can kill you is your tail but this gives more fun to the game as you can exit from one side you can go here and then I know you can do almost anything but please note that you are limited oh we have a bug as you can see I didn't change this I change only the the white coordinate I change only the x coordinate in both cases so quick back fix and now the game will be complete totally as you can see works perfectly thanks for watching and please subscribe"
+}

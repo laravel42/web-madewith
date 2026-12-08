@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 3,
+  "videoId": "2s6mIboARCM",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "PHP remains a dominant server‑side language powering nearly 80 % of the web, including giants like Facebook and Wikipedia. This concise tutorial demystifies PHP’s fundamentals—from embedding code in HTML, setting up XAMPP on Linux, to using variables, comments, data types (int, float, string, boolean, array, object, resource, null), control structures (if, switch, loops) and functions—equipping beginners with the core skills needed for dynamic web development.",
+  "chapters": [
+    {
+      "title": "Introduction to PHP and Its Popularity",
+      "description": "Overview of PHP’s history, usage statistics, and the confusion around its acronym.",
+      "startTime": 0.0,
+      "endTime": 45.0,
+      "slug": "introduction-to-php-and-its-popularity"
+    },
+    {
+      "title": "Setting Up XAMPP and Running a Server",
+      "description": "Installing XAMPP, starting Apache, and creating a project folder.",
+      "startTime": 45.0,
+      "endTime": 80.0,
+      "slug": "setting-up-xampp-and-running-a-server"
+    },
+    {
+      "title": "Creating Project Files and Viewing Them",
+      "description": "Organizing files in XAMPP’s htdocs and accessing them via localhost.",
+      "startTime": 80.0,
+      "endTime": 120.0,
+      "slug": "creating-project-files-and-viewing-them"
+    },
+    {
+      "title": "First PHP Program – Echo Statement",
+      "description": "Writing a simple echo example inside PHP tags.",
+      "startTime": 120.0,
+      "endTime": 170.0,
+      "slug": "first-php-program-echo-statement"
+    },
+    {
+      "title": "Comments and Variable Basics",
+      "description": "Using comments and declaring variables with case sensitivity.",
+      "startTime": 170.0,
+      "endTime": 220.0,
+      "slug": "comments-and-variable-basics"
+    },
+    {
+      "title": "Data Types Overview – Numbers and Strings",
+      "description": "Integer, float, string, boolean, array data types.",
+      "startTime": 220.0,
+      "endTime": 280.0,
+      "slug": "data-types-overview-numbers-and-strings"
+    },
+    {
+      "title": "Arrays – Indexed and Associative",
+      "description": "Creating arrays, printing elements, and using keys.",
+      "startTime": 280.0,
+      "endTime": 330.0,
+      "slug": "arrays-indexed-and-associative"
+    },
+    {
+      "title": "Objects – Class Definition and Instantiation",
+      "description": "Defining a class, creating an object, accessing properties.",
+      "startTime": 330.0,
+      "endTime": 380.0,
+      "slug": "objects-class-definition-and-instantiation"
+    },
+    {
+      "title": "Resources and NULL – External Handles",
+      "description": "Working with file handles, checking resource type, and null values.",
+      "startTime": 380.0,
+      "endTime": 430.0,
+      "slug": "resources-and-null-external-handles"
+    },
+    {
+      "title": "Control Structures – Conditional Statements and Loops",
+      "description": "if/else, switch, while, do‑while, for, foreach loops.",
+      "startTime": 430.0,
+      "endTime": 520.0,
+      "slug": "control-structures-conditional-statements-and-loops"
+    },
+    {
+      "title": "Loops – For and Foreach",
+      "description": "Using for loops for a known count and foreach for arrays.",
+      "startTime": 520.0,
+      "endTime": 580.0,
+      "slug": "loops-for-and-foreach"
+    },
+    {
+      "title": "Functions – Definition and Invocation",
+      "description": "Creating functions, passing parameters, and calling them.",
+      "startTime": 580.0,
+      "endTime": 623.0,
+      "slug": "functions-definition-and-invocation"
+    }
+  ],
+  "summary": "## Key Concepts\n\n> [!TIP] **Getting Started**\n>  * Use XAMPP to run PHP locally. Place files in `htdocs/yourfolder` and access via `http://localhost/yourfolder/filename.php`.\n>\n> [!NOTE] **Embedding PHP**\n>  ```php\n> <?php echo \"Hello, world!\"; ?>\n> ```\n\n## Variables & Comments\n- Variables start with `$`. They are **case‑sensitive**.\n- Comments:\n  * Single line: `// comment` or `# comment`\n  * Multi‑line: `/* comment */`\n\n## Data Types\n| Type | Description |\n|------|-------------|\n| Integer | Whole numbers |\n| Float | Decimal numbers |\n| String | Text, single or double quotes |\n| Boolean | `true`/`false`, outputs as `1`/`` |\n| Array | Indexed or associative, mixed types |\n| Object | Class instances |\n| Resource | External references (files, images) |\n| Null | No value |\n\n> [!IMPORTANT] **Type‑checking Functions**\n> * `is_int()`, `is_float()`, `is_string()`, `is_bool()`, `is_array()`, `is_object()`, `is_resource()`, `is_null()`.\n\n## Arrays\n- **Indexed arrays** start at 0: `$arr[0]`.\n- **Associative arrays** use key‑value pairs: `$assoc['key'] = 'value';`.\n- Print with `print_r($array);`.\n\n## Objects\n```php\nclass Person {\n    public $name;\n    function __construct($n){$this->name=$n;}\n}\n$p = new Person('Alice');\necho $p->name;\n```\n\n## Control Structures\n- **if / else**:\n  ```php\n  if ($x > 0) { echo 'positive'; } else { echo 'non‑positive'; }\n  ```\n- **switch** with `case` and `default`.\n- **Loops**: `while`, `do‑while`, `for`, `foreach`.\n\n## Functions\n```php\nfunction greet($name='world'){\n    echo \"Bye $name\";\n}\ngreet();\n```",
+  "transcription": "## Introduction to PHP and Its Popularity\n\nPHP, a server‑side scripting language, is used to create dynamic websites. Despite claims that it has been considered dead for a decade, PHP is still used in almost 78 percent of all websites, including some popular ones like Facebook, Wikipedia, and Flipkart. Originally php was an abbreviation for personal home page but now it is a recursive acronym for PHP: Hypertext Preprocessor. Well, this is confusing, I prefer the earlier one.\n\n## Setting Up XAMPP and Running a Server\n\nYou can directly write PHP code inside your HTML file, and while doing that change your HTML file extension from .html to .php. But, this creates a problem, as we can see raw HTML code inside the web browser. How to fix this? Well as I told you earlier PHP is a server side scripting language so we need a sever, that will execute our PHP file and then show result in our web browser. For this, we can use XAMPP, which can be installed on all major operating systems, including my favorite LINUX OS. So, Download and install it. After that, you get this control panel which is very important because it is a CONTROL PANEL!! Since we'll only be using PHP, click on this start button, which will start your Apache server.\n\n## Creating Project Files and Viewing Them\n\nNow go to the folder where you have installed XAMPP, then inside htdocs, create a new folder for all your code, and open your favorite text editor in that folder to start writing. Now, to view your file in the web browser, go to localhost/yourfolder name, then your filename, and you'll see your file. It is blank because I've not written anything.\n\n## First PHP Program – Echo Statement\n\nInside this, we can write our PHP program, like echo \"PHP is great\", just like C/C++, we use a semicolon at the end of the line. Now we see \"PHP is great.\" in our browser In PHP, we use echo to display output, there are some functions too but echo is most commonly used. Now to write comments in PHP, we can use the same syntax as C/C++, i.e., using two forward slashes, or you can also use the # symbol. For multi-line comments, we can use the same forward slash, star, then at the end, star, forward slash. Commenting in PHP is the same as in the C/C++ language, but declaring variables is not!! This is the syntax to declare variables, $variable_name = value; Every variable name must start with a $ sign. Like this variable, $language,\n\n## Comments and Variable Basics\n\nIn PHP, we use echo to display output, there are some functions too but echo is most commonly used. Now to write comments in PHP, we can use the same syntax as C/C++, i.e., using two forward slashes, or you can also use the # symbol. For multi-line comments, we can use the same forward slash, star, then at the end, star, forward slash. Commenting in PHP is the same as in the C/C++ language, but declaring variables is not!! This is the syntax to declare variables, $variable_name = value; Every variable name must start with a $ sign. Like this variable, $language, which stores a string, we can see the value of it in our web browser using echo. PHP is weird, and that is because these variables are case-sensitive, like these two are completely different because the second variable has the letter L capital, and it makes sense.\n\n## Data Types Overview – Numbers and Strings\n\nnumbers. After that, we have strings, which are used to store a sequence of characters. You can save a string in either double or single quotes. Then we have boolean, which represents true or false. We see one as output because true is represented by 1. Then we have arrays, which store a group of values. Unlike in C where we have an array of the same data type, in PHP, an array can store values of different data types. Like this is array is valid in PHP. We use the array construct to create an array with values separated by commas. To print elements of an array, we can use the print_r function in PHP. There are two types of arrays in PHP: indexed array and associative array. This is an indexed array; in this, every value has an index starting from 0. To access the first element, we type the array name and in square brackets, the index of that element. For the first element, it will be 0. In an associative array,\n\n## Arrays – Indexed and Associative\n\nThen we have arrays, which store a group of values. Unlike in C where we have an array of the same data type, in PHP, an array can store values of different data types. Like this is array is valid in PHP. We use the array construct to create an array with values separated by commas. To print elements of an array, we can use the print_r function in PHP. There are two types of arrays in PHP: indexed array and associative array. This is an indexed array; in this, every value has an index starting from 0. To access the first element, we type the array name and in square brackets, the index of that element. For the first element, it will be 0. In an associative array, we have key-value pairs. First, we write the key, then this arrow, and the value.\n\n## Objects – Class Definition and Instantiation\n\nPHP that refers to an external resource like a file, image, etc. For example, here I'm opening the hi.txt file using the fopen function and saving it in the fileHandle variable. Now the data type of this file handle variable is a resource. We can check if a variable is a resource or not using the is_resource function. So here, if it is a resource, it will be true, and our if condition will run. Yep, it is a resource. The next and last data type in PHP is NULL. If you assign a null value to the variable, then the data type of that variable is NULL. Same as the is_resource function, we can use is_null function to check if the variable is of the NULL data type or not. And same as these two, there are functions to check for other data types, like is_int function checks if the given variable is of the integer data type; is_float for the float datatype, is_string for string,\n\n## Resources and NULL – External Handles\n\nAfter objects, we have Resource, which is a special data type in PHP that refers to an external resource like a file, image, etc. For example, here I'm opening the hi.txt file using the fopen function and saving it in the fileHandle variable. Now the data type of this file handle variable is a resource. We can check if a variable is a resource or not using the is_resource function. So here, if it is a resource, it will be true, and our if condition will run. Yep, it is a resource. The next and last data type in PHP is NULL. If you assign a null value to the variable, then the data type of that variable is NULL.\n\n## Control Structures – Conditional Statements and Loops\n\nNow, let's see some commonly used control statements, starting with the if statement. The syntax is similar to the C language. First, we write if, then the condition, and in curly braces, the code to run if the condition is true. We can also add else, which will run when the condition is false. Let's make Gemini human, and now the code in the else statement has been executed. Next, we have the switch statement, which is used to compare the value of a variable with multiple values. First, we write switch, then the variable whose value we'll be comparing, and then different values to compare, like if the value of number is 1, this code will execute... Then we have the while loop, which runs the given code as long as the condition is true. Writing a while loop is so simple... After this, we have the brother of the while loop, which is the do‑while loop. It works almost the same as the while loop; the only difference here is that first, it runs the given code and checks the condition.\n\n## Loops – For and Foreach\n\nwrite for, then inside these brackets, declare a variable that will keep the count of how many times our for loop is executed. Then we'll have a condition; we want to print 4 times, so I'll do i less than or equal to 4, which means this for loop will run until i is less than or equal to 4. After this, after every loop, I will increase the value of i by one using this i++ statement, and inside curly braces, the code that I want to run. And we see hello printed 4 times. Then we have the brother of the for loop, which is the for-each loop, which is used to easily loop over arrays. This is my array, and if I want to print all values of this array, I can use a for-each loop, then the array name AS any name you want to give, for example, value. And in the body, echo value; this will print all the values of the array. Here every value of the array is treated as the value variable. If I change this to any other random name like xoxo,\n\n## Functions – Definition and Invocation\n\nWhat's remaining? Hmm? Oh yeah, functions. To define a function, we can use the function keyword, then the function name, and in brackets, if it takes any parameters, you can leave it empty too, and then the code in curly braces. To call the function, simply write the function name and parentheses, and we see \"bye\". We can also pass values to the function, like a name, and then we'll display \"bye\" and the given name. So now when calling the function, we need to pass the value of the name too."
+}

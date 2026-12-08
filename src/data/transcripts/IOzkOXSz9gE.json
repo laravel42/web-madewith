@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 3,
+  "videoId": "IOzkOXSz9gE",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This video explores TypeScript generics, showing how to write reusable functions and interfaces that work with any type while maintaining strong typing. It walks through a practical example of adding unique IDs to objects, explains the need for generic constraints, demonstrates extending types, and illustrates using generics in interfaces for flexible data structures. The tutorial clarifies common pitfalls, such as missing property errors, and teaches how to enforce object shapes with \"extends\" and custom type parameters.",
+  "chapters": [
+    {
+      "title": "Introduction to Generics",
+      "description": "Overview of why generics are useful and setting up the basic example.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-to-generics"
+    },
+    {
+      "title": "Adding UID Without Generics",
+      "description": "Demonstrates a function that adds a random ID but loses type information.",
+      "startTime": 60.5,
+      "endTime": 151.0,
+      "slug": "adding-uid-without-generics"
+    },
+    {
+      "title": "Using Generics for Type Safety",
+      "description": "Introduces generic syntax and shows how it preserves properties.",
+      "startTime": 151.0,
+      "endTime": 252.5,
+      "slug": "using-generics-for-type-safety"
+    },
+    {
+      "title": "Constraining Generics",
+      "description": "Shows how to restrict generic types to objects or specific shapes.",
+      "startTime": 252.5,
+      "endTime": 358.0,
+      "slug": "constraining-generics"
+    },
+    {
+      "title": "Generics in Interfaces",
+      "description": "Explains generic interfaces and practical examples.",
+      "startTime": 358.0,
+      "endTime": 498.5,
+      "slug": "generics-in-interfaces"
+    },
+    {
+      "title": "Conclusion",
+      "description": "Wraps up key points and shows final output.",
+      "startTime": 498.5,
+      "endTime": 585.57,
+      "slug": "conclusion"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!TIP] Generics let you write reusable code that works with any type.\n\n### Function Generics\n- **Syntax**: `function addUid<T>(obj: T): T & { uid: number }` \n- Captures the exact shape of the input object so returned value retains all properties.\n- Without generics, return type loses property information leading to errors like *Property 'name' does not exist*.\n\n### Generic Constraints\n- Use `T extends {}` to restrict `T` to objects only: `function addUid<T extends {}>(obj: T)`.\n- More specific constraints: `T extends { name: string }` forces a required property.\n- Prevents passing incompatible types (e.g., strings) that lack the needed structure.\n\n### Interfaces with Generics\n- Define an interface: `interface Resource<T> { uid: number; resourceName: string; data: T; }`.\n- The generic parameter `T` represents the type of the `data` property.\n- Example usages:\n  - `const doc1: Resource<object> = { uid: 1, resourceName: 'person', data: { name: 'Shawn' } }`\n  - `const doc2: Resource<string[]> = { uid: 2, resourceName: 'shopping list', data: ['bread','milk'] }`.\n- If the generic type mismatches, TypeScript flags an error (e.g., assigning a string to `data` when declared as `string[]`).\n\n### Practical Takeaways\n> [!IMPORTANT] Always constrain generics with `extends {}` or more specific shapes to avoid unintended usage.\n> [!NOTE] When returning augmented objects, use intersection (`T & { uid: number }`) to preserve original properties.\n> [!TIP] Generics in interfaces provide a clean way to create flexible yet type‑safe data structures across your codebase.",
+  "transcription": "## Introduction to Generics\n\nokay then gang so I want to move away from the mini project that we've been creating in this series now just to show you a couple of extra features that typescript gives to us so I'm going to start with something called generics now generics in typescript or a feature which I think caused a little bit of confusion at first so I'm gonna try and keep it simple and explain it in a logical way so generics allow us to create reusable blocks of code which can be used with different types now that sounds like a load of gibberish so let's do an example and hopefully that will help explain so imagine that we want a function which takes in some kind of object any kind of object doesn't matter what the properties are and it returns a new object based on the old one but with also a random ID property attached to it as well I've already done that I've created this function called add UID it takes in an object as a parameter it has to be an object but it doesn't matter what properties are on the object and\n\n## Adding UID Without Generics\n\n# Adding UID Without Generics\nImagine that we want a function which takes in some kind of object, any kind of object doesn't matter what the properties are and it returns a new object based on the old one but with also a random ID property attached to it. \nI've already done that I've created this function called `addUid` it takes in an object as a parameter it has to be an object but it doesn't matter what properties are on the object and then inside we create a UID variable which is a random number and then we return a new object along with all of the original properties from the object that we send in and the new UID property as well. \nIt spits out a new object based on the one we pass in with a random UID attached to it. \nWhen I log this out to the console, we get an object like `name: \"Yoshi\", age: 40, uid: 84`. If we refresh we get a different UID. \nThis generates a random ID for us and attaches it to the object which then returns. \nNow this is fine we're getting this object and it's working correctly but there is one problem if I try to access a property on this doc one like the name which I should be able to do we get an error and that's because it says property name does not exist on this type with a UID property.\n\n## Using Generics for Type Safety\n\n# Using Generics for Type Safety\nWhen we pass in an object into this function right we're not specifying exactly what this object should be right and it doesn't know when it returns this new object right here what properties were on the object that we passed in so it doesn't know that a name exists on the object or that an age exists on the object because we've not said that anywhere. \nSo when it returns this it doesn't know about name it doesn't know about age now we can combat this by using a generic. The way we do this is typically by placing angle brackets and then a big T in front of the function. This can be anything but typically you're going to see T that's the letter that people normally use and then instead of saying object right here is the type we're going to say T so what this does is capture whatever item we pass in to the function and it captures what properties are going to be on it if it's an object. \nWhen we return it then it's gonna know what properties are on the object I hope that makes sense so now that error goes away. If I delete where it says name and try to access something else like the age it knows about it as well as the UID.\n\n## Constraining Generics\n\n# Constraining Generics\nNow this is fine but now we're not specifying that this type right here that we pass in has to actually be an object we're just capturing whatever that type is and we're capturing the specifics of that type. \nWe could say for example let dock equal to addUid and then pass in a string. That makes no sense because we don't want to attach a random ID to something like this but we're allowed to do it because we've not specified that we only want to pass in objects so we can get around this by saying inside this T that it extends for example `extends {}` which means it must be an object. \nIf we try to pass in a string we get an error. \nWe can even get more specific and say that this must extend a specific type of object, for example an object which has a name property: `{ name: string }`. Then only objects with a name property are allowed.\n\n## Generics in Interfaces\n\n# Generics in Interfaces\nLet me show you another way we can use generics and that is with interfaces. \nWe have this interface called `Resource` and remember an interface defines how an object should look so if an object implements this resource interface it must have a UID property which is number, it must have a resourceName which is a string, and the data property must also be present but we want to make these flexible. \nWe don't want to say that data must be a string because data might not be a string it could be an object or an array. So we want to make these generic and the way we can do that is by passing again into this type in angle brackets and then saying that the data is going to be whatever type that we specify when we create an object which implements this resource. \nIf we say it must be an object, then only objects are allowed. \nWhen we create `docThree` as a `Resource<object>` with uid 1, resourceName \"person\", and data `{ name: 'Shawn' }`, it's fine. If we try to set data to a string we get an error because data has to be an object. \nNow if we use generics: `const docThree: Resource<string> = { uid: 2, resourceName: 'shopping list', data: ['bread','milk'] };` the type parameter is string so data must be string. If we give it a string array we get an error unless we set the generic to `string[]`. \nFinally we log these objects and see that they have uid, resourceName, and correctly typed data.\n\n## Conclusion\n\nthe data is and the data right here is an object so I could change this back to object and everything would be hunky-dory again so let's do one more example I'm gonna say Const doc for is gonna be a resource again it's going to implement that interface this time it's going to be string array so this time when we define the data property it must be a string array so let's try this I'm going to say the UID is going to be 2 and I'm going to say the resource name this time will be shopping list and now I'm getting an error that's because I've forgotten my equal sign right there and then finally we need the data property and that must be an array of strings now if I try something just like a string then we get an error on the data but if I make this into an array which has strings inside it for example bread and milk and toilet roll then now it works okay so finally let's just log this to the console we'll say doc 3 and doc for to make sure that those are created save it and refresh and we can see now we get all of these things locked ok so that is the power of generics"
+}

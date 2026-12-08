@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "videoId": "JSJ1JI2alJg",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "Learn how to create a Windows Forms application in C# using Visual Studio, from setting up a new project and exploring the solution explorer, to designing forms with controls, customizing properties, handling events, and running your app. This tutorial covers project creation, designer usage, control placement, property editing, anchoring for responsive layout, coding button click handlers, and testing the final program.",
+  "chapters": [
+    {
+      "title": "Project Creation",
+      "description": "Guide through initializing a new Windows Forms project in Visual Studio.",
+      "startTime": 0.0,
+      "endTime": 90.0,
+      "slug": "project-creation"
+    },
+    {
+      "title": "Solution Explorer & Designer Overview",
+      "description": "Explaining the layout of Solution Explorer and opening the form designer.",
+      "startTime": 90.0,
+      "endTime": 150.0,
+      "slug": "solution-explorer-designer-overview"
+    },
+    {
+      "title": "Designer Basics & Control Properties",
+      "description": "Setting form title and basic appearance properties.",
+      "startTime": 150.0,
+      "endTime": 210.0,
+      "slug": "designer-basics-control-properties"
+    },
+    {
+      "title": "Adding Controls and Setting Properties",
+      "description": "Drag‑and‑drop controls onto the form and edit their properties.",
+      "startTime": 210.0,
+      "endTime": 300.0,
+      "slug": "adding-controls-and-setting-properties"
+    },
+    {
+      "title": "Anchoring & Layout Behaviour",
+      "description": "Demonstrating how anchoring affects control resizing.",
+      "startTime": 300.0,
+      "endTime": 380.0,
+      "slug": "anchoring-layout-behaviour"
+    },
+    {
+      "title": "Coding Button Click Event",
+      "description": "Writing code to handle button clicks and show a message box.",
+      "startTime": 380.0,
+      "endTime": 520.0,
+      "slug": "coding-button-click-event"
+    },
+    {
+      "title": "Running & Testing the Application",
+      "description": "Executing the program and demonstrating its functionality.",
+      "startTime": 520.0,
+      "endTime": 640.0,
+      "slug": "running-testing-the-application"
+    },
+    {
+      "title": "Conclusion",
+      "description": "Wrap‑up and final thoughts.",
+      "startTime": 640.0,
+      "endTime": 697.16,
+      "slug": "conclusion"
+    }
+  ],
+  "summary": "## Key Concepts\n\n> **Windows Forms** – A UI framework for building desktop applications in .NET.\n\n### Project Setup\n- Create a new *Windows Form App (.NET Core)* project.\n- Name the project without spaces.\n- Target the latest .NET (e.g., 6.0).\n\n### Solution Explorer & Designer\n- `Form1.cs` contains code; double‑click to open **Designer**.\n- Use **Properties Window** to change control text, font, color, and size.\n\n### Adding Controls\n- Drag *Button*, *Label*, and *TextBox* from the Toolbox onto the form.\n- Set `Name` properties (`button1`, `label1`, `textBox1`).\n\n> [!TIP] When you double‑click a control, Visual Studio auto‑generates an event handler method.\n\n### Anchoring & Layout\n- Anchor controls to top/left/right/bottom to make them resize with the form.\n- Example: anchor `button1` to right and bottom so it moves when the window changes size.\n\n> [!NOTE] Adjusting **Anchor** is key for responsive UI design in WinForms.\n\n### Writing Code\n```csharp\nstring text = textBox1.Text;\nMessageBox.Show(\"You entered: \" + text);\n```\n- Place this code inside `button1_Click` event handler.\n\n> [!IMPORTANT] Use the control’s **Name** property to reference it in code.\n\n### Running & Testing\n- Press **Run** (F5) to launch the application.\n- Enter values in the textbox, click the button, and observe a message box displaying the input.\n\n---\n\n## Takeaways\n- WinForms is straightforward for simple desktop UIs.\n- Designer tools expedite layout creation.\n- Event handling connects UI actions to code logic.",
+  "transcription": "## Project Creation\n\nHey guys, in this video I'm going to show you how you can create your first Windows Form application in C# on your Visual Studio. So let's get started and see how we can do it. When you open Visual Studio it will look like this. Here we are going to create a new project, so just click on Create New Project. Then either search for Windows Form Application or select the drop-downs: Language – C#, Platform – Desktop, and choose Windows. For example, pick *Windows Form App* using .NET Core. Click Next. On the next window give your project a name; I'm going to name my project \"MyFirstProject\". I don't like spaces in the project name, so write it without spaces if possible. Click Next. The framework will be .NET 6.0 or whatever is latest. Click Create. This will create a Windows Form application in C# for you. Now you can see my project has been created.\n\n## Solution Explorer & Designer Overview\n\nNow you will be able to see this kind of solution on the left hand side and on the right hand side you can see this Form1.cs file. This is the program file where you will write the program. How do you open the designer? You can see this Form1.cs file, and when you expand it you'll see C# Form1.Designer.cs also here. Double click on Form1.cs; it will open the designer for you. Just wait for the designer to load.\n\n## Designer Basics & Control Properties\n\nNow you can see this Form1.Designer window is open. You can resize this form window, give it a title. Right now the title is \"Form1\"; change the text to \"My App\" and press Enter. The title has changed to My App. You can change the text for your form by just changing the title. Here you have all the other options to change the appearance of your form or even change the font size if you are using some fonts in your form, or you can also change the behavior of your form.\n\n## Adding Controls and Setting Properties\n\nDrag and drop a button into my form. I can even use a label, so drag and drop this label. Let me also use the text box; search for TextBox and put it here. Now you see a drag and drop all these components here. For this label I can change the label text from this properties window. The text here is \"Label1\"; write \"Enter some text here\" and press Enter. You can see this label shows that. Drag this text box here. In the behavior you will be able to see all these Behavior options. I want to change the anchor option, so anchor top and left, then click on Anchor to the right side. This lets me resize it according to my form.\n\n## Anchoring & Layout Behaviour\n\nsome text here and then press enter and you can see this label shows that I will just drag this text box here also and now in the behavior you will be able to see uh all these Behavior options I want to change the anchor option here so you can see the anchor is right now top and left I can even click on this option to Anchor it to the right side so what it's going to do is let me just resize it according to my form and I can even do the same for this label but I do not need this for the label so what I it's going to do is when I anchor it to the right when I resize my window you can see the text box resizes right same I can do with the button also so this button text says button one I'm going to just change it to click me for example and then press enter and you can see the button text is changed\n\n## Coding Button Click Event\n\nI can even change the anchor for it so right now it's top left I can anchor it to the right and then I can just move it here and then just resize my button until it shows this kind of line here right so now when I even resize my window it's going to uh just resize according to the width of my frame right I can even anchor this button to the bottom so that it moves to the bottom let's see how can we do that so I can anchor it to the bottom and then what happens is when I just make it bigger this button size becomes bigger for example right so this is how you can change the behavior so you need to play with all these options and see what you can do for example I can change the background color from here so here I have all these options for changing the background color let's say I want to just choose this one and then you can see the background color of my form has been changed and the background color of my button also has been changed so now let's write some code so what I want to do here is whenever some text is entered into this text box and when I click the button I want to open a message box with the same text for example right so the main thing to note here is the name of this text box so when I select this text box the name of the text box is text box one so for using this name I'm going to use this text box text and show the text on the message box for example right so just copy this ah name from here and then select your click me\n\n## Running & Testing the Application\n\nbutton just double click on this button which is going to create a listener for your button right so the button name was Button one you can even verify that by going here and then you can see the name of this button you can see the name of the button is button one and the method which is created is button one click listener right so let me just write some code I'm going to create a string variable I am going to name it as text is equal to and I am going to take the name of my text box right which was text box one so I'm going to just write Dot text which is going to uh give me the text whatever I write in the text box it's going to just take the text and assign it to the text variable right now I want to show this text into a message box so I can just use a message box component just write message box dot show and then I can just write U entered and then semicolon space and then plus and then the text variable which is text okay once you are done just save your code and then you can run your code by just clicking on this run Icon so I'm going to run my code and hopefully everything works fine you can see my code is running when I resize you can see the button and the text box resizes according to the size when I move down the button size is changed right now let me enter something\n\n## Conclusion\n\nso I'm going to just write Dom here and then I'm going to click on click me button and it says you entered Dom right I can just write 34 here and I'm going to just click on click me and it says you entered 34 okay so it is going to open this message box every time when I click on the button and it's going to show whatever text I wrote here so this is the basic Foundation of how you can create a Windows Form application in Visual Studio using C sharp and create your forms and use your forms in Windows Form application so I hope you've enjoyed this video and I will see you in the next video"
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 3,
+  "videoId": "C46QfTjVCNU",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial explains the linear (sequential) search algorithm in C, covering its principles, implementation details, stopping conditions, loop control with break statements, and handling of not-found cases using flags or index checks. It walks through example code, traces execution step-by-step, and analyzes time complexity for best, worst, and average scenarios, making the concept clear for programmers learning data structures.",
+  "chapters": [
+    {
+      "title": "Introduction & Example Array",
+      "description": "Setting up the array and explaining indices.",
+      "startTime": 0.0,
+      "endTime": 35.5,
+      "slug": "introduction-example-array"
+    },
+    {
+      "title": "Search Goal & Outcomes",
+      "description": "Defining what happens when the element is found or not.",
+      "startTime": 35.5,
+      "endTime": 75.2,
+      "slug": "search-goal-outcomes"
+    },
+    {
+      "title": "Algorithm Overview",
+      "description": "Explaining the sequential scan process.",
+      "startTime": 75.2,
+      "endTime": 115.8,
+      "slug": "algorithm-overview"
+    },
+    {
+      "title": "Stopping Conditions",
+      "description": "Describing the two ways the loop ends.",
+      "startTime": 115.8,
+      "endTime": 155.4,
+      "slug": "stopping-conditions"
+    },
+    {
+      "title": "Iterative Implementation – Loop Setup",
+      "description": "Writing the for‑loop structure.",
+      "startTime": 155.4,
+      "endTime": 195.0,
+      "slug": "iterative-implementation-loop-setup"
+    },
+    {
+      "title": "Loop Body – Match Check",
+      "description": "Checking each element against the target.",
+      "startTime": 195.0,
+      "endTime": 235.6,
+      "slug": "loop-body-match-check"
+    },
+    {
+      "title": "Trace Example – Searching for 42",
+      "description": "Walking through the loop with a specific target.",
+      "startTime": 235.6,
+      "endTime": 275.2,
+      "slug": "trace-example-searching-for-42"
+    },
+    {
+      "title": "Adding Break for Early Exit",
+      "description": "Ensuring the algorithm stops after finding the element.",
+      "startTime": 275.2,
+      "endTime": 315.0,
+      "slug": "adding-break-for-early-exit"
+    },
+    {
+      "title": "Handling Not‑Found Cases",
+      "description": "Using counter or flag to detect absence.",
+      "startTime": 315.0,
+      "endTime": 355.6,
+      "slug": "handling-notfound-cases"
+    },
+    {
+      "title": "Time Complexity Analysis",
+      "description": "Deriving best, worst, and average cases.",
+      "startTime": 355.6,
+      "endTime": 420.0,
+      "slug": "time-complexity-analysis"
+    },
+    {
+      "title": "Summary & Next Steps",
+      "description": "Wrapping up and previewing binary search.",
+      "startTime": 420.0,
+      "endTime": 911.88,
+      "slug": "summary-next-steps"
+    }
+  ],
+  "summary": "## Linear Search in C\n> [!NOTE]\n> A linear search scans each element sequentially until it finds a match or reaches the end.\n\n### Core Concepts\n- **Sequential Search** – also called *linear search*.\n- **Array Indexing** – indices run from 0 to N‑1.\n- **Stopping Conditions**\n  - Element found → return its index.\n  - End of array reached → element not present.\n- **Loop Control** – use `break` once the target is found to exit early.\n- **Not‑Found Handling** – either check if loop counter equals N or maintain a flag variable.\n\n### Implementation Highlights\n- Iterative approach with a `for` loop:\n  ```c\n  for (int i = 0; i < N; ++i) {\n      if (arr[i] == key) {\n          printf(\"Element found at index %d\\n\", i);\n          break;\n      }\n  }\n  // after loop, check if not found\n  ```\n- Flag example:\n  ```c\n  int found = 0;\n  for (int i = 0; i < N; ++i) {\n      if (arr[i] == key) { found = 1; break; }\n  }\n  if (!found) printf(\"Element not found\\n\");\n  ```\n\n### Time Complexity Analysis\n- **Best case**: O(1) – target at first position.\n- **Worst case**: O(n) – target at last position or absent.\n- **Average case**: O((n+1)/2) – arithmetic series sum divided by n.\n\n> [!TIP]\n> Use `break` to avoid unnecessary comparisons after a match.\n\n### Takeaways\n- Linear search is simple but inefficient for large datasets.\n- Proper loop termination and not‑found checks are essential for correctness.\n- Understanding its complexity sets the stage for more efficient algorithms like binary search.",
+  "transcription": "## Introduction & Example Array\n\nI'm going to write down a piece of code for this linear search algorithm. Now, first of all, I'm going to take one example and we'll see the working principle of this linear search. See, this is also known as sequential search. Fine. Now, suppose this is our data. This is our array having how many elements? N is equal to 8. Eight elements and index is from 0 to 7. Right? Now suppose you want to search a data and value of this data or key or you can\n\n## Search Goal & Outcomes\n\ntake any variable. I'm going to take here data a variable data. Suppose you want to search 42. You want to search is 42 present in this array or not. Now here two cases are there. One is element is present in the list and second is not present. Right? If element is present now in that case you want you want to print the location of that of that element where that element is\n\n## Algorithm Overview\n\npresent in this array. Maybe you can say at which index or you can say at which position this element is present. So see here the index for this 42 is five right and position is what? Sixth position 1 2 3 4 5 6th position right. So either you can print index or you can print location. Now see if element is not present then you want that your program should print element not found. So now let us discuss the working of this linear search. In this case we are going to start our search from starting of the array from the zerooth index. Fine. And\n\n## Stopping Conditions\n\nwe are going to access each element of the array one by one and see whether this is the desired data you want. If yes then you are going to return that location. If no then you are you you you'll move to next element. then to the next element then next next and like this. Now see for 42 first of all we'll check here from this we are going to start from the starting of the array 15 is this element same you want no then move to next element this is not 42 next element this is also not 42 this is also not 42 next and next now here you find\n\n## Iterative Implementation – Loop Setup\n\nwhat 42 now where you are going to stop your search two two cases are there first cases. First stopping condition is you found the element like 42. You have found the 42 here. Now you're going to stop your search algorithm here. And now the what this this algorithm will return the index five. That 42 is present at index 5. Or second case is if data is not present in the array. Let us suppose you want to search 41. Now here is not 41. Here not 41. not 41.\n\n## Loop Body – Match Check\n\nNow next next is what? You're going to stop here now because next we don't have any element. So now second stopping condition is you have reached to the end of the array. Fine and the data is not present here. So now you have to stop. Two stopping conditions are there. Either you find the data or you reached till end of the array. Now how to write down the code for this? See you can you can write down the iterative method using for loop or you can write down a function of linear search and you can call that function in your main function. Either method you can follow fine I'm going to follow here the\n\n## Trace Example – Searching for 42\n\niterative approach. I'm going to write the for loop. See we are going to start a loop from this index zerooth index and the loop will go till end. Right? Now see here we have one for loop. We will take one variable I. I is equal to starting from zero and I less than N and I + because here N is 8. So it should go till 7 less than 8 that is from 0 to 7. Fine. Now next next what you will do? You have to find what? 42. Okay. Now you\n\n## Adding Break for Early Exit\n\nwill check if if name of array is a if array of i array of i i i i value would be first of all i value would be zero then i ++ then 1 then two like this we are going to search now we are going to access each element of the array one by one and we are going to search and we are going to compare is this data we want to search right so if area of i is equal to equal to data Then what you'll do? You will return the location of that data. You'll print. So here you'll print\n\n## Handling Not‑Found Cases\n\nIf the key isn’t found, we need to report it. One method is to check after the loop whether `i == N`; if so, print “element not found”. Alternatively, use a flag variable set to 1 when a match occurs and test its value after the loop.\n\n## Time Complexity Analysis\n\n42. Fine. I value is at starting I value is zero. I is less than 8. Yes, we will enter into this loop. If a of i a of 0, a of 0 is 15. 15 is equal to data. Data is 42. No. So, control will not go within this uh if statement. Now, after if this if the control will go to I ++. Now, I is equal to 1. A of 1 is equal to data. No. Now, I is equal to 2. A of 2 is equal to data. No. I is equal to 3. A of three is equal to this data. No. I is equal to four. A of four is equal to data. No. A of five. Now see A of five. A of 5 is 42. 42 equal to data is 42. Yes. Now control will go within this loop. Now what? Control will print element found at index 5. Fine. Now see the problem is here. Now see again after this if control will go to I ++. Now I is equal to 6 and 6 is less than 8.\n\n## Summary & Next Steps\n\nRight? Now again we are going to check if A of 6 A of 6 is equal to data right but that is not true. Again I + I is equal to 7. Again 7 A of 7 equal to data. No we are not going to enter into this loop. Now again is equal to 8. Now 8 less than 8. No. Now control will go out from this for loop. Now here the drawback is what? For this code drawback is what? We have found the element at index fifth. But still still this this code is searching for sixth location also and for seventh index also. Now what is the point to search after finding the data right? We have we have found the data. Now at fifth index only we have found 42. Now what should be done? This this this algorithm or this code should have stopped at here only. But this is not stopping. Now you have to add one more condition here. Right? You have to write write what? Break. After this print f you'll write break and after you'll close this if statement. Now see this break means what? As soon as control will go to this break statement. Then then what? The control will go out from the loop in which break statement is written. Now break statement is written in which loop? Which for loop? Here. So we found the data at index five at index five right again control will go to here only break means the control will go out out from this loop out from this loop here only. Now if you write this break then we will not search for this location and for this location. This is the stopping condition now. So now next case is if element is not present in the list in the array then what you will do then you will print what element not found right now where where to write that condition how to write that condition see if element is not present if suppose we are going to search data is equal to 41 and that 41 is not present now finally when I is equal to 7 I is equal to 7 7 is less than 8 data is 41 a of 7 is this 41? No. Now again I + i is equal to 8 and 8 is less than 8. No. Now control will go out from this loop. Whatever you'll write here. Fine. It means if I value has been reached to 8. Here 8 is what? Number of element. It means if I value becomes same as this n value number of elements in that case data is not present you can say right. So what you will write here? you'll write if if I value equal to equal to n in that case you can write here print f element not found and if you don't write this condition if you don't write this one second method to print this statement is element not found is see you can take one variable here at the starting you can take either found or flag it's up to you I'm taking found a variable found is equal to zero in the program at starting and if you find the element in that case you'll do what you'll you'll convert this found value to one means found is equal to true now we have found the element right so before this break before this break here you will write what found is equal to one right and here after this after this four if you don't write this condition then second case is this is case one you can write this also this is case two and you can write this also here you can write if found is equal to is equal to zero it means you can print f here data not found. If found is equal to zero, it means it means control has not entered into this if condition here means this condition never becomes true. So that is why that is why after the for loop also still found is equal to zero. It means found is equal to false. Element is not present. So you can write element you can say element not present. So you can write this also you can write this also. If you follow if you write this case then you do no need to declare this found variable. See this is not the complete program. So you have to write some another statements also. This is just the main logic not the complete program. So now what is time complexity? First of all we are going to check in best case. Best case is what? Suppose this is our array and you want to find out data is equal to 15. Find in linear search. We are going to start from the initial point of the array from the zeroth index find out uh check 15 first uh at first index at zero index we have value 15. 15 is equal to this data. Yes, it means in one comparison only you have got the data. So in the best case the time complexity would be order of one only. What about worst case? Worst case means suppose you want to find out the data 17 here. How many comparisons you have to do? First of all 15 then five then with 20 then 35 2 42 67 and then 17 and here you got the data means n comparisons eight comparisons right. So that is why here the time complexity in worst case is order of n the number of elements total number of elements n. If you find out the time complexity you just you just do what? Check out where is the loop in this program. Here we have loop and find out the statements written in this loop. How many times they are being executed that is the time complexity. Fine. So see these statements print f and break are only one and one time. So this is constant. only this if statement this would be executed for how many times maximum this this would repeat for maximum how many times till n right so in worst case time complexity would be n now what about average case how to find out average see average means sum of all the cases divided by number of cases, right? Sum of all the cases, how many cases can be there? See, one case is the data is present in the zerooth index only. In that case, how many time complexities or how many comparisons are there? One only. Plus, if data is present at here only. In that case, how many comparisons are there? Two only. Plus, third case is data is present here only. In that case, how many comparisons? 1 2 and three. like that till n comparisons how many cases sum of all the cases right divided by number of cases are n right and I hope you you know the formula of this one 1 + 2 + 3 up to n that is n into n + 1 / 2 and here we have n n so the time complexity would be order of n + 1 / 2 you can Okay. So this is all about linear search. In next video I'm going to talk about binary search. Right. So till then bye-bye."
+}

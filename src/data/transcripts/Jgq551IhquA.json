@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 3,
+  "videoId": "Jgq551IhquA",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This video examines the growing trend of rewriting Linux core utilities in Rust, highlighting performance issues, potential security implications, and the broader debate over memory safety versus functional correctness. It discusses real-world examples such as sort, checksum, and sudo, evaluates the threat model for each tool, and weighs the cultural motivations behind adopting Rust in system software.",
+  "chapters": [
+    {
+      "title": "Introduction to Rust in Linux",
+      "description": "The speaker introduces the movement to rewrite core Linux utilities in Rust and explains the motivation behind it.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "introduction-to-rust-in-linux"
+    },
+    {
+      "title": "Impact on Ubuntu 22.10",
+      "description": "Discussion of how the rewrite affects Ubuntu releases and specific utilities like `sort` and checksum.",
+      "startTime": 60.5,
+      "endTime": 120.0,
+      "slug": "impact-on-ubuntu-22-10"
+    },
+    {
+      "title": "Case Study: sudo (pseudo)",
+      "description": "Explains why `sudo` is a prime candidate for rewriting due to its set‑UID nature and security history.",
+      "startTime": 120.0,
+      "endTime": 180.5,
+      "slug": "case-study-sudo-pseudo"
+    },
+    {
+      "title": "Threat Locker Demo",
+      "description": "Shows how Threat Locker can protect against zero‑day attacks on suspicious scripts.",
+      "startTime": 180.5,
+      "endTime": 240.0,
+      "slug": "threat-locker-demo"
+    },
+    {
+      "title": "Security Model for Core Utilities",
+      "description": "Debates whether core utilities like `sort` and checksum have meaningful threat models.",
+      "startTime": 240.0,
+      "endTime": 300.5,
+      "slug": "security-model-for-core-utilities"
+    },
+    {
+      "title": "Functional Risks of Rewrites",
+      "description": "Highlights how rewriting utilities can alter behavior and introduce new bugs.",
+      "startTime": 300.5,
+      "endTime": 360.0,
+      "slug": "functional-risks-of-rewrites"
+    },
+    {
+      "title": "Rust vs C: Misconceptions",
+      "description": "Clarifies the difference between memory safety and logical correctness in Rust.",
+      "startTime": 360.0,
+      "endTime": 420.5,
+      "slug": "rust-vs-c-misconceptions"
+    },
+    {
+      "title": "Cultural Motivations Behind Rust",
+      "description": "Explores why some developers push for Rust rewrites beyond security needs.",
+      "startTime": 420.5,
+      "endTime": 480.0,
+      "slug": "cultural-motivations-behind-rust"
+    },
+    {
+      "title": "Final Thoughts",
+      "description": "Summarizes the speaker’s stance on whether Rust solves performance and security problems for core utilities.",
+      "startTime": 480.0,
+      "endTime": 536.2,
+      "slug": "final-thoughts"
+    }
+  ],
+  "summary": "## Key Concepts\n\n- **Rust Memory Safety** – Guarantees against buffer overflows, use‑after‑free, etc., but does not eliminate logic bugs.\n- **Performance Concerns** – Rust rewrites of utilities like `sort` and `checksum` have shown significant speed regressions (e.g., checksum 17× slower).\n- **Threat Model Matters** – Only binaries that cross privilege boundaries (e.g., `sudo`) benefit from Rust’s safety; utilities without a clear security boundary may not.\n- **Functional Compatibility** – Reimplementing core tools risks subtle changes in behavior, potentially breaking downstream software and introducing new bugs.\n- **Cultural Shift** – The push toward Rust stems partly from a generational preference for safer languages rather than concrete security needs.\n\n> [!TIP]\n> When evaluating a rewrite, verify that the new implementation preserves the original tool’s semantics and performance benchmarks.\n\n> [!NOTE]\n> Rust guarantees memory safety but not logical correctness; developers must still audit algorithms and edge cases.\n\n> [!IMPORTANT]\n> Rewrites of utilities without clear threat models may be unnecessary maintenance overhead rather than security improvements.",
+  "transcription": "## Introduction to Rust in Linux\n\nRust is causing a bit of a problem with Linux. If you're not aware, there is a huge movement right now in the GNU community to create a rewrite of all the core utils in Linux in Rust. The reason for this, Rust claims to be a memory safe language, which means that you cannot write code in Rust that allows an attacker to do things like buffer overflows, use after free, etc. I want to highlight that I acknowledge that CVE‑RS exists. A buffer overflow, for example, is the notorious attack that lets an attacker control components of the CPU such as the stack pointer and return address, giving them control of your computer.\n\n## Impact on Ubuntu 22.10\n\nyou have a oneline file that is 4 GB. While that is an extremely niche edge case, it still does not meet the original functionality of the C version. And then more importantly, more egregiously, um the checkum implementation in Rust is somehow 17 times slower. Kind of defeats the whole purpose of Rust, which says it that it has the same performance with less of the overhead. I am genuinely confused. If someone knows more about this than I do, please comment down below. Tell me why this is happening cuz I I'm actually confused. Now, I talked about this in a previous video a little bit where the Abuntu organization canonical is rewriting one of the the binaries. It's very important in Rust. Okay. The binary in question here is sudo or pseudo. I got a lot of flack for saying pseudo. I say sudo. No, I don't. I say pseudo. You can say sudo. You can sudo d's. All right. Now the reason why this is such an important binary that chose to be rewritten in rust. If you do a witch pseudo and then you do lsack um which pseudo right you will see that this is a\n\n## Case Study: sudo (pseudo)\n\nbinary that has a little s in the uh the execute bit there. That is a set uid binary. When you want to update packages on Linux or you want to make you know your computer do privileged things pseudoapp install whatever for example you have to use this pseudo command. I locked the computer in the process of doing that. Very good. you have to use this pseudo command. Okay. And what pseudo does is it is a set UID binary which means when you execute the binary it becomes the privilege of the owner of the binary. The reason for this is pseudo is used to make you either root or another user. And so to do this you have to literally have it as a set UID binary. Now because of this it has been the target of a bunch of attacks. It has been the target of many CVEes in the past. Very notable one here. CVE 2021 3156 is a heapbased buffer overflow in pseudo. What this allows an attacker to do is exploit a vulnerability in the pseudo binary as it's running. And by exploiting this bug, they get code control as root because again, pseudo is a set UID binary. Now, let's be real, you can't stop zero days from happening.\n\n## Threat Locker Demo\n\nBut one thing you can do is defend against them with today's video sponsor, Threat Locker. Threat Locker is a zerorust endpoint protection platform designed around stopping hackers from getting a foothold in your network. Here we're on a workstation at Big Corp Incorporated LLC where a user has downloaded a suspicious PowerShell script and they're about to run it. Not great. Because Threat Locker knows the baseline of this computer using its learning mode where it learned what is allowed during a good baseline. Threat Locker will detect this and block the execution of the script. Someone in the sock for this network will get an alert and can either deny it or my favorite feature, allow it with Threat Locker's ring fencing technology. They can run the script but deny access to other parts of the computer like the user's files or even deny internet access to the script. And the sock even gets the ability to run the script in a sandbox environment to see what it does before they either approve or deny the access using my link right here. Go check out Threat Locker and next time that zero trust comes up at your company, give\n\n## Security Model for Core Utilities\n\nThreat Locker a shot. Thanks again Threat Locker for sponsoring this video. Back to the video. And so for me as a security guy, I'm like, \"Oh, the threat model is person who is not root can traverse that boundary and become root. That's a good target for a rewrite.\" What I don't understand is this weird obsession with Rust rewrites for tools that don't cross a security boundary. Like one I talk about a lot is the uh the Zed text editor. Zed is a text editor that is written in Rust, right? I have no problem if you use Zed. I think Zed is probably a great tool. It's probably very fast, obviously much faster than VS Code, for example. But my thing is like there is no threat model for a text editor aside potentially ingesting a malicious file such that I am nervous about opening files in a way that rust would meaningfully solve. And therefore I don't think writing a text editor in Rust meaningfully solves a security problem. And so again what this implies to me is that they are going to try to rewrite all of the core utils all of these functional or all of these programs here in Rust. And the problem\n\n## Functional Risks of Rewrites\n\nthat I have with this is is twofold. One, none of these binaries for the most part. I'm sure there's one or two that I'm missing, but generally speaking, none of these binaries have some threat model or threat boundary that they're guarding against. Like what is the threat model for sort? Like I'm given a malicious file that when I sort on it, it like act exploits the binary. Okay, maybe. Or like some, right? Someone asks me to sum up some numbers such that it overflows a buffer and I get hacked by it. Okay. But the problem this introduces is by doing a rewrite, you are potentially changing functionality that is already expected by users of this tool such that when you do your drop-in replacement, other programs that downstream depend on sort and potentially sort changes functionality under the hood. you now have introduced potentially other vulnerabilities, other bugs in software for no meaningful trade-off in my opinion when it comes to the re-implementation of this in Rust. And\n\n## Rust vs C: Misconceptions\n\nthen same with checksum, we have issues where you're taking a binary where it performs some otherwise complex action, right? Sort being one, check someum being another. They are taking some kind of binary data. They have to run some algorithm on that data and then output something to the screen, right? that process of writing that code again is going to have mistakes. Even if you are literally, you know, John Cormarmac or whatever, I'm going to name random person, whatever. If you are somebody in the community who is, you know, a gray beard programmer, you are still going to make mistakes, right? And so, as a result, we're going to have these issues where new code comes up. Even though it's memory safe, it may not be logic safe. It is a common misunderstanding, by the way, of Rust. Rust allows you to write memory bug free code. It does not allow you to write logic bug free code. You can still write a rust program that is memory safe but logically incorrect such that a single line file runs in an infinite loop. Right? Like that is a thing you can do in rust. This will\n\n## Cultural Motivations Behind Rust\n\nnever seg fault in a way that is exploitable by a hacker but it is a vulnerability for someone who depends on this right from a DOS standpoint. Linux security.com, you know, a site that writes articles about Linux. You know, one of the things they talk about here is, you know, many security exploits stem from buffer overflows. And this is why we're doing it. He says, this is what security looks like in practice. We are writing code that cannot have memory related vulnerabilities. And it's like, okay, yes, I totally understand that for code that guards trust boundaries, right? That like the core util suite does not do any of that. And I truly don't understand. I did I did a podcast recently with the primogen Casey moratori and trash and he primogen cited apparently somewhere there's like a cultural reason people are like afraid of C maybe and so because younger generations are more um fine with rust they're trying to from a cultural standpoint change the codebase I don't like that opinion either because you know what happens in 20 years when you know the the Lionus Torvalds of the world die off and like there is now the\n\n## Final Thoughts\n\nLinux kernel that needs to be maintained and you have no one to maintain it, right? Like what what does that look like um from a a culture standpoint, right? I think the culture should be within software development and software security like code exists. Let's secure the code that needs to be secured and let's not waste time on projects that don't really do a ton, right? Again, and if you are on this project, by the way, I'm not on this project. I think this is like a good idea generally from like a let's make code safer perspective, but I just don't I truly don't understand why. And originally, I didn't understand the hatred towards Rust because of the just rewrite it in Rust crowd. Um, and maybe maybe I'm starting to get it now. Anyway, would Rust have solved this problem, guys? Would would Rust have made this, you know, faster score? No. Come on. All right, see you guys later."
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "videoId": "JBtWxj9l7zM",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "Learn how to spin up a Docker-enabled Droplet on DigitalOcean, authenticate with Docker Hub, and run web applications using basic Docker commands such as docker run, start, stop, rm, and ps. The tutorial covers pulling images, mapping container ports to host ports, managing multiple containers, and controlling container lifecycles—all in a practical, step‑by‑step fashion for beginners looking to deploy lightweight services quickly.",
+  "chapters": [
+    {
+      "title": "DigitalOcean Droplet Setup",
+      "description": "Creating a Docker‑ready Droplet on DigitalOcean and preparing it for use.",
+      "startTime": 0.0,
+      "endTime": 45.0,
+      "slug": "digitalocean-droplet-setup"
+    },
+    {
+      "title": "Docker Command Overview",
+      "description": "A quick rundown of essential Docker commands and their differences.",
+      "startTime": 45.0,
+      "endTime": 120.0,
+      "slug": "docker-command-overview"
+    },
+    {
+      "title": "Login and Run Hello World",
+      "description": "Authenticating with Docker Hub and pulling a public image.",
+      "startTime": 120.0,
+      "endTime": 180.0,
+      "slug": "login-and-run-hello-world"
+    },
+    {
+      "title": "Running and Inspecting Containers",
+      "description": "Executing a container, viewing its status, and understanding port exposure.",
+      "startTime": 180.0,
+      "endTime": 240.0,
+      "slug": "running-and-inspecting-containers"
+    },
+    {
+      "title": "Port Mapping and Access",
+      "description": "Exposing container ports to the host and accessing the web app.",
+      "startTime": 240.0,
+      "endTime": 300.0,
+      "slug": "port-mapping-and-access"
+    },
+    {
+      "title": "Scaling Multiple Instances",
+      "description": "Running several containers with unique names and ports for load balancing.",
+      "startTime": 300.0,
+      "endTime": 360.0,
+      "slug": "scaling-multiple-instances"
+    },
+    {
+      "title": "Managing Container Lifecycle",
+      "description": "Starting, stopping, and cleaning up containers by name.",
+      "startTime": 360.0,
+      "endTime": 420.0,
+      "slug": "managing-container-lifecycle"
+    },
+    {
+      "title": "Wrap‑Up and Next Steps",
+      "description": "Recap of what was covered and teaser for building custom images.",
+      "startTime": 420.0,
+      "endTime": 538.4,
+      "slug": "wrapup-and-next-steps"
+    }
+  ],
+  "summary": "## Key Concepts\n> **Docker** – Lightweight, portable containers that package code with its dependencies.\n\n### Core Commands\n- `docker run` – Pulls an image and starts a new container.\n- `docker start` – Resumes a stopped container.\n- `docker stop` – Gracefully stops a running container.\n- `docker rm` – Removes a container by name or ID.\n- `docker ps` – Lists running containers; add `-a` to see all.\n\n### Port Mapping\n> **Tip:** Use `-p hostPort:containerPort` to expose container services externally. Example: `-p 8080:80` maps the container’s port 80 to the host’s port 8080.\n\n### Managing Multiple Containers\n- Assign names with `--name` for easier reference.\n- Run in background with `-d` (daemon mode).\n- Scale by mapping each instance to a unique host port and optionally load‑balance.\n\n> **Important:** Stopped containers still occupy disk space; clean them up with `docker rm` or `docker rm -f` if they’re not running.\n\n### Workflow Overview\n1. Create a DigitalOcean Droplet pre‑installed with Docker.\n2. SSH into the droplet and log in to Docker Hub (`docker login`).\n3. Pull and run an image: `docker run tutum/helloworld`.\n4. Map ports to access the app externally.\n5. Manage lifecycle: stop, start, remove containers.\n6. Scale by running multiple instances with distinct names and ports.",
+  "transcription": "## DigitalOcean Droplet Setup\n\nOkay, we're going to have some fun with Docker right now. So, we are going to spin up a Docker server and then we are going to run a web server application on it. First off, I'm on DigitalOcean. Let's go ahead and create a droplet that we can use. Uh this will be Docker test, and let's get the cheapest one. If you've not used DigitalOcean, it's a lot of fun and it's a cheap way to explore Docker in a destroyable way. I'm going to go to applications and I'm going to click on Docker. So, it's basically Ubuntu, but it has Docker pre-installed. It's really easy to install Docker on Ubuntu, but anyway, that's easy enough. Add my SSH key and go.\n\n## Docker Command Overview\n\nWhile that's creating, let me show you some commands. And once again, I have a link for $10 of DigitalOcean credit. That is a referral link that's down there in the description. So, if you want free credit to play around, you can use that. These are the basic commands. If you look at all of them, there's a lot, and it can be a little daunting, but the basic commands are pretty simple. There's Docker run, which will take any image, create a new container from the image, and then start that container. Which is different from Docker start. Docker start starts an existing container that is not running right now. So, when a container is run with Docker run, you can stop it. Docker stop gives it a name or an ID, and it'll stop it. And then if you want to restart that container again, Docker start will restart that container. So, if you were to run Docker run four times, you're going to create four new containers from that image. Just important to know, cuz that confuses a lot of new people. Docker ps gives you a list of all your running containers. If you do ps flag A, then it's going to include all your stopped containers, which is very useful, because sometimes you want to see how many containers you've accidentally created over time. And then Docker rm will remove a container, delete a container by name or ID.\n\n## Login and Run Hello World\n\nSo that is probably created. Yeah, sure, why not? Let's go ahead snatch that IP address out. And I'm going to add an Etsy hosts entry just to make it simple. Let's see. Do do do do do do. Let's call it docker.me. So now docker.me is my new Docker machine. And I can SSH root@docker.me. I'll do that on a second tab as well over here. I might not need a second tag tab, but yeah, I'll do it. Okay, so we are logged into our Docker virtual machine, and you can see that I have the Docker command. Yep, there's all your Docker commands. So the first thing you want to do is Docker login. Docker login will allow you to either create a new account or log in with existing credentials on Docker Hub. Now, you can change this to point to quay.io or some other Docker repository, or maybe you have a private repository, but by default, it's going to be Docker Hub. I've already logged in, so I'm good to go.\n\n## Running and Inspecting Containers\n\nSo once you're logged in, you can now run containers. Any public container that's been released, just kind of like think of it as a GitHub repository. So I can go Docker run, and then there's a company called Tutum that has this Hello World. That's basically a Hello World web app. Let's say this is my full‑blown web application. I've built it, and I've put it up to the Docker Hub repository. I can now run it on any machine. We will get into how to build this in the next tutorial, but I feel like it's a lot easier on Docker to learn by just running existing containers. So if I say Docker run, the first thing it's going to do is pull all the layers that it needs to run that. And kind of this is one of the reasons I recommend using DigitalOcean, because this is pretty fast. They have a really great internet connection. All these layers are basically the changes that they've made on top of the files in the Docker file system. So maybe this layer right here was installing Apache. Maybe this layer here was adding a few files to the file system. Maybe this layer was configuring the box a little bit.\n\n## Port Mapping and Access\n\nIf I go Docker ps, you'll see that I've got a container that is running right now. It's got this ID. Let me zoom down a little bit because it seems kind of crunched up. And now, of course, my screen's acting weird. Here's my container ID. Here's the image that it's running from. That's the command that it ran. And you can see that it's exposing port 80. And then it's got a name of tender hawking. So let me go to docker.me port 80. This will not work. Docker.me port 80 does not work. The reason that does not work is because it's exposing a port into the Docker daemon, but the Docker daemon is not exposing that port out to the rest of the world. And so if you want to expose a port, you actually have to run it differently. Let me go to Docker. I can actually do like a control C over here. Let me run that again. Docker run. And this time I'm going to give it a port to expose out to. Let's say 8080 is 80. So, I'm going to map the container's port of 80 out to my server, my web server's port of 8080. Now I can access it.\n\n## Scaling Multiple Instances\n\nSo there we go. Let's run it again. And as you know from before, I hit run. Now I have two containers that I've created on my machine. Let me go Docker me 8080. Hello, world. I'm now seeing my Docker web application. Let me go back here and see some logs. And now let me control C and stop that. If I go Docker ps flag A, I've created two copies of this web server. So, let me go ahead and delete both of these now. I'm going to copy this container ID. Docker rm kill you. Docker rm kill you. Now PS A. I have no containers created, no containers running. Let's say in a standard scenario, I'm going to run, say, four copies of my container and I'm going to load balance between them. So I could do something like this. Docker run I'm going to give this one a name, web one, so I can refer to it by name. Ports, you'll be 80 81 coming from port 80 inside of tutum/helloworld. I should just pronounce it differently every time I say it. That one's going to run. And I'm also going to run you as a daemon. I'm going to do flag D which runs it in the background.\n\n## Managing Container Lifecycle\n\nSo I've got three web instances running. Web 1, web 2, web 3. I can get to it port 8081, port 8082, port 8083. And you notice each one of these has a different host name, which is a docker ID in this case. So that's kind of cool. Now I could add an engine X instance that would load balance between these three. And it would look to these different ports. I can also now start and stop them by name. Docker stop web 3. And now that's not going. If I go Docker ps, I only have two running. If I go docker ps -a, I've got three in existence, but it exited a while ago.\n\n## Wrap‑Up and Next Steps\n\nI should just pronounce it differently every time I say it. So, there we go. That one's going to run. And I'm also going to run you as a daemon. I'm going to do flag D uh which runs it in the background. So, you've noticed here I've got this run command with flag D, flag name, flag P. That's the most daunting thing about Docker to me when I was learning this a while back is lots of flags. It feels like is are is there going to be an endless amount of flags here? Cuz honestly, most command line applications, you have one flag, maybe two. Docker, you can have up to four or five. And so, if you if you in your mind just tell yourself, \"Hey, going to be a lot of flags. I I got to deal with it.\" Um then you'll be fine after a couple days. There's only so many flags. So, let's run the exact same thing. Web 2 is going to be port 8082. And web 3 is going to be port 8083. And we'll stop with three webs. So, now if I go docker PS, I've got three three web instances running. Web 1, web 2, web 3. I can get to it port 8081, port 8082, port 8083. And you notice each one of these has a different host name, uh, which is a docker ID in this case. So, that's kind of cool. Um, now I could add an engine X instance that would load balance between these three. Um, and it would look to these different ports. Uh, I could do a lot of different cool things. I can also now start and stop them by name. So, docker stop web 3. And now that's not going. If I go docker PS, I only have two running. If I go docker PS {dash} A, I've got three in existence, but it exited a while ago. So, now I can start web 3 again. Docker start web 3. So, that's kind of the basics of docker. And in the next video, let's get into running or building our first docker application, building our first image, so we can push it up to the repository and run it from anywhere."
+}

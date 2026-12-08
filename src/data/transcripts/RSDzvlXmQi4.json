@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 3,
+  "videoId": "RSDzvlXmQi4",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "Learn the fundamentals of C++ in a concise 10‑minute tutorial that covers its history, syntax, data types, input/output operations, control structures, functions, comments, and how to compile and run programs. This guide introduces object‑oriented concepts, namespaces, operator overloading, loops, conditionals, and practical examples with real code snippets, making it ideal for beginners seeking a solid foundation in C++ programming.",
+  "chapters": [
+    {
+      "title": "C++ Origins and Purpose",
+      "description": "An overview of C++’s history, its object‑oriented design goals, and early naming evolution.",
+      "startTime": 0.0,
+      "endTime": 30.5,
+      "slug": "c-origins-and-purpose"
+    },
+    {
+      "title": "Hello World Basics",
+      "description": "Demonstrates a minimal C++ program that prints hello world and explains file extensions.",
+      "startTime": 30.5,
+      "endTime": 70.0,
+      "slug": "hello-world-basics"
+    },
+    {
+      "title": "Preprocessor and iostream",
+      "description": "Explains the role of #include <iostream> and how it provides cout for output.",
+      "startTime": 70.0,
+      "endTime": 110.0,
+      "slug": "preprocessor-and-iostream"
+    },
+    {
+      "title": "Main Function Syntax",
+      "description": "Details the structure of int main(), return type, and function body.",
+      "startTime": 110.0,
+      "endTime": 150.0,
+      "slug": "main-function-syntax"
+    },
+    {
+      "title": "Operators and Namespaces",
+      "description": "Introduces << insertion operator, :: scope resolution, and std namespace usage.",
+      "startTime": 150.0,
+      "endTime": 210.0,
+      "slug": "operators-and-namespaces"
+    },
+    {
+      "title": "Variables and Data Types",
+      "description": "Shows how to declare variables, assigns values, and lists common data types.",
+      "startTime": 210.0,
+      "endTime": 260.0,
+      "slug": "variables-and-data-types"
+    },
+    {
+      "title": "Output Formatting with endl",
+      "description": "Illustrates how to end lines and reduce repetition using endl.",
+      "startTime": 260.0,
+      "endTime": 310.0,
+      "slug": "output-formatting-with-endl"
+    },
+    {
+      "title": "Using namespace std",
+      "description": "Shows how using namespace std simplifies code by omitting std:: prefixes.",
+      "startTime": 310.0,
+      "endTime": 360.0,
+      "slug": "using-namespace-std"
+    },
+    {
+      "title": "Input with cin",
+      "description": "Demonstrates how to read user input into variables using cin.",
+      "startTime": 360.0,
+      "endTime": 410.0,
+      "slug": "input-with-cin"
+    },
+    {
+      "title": "Loops: while, do‑while, for",
+      "description": "Explains the three loop types with examples and behavior.",
+      "startTime": 410.0,
+      "endTime": 480.0,
+      "slug": "loops-while-dowhile-for"
+    },
+    {
+      "title": "Conditional Statements: if/else/switch",
+      "description": "Covers branching with if, else if, else, and switch statements.",
+      "startTime": 480.0,
+      "endTime": 540.0,
+      "slug": "conditional-statements-if-else-switch"
+    },
+    {
+      "title": "Functions and Comments",
+      "description": "Shows how to declare functions, call them, and document code with comments.",
+      "startTime": 540.0,
+      "endTime": 590.0,
+      "slug": "functions-and-comments"
+    },
+    {
+      "title": "Compiling and Running",
+      "description": "Explains how to compile a .cpp file with g++ and execute the resulting binary.",
+      "startTime": 590.0,
+      "endTime": 601.88,
+      "slug": "compiling-and-running"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!NOTE] The video walks through core C++ topics in chronological order.\n\n### History & Naming\n- **C language**: powerful but lacked OOP support.\n- **Bjarne Stroustrup** introduced *“C with Classes”* → renamed to **C++** in 1983.\n\n### Hello World Example\n- File extension: `.cpp`.\n- `#include <iostream>` pulls in the standard I/O library.\n- `int main()` is mandatory; returns `0` on success.\n- **cout** prints to terminal using the insertion operator (`<<`).\n- `std::cout` specifies the namespace; `using namespace std;` can be used to omit the qualifier.\n\n### Operators & Overloading\n- The left‑shift operator (`<<`) is overloaded for `ostream` objects.\n- Scope resolution operator (`::`) selects a specific object or function within a namespace.\n\n### Variables & Data Types\n- Declaration: `<type> <name>;` optionally followed by an initializer.\n- Common types shown: `int`, `double`, `char`, `bool`.\n- C++ has **95 reserved keywords**; avoid using them as identifiers.\n\n### Output Formatting\n- `endl` inserts a newline and flushes the stream.\n- Example: `cout << \"Hello, World!\" << endl;` prints on its own line.\n\n### Input with cin\n- Extracts data from standard input using the extraction operator (`>>`).\n- Pattern: `cin >> variable;` stores user input into the variable.\n\n### Loops\n- **while**: checks condition before each iteration.\n- **do‑while**: executes body at least once, then checks condition.\n- **for**: combines initialization, condition, and increment in one line.\n\n### Conditional Statements\n- `if / else if / else` for branching logic.\n- `switch` evaluates an expression against multiple `case` labels; includes optional `default`.\n\n### Functions\n- Declared with return type, name, parameters, and body.\n- Example: `int add(int a, int b) { return a + b; }`.\n- Function calls pass arguments and capture returned value.\n\n### Comments\n- **Single‑line**: `// comment`\n- **Multi‑line**: `/* comment */`\n\n> [!TIP] Use comments to document code for future readers or collaborators.\n\n### Compiling & Running\n1. Compile: `g++ file.cpp -o output`.\n2. Run: `./output` (Linux/macOS) or `output.exe` (Windows).\n\n> [!IMPORTANT] Ensure the compiler is installed and added to your system’s PATH.",
+  "transcription": "## C++ Origins and Purpose\n\nC language is a powerful programming language.\nHowever, it did have one significant limitation – it lacked support for object-oriented programming.\nObject-oriented programming allows smart programmers like you to organize code into reusable units called classes.\nRecognizing this need for object-oriented programming support, Bjarne Stroustrup, a Danish computer scientist, decided to extend the capabilities of the C language.\nStroustrup initially referred to this new language as \"C with Classes.\" In 1983, the language underwent a significant transformation, leading to its new name C++.\n\n## Hello World Basics\n\nNow, let's explore the basics of C++ language in just 10 minutes. This is a basic C++ program that prints hello world in the terminal. A C++ program ends with .cpp extension. Let's break this down. The first line is #include This #include tells the compiler to include all the code from the iostream header file, which provides objects like cout to print data in the terminal Every C++ program should have a main function, just like in C A function is declared by specifying the return type of the function, which is int in this case since we are returning 0 at the end. Then the name of the function is specified, followed by\n\n## Preprocessor and iostream\n\nany arguments in parentheses, and finally the body of the function in curly brackets When I saw this line for the first time, I was like what type of sorcery is this? How are we passing data to the cout object without using parentheses, and what is the purpose of the left shift operator (<<)? Also, what does the double colon (::) mean? If you have the same questions, don't worry, I'll explain it to you. With the help of this line, we are printing \"Hello, World!\" in the terminal. In C++, this operator is called the insertion operator when used with cout. It is used to format the data according to its data type and then send it to the cout object, which displays it in the terminal. The basic function of this operator is to shift bits to the left,\n\n## Main Function Syntax\n\nEvery C++ program should have a main function, just like in C.\nA function is declared by specifying the return type of the function, which is int in this case since we are returning 0 at the end.\nThen the name of the function is specified, followed by any arguments in parentheses, and finally the body of the function in curly brackets.\n\n## Operators and Namespaces\n\nWhen I saw this line for the first time, I was like what type of sorcery is this? How are we passing data to the cout object without using parentheses, and what is the purpose of the left shift operator (<<)? Also, what does the double colon (::) mean? If you have the same questions, don't worry, I'll explain it to you.\nWith the help of this line, we are printing \"Hello, World!\" in the terminal. In C++, this operator is called the insertion operator when used with cout.\nIt is used to format the data according to its data type and then send it to the cout object, which displays it in the terminal.\nThe basic function of this operator is to shift bits to the left, but its behavior can be changed through the concept of operator overloading in C++.\nOperator overloading allows you to give different meanings to operators.\nNow, if you include multiple libraries in your code, there might be another cout object somewhere in those libraries. So, how will your compiler know which cout object to use? It knows by using this scope resolution operator ( :: ). When we write std::cout we are telling the compiler to use the cout object from the std namespace.\nThe std namespace is available through the iostream header file.\n\n## Variables and Data Types\n\nDeclaring variables in c++ is same like c language. First write the data type, then the variable name and the semicolon.\nIf you want to initialize it at the same time you can do it too using the assignment operator. Like here, I've assigned the value 10 to the lucky_number variable.\nThese are some of the data types in C++ that you can use when declaring variables.\nHere I've used int which is used to store whole numbers like 1,2,3, etc.\nThere are total 95 keywords in cpp, keywords are reserved words in programming language. These are those 95 keywords, it is important not to use these as variable names, function names, etc.\n\n## Output Formatting with endl\n\n10 is printed, but, it is not printed on the new line, that is because we are not ending our first line of the hello world.\nTo end the line, we can insert one more object after \"hello world\" that is endl object using the insertion operator.\nNow 10 will be printed on the new line.\nInstead of using the cout again to print the lucky number you can use the insertion operator after the endl object and then write the variable name. This reduces repetition and our output is still the same.\n\n## Using namespace std\n\nand we got our output, \"your lucky number is 8\" So this is how input and output works C++. What about loops? In C++, we have three types of loops. The first one is the 'while' loop. To create a while loop, simply write while followed by a condition in parentheses, like a < 5, and then enclose the code you want to execute within curly brackets. So let's print the value of a using c out and then we will increase the value of a by one using this increment operator. In a while loop, the condition is checked before each iteration, and if it's true, the loop will keep running until the condition becomes false. That is why we see 0 to 4 printed in terminal after that value becomes 5 the condition becomes false and while loop is terminated. Next up is the do-while loop. With this loop, you start by writing do and then the code within curly\n\n## Input with cin\n\nWhat about taking input from the user? How can we do that? For that we have cin object again from the std namespace.\nSo first we need to type cin then this extraction operator and then the variable in which you are going to save the input from the user.\nLet’s save it in lucky_number variable. And now let's ask the user to enter their lucky number using cout then we'll take input using cin and then we'll print the number using cout.\n\n## Loops: while, do‑while, for\n\nWhat about loops? In C++, we have three types of loops. The first one is the 'while' loop.\nTo create a while loop, simply write while followed by a condition in parentheses, like a < 5, and then enclose the code you want to execute within curly brackets.\nSo let's print the value of a using cout and then we will increase the value of a by one using this increment operator.\nIn a while loop, the condition is checked before each iteration, and if it's true, the loop will keep running until the condition becomes false. That is why we see 0 to 4 printed in terminal after that value becomes 5 the condition becomes false and while loop is terminated.\nNext up is the do-while loop. With this loop, you start by writing do and then the code within curly brackets.\nAfter that, you add while followed by a condition in parentheses. In a do-while loop, the code is executed at least once, regardless of the condition.\nThen, the condition is checked, and if it's false, the loop won't run again.\nLast but not least, we have the for loop. To create a for loop, you start with the keyword 'for' and then provide the initialization of a control variable, like int i=0; followed by a semicolon.\nNext, you specify the condition, such as 'i < 5'. The loop will continue as long as this condition is true.\nThen if we want to increment or decrement our control variable, like i++ will increase its value by one after every successful execution of the for loop. As compared to other loops , for loop provides you more control over the loop.\nHere we are printing the value of i, till it is less then 5 using the for loop.\n\n## Conditional Statements: if/else/switch\n\nNow, let's move on to conditional statements in C++. The first one is the 'if' statement.\nTo write an 'if' statement, use the keyword 'if', followed by a condition in parentheses.\nThen enclose the code to be executed if the condition is true within curly brackets. For example, if twitter > threads, we print 'Twitter won!!' and we see it in our terminal.\nIf the condition is false, we can add an 'else' statement to execute alternative code, such as printing 'Threads won!'.\nLets increase the value of threads and now threads won is printed. By adding multiple conditions using the 'else if' keyword, we can handle various cases.\nAnother useful conditional statement is the 'switch' statement. It allows you to select which statements to execute from a group of options.\nLet's say we have a variable no_of_likes initialized to 10. We can use the 'switch' statement with different cases, such as 'case 10', followed by the statements for that case.\n\n## Functions and Comments\n\nNow let's explore functions by creating one to add two numbers.\nTo declare a function, specify the return data type, followed by the function name and the parameters in parentheses.\nIn our case, we'll take two numbers as parameters and store them in integer variables.\nThen we enclose the code within curly brackets and use the 'return' keyword to return the sum.\nTo call this function and save the result of the addition, we can declare one variable. Then we can assign the value returned by the function to that variable, and provide the two numbers as arguments.\nAnd there you have it! In our terminal, we can see the addition of those two numbers.\nBut what if you want to add some notes or explanations in your code for yourself or other developers? That's where comments come in!\nComments are lines of text that are ignored by the compiler and are for human understanding only. There are two types of comments in C++: Single-line comments starting with // and Multi-line comments between /* */.\n\n## Compiling and Running\n\nAt last to compile your c++ program type g++ then your file name for example hello_word.cpp and then -o then the name you want for the output file for example hello and hit enter.\nThis will create an executable file.\nType ./ and then output file name to run your c++ program. So That's it for C++ in 10 minutes."
+}

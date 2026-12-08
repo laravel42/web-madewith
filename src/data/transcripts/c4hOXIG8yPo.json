@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 3,
+  "videoId": "c4hOXIG8yPo",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial explains how to design, declare, and invoke methods in C#, covering the structure of a method signature, the distinction between static and instance methods, parameter handling, return types, and practical examples such as printing even numbers and adding integers. It guides beginners through creating reusable logic, choosing access modifiers, understanding when to use static versus instance contexts, and demonstrates how to pass arguments and capture return values for real‑world applications.",
+  "chapters": [
+    {
+      "title": "Introduction to Methods",
+      "description": "Overview of why methods are essential and their role in C# programs.",
+      "startTime": 0.0,
+      "endTime": 60.0,
+      "slug": "introduction-to-methods"
+    },
+    {
+      "title": "Method Signature Components",
+      "description": "Breakdown of attributes, access modifiers, return type, name, parameters, and body.",
+      "startTime": 60.0,
+      "endTime": 120.0,
+      "slug": "method-signature-components"
+    },
+    {
+      "title": "Creating a Simple Method",
+      "description": "Step‑by‑step example of defining an even‑number printer method.",
+      "startTime": 120.0,
+      "endTime": 180.0,
+      "slug": "creating-a-simple-method"
+    },
+    {
+      "title": "Calling the Method from Main",
+      "description": "Demonstrates invoking the method within the main entry point.",
+      "startTime": 180.0,
+      "endTime": 240.0,
+      "slug": "calling-the-method-from-main"
+    },
+    {
+      "title": "Static vs Instance Methods – Overview",
+      "description": "Explains key differences and when each is used.",
+      "startTime": 240.0,
+      "endTime": 300.0,
+      "slug": "static-vs-instance-methods-overview"
+    },
+    {
+      "title": "Converting to Static Method",
+      "description": "Shows syntax change and resulting compile‑time behavior.",
+      "startTime": 300.0,
+      "endTime": 360.0,
+      "slug": "converting-to-static-method"
+    },
+    {
+      "title": "Invoking Static Methods via Class Name",
+      "description": "Illustrates calling a static method without an instance.",
+      "startTime": 360.0,
+      "endTime": 420.0,
+      "slug": "invoking-static-methods-via-class-name"
+    },
+    {
+      "title": "Adding Parameters for Flexibility",
+      "description": "Modifies the even‑number method to accept an upper limit parameter.",
+      "startTime": 420.0,
+      "endTime": 480.0,
+      "slug": "adding-parameters-for-flexibility"
+    },
+    {
+      "title": "Returning Values – The Add Method Example",
+      "description": "Creates a method that adds two integers and returns the result.",
+      "startTime": 480.0,
+      "endTime": 540.0,
+      "slug": "returning-values-the-add-method-example"
+    },
+    {
+      "title": "Using Return Values in Code",
+      "description": "Shows how to store and use the returned sum from the add method.",
+      "startTime": 540.0,
+      "endTime": 600.0,
+      "slug": "using-return-values-in-code"
+    },
+    {
+      "title": "Recap of Method Essentials",
+      "description": "Summarizes signature structure, static/instance distinctions, and practical usage patterns.",
+      "startTime": 600.0,
+      "endTime": 660.0,
+      "slug": "recap-of-method-essentials"
+    },
+    {
+      "title": "Future Topics Preview",
+      "description": "Hints at upcoming lessons on access modifiers, attributes, and deeper class design.",
+      "startTime": 660.0,
+      "endTime": 799.32,
+      "slug": "future-topics-preview"
+    }
+  ],
+  "summary": "## Key Concepts\n\n- **Method Signature**: attributes, access modifier, return type, name, parameters, body.\n- **Return Types**: `void` vs concrete types (e.g., `int`).\n- **Parameters**: optional, enable flexibility; passed by value unless otherwise specified.\n- **Static Methods**:\n  > [!TIP] Use when the method does not rely on instance state.\n  - Called via class name (`Program.EvenNumbers()`).\n  - Cannot be invoked through an object instance.\n- **Instance Methods**:\n  > [!NOTE] Require creating an object (`var p = new Program();`).\n  - Accessed via the instance (`p.Add(10,20)`).\n- **Access Modifiers**: `public`, `private`, etc. (explained in later lessons).\n- **Practical Example – Even Numbers**:\n  > [!IMPORTANT] Shows method creation, invocation, static vs instance toggle, and parameter usage.\n- **Practical Example – Add Method**:\n  > Demonstrates returning a value and storing the result for further use.\n\n## Takeaways\n\n1. Define clear, reusable logic inside methods.\n2. Choose `static` when state‑independent; otherwise keep as instance.\n3. Use parameters to make methods adaptable.\n4. Capture return values in variables for downstream processing.",
+  "transcription": "## Introduction to Methods\n\nhello welcome to presume Technologies I'm wut this is part 16 methods in C in this session we will be talking about the basic structure of a method in C and the difference between static and instance methods now the first question is why methods why do we need to use methods methods are actually very useful because they allow you to Define your logic once and use it at many places because of this they make the main of your application much easier and methods are also called as functions these terms are used interchangeably if you look at a method signature it has got several pieces in that it has attributes access modifiers written type method name parameters and Method body we will discuss about attributes and access modifiers in detail in a later session written type the method can have any valid written\n\n## Method Signature Components\n\ntype it could be any data type in CA okay if you don't want your method to return anything then it can be voy method name can be any valid name except the reserved keywords in C parameters you can pass parameters to your method if you don't want you know pass parameters they're again optional and obviously the body contains any valid C statements let's look at an example now all this while you know we have been writing all of a code in the within the main method okay but it's also possible that we can write our own method and call it for example let us say I want you to write a function you know which can print even numbers okay it's very easy to do for example let's write that function okay as we discussed a function will have attributes which are optional we will talk about attributes in a later session access modifiers we will talk\n\n## Creating a Simple Method\n\nabout access modifiers as well in a later session but for now let's use the public access modifier now when we say the access modifier is public then that means that method can be called from anywhere okay there are other types of access modifiers like private protected internal protected internal Etc which we will be talking about in a very great detail in a later session now you can specify the return return type of your method after the XIs modifier if you don't want your function to return anything then you can specify the return type as void void meaning the method does not return anything back and then the name of your function since we are calculating even numbers here you know maybe we will call this even numbers function and I don't want to pass any parameters to this function so open and close parenthesis and then this is the body of\n\n## Calling the Method from Main\n\nthe function opening brace and closing brace now let's say I want to print even numbers from 0 to 20 using this function so how do I do that so we will declare a variable and start is equal to zero and while start is less than or equal to 20 console. R line start and then we need to increment start by two so if you look at this function this is a pretty simple function you know which will print even numbers okay now we defined the logic of calculating even numbers on and then we can call this function anywhere we want it\n\n## Static vs Instance Methods – Overview\n\nokay let's say for example I want to call this function in my main method how do I do that okay I need to create an instance if you look at this function this function and this main function there's a slight difference okay uh one difference is this main method does not have an access modifier we will have an access modifier okay now another difference is this method the even numbers method does not have a static keyword in its declaration whereas the main method has a static keyword now this is one of the differences between static methods and see this method is called an instance method whereas this method is called as a static method okay now if I have to invoke this method which means if I have to call this method okay I have to use an instance of this class this method even numbers is present in program class and since we don't have a static modifier in the signature of this class you know this\n\n## Converting to Static Method\n\nmethod is called as an instance method if you have a static keyword then that method is called as a static method okay so if you have to invoke an instance method then you have to create an instance of that class when I say an instance it's nothing but an object of the class in cop the way we create an object of the class is using the new keyword so this method is present in this class and this is an instance method and to that we first have to create an instance of this program class so program let's say p equals new program so p is an object of program class and now if I have to invoke my even numbers class P dot even numbers so that's one of the difference between a static method and an instance method if if you have to invoke an\n\n## Invoking Static Methods via Class Name\n\ninstance method you create an instance of that class and on the instance of that class you invoke this method using the dot operator okay if I go ahead and run this obviously it will print even numbers from 1 till 20 now if I have to make this method you know this is like an instance method let's make the static so in order to make the static how do we do that just include the static keyword public static void even numberb so now this method is a static method and look at this the moment I type the static keyword here and when this method has become the static method we get a compilation error okay even numbers cannot be even program. even numbers cannot be accessed with an instance reference qualify it with a type name instant okay so in which type is this method present in a type called program\n\n## Adding Parameters for Flexibility\n\nokay so if your method is a static method then to invoke that method you cannot do that on an instance of the class instead you use the name of the class classes you know so in this case it's program since this is a static method program. even numbers so we call it on the name of the class so now again the output would be the same except that we made this method a static method now if you look at this method we have the access modifier we have the static modifier and the written type and the name of the method and we don't have any parameters since we don't have any parameters anywhere we call this method it can only print even numbers until 20 let's say we want to give the flexibility for the users to determine until what number they want to print even numbers you know that flexib ability you can provide by passing it\n\n## Returning Values – The Add Method Example\n\nparameters let's say for example I want to print even numbers till 30 then if I pass 30 to this method it should be able to print until 30 and maybe in another program in another application I want to print even numb till 50 then I pass in 50 instead of 30 but the logic Remains the Same except that we want to enable the capability of passing in parameters so it calculates and returns even numbers back okay so let's go ahead and see how to pass parameters so to this method I want to pass maybe we will call this target until which Target number okay so instead of hard coding okay I want to print numbers till 20 I want till the target so that's it now we have passed this 30 for this one for this target variable parameter so it's going to print numbers until 30 and if later in my program I want to\n\n## Using Return Values in Code\n\nprint till 50 I can just call that method and pass 50 okay now if you look at this parameter method it's not returning anything it's just printing those um values there let's say for example I want to write another method maybe an ad method public and the return type of the method in this case is end and I'm going going to call this add and first number comma and second number so what should this method do this this method should add those two numbers and return their sum so return first number plus second number so if you look at this method this method is actually taking in two parameters adding them together and then returning the sum back to the calling\n\n## Recap of Method Essentials\n\nprogram to the calling method so here the written type of the method is integer here the written type of the method is void now since I don't have a static keyword in this method this is an instance method and to invoke this add method you cannot do it on the name of the class you have to create an instance of the class program P equals new program P do add now if you look at the intellisense you know the return type of this add method is integer okay if you give it 10 comma 20 it's going to add those two numbers 10 + 20 30 and then give back 30 to you so 10 comma 20 so what's coming back an integer is coming back so I can create a variable and hold the result in this variable so whatever this method returns I'm ining that in this variable and what else can\n\n## Future Topics Preview\n\nyou do whatever if you want to print that you can print if you want to save it to the database you can do so so console right line sum is equal to S that's it so this program prints even numbers till 30 and adds 10 + 20 and prints that sum which is 30 okay so we have seen the signature you know the basic signature of a method which consists of attributes access modifiers written type written type can be vo and a method name any valid method name and parameters which are again optional and then method body and we also have seen you know the difference between static and instance method when a method declaration includes a static modifier then we that method is set to to be a static method"
+}

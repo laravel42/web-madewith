@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 3,
+  "videoId": "IFayQioG71A",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This concise guide walks viewers through the core fundamentals of C# programming, covering setting up a Visual Studio console project, writing and running code, printing output, declaring variables of primitive types, string concatenation, defining and invoking functions (including static vs instance), using conditional statements with if/else and switch, working with arrays and lists, looping constructs such as foreach, for, while, and do‑while, adding comments and documenting code, creating enums and classes, managing access modifiers, and…",
+  "chapters": [
+    {
+      "title": "Intro & Environment Setup",
+      "description": "How to start a C# console project in Visual Studio.",
+      "startTime": 0.0,
+      "endTime": 11.5,
+      "slug": "intro-environment-setup"
+    },
+    {
+      "title": "Printing Output",
+      "description": "Using Console.WriteLine to display messages.",
+      "startTime": 11.5,
+      "endTime": 28.0,
+      "slug": "printing-output"
+    },
+    {
+      "title": "Variables and Types",
+      "description": "Declaring variables of primitive types.",
+      "startTime": 28.0,
+      "endTime": 59.5,
+      "slug": "variables-and-types"
+    },
+    {
+      "title": "Functions",
+      "description": "Defining and calling functions, static vs instance.",
+      "startTime": 59.5,
+      "endTime": 118.0,
+      "slug": "functions"
+    },
+    {
+      "title": "Conditionals",
+      "description": "If statements, logical operators, switch.",
+      "startTime": 118.0,
+      "endTime": 180.5,
+      "slug": "conditionals"
+    },
+    {
+      "title": "Collections",
+      "description": "Arrays, lists and their differences.",
+      "startTime": 180.5,
+      "endTime": 245.0,
+      "slug": "collections"
+    },
+    {
+      "title": "Loops",
+      "description": "For each, for, while, do‑while loops.",
+      "startTime": 245.0,
+      "endTime": 310.5,
+      "slug": "loops"
+    },
+    {
+      "title": "Comments & Documentation",
+      "description": "Using comments and clean code practices.",
+      "startTime": 310.5,
+      "endTime": 350.0,
+      "slug": "comments-documentation"
+    },
+    {
+      "title": "Enums, Classes & Accessors",
+      "description": "Defining enums, classes, access modifiers and scope.",
+      "startTime": 350.0,
+      "endTime": 415.0,
+      "slug": "enums-classes-accessors"
+    },
+    {
+      "title": "Accessors & Scope",
+      "description": "Public, private, member variables and scope rules.",
+      "startTime": 415.0,
+      "endTime": 480.5,
+      "slug": "accessors-scope"
+    },
+    {
+      "title": "Wrap Up",
+      "description": "Final thoughts, next steps, encouragement.",
+      "startTime": 480.5,
+      "endTime": 655.4,
+      "slug": "wrap-up"
+    }
+  ],
+  "summary": "## Getting Started\nThe video walks through setting up a simple **C# console application** in Visual Studio (free version). After creating the project you’ll see a `Main` method – press the green *Start* button to compile and run. Adding `Console.ReadKey()` keeps the window open so you can read output.\n\n## Printing & Basic Types\nTo print text use:\n```csharp\nConsole.WriteLine(\"Hello World\");\n```\nVariables are declared with a **type**, name, and optional value:\n- `int i = 56;` – whole numbers\n- `float f = 3.14f;` – single‑precision floats\n- `double d = 2.71828;` – double precision\n- `bool b = true;`\n- `char c = 'A';`\n- `string s = \"text\";\nStrings can be concatenated with `+`.\n\n## Functions (Methods)\nDeclare a method with return type, name, and parameters:\n```csharp\nvoid SayHi() { … }\nint Volume(int inches) => 2 * 3.14159 * inches;\n```\nStatic methods can be called directly from `Main`; non‑static ones need an instance or must be made static.\n\n## Conditionals\nUse `if`, `else if`, and `else`:\n```csharp\nif (i < 10) { … }\n```\nComparison operators: `<, >, <=, >=, ==, !=`. Combine with `&&` (and) or `||` (or). Parentheses group conditions. A `switch` offers a cleaner alternative for discrete values.\n\n> [!TIP]\n> Keep conditional logic simple; if it grows complex, consider refactoring into separate methods.\n\n## Collections\nArrays hold fixed‑size collections:\n```csharp\nint[] nums = new int[5]; // all zeros by default\n```\nLists grow dynamically:\n```csharp\nList<string> names = new List<string>();\nnames.Add(\"Alice\");\n```\nBoth use type parameters (`<T>`).\n\n## Loops\nIterate with `for`, `while`, or `foreach`:\n```csharp\nfor (int i = 0; i < 10; i++) { … }\n```\nUse loops to process arrays, lists, or perform repeated actions.\n\n## Comments & Documentation\nSingle‑line: `// comment`. Block: `/* … */`. Good code should be readable without comments; rename variables instead of commenting their purpose.\n\n## Enums, Classes & Accessors\nDefine an enum for named constants:\n```csharp\nenum Color { Red, Green, Blue }\n```\nCreate a class with fields and methods:\n```csharp\nclass Person {\n    public string Name;\n    private int age;\n}\n```\nAccess modifiers: `public` (visible everywhere) vs. `private` (inside the class only). Variable scope is limited to the block where it’s declared.\n\n> [!IMPORTANT]\n> Mixing static and instance members without clear intent can lead to confusing code; keep them separate.\n\n## Wrap‑Up\nThe video covers core C# concepts: setup, I/O, variables, methods, conditionals, collections, loops, comments, enums, classes, and access control. Use these fundamentals as a foundation for deeper topics such as inheritance, LINQ, async/await, and Unity integration.",
+  "transcription": "## Intro & Environment Setup\n\nIn this video we’re going to learn C# basics in just 10 minutes. Variables, ifs, functions, classes and more. Alright let’s begin.\n\n[Music]\n\nOkay so let’s learn the basics on how to write C# code now the first thing you need is somewhere to write and compile your code. The easiest way is simply to use Visual Studio which has a free version creating a simple console app is the easiest way to start playing around and writing some C#. When you do you have the basic starting file with the main function and you can press the start button up here to run your code and as soon as you do the code compiles and yep it runs it opens the window. It costs now in this channel I cover a game development in Unity which runs the code pretty much exactly the same except it does in a game engine rather than a console app.\n\n## Printing Output\n\nLet’s write some code something that you will use all the time is simply printing a message so you can do that by accessing the console and running the right line function and then just write something so just like this and hit compile and yep it runs the code it prints a message and it causes immediately. Now you can stop it from quitting instantly by adding a simple Console.ReadKey so run again and if there it is now the console doesn’t close instantly so you can easily verify the output.\n\n## Variables and Types\n\nOne of the core fundamentals of programming are variables which are containers of data so to define a variable first you write type then the name and then optionally you can initialize it with a value. This variable is of type int it's named i and has the value 56. There’s a multitude of types you can use for your variables so you have ints for whole numbers, floats for floating-point numbers, double is also a floating-point number but doing more precision though for boolean logic so values like true and false char for a character and string for a string of characters or text. Those are the basic types and you'll learn more as you go on. You can do a simple string concatenation with plus so for example here print that message then plus the i and yep there's the output printing our variable contents.\n\n## Functions\n\nAnother fundamental building block are functions so you define a function by first writing the return type now if you want to return nothing you can simply use void then you the name of the function and then you have parameters within the parentheses if there are any. This function here returns nothing and takes no parameters and this one takes an in parameter and returns a volume to use a function you simply write the function name and then the parameters inside the parentheses if there are any. This is related to the fact that we are calling a non-static function from inside a static function static SAR a bit more advanced so don’t worry about them for now but in here you can simply fix it by making these two also static so you can call a function like this or our second function and we pass in the perimeters within our parenthesis. If a function has a return value you can also store it in a simple variable.\n\n## Conditionals\n\nLet’s learn about ifs and conditions so it’s very simple you just write the if keyword then you write your condition and then you open and close a code block. A condition is anything that evaluates on to a point so you can do comparisons like this so I less than 10 you can do greater than you can do equal to less than or equal to greater than or equal to and not equal to so the exclamation point here means is not you can also count function so down here we have a function that returns a boolean so we can also call this and again we can use an exclamation point to invert the result then you can also combine conditions so mainly you do that with an end which is two ampersands or an or using two pipes. Here this whole thing won’t be true if I is under 10 and I equals 5 then you can also group conditions by using parentheses. Another way of doing conditional logic is with a switch so you do a switch on something and then you have the various cases depending on the value inside here.\n\n## Collections\n\nYou have collections like arrays those are our data types that hold a collection of variables so to define an array you write the type of the array and then square brackets. Here we have an array of int and now by default the array won’t be set to null so we need to initialize it and to initialize an array with you know of our array type and in here we need to give it a size and let’s say five positions that can hold five ends and all those positions are set to zero which is a default. You can also omit the size and initialize the array right in here. If you need something with a dynamic size you can use lists so you're right listen and the type inside the angle brackets and again by default this won’t be known so we need to create the object.\n\n## Loops\n\ngroup conditions by using parentheses so here we are testing if I is under 0 and I equals 5 or I bigger than 10 and I equals 15 so first this one evaluates and this one evaluates and then you evaluate the entire or so you write your condition and then you have the codon walk which runs if this is true so in this case 5 is under 10 so if we run it there you go we have true then after the codon walk we can also add skee world and another code walk so this is what we'll return if the condition is not true so here make this 15 set so this won't be false any of there you go we have our fault another way of doing conditional logic is with a switch so you do a switch on something and then you have the various cases depending on the value inside here so you write case then the value on this case then in here you write for every code you want and then you do a break to indicate the end of the case you also have the special default which is the code that won't run\n\n## Comments & Documentation\n\nYou can write comments in a single line with two forward slashes or you can do this to open or close comments. Comments are useful for adding some text in your code however do keep in mind clean code principles so I the only your code should be fully and easily understood without any comments if it's not then go and rename your variables to make it the code intent more clear.\n\n## Enums, Classes & Accessors\n\nYou can define your own types and one of the more useful ones are in yems so you write the keyword in them then the name so this is an enumeration of certain specific values. We have this variable with this type meaning it can hold these possible values for example enums are extremely useful for doing a simple switch on a bunch of specific states and C# being in object-oriented language means that you can create your own quests so write the keyword and then the name then you can create an object of this type by first defining the type then the name and then you do a new and you instantiate your object. By default you have a parameter unless constructor but you can also write your own.\n\n## Accessors & Scope\n\nWhich are accessories and scope now for accessor z' you have mainly public and private private means that this function is only accessible from inside this class so if up here I try to access that function there you go there is an error because that function is private but if I swap it to public now I can access that in here. Variable scope a variable this find inside a function only exists inside this function so here we’re defining an int variable named i and then we are calling this function and here we have an error because I does not exist whilst inside of this go it's defined here so the variable only exists from here to down here.\n\n## Wrap Up\n\nclose comments now comments are useful for adding some text in your code however do keep in mind clean code principles so I the only your code should be fully and easily understood without any comments if it's not then go and rename your variables to make it the code intent more clear you can define your own types and one of the more useful ones are in yems so you write the keyword in them then the name so this is an enumeration of certain specific values so we have this variable with this type meaning it can hold these possible values for example enums are extremely useful for doing a simple switch on a bunch of specific states and c-sharp being in object-oriented language means that you can create your own quests so write the keyword and then the name then you can create an object of this type by first defining the type then the name and then you do a new and you instantiate your object now by default you have a parameter unless constructor but you can also write your own just like that and then inside your class you can do anything you like like defining feelings and functions so just like that then something very important which are accessories and scope now for accessor z' you have mainly public and private private means that this function is only accessible from inside this class so if up here I try to access that function there you go there is an error because that function is private but if I swap it to public now I can access that in here and if you don't specify anything like for example on this void main' then the default won't be private now these accessories can be applied to functions but also to all of these feelings so these films are private so I cannot go up here and modify it there you go an error and now regarding variable scope a variable this find inside a function only exists inside this function so here we're defining an int variable named I and then we are calling this function and here we have an error because I does not exist whilst inside of this go it's defined here so the variable only exists from here to down here so in order to use a variable over several functions you can find up here as a member variable and just like this now we can use this a my down here alright so that's the basics of c-sharp in just ten minutes these are the absolute basics so if you want to learn more then check the playlist linked in the description where I covered some more advanced topics in greater detail now programming is all about experience so go ahead and write some code like the video if you found it helpful and subscribe the channel for more videos person equation having it comes and I'll see you next time [Music]"
+}

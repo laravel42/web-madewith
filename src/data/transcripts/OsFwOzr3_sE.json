@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 3,
+  "videoId": "OsFwOzr3_sE",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial explains how to use TypeScript classes for object-oriented programming, covering class declaration, property typing, constructor initialization, method creation, instance instantiation, array typing with class instances, and access modifiers to control property visibility. It demonstrates practical code examples, compiling with tsc watch, and shows how to enforce type safety when working with arrays of custom objects.",
+  "chapters": [
+    {
+      "title": "Introduction and Class Basics",
+      "description": "Overview of classes in TypeScript and their similarity to JavaScript.",
+      "startTime": 0.0,
+      "endTime": 52.0,
+      "slug": "introduction-and-class-basics"
+    },
+    {
+      "title": "Defining Properties and Types",
+      "description": "Specifying property names and their TypeScript types.",
+      "startTime": 52.0,
+      "endTime": 104.0,
+      "slug": "defining-properties-and-types"
+    },
+    {
+      "title": "Constructor Initialization",
+      "description": "Using constructors to assign initial values when creating instances.",
+      "startTime": 104.0,
+      "endTime": 156.0,
+      "slug": "constructor-initialization"
+    },
+    {
+      "title": "Assigning Properties Inside Constructor",
+      "description": "Mapping constructor arguments to class fields.",
+      "startTime": 156.0,
+      "endTime": 208.0,
+      "slug": "assigning-properties-inside-constructor"
+    },
+    {
+      "title": "Adding Methods to a Class",
+      "description": "Creating a method that returns a formatted string.",
+      "startTime": 208.0,
+      "endTime": 260.0,
+      "slug": "adding-methods-to-a-class"
+    },
+    {
+      "title": "Instantiating Objects",
+      "description": "Creating Invoice instances using `new`.",
+      "startTime": 260.0,
+      "endTime": 312.0,
+      "slug": "instantiating-objects"
+    },
+    {
+      "title": "Compiling with tsc Watch",
+      "description": "Using TypeScript compiler to watch for changes.",
+      "startTime": 312.0,
+      "endTime": 364.0,
+      "slug": "compiling-with-tsc-watch"
+    },
+    {
+      "title": "Typing Arrays of Class Instances",
+      "description": "Restricting array contents to Invoice objects.",
+      "startTime": 364.0,
+      "endTime": 416.0,
+      "slug": "typing-arrays-of-class-instances"
+    },
+    {
+      "title": "Public Properties and Mutability",
+      "description": "Demonstrating property changes after instantiation.",
+      "startTime": 416.0,
+      "endTime": 468.0,
+      "slug": "public-properties-and-mutability"
+    },
+    {
+      "title": "Access Modifiers and Encapsulation",
+      "description": "Introducing private/protected to control property visibility.",
+      "startTime": 468.0,
+      "endTime": 529.08,
+      "slug": "access-modifiers-and-encapsulation"
+    }
+  ],
+  "summary": "## Class Basics\n- In TypeScript, a `class` is a blueprint for creating objects. A class declaration looks like: ```ts\nclass Invoice {\n  // properties and methods here\n}\n```\n- Properties are defined inside the class body and must have a type.\n- Example: `client: string; details: string; amount: number;`.\n- Without initial values, TypeScript will raise errors until you provide them or initialize them in a constructor.\n\n## Constructor Initialization\n- The constructor is a special method that runs when an instance is created. It takes parameters and assigns them to the class’s properties:\n```ts\nconstructor(c: string, d: string, a: number) {\n  this.client = c;\n  this.details = d;\n  this.amount = a;\n}\n```\n- This pattern allows each `Invoice` instance to have unique values.\n\n## Adding Methods\n- Methods are functions defined inside the class that can use `this` to refer to the current instance. Example:\n```ts\nprintDetails() {\n  return `${this.client} - ${this.details}: £${this.amount}`;\n}\n```\n- Call a method on an instance: `inv1.printDetails();`.\n\n## Instantiating Objects\n- Create instances with the `new` keyword and pass constructor arguments:\n```ts\nconst inv1 = new Invoice('Mario', 'Work on Mario website', 250);\nconst inv2 = new Invoice('Luigi', 'Work on Luigi website', 300);\n```\n- Use `console.log(inv1);` to inspect the object.\n\n## Compiling with tsc Watch\n- Compile TypeScript files using:\n```bash\ntsc --watch\n```\n- This keeps the compiler running and updates the JavaScript output as you save changes.\n\n## Typing Arrays of Class Instances\n- Declare an array that only accepts `Invoice` objects:\n```ts\nlet invoices: Invoice[] = [];\n```\n- Adding a non‑`Invoice` value will cause a compile error, ensuring type safety when iterating or rendering.\n\n> [!TIP]\n> Use explicit array types (`Invoice[]`) to benefit from TypeScript’s static checks and IntelliSense.\n\n## Public Properties & Mutability\n- By default, class properties are `public`, meaning they can be read and modified after instantiation:\n```ts\ninv1.client = 'Yoshi';\ninv2.amount = 400;\n```\n- Changing the type of a property (e.g., setting `amount` to a string) is prohibited because the property’s type was declared as `number`.\n\n## Access Modifiers and Encapsulation\n- To prevent accidental modification, you can use access modifiers (`private`, `protected`) in future lessons. Currently, all properties are publicly mutable.",
+  "transcription": "## Introduction and Class Basics\n\nOkay then gang so now I'd like to talk about classes in TypeScript. Now classes in TypeScript are very similar to classes in JavaScript, so I'm not going to go from the very beginning and explain exactly what a class is and how it works. I would expect you to already know the basics; if you don't, I've got a whole series all about object-oriented JavaScript on this very channel, so I'll leave the link to that down below. Anyway, a class is basically a blueprint for an object, right? So if we wanted to create some kind of invoice object or several invoice objects for our app, we could create a class called Invoice to structure those objects. To do that we'd use the `class` keyword, then give our class a name which I'm going to call Invoice and then inside the class we could define the different properties that Invoice objects would have.\n\n## Defining Properties and Types\n\nFor example, I might have a client property to say who the invoice is going to and I'd also define the type of this property. In my example that's going to be a string. I'm also going to do a details property, and that is going to be a string as well, and then finally an amount property which will be a number. Okay now right now we have errors on each of these three things and that's because we're not initializing values for them.\n\n## Constructor Initialization\n\nTo initialize values for these we could either set them equal to something right here but I'm not going to do that because every invoice object would have maybe a different client value. Instead, I'm going to initialize those values inside a constructor so that whenever we create a new invoice object we can pass in three different values for these three properties. So let's do that. I'm going to say `constructor` right here and inside we need to pass three values: the first one c for clients (and no other reason is going to be a string), the second one d for details is also going to be a string, and the third one a for amount is also going to be a number. Okay so inside this constructor we can take these parameters that we take in c d and a and assign those values to these properties.\n\n## Assigning Properties Inside Constructor\n\nSo let's say `this` to refer to the instance of the object that we're creating based on this class, and then give it the client value of c that we take in. Then I'll say `this.details = d` and finally I'll say `this.amount = a`. So now whenever we create a new Invoice object based on this class the constructor is going to run; it's going to take in the three values we pass into it and assign them to these three properties: client, details, and amount.\n\n## Adding Methods to a Class\n\noutput the details so we'll say this dot details okay so that's all that's doing it's just returning a simple string which is formatting these different properties in a string okay so now we have our class what if we want to instantiate that class and create an object based on it well all we do is say something like const in one stands for invoice one and set it equal to a new invoice much like we would in javascript so we need to pass in three arguments one for each of these c d and a so the first one is the client so i would pass in a string for that for example mario could be the client the second one is going to be the details so i'll say work on the mario website and the third one is going to be the amount in pounds so\n\n## Instantiating Objects\n\nSo now we have our class. What if we want to instantiate that class and create an object based on it? Well all we do is say something like `const inv1 = new Invoice(...)`. We need to pass in three arguments: one for each of these c, d, and a. The first one is the client; I would pass in a string for that—for example Mario could be the client. The second one is going to be the details, so I'll say work on the Mario website, and the third one is going to be the amount in pounds, so I'll say 250.\n\n## Compiling with tsc Watch\n\nNow we're creating a new instance of this Invoice object based on this class and it's going to return that new object in inv1. I'm going to do one more, duplicate that and change this to inv2, changing Mario to Luigi and the amount to 300 because I don't like him as much as Mario. Now we have these two invoices; let me just log them to the console. I'm going to say `console.log(inv1)` and `console.log(inv2)`. Save that and come over here, if I refresh it's not working because I haven't compiled this. So let me open up my terminal and then I'm going to say `tsc --watch` and that's going to compile for me.\n\n## Typing Arrays of Class Instances\n\nNow the cool thing about using these classes for objects is that if we wanted to in the future, we could create maybe an array and only allow invoice objects in the array—much like we did string arrays or boolean arrays where only that type is allowed. So let me just get rid of this and say `let invoices = []`. Now I could give it a type by saying something like `Invoice[]`. Then only Invoice instances can be pushed. If I tried to push a string, it wouldn't compile.\n\n## Public Properties and Mutability\n\nconsole.log the invoices so we can have a look at them in the console over here and we can see now we have an array with two invoice objects inside it pretty cool right so now we can kind of use our classes with arrays as well to limit what kind of objects can be added to arrays so in the future i could make a whole array of different invoices and i could be certain that all of the objects in that array are of invoice type when i'm cycling through them so i can maybe output them to the dom in the same way now by default when we create objects using this class all of the different properties right here are public on the class meaning that whenever we create a new instance of that class we can access all of the properties and we can change them as well so for example i could say in one dot\n\n## Access Modifiers and Encapsulation\n\nclient is now equal to yoshi and that would be absolutely fine i could also say inf 2 dot amount is now equal to 400. by the way i couldn't change the type of them i couldn't change this into a string because we've already said that amount must be a number so we can't change that but we can't access and change all of the different properties so now if i come down here and say console.log in one and in two we're going to see those different values inside those objects so if we take a look we now see 400 over here and we see yoshi over here now we don't always want that to happen we don't always want to allow ourselves or other developers to change these properties later on in the code so in typescript much like javascript we can use access modifiers to limit that and we're going to see those in the next video"
+}

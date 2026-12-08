@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 3,
+  "videoId": "8jazNUpO3lQ",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial walks through building a simple linear regression model in Python using scikit‑learn to predict house prices based on square footage. It covers data loading with pandas, visualizing relationships with matplotlib, training the model, interpreting coefficients, making predictions for new values, exporting results to CSV, and extending the approach to batch predictions. The video demonstrates practical code snippets, explains core concepts like slope and intercept, and provides a hands‑on exercise for further practice.",
+  "chapters": [
+    {
+      "title": "Introduction & Problem Statement",
+      "description": "Outlines the goal of predicting home prices from area using simple linear regression.",
+      "startTime": 0.0,
+      "endTime": 30.5,
+      "slug": "introduction-problem-statement"
+    },
+    {
+      "title": "Visualizing Data & Choosing a Line",
+      "description": "Shows how to plot scatter points and discuss line fitting.",
+      "startTime": 30.5,
+      "endTime": 70.0,
+      "slug": "visualizing-data-choosing-a-line"
+    },
+    {
+      "title": "Error Minimization Concept",
+      "description": "Explains how the optimal line minimizes squared errors.",
+      "startTime": 70.0,
+      "endTime": 120.0,
+      "slug": "error-minimization-concept"
+    },
+    {
+      "title": "Mathematical Background",
+      "description": "Introduces the linear equation y = mx + b and variable roles.",
+      "startTime": 120.0,
+      "endTime": 170.0,
+      "slug": "mathematical-background"
+    },
+    {
+      "title": "Setting Up Python Environment",
+      "description": "Launches Jupyter and imports necessary libraries.",
+      "startTime": 170.0,
+      "endTime": 210.0,
+      "slug": "setting-up-python-environment"
+    },
+    {
+      "title": "Loading Data with Pandas",
+      "description": "Shows how to read CSV into a DataFrame.",
+      "startTime": 210.0,
+      "endTime": 260.0,
+      "slug": "loading-data-with-pandas"
+    },
+    {
+      "title": "Exploratory Scatter Plot",
+      "description": "Creates and customizes a scatter plot of area vs price.",
+      "startTime": 260.0,
+      "endTime": 320.0,
+      "slug": "exploratory-scatter-plot"
+    },
+    {
+      "title": "Creating & Fitting LinearRegression",
+      "description": "Instantiates the model and fits it to the data.",
+      "startTime": 320.0,
+      "endTime": 380.0,
+      "slug": "creating-fitting-linearregression"
+    },
+    {
+      "title": "Making Predictions",
+      "description": "Predicts prices for specific areas and explains internal parameters.",
+      "startTime": 380.0,
+      "endTime": 440.0,
+      "slug": "making-predictions"
+    },
+    {
+      "title": "Batch Prediction & Export",
+      "description": "Shows how to predict prices for many areas and export results.",
+      "startTime": 440.0,
+      "endTime": 520.0,
+      "slug": "batch-prediction-export"
+    },
+    {
+      "title": "Visualizing Fit on Original Data",
+      "description": "Plots the regression line over the scatter plot.",
+      "startTime": 520.0,
+      "endTime": 580.0,
+      "slug": "visualizing-fit-on-original-data"
+    },
+    {
+      "title": "Exercise & Further Practice",
+      "description": "Suggests an exercise using Canadian income data.",
+      "startTime": 580.0,
+      "endTime": 640.0,
+      "slug": "exercise-further-practice"
+    },
+    {
+      "title": "Wrap‑Up & Next Steps",
+      "description": "Summarizes the tutorial and hints at future topics.",
+      "startTime": 640.0,
+      "endTime": 916.04,
+      "slug": "wrapup-next-steps"
+    }
+  ],
+  "summary": "## Data Preparation\n* Load the data from **homeprices.csv** into a `pandas` DataFrame using `pd.read_csv()`.\n* Inspect the columns – *area* (independent variable) and *price* (dependent variable).\n* Use `df.plot.scatter(x='area', y='price')` to see if the relationship looks linear.  A straight‑line trend confirms that a **simple linear regression** is appropriate.\n\n## Visualizing & Choosing the Best Fit Line\n* The scatter plot shows each house as a point; a line of best fit is added with `plt.plot()`.\n* Error minimization is performed by squaring the vertical distance (residual) from each point to the line and summing them – this is the **sum‑of‑squares** criterion.\n> [!TIP]\n> Use `np.mean((y_true - y_pred)**2)` to compute the mean squared error; the line with the lowest value is chosen as the best fit.\n\n## Fitting a LinearRegression Model\n* Import the model: `from sklearn.linear_model import LinearRegression`.\n* Create an instance: ``model = LinearRegression()``.\n* Fit using a 2‑D array for X and a 1‑D array for y:\n```python\nX = df[['area']]      # shape (n_samples, 1)\ny = df['price']\nmodel.fit(X, y)\n```\n* After fitting you can inspect the learned parameters:\n```python\nm = model.coef_[0]     # slope / coefficient\nb = model.intercept_   # intercept\nprint(f\"Price = {m:.2f} * area + {b:.2f}\")\n```\nThe equation `price = m * area + b` predicts the house price for any given square footage.\n\n## Making Predictions and Exporting Results\n* Predict a single value:\n```python\npred_price_3300 = model.predict([[3300]])[0]\nprint(pred_price_3300)\n```\n* For batch predictions, supply an array of areas:\n```python\nareas = pd.read_csv('new_areas.csv')   # contains a column 'area'\nareas['price_pred'] = model.predict(areas[['area']])\nareas.to_csv('prediction.csv', index=False)\n```\n> [!NOTE]\n> Setting `index=False` keeps the CSV clean, containing only *area* and *price_pred* columns.\n\n## Takeaways\n* **Simple linear regression** is effective when one independent variable explains most of the variation in a dependent variable.\n* Visual inspection with scatter plots helps confirm linearity before modeling.\n* The `LinearRegression` class automatically performs error minimization (least squares) and exposes `coef_` and `intercept_` for interpreting the model.\n* Exporting predictions to CSV enables batch scoring of new data sets.",
+  "transcription": "## Introduction & Problem Statement\n\nToday we are going to write Python code to predict home prices using a machine learning technique called simple linear regression. In this table I have the prices of homes based on the area of that home in my neighborhood in Monro Township, New Jersey. Using this data will build a machine learning model that can tell me the prices of the homes whose area is 3,300 ft² and 5,000 ft².\n\n## Visualizing Data & Choosing a Line\n\nYou can plot available prices and areas in the form of a scatter plot like this where this red marker shows the available data points. Now we can draw this blue line which best fits these data points. Once I have this line I can tell the price of any home. Basically I can say, okay 3,300 ft² home is going to be this price.\n\n## Error Minimization Concept\n\nexample this red and orange. Okay. So why did I choose this blue line? What we do is we calculate this delta which is an error between the actual data point and the data point which is predicted by uh your linear equation. We square individual uh errors and we sum them up and we try to minimize those. So we do this procedure for all these lines. So for orange, red and blue line I repeated that procedure and what I found was this blue line was giving me the minimum error. Hence I chose that line. Now if you remember from your algebra class during your school days then you uh you\n\n## Mathematical Background\n\nhave probably learned uh the linear equations which looks like y= mx + b where m is a slope or gradient and b is an intercept. In our case, uh the slope is m here but the y is price and the and x variable is area. Area is called an independent variable whereas price is called a dependent variable because we are calculating price based on this area. Now we are going to write Python code for doing home price predictions. Here I have launched my Jupyter notebook and I have imported some uh useful libraries. The most important library here is from skarn import linear model.\n\n## Setting Up Python Environment\n\nSo skarn is a library. It is also called scikitlearn. So if you uh Google it you will find that this is the library we are using and it comes uh with Anaconda installation. So once you have installed Anaconda you should have this library available for import. I have uh the prices available in form of this CSV file. So the first thing I'm going to do is load this prices in pandas data frame pd dot\n\n## Loading Data with Pandas\n\nread csv. name of the file is homeprices doc csv and I have the data frame. Now if you don't know about pandas and dataf frame I recommend you watching my tutorials on pandas because pandas is going to be extremely useful uh in your machine learning journey. Once I have a data frame, uh next thing that I'm going to do is uh plot a scatter plot just to get an idea on the distribution of my data point. Okay. And you all know uh if you have used Jupyter notebook before is that you have to use mattplot lib inline magic uh in order to draw the plots. And first I'm going to uh\n\n## Exploratory Scatter Plot\n\nplot dot scatter. So I'm going to plot area versus price. Okay. Now I'll make some modification and I will set color to be red, marker to be plus. Uh I'm just making my chart little fancy. And then also setting X and Y label because you can see that X and Y labels are not available right now. So the X label would be area in square and Y label is the price in US dollar. Okay. So this is square area and US dollar price. All right. So once I look at this plot I get an idea that the distribution is suitable for a linear regression\n\n## Creating & Fitting LinearRegression\n\nmodel and hence I will now go ahead and use the linear regression. Okay. So first you need to create a linear regression object. So you can see that from sklearn uh python module I have already imported linear model and here linear regression. So I will create an object for linear regression and then I will fit my data. So fitting the data means you are training uh the linear regression model using the available uh data points. Okay. Now the first argument has to be like a 2D array. So you can supply your uh data frame here. So I'm going to supply a data frame which only contains area. Okay. And the second argument would be\n\n## Making Predictions\n\nuh your y-axis on your plot which is your price. So when I execute this, it worked okay without any error which means now this linear regression model is ready to predict the prices. So let's do a prediction. So what we wanted to predict was the price of a home whose area is 3,300 square ft² and you can see that it predicted this price. Now you might be wondering why it came up with this price. So let's look at some of the internal details. So when I train uh my regression linear regression object using this available data what happened is it calculated the uh coefficient and intercept. So if you\n\n## Batch Prediction & Export\n\ngo back to our mathematical equation uh you know that for any linear equation there is a slope and intercept. This is also called a coefficient. So my model calculated the value for m and b. So let's see uh what are the values. Okay. So when you do rag co it will show the value of coefficient which is this m and when you do intercept this is showing you the the value for this b. Okay. So now the equation for price is m into area plus b. Okay. So now we have m area and b. So let's see what value it gives. So y is equal to m into x + b. Okay. And here uh m is uh this number. So let me just copy it into x. x is the area that you want to predict. So area you want to predict is 3,300 and your intercept is this.\n\n## Visualizing Fit on Original Data\n\nOkay. So when you execute this, you get this value. So now you know how it was able to predict this value right here. Okay. Similarly, if you change this to the second value that we wanted to predict was the 5,000 square ft. So for 5,000 you can just do this and you get this value right here. So this is pretty amazing. Now you have a model which you can use to predict your home prices. Uh you might have a CSV file like this where you have list of prices, list of areas available and you want to predict uh the prices for these homes. Right? um until now what we did is we were individually giving the the area and we were predicting the prices. So what I want to do now is generate another CSV file where I have\n\n## Exercise & Further Practice\n\nthese list of areas and their corresponding uh prediction on on prices. Uh so for this uh I will create a data frame first using a read CSV. So here first I created a data frame. I have list of areas available uh now I will use regression model uh to actually predict the prices. Okay. So I'll just supply d here and that will return me the prices. So you can store the prices in variable P and then what you can do is in your original data frame you can create a new column. So when you do like this it will create a new column in your data frame\n\n## Wrap‑Up & Next Steps\n\nand you can assign P here. Okay. And now when you print your data frame you can see the prices are available. And then you can just use to CSV method to uh export the value to prediction. CSV. So if I open my prediction CSV uh you will now find that I have area and prices. It imported it exported actually the index as well. And if you don't want to do that then uh index is equal to false. If you do that and execute this again. And now if you open prediction.csv, you won't find the index. It will be just area and prices as you can see here. Okay. So once you have this model built in, you can apply this model on a huge CSV file and come up with a list of uh predictions. Now going back to our original example. Uh so let me go back again here and read my original prices and do a fitting on that. Uh what I want to show you is uh how does my uh linear equation line look? Okay. And for that I'm again plotting a scatter plot and along with the scatter plot. So this much line of code will just plot the scatter plot and I have added one more line where I'm using uh data frames area and I am predicting the prices and plotting them on the y chart. So uh let's see what happened here. So df dot area is not defined. So that has to be df area here. Okay. So let's go step by step. So here I have my scatter plot and what I'm doing is plt.plot. On my x-axis I want df do. And on my yaxis I want to I want to predict area like this. Okay. So it shows uh the visual representation of my linear equation here. All right. So that's all I had for this tutorial. I have an exercise for you guys. uh what you want to do is uh given uh Canada's adjusted net national income per capita you want to predict the net income in year 2020. I have provided a CSV file in the exercise folder. So if you go to GitHub and download my notebook and I have by the way the link of Jupyter notebook available in the video description below. So download the notebook, study it first and then download the exercise folder. In the exercise folder, you will find this CSV file which has a Canada's uh per capita income for the year 1970 to 2016. And your job is to find out the predicted uh income in year 2020. I highly recommend that you do the exercise because just by watching the video you are not probably going to learn that much. I mean you'll learn something but it's not very effective. So it's it's better that you do some practice as well uh as we go through these tutorials and I'll make sure I provide a simple exercises at the end of every tutorial. Okay. So again just to summarize this tutorial was all about building a simple linear uh regression model using one variable and in the future we are going to cover a little more complex uh linear uh regression models. Thank you. Bye."
+}

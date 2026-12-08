@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 3,
+  "videoId": "dTp0c41XnrQ",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "A concise crash‑course that walks through the history of C, its core syntax, data types, I/O, control structures, functions, arrays, pointers, strings, structs, unions, comments, and compiling with GCC—all in under ten minutes. This guide equips beginners with practical examples and key concepts for effective C programming.",
+  "chapters": [
+    {
+      "title": "History and Role of C",
+      "description": "Introduces the origins of C and its place in programming.",
+      "startTime": 0.0,
+      "endTime": 60.5,
+      "slug": "history-and-role-of-c"
+    },
+    {
+      "title": "Environment Setup",
+      "description": "Shows how to install compilers and prepare a C file.",
+      "startTime": 60.5,
+      "endTime": 120.0,
+      "slug": "environment-setup"
+    },
+    {
+      "title": "Data Types and Variables",
+      "description": "Covers basic types, declaring variables, and syntax rules.",
+      "startTime": 120.0,
+      "endTime": 180.5,
+      "slug": "data-types-and-variables"
+    },
+    {
+      "title": "Input/Output and Format Specifiers",
+      "description": "Explains printf, scanf, and format specifiers.",
+      "startTime": 180.5,
+      "endTime": 240.0,
+      "slug": "input-output-and-format-specifiers"
+    },
+    {
+      "title": "Operators and Control Flow",
+      "description": "Arithmetic, relational, logical operators and if/else constructs.",
+      "startTime": 240.0,
+      "endTime": 300.5,
+      "slug": "operators-and-control-flow"
+    },
+    {
+      "title": "Switch Statement",
+      "description": "Demonstrates switch syntax and usage.",
+      "startTime": 300.5,
+      "endTime": 360.0,
+      "slug": "switch-statement"
+    },
+    {
+      "title": "Loops",
+      "description": "Explains while, do‑while, and for loops with examples.",
+      "startTime": 360.0,
+      "endTime": 420.5,
+      "slug": "loops"
+    },
+    {
+      "title": "Functions",
+      "description": "Shows function declaration, definition, return values, and calling.",
+      "startTime": 420.5,
+      "endTime": 480.0,
+      "slug": "functions"
+    },
+    {
+      "title": "Arrays and Pointers",
+      "description": "Covers array declaration, indexing, multi‑dimensional arrays, pointers, dereferencing, and double pointers.",
+      "startTime": 480.0,
+      "endTime": 540.5,
+      "slug": "arrays-and-pointers"
+    },
+    {
+      "title": "Strings, Structures, Unions",
+      "description": "String handling, struct syntax, union usage and memory management.",
+      "startTime": 540.5,
+      "endTime": 600.0,
+      "slug": "strings-structures-unions"
+    },
+    {
+      "title": "Comments and Compilation",
+      "description": "Single‑line, multi‑line comments and GCC compilation command.",
+      "startTime": 600.0,
+      "endTime": 638.68,
+      "slug": "comments-and-compilation"
+    }
+  ],
+  "summary": "## History and Role of C\nC was created by Dennis Ritchie in the early 1970s at AT&T Bell Laboratories, evolving from the B language. It is a **middle‑level** language that blends low‑level hardware control with high‑level structured programming. Because of this mix, it powers operating systems, embedded devices, and performance‑critical applications. For object‑oriented features you can use **C++**, which builds on C.\n\n## Environment Setup\nTo start coding in C you need a compiler: the most common are **GCC** and **Clang**. A source file ends with `.c` and must contain a `main()` function. Header files (`.h`) provide declarations; include them with `#include <…>` for standard headers or `\"…\"` for user‑defined ones. The standard header `stdio.h` gives you `printf`, `scanf`, and other I/O utilities.\n\n> [!TIP]\n> Compile a simple program with `gcc -o hello hello.c` and run it using `./hello` on Linux/Mac or `hello.exe` on Windows.\n\n## Data Types, Variables & Input/Output\nC has 32 keywords and five primary types: **char**, **int**, **float**, **double**, and **void**. Declaring a variable follows the pattern `type name;`. After declaration you may assign a value with `=` or later in the code. Every statement ends with a semicolon.\n\n- **printf** prints text and variables. Use format specifiers: `%d` for integers, `%f` for floats, `%s` for strings, etc. Example: `printf(\"%d\", x);`\n- **scanf** reads input. It requires the address operator `&`: `scanf(\"%d\", &x);`.\n\n## Operators and Control Flow\nArithmetic operators (`+`, `-`, `*`, `/`, `%`) perform calculations. Relational operators (`==`, `!=`, `<`, `>`, `<=`, `>=`) compare values, while logical operators (`&&`, `||`, `!`) combine conditions.\n\n**Conditional statements**:\n- `if (cond) { … }`\n- `else if (cond) { … }`\n- `else { … }`\n\n**Loops**:\n- **while** checks the condition before each iteration.\n- **do‑while** runs at least once, checking after.\n- **for** gives initialization, condition, and increment in one line: `for (int i = 1; i <= 3; ++i) { … }`.\n\n## Functions & Arrays\nFunctions encapsulate reusable code. Define them with a return type, name, and parameters: `int add(int a, int b) { return a + b; }`. Call with `add(2, 3);`.\n\nArrays store consecutive elements of the same type: `int nums[10];`. Indexing starts at **0**. Multi‑dimensional arrays use nested brackets, e.g., `int mat[3][4];`.\n\n## Pointers & Strings\nA pointer holds a memory address; declare with `*`: `int *p = &x;`. Dereference with `*p` to access the value at that address. A string is just an array of `char` terminated by `\\0`; print or scan it with `%s`.\n\n## Structures, Unions & Comments\n- **struct** groups heterogeneous data: `struct Person { char name[20]; int age; };`\n- Access members with the dot operator: `person.age = 30;`.\n- **union** shares memory among its members; only one member holds a value at any time.\n\nUse `//` for single‑line comments and `/* … */` for multi‑line blocks.\n\n## Compilation & Running\nCompile with GCC:\n```\ngcc -o program program.c\n```\nRun the executable: `./program` (Unix) or `program.exe` (Windows).\n\n> [!NOTE]\n> Always include the proper header files (`#include <stdio.h>`, etc.) and check compiler warnings; they often reveal subtle bugs.",
+  "transcription": "## History and Role of C\n\nC language invented by Dennis Richi at AT&T Bell Laboratories in the early 1970s. Many of the ideas of C language were taken from the earlier B language and its ancestors. C is a middle‑level programming language. Because of that, we can use C for system level programming like writing operating systems and also for developing games and applications. It is a structured programming language meaning we can write our programs using a set of functions and modules. For object-oriented programming, we can use C++, the extension of the C language.\n\n## Environment Setup\n\nTo get started with C language, you need to have a compiler installed for C language. GCC and clang are widely used. A C file ends with a .c extension and a mandatory main function is required in every C file. On top of your C file, you can import other C files whose code can be used in your C program. These files are called header files and they end with .h extension. To import a header file, use #include and then the file name in angle brackets if it is from the standard C library or in double quotes if you have your own header file. Like here I have included the stdio.h header file from the C library which includes functions like scanf and printf which are used for input and output in C programming.\n\n## Data Types and Variables\n\nThere are 32 keywords in C language and five primary data types where char is used to refer characters. Int is for integer. Float is for decimal values up to six digits after the decimal point. Double is also for decimal values but up to 15 digits after the decimal point and void is for empty. Void is usually used in functions to specify the return value. To declare a variable, specify the data type and the variable name. There are some rules for declaring the variable. If you want to read them, pause the video. After that, if you want to assign the value to the variable, you can do it or you can set it later. But make sure to enter a semicolon after the end of every statement.\n\n## Input/Output and Format Specifiers\n\nTo print something, you can type printf and then in brackets, use double quotes. And in that double quotes, write anything that you want to print. You can print the value of the variables with the help of format specifiers. %d is used for integer data type. And then after closing the double quotes, comma and then the variable name. These are other format specifiers for printing and scanning different types of data types. To take input from the user, we can use the scanf function. Type scanf and then double quotes and the format specifier for the data that will be entered by the user and then after comma ampersand symbol aka address symbol in C language and the variable name to store the data given by the user.\n\n## Operators and Control Flow\n\nWe can use these operators in C language for basic arithmetic operations. These relational operators are for comparing the values of the variables and these logical operators are for combining two or more expressions. Like if a= 6 and b= 9 then run these statements. Here if the value of a is 6 and the value of b is 9 then the code in the if statement will be executed. To write an if statement in the C program, type if and in brackets your condition like if A equals B and then the code that you want to run in curly brackets if there are multiple statements.\n\n## Switch Statement\n\nis checked. If it is false, the code won't rerun. While in the while loop first the condition is checked and the given code will only run if the condition is true. After these two comes for loop which gives us more control over loops. To write a for loop in a C program we can type four and then in brackets we can initialize a control variable like int i= 1 and then after that semicolon we can have our condition like i is less than or equal to 3. And then if we want to increment or decrement the value of i after running the code once given in the body of the loop. For example, this code will print 1 2 3 in the terminal. First i= 1 will be initialized and then the condition is checked. So i is less than 3. This condition is true. That is why the value of i will be printed that is one. Now the i will be incremented by one. Then the condition will be rechecked. So after incrementing I will be two and\n\n## Loops\n\nthen the condition will still be true and two will be printed. When the value of I becomes three then also the condition will satisfy and three will be printed. After that I will become four the condition will become false and we will be exited from the loop. Now let's see the functions. A function is a block of code that performs a specific task like a function to add two numbers. To declare a function, first we need to enter the data type that the function returns. Then we can name the function and then in brackets the data that will be given to the function. Like here two numbers will be given that will be stored in this integer data type variables. Then in curly brackets the code of the function and if you want to return something from the function you can use the return keyword. Like here we will be returning the value of the sum. To call this function and save the result of the addition, we can declare one variable. Then we can assign the value returned by the function to that variable and in brackets, two numbers or\n\n## Functions\n\ninteger type variables to perform the addition on that. Array is a collection of data items of the same data type. You can declare an array the same as variables but after the name in square brackets the size of the array. Like here this array can store 10 items but you can have empty square brackets if you assign the value to array elements at the time of array initialization. Remember that the counting starts from zero. So the index of the first item in the array is zero. To access any item from the array, you can write the array name and its index in square brackets. For the first element, the index will be zero. Not only a simple array but you can also declare and work on two-dimensional or three-dimensional or any multi-dimensional array. When we declare a variable, the variable name is assigned to the memory location in the memory. To get the memory address of that location, we can use amperand. This is the address of the like variable. A variable that stores another variable's\n\n## Arrays and Pointers\n\naddress is called a pointer. Declaring a pointer is almost the same as declaring a variable. You need to add a star sign before the variable name for the pointer. To store the address of any variable, write the pointer variable name and then use an ample sign to assign the address to the variable. You can use a star before the pointer name to get the value at the address stored in the pointer variable. Star is also known as dreferencing pointer and a pointer that stores the address of another pointer variable is called as double pointer. A string is an array of characters. To declare a string in a C program, we need to use the data type cap and then the string name and in brackets the string size and then your string like subscribe. To print or scan a string, you must use percentage s as a format specifier. There is a string.h header file in the C library which includes functions that you can use to compare strings, copy strings, and a lot\n\n## Strings, Structures, Unions\n\nmore. In C language, the structure is a collection of different data items. You can use the strct keyword and then the structure name to declare a structure. After that, all the items for that structure are in curly brackets. After curly brackets, you can declare structure variables that will use the same structure template you declared above or the strct keyword and then your structure name and the variables you want to declare for that structure. To store values in the structure variables, we can use curly brackets and the values separated by commas according to your structure template. To access or change the elements of your structure variables, type structure name and then dot and then the variable name. Union is a special data type in C that allows to store different data types in the same memory location. We can access and declare the union same as structure, but instead of strct keyword, we have to use the union keyword. But in union, you can only have one union member with the value at a time. After you assign the\n\n## Comments and Compilation\n\nAnd at last, you can use double forward slash for single line comments in C language. And multi-line commands start with a forward slash and star and end with a star and forward slash. To compile your C program using GCC, you can type GCC and then the file name after that dash o and then the file name you want for the executable file."
+}

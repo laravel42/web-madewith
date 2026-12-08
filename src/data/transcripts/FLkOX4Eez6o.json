@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 3,
+  "videoId": "FLkOX4Eez6o",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "JavaFX is a modern Java GUI framework that lets developers build sleek, responsive desktop applications with minimal effort. This tutorial walks through creating a basic window, explaining core concepts such as stages, scenes, layouts, and controls, while covering essential setup steps like extending the Application class and launching the UI. Readers learn how to structure a simple app, add a button, and manage layout, providing a solid foundation for more advanced JavaFX development.",
+  "chapters": [
+    {
+      "title": "Introduction to JavaFX",
+      "description": "Overview of JavaFX, its benefits, and prerequisites.",
+      "startTime": 0.0,
+      "endTime": 59.5,
+      "slug": "introduction-to-javafx"
+    },
+    {
+      "title": "Setting Up Your Project",
+      "description": "Importing JavaFX packages and preparing the main class.",
+      "startTime": 59.5,
+      "endTime": 119.8,
+      "slug": "setting-up-your-project"
+    },
+    {
+      "title": "Main Method & Launching",
+      "description": "Using the main method to start the JavaFX application.",
+      "startTime": 119.8,
+      "endTime": 179.6,
+      "slug": "main-method-launching"
+    },
+    {
+      "title": "Understanding Stage and Scene",
+      "description": "Explaining the role of stages, scenes, and layout.",
+      "startTime": 179.6,
+      "endTime": 239.3,
+      "slug": "understanding-stage-and-scene"
+    },
+    {
+      "title": "Setting Window Title",
+      "description": "Customizing the window’s title via the primary stage.",
+      "startTime": 239.3,
+      "endTime": 299.0,
+      "slug": "setting-window-title"
+    },
+    {
+      "title": "Creating a Button Control",
+      "description": "Adding a button and setting its text.",
+      "startTime": 299.0,
+      "endTime": 358.7,
+      "slug": "creating-a-button-control"
+    },
+    {
+      "title": "Choosing a Layout Pane",
+      "description": "Using StackPane to center the button.",
+      "startTime": 358.7,
+      "endTime": 418.4,
+      "slug": "choosing-a-layout-pane"
+    },
+    {
+      "title": "Creating the Scene",
+      "description": "Building a scene from the layout and setting size.",
+      "startTime": 418.4,
+      "endTime": 478.1,
+      "slug": "creating-the-scene"
+    },
+    {
+      "title": "Attaching Scene to Stage & Showing",
+      "description": "Final steps to display the UI.",
+      "startTime": 478.1,
+      "endTime": 537.8,
+      "slug": "attaching-scene-to-stage-showing"
+    },
+    {
+      "title": "Wrap Up & Resources",
+      "description": "Summarizing what was learned and where to find code.",
+      "startTime": 537.8,
+      "endTime": 684.24,
+      "slug": "wrap-up-resources"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!NOTE]\n> **JavaFX** is built into the JDK, eliminating external dependencies.\n\n### 1. Application Structure\n- Extend `javafx.application.Application` to inherit core functionality.\n- Override `start(Stage primaryStage)`; this method receives the main window.\n- Use `launch(args)` in `main` to bootstrap the JavaFX runtime.\n\n### 2. Stage & Scene\n- **Stage**: The top‑level window (includes title bar, close/minimize/maximize buttons).\n- **Scene**: Container for all UI content; attached to a stage with `stage.setScene(scene)`.\n\n### 3. Controls and Layouts\n- Create controls like `Button` and set their text via constructor or `setText()`.\n- Use layout panes (e.g., `StackPane`) to position nodes; add children with `getChildren().add(node)`.\n- Define scene size: `new Scene(layout, width, height)`.\n\n### 4. Displaying the UI\n- Call `stage.show()` after setting title and scene to render the window.\n\n> [!TIP]\n> Keep your layout simple for beginners; later tutorials will cover complex containers like `BorderPane`, `GridPane`, and menus.\n\n### 5. Practical Tips\n- **Naming**: Use descriptive variable names (`button`, `layout`, `scene`).\n- **Order of operations**: Set stage title → create layout → add controls → build scene → attach to stage → show.\n- **GitHub Resources**: Code samples are available on the instructor’s GitHub for reference and reuse.",
+  "transcription": "## Introduction to JavaFX\n\nWhat is up guys? My name is Bucky and welcome to your very first tutorial in Java FX. I'm guessing that most of you who click this video probably already know what Java FX is and just want to learn about the syntax, but for those who are curious and not sure what it is: Java FX is a platform for making really amazing looking GUI applications in Java. If you've ever tried to make a GUI program before in Java you probably noticed everything looks out of date—maybe you're using Swing and everything feels like Windows 95 or Craigslist. Java FX lets you create beautiful programs very easily, plus animations, charts, even 3D stuff. Today we’ll focus on the basics.\n\nAnother thing: Java FX is built right into the core JDK, so no external downloads are needed—just use the latest JDK version. I assume you already know basic Java and have an IDE; I’m using IntelliJ because it’s awesome.\n\n## Setting Up Your Project\n\nwith a bunch of other features for example you can create animations charts um there's 3D stuff but that's a little bit more advanced we're get into that later on so for now I just want to teach you guys the basics and uh yeah let's go ahead and get started now another thing I should mention is this Java FX is built right into the core jdk so we don't need to go online and find some weird package and download it and configure it so our program can use it as long as you have the most recent version of the jdk everything is built in for you which is amazingly awesome so again make sure you have the most recent version and by the way if you're watching this video I'm going to assume that you already know the basics of java and you already have some kind of IDE installed I'm going to be using intellig because it is stinking awesome so um yeah that's all I need to say let's go ahead and start typing some code so the first thing we need to do is we need to import all the stuff now even though\n\n## Main Method & Launching\n\nit's included in the jdk we still need to import it to say hey program we're using these packages so you can either pause the video right now and copy all these down or if you guys just want to watch this video and maybe you learn better if you don't type at the same time and follow along with it then what you can do is you can just watch the entire video and at the end you can go on my GitHub page and I'm going to be posting all of the code from all of my tutorials right right on there and I'll put a link below in the description so again if you just want to watch and then copy it at the end you can go ahead and do that but anyways once you got all this taken care of the first thing we need to do with every single Java FX application is we need to extend a class called application now as you see right here it says Java FX application that's the one we want what this allows us to do is pretty much get the functional ity for a Java FX\n\n## Understanding Stage and Scene\n\napplication so all that core functionality is in this class right here so now we're inheriting it now we can use all that good stuff now this of course this is just a hello world line that they gave me whenever I started this project so we can just delete that now in your main method remember this is the first method get that gets called whenever your program is launched what we want to do is we want to call launch args so what the heck is this method this is actually a method inside the application class and all this method is going to do is whenever we first start our main Java program it's going to call this method then it's going to go in the application and it's pretty much going to set up your program as a Java FX application now after that's um pretty much done and set what application is going to do is it's going to call a\n\n## Setting Window Title\n\nmethod called start now we don't have that method yet so if we start typing it you can see that start is actually overridden because we're inheriting it from the applications class so I know that this is kind of confusing but if you're still with me um that was the hardest part so basically whenever your program starts it's going to call launch launch is going to go into application set everything up and then it's going to call start so all the code we write here that's going to be our main Java FX code simple enough all right so now we can go ahead and start learning the easy stuff now before I actually start typing I'm going to talk to you about terminology for like two seconds because it's going to save you guys a lot of headaches now in Java FX language the entire window is called the stage so this entire window right here including the close maximize\n\n## Creating a Button Control\n\nminimize in this Tuttle right here this entire thing is called the stage now the content inside your window or inside your stage that's the scene and on the scene is where we're going to be putting all the cool stuff like buttons widgets stuff like that so just remember um they don't call it a window and stuff inside your window they call it a stage and the scene all right so why did I just say that well because whenever we override the start method which is essentially the first method that gets called what it's going to do is it's going to pass in the primary stage and essentially this is our main window so one cool thing that we can do on this is primary stage set title in we can just pass in any string right here I'll just put title of the window and oh come on there we go title of the\n\n## Choosing a Layout Pane\n\nwindow and all this is going to do is it's just going to set the title of the window you see where this says new to notepad it's going to set that to title of the window so now let's go ahead and actually create something that we can look at rather than just a blank window so in this demo I'm just going to show you guys how to create a really simple button just because it's really easy but eventually I'm going to show you guys how to do a bunch of other stuff so actually if I go up above main then I'll just name my button button and I can initialize it and start so I can set button equal to new button now right now we have a button and it has no text on it whatsoever so you always want to put text on your button so the user has a little indication of whenever they click it what does it do now you can either just use your button object in column\n\n## Creating the Scene\n\nmethod on it called set text and I'll just put like um click me or something like that or what you can do is you can actually just set it whenever you create your button or initialize it so two different ways but I actually prefer doing it that way just because I don't know it lets me visually understand a little bit easier that we are setting text on the button right there and let me give myself a little bit more more space to work with don't want everything clam jammed up all right so now we added a title to the main window and we created a button but it's not going to appear on the screen right now because the first thing we need to do before we actually display anything on the screen is we need to make a layout now again a layout is essentially just how you want everything arranged on your screen and in this\n\n## Attaching Scene to Stage & Showing\n\nexample example again we only have one button so you're like how can you lay out a button like on the top in the middle that's it not that exciting but eventually we're going to be building programs with like menus and drop down list and a bunch of cool stuff so that's when layout comes into play but for right now I'm just going to show you guys a really simple layout so if you call stack Pane and you just name it a layout or something like this you can set this equal to new stack Pane and again this is just a really simple layout not going to be getting into too much detail but essentially what it's going to do is it's going to position this button in the middle so if you call that layout which is pretty much your main um rules of how you want everything organized and position you can call get children and then you can add the button and again this is going to make a lot more sense whenever we talk about layouts but for right now I\n\n## Wrap Up & Resources\n\njust want to show you guys a real quick example before we're kind of breaking anything down so the last thing that we actually need to do is remember right now we just made that main stage which is essentially the main entire window but I also told you guys that you need a scene as well the scene is essentially the contents inside your window so for here would be the area where I type this menu all of these buttons this tab all that stuff is included in the scene now for our little demo we just have a button in there so not going to be that exciting but here's how you create a scene so in the scene class you can name your object anything you want I'm going to name mine scene set it equal to new scene and get that out of the way now the first parameter it takes is your layout how do you want stuff arrang in your scene well the rules we just made in layout again more details on that later on and the other two parameters are just the size of your scene and since you're setting the size of your scene what it essentially does is it sets the size of your entire window so just for this demo I'm going to set mine equal to 300 by 250 and for the primary stage which is the main window after that you call set scene and you pass in your scene and this pretty much says use this scene for for our window or main program and the last thing that we need to do is for the stage which is the main window we just call show and you guys can probably guess what that does it just displays it to the user and I know I'm going a little quick and you're like all right I didn't really understand this thing about the layout and why we need to like pass all these parameters in but I'm just going to go ahead and run this now and show you guys that it does indeed work so check that out so we now learn how to create a very simple Java FX application again I know I went through everything really quick and there's of course a bunch of other stuff to cover but for right now um well that's all you guys get so if you want this code again go to my GitHub page link below thank you guys for watching don't forget to subscribe and well I'll see you guys in the next video"
+}

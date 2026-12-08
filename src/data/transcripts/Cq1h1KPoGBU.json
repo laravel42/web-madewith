@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 3,
+  "videoId": "Cq1h1KPoGBU",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial explains how to use C++ vectors, covering declaration, element insertion with push_back, accessing elements via operator[], iterating with a loop, and common vector functions such as size(), at(), insert(), erase(), clear(), empty(). It also discusses the difference between signed and unsigned integer types in relation to vector operations, and provides practical code examples that illustrate each concept in context.",
+  "chapters": [
+    {
+      "title": "Introduction to Vectors",
+      "description": "Overview of vectors and comparison to arrays.",
+      "startTime": 0.0,
+      "endTime": 30.5,
+      "slug": "introduction-to-vectors"
+    },
+    {
+      "title": "Including the Vector Library",
+      "description": "How to include the necessary header for vector functionality.",
+      "startTime": 30.5,
+      "endTime": 45.0,
+      "slug": "including-the-vector-library"
+    },
+    {
+      "title": "Declaring and Naming Vectors",
+      "description": "Syntax for declaring a vector with a specific data type.",
+      "startTime": 45.0,
+      "endTime": 75.5,
+      "slug": "declaring-and-naming-vectors"
+    },
+    {
+      "title": "Push_Back and Automatic Resizing",
+      "description": "Adding elements to a vector with push_back.",
+      "startTime": 75.5,
+      "endTime": 120.0,
+      "slug": "push-back-and-automatic-resizing"
+    },
+    {
+      "title": "Printing a Vector",
+      "description": "Outputting vector contents using a loop.",
+      "startTime": 120.0,
+      "endTime": 160.0,
+      "slug": "printing-a-vector"
+    },
+    {
+      "title": "Signed vs Unsigned Integers",
+      "description": "Why vector size returns an unsigned integer.",
+      "startTime": 160.0,
+      "endTime": 240.5,
+      "slug": "signed-vs-unsigned-integers"
+    },
+    {
+      "title": "Using at() and size() in Loops",
+      "description": "Looping safely with at() and handling unsigned comparison.",
+      "startTime": 240.5,
+      "endTime": 300.0,
+      "slug": "using-at-and-size-in-loops"
+    },
+    {
+      "title": "Common Vector Functions Overview",
+      "description": "Listing frequently used vector methods.",
+      "startTime": 300.0,
+      "endTime": 360.0,
+      "slug": "common-vector-functions-overview"
+    },
+    {
+      "title": "Insert Example",
+      "description": "Inserting an element at the beginning of a vector.",
+      "startTime": 360.0,
+      "endTime": 420.0,
+      "slug": "insert-example"
+    },
+    {
+      "title": "Erase Example",
+      "description": "Removing a specific element from a vector.",
+      "startTime": 420.0,
+      "endTime": 480.0,
+      "slug": "erase-example"
+    },
+    {
+      "title": "Clear and Empty Checks",
+      "description": "Clearing all elements and testing emptiness.",
+      "startTime": 480.0,
+      "endTime": 540.0,
+      "slug": "clear-and-empty-checks"
+    },
+    {
+      "title": "Putting It All Together",
+      "description": "Demonstrating multiple operations in sequence.",
+      "startTime": 540.0,
+      "endTime": 600.0,
+      "slug": "putting-it-all-together"
+    },
+    {
+      "title": "Conclusion and Next Steps",
+      "description": "Wrapping up and hinting at future tutorials.",
+      "startTime": 600.0,
+      "endTime": 977.6,
+      "slug": "conclusion-and-next-steps"
+    }
+  ],
+  "summary": "## Key Concepts\n\n**Vectors vs Arrays**\n- Vectors are dynamic arrays that automatically resize.\n- Use `#include <vector>` and declare with `std::vector<Type> name;`.\n\n**Basic Operations**\n- `push_back(value)` adds an element to the end.\n- `size()` returns an unsigned integer count of elements.\n- Access elements: `vec[i]` or `vec.at(i)`.\n- Iterate with a `for` loop using `i < vec.size()`.\n\n**Signed vs Unsigned Integers**\n> [!TIP]\n> * `unsigned int` cannot hold negative numbers, so it can represent larger positive values.\n> * `size()` returns an unsigned type because sizes are never negative.\n\n**Vector Functions Covered**\n- `push_back(value)` – append element.\n- `at(index)` – return reference to element at index with bounds checking.\n- `size()` – number of elements (unsigned).\n- `insert(position, value)` – insert before the given position.\n- `erase(position)` – remove element at position.\n- `clear()` – remove all elements.\n- `empty()` – return `true` if no elements.\n\n> [!IMPORTANT]\n> When using `size()`, initialize loop counters as `unsigned int` to avoid signed/unsigned comparison warnings.\n\n**Common Pitfalls**\n- Mixing signed and unsigned integers in comparisons can lead to logic errors or compiler warnings.\n- Forgetting that `clear()` does not deallocate memory; it only removes elements.\n- Using `operator[]` without bounds checking may access invalid memory if index is out of range.\n\n## Practical Tips\n- Always include `<vector>` before using `std::vector`.\n- Prefer `auto` for iterator types when looping.\n- Use `empty()` instead of comparing `size() == 0` for readability.\n\n> [!NOTE]\n> For more advanced usage, explore iterators (`begin()`, `end()`) and algorithms from `<algorithm>` that work with vectors.",
+  "transcription": "## Introduction to Vectors\n\nHello and welcome to your next tutorial on C++ and today we’re going to be discussing vectors. What are vectors? Well, vectors are a group of units of measurement that have both magnitude and direction—no, not those kinds of vectors. These vectors are actually very similar to arrays and they’re used in pretty much the same fashion. At the end of this tutorial I’ll explain when to use a vector versus an array, but there are no hard rules.\n\n## Including the Vector Library\n\nTo use vectors we need to import a library, which also gives us access to a bunch of predefined functions in our vector class. Just write `#include <vector>` at the top of your file.\n\n## Declaring and Naming Vectors\n\nThe format for declaring a vector is simple: you type the word `std::vector`, then parentheses with the data type inside. For example, if you want a vector of integers called `myVector`, you write `std::vector<int> myVector;`. You can choose any name you like.\n\n## Push_Back and Automatic Resizing\n\nFor example or you know in a college course they'll just have you call it V or something like that or maybe my Vector I'm going to call it my Vector I don't like V it's too vague so okay so let's create our first Vector so let's call it the vector and I'll use integers and I was going to call it my Vector so uh the sweet thing about vectors is that they resize for you automatically depending you know if you add any elements to it so right now we don't have anything inside of our Vector so let's figure out how to add something in in order to add something in just have about vector. push and actually oh not Vector my Vector you have to type out the name of your vector then Dot and\n\n## Printing a Vector\n\nbefore I actually go back to the push back uh as you can see we have a whole mess of stuff that we have here so let me find push back oh I passed it there it is push back click Tab and then inside the parentheses type in the data type that you want to add in so uh the only data type we can use are integers so let's add in three now let's figure out how do we actually go about printing this and that will actually be very similar to arrays so first I'll have a message print out that says vector and I probably want to see out and line at the very bottom and oh come on come on I did that\n\n## Signed vs Unsigned Integers\n\nnow let's have a four Loop pop out shall we so four and okay so now I want to go revisit something you remember when I was discussing many tutorials back the difference between an unsigned integer and an unsigned or excuse me an unsigned integer and a regular integer same thing with doubles unsigned doubles and doubles is that integers are they take up four bytes of memory I believe and one of those four bytes determines whether or not that number will be positive or negative however when you do that only the other three bytes are used in determining how much how large a number it can hold if you make an unsigned int or an unsigned double doubles I think are 8 bytes or something I'm not sure about those but uh with integers uh if you make something that data type unsigned then basically what you're doing is you're ensuring that it will always be positive hence the unsigned because there's going to be no signs in front of it no Plus or negative it will always be positive so uh that basically leaves that fourth and extra bite in the integer you know the the memory that's you know used to reserve that information uh it's able to you know expand make a larger number cuz it\n\n## Using at() and size() in Loops\n\ndoesn't have to determine whether it's a positive or negative anymore so it can now hold a larger number of course it can only be positive and the reason why we're doing this is because we're going to be using a function that's going to return the size of our Vector so we're going to have while I is less than my Vector dot size now size when the when the creators of the vector class when they were making these for C++ uh obviously when you have a size for something it's never going to be negative right even if our Vector is empty it still returns zero which isn't negative so they decided to have it return an integer that was unsigned and even though you don't get an error by doing this you don't you don't get an error by you know keeping that out you will during runtime so make sure that this in I equals 0 is unsigned so that right here in the expression In the comparison this I will be an unsigned\n\n## Common Vector Functions Overview\n\nint and this is an unsigned int because an unsigned int and an INT are recognized as different variables it's like trying to compare an integer to a double or an integer to a Boolean I don't know it's it just won't work so I plus whoops i++ and there we go so let's actually print this so see out and there's two different ways you can go about doing this type out my vector and type in at and put in I or just like arrays you can just do it this way which is how I'll do it for you know continuity and uh there we go I think that's all I wanted to do so now let's run this so there you goes it's vector and three so three was the only one in there so our DOT size and all that worked that's really really cool so should we add some more in I think so so I C copy paste paste four five there we go so this would be like I don't know uh a\n\n## Insert Example\n\nseven a 4 a 12 and a nine how about that so I click save and let's run this again so 37429 37429 okay so everything worked so that's really really cool so uh in this tutorial I don't think I'm going to show you how to fill up a vector I think I'll save that for the next tutorial when I show you how to pass vectors as parameters I think both these tutorials would be much shorter and easier than the the arrays especially the last one multi-dimensional arrays oh my goodness that was a that was a real uh surprise I need to stop saying uh I'm I'm so sorry about that let me try stop saying uh for 5 seconds okay so now I want to show you some more functions that you can use for vectors and that'll pretty much be it for this tutorial so allow me to put out the ones I've already shown you so I'll just Ty about my Vector as a vague Vector name it's whatever you called it so first I showed you do\n\n## Erase Example\n\npush back and some sort of value went inside and basically basically all that does is adds an element to the end of the vector also resizes it bear that in mind because obviously the size changes for each push back so take keep that in mind and the next one do is my vector. at and what that will do is return element at specified index number so allow me to actually you know type the word index in there so you just put an index number in there and that's pretty much it with that so I showed you those two push back oh size so my vector. size and Okay so returns in unsigned int\n\n## Clear and Empty Checks\n\nequal to the number of elements I SP that all right I hope I did okay I think that looks all good so bear that in mind returns and unsign it so that's all I've showed you for uh so far so now I'm going to show you actually two at the same time so the the next ones I'll be showing you is arace begin insert clear empty oh quite a few so I'm going to be showing you the insert and they begin first so uh so we're going to insert something in here so let's let's actually have it print first and then we'll modify it so we can see the original and then we can see how it changes over time so I talk about my Vector Dot and what I want to do oh yeah insert so there it is and then in order to insert something let's actually look at the syntax so I'll type out again my Vector Dot and then insert and then what\n\n## Putting It All Together\n\nyou have to do inside of this is type out my vector. and then add and then this is optional add some sort of integer it doesn't you don't have to add anything at all but I'll explain it then the uh new value whatever you want to put in there for the second parameter and allow me to go back up here and add in the begin so my vector. begin reads Vector from first elements otherwise known as index uh index zero basically so it's going to start at the very beginning so and you have to use the my vector. begin inside the insert so we'll go down here and let's say oh yeah one more thing I didn't actually put on the definition\n\n## Conclusion and Next Steps\n\nadds element before specified index number there we go so that's really important before it so let's go down here and type out let's say uh my Vector Again Begin and so that will so just typing in like this it will start at the very beginning so if I just did something like this then that's just going to add something to the very beginning beginning so I'll copy this and I'll paste it down here and I actually want to copy this as well copy paste I'll cck save and let's run this so notice how right here the second time Vector was printed the five is at the very beginning but we can also go forward so we could go my vector. begin plus three and let me throughout a an end line here so I click save and run this so if you look at this to see where the five was placed what it did was go my vector. begin and add three so it started at the beginning of the vector and then it went forward three 1 2 3 to the 12 but added the five before the 12 as you can see here the five is right for the 12 so that's how that works then the next one I to show you is the what was it called remove oh no erase my vector. erase and basically all you do is type out my vector. begin and then add again whatever you want optional so uh removes elements before specified index no no no it's not going to be before it's going to remove elements at specified index number what am I talking about that'd be ridiculous if it went one before it so yeah it's just one integer that would go in there basically so let's go down here and go my Vector Dot and let's I keep wanting to say erase okay erase is the right one and I'll type in my vector. begin and where should we erase from um let's erase the 12 so we start at the beginning then add one two three so we have to add three is that correct no because we added the five right there so technically that's going to get rid of the five because the five is going to be right in between the four and the 12 so I have to add one more to that so that's oh plus one 2 3 4 there we go so let's add four to that actually then that should get rid of that 12 for for us so let's copy all this right here that's why we use functions so we don't have to copy and paste all this again and again but I don't want to show you the functions yet I'll run this and there we go now that 12 was uh ridden of I guess then the LA the last two I want to show you are two I'll show you at the same time that's my Vector Dot and that will be [Music] clear uh removes all elements in vector and then I want to show you my Vector dot uh empty and what that does is returns Boolean value if WEA Vector is empty basically meaning it's been cleared so meaning there's no elements in there so I want to call the empty first so you can see it return false so uh let's see here so what I'm going to do is go my Vector so I'm actually going to go C out since this is going to be returning something I'm just going to go C out and let me make an if statement actually I'm going to use that instead I'm going to go if so if my Vector uh dot empty so basically if it's empty then C out and line we'll have it say is empty like that and then we'll make an else that would say C out uh oh no semicolon there and line is not empty because remember this is returning a Boolean value my vector. empty all that does is return a Boolean value so so it's going to say if and then this is going to return true or false uh if it returns true it'll say is empty if it's not it's not empty so I'll click save and run this is not empty so that worked then the next one I want to show you is the clear so now I go down here type out my vector. clear as such now that doesn't actually hent anything all that does is clearing it so allow me to copy this right here so you can see the this little if statement right here change so now we're going to clear and now below it it'll say is empty so I click save and run this and there we go now it says is empty because we cleared it so that's all I wanted to show you for this tutorial uh nothing too much this is a long video but it wasn't really much was it so I'll keep all these functions here for you to look at there there's others you could look up on the internet but these are pretty much the ones that you'll use uh so I hope this tutorial was helpful for you and I'll see you next time"
+}

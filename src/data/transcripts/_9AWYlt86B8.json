@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 3,
+  "videoId": "_9AWYlt86B8",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial walks beginners through installing Docker Desktop on Windows 10, covering system requirements, downloading the installer from Docker Hub, enabling Hyper‑V and Containers features, configuring the application, logging in with a Docker ID, and verifying installation by running the hello‑world container. It highlights key prerequisites such as 64‑bit Pro/Enterprise/Education editions, BIOS virtualization settings, and offers troubleshooting tips for common startup issues.",
+  "chapters": [
+    {
+      "title": "Introduction & Overview",
+      "description": "Welcomes viewers and outlines what will be covered in the video.",
+      "startTime": 0.0,
+      "endTime": 12.5,
+      "slug": "introduction-overview"
+    },
+    {
+      "title": "Finding Docker Documentation",
+      "description": "Shows how to locate Docker’s official installation guide.",
+      "startTime": 12.5,
+      "endTime": 41.0,
+      "slug": "finding-docker-documentation"
+    },
+    {
+      "title": "System Requirements Explained",
+      "description": "Lists and explains each prerequisite for Docker Desktop on Windows 10.",
+      "startTime": 41.0,
+      "endTime": 107.0,
+      "slug": "system-requirements-explained"
+    },
+    {
+      "title": "Legacy Support with Docker Toolbox",
+      "description": "Describes how to use Docker Toolbox for unsupported Windows editions.",
+      "startTime": 107.0,
+      "endTime": 151.0,
+      "slug": "legacy-support-with-docker-toolbox"
+    },
+    {
+      "title": "Checking Your Windows Version",
+      "description": "Shows how to verify which edition of Windows 10 you are running.",
+      "startTime": 151.0,
+      "endTime": 184.0,
+      "slug": "checking-your-windows-version"
+    },
+    {
+      "title": "Enabling Hyper‑V and Containers",
+      "description": "Explains how to confirm Hyper‑V virtualization is active.",
+      "startTime": 184.0,
+      "endTime": 228.0,
+      "slug": "enabling-hyperv-and-containers"
+    },
+    {
+      "title": "Downloading Docker Desktop",
+      "description": "Guides through creating a Docker ID and downloading the installer.",
+      "startTime": 228.0,
+      "endTime": 313.0,
+      "slug": "downloading-docker-desktop"
+    },
+    {
+      "title": "Installing Docker Desktop",
+      "description": "Walks through running the installer and enabling features.",
+      "startTime": 313.0,
+      "endTime": 385.0,
+      "slug": "installing-docker-desktop"
+    },
+    {
+      "title": "Post‑Install Configuration",
+      "description": "Handles Hyper‑V prompts and launching Docker Desktop.",
+      "startTime": 385.0,
+      "endTime": 442.0,
+      "slug": "postinstall-configuration"
+    },
+    {
+      "title": "Starting Docker Desktop",
+      "description": "Shows launching Docker and handling the hyper‑v service message.",
+      "startTime": 442.0,
+      "endTime": 520.0,
+      "slug": "starting-docker-desktop"
+    },
+    {
+      "title": "Verifying Installation",
+      "description": "Runs docker commands to confirm everything works.",
+      "startTime": 520.0,
+      "endTime": 650.0,
+      "slug": "verifying-installation"
+    },
+    {
+      "title": "Conclusion",
+      "description": "Wraps up the tutorial and invites viewers to next video.",
+      "startTime": 650.0,
+      "endTime": 700.0,
+      "slug": "conclusion"
+    }
+  ],
+  "summary": "## Installing Docker Desktop on Windows 10\nDocker Desktop is the easiest way to run containers on a modern Windows 10 machine. The installer is a single executable (~856 MB) that you can download from Docker Hub after creating a free Docker ID.\n\n### System prerequisites\n- **Windows 10 Pro, Enterprise or Education (64‑bit)** – Home editions need a different approach.\n- **Hyper‑V and Containers Windows features** enabled. Check in Task Manager → Performance → Virtualization; it should say *Enabled*.\n- 4 GB RAM, 64‑bit CPU with second‑level address translation, BIOS virtualization turned on.\n\n> [!NOTE] If you’re running Windows 10 Home or an older version (8/7), Docker Desktop won’t install. Instead use the legacy **Docker Toolbox**, available under “suspended products and tools” on the Docker site.\n\n### How to enable features\n1. Open *Control Panel* → *Programs* → *Turn Windows features on or off*.\n2. Check **Hyper‑V** and **Containers**.\n3. Click OK; Windows may ask you to restart.\n\nAfter reboot, launch the Docker Desktop icon. If it shows a message about Hyper‑V not available, simply restart again – the service `vmms` will start.\n\n### Post‑install steps\n- Sign in with your Docker ID inside the app to sync settings and access Docker Hub.\n- Verify installation from PowerShell or CMD:\n  ```bash\n  docker --version   # shows Docker CLI version\n  docker run hello-world\n  ```\n  The `hello-world` container pulls an image, runs it, and prints a success message. If the image isn’t found locally, Docker downloads it automatically.\n\n### Quick commands to explore\n- `docker images` – list local images.\n- `docker ps -a` – show all containers (running or stopped).\n- `docker pull <image>` – manually download an image.\n\n> [!TIP] Keep the Docker Desktop icon in your taskbar for quick access; it shows a status indicator while starting up.\n\n### Common pitfalls\n- Forgetting to enable Hyper‑V can lead to startup errors. Verify virtualization is active before installing.\n- Home editions require Toolbox or upgrading to Pro/Enterprise.\n- Large download size (~856 MB) – ensure a stable internet connection.\n\nWith Docker Desktop installed, you can now start building and running containers directly from PowerShell, CMD, or your favorite IDE. Happy hacking!",
+  "transcription": "## Introduction & Overview\n\nHey guys, welcome to the next video on Docker tutorial for beginners. In this video we are going to see how we can download and install Docker on our Windows 10 operating system.\n\n## Finding Docker Documentation\n\nFirst of all, open your favorite browser and search for Docker. But before installing Docker Desktop application on our Windows operating system, let’s see what the system requirements are for installing this application. So before going to the docker.com website, I’m going to search on my browser for \"install Docker Windows\" which will open a link from docs.docker.com forward slash docker for windows. And this link I'm going to put in the description of the video also so you can see all the description here.\n\n## System Requirements Explained\n\nFrom here you can click this button which is going to redirect you to the downloads page but before that, let's see what are the system requirements for downloading this application. So as you can see here for installing Docker on your Windows operating system you need to have at least Windows 10 64‑bit Pro, Enterprise or Education version and Hyper‑V and Containers windows feature must be enabled. Some other requirements are a 64‑bit processor with second level address translation, 4GB system RAM, and BIOS-level hardware virtualization system must be enabled in BIOS settings. If you don't have Windows 10 64‑bit Pro, Enterprise or Education version, then also you can install Docker on your Windows operating system but the procedure will be a little different.\n\n## Legacy Support with Docker Toolbox\n\nFor that you can go to suspended products and tools and then go to this tool which is called Docker Toolbox, which is now a legacy for legacy operating systems. Here you can just click on the install toolbox on windows button I'm going to open this link in the next tab and here you can follow the procedure of installing Docker Toolbox on your other Windows operating system for example if you have Windows 10 Home version or if you have Windows 8 or Windows 7 then you can install Docker Toolbox.\n\n## Checking Your Windows Version\n\nFirst of all, how do we check which Windows 10 version you have if you have Windows 10 operating system running? For that what you can do is right‑click on this Windows button and then click on run and just type winver and click ok which will open a window where you can find the Windows 10 version you are running. As you can see here I'm running Windows 10 Pro version.\n\n## Enabling Hyper‑V and Containers\n\nThe second requirement was hyper‑v and containers windows features must be enabled, so how do we verify that? Right‑click on your toolbar Windows button and then click on task manager. Once this task manager opens you just need to go to the performance section and then verify this section called virtualization. It needs to be enabled by default.\n\n## Downloading Docker Desktop\n\nI'm going to click this button which says download from Docker Hub and here you will see this web page first so first of all you need to create a Docker ID if you haven't already have a Docker ID you can just click on this sign up link here which will open this kind of web page and here you can create your Docker account which requires a Docker ID email address and password and you need to agree these terms and conditions. Once you have your Docker ID, I'm going to sign into my Docker account which is going to redirect me to this page which is the downloads page and from here I can just download this Docker Desktop application for Windows.\n\n## Installing Docker Desktop\n\nI'm going to click on this button which is going to start the download of this executable file I have already downloaded this executable file so I'm going to cancel this installation and you can see in my downloads folder I already have this Docker Desktop installer which is around 856 megabytes. So I'm going to just double‑click on this executable file and I'm going to start the installation. The first window here is the configuration so I'm going to leave everything as default and then click ok which will unpack all the files. The installation procedure is straightforward, you just need to click some buttons and Docker will be installed out of the box.\n\n## Post‑Install Configuration\n\nAfter a few seconds I can see this Docker Desktop icon on my desktop and you can see this message which says installation succeeded so I'm going to click close and log out button which will log me out of Windows 10 operating system. So I need to log in once again. After logging into my Windows 10 operating system once again, immediately after logging in I can see this window which says Hyper‑V and container features are not enabled. Do you want to enable them for Docker to be able to work properly? I will say ok which is going to enable all these features.\n\n## Starting Docker Desktop\n\nyou want to enable them for docker to be able to work properly i will say ok which is going to enable all these features i thought they are already enabled somehow but according to docker it wants to enable them once again let's say and now i will click on this docker desktop icon from here which is going to start the docker desktop application and i can see this message which is hyper-v service vmm is not available if you have enabled hyper-v just restart your computer now so i'm going to restart my computer and i will then try to just start docker application once again so now i'm going to click on this docker icon once again and you will see on your toolbar here you can see docker is starting so it will take some time to start docker and i can see this message which says docker desktop is running so i can open powershell and start hacking with docker or docker compose also when you click on this docker icon here you can see bunch\n\n## Verifying Installation\n\nDocker desktop is running, so I can open PowerShell and start hacking with Docker or Docker compose also when you click on this Docker icon here you can see bunch of options. One thing I will recommend here is to sign in with your Docker credentials which you have already created and I'm going to sign in with my Docker credentials. After signing in you will be able to see your Docker ID and the sign out option. Let's get started with Docker so first of all you can start the command prompt I'm going to type cmd which is going to show me this option which is command prompt and here you can just type docker hyphen version or hyphen v will also work and you can see the version which we have installed now let's also check if Docker is working with the Docker Hub perfectly fine or not. To test this you can just run docker run hello hyphen world.\n\n## Conclusion\n\nOkay so just run this command, this is the most popular command to test whether Docker is running or not or it's able to fetch all the images from Docker Hub or not. So I'm going to just run this command and when I run this command you can see this kind of output. You can see on the first line it says unable to find image hello world latest locally so it didn't find this image locally so it has pulled this image from the Docker Hub repository. Once the pull is complete you can see the status downloaded the new image hello world and then the latest version of hello world. It says hello from Docker, that means everything is working fine with your Docker and it's able to run your Docker images and this is the first Docker image we have run which ran successfully. A few more commands I can show you here for example you can also say docker images and then press enter and you will see the list of all the images you have on your system so we have just downloaded this Docker image which is hello world image so this is how you can download and install Docker on your Windows 10 operating system. I hope you have enjoyed this video and I'll see you in the next video."
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 3,
+  "videoId": "H-hXNym2CK8",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial explores Vue 3’s Composition API with TypeScript, showing how to define reactive state using `reactive` and `ref`, apply type inference and explicit typing—including union types and generics—and return values for use in templates. It demonstrates creating a custom `Job` interface, declaring typed arrays of jobs with refs, and rendering data. The video equips viewers with practical patterns for strong typing in Vue components, enabling safer state management and clearer code structure.",
+  "chapters": [
+    {
+      "title": "Intro & Setup Function",
+      "description": "Establishes the Composition API context and explains prerequisites.",
+      "startTime": 0.0,
+      "endTime": 30.0,
+      "slug": "intro-setup-function"
+    },
+    {
+      "title": "Reactive State",
+      "description": "Creates and types a reactive object.",
+      "startTime": 30.0,
+      "endTime": 80.0,
+      "slug": "reactive-state"
+    },
+    {
+      "title": "Returning Reactive State",
+      "description": "Shows how to expose reactive properties to the template.",
+      "startTime": 80.0,
+      "endTime": 120.0,
+      "slug": "returning-reactive-state"
+    },
+    {
+      "title": "Modifying Reactive State",
+      "description": "Demonstrates type safety when updating values.",
+      "startTime": 120.0,
+      "endTime": 180.0,
+      "slug": "modifying-reactive-state"
+    },
+    {
+      "title": "Using Refs Instead",
+      "description": "Creates refs with automatic inference and explicit typing.",
+      "startTime": 180.0,
+      "endTime": 260.0,
+      "slug": "using-refs-instead"
+    },
+    {
+      "title": "Typing Refs with Generics",
+      "description": "Shows how to use generics for union types.",
+      "startTime": 260.0,
+      "endTime": 360.0,
+      "slug": "typing-refs-with-generics"
+    },
+    {
+      "title": "Returning Refs",
+      "description": "Exposes refs for template and function usage.",
+      "startTime": 360.0,
+      "endTime": 420.0,
+      "slug": "returning-refs"
+    },
+    {
+      "title": "Custom Job Type",
+      "description": "Creates an interface for job objects.",
+      "startTime": 420.0,
+      "endTime": 480.0,
+      "slug": "custom-job-type"
+    },
+    {
+      "title": "Defining Job Interface",
+      "description": "Shows the interface with properties.",
+      "startTime": 480.0,
+      "endTime": 600.0,
+      "slug": "defining-job-interface"
+    },
+    {
+      "title": "Using Job Type in Component",
+      "description": "Imports the type and declares typed ref array.",
+      "startTime": 600.0,
+      "endTime": 716.68,
+      "slug": "using-job-type-in-component"
+    }
+  ],
+  "summary": "## Key Concepts\n> [!NOTE]\n> All timestamps are approximate.\n\n### Composition API Basics\n- `setup()` function replaces the Options API’s `data`, `methods`, etc. \n- **Reactive**: use `reactive({ ... })` to create a reactive object; TypeScript infers types from initial values. \n- **Refs**: `ref(value)` creates a reference that holds a single value; access via `.value`.\n\n### Typing State\n- *Automatic inference*: `const state = reactive({ name: '', age: 25 })` gives `name: string`, `age: number`. \n- *Union types* with assertion: `as string | number`. \n- For refs, use **generics** instead of type assertions: `ref<string | number>(initial)`. \n\n### Returning Values\n- Spread state into returned object: `{ ...toRefs(state) }` or list manually. \n- Returned values are available as component properties (`this.name`, `this.age`).\n\n### Using Types in Components\n- Create a **type file** (`types/job.ts`) with an interface:\n  ```ts\n  export interface Job {\n    title: string;\n    location: string;\n    salary: number | string;\n    id: string | number;\n  }\n  ```\n- Import the type in a component and use it for refs/arrays:\n  ```ts\n  const jobs = ref<Job[]>([ /* objects */ ]);\n  ```\n- TypeScript enforces that every object in the array matches `Job`.\n\n### Rendering Data\n- Access ref values in templates: `{{ jobs[0].location }}`. \n- Example output demonstrates job data rendering works after typing.\n\n> [!TIP]\n> Prefer `ref` over `reactive` for simple scalar state; use `reactive` when you need a nested object with many properties.\n\n### Takeaways\n- Explicitly type refs with generics to allow union types. \n- Keep your component setup concise: separate data, methods, and props. \n- Custom interfaces keep your data shapes clear and maintainable across the app.",
+  "transcription": "## Intro & Setup Function\n\nAll right then so now we've seen a little bit about how to work with TypeScript using the Options API. I want to move on to working with the Composition API and the setup hook again if you know nothing about that definitely check out my Vue 3 tutorial first of all and then come back the link to that is going to be down below because I am assuming you know about the setup function how to work with the refs and reactive data all that kind of jazz. If you don't know that then this might go over your head. So first up let's create the setup function so set up like so and then a comma at the end and then what i want to try and do is make the same data properties as before but inside setup instead so let me get rid of this data method right here.\n\nWhen we're working with data in the setup function we can use either refs or reactive values I'm going to show you how to work with both.\n\n## Reactive State\n\nFirst of all we're going to start off with reactive so what i'm going to do is say const state is equal to reactive. I'm going to click on this to auto import it from Vue right here and then inside here we're passing an object which represents our data our state. Now just like before we can add different properties so name could be a string and again TypeScript is automatically going to infer this to be of type string. If we add the second one age that is going to be 25 this time again we want to explicitly say this could be a number or a string so again we have to use type assertion so I'm going to say as and then it's going to be string and then pipe number so a union type meaning this can be a string or a number and that's pretty much it as far as creating the state goes.\n\n## Returning Reactive State\n\nNow if we want to use this inside our component up here we can do we just have to return these values at the bottom. The way we do this is by first of all returning an object and then we want to basically take these properties and turn them into individual ref values that can be returned inside this object. So to do that we can say two refs and then pass in the state like so now we want to spread these out into individual properties inside this object so use the spread syntax. We also need to import two refs as well for this to work.\n\n## Modifying Reactive State\n\nNow what if we try to change this state inside the setup hook for example i might want to change the name. I would normally say state which is what the constant is called down here then access the name property and we could set it equal to something else so i could set it equal to sean right here and that would be fine but if i try to change it into a number then this is not going to work because remember this is automatically inferred to be a string and it can only ever be a string therefore in the future this is not allowed. Comment cannot change type all right then so what about if we wanted to change the age well state dot state.h and we set that equal to for example 26. That's going to work if we put it in quotes it's going to work because this can be a string or a number but any other type and it's not going to work.\n\n## Using Refs Instead\n\nIf we want to use refs instead let me comment all of that out and let's try using refs instead of reactive. I'm going to start by saying const name is equal to a ref. I'm going to click on this to auto import it up here and then we need to pass in a value which is going to be link now again TypeScript is going to automatically infer the type of this to be a string. If we try to update the name to be something else in the future like a number it's not going to work for example name dot value if we now set that equal oops this should be name right here equal to 25 this is not gonna allow us to do it. If we change it to something else like yoshi it is gonna allow us. Let's get rid of that that's how we create a ref with automatic type inference.\n\n## Typing Refs with Generics\n\nlink now again typescript is going to automatically infer the type of this to be a string now and if we try to update the name to be something else in the future like a number it's not going to work for example name dot value if we now set that equal oops this should be name right here equal to 25 this is not gonna allow us to do it if we change it to something else like yoshi it is gonna allow us so let's get rid of that that's how we create a ref with automatic type inference now what if we create the h well i'm going to say const age is equal to ref again and we're going to pass in an initial value now this is automatically inferred to be a number but we want it to be a number or a string so how do we explicitly type this to be the string number union type well this time around we can't use type assertion we can't say as number string like this this doesn't work because this thing right here returns a reference object not the actual value so we can't type that as a number or string instead what we have to use is a generic argument now the way we do that is by after ref right here angle brackets then union type so number or string like so and then what this basically does is pass in the type into the ref to override the default inferred type so that's all we're doing we're giving this ref a type using a generic all right so now if i try to update the age to a number so age dot value is equal to\n\n## Returning Refs\n\n30 that works and also as a string that works but if it was something else like a boolean then that's not going to work all right so that's how we work with refs we use generic arguments instead of using type assertion so what i'm going to do is return these values so they can both be used up here and in the function as well so let me do that at the bottom i'm going to say return an object where i'm going to pass in the name and the age like so save it and see if this works yep and if we try to use the functions they work as well so it's up to you whether you use this reactive function right here or refs i prefer most of the time to use ref so that's what i'm going to be using going forward all right then so there's one more thing i want to do for this video and that is to create a custom type for our website now that type will describe a job object which we're going to use to output jobs to the browser later on before we do that let me just\n\n## Custom Job Type\n\ncomment out a few things i'm going to get rid of in fact all of this right here and also these methods we can delete those because we're not going to use them anymore i was just using this to demo how to use typescript inside the functions this right here we don't need as well okay then so let's first of all create this job type now i'm going to do that in a new folder which i'm going to call types you don't have to create it here you can create in whatever folder you want and inside here i'm going to create a file which i will call job.ts all right then so i'm going to use an interface to create this type but you can use a type if you prefer so this interface is going to be called job and inside here we're going to have a title property and that is going to be of type string we're also going to have a location property which is going to be a string and also a salary which we'll say is a number could be a string if you want and also\n\n## Defining Job Interface\n\nan id which could be a number or a string will go with string so this basically is describing what our job objects should look like now we need to export this so export defaults and it's going to be job again if you don't understand what this is definitely check out the typescript tutorial first of all all right so now we have this interface this job type right here i want to use it inside this app component so the first thing i need to do is import it so up here i'm going to import job from and then i want to go into the types folder and then i want the job file all right so we have this job type now i want to create some data inside the setup function which is going to be an array of jobs and we're going to say look that everything inside that array every object should be of the type job all right so we can't put random objects inside that data so we're going to create a ref to do this down here let's say const jobs is equal to a ref and we're going to pass in an initial value which is an array now again i want to type this array of objects so we're going to use a generic to do this so angle brackets and then it's going to be of type job like this but it's not just a job object because it's an array of job objects so to say that we just place square brackets after the job to say look this is an array of job objects so now if we place an object inside this array that doesn't adhere to this job interface right here if it has different properties it's going to give us an error for example if i put name here and say something like sean then it knows that this property shouldn't be in this object because it's not in the job interface it has to match this thing right here it has to have a title location salary and id so let's add those in instead so\n\n## Using Job Type in Component\n\ni'm going to create the first one and then i'll paste in the rest of the objects so title let's say farmworker and then also we need a location this is going to be london ranch and then after that we need a salary which is going to be 30 000 and then finally we need an id which is a string and that's just going to be one so now we don't get any errors here because it completely conforms to the job interface all right then so now what i want to do is just paste in a few more objects so let me do that these have come from my repo we have a quarry man at death mountain flute player in a lost woods fisherman lake hylia prison guard groudo valley all right then so that is our data and we're saying every one of these objects is now of job type so now let me return the jobs right here so we can use them in the template so if i come up to the template now i can come up here and output one of these jobs i'm going to do that inside a paragraph tag and we'll say jobs zero so grab the first one dot location doesn't really matter we're just testing this works all right so if i save that now and preview we can see the location of that first job awesome all right so this is all working and hopefully now you can see how we can use reactive and refs as well inside setup with typescript to type these different bits of data now i just want to tidy up this because we're not going to be using any of that going forward so let me get rid of it and that's pretty much everything so next up we're going to look at props we're going to try passing this data into another component using props we'll see how that works with typescript"
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 3,
+  "videoId": "rJTh52IRn8c",
+  "language": "en",
+  "source": "auto",
+  "seoDescription": "This tutorial walks through building a simple Laravel 8 website from scratch in just fifteen minutes, covering application setup, route configuration, Blade view creation, component-based layouts, and basic Tailwind CSS styling. It demonstrates how to generate pages—home, clients, about, and contact—using only components without full layouts or controllers, showcasing clean routing, reusable Blade components, and responsive design with CDN-hosted Tailwind.",
+  "chapters": [
+    {
+      "title": "Project Initialization",
+      "description": "Setting up a new Laravel 8 project and opening it in VS Code.",
+      "startTime": 0.0,
+      "endTime": 35.0,
+      "slug": "project-initialization"
+    },
+    {
+      "title": "Basic Routing Setup",
+      "description": "Defining routes for the home page and other static pages.",
+      "startTime": 35.0,
+      "endTime": 120.0,
+      "slug": "basic-routing-setup"
+    },
+    {
+      "title": "Creating Blade Views",
+      "description": "Adding Blade template files for each page.",
+      "startTime": 120.0,
+      "endTime": 210.0,
+      "slug": "creating-blade-views"
+    },
+    {
+      "title": "Component Creation & Layout",
+      "description": "Generating a layout component and applying it to pages.",
+      "startTime": 210.0,
+      "endTime": 360.0,
+      "slug": "component-creation-layout"
+    },
+    {
+      "title": "Using Slots in Components",
+      "description": "Adding slot content to the component to render page-specific markup.",
+      "startTime": 360.0,
+      "endTime": 420.0,
+      "slug": "using-slots-in-components"
+    },
+    {
+      "title": "Styling with Tailwind",
+      "description": "Integrating Tailwind CSS via CDN and applying utility classes.",
+      "startTime": 420.0,
+      "endTime": 540.0,
+      "slug": "styling-with-tailwind"
+    },
+    {
+      "title": "Final Review & Next Steps",
+      "description": "Testing the site, discussing optional database integration, and concluding.",
+      "startTime": 540.0,
+      "endTime": 926.839,
+      "slug": "final-review-next-steps"
+    }
+  ],
+  "summary": "## Key Concepts\n> **Laravel 8 Setup** – Create a new project with `laravel new testapp` and open in VS Code.\n> **Routing Basics** – Define routes in `routes/web.php` using `Route::view()` for static pages.\n> **Blade Views** – Store page templates in `resources/views`, one file per page (e.g., `clients.blade.php`).\n> **Component Creation** – Generate a layout component via `php artisan make:component LayoutComponent` and place the template in `resources/views/components/layout/app.blade.php`.\n> **Using Components** – Wrap page content with `<x-layout-component>` and insert slot content. Example:\n> ```blade\n> <x-layout-component>\n>   <h1>Welcome to My Laravel Site</h1>\n> </x-layout-component>\n> ```\n> **Tailwind CSS Integration** – Add Tailwind via CDN in `layouts/app.blade.php` and apply utility classes for spacing, typography, and layout.\n> **Navigation Links** – Use `<a href=\"/clients\">Clients</a>` etc. to link between pages.\n> **Future Enhancements** – Mention optional database migration for dynamic pages and a controller with a `show()` method.\n\n## Takeaways\n- Keep routing simple with `Route::view` for static content.\n- Reuse layout logic via Blade components to avoid repetitive HTML.\n- Use CDN-hosted Tailwind for quick styling without local setup.\n> [!NOTE] Each page inherits the same layout, ensuring consistent header/footer across the site.",
+  "transcription": "## Project Initialization\n\nHello my friends welcome again. In this video I'm going to create a new daraban website. I had a comment in my channel if you want to create a new level website with three or four pages and only one component without section and layouts so you want to use components only without using a extant directive. Okay, so first I'm going to create a new Laravel application I'm going to call it a test app for example.\n\n## Basic Routing Setup\n\nAnd when we create this application I'm going to open with a Visual Studio Code. I'm going to create a homepage, clients page, about page and contact page so three pages or with a homepage. Okay application is ready. CD in the test app and open with a code. Here first I'm going to go to the roads web page web.php and we have a 1d1 road and it's going to use welcome blade. I'm going to change this and it's like instead of get I'm going to road view and welcome.\n\n## Creating Blade Views\n\nHere I'm going to create a new file for the what we have here clients about and contact. Okay new file for clients, update php a new one for the about blade php another one for contact blade php. Okay we have our pages now inside the view inside the roads web road I'm going to do the same here. Road view and when we go to the clients we are going to go to the next clients just copy this one and about a little bit about another one contact.\n\n## Component Creation & Layout\n\nInside the views I'm going to create a new or right over the terminal and php artisan make a component layout component and uh. Now we have a component here and I'm going to create a new folder called it uh layout and inside here a new file calling app blade.php. Okay come to the welcome uh copy all from here cut from here and inside the app blade pass it here. Save and now we don't need this because I'm going to inside the app where we have used layout I'm not returning the components applied but layouts up and now inside the welcome we can do x apply it and h1 for example welcome to that relevant.\n\n## Using Slots in Components\n\nComponent up I don't apply it okay refresh and yeah forget something here we need to add the slot save come here refresh and here we have the welcome to the level and we can use this total of pages so here we can welcome the clients page and the same thing inside the about page and contact page.\n\n## Styling with Tailwind\n\nI want to copy this code and go to the layers up layout here and be pass it here just trim them a little bit. Okay. Here is going to be our clients the second one is going to be about and contact without the sort of clients and let's shift about and for the contact save and go to the application I refresh and we need the vitamin css so if i go to italian css here get started and installation here using with cdn copy this one and come here and remove the style here. Save. Refresh now yeah now we don't need this button where we have a button. Yeah I don't need the button and I need that section or mine class max with 6 excel mix auto.\n\n## Final Review & Next Steps\n\nand the same thing inside the about page and contact page i want to i think if i have enough bar here um yeah yeah we have a number and i want to copy this code and go to the layers up layout here and be pass it here just trim them a little bit okay and here is going to be our clients the second one is going to be about and contact without the sort of clients and let's shift about and for the contact save and go to the application i refresh and we need the vitamin css so if i go to italian css here get started and installation here using with cdn copy this one and come here and remove the style here save refresh now yeah now we don't need this button here where we have a button yeah i don't need the button and i need that section or mine class max with 6 excel and mix auto save this one refresh and now we have it so in the center we can go to the clients about and contact contact i make my refresh again and clients about and contact and here we go we can go here to the home page okay [Music] now i i don't know if this is what he want but we can do with the database for example we can create a migration for pages and add create pages there and inside the web php we can remove that and make a road get for example and go to the pages are the slack of the page and we can create a page controller with a show method and uh page show but this is going to be long video so hope you enjoyed and see you in the next one thank you very much"
+}
