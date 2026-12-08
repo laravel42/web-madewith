@@ -77,6 +77,16 @@ const groups: Array<{ title: string; items: Item[] }> = [
   </nav>
 
   <div class="border-sidebar-border shrink-0 border-t p-2">
+    <div id="admin-user" class="flex items-center gap-2 rounded-md p-2" hidden>
+      <span id="admin-user-initial" class="bg-sidebar-accent flex size-8 flex-none items-center justify-center rounded-lg text-xs font-semibold"></span>
+      <span class="grid min-w-0 flex-1 text-left text-xs leading-tight">
+        <span id="admin-user-email" class="truncate text-sm font-medium"></span>
+        <span class="text-muted-foreground truncate text-xs">Signed in with Neon Auth</span>
+      </span>
+      <button type="button" id="sign-out" class={cn(sidebarMenuButton, "size-8 w-8 justify-center p-0")} aria-label="Sign out" title="Sign out">
+        <Fragment set:html={icon("undo-2")} />
+      </button>
+    </div>
     <a href="/admin/" id="services-status" class={cn(sidebarMenuButton, "text-muted-foreground")}>
       <span class="mw-dot bg-muted-foreground/40 size-2 flex-none rounded-full" aria-hidden="true"></span><span>Checking services…</span>
     </a>
@@ -110,6 +120,18 @@ const groups: Array<{ title: string; items: Item[] }> = [
       })
       .catch(() => { box.lastElementChild!.textContent = "Services: could not check"; });
   }
+
+  // Who is signed in (Neon Auth, src/admin/api/auth-gate.mjs), and sign-out.
+  fetch("/admin/session").then((r) => (r.ok ? r.json() : null)).then((s) => {
+    if (!s?.email) return;
+    document.getElementById("admin-user-email")!.textContent = s.email;
+    document.getElementById("admin-user-initial")!.textContent = s.email.charAt(0).toUpperCase();
+    document.getElementById("admin-user")!.hidden = false;
+  }).catch(() => {});
+  document.getElementById("sign-out")?.addEventListener("click", async () => {
+    await fetch("/admin/session/sign-out", { method: "POST", headers: { "x-admin-dev": "1" } }).catch(() => {});
+    location.replace("/admin/login/");
+  });
 
   // On a phone the sidebar is a sheet opened from the header.
   const sidebar = document.getElementById("admin-sidebar")!;

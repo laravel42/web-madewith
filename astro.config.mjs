@@ -78,6 +78,15 @@ function devApiProxy() {
         const forward = async (req, res, next) => {
           if (!isApiPath(req.url)) return next();
           try {
+            if (req.url.startsWith("/admin/api/")) {
+              // The admin's API calls need a signed-in admin, like every /admin page.
+              const gate = await import("./src/admin/api/auth-gate.mjs");
+              if (!gate.adminSession(req, fileURLToPathSafe(new URL("./", import.meta.url)))) {
+                res.statusCode = 401;
+                res.setHeader("content-type", "application/json");
+                return res.end(JSON.stringify({ error: "Sign in to the admin first." }));
+              }
+            }
             const target = new URL(apiServerUrl);
             const headers = { ...req.headers };
             // Dev admin: the API server devAdmin started trusts this one-time token.
@@ -208,6 +217,7 @@ function devAdmin() {
           "/admin/redirects": "src/admin/pages/redirects.astro",
           "/admin/settings": "src/admin/pages/settings.astro",
           "/admin/edit": "src/admin/pages/edit.astro",
+          "/admin/login": "src/admin/pages/login.astro",
           // Older pages that talk to the local API server (server/, :8787).
           "/admin/domains": "src/pages/_admin/domains/index.astro",
           "/admin/domains/[slug]": "src/pages/_admin/domains/[slug].astro",
@@ -233,8 +243,27 @@ function devAdminApi() {
       handler(server) {
         const root = fileURLToPathSafe(new URL("./", import.meta.url));
         const handle = async (req, res, next) => {
-          if (!req.url?.startsWith("/admin/dev-api/")) return next();
+          const path = (req.url || "").split("?")[0];
+          // Every /admin route needs a signed-in admin (Neon Auth + ADMIN_EMAILS,
+          // src/admin/api/auth-gate.mjs); /admin/api/* is checked in devApiProxy.
+          if ((path !== "/admin" && !path.startsWith("/admin/")) || path.startsWith("/admin/api/")) return next();
           try {
+            const gate = await import("./src/admin/api/auth-gate.mjs");
+            if (await gate.handleSession(req, res, root)) return;
+            if (path === "/admin/login" || path === "/admin/login/") return next();
+            if (!gate.adminSession(req, root)) {
+              const page = req.method === "GET" && (req.headers.accept || "").includes("text/html") && !path.startsWith("/admin/dev-api/");
+              if (page) {
+                res.statusCode = 302;
+                res.setHeader("Location", `/admin/login/?next=${encodeURIComponent(req.url)}`);
+              } else {
+                res.statusCode = 401;
+                res.setHeader("content-type", "application/json");
+                res.write(JSON.stringify({ error: "Sign in to the admin first." }));
+              }
+              return res.end();
+            }
+            if (!path.startsWith("/admin/dev-api/")) return next();
             const { handleDevAdmin } = await import("./src/admin/api/dev-actions.mjs");
             await handleDevAdmin(req, res, root);
           } catch (err) {

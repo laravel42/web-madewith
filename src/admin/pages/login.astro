@@ -1,0 +1,128 @@
+---
+// Dev-only control panel sign-in (injected by astro.config.mjs under `astro dev`),
+// laid out like the shadcn admin kit's (auth)/login page. The form posts to this
+// dev server (/admin/session/*), which signs in with Neon Auth server to server
+// and admits only ADMIN_EMAILS (src/admin/api/auth-gate.mjs).
+import { buttonVariants } from "../lib/ui";
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Sign in — MadeWithWhat Admin</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script is:inline>
+      (function () {
+        var t = "dark";
+        try { t = localStorage.getItem("mw-admin-theme") || "dark"; } catch (e) {}
+        document.documentElement.classList.toggle("dark", t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches));
+      })();
+    </script>
+  </head>
+  <body class="mw-admin">
+    <main class="grid min-h-svh place-items-center px-4 py-10">
+      <div class="flex w-full flex-col gap-2 sm:w-[420px]">
+        <div class="mb-4 flex items-center justify-center gap-2">
+          <span class="border-muted-foreground/25 flex size-7 items-center justify-center rounded-lg border text-sm font-bold">M</span>
+          <span class="text-xl font-medium">madewithwhat admin</span>
+        </div>
+
+        <section class="kf-card p-6">
+          <div class="flex flex-col gap-2">
+            <h1 id="title" class="m-0 text-2xl font-semibold tracking-tight">Sign in</h1>
+            <p id="hint" class="text-muted-foreground m-0 text-sm">Enter the email and password of an admin account.</p>
+          </div>
+
+          <form id="form" class="mt-6 flex flex-col gap-5" novalidate>
+            <div class="kf-field" id="name-field" hidden>
+              <label class="kf-label" for="name">Name</label>
+              <input id="name" name="name" class="dv-input" autocomplete="name" />
+            </div>
+            <div class="kf-field">
+              <label class="kf-label" for="email">Email</label>
+              <input id="email" name="email" type="email" class="dv-input" autocomplete="username" required placeholder="you@example.com" />
+            </div>
+            <div class="kf-field">
+              <label class="kf-label" for="password">Password</label>
+              <input id="password" name="password" type="password" class="dv-input" autocomplete="current-password" required minlength="8" />
+              <p id="pw-hint" class="kf-desc" hidden>At least 8 characters.</p>
+            </div>
+            <p id="error" class="text-destructive m-0 text-sm" role="alert" hidden></p>
+            <button id="submit" type="submit" class={buttonVariants({ className: "w-full" })}>Sign in</button>
+          </form>
+
+          <p class="text-muted-foreground mt-5 mb-0 text-center text-sm">
+            <span id="switch-text">First time here?</span>
+            <button id="switch" type="button" class="hover:text-primary ml-1 cursor-pointer border-0 bg-transparent p-0 text-sm text-current underline underline-offset-4">Create the admin account</button>
+          </p>
+        </section>
+
+        <p class="text-muted-foreground mt-3 px-6 text-center text-xs">
+          Accounts live in this project's Neon Auth. Only emails listed in <code class="font-mono">ADMIN_EMAILS</code> can sign in.
+        </p>
+      </div>
+    </main>
+  </body>
+</html>
+
+<script>
+  const form = document.getElementById("form") as HTMLFormElement;
+  const error = document.getElementById("error")!;
+  const submit = document.getElementById("submit") as HTMLButtonElement;
+  const password = document.getElementById("password") as HTMLInputElement;
+  let mode: "sign-in" | "sign-up" = "sign-in";
+
+  // Where to go after signing in: only a path inside the admin.
+  const nextParam = new URLSearchParams(location.search).get("next") || "/admin/";
+  const next = /^\/admin(\/|$|\?)/.test(nextParam) && !nextParam.startsWith("/admin/login") ? nextParam : "/admin/";
+
+  function setMode(m: typeof mode) {
+    mode = m;
+    const up = m === "sign-up";
+    document.getElementById("title")!.textContent = up ? "Create the admin account" : "Sign in";
+    document.getElementById("hint")!.textContent = up ? "Use an email listed in ADMIN_EMAILS and choose a password." : "Enter the email and password of an admin account.";
+    document.getElementById("name-field")!.hidden = !up;
+    document.getElementById("pw-hint")!.hidden = !up;
+    password.autocomplete = up ? "new-password" : "current-password";
+    submit.textContent = up ? "Create account" : "Sign in";
+    document.getElementById("switch-text")!.textContent = up ? "Already have an account?" : "First time here?";
+    document.getElementById("switch")!.textContent = up ? "Sign in" : "Create the admin account";
+    error.hidden = true;
+  }
+  document.getElementById("switch")!.addEventListener("click", () => setMode(mode === "sign-in" ? "sign-up" : "sign-in"));
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    error.hidden = true;
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (!String(data.email).trim() || !String(data.password)) { error.textContent = "Enter your email and password."; error.hidden = false; return; }
+    if (mode === "sign-up" && String(data.password).length < 8) { error.textContent = "Choose a password of at least 8 characters."; error.hidden = false; return; }
+    submit.disabled = true;
+    const label = submit.textContent;
+    submit.textContent = mode === "sign-up" ? "Creating…" : "Signing in…";
+    try {
+      const res = await fetch(`/admin/session/${mode}`, { method: "POST", headers: { "content-type": "application/json", "x-admin-dev": "1" }, body: JSON.stringify(data) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || `Sign-in failed (${res.status})`);
+      location.replace(next);
+    } catch (err) {
+      error.textContent = (err as Error).message;
+      error.hidden = false;
+      submit.disabled = false;
+      submit.textContent = label;
+    }
+  });
+
+  // Already signed in: go straight to the admin.
+  fetch("/admin/session").then((r) => { if (r.ok) location.replace(next); }).catch(() => {});
+</script>
+
+<style is:global>
+  @import "../../styles/admin.css";
+</style>

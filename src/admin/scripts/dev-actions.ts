@@ -7,6 +7,11 @@ export async function devCall(action: string, body?: unknown, method: "GET" | "P
     headers: { "x-admin-dev": "1", ...(body ? { "content-type": "application/json" } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   });
+  if (res.status === 401) {
+    // The admin session ended (12 hours, or signed out elsewhere): sign in again.
+    location.assign(`/admin/login/?next=${encodeURIComponent(location.pathname + location.search)}`);
+    throw new Error("Signed out");
+  }
   const data = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
   if (!res.ok || data.error) throw new Error(data.error || data.output || `HTTP ${res.status}`);
   return data;
