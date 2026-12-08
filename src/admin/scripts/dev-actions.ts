@@ -1,5 +1,5 @@
-// Client helpers for the dev-only admin pages: call /admin/dev-api/<action>
-// (src/admin/api/dev-actions.ts) and report the result.
+// Browser side of the dev-only control panel: call /admin/dev-api/<action>
+// (src/admin/api/dev-actions.mjs), wire action buttons, follow job logs.
 
 export async function devCall(action: string, body?: unknown, method: "GET" | "POST" = "POST", query = "") {
   const res = await fetch(`/admin/dev-api/${action}/${query}`, {
@@ -27,32 +27,79 @@ export function toast(message: string) {
 export const esc = (s: unknown) =>
   String(s ?? "").replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" })[c]!);
 
-/** Wire every [data-action] button: POST its action with the data-* payload, show the output, reload on success. */
+const PAYLOAD_KEYS = ["slug", "repo", "video", "path", "to", "job", "param"] as const;
+
+/**
+ * Wire every button[data-action] under root. The payload comes from data-slug,
+ * data-repo, data-video, data-path, data-to, data-job, data-param,
+ * data-rules-only and data-deploy; data-confirm asks first; data-prompt asks
+ * for a value that becomes `to` (or `param` with data-prompt-into="param").
+ * After success the page reloads unless data-reload="0", or follows the job's
+ * log when the action started one.
+ */
 export function wireActionButtons(root: ParentNode = document) {
   root.querySelectorAll<HTMLButtonElement>("button[data-action]").forEach((btn) => {
+    if (btn.dataset.wired) return;
+    btn.dataset.wired = "1";
     btn.addEventListener("click", async () => {
-      const confirmText = btn.dataset.confirm;
-      if (confirmText && !confirm(confirmText)) return;
-      const out = document.getElementById(btn.dataset.output || "action-output");
+      const d = btn.dataset;
+      if (d.confirm && !confirm(d.confirm)) return;
+      const body: Record<string, unknown> = {};
+      for (const k of PAYLOAD_KEYS) if (d[k]) body[k] = d[k];
+      if (d.rulesOnly) body.rulesOnly = d.rulesOnly === "1";
+      if (d.deploy) body.deploy = d.deploy === "1";
+      if (d.paused) body.paused = d.paused === "1";
+      if (d.prompt !== undefined) {
+        const value = prompt(d.prompt, d.promptDefault || "");
+        if (value === null) return;
+        body[d.promptInto || "to"] = value.trim();
+      }
+      const out = document.getElementById(d.output || "action-output");
       const label = btn.textContent;
       btn.disabled = true;
       btn.textContent = "Working…";
       try {
-        const body: Record<string, unknown> = {};
-        if (btn.dataset.slug) body.slug = btn.dataset.slug;
-        if (btn.dataset.rulesOnly) body.rulesOnly = btn.dataset.rulesOnly === "1";
-        if (btn.dataset.deploy) body.deploy = btn.dataset.deploy === "1";
-        const r = await devCall(btn.dataset.action!, body);
+        const r = await devCall(d.action!, body);
         if (out) out.textContent = r.output || "Done.";
-        toast(r.output?.split("\n").filter(Boolean).at(-1) || "Done");
-        if (btn.dataset.reload !== "0") setTimeout(() => location.reload(), 1200);
+        toast(String(r.output || "Done").split("\n").filter(Boolean).at(-1)!.slice(0, 160));
+        if (r.unit) followJob(r.unit, r.label);
+        else if (d.reload !== "0") setTimeout(() => location.reload(), 1200);
       } catch (e) {
         if (out) out.textContent = String((e as Error).message);
-        toast(`Failed: ${(e as Error).message.slice(0, 120)}`);
+        toast(`Failed: ${(e as Error).message.slice(0, 140)}`);
       } finally {
         btn.disabled = false;
         btn.textContent = label;
       }
     });
   });
+}
+
+/** Stream a job's log into #job-log (polling), then refresh the job list. */
+export async function followJob(unit: string, label = "") {
+  const box = document.getElementById("job-log");
+  const title = document.getElementById("job-log-title");
+  if (!box) {
+    location.href = `/admin/jobs/?follow=${encodeURIComponent(unit)}`;
+    return;
+  }
+  if (title) title.textContent = label || unit;
+  box.textContent = "";
+  let offset = 0;
+  for (;;) {
+    try {
+      const r = await devCall("job-log", undefined, "GET", `?unit=${encodeURIComponent(unit)}&offset=${offset}`);
+      if (r.text) {
+        box.textContent += r.text;
+        box.scrollTop = box.scrollHeight;
+      }
+      offset = r.offset;
+      if (r.done) break;
+    } catch (e) {
+      box.textContent += `\n[${(e as Error).message}]`;
+      break;
+    }
+    await new Promise((res) => setTimeout(res, 1500));
+  }
+  document.dispatchEvent(new CustomEvent("job-finished", { detail: unit }));
 }

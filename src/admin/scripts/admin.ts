@@ -115,12 +115,12 @@ export async function loadOverview() {
               <div style="display:flex; align-items:center; gap:11px;">
                 <span class="mw-badge">${initial}</span>
                 <div>
-                  <div style="font-weight:700; color:#12161a;"><a href="/admin/domains/${esc(d.slug)}/" style="color:inherit; text-decoration:none;">${esc(d.techName)}</a></div>
-                  <div style="font-size:11.5px; color:#9aa0a6;">/${esc(d.slug)}</div>
+                  <div style="font-weight:700; color:var(--foreground);"><a href="/admin/domains/${esc(d.slug)}/" style="color:inherit; text-decoration:none;">${esc(d.techName)}</a></div>
+                  <div style="font-size:11.5px; color:var(--muted-foreground);">/${esc(d.slug)}</div>
                 </div>
               </div>
             </td>
-            <td class="mw-num" style="font-weight:600; color:#12161a;">${published.toLocaleString()}</td>
+            <td class="mw-num" style="font-weight:600; color:var(--foreground);">${published.toLocaleString()}</td>
             <td class="mw-num">${total ? total.toLocaleString() : "—"}</td>
             <td class="mw-num">${scrapedAt ? new Date(scrapedAt).toLocaleString() : "never"}</td>
             <td class="whitespace-nowrap" style="text-align:right; padding-right:22px;">
@@ -155,16 +155,16 @@ export async function loadSubs() {
                   <div style="display:flex; align-items:center; gap:11px;">
                     <span class="mw-badge">${esc(String(s.name || "?").charAt(0).toUpperCase())}</span>
                     <div style="min-width:0;">
-                      <div style="font-weight:700; color:#12161a;">${esc(s.name)}</div>
-                      <div style="font-size:11.5px; color:#9aa0a6; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:340px;">${esc(s.description || "")}</div>
+                      <div style="font-weight:700; color:var(--foreground);">${esc(s.name)}</div>
+                      <div style="font-size:11.5px; color:var(--muted-foreground); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:340px;">${esc(s.description || "")}</div>
                     </div>
                   </div>
                 </td>
                 <td>${esc(s.slug)}</td>
-                <td><a href="${esc(s.repo_url)}" target="_blank" rel="noopener" style="color:#2F6FEB; font-weight:600; text-decoration:none;">repo ↗</a></td>
+                <td><a href="${esc(s.repo_url)}" target="_blank" rel="noopener" style="color:var(--foreground); font-weight:600; text-decoration:none;">repo ↗</a></td>
                 <td><span class="mw-pill ${s.status === "pending" ? "mw-pill-orange" : s.status === "approved" ? "mw-pill-green" : "mw-pill-gray"}">${esc(s.status)}</span></td>
                 <td class="whitespace-nowrap">
-                  ${s.status === "pending" ? `<button type="button" class="mw-btn mw-btn-sm" style="background:#0f9d58;" data-approve="${s.id}">Approve</button> <button type="button" class="mw-btn mw-btn-sm mw-btn-secondary" style="color:#e0245e; border-color:#e0245e40;" data-reject="${s.id}">Reject</button>` : `<span style="font-size:12.5px; color:#9aa0a6;">${esc(s.decided_by || "")}</span>`}
+                  ${s.status === "pending" ? `<button type="button" class="mw-btn mw-btn-sm" style="background:#0f9d58;" data-approve="${s.id}">Approve</button> <button type="button" class="mw-btn mw-btn-sm mw-btn-secondary" style="color:#e0245e; border-color:#e0245e40;" data-reject="${s.id}">Reject</button>` : `<span style="font-size:12.5px; color:var(--muted-foreground);">${esc(s.decided_by || "")}</span>`}
                 </td>
               </tr>`,
           )

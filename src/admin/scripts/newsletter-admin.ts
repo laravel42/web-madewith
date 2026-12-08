@@ -52,7 +52,7 @@ async function load(preserveSlugOptions = false) {
     rowsEl.innerHTML = data.subscribers
       .map(
         (s) => `<tr>
-        <td style="font-weight:700; color:#12161a;">${esc(s.email)}</td>
+        <td style="font-weight:700; color:var(--foreground);">${esc(s.email)}</td>
         <td>${s.scope === "network" ? "Network" : esc(s.slug)}</td>
         <td>${
           s.status === "active"

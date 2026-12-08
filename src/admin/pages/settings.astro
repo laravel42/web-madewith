@@ -1,0 +1,88 @@
+---
+// Dev-only control panel (injected by astro.config.mjs under `astro dev`).
+import AdminLayout from "../layouts/AdminLayout.astro";
+import { cronState } from "../lib/dev-data";
+
+const cron = cronState();
+---
+
+<AdminLayout title="Settings" description="How the nightly run works: what it adds each night and whether it deploys." active="settings">
+  <Fragment slot="actions">
+    <button class="dv-button" id="reset" type="button">Reset</button>
+    <button class="dv-button dv-primary" id="save" type="button">Save settings</button>
+  </Fragment>
+
+  <div class="kf-layout">
+    <div class="kf-main">
+      <section class="kf-card" aria-labelledby="nightly-h">
+        <div class="kf-head">
+          <h2 id="nightly-h" class="kf-title">Nightly run</h2>
+          <p class="kf-desc">Saved to workers/nightly.conf, which workers/nightly.sh reads at the start of every run. An environment variable of the same name still wins for a single run.</p>
+        </div>
+        <div class="kf-body"><form id="settings-form" class="kf-group" onsubmit="return false"><p class="kf-desc">Loading…</p></form></div>
+      </section>
+      <pre id="action-output" class="dv-out" style="padding-left:0;"></pre>
+    </div>
+
+    <aside class="kf-tray" aria-label="Related settings">
+      <section class="kf-card" aria-labelledby="schedule-h">
+        <div class="kf-head"><h2 id="schedule-h" class="kf-title">Schedule</h2><p class="kf-desc">The crontab line that starts the nightly run. Pause or resume it on the <a class="text-foreground underline underline-offset-4" href="/admin/nightly/">Nightly</a> page.</p></div>
+        <div class="kf-body">
+          <span class={`dv-pill ${cron.state === "active" ? "dv-pill-ok" : "dv-pill-warn"}`}>{cron.state}</span>
+          <code class="text-muted-foreground mt-3 block font-mono text-xs break-all">{cron.line || "no nightly.sh line in crontab"}</code>
+        </div>
+      </section>
+      <section class="kf-card" aria-labelledby="api-h">
+        <div class="kf-head"><h2 id="api-h" class="kf-title">API server</h2><p class="kf-desc">Environment of the local API server behind Technologies, Submissions and Newsletter.</p></div>
+        <div class="kf-body"><a class="dv-button" href="/admin/settings/api/">Open API server settings</a></div>
+      </section>
+    </aside>
+  </div>
+</AdminLayout>
+
+<script>
+  import { devCall, esc, toast } from "../scripts/dev-actions";
+
+  const form = document.getElementById("settings-form") as HTMLFormElement;
+  type Spec = { label: string; type: string; options?: string[]; min?: number; max?: number };
+  const optionLabel: Record<string, string> = { fable: "Fable 5.2 (Claude Code)", local: "Local model (LM Studio)" };
+  const isSwitch = (spec: Spec) => spec.type === "enum" && spec.options?.join() === "1,0";
+  let schema: Record<string, Spec> = {};
+
+  function field(key: string, spec: Spec, value: string) {
+    if (isSwitch(spec)) {
+      return `<label class="kf-check"><input type="checkbox" role="switch" class="kf-switch" name="${key}" ${value === "1" ? "checked" : ""}><span class="kf-check-text"><strong>${esc(spec.label)}</strong><span class="kf-desc font-mono text-xs">${key}</span></span></label>`;
+    }
+    const control = spec.type === "enum"
+      ? `<select id="s-${key}" name="${key}" class="dv-input">${spec.options!.map((o) => `<option value="${esc(o)}" ${o === value ? "selected" : ""}>${esc(optionLabel[o] ?? o)}</option>`).join("")}</select>`
+      : `<input id="s-${key}" name="${key}" class="dv-input" type="number" min="${spec.min}" max="${spec.max}" value="${esc(value)}" ${spec.type === "int?" ? 'placeholder="No cap"' : ""} />`;
+    const range = spec.type.startsWith("int") ? ` From ${spec.min} to ${spec.max}${spec.type === "int?" ? ", or empty" : ""}.` : "";
+    return `<div class="kf-field"><label class="kf-label" for="s-${key}">${esc(spec.label)}</label>${control}<p class="kf-desc"><span class="font-mono text-xs">${key}</span>.${range}</p></div>`;
+  }
+
+  async function load() {
+    const r: { values: Record<string, string>; schema: Record<string, Spec> } = await devCall("settings", undefined, "GET");
+    schema = r.schema;
+    const entries = Object.entries(schema);
+    const plain = entries.filter(([, sp]) => !isSwitch(sp)).map(([k, sp]) => field(k, sp, r.values[k] ?? ""));
+    const rows: string[] = [];
+    for (let i = 0; i < plain.length; i += 2) rows.push(plain[i + 1] ? `<div class="kf-row">${plain[i]}${plain[i + 1]}</div>` : plain[i]);
+    const switches = entries.filter(([, sp]) => isSwitch(sp)).map(([k, sp]) => field(k, sp, r.values[k] ?? ""));
+    form.innerHTML = rows.join("") + (switches.length ? `<div class="kf-sep"></div>${switches.join("")}` : "");
+  }
+
+  document.getElementById("save")!.addEventListener("click", async () => {
+    const values: Record<string, string> = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    for (const [k, sp] of Object.entries(schema)) if (isSwitch(sp)) values[k] = (form.elements.namedItem(k) as HTMLInputElement)?.checked ? "1" : "0";
+    try {
+      const r = await devCall("settings", { values });
+      document.getElementById("action-output")!.textContent = r.output;
+      toast(r.output);
+    } catch (e) {
+      document.getElementById("action-output")!.textContent = (e as Error).message;
+      toast(`Not saved: ${(e as Error).message}`);
+    }
+  });
+  document.getElementById("reset")!.addEventListener("click", () => { load(); toast("Back to the saved settings."); });
+  load();
+</script>

@@ -9,48 +9,61 @@ export function getStaticPaths() {
 const { slug } = Astro.params;
 ---
 
-<AdminLayout title={`Edit ${slug}`} active="domains">
-  <div id="domain-editor" class="px-4 pt-6 pb-12" data-slug={slug}>
-    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <a href="/admin/domains/" class="text-sm text-primary-700 hover:underline dark:text-primary-400">← All domains</a>
-        <h1 id="edit-title" class="mt-2 text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Loading…</h1>
-        <p id="edit-slug" class="text-sm text-gray-500 dark:text-gray-400"></p>
-      </div>
-      <button id="save-domain" type="button" class="text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-primary-600">
-        Save changes
-      </button>
-    </div>
-
-    <div class="grid gap-6 lg:grid-cols-2">
-      <section class="p-5 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
-        <h2 class="mb-4 text-lg font-semibold text-gray-900 dark:text-white">Hero section</h2>
-        <div class="space-y-4">
-          <div>
-            <label for="f-eyebrow" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">Eyebrow</label>
-            <input id="f-eyebrow" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white" />
+<AdminLayout title={slug ?? ""} eyebrow={'<a href="/admin/domains/">Technologies</a>'} description="Loading…" active="domains">
+  <Fragment slot="actions">
+    <a class="dv-button" href="/admin/domains/">All technologies</a>
+    <button id="save-domain" type="button" class="dv-button dv-primary">Save changes</button>
+  </Fragment>
+  <div id="domain-editor" data-slug={slug}>
+    <div class="kf-layout">
+     <div class="kf-main">
+      <section class="kf-card">
+        <div class="kf-head"><h2 class="kf-title">Hero section</h2><p class="kf-desc">The top of the gallery page: small heading, title and the line under it.</p></div>
+        <div class="kf-body">
+        <div class="kf-group">
+          <div class="kf-field">
+            <label for="f-eyebrow" class="kf-label">Eyebrow</label>
+            <input id="f-eyebrow" type="text" class="dv-input" />
           </div>
-          <div>
-            <label for="f-heroTitle" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">Title</label>
-            <input id="f-heroTitle" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white" />
+          <div class="kf-field">
+            <label for="f-heroTitle" class="kf-label">Title</label>
+            <input id="f-heroTitle" type="text" class="dv-input" />
           </div>
-          <div>
-            <label for="f-heroHeadline" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">Headline (HTML, e.g. Next.js)</label>
-            <input id="f-heroHeadline" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-300" placeholder="Optional — MADE WITH&lt;br&gt;NEXT.JS" />
+          <div class="kf-field">
+            <label for="f-heroHeadline" class="kf-label">Headline (HTML, e.g. Next.js)</label>
+            <input id="f-heroHeadline" type="text" class="dv-input" placeholder="Optional — MADE WITH&lt;br&gt;NEXT.JS" />
           </div>
-          <div>
-            <label for="f-tagline" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">Subcopy</label>
-            <textarea id="f-tagline" rows="3" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-300" placeholder="Use {total} for project count"></textarea>
+          <div class="kf-field">
+            <label for="f-tagline" class="kf-label">Subcopy</label>
+            <textarea id="f-tagline" rows="3" class="dv-input" placeholder="Use {total} for project count"></textarea>
+            <p class="kf-desc">Write {"{total}"} where the project count should go.</p>
           </div>
+        </div>
         </div>
       </section>
 
-      <section class="p-5 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
-        <h2 class="mb-4 text-lg font-semibold text-gray-900 dark:text-white">URL &amp; meta</h2>
-        <div class="space-y-4">
-          <div>
-            <label for="f-group" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">Category</label>
-            <select id="f-group" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+
+
+
+
+      <section class="kf-card overflow-hidden">
+        <div class="kf-head"><h2 class="kf-title">Projects</h2><p class="kf-desc">Switch a project off to leave it out of the published gallery.</p></div>
+        <div class="overflow-x-auto mw-scroll">
+          <table class="mw-table">
+            <thead><tr><th>Project</th><th>Author</th><th class="text-right">Stars</th><th>Category</th><th>Visible</th></tr></thead>
+            <tbody id="project-rows"><tr><td colspan="5" class="dv-empty">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+     </div>
+     <aside class="kf-tray" aria-label="Gallery settings">
+      <section class="kf-card">
+        <div class="kf-head"><h2 class="kf-title">URL &amp; meta</h2><p class="kf-desc">Where the gallery lives and what search results show.</p></div>
+        <div class="kf-body">
+        <div class="kf-group">
+          <div class="kf-field">
+            <label for="f-group" class="kf-label">Category</label>
+            <select id="f-group" class="dv-input">
               <option value="frameworks">Frameworks</option>
               <option value="frontend">Frontend</option>
               <option value="backend">Backend</option>
@@ -58,53 +71,36 @@ const { slug } = Astro.params;
               <option value="commerce">Commerce</option>
               <option value="ai-llm">AI / LLM</option>
             </select>
-            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Network section on the MadeWithWhat landing page.</p>
+            <p class="kf-desc">The network section of the MadeWithWhat landing page.</p>
           </div>
-          <div>
-            <label for="f-pageUrl" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">Direct page URL</label>
-            <input id="f-pageUrl" type="url" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-300" placeholder="https://madewithwhat.net/nuxt/" />
+          <div class="kf-field">
+            <label for="f-pageUrl" class="kf-label">Direct page URL</label>
+            <input id="f-pageUrl" type="url" class="dv-input" placeholder="https://madewithwhat.net/nuxt/" />
           </div>
-          <div>
-            <label for="f-seoTitle" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">Meta title</label>
-            <input id="f-seoTitle" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white" />
+          <div class="kf-field">
+            <label for="f-seoTitle" class="kf-label">Meta title</label>
+            <input id="f-seoTitle" type="text" class="dv-input" />
           </div>
-          <div>
-            <label for="f-seoDescription" class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">Meta description</label>
-            <textarea id="f-seoDescription" rows="3" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white"></textarea>
+          <div class="kf-field">
+            <label for="f-seoDescription" class="kf-label">Meta description</label>
+            <textarea id="f-seoDescription" rows="3" class="dv-input"></textarea>
           </div>
         </div>
+        </div>
       </section>
+    <section class="kf-card" id="cats-card">
+      <div class="kf-head"><h2 class="kf-title">Visible categories</h2><p class="kf-desc">The category filters shown on the gallery page.</p></div>
+      <div class="kf-body">
+      <div class="kf-group gap-4">
+        <label class="kf-check"><input id="cat-mode-auto" type="radio" name="cat-mode" value="auto" class="kf-checkbox rounded-full" checked /><span class="kf-check-text"><strong>Automatic</strong><span class="kf-desc">The five categories with the most projects.</span></span></label>
+        <label class="kf-check"><input id="cat-mode-custom" type="radio" name="cat-mode" value="custom" class="kf-checkbox rounded-full" /><span class="kf-check-text"><strong>Custom selection</strong><span class="kf-desc">Only the categories ticked below.</span></span></label>
+        <div class="kf-sep"></div>
+        <div id="category-checks" class="grid gap-2.5 sm:grid-cols-2"></div>
+      </div>
+      </div>
+    </section>
+     </aside>
     </div>
-
-    <section class="p-5 mt-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
-      <h2 class="mb-4 text-lg font-semibold text-gray-900 dark:text-white">Visible categories</h2>
-      <div class="flex gap-6 mb-4 text-sm">
-        <label class="inline-flex items-center gap-2 text-gray-700 dark:text-gray-300"><input id="cat-mode-auto" type="radio" name="cat-mode" value="auto" class="text-primary-600" checked /> Auto (top 5 by count)</label>
-        <label class="inline-flex items-center gap-2 text-gray-700 dark:text-gray-300"><input id="cat-mode-custom" type="radio" name="cat-mode" value="custom" class="text-primary-600" /> Custom selection</label>
-      </div>
-      <div id="category-checks" class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3"></div>
-    </section>
-
-    <section class="p-5 mt-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
-      <h2 class="mb-1 text-lg font-semibold text-gray-900 dark:text-white">Projects</h2>
-      <p class="mb-4 text-sm text-gray-500 dark:text-gray-400">Toggle visibility for each project. Hidden entries are excluded from the published gallery.</p>
-      <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-600">
-          <thead class="">
-            <tr>
-              <th class="p-3 text-xs font-medium text-left text-gray-600 uppercase dark:text-gray-300">Project</th>
-              <th class="p-3 text-xs font-medium text-left text-gray-600 uppercase dark:text-gray-300">Author</th>
-              <th class="p-3 text-xs font-medium text-left text-gray-600 uppercase dark:text-gray-300">★</th>
-              <th class="p-3 text-xs font-medium text-left text-gray-600 uppercase dark:text-gray-300">Category</th>
-              <th class="p-3 text-xs font-medium text-left text-gray-600 uppercase dark:text-gray-300">Visible</th>
-            </tr>
-          </thead>
-          <tbody id="project-rows" class="bg-white divide-y divide-gray-200 dark:bg-gray-800 dark:divide-gray-700">
-            <tr><td colspan="5" class="p-4 text-sm text-gray-500 dark:text-gray-400">Loading…</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
   </div>
 </AdminLayout>
 

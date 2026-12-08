@@ -162,9 +162,22 @@ function devAdmin() {
             note(`redis: podman run exited ${run.status} ${run.error ?? ""} ${(run.stderr || "").trim().slice(0, 300)}`);
           } else note("redis: started the existing madewith-redis container");
         }
+        // An API server a previous dev session started (its pid file says so) is stopped and
+        // replaced: only one this session starts knows the token the proxy sends.
+        const pidFile = new URL("./workers/logs/dev-api-server.pid", import.meta.url);
         if (await portOpen(8787)) {
-          logger.info("admin: an API server is already running on :8787; stop it so dev can start one it can authorise");
-          return;
+          const pid = Number(fs.existsSync(pidFile) ? fs.readFileSync(pidFile, "utf8") : 0);
+          let ours = false;
+          try { ours = pid > 0 && fs.readFileSync(`/proc/${pid}/cmdline`, "utf8").includes("src/server.ts"); } catch { /* not running */ }
+          if (ours) {
+            process.kill(pid);
+            for (let i = 0; i < 50 && (await portOpen(8787)); i++) await new Promise((r) => setTimeout(r, 100));
+            note(`api server: stopped the previous session's server (pid ${pid})`);
+          }
+          if (await portOpen(8787)) {
+            logger.info("admin: an API server is already running on :8787; stop it so dev can start one it can authorise");
+            return;
+          }
         }
         devAdminToken = randomBytes(24).toString("hex");
         const apiLog = fs.openSync(new URL("./workers/logs/dev-api-server.log", import.meta.url), "a");
@@ -173,6 +186,7 @@ function devAdmin() {
           env: { ...process.env, ADMIN_TOKEN: devAdminToken },
           stdio: ["ignore", apiLog, apiLog],
         });
+        if (devApiChild.pid) fs.writeFileSync(pidFile, String(devApiChild.pid));
         devApiChild.on("error", (err) => note(`api server: spawn failed ${err}`));
         devApiChild.on("exit", (code) => { note(`api server: exited ${code}`); if (code) logger.warn(`admin: API server exited (${code})`); });
         note("api server: spawned");
@@ -185,18 +199,21 @@ function devAdmin() {
       "astro:config:setup": ({ command, injectRoute, logger }) => {
         if (command !== "dev") return;
         const routes = {
-          "/admin": "src/pages/_admin/index.astro",
-          "/admin/newsletter": "src/pages/_admin/newsletter.astro",
-          "/admin/pipeline": "src/pages/_admin/pipeline.astro",
-          "/admin/posts": "src/pages/_admin/posts.astro",
-          "/admin/settings": "src/pages/_admin/settings.astro",
-          "/admin/submissions": "src/pages/_admin/submissions.astro",
-          "/admin/videos": "src/pages/_admin/videos.astro",
+          "/admin": "src/admin/pages/dashboard.astro",
+          "/admin/jobs": "src/admin/pages/jobs.astro",
+          "/admin/nightly": "src/admin/pages/nightly.astro",
+          "/admin/projects": "src/admin/pages/projects.astro",
+          "/admin/videos": "src/admin/pages/videos.astro",
+          "/admin/blog": "src/admin/pages/blog.astro",
+          "/admin/redirects": "src/admin/pages/redirects.astro",
+          "/admin/settings": "src/admin/pages/settings.astro",
+          "/admin/edit": "src/admin/pages/edit.astro",
+          // Older pages that talk to the local API server (server/, :8787).
           "/admin/domains": "src/pages/_admin/domains/index.astro",
           "/admin/domains/[slug]": "src/pages/_admin/domains/[slug].astro",
-          "/admin/blog-review": "src/admin/pages/blog-review.astro",
-          "/admin/nightly": "src/admin/pages/nightly.astro",
-          "/admin/health": "src/admin/pages/health.astro",
+          "/admin/submissions": "src/pages/_admin/submissions.astro",
+          "/admin/newsletter": "src/pages/_admin/newsletter.astro",
+          "/admin/settings/api": "src/pages/_admin/settings.astro",
         };
         for (const [pattern, entrypoint] of Object.entries(routes)) injectRoute({ pattern, entrypoint: `./${entrypoint}` });
         logger.info("admin panel available at /admin/ (dev only)");

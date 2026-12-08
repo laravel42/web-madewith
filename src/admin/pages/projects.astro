@@ -1,0 +1,181 @@
+---
+// Dev-only control panel (injected by astro.config.mjs under `astro dev`).
+// Projects: live, hidden and held-back repos in one data table (scripts/data-table.ts),
+// with filters, sorting, bulk actions and a preview sheet.
+import AdminLayout from "../layouts/AdminLayout.astro";
+import { readJsonFile } from "../lib/dev-data";
+import { icon } from "../lib/icons";
+
+const galleries = readJsonFile<Array<{ slug: string; techName: string }>>("src/config/domain-catalog.json", [])
+  .sort((a, b) => a.techName.localeCompare(b.techName));
+const hidden = readJsonFile<string[]>("src/config/hidden-projects.json", []);
+---
+
+<AdminLayout title="Projects" eyebrow="Content" description="Every open-source project in the galleries: search, filter, edit or hide them." active="projects">
+  <Fragment slot="actions">
+    <button class="dv-button" data-action="job-start" data-job="publish-projects">Publish projects</button>
+    <button class="dv-button dv-primary" data-action="job-start" data-job="add-projects"><Fragment set:html={icon("plus")} />Add projects</button>
+  </Fragment>
+
+  <div id="projects-table"></div>
+  <pre id="action-output" class="dv-out"></pre>
+
+  <div id="sheet-backdrop" class="dt-sheet-backdrop" hidden></div>
+  <aside id="panel" class="dt-sheet" aria-label="Project" aria-live="polite" hidden></aside>
+
+  <script type="application/json" id="page-data" set:html={JSON.stringify({ hidden, galleries: galleries.map((g) => [g.slug, g.techName]) })} />
+</AdminLayout>
+
+<script>
+  import { devCall, esc, toast, wireActionButtons } from "../scripts/dev-actions";
+  import { createTable, type Query } from "../scripts/data-table";
+  import { PAGE_SIZE } from "../scripts/table-pager";
+  import { prepareAboutMarkdown } from "../../lib/about-markdown";
+  import { icon } from "../lib/icons";
+
+  type Row = { repo: string; name: string; gallery: string; slug?: string; category?: string; stars?: number; addedAt?: string; desc?: string; website?: boolean; kind: "live" | "hidden" | "held" };
+  const page = JSON.parse(document.getElementById("page-data")!.textContent || "{}") as { hidden: string[]; galleries: Array<[string, string]> };
+  const panel = document.getElementById("panel")!;
+  const backdrop = document.getElementById("sheet-backdrop")!;
+  const n = (v: number) => v.toLocaleString("en-US");
+  const owner = (repo: string) => repo.split("/")[0];
+  const avatar = (repo: string, cls = "dt-thumb") => `<img class="${cls}" src="https://github.com/${encodeURIComponent(owner(repo))}.png?size=80" alt="" loading="lazy" width="40" height="40">`;
+
+  // Held-back repos come from Postgres once; hidden ones from the page.
+  let held: Row[] | null = null;
+  let heldMin = 0;
+  let heldLoading: Promise<void> | null = null;
+  const loadHeld = () => (heldLoading ??= devCall("status", undefined, "GET", "?part=projects")
+    .then((d) => {
+      held = d.projects.map((p: { repo: string; gallery: string; stars: number; website: boolean }) => ({ ...p, name: p.repo.split("/")[1], kind: "held" as const }));
+      heldMin = d.min_stars;
+      table.setTabCount("held", d.count);
+    })
+    .catch((e) => { held = []; toast(`Could not read Postgres: ${(e as Error).message}`); }));
+  const hiddenRows: Row[] = page.hidden.map((repo) => ({ repo, name: repo.split("/")[1], gallery: "", kind: "hidden" }));
+
+  function local(rows: Row[], q: Query) {
+    const needle = q.q.trim().toLowerCase();
+    let list = rows.filter((r) => (!q.filters.gallery || r.gallery === q.filters.gallery) && (!needle || r.repo.toLowerCase().includes(needle)));
+    const dir = q.dir === "asc" ? 1 : -1;
+    const key = (r: Row) => (q.sort === "name" ? r.name.toLowerCase() : q.sort === "gallery" ? r.gallery : r.stars ?? 0);
+    if (q.sort) list = [...list].sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0) * dir);
+    return { rows: list.slice(q.page * PAGE_SIZE, (q.page + 1) * PAGE_SIZE), total: list.length };
+  }
+
+  let haveCategories = false;
+  async function load(q: Query) {
+    if (q.tab === "hidden") return local(hiddenRows, q);
+    if (q.tab === "held") { await loadHeld(); return local(held ?? [], q); }
+    const params = new URLSearchParams({ q: q.q.trim(), gallery: q.filters.gallery || "", category: q.filters.category || "", sort: q.sort || "stars", dir: q.dir, limit: String(PAGE_SIZE), offset: String(q.page * PAGE_SIZE), facets: haveCategories ? "0" : "1" });
+    const r = await devCall("projects", undefined, "GET", `?${params}`);
+    if (r.categories) fillCategories(r.categories);
+    return { rows: r.rows.map((p: Row) => ({ ...p, kind: "live" as const })), total: r.matches };
+  }
+  function fillCategories(list: Array<{ name: string; n: number }>) {
+    haveCategories = true;
+    const select = document.querySelector<HTMLSelectElement>('#projects-table select[data-filter="category"]');
+    if (select && select.options.length <= 1) select.insertAdjacentHTML("beforeend", list.map((c) => `<option value="${esc(c.name)}">${esc(c.name)} (${n(c.n)})</option>`).join(""));
+  }
+
+  const view = new URLSearchParams(location.search).get("view") || "live";
+  const table = createTable<Row>({
+    id: "projects",
+    mount: document.getElementById("projects-table")!,
+    rowKey: (r) => r.repo,
+    tabs: [
+      { key: "live", label: "Live" },
+      { key: "hidden", label: "Hidden", count: hiddenRows.length },
+      { key: "held", label: "Held back" },
+    ],
+    initial: { tab: ["live", "hidden", "held"].includes(view) ? view : "live", sort: "stars" },
+    search: { placeholder: "Search projects" },
+    filters: [
+      { key: "gallery", label: "Gallery", options: page.galleries },
+      { key: "category", label: "Category", options: [] },
+    ],
+    columns: [
+      { key: "name", label: "Project", fixed: true, sort: true, render: (r) => `<div class="dt-name">${avatar(r.repo)}<div class="min-w-0">${r.kind === "live"
+        ? `<a class="dt-title" href="/admin/edit/?type=project&id=${encodeURIComponent(r.repo)}">${esc(r.name)}</a>`
+        : `<a class="dt-title" href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener">${esc(r.name)}</a>`}<span class="dt-sub">${esc(r.repo)}</span></div></div>` },
+      { key: "gallery", label: "Gallery", sort: true, render: (r) => (r.gallery ? `<span class="dt-badge">${esc(r.gallery)}</span>` : `<span class="dt-muted">—</span>`) },
+      { key: "category", label: "Category", sort: true, render: (r) => (r.category ? `<span class="dt-strong">${esc(r.category)}</span>` : r.kind === "held" ? `<span class="dt-muted">${r.website ? "has a website" : "no website"}</span>` : `<span class="dt-muted">—</span>`) },
+      { key: "stars", label: "Stars", align: "right", sort: true, render: (r) => (r.stars !== undefined ? n(r.stars) : `<span class="dt-muted">—</span>`) },
+      { key: "added", label: "Added", sort: true, render: (r) => `<span class="dt-muted">${esc((r.addedAt || "").slice(0, 10)) || "—"}</span>` },
+      { key: "desc", label: "Summary", hidden: true, render: (r) => `<span class="dt-sub" style="max-width:420px;">${esc(r.desc || "")}</span>` },
+    ],
+    actions: (r) => r.kind === "live" ? [
+      `<a href="/admin/edit/?type=project&id=${encodeURIComponent(r.repo)}">${icon("pencil")}Edit project</a>`,
+      `<a href="/${esc(r.gallery)}/project/${esc(r.slug || "")}/" target="_blank" rel="noopener">${icon("external-link")}Open page</a>`,
+      `<a href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener">${icon("git-fork")}Open on GitHub</a>`,
+      `<button class="dv-menu-danger" data-action="hide-project" data-repo="${esc(r.repo)}" data-confirm="Hide ${esc(r.repo)} from every gallery? Its pages will redirect to the gallery.">${icon("eye-off")}Hide</button>`,
+    ] : r.kind === "hidden" ? [
+      `<button data-action="restore-project" data-repo="${esc(r.repo)}">${icon("undo-2")}Restore</button>`,
+      `<a href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener">${icon("git-fork")}Open on GitHub</a>`,
+    ] : [`<a href="https://github.com/${esc(r.repo)}" target="_blank" rel="noopener">${icon("git-fork")}Open on GitHub</a>`],
+    bulk: [
+      { label: () => "Change category…", tabs: ["live"], run: (keys) => { const c = prompt(`New category for ${keys.length} project(s):`); if (c?.trim()) each("Saving", keys, (repo) => devCall("save-project", { repo, category: c.trim() })); } },
+      { label: (k) => `Hide ${k}`, danger: true, tabs: ["live"], run: (keys) => { if (confirm(`Hide ${keys.length} project(s) from every gallery? Their pages will redirect to the gallery.`)) each("Hiding", keys, (repo) => devCall("hide-project", { repo })); } },
+      { label: (k) => `Restore ${k}`, tabs: ["hidden"], run: (keys) => each("Restoring", keys, (repo) => devCall("restore-project", { repo })) },
+    ],
+    load,
+    onRowClick: (r) => { if (r.kind === "live") showPanel(r.repo); },
+    note: (q, total) => q.tab === "hidden" ? `${n(total)} hidden. They are never published; their pages redirect to the gallery. A restored project returns with the next project publish.`
+      : q.tab === "held" ? `${n(total)} found by the crawl but not published: under ${heldMin || "…"} stars without a website, or no description. The bar is in Settings.`
+      : `${n(total)} project pages${q.q || Object.values(q.filters).some(Boolean) ? " match" : ""}.`,
+    empty: (q) => q.tab === "hidden" ? "Nothing is hidden." : q.tab === "held" ? "Nothing is held back." : "No projects match these filters.",
+    after: (body) => wireActionButtons(body),
+  });
+  loadHeld();
+
+  async function each(label: string, keys: string[], call: (repo: string) => Promise<unknown>) {
+    const out = document.getElementById("action-output")!;
+    out.textContent = "";
+    let ok = 0;
+    for (const [i, repo] of keys.entries()) {
+      toast(`${label} ${i + 1} of ${keys.length}: ${repo}`);
+      try { await call(repo); ok++; out.textContent += `${repo}: done\n`; }
+      catch (e) { out.textContent += `${repo}: ${(e as Error).message}\n`; }
+    }
+    toast(`${label}: ${ok} of ${keys.length} done`);
+    setTimeout(() => location.reload(), 1200);
+  }
+
+  // Preview sheet (the kit's customer-sheet pattern)
+  const closeSheet = () => { panel.hidden = true; backdrop.hidden = true; };
+  backdrop.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) closeSheet(); });
+  async function showPanel(repo: string) {
+    panel.hidden = false;
+    backdrop.hidden = false;
+    panel.innerHTML = `<p class="dt-muted text-sm">Loading ${esc(repo)}…</p>`;
+    try {
+      const d = await devCall("content", undefined, "GET", `?type=project&id=${encodeURIComponent(repo)}`);
+      const f = d.fields;
+      const sections = [...prepareAboutMarkdown(String(f.descriptionMd), f.name).matchAll(/^#{3,4}\s+(.+)$/gm)].map((m) => m[1]);
+      const g = d.galleries as Array<{ gallery: string; slug: string }>;
+      panel.innerHTML = `
+        <div class="flex items-start gap-3">
+          ${avatar(d.repo, "dt-thumb size-12")}
+          <div class="min-w-0 flex-1"><h2 class="dv-panel-title">${esc(f.name)}</h2><a href="https://github.com/${esc(d.repo)}" target="_blank" rel="noopener" class="dt-sub hover:underline">${esc(d.repo)}</a></div>
+          <button type="button" class="dt-row-menu" data-close aria-label="Close">${icon("x")}</button>
+        </div>
+        <div class="flex flex-wrap gap-1.5">${g.map((x) => `<span class="dt-badge">${esc(x.gallery)}</span>`).join("")}<span class="dt-badge">${esc(f.category)}</span></div>
+        <p class="dv-panel-text">${esc(f.desc)}</p>
+        <div class="dv-facts"><div><span>Stars</span><strong>${n(Number(d.stars) || 0)}</strong></div><div><span>Added</span><strong>${esc((d.addedAt || "").slice(0, 10)) || "—"}</strong></div></div>
+        ${sections.length ? `<div><div class="dv-label">About text sections</div><ul class="dv-panel-list">${sections.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>` : `<p class="dt-muted text-sm">No About text yet.</p>`}
+        <p class="dt-muted m-0 text-sm">${d.overridden.length ? `Edited by hand: ${d.overridden.map(esc).join(", ")}. Kept across publishes.` : "Never edited by hand."}</p>
+        <div class="dv-panel-actions mt-auto">
+          <a class="dv-button dv-primary" href="/admin/edit/?type=project&id=${encodeURIComponent(d.repo)}">${icon("pencil")}Edit</a>
+          <a class="dv-button" href="/${esc(g[0].gallery)}/project/${esc(g[0].slug)}/" target="_blank" rel="noopener">${icon("external-link")}Open page</a>
+          <button class="dv-button dv-danger" data-action="hide-project" data-repo="${esc(d.repo)}" data-confirm="Hide ${esc(d.repo)} from every gallery? Its pages will redirect to the gallery.">Hide</button>
+        </div>`;
+      panel.querySelector("[data-close]")!.addEventListener("click", closeSheet);
+      wireActionButtons(panel);
+    } catch (e) {
+      panel.innerHTML = `<p class="dt-muted text-sm">${esc((e as Error).message)}</p>`;
+    }
+  }
+
+  wireActionButtons();
+</script>

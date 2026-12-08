@@ -1,0 +1,408 @@
+/* Components of the dev control panel, built from the shadcn admin kit's recipes
+   (shadcnblocks admin 2.5.0, src/components/ui/*.tsx): each class below is the
+   kit component's Tailwind class list, applied with @apply, so markup made in
+   Astro and HTML built by the page scripts share one look. Recipes that Astro
+   markup uses directly (buttonVariants and friends) are in src/admin/lib/ui.ts. */
+
+@layer components {
+  /* ── Card (ui/card.tsx) ── */
+  .mw-card { @apply bg-card text-card-foreground rounded-xl border shadow-xs; }
+  .mw-card-head { @apply flex flex-wrap items-center gap-3 border-b px-5 py-3.5; }
+  .mw-card-head strong, .dv-card-title { @apply m-0 text-base leading-none font-semibold tracking-tight; }
+  .mw-count { @apply bg-secondary text-secondary-foreground inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium tabular-nums; }
+  .dv-muted-sm { @apply text-muted-foreground text-sm; }
+  .dv-head-link { @apply text-foreground ml-auto text-sm font-medium underline-offset-4 hover:underline; }
+  .dv-note { @apply text-muted-foreground bg-muted/40 m-0 border-b px-5 py-3 text-sm; }
+  .dv-out { @apply text-muted-foreground m-0 max-h-64 overflow-auto px-5 font-mono text-xs whitespace-pre-wrap; }
+  .dv-out:not(:empty) { @apply border-t py-3; }
+
+  /* ── Button (ui/button.tsx: default / outline / destructive, sizes default / sm / icon) ── */
+  .dv-button, .dv-btn, .mw-btn {
+    @apply inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium whitespace-nowrap text-foreground no-underline shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50;
+  }
+  .dv-button svg, .dv-btn svg { @apply pointer-events-none size-4 shrink-0; }
+  .dv-button.dv-primary, .dv-btn.dv-go, .mw-btn:not(.mw-btn-secondary) { @apply bg-primary text-primary-foreground border-transparent shadow-sm hover:bg-primary/90 hover:text-primary-foreground; }
+  .dv-button.dv-danger, .dv-btn.dv-stop { @apply text-destructive hover:bg-destructive/10 hover:text-destructive; }
+  .dv-button.dv-sm, .dv-btn, .mw-btn-sm { @apply h-8 px-3 text-xs; }
+  .dv-icon-btn { @apply size-8 p-0; }
+  .dv-btn + .dv-btn, .dv-btn + a.dv-btn, a.dv-btn + .dv-btn { @apply ml-1; }
+  .dv-linkbtn { @apply text-foreground ml-auto h-8 cursor-pointer border-0 bg-transparent px-2 text-sm font-medium underline-offset-4 hover:underline; }
+
+  /* ── Badge (ui/badge.tsx), with the kit's success / warning tokens for states ── */
+  .dv-pill, .mw-pill { @apply text-foreground inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap; }
+  .dv-pill-ok, .mw-pill-green { @apply bg-success/10 text-success border-transparent; }
+  .dv-pill-bad, .mw-pill-red { @apply bg-destructive/10 text-destructive border-transparent; }
+  .dv-pill-warn, .mw-pill-orange { @apply bg-warning/15 text-warning-foreground border-transparent; }
+  .dv-pill-info, .mw-pill-blue, .mw-pill-gray, .mw-pill-purple { @apply bg-secondary text-secondary-foreground border-transparent; }
+
+  /* ── Input, Textarea, Select (ui/input.tsx, ui/textarea.tsx, ui/select.tsx) ── */
+  .dv-input {
+    @apply border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 dark:bg-input/30 h-9 min-w-0 rounded-md border bg-transparent px-3 py-1 text-sm text-foreground shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  textarea.dv-input { @apply h-auto min-h-[60px] py-2; }
+  select.dv-input { @apply pr-8; }
+  .dv-searchbox {
+    @apply border-input text-muted-foreground focus-within:ring-ring flex h-9 max-w-md flex-1 basis-64 items-center gap-2 rounded-md border bg-transparent px-3 shadow-xs focus-within:ring-1;
+  }
+  .dv-searchbox input { @apply text-foreground placeholder:text-muted-foreground min-w-0 flex-1 border-0 bg-transparent p-0 text-sm outline-hidden focus:ring-0; }
+  .dv-inline-label { @apply text-muted-foreground flex items-center gap-2 text-sm font-medium; }
+  .dv-check input, input[type="checkbox"].dv-checkbox { @apply border-primary size-4 cursor-pointer rounded-sm border accent-(--primary) shadow-xs; }
+  .mw-admin kbd, .dv-kbd { @apply bg-muted text-muted-foreground pointer-events-none inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-sm border-0 px-1 font-sans text-xs font-medium select-none; }
+
+  /* ── Tabs (ui/tabs.tsx) for the content tabs and the segmented filters ── */
+  .dv-tabs, .dv-segmented { @apply bg-muted text-muted-foreground inline-flex h-auto min-h-9 w-fit max-w-full flex-wrap items-center justify-center rounded-lg p-1; }
+  .dv-tabs { @apply mb-5 h-auto; }
+  .dv-tabs a, .dv-segmented button {
+    @apply ring-offset-background focus-visible:ring-ring inline-flex h-7 cursor-pointer items-center justify-center gap-1.5 rounded-md border-0 bg-transparent px-3 py-1 text-sm font-medium whitespace-nowrap text-muted-foreground no-underline transition-all hover:text-foreground focus-visible:ring-2 focus-visible:outline-hidden;
+  }
+  .dv-tabs a[aria-current="page"], .dv-segmented button[aria-pressed="true"] { @apply bg-background text-foreground shadow-sm; }
+  .dv-tabs a span, .dv-segmented button span { @apply text-muted-foreground text-xs font-normal tabular-nums; }
+
+  /* ── Table (ui/table.tsx) ── */
+  .mw-table, .dv-table { @apply w-full caption-bottom text-sm; border-collapse: collapse; }
+  .mw-table thead tr { @apply border-b; }
+  .mw-table th { @apply text-muted-foreground h-10 px-3 text-left align-middle text-sm font-medium normal-case tracking-normal; }
+  .mw-table th:first-child, .mw-table td:first-child { @apply pl-5; }
+  .mw-table th:last-child, .mw-table td:last-child { @apply pr-5; }
+  .mw-table tbody tr { @apply hover:bg-muted/50 border-b transition-colors; }
+  .mw-table tbody tr:last-child { @apply border-0; }
+  .mw-table tbody tr[aria-selected="true"] { @apply bg-muted; }
+  .mw-table td { @apply text-muted-foreground px-3 py-2.5 align-middle; }
+  .mw-num { @apply tabular-nums; }
+  .dv-table tbody tr[tabindex] { @apply cursor-pointer; }
+  .dv-check { @apply w-8 pr-0; }
+  .dv-strong { @apply text-foreground font-medium no-underline; }
+  a.dv-strong:hover { @apply underline underline-offset-4; }
+  .dv-sub { @apply text-muted-foreground text-xs; }
+  .dv-empty { @apply text-muted-foreground py-10! text-center; }
+  .dv-actions { @apply text-right whitespace-nowrap; }
+  .dv-actions > * { @apply align-middle; }
+  .dv-actions > * + * { @apply ml-1.5; }
+
+  /* Pagination (ui/pagination.tsx look) */
+  .dv-pager { @apply text-muted-foreground flex flex-wrap items-center justify-end gap-1.5 border-t px-5 py-2.5 text-sm; }
+  .dv-pager[hidden] { @apply hidden; }
+  .dv-pager-range { @apply mr-auto tabular-nums; }
+  .dv-pager-page { @apply text-foreground px-2 font-medium tabular-nums; }
+  .dv-pager button {
+    @apply border-input bg-background hover:bg-accent inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-md border px-2.5 text-sm font-medium text-foreground shadow-xs disabled:pointer-events-none disabled:opacity-50;
+  }
+  .dv-paged-out { display: none !important; }
+
+  /* ── Dropdown menu (ui/dropdown-menu.tsx) on <details> ── */
+  .dv-more { @apply relative inline-block; }
+  .dv-more summary { @apply list-none; }
+  .dv-more summary::-webkit-details-marker { display: none; }
+  .dv-menu { @apply bg-popover text-popover-foreground absolute top-[calc(100%+4px)] right-0 z-50 flex min-w-[10rem] flex-col overflow-hidden rounded-md border p-1 text-left shadow-md; }
+  .dv-menu a, .dv-menu button {
+    @apply hover:bg-accent hover:text-accent-foreground relative flex w-full cursor-default items-center gap-2 rounded-sm border-0 bg-transparent px-2 py-1.5 text-left text-sm text-popover-foreground no-underline outline-hidden select-none;
+  }
+  .dv-menu .dv-menu-danger { @apply text-destructive hover:bg-destructive/10 hover:text-destructive; }
+
+  /* ── Layout pieces ── */
+  .dv-row { @apply mb-4 flex flex-wrap items-start gap-4; }
+  .dv-wide { @apply min-w-0 flex-[999_1_520px] overflow-hidden; }
+  .dv-narrow { @apply min-w-0 flex-[1_1_300px] overflow-hidden; }
+  .dv-grid { @apply grid grid-cols-1 gap-4 xl:grid-cols-2; }
+  .dv-toolbar { @apply mb-4 flex flex-wrap items-center gap-2; }
+  .dv-bulk { @apply bg-muted/60 flex flex-wrap items-center gap-2 border-b px-5 py-2; }
+  .dv-bulk strong { @apply mr-1 text-sm font-medium; }
+  .dv-bulk[hidden], .dv-bulk [hidden] { @apply hidden; }
+
+  /* ── Stat cards (the kit's dashboard stat cards) ── */
+  .dv-tiles { @apply mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4; }
+  .dv-tile { @apply bg-card text-card-foreground hover:bg-muted/30 flex flex-col gap-1 rounded-xl border p-5 no-underline shadow-xs transition-colors; }
+  .dv-tile-label { @apply text-muted-foreground text-sm font-medium; }
+  .dv-tile-value { @apply text-2xl font-semibold tracking-tight tabular-nums; }
+  .dv-tile-sub { @apply text-muted-foreground text-xs; }
+  .dv-stats { @apply grid grid-cols-1 gap-4 md:grid-cols-3; }
+  .dv-stats-4 { @apply md:grid-cols-2 xl:grid-cols-4; }
+  .dv-stat { @apply p-5; }
+  .dv-stat-label { @apply text-muted-foreground text-sm font-medium; }
+  .dv-stat-value { @apply text-foreground mt-1 text-2xl font-semibold tracking-tight tabular-nums; }
+  .dv-stat-sub { @apply text-muted-foreground mt-1 text-xs; }
+  .dv-link { @apply block cursor-pointer text-left no-underline transition-colors hover:bg-muted/30; font: inherit; }
+
+  /* ── Home ── */
+  .dv-attention, .dv-services, .dv-timeline { @apply m-0 list-none p-0; }
+  .dv-att { @apply flex flex-wrap items-center gap-3 border-b px-5 py-3.5 last:border-0; }
+  .dv-att-icon { @apply bg-muted text-foreground flex size-9 flex-none items-center justify-center rounded-lg; }
+  .dv-att-warn .dv-att-icon { @apply bg-warning/15 text-warning-foreground; }
+  .dv-att-bad .dv-att-icon { @apply bg-destructive/10 text-destructive; }
+  .dv-att-text { @apply text-muted-foreground flex min-w-0 flex-[1_1_260px] flex-col text-sm; }
+  .dv-att-text strong { @apply text-foreground font-medium; }
+  .dv-att-none { @apply text-muted-foreground px-5 py-6 text-sm; }
+  .dv-services li { @apply flex items-center gap-2.5 px-5 py-2 text-sm; }
+  .dv-services li strong { @apply text-foreground font-medium whitespace-nowrap; }
+  .dv-services li span:last-child { @apply text-muted-foreground ml-auto min-w-0 truncate text-xs; }
+  .dv-sdot { @apply bg-success size-2 flex-none rounded-full; }
+  .dv-sdot-bad { @apply bg-destructive; }
+  .dv-timeline li { @apply flex flex-wrap items-center gap-3 border-b px-5 py-2.5 text-sm last:border-0; }
+  .dv-when { @apply text-muted-foreground w-24 flex-none text-xs tabular-nums; }
+  .dv-kind { @apply bg-secondary text-secondary-foreground flex-none rounded-md px-2 py-0.5 text-xs font-medium; }
+  .dv-what { @apply text-foreground min-w-0 flex-[1_1_200px] font-medium no-underline; }
+  a.dv-what:hover { @apply underline underline-offset-4; }
+  .dv-run-grid { @apply grid grid-cols-2 gap-2 p-5; }
+  .dv-run-grid .dv-button { @apply h-auto min-h-9 justify-start text-left whitespace-normal; }
+
+  /* ── Jobs, nightly, settings ── */
+  .dv-jobs { @apply grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-4; }
+  .dv-job-group { @apply p-5; }
+  .dv-job { @apply flex items-center justify-between gap-3 border-t py-2 text-sm first-of-type:border-0; }
+  .dv-job:target { @apply bg-muted -mx-2 rounded-md px-2; }
+  .dv-log { @apply bg-muted/40 text-foreground m-0 max-h-[640px] overflow-auto px-5 py-3 font-mono text-xs leading-relaxed whitespace-pre-wrap; }
+  .dv-h2 { @apply mt-8 mb-3 text-base font-semibold; }
+  .dv-form { @apply grid gap-3; }
+  .dv-field { @apply grid grid-cols-[1fr_200px] items-center gap-4 text-sm; }
+  .dv-field small { @apply text-muted-foreground block font-mono text-xs; }
+  .dv-field .dv-input { @apply w-full; }
+
+  /* ── Projects side panel and the editor's side column ── */
+  .dv-panel { @apply sticky top-20 flex flex-col gap-3.5 overflow-visible p-5; }
+  .dv-panel-title { @apply m-0 text-lg font-semibold tracking-tight break-words; }
+  .dv-panel-text { @apply text-muted-foreground m-0 text-sm leading-relaxed; }
+  .dv-facts { @apply grid grid-cols-2 gap-2; }
+  .dv-facts div { @apply bg-muted/50 flex flex-col rounded-lg px-3 py-2; }
+  .dv-facts span { @apply text-muted-foreground text-xs; }
+  .dv-facts strong { @apply text-base font-semibold tabular-nums; }
+  .dv-label { @apply text-muted-foreground mb-1.5 text-xs font-medium; }
+  .dv-panel-list { @apply text-muted-foreground m-0 list-disc pl-4 text-sm marker:text-border; }
+  .dv-panel-actions { @apply flex flex-wrap gap-2; }
+  .dv-edit-card { @apply p-5; }
+  .dv-edit-grid { @apply mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2; }
+  .dv-edit-grid > .dv-efield { @apply sm:col-span-2; }
+  .dv-edit-grid > .dv-efield.dv-half { @apply sm:col-span-1; }
+  .dv-editor { @apply grid gap-4; }
+  .dv-efield { @apply grid gap-2 text-sm font-medium; }
+  .dv-efield-head { @apply flex flex-wrap items-baseline gap-2; }
+  .dv-efield small, .dv-efield-head small { @apply text-muted-foreground inline font-normal; }
+  .dv-efield .dv-input { @apply w-full font-normal; }
+  .dv-count { @apply text-muted-foreground ml-auto text-xs font-normal tabular-nums; }
+  .dv-count.dv-over { @apply text-destructive font-medium; }
+  .dv-side { @apply sticky top-20 flex flex-col gap-4; }
+  .dv-side-card { @apply p-5; }
+  .dv-side-title { @apply mb-2.5 text-sm font-semibold; }
+  .dv-links { @apply m-0 flex list-none flex-col gap-1 p-0 text-sm break-all; }
+  .dv-links a { @apply text-foreground underline-offset-4 hover:underline; }
+  .dv-links code { @apply text-muted-foreground font-mono text-xs; }
+  .dv-history { @apply m-0 flex list-none flex-col gap-2 p-0 text-sm; }
+  .dv-history li { @apply flex items-center justify-between gap-2; }
+
+  /* ── Markdown editor (scripts/markdown-editor.ts) ── */
+  .dv-md { @apply min-h-[460px] resize-y font-mono text-[13px]; }
+  .dv-mde { @apply bg-background overflow-hidden rounded-md border font-normal shadow-xs; }
+  .dv-mde-bar { @apply bg-muted/40 flex flex-wrap items-center justify-between gap-2 border-b px-2 py-1.5; }
+  .dv-mde-tools { @apply flex flex-wrap gap-0.5; }
+  .dv-mde-tools button { @apply hover:bg-accent hover:text-accent-foreground text-muted-foreground inline-flex h-7 min-w-7 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent px-2 text-xs font-medium; }
+  .dv-mde-modes { @apply bg-muted inline-flex h-8 items-center rounded-lg p-0.5; }
+  .dv-mde-modes button { @apply text-muted-foreground inline-flex h-7 cursor-pointer items-center rounded-md border-0 bg-transparent px-2.5 text-xs font-medium; }
+  .dv-mde-modes button[aria-selected="true"] { @apply bg-background text-foreground shadow-sm; }
+  .dv-mde-panes { @apply grid h-[560px] grid-cols-1; }
+  .dv-mde-edit textarea.dv-md { @apply h-full min-h-0 w-full resize-none rounded-none border-0 px-4 py-3 shadow-none focus-visible:ring-0; }
+  .dv-mde[data-mode="edit"] .dv-mde-preview { @apply hidden; }
+  .dv-mde[data-mode="preview"] .dv-mde-edit { @apply hidden; }
+  .dv-mde[data-mode="split"] .dv-mde-panes { @apply grid-cols-1 grid-rows-2 lg:grid-cols-2 lg:grid-rows-1; }
+  .dv-mde[data-mode="split"] .dv-mde-preview { @apply border-t lg:border-t-0 lg:border-l; }
+  .dv-mde-edit, .dv-mde-preview { @apply min-h-0 overflow-auto; }
+  .dv-mde-status { @apply text-muted-foreground bg-muted/30 border-t px-3 py-1 text-xs; }
+
+  .dv-preview { @apply text-foreground px-5 py-4 text-[15px] leading-relaxed font-normal; }
+  .dv-preview > :first-child { @apply mt-0; }
+  .dv-preview :is(h1, h2, h3, h4, h5, h6) { @apply mt-6 mb-2 leading-tight font-semibold tracking-tight; }
+  .dv-preview h2 { @apply text-xl; }
+  .dv-preview h3 { @apply text-lg; }
+  .dv-preview :is(h4, h5, h6) { @apply text-base; }
+  .dv-preview :is(p, ul, ol, table, pre, blockquote) { @apply mb-4; }
+  .dv-preview ul { @apply list-disc pl-6; }
+  .dv-preview ol { @apply list-decimal pl-6; }
+  .dv-preview li { @apply my-1; }
+  .dv-preview a { @apply text-foreground underline underline-offset-4; }
+  .dv-preview code { @apply bg-muted rounded px-1.5 py-0.5 font-mono text-[0.88em]; }
+  .dv-preview pre { @apply bg-muted text-foreground overflow-auto rounded-lg border px-4 py-3; }
+  .dv-preview pre code { @apply bg-transparent p-0 text-inherit; }
+  .dv-preview table { @apply w-full border-collapse text-sm; }
+  .dv-preview :is(th, td) { @apply border px-2.5 py-1.5 text-left align-top; }
+  .dv-preview th { @apply bg-muted/50 font-medium; }
+  .dv-preview blockquote { @apply text-muted-foreground border-l-2 pl-4; }
+  .dv-preview .callout { @apply bg-muted/40 text-foreground rounded-lg border px-4 py-3; }
+  .dv-preview .callout-tip { @apply bg-success/5 border-success/30; }
+  .dv-preview :is(.callout-important, .callout-warning, .callout-caution) { @apply bg-warning/10 border-warning/40; }
+  .dv-preview .callout-title { @apply mb-1 text-xs font-semibold tracking-wide uppercase; }
+  .dv-preview .dv-muted { @apply text-muted-foreground; }
+
+  /* ── Command menu (components/command-menu.tsx look) on <dialog> ── */
+  .mw-palette { @apply mx-auto mt-[12vh] w-[min(640px,calc(100vw-2rem))] border-0 bg-transparent p-0; }
+  .mw-palette::backdrop { @apply bg-black/50; }
+  .mw-palette-box { @apply bg-popover text-popover-foreground overflow-hidden rounded-xl border shadow-lg; }
+  .mw-palette-input { @apply text-muted-foreground flex h-12 items-center gap-2 border-b px-3; }
+  .mw-palette-input input { @apply text-foreground placeholder:text-muted-foreground min-w-0 flex-1 border-0 bg-transparent p-0 text-sm outline-hidden focus:ring-0; }
+  .mw-palette-results { @apply m-0 max-h-[60vh] list-none overflow-y-auto p-1; }
+  .mw-palette-results li[role="option"] a { @apply text-foreground flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm no-underline; }
+  .mw-palette-results li[aria-selected="true"] a { @apply bg-accent text-accent-foreground; }
+  .mw-palette-results .mw-kind { @apply text-muted-foreground w-14 flex-none text-xs font-medium; }
+  .mw-palette-results .mw-sub { @apply text-muted-foreground ml-auto max-w-[45%] truncate text-xs; }
+  .mw-palette-results .mw-empty { @apply text-muted-foreground py-6 text-center text-sm; }
+
+  .sr-only-kit { @apply sr-only; }
+}
+
+/* A paged table (scripts/table-pager.ts) shows its 20 rows in full, not in a short scrolling box. */
+.mw-scroll:has(> table[data-paged], > table[data-pager="server"]) { max-height: none !important; }
+.mw-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.mw-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+
+/* Older pages (Technologies, Submissions, Newsletter, API settings) on the same recipes. */
+@layer components {
+  .mw-kpi { @apply p-5; }
+  .mw-kpi-label { @apply text-muted-foreground text-sm font-medium; }
+  .mw-kpi-value { @apply mt-1 text-2xl font-semibold tracking-tight tabular-nums; }
+  .mw-kpi-icon { @apply bg-muted! text-foreground! flex size-8 items-center justify-center rounded-lg text-sm; }
+  .mw-badge { @apply bg-muted text-foreground inline-flex size-8 flex-none items-center justify-center rounded-lg text-sm font-semibold; }
+  .mw-chip { @apply text-muted-foreground hover:text-foreground inline-flex h-7 cursor-pointer items-center rounded-md border-0 bg-transparent px-3 text-sm font-medium; }
+  .mw-chip[aria-pressed="true"], .mw-chip.active { @apply bg-background text-foreground shadow-sm; }
+  .mw-display { @apply font-bold tracking-tight; }
+  .mw-search { @apply border-input text-muted-foreground flex h-9 w-64 items-center gap-2 rounded-md border bg-transparent px-3 shadow-xs; }
+  .mw-search input { @apply text-foreground placeholder:text-muted-foreground w-full border-0 bg-transparent p-0 text-sm outline-hidden focus:ring-0; }
+}
+
+@layer components {
+  #theme-menu .dv-menu [aria-checked="true"] { @apply bg-accent text-accent-foreground font-medium; }
+}
+
+/* ── Data tables (scripts/data-table.ts), after the kit's ecommerce/product-list-1.tsx ── */
+@layer components {
+  .dt-tabs { @apply flex flex-wrap gap-x-6 border-b pt-2; }
+  .dt-tabs button { @apply text-muted-foreground hover:text-foreground -mb-px inline-flex cursor-pointer items-center gap-1.5 rounded-none border-0 border-b-2 border-transparent bg-transparent px-1 pt-0 pb-3 text-sm font-medium; }
+  .dt-tabs button[aria-selected="true"] { @apply border-foreground text-foreground; }
+  .dt-tabs button span { @apply text-muted-foreground text-xs font-normal tabular-nums; }
+  .dt-toolbar { @apply flex flex-col gap-3 pt-4 lg:flex-row lg:items-center lg:justify-between; }
+  .dt-filters { @apply flex flex-wrap items-center gap-3; }
+  .dt-search { @apply relative block; }
+  .dt-search svg { @apply text-muted-foreground pointer-events-none absolute top-1/2 left-3 -translate-y-1/2; }
+  .dt-search input { @apply border-input placeholder:text-muted-foreground focus-visible:ring-ring h-10 w-full rounded-lg border bg-transparent pr-3 pl-9 text-sm text-foreground shadow-xs outline-hidden focus-visible:ring-1 sm:w-[240px]; }
+  .dt-select { @apply relative inline-flex; }
+  .dt-select select { @apply border-input focus-visible:ring-ring h-10 w-[160px] cursor-pointer appearance-none truncate rounded-lg border bg-transparent bg-none py-0 pr-8 pl-3 text-sm text-foreground shadow-xs outline-hidden focus-visible:ring-1; }
+  .dt-select select option { @apply bg-popover text-popover-foreground; }
+  .dt-select svg { @apply pointer-events-none absolute top-1/2 right-3 -translate-y-1/2; }
+  .dt-reset { @apply text-muted-foreground hover:bg-accent hover:text-foreground inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg border-0 bg-transparent px-3 text-sm font-medium; }
+  .dt-manage { @apply self-start lg:self-auto; }
+  .dt-manage-btn { @apply border-input bg-background hover:bg-accent hover:text-accent-foreground inline-flex h-10 cursor-pointer list-none items-center gap-2 rounded-lg border px-4 text-sm font-medium text-foreground shadow-xs; }
+  .dt-manage .dv-menu { @apply min-w-[12rem]; }
+  .dt-menu-label { @apply text-muted-foreground px-2 py-1.5 text-xs font-medium; }
+  .dv-menu [aria-checked="false"] .dt-tick { @apply opacity-0; }
+  .dt-note { @apply text-muted-foreground m-0 pt-3 text-sm; }
+  .dt-bulk { @apply bg-muted/50 mt-3 flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2 text-sm; }
+  .dt-bulk[hidden], .dt-bulk [hidden] { @apply hidden; }
+  .dt-bulk strong { @apply mr-1 font-medium; }
+  .dt-bulk-btn { @apply border-input bg-background hover:bg-accent inline-flex h-8 cursor-pointer items-center rounded-md border px-3 text-xs font-medium text-foreground shadow-xs; }
+  .dt-bulk-btn.dt-danger { @apply text-destructive hover:bg-destructive/10; }
+  .dt-clear { @apply text-muted-foreground hover:text-foreground ml-auto h-8 cursor-pointer border-0 bg-transparent px-2 text-xs font-medium; }
+  .dt-scroll { @apply overflow-x-auto pt-3; }
+  .dt-table { @apply w-full min-w-[760px] caption-bottom text-sm; border-collapse: collapse; }
+  .dt-table thead tr { @apply bg-muted/40 border-b; }
+  .dt-table th { @apply text-muted-foreground h-10 px-2 text-left align-middle text-xs font-medium whitespace-nowrap; }
+  .dt-table th:first-child, .dt-table td:first-child { @apply pl-3; }
+  .dt-sort { @apply text-muted-foreground hover:text-foreground inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-xs font-medium; }
+  .dt-sort.dt-sorted { @apply text-foreground; }
+  th.text-right .dt-sort { @apply flex-row-reverse; }
+  .dt-table tbody tr { @apply hover:bg-muted/50 border-b transition-colors; }
+  .dt-table tbody tr[tabindex] { @apply cursor-pointer; }
+  .dt-table tbody tr[aria-selected="true"] { @apply bg-muted; }
+  .dt-table td { @apply px-2 py-2.5 align-middle; }
+  .dt-check { @apply w-9; }
+  .dt-check input { @apply border-primary size-4 cursor-pointer rounded-sm accent-(--primary); }
+  .dt-actions { @apply w-12 pr-2 text-right; }
+  .dt-row-menu { @apply text-muted-foreground hover:bg-accent hover:text-foreground inline-flex size-8 cursor-pointer list-none items-center justify-center rounded-full; }
+  .dt-row-menu::-webkit-details-marker { display: none; }
+  .dt-empty { @apply text-muted-foreground h-24 text-center; }
+  .dt-pager { @apply border-t-0 px-0 pt-3; }
+  /* cells */
+  .dt-name { @apply flex min-w-0 items-center gap-3; }
+  .dt-thumb { @apply bg-muted size-10 flex-none overflow-hidden rounded-md object-cover; }
+  .dt-thumb-wide { @apply bg-muted h-10 w-16 flex-none overflow-hidden rounded-md object-cover; }
+  .dt-title { @apply text-foreground block max-w-[360px] truncate text-sm font-medium no-underline hover:underline; }
+  .dt-sub { @apply text-muted-foreground block max-w-[360px] truncate text-xs; }
+  .dt-badge { @apply bg-secondary text-secondary-foreground inline-flex items-center rounded-md px-2 py-0.5 text-xs font-normal whitespace-nowrap; }
+  .dt-muted { @apply text-muted-foreground whitespace-nowrap; }
+  .dt-strong { @apply text-sm font-medium; }
+  .dt-bar { @apply bg-muted mt-1.5 h-1.5 w-full max-w-[140px] rounded-full; }
+  .dt-bar span { @apply bg-foreground/70 block h-1.5 rounded-full; }
+
+  /* The other tables share the header look. */
+  .mw-table thead tr { @apply bg-muted/40; }
+  .mw-table th { @apply text-xs; }
+}
+
+/* Sheet (ui/sheet.tsx, side="right") for a row's preview */
+@layer components {
+  .dt-sheet { @apply bg-background fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col gap-4 overflow-y-auto border-l p-6 shadow-lg; }
+  .dt-sheet-backdrop { @apply fixed inset-0 z-40 bg-black/50; }
+  .dt-sheet[hidden], .dt-sheet-backdrop[hidden] { display: none; }
+}
+
+/* ── Forms, after the kit's ecommerce/add-product.tsx (edit product) with ui/field.tsx,
+   ui/card.tsx, ui/switch.tsx and ui/checkbox.tsx ── */
+@layer components {
+  .kf-layout { @apply grid items-start gap-6 xl:grid-cols-[minmax(0,1.55fr)_minmax(320px,0.78fr)]; }
+  .kf-main { @apply flex min-w-0 flex-col gap-6; }
+  .kf-card { @apply bg-card text-card-foreground rounded-2xl border shadow-xs; }
+  .kf-head { @apply flex flex-col gap-1.5 p-6; }
+  .kf-head-row { @apply flex flex-col gap-3 p-6 sm:flex-row sm:items-center sm:justify-between; }
+  .kf-title { @apply m-0 text-base leading-none font-semibold tracking-tight; }
+  .kf-desc { @apply text-muted-foreground m-0 text-sm leading-normal font-normal; }
+  .kf-body { @apply px-6 pb-6; }
+  .kf-group { @apply flex w-full flex-col gap-7; }
+  .kf-row { @apply grid gap-7 md:grid-cols-2 md:gap-4; }
+  .kf-field { @apply flex w-full flex-col gap-3; }
+  .kf-field > .dv-input, .kf-field > textarea, .kf-field > select { @apply w-full; }
+  .kf-field textarea.dv-input { @apply min-h-32 resize-y; }
+  .kf-label { @apply flex w-full items-baseline gap-2 text-sm leading-snug font-medium; }
+  .kf-label .dv-count { @apply ml-auto; }
+  .kf-field .kf-desc { @apply -mt-1; }
+  .kf-sep { @apply bg-border h-px w-full; }
+  /* A checkbox or switch beside its label and hint (Field orientation="horizontal") */
+  .kf-check { @apply flex w-full cursor-pointer flex-row items-start gap-3; }
+  .kf-check-text { @apply flex flex-1 flex-col gap-1 leading-snug; }
+  .kf-check-text strong { @apply text-sm font-medium; }
+  input.kf-checkbox { @apply border-input bg-background mt-px size-4 shrink-0 cursor-pointer rounded-[4px] border shadow-xs accent-(--primary); }
+  input[type="checkbox"].kf-switch {
+    @apply bg-input relative mt-px inline-flex h-[1.15rem] w-8 shrink-0 cursor-pointer appearance-none items-center rounded-full border border-transparent shadow-xs transition-all outline-none checked:bg-primary focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/80 dark:checked:bg-primary;
+    background-image: none;
+  }
+  input[type="checkbox"].kf-switch::before { content: ""; @apply bg-background pointer-events-none block size-4 translate-x-0 rounded-full ring-0 transition-transform dark:bg-foreground; }
+  input[type="checkbox"].kf-switch:checked::before { @apply translate-x-[calc(100%-2px)] dark:bg-primary-foreground; }
+  /* The side column: a dashed tray of cards */
+  .kf-tray { @apply bg-muted/35 flex flex-col gap-4 rounded-[28px] border border-dashed p-3 xl:sticky xl:top-20; }
+  .kf-tray .kf-card { @apply bg-background/95 border-border/80 shadow-sm; }
+  .kf-tray .kf-head { @apply pb-4; }
+}
+
+/* Flowbite's form plugin styles every checkbox and radio (blue fill, its own tick image)
+   with !important in Tailwind's base layer. An important declaration in an earlier layer
+   wins, so the kit's switch, checkbox and radio are set in the theme layer, before base. */
+@layer theme {
+.mw-admin input[type="checkbox"].kf-switch { background-color: var(--input) !important; background-image: none !important; border-color: transparent !important; }
+.mw-admin input[type="checkbox"].kf-switch:checked { background-color: var(--primary) !important; }
+/* The kit's checkbox (ui/checkbox.tsx) and radio (ui/radio-group.tsx), drawn here. */
+.mw-admin input.kf-checkbox, .mw-admin .dt-check input[type="checkbox"], .mw-admin .dv-check input[type="checkbox"] {
+  appearance: none !important; width: 1rem; height: 1rem; flex: none; margin: 1px 0 0; padding: 0; cursor: pointer;
+  border: 1px solid var(--input) !important; border-radius: 4px; background-color: transparent !important; background-image: none !important;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05); color: inherit !important;
+}
+.dark .mw-admin input.kf-checkbox, .dark .mw-admin .dt-check input[type="checkbox"], .dark .mw-admin .dv-check input[type="checkbox"] { background-color: color-mix(in oklab, var(--input) 30%, transparent) !important; }
+.mw-admin input.kf-checkbox:checked, .mw-admin .dt-check input[type="checkbox"]:checked, .mw-admin .dv-check input[type="checkbox"]:checked {
+  background-color: var(--primary) !important; border-color: var(--primary) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fafafa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") !important; background-size: 0.75rem !important; background-position: center !important; background-repeat: no-repeat !important;
+}
+.dark .mw-admin input.kf-checkbox:checked, .dark .mw-admin .dt-check input[type="checkbox"]:checked, .dark .mw-admin .dv-check input[type="checkbox"]:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23343434' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") !important; }
+.mw-admin input[type="radio"].kf-checkbox { border-radius: 9999px; }
+.mw-admin input[type="radio"].kf-checkbox:checked { background-color: transparent !important; background-image: radial-gradient(circle, var(--primary) 0 3.5px, transparent 4px) !important; background-size: auto !important; }
+.mw-admin input.kf-checkbox:focus, .mw-admin .dt-check input:focus, .mw-admin .dv-check input:focus, .mw-admin input.kf-switch:focus { outline: none !important; box-shadow: none !important; --tw-ring-shadow: 0 0 #0000 !important; }
+.mw-admin input.kf-checkbox:focus-visible, .mw-admin .dt-check input:focus-visible, .mw-admin .dv-check input:focus-visible, .mw-admin input.kf-switch:focus-visible { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent) !important; }
+.mw-admin input[type="radio"].kf-checkbox:checked { border-color: var(--primary) !important; }
+.mw-admin input.kf-checkbox:disabled { cursor: not-allowed; opacity: .5; }
+/* Flowbite also paints its radio and checkbox with ::before / ::after */
+.mw-admin input.kf-checkbox::before, .mw-admin input.kf-checkbox::after,
+.mw-admin .dt-check input::before, .mw-admin .dt-check input::after,
+.mw-admin .dv-check input::before, .mw-admin .dv-check input::after { content: none !important; display: none !important; }
+}

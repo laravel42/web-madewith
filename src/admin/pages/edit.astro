@@ -1,0 +1,334 @@
+---
+// Dev-only control panel (injected by astro.config.mjs under `astro dev`).
+// One editor for an article, a project or a video: /admin/edit/?type=article&id=<slug>
+import AdminLayout from "../layouts/AdminLayout.astro";
+
+// The page is static, so it reads ?type= and ?id= in the browser.
+---
+
+<AdminLayout title="Loading…" eyebrow="Content" description="Loading…" active="overview">
+  <Fragment slot="actions">
+    <span id="dirty" class="dv-pill dv-pill-warn" hidden>Unsaved changes</span>
+    <button class="dv-button" id="discard" type="button" disabled>Reset</button>
+    <a class="dv-button" id="open-page" href="#" target="_blank" rel="noopener" hidden>Open page</a>
+    <button class="dv-button dv-primary" id="save" type="button" aria-keyshortcuts="Control+S">Save changes</button>
+  </Fragment>
+
+  <form id="editor" class="kf-layout" onsubmit="return false">
+    <div class="kf-main">
+      <section class="kf-card" aria-labelledby="details-title">
+        <div class="kf-head"><h2 id="details-title" class="kf-title">Details</h2><p id="details-desc" class="kf-desc"></p></div>
+        <div class="kf-body"><div id="fields-main" class="kf-group"></div></div>
+      </section>
+      <section class="kf-card" aria-labelledby="content-title" id="content-card" hidden>
+        <div class="kf-head"><h2 id="content-title" class="kf-title">Content</h2><p id="content-desc" class="kf-desc"></p></div>
+        <div class="kf-body" id="fields-content"></div>
+      </section>
+      <pre id="action-output" class="dv-out" style="padding-left:0;"></pre>
+    </div>
+
+    <aside class="kf-tray" aria-label="About this item">
+      <section class="kf-card" aria-labelledby="where-h">
+        <div class="kf-head"><h2 id="where-h" class="kf-title">Where it appears</h2><p class="kf-desc">The live pages that show it.</p></div>
+        <div class="kf-body" id="where"></div>
+      </section>
+      <section class="kf-card" aria-labelledby="save-h">
+        <div class="kf-head"><h2 id="save-h" class="kf-title">When you save</h2><p class="kf-desc">What changes, and when it goes live.</p></div>
+        <div class="kf-body">
+          <ul id="on-save" class="dv-panel-list"></ul>
+          <button class="dv-button" id="save-deploy" type="button" style="width:100%; margin-top:16px;">Save and deploy</button>
+        </div>
+      </section>
+      <section class="kf-card" aria-labelledby="hist-h">
+        <div class="kf-head"><h2 id="hist-h" class="kf-title">Edit history</h2><p class="kf-desc">Fields changed by hand, with a way back.</p></div>
+        <div class="kf-body" id="history"></div>
+      </section>
+      <section class="kf-card" aria-labelledby="danger-h">
+        <div class="kf-head"><h2 id="danger-h" class="kf-title">Take it off the site</h2><p id="danger-text" class="kf-desc"></p></div>
+        <div class="kf-body"><button class="dv-button dv-danger" id="danger" type="button"></button></div>
+      </section>
+    </aside>
+  </form>
+</AdminLayout>
+
+<script>
+  import { devCall, esc, followJob, toast, wireActionButtons } from "../scripts/dev-actions";
+  import { mountMarkdownEditor } from "../scripts/markdown-editor";
+  import { prepareBlogBody, renderBlogMarkdown } from "../../lib/blog-markdown";
+  import { renderArticle } from "../../lib/markdown";
+  import { prepareAboutMarkdown } from "../../lib/about-markdown";
+
+  type Field = { key: string; label: string; kind: "text" | "area" | "markdown" | "date"; hint?: string; half?: boolean; max?: number };
+  // Hints show under the field, as the kit's FieldDescription.
+  const FORMS: Record<string, Field[]> = {
+    article: [
+      { key: "title", label: "Title", kind: "text" },
+      { key: "description", label: "Description", hint: "The meta description search engines show. Up to 300 characters.", kind: "area", max: 300 },
+      { key: "excerpt", label: "Excerpt", hint: "The short text on article cards.", kind: "area" },
+      { key: "category", label: "Category", kind: "text", half: true, hint: "Comparison, Ecosystem Guide, Stack Guide, …" },
+      { key: "date", label: "Publication date", kind: "date", half: true },
+      { key: "primaryTechnology", label: "Main technology", kind: "text", half: true },
+      { key: "secondaryTechnology", label: "Second technology", hint: "Optional.", kind: "text", half: true },
+      { key: "body", label: "Body", kind: "markdown" },
+    ],
+    project: [
+      { key: "name", label: "Name", kind: "text", half: true },
+      { key: "category", label: "Category", kind: "text", half: true },
+      { key: "desc", label: "Summary", hint: "Shown on cards and as the meta description.", kind: "area", max: 400 },
+      { key: "demo", label: "Website or demo", hint: "An http(s) address, or leave empty.", kind: "text" },
+      { key: "descriptionMd", label: "About text", kind: "markdown" },
+    ],
+    video: [
+      { key: "title", label: "Title", kind: "text" },
+      { key: "description", label: "Description", kind: "area" },
+      { key: "seoDescription", label: "SEO description", hint: "The Overview tab and the meta description.", kind: "area" },
+      { key: "summary", label: "Summary tab", kind: "markdown" },
+    ],
+  };
+  const LIST: Record<string, [string, string]> = { article: ["/admin/blog/", "Articles"], project: ["/admin/projects/", "Projects"], video: ["/admin/videos/", "Videos"] };
+  const LABEL: Record<string, string> = { name: "Name", desc: "Summary", descriptionMd: "About text", category: "Category", demo: "Website", title: "Title", description: "Description" };
+
+  const form = document.getElementById("editor") as HTMLFormElement;
+  const params = new URLSearchParams(location.search);
+  const type = params.get("type") ?? "";
+  const id = params.get("id") ?? "";
+  const meta = document.getElementById("page-description")!;
+  const openPage = document.getElementById("open-page") as HTMLAnchorElement;
+  const dirty = document.getElementById("dirty")!;
+  const discard = document.getElementById("discard") as HTMLButtonElement;
+  const out = document.getElementById("action-output")!;
+  const h1 = document.getElementById("page-title")!;
+  const eyebrow = document.getElementById("page-crumb");
+  const crumbTail = document.getElementById("crumb-tail");
+  let data: Record<string, any> & { fields: Record<string, string>; body?: string } = { fields: {} };
+  const n = (v: unknown) => Number(v || 0).toLocaleString("en-US");
+  const day = (iso: string) => (iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "");
+
+  if (LIST[type]) {
+    document.querySelectorAll<HTMLAnchorElement>(".mw-nav-link").forEach((a) => {
+      a.toggleAttribute("aria-current", false);
+      if (a.getAttribute("href") === LIST[type][0]) a.setAttribute("aria-current", "page");
+    });
+  }
+  const setDirty = (on: boolean) => { dirty.hidden = !on; discard.disabled = !on; };
+
+  const CARD: Record<string, { details: string; content: string }> = {
+    article: { details: "Title, descriptions and the technologies the article is filed under.", content: "The article in Markdown. Preview shows it the way the blog renders it." },
+    project: { details: "What the cards, the gallery and the meta tags show for this project.", content: "The About text on the project page, in Markdown." },
+    video: { details: "Title and descriptions shown on the video page and in search results.", content: "The Summary tab, in Markdown." },
+  };
+
+  function fieldHtml(f: Field, value: string, off: string) {
+    const v = esc(value);
+    const fid = `f-${f.key}`;
+    const input = f.kind === "area" ? `<textarea id="${fid}" name="${f.key}" class="dv-input" rows="3"${f.max ? ` data-max="${f.max}"` : ""}${off}>${v}</textarea>`
+      : `<input id="${fid}" name="${f.key}" class="dv-input" type="${f.kind === "date" ? "date" : "text"}" value="${v}"${off} />`;
+    const count = f.max ? `<span class="dv-count" data-count-for="${f.key}"></span>` : "";
+    return `<div class="kf-field"><label class="kf-label" for="${fid}">${esc(f.label)}${count}</label>${input}${f.hint ? `<p class="kf-desc">${esc(f.hint)}</p>` : ""}</div>`;
+  }
+
+  function render() {
+    const fields = FORMS[type];
+    if (!fields) { document.getElementById("page-description")!.textContent = "Unknown content type."; return; }
+    const values: Record<string, string> = { ...data.fields, ...(type === "article" ? { body: String(data.body ?? "") } : {}) };
+    const locked = type === "video" && !data.hasTranscript;
+    const offFor = (f: Field) => (locked && (f.key === "summary" || f.key === "seoDescription") ? " disabled" : "");
+    // Pairs of half-width fields share a row (the kit's two-column FieldGroup).
+    const main: string[] = [];
+    const plain = fields.filter((f) => f.kind !== "markdown");
+    for (let i = 0; i < plain.length; i++) {
+      const f = plain[i];
+      if (f.half && plain[i + 1]?.half) {
+        main.push(`<div class="kf-row">${fieldHtml(f, values[f.key] ?? "", offFor(f))}${fieldHtml(plain[i + 1], values[plain[i + 1].key] ?? "", offFor(plain[i + 1]))}</div>`);
+        i++;
+      } else main.push(fieldHtml(f, values[f.key] ?? "", offFor(f)));
+    }
+    document.getElementById("fields-main")!.innerHTML = main.join("");
+    document.getElementById("details-desc")!.textContent = CARD[type].details;
+    const md = fields.find((f) => f.kind === "markdown");
+    const contentCard = document.getElementById("content-card")!;
+    contentCard.hidden = !md;
+    if (md) {
+      document.getElementById("content-title")!.textContent = md.label;
+      document.getElementById("content-desc")!.textContent = offFor(md) ? "This video has no transcript yet, so there is no summary to edit." : CARD[type].content;
+      // Not inside a <label>: a click anywhere in the editor would press its first toolbar button.
+      document.getElementById("fields-content")!.innerHTML = `<textarea name="${md.key}" class="dv-input dv-md" spellcheck="true" aria-labelledby="content-title"${offFor(md)}>${esc(values[md.key] ?? "")}</textarea>`;
+    }
+    const nameInput = form.querySelector<HTMLInputElement>('input[name="name"]');
+    const renderers: Record<string, (md: string) => string> = {
+      article: (m) => renderBlogMarkdown(prepareBlogBody(m)),
+      project: (m) => renderArticle(prepareAboutMarkdown(m, nameInput?.value.trim() || String(data.fields.name ?? ""))),
+      video: (m) => renderArticle(m),
+    };
+    form.querySelectorAll<HTMLTextAreaElement>("textarea.dv-md:not([disabled])").forEach((t) => mountMarkdownEditor(t, renderers[type]));
+    updateCounts();
+    setDirty(false);
+  }
+
+  function updateCounts() {
+    form.querySelectorAll<HTMLTextAreaElement>("textarea[data-max]").forEach((t) => {
+      const c = form.querySelector<HTMLElement>(`[data-count-for="${t.name}"]`);
+      if (!c) return;
+      const max = Number(t.dataset.max);
+      c.textContent = `${t.value.length} / ${max}`;
+      c.classList.toggle("dv-over", t.value.length > max);
+    });
+  }
+  form.addEventListener("input", () => { setDirty(true); updateCounts(); });
+
+  function sidebar() {
+    const where = document.getElementById("where")!;
+    const onSave = document.getElementById("on-save")!;
+    const history = document.getElementById("history")!;
+    const dangerText = document.getElementById("danger-text")!;
+    const danger = document.getElementById("danger") as HTMLButtonElement;
+    const facts = (pairs: Array<[string, string]>) => `<div class="dv-facts" style="margin-top:12px;">${pairs.map(([k, v]) => `<div><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("")}</div>`;
+    const revert = (field: string, restores: boolean) =>
+      `<li><span><strong>${esc(LABEL[field] ?? field)}</strong> edited by hand</span><button type="button" class="dv-button dv-sm" data-revert="${esc(field)}" title="${restores ? "Put the generated text back now" : "Stop overriding; the generated text returns with the next project publish"}">Revert</button></li>`;
+
+    if (type === "project") {
+      const g = data.galleries as Array<{ gallery: string; slug: string }>;
+      where.innerHTML = `<ul class="dv-links">${g.map((x) => `<li><a href="/${esc(x.gallery)}/project/${esc(x.slug)}/" target="_blank" rel="noopener">/${esc(x.gallery)}/project/${esc(x.slug)}/</a></li>`).join("")}</ul>`
+        + facts([["Stars", n(data.stars)], ["Added", day(data.addedAt) || "—"]]);
+      onSave.innerHTML = "<li>The gallery files change now; the live page changes with the next deploy.</li><li>Your edit is kept when the nightly publish refreshes this project.</li>";
+      const edited = data.overridden as string[];
+      history.innerHTML = edited.length
+        ? `<ul class="dv-history">${edited.map((f) => revert(f, (data.originals as string[]).includes(f))).join("")}</ul>`
+        : `<p class="dv-muted-sm" style="margin:0;">No edits yet.</p>`;
+      dangerText.textContent = `Its ${g.length > 1 ? `${g.length} pages redirect` : "page redirects"} to the gallery. You can restore it from Projects → Hidden.`;
+      danger.textContent = `Hide ${data.fields.name}`;
+    } else if (type === "video") {
+      where.innerHTML = `<ul class="dv-links">${data.hasTranscript && !data.hidden ? `<li><a href="${esc(data.page)}" target="_blank" rel="noopener">${esc(data.page)}</a></li>` : ""}<li><a href="${esc(data.url)}" target="_blank" rel="noopener">On YouTube</a> · ${esc(data.channel)}</li></ul>`
+        + facts([["Views", n(data.views)], ["Added", day(data.addedAt) || "—"]]);
+      onSave.innerHTML = "<li>Title and description are kept on top of the fetched data, so a new fetch does not undo them.</li><li>An edited summary is marked, so the summary fixer leaves it alone.</li>";
+      const edited = (data.overridden as string[]).filter((f) => f === "title" || f === "description");
+      history.innerHTML = (edited.length || data.editedAt)
+        ? `<ul class="dv-history">${edited.map((f) => revert(f, true)).join("")}${data.editedAt ? `<li><span><strong>Summary</strong> edited ${esc(day(data.editedAt))}</span><button type="button" class="dv-button dv-sm" data-action="job-start" data-job="resummarize" data-param="${esc(id)}" data-confirm="Rewrite this summary with the summariser? Your edited text will be replaced.">Rewrite</button></li>` : ""}</ul>`
+        : `<p class="dv-muted-sm" style="margin:0;">No edits yet.</p>`;
+      dangerText.textContent = data.hidden ? "This video is hidden; its page redirects to /video/." : "Its page will redirect to /video/. You can show it again from Videos → Hidden.";
+      danger.textContent = data.hidden ? "Show it again" : "Hide this video";
+      danger.classList.toggle("dv-danger", !data.hidden);
+    } else {
+      where.innerHTML = `<ul class="dv-links"><li><a href="/blog/${esc(id)}/" target="_blank" rel="noopener">/blog/${esc(id)}/</a></li><li><code>${esc(data.path)}</code></li></ul>`
+        + facts([["Words", n(data.words)], ["Published", day(data.fields.date) || "—"]]);
+      onSave.innerHTML = `<li>${Number(data.copies) > 1 ? `All ${data.copies} copies of the article are updated` : "The article file is updated"}, with today as its updated date.</li><li>The live page changes with the next deploy.</li>`;
+      history.innerHTML = `<p class="dv-muted-sm" style="margin:0;">${data.updated ? `Last updated ${esc(day(data.updated))}.` : "Not updated since it was published."}${data.draft ? " This is a draft: it shows on the dev server only." : ""}</p>`;
+      dangerText.textContent = "Unpublishing deletes the article; its URL redirects to a path you choose, or to its technology gallery.";
+      danger.textContent = "Unpublish…";
+    }
+    wireActionButtons(history);
+  }
+
+  async function load() {
+    try {
+      data = await devCall("content", undefined, "GET", `?type=${encodeURIComponent(type)}&id=${encodeURIComponent(id)}`);
+    } catch (e) {
+      meta.textContent = (e as Error).message;
+      h1.textContent = "Not found";
+      if (crumbTail) crumbTail.textContent = "Not found";
+      return;
+    }
+    const title = type === "project" ? data.fields.name : data.fields.title;
+    h1.textContent = title || id;
+    if (crumbTail) crumbTail.textContent = title || id;
+    document.title = `${title} — MadeWithWhat Admin`;
+    if (eyebrow && LIST[type]) {
+      const sub = type === "project" ? data.galleries[0]?.gallery : type === "video" ? data.gallery : data.fields.primaryTechnology;
+      eyebrow.innerHTML = `<a href="${LIST[type][0]}">${LIST[type][1]}</a>${sub ? ` / ${esc(sub)}` : ""}`;
+    }
+    if (type === "article") {
+      meta.innerHTML = `${data.draft ? '<span class="dv-pill dv-pill-warn">draft</span> ' : ""}${esc(data.fields.category)}`;
+      openPage.href = `/blog/${id}/`;
+    } else if (type === "project") {
+      meta.innerHTML = `<a class="hover:text-foreground underline underline-offset-4" href="https://github.com/${esc(data.repo)}" target="_blank" rel="noopener">${esc(data.repo)}</a>`;
+      openPage.href = `/${data.galleries[0].gallery}/project/${data.galleries[0].slug}/`;
+    } else {
+      meta.innerHTML = `${esc(id)}${data.hasTranscript ? "" : " · no transcript yet, so only the title and description can be edited"}`;
+      openPage.href = data.hasTranscript && !data.hidden ? data.page : data.url;
+    }
+    openPage.hidden = false;
+    render();
+    sidebar();
+  }
+
+  async function save(): Promise<boolean> {
+    const values = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    const saveBtn = document.getElementById("save") as HTMLButtonElement;
+    saveBtn.disabled = true;
+    try {
+      let r;
+      if (type === "article") {
+        const { body, ...fields } = values;
+        r = await devCall("save-article", { slug: id, fields, body });
+      } else {
+        // Send only what changed, so an untouched field stays generated.
+        const changed = Object.fromEntries(Object.entries(values).filter(([k, v]) => v !== String(data.fields[k] ?? "")));
+        if (!Object.keys(changed).length) { toast("Nothing to save."); setDirty(false); return true; }
+        r = type === "project"
+          ? await devCall("save-project", { repo: data.repo, ...changed })
+          : await devCall("save-video", { id, ...changed });
+      }
+      out.textContent = r.output;
+      toast(r.output);
+      setDirty(false);
+      await load();
+      return true;
+    } catch (e) {
+      out.textContent = (e as Error).message;
+      toast(`Not saved: ${(e as Error).message}`);
+      return false;
+    } finally {
+      saveBtn.disabled = false;
+    }
+  }
+
+  document.getElementById("save")!.addEventListener("click", save);
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); }
+  });
+  discard.addEventListener("click", () => { if (confirm("Discard your changes?")) render(); });
+  document.getElementById("save-deploy")!.addEventListener("click", async () => {
+    if (!confirm("Save, then build the site and deploy it to madewithwhat.net?")) return;
+    if (!dirty.hidden && !(await save())) return;
+    const r = await devCall("job-start", { job: "build-deploy" });
+    followJob(r.unit, r.label);
+  });
+  document.getElementById("history")!.addEventListener("click", async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-revert]");
+    if (!b || !confirm(`Revert ${LABEL[b.dataset.revert!] ?? b.dataset.revert}? Your edit is discarded.`)) return;
+    try {
+      const r = await devCall("revert-field", { type, id, repo: data.repo, field: b.dataset.revert });
+      toast(r.output);
+      out.textContent = r.output;
+      await load();
+    } catch (err) {
+      toast(`Not reverted: ${(err as Error).message}`);
+    }
+  });
+  document.getElementById("danger")!.addEventListener("click", async () => {
+    try {
+      let r;
+      if (type === "project") {
+        if (!confirm(`Hide ${data.repo} from every gallery? Its pages will redirect to the gallery.`)) return;
+        r = await devCall("hide-project", { repo: data.repo });
+      } else if (type === "video") {
+        if (!data.hidden && !confirm("Hide this video? Its page will redirect to /video/.")) return;
+        r = await devCall(data.hidden ? "show-video" : "hide-video", { video: id });
+        toast(r.output);
+        await load();
+        return;
+      } else {
+        const to = prompt(`Unpublish "${data.fields.title}"?\nIts URL will redirect to this path (leave empty for its technology gallery):`, "");
+        if (to === null) return;
+        r = await devCall("unpublish-article", { slug: id, ...(to.trim() ? { to: to.trim() } : {}) });
+      }
+      toast(r.output);
+      setDirty(false);
+      setTimeout(() => { location.href = LIST[type][0]; }, 900);
+    } catch (e) {
+      toast(`Failed: ${(e as Error).message}`);
+    }
+  });
+  window.addEventListener("beforeunload", (e) => { if (!dirty.hidden) e.preventDefault(); });
+  load();
+</script>

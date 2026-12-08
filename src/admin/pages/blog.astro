@@ -1,0 +1,137 @@
+---
+// Dev-only control panel (injected by astro.config.mjs under `astro dev`).
+import AdminLayout from "../layouts/AdminLayout.astro";
+import { icon } from "../lib/icons";
+import { articles, reviewLog, topicIdeas, writtenTopics } from "../lib/dev-data";
+
+const all = articles();
+const drafts = all.filter((a) => a.draft);
+const published = all.filter((a) => !a.draft);
+const verdicts = reviewLog(40);
+const topics = writtenTopics().slice(0, 30);
+const ideas = topicIdeas();
+const usedQueries = new Set(topics.map((t) => t.query.toLowerCase()));
+const fmt = (iso: string) => (iso ? iso.replace("T", " ").slice(0, 16) : "");
+---
+
+<AdminLayout title="Articles" eyebrow="Content" description="New articles start as drafts; the nightly job reviews them. Drafts show on this dev server only." active="blog">
+  <Fragment slot="actions">
+    <button class="dv-button" data-action="job-start" data-job="gsc-ideas">Refresh topic ideas</button>
+    <button class="dv-button dv-primary" data-action="job-start" data-job="write-articles" data-prompt="How many articles (1-10)?" data-prompt-default="3" data-prompt-into="param"><Fragment set:html={icon("sparkles")} />Write articles…</button>
+  </Fragment>
+
+
+  <div id="articles-table"></div>
+  <pre id="action-output" class="dv-out"></pre>
+  <script type="application/json" id="page-data" set:html={JSON.stringify(all.map((a) => ({ slug: a.slug, title: a.title, date: a.date, category: a.category, primary: a.primary, words: a.words, draft: a.draft })))} />
+
+  <h2 class="mt-10 mb-3 text-lg font-medium tracking-tight">Writing and review</h2>
+  <div class="dv-grid">
+    <section class="mw-card overflow-hidden">
+      <div class="mw-card-head"><strong>Review verdicts</strong><span class="mw-count">{verdicts.length}</span></div>
+      <div class="overflow-x-auto mw-scroll" style="max-height:520px;">
+        <table class="mw-table">
+          <thead><tr><th>When</th><th>Article</th><th>Verdict</th></tr></thead>
+          <tbody>
+            {verdicts.map((v) => (
+              <tr>
+                <td class="mw-num" style="white-space:nowrap;">{fmt(v.at)}</td>
+                <td>
+                  <div style="font-weight:600; color:var(--foreground);">{v.slug}</div>
+                  <div style="font-size:12px;">{v.reasons.join(" · ")}</div>
+                </td>
+                <td><span class={`dv-pill ${v.decision === "publish" ? "dv-pill-ok" : "dv-pill-bad"}`}>{v.dry_run ? "dry run: " : ""}{v.decision}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mw-card overflow-hidden">
+      <div class="mw-card-head"><strong>Topics written by the nightly writer</strong><span class="mw-count">{topics.length}</span></div>
+      {topics.length === 0 ? (
+        <div style="padding:22px; color:var(--muted-foreground);">None yet. The Fable writer logs each topic here after a nightly run.</div>
+      ) : (
+        <table class="mw-table">
+          <thead><tr><th>Date</th><th>Article</th><th>Target query</th></tr></thead>
+          <tbody>{topics.map((t) => <tr><td class="mw-num">{t.date}</td><td>{t.title}</td><td>{t.query}</td></tr>)}</tbody>
+        </table>
+      )}
+    </section>
+  </div>
+
+  <div class="dv-grid" style="margin-top:22px;">
+    <section class="mw-card overflow-hidden">
+      <div class="mw-card-head">
+        <strong>Search Console ideas</strong>
+        {ideas && <span style="font-size:12px; color:var(--muted-foreground);">{ideas.source} · {ideas.exported}</span>}
+      </div>
+      {!ideas ? (
+        <div style="padding:22px; color:var(--muted-foreground);">No query data. Run workers/posts/gsc_queries.py.</div>
+      ) : (
+        <div class="overflow-x-auto mw-scroll" style="max-height:420px;">
+          <table class="mw-table">
+            <thead><tr><th>Query</th><th>Impressions</th><th>Clicks</th></tr></thead>
+            <tbody>
+              {ideas.queries.slice(0, 60).map((q) => (
+                <tr><td>{q.query}{usedQueries.has(q.query.toLowerCase()) && <span class="dv-pill dv-pill-ok" style="margin-left:8px;">written</span>}</td><td class="mw-num">{q.impressions}</td><td class="mw-num">{q.clicks}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  </div>
+</AdminLayout>
+
+<script>
+  import { esc, wireActionButtons } from "../scripts/dev-actions";
+  import { createTable } from "../scripts/data-table";
+  import { icon } from "../lib/icons";
+
+  type Row = { slug: string; title: string; date: string; category: string; primary: string; words: number; draft: boolean };
+  const rows = JSON.parse(document.getElementById("page-data")!.textContent || "[]") as Row[];
+  const options = (key: "category" | "primary") => [...new Set(rows.map((r) => r[key]).filter(Boolean))].sort().map((v) => [v, v] as [string, string]);
+  const drafts = rows.filter((r) => r.draft).length;
+
+  createTable<Row>({
+    id: "articles",
+    mount: document.getElementById("articles-table")!,
+    rowKey: (r) => r.slug,
+    rows,
+    tabs: [
+      { key: "published", label: "Published", count: rows.length - drafts, test: (r) => !r.draft },
+      { key: "drafts", label: "Drafts", count: drafts, test: (r) => r.draft },
+    ],
+    initial: { tab: new URLSearchParams(location.search).get("tab") === "drafts" || (drafts && location.hash === "#drafts") ? "drafts" : "published", sort: "date" },
+    search: { placeholder: "Search articles", text: (r) => `${r.title} ${r.slug}` },
+    filters: [
+      { key: "category", label: "Category", options: options("category") },
+      { key: "primary", label: "Technology", options: options("primary") },
+    ],
+    columns: [
+      { key: "title", label: "Article", fixed: true, sort: (r) => r.title.toLowerCase(), render: (r) => `<div class="min-w-0"><a class="dt-title" style="max-width:520px" href="/admin/edit/?type=article&id=${encodeURIComponent(r.slug)}">${esc(r.title)}</a><span class="dt-sub" style="max-width:520px">${esc(r.slug)}</span></div>` },
+      { key: "category", label: "Category", sort: (r) => r.category, render: (r) => `<span class="dt-badge">${esc(r.category)}</span>` },
+      { key: "primary", label: "Technology", sort: (r) => r.primary, render: (r) => `<span class="dt-strong">${esc(r.primary)}</span>` },
+      { key: "words", label: "Words", align: "right", sort: (r) => r.words, render: (r) => r.words.toLocaleString("en-US") },
+      { key: "date", label: "Date", sort: (r) => r.date, render: (r) => `<span class="dt-muted">${esc(r.date)}</span>` },
+    ],
+    actions: (r) => r.draft ? [
+      `<a href="/admin/edit/?type=article&id=${encodeURIComponent(r.slug)}">${icon("pencil")}Edit draft</a>`,
+      `<a href="/blog/${esc(r.slug)}/" target="_blank" rel="noopener">${icon("eye")}Preview</a>`,
+      `<button data-action="review" data-slug="${esc(r.slug)}" data-rules-only="1">${icon("check")}Check rules</button>`,
+      `<button data-action="review" data-slug="${esc(r.slug)}" data-rules-only="0">${icon("sparkles")}Full review</button>`,
+      `<button data-action="approve" data-slug="${esc(r.slug)}">${icon("circle-check")}Publish</button>`,
+      `<button class="dv-menu-danger" data-action="reject" data-slug="${esc(r.slug)}" data-confirm="Delete the draft &quot;${esc(r.title)}&quot;?">${icon("trash-2")}Reject</button>`,
+    ] : [
+      `<a href="/admin/edit/?type=article&id=${encodeURIComponent(r.slug)}">${icon("pencil")}Edit article</a>`,
+      `<a href="/blog/${esc(r.slug)}/" target="_blank" rel="noopener">${icon("external-link")}Open page</a>`,
+      `<button class="dv-menu-danger" data-action="unpublish-article" data-slug="${esc(r.slug)}" data-prompt="Unpublish &quot;${esc(r.title)}&quot;? Its URL will redirect to this path (leave empty for its technology gallery):">${icon("eye-off")}Unpublish…</button>`,
+    ],
+    note: (q, total) => `${total.toLocaleString("en-US")} ${q.tab === "drafts" ? "draft" : "article"}${total === 1 ? "" : "s"}${q.q || Object.values(q.filters).some(Boolean) ? " match" : ""}.`,
+    empty: (q) => (q.tab === "drafts" ? "No drafts waiting. Everything written so far was published or rejected." : "No articles match these filters."),
+    after: (body) => wireActionButtons(body),
+  });
+  wireActionButtons();
+</script>

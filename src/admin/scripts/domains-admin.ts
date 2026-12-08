@@ -1,4 +1,6 @@
 import { api, esc, post, toast } from "./admin";
+import { createTable } from "./data-table";
+import { icon } from "../lib/icons";
 
 const ALL_CATEGORIES = [
   "E-commerce", "Mobile", "AI & ML", "Authentication", "SaaS", "Real-time",
@@ -16,61 +18,60 @@ const GROUP_LABELS: Record<string, string> = {
   "ai-llm": "AI / LLM",
 };
 
-function catalogCounts(): Record<string, number> {
-  try {
-    return JSON.parse($("#domain-list").dataset.catalogCounts || "{}");
-  } catch {
-    return {};
-  }
-}
-
-function catalogGroups(): Record<string, string> {
-  try {
-    return JSON.parse($("#domain-list").dataset.catalogGroups || "{}");
-  } catch {
-    return {};
-  }
-}
-
 function groupLabel(group: unknown, slug: string, fallback: Record<string, string>): string {
   const key = String(group || fallback[slug] || "");
   return GROUP_LABELS[key] || key || "—";
 }
 
-export async function initDomainsListPage() {
+type DomainRow = { slug: string; techName: string; group: string; pageUrl: string; projects: number; edited: boolean };
+
+/** The Technologies list, on the admin's shared data table (scripts/data-table.ts). */
+export async function initDomainsTable(mount: HTMLElement, counts: Record<string, number>, groups: Record<string, string>) {
+  mount.innerHTML = `<p class="dt-note">Loading…</p>`;
+  let rows: DomainRow[];
   try {
     const { domains } = (await api("domains")) as { domains: Array<Record<string, unknown>> };
-    const counts = catalogCounts();
-    const groups = catalogGroups();
-    $("#domain-list").innerHTML = domains
-      .map(
-        (d) => {
-          const slug = String(d.slug);
-          const projectCount = Math.max(Number(d.published ?? 0), counts[slug] ?? 0);
-          return `<tr class="hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer" data-href="/admin/domains/${esc(d.slug)}/" tabindex="0" role="link">
-            <td class="p-4"><span class="font-semibold text-gray-900 dark:text-white">${esc(d.techName)}</span><div class="text-xs text-gray-500 dark:text-gray-400">/${esc(d.slug)}</div></td>
-            <td class="p-4 text-sm text-gray-500 dark:text-gray-400">${esc(groupLabel(d.group, slug, groups))}</td>
-            <td class="p-4 text-sm"><a href="${esc(d.pageUrl)}" target="_blank" rel="noopener" class="text-primary-700 hover:underline dark:text-primary-400" data-stop-row>${esc(d.pageUrl)}</a></td>
-            <td class="p-4 text-sm text-gray-900 dark:text-white">${projectCount.toLocaleString()}</td>
-            <td class="p-4">${d.hasOverrides ? '<span class="text-xs font-medium px-2 py-0.5 rounded bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300">edited</span>' : '<span class="text-xs text-gray-500 dark:text-gray-400">default</span>'}</td>
-          </tr>`;
-        },
-      )
-      .join("");
-
-    $("#domain-list").querySelectorAll<HTMLElement>("tr[data-href]").forEach((row) => {
-      const go = () => { location.href = row.dataset.href!; };
-      row.addEventListener("click", (e) => {
-        if ((e.target as HTMLElement).closest("[data-stop-row]")) return;
-        go();
-      });
-      row.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
-      });
+    rows = domains.map((d) => {
+      const slug = String(d.slug);
+      return {
+        slug, techName: String(d.techName ?? slug), group: groupLabel(d.group, slug, groups), pageUrl: String(d.pageUrl ?? ""),
+        projects: Math.max(Number(d.published ?? 0), counts[slug] ?? 0), edited: !!d.hasOverrides,
+      };
     });
   } catch (e) {
-    $("#domain-list").innerHTML = `<tr><td colspan="5" class="p-4 text-sm text-red-600 dark:text-red-400">${esc((e as Error).message)}</td></tr>`;
+    mount.innerHTML = `<p class="dt-note text-destructive">${esc((e as Error).message)}</p>`;
+    return;
   }
+  const edited = rows.filter((r) => r.edited).length;
+  const href = (r: DomainRow) => `/admin/domains/${encodeURIComponent(r.slug)}/`;
+  createTable<DomainRow>({
+    id: "technologies",
+    mount,
+    rowKey: (r) => r.slug,
+    rows,
+    tabs: [
+      { key: "all", label: "All technologies", count: rows.length },
+      { key: "edited", label: "Edited", count: edited, test: (r) => r.edited },
+      { key: "default", label: "Default", count: rows.length - edited, test: (r) => !r.edited },
+    ],
+    initial: { sort: "projects" },
+    search: { placeholder: "Search technologies", text: (r) => `${r.techName} ${r.slug}` },
+    filters: [{ key: "group", label: "Category", options: [...new Set(rows.map((r) => r.group))].sort().map((g) => [g, g]) }],
+    columns: [
+      { key: "techName", label: "Technology", fixed: true, sort: (r) => r.techName.toLowerCase(), render: (r) => `<div class="dt-name"><span class="dt-thumb flex items-center justify-center text-sm font-semibold">${esc(r.techName.charAt(0).toUpperCase())}</span><div class="min-w-0"><a class="dt-title" href="${href(r)}">${esc(r.techName)}</a><span class="dt-sub">/${esc(r.slug)}</span></div></div>` },
+      { key: "group", label: "Category", sort: (r) => r.group, render: (r) => `<span class="dt-badge">${esc(r.group)}</span>` },
+      { key: "pageUrl", label: "Page URL", render: (r) => `<a class="dt-muted hover:text-foreground hover:underline" href="${esc(r.pageUrl)}" target="_blank" rel="noopener">${esc(r.pageUrl.replace(/^https?:\/\//, ""))}</a>` },
+      { key: "projects", label: "Projects", align: "right", sort: (r) => r.projects, render: (r) => r.projects.toLocaleString("en-US") },
+      { key: "status", label: "Status", sort: (r) => (r.edited ? 1 : 0), render: (r) => (r.edited ? `<span class="dv-pill dv-pill-ok">Edited</span>` : `<span class="dv-pill dv-pill-info">Default</span>`) },
+    ],
+    actions: (r) => [
+      `<a href="${href(r)}">${icon("pencil")}Edit technology</a>`,
+      `<a href="${esc(r.pageUrl)}" target="_blank" rel="noopener">${icon("external-link")}Open gallery page</a>`,
+    ],
+    onRowClick: (r) => { location.href = href(r); },
+    note: (q, total) => `${total.toLocaleString("en-US")} technolog${total === 1 ? "y" : "ies"}${q.q || q.filters.group ? " match" : ""}.`,
+    empty: () => "No technologies match these filters.",
+  });
 }
 
 function field(id: string) {
@@ -90,8 +91,11 @@ export async function initDomainEditPage(slug: string) {
       entries: Array<{ githubId: number; name: string; author: string; stars: number; category: string; hidden: boolean; featured: boolean; manual: boolean }>;
     };
 
-    $("#edit-title").textContent = String(data.merged.techName || data.slug);
-    $("#edit-slug").textContent = `/${data.slug}/`;
+    const techName = String(data.merged.techName || data.slug);
+    for (const id of ["page-title", "crumb-tail"]) { const el = document.getElementById(id); if (el) el.textContent = techName; }
+    document.title = `${techName} — MadeWithWhat Admin`;
+    const desc = document.getElementById("page-description");
+    if (desc) desc.textContent = `/${data.slug}/ · hero copy, meta tags, visible categories and which projects the gallery shows.`;
 
     const m = data.merged;
     (document.getElementById("f-eyebrow") as HTMLInputElement).value = String(m.eyebrow ?? "");
@@ -112,11 +116,9 @@ export async function initDomainEditPage(slug: string) {
       const checked = !autoMode && Array.isArray(vis) && vis.includes(label);
       // Disabled (0-project) options are dimmed so they read as unavailable; enabled
       // options keep an AA-clearing pair (gray-700 on white 10.30:1 / gray-300 on gray-800 9.96:1).
-      const labelCls = count ? "text-gray-700 dark:text-gray-300" : "text-gray-400 dark:text-gray-500";
-      const countCls = count ? "text-gray-500 dark:text-gray-400" : "text-gray-400 dark:text-gray-500";
-      return `<label class="flex items-center gap-2 text-sm ${labelCls}">
-        <input type="checkbox" class="cat-check w-4 h-4 rounded border-gray-300" data-cat="${esc(label)}" ${checked ? "checked" : ""} ${!count ? 'disabled' : ""} />
-        <span>${esc(label)} <span class="${countCls}">(${count})</span></span>
+      return `<label class="kf-check items-center text-sm ${count ? "" : "opacity-50"}">
+        <input type="checkbox" class="cat-check kf-checkbox" data-cat="${esc(label)}" ${checked ? "checked" : ""} ${!count ? 'disabled' : ""} />
+        <span>${esc(label)} <span class="text-muted-foreground">(${count})</span></span>
       </label>`;
     }).join("");
 
@@ -141,14 +143,14 @@ export async function initDomainEditPage(slug: string) {
       await post(`domains/${slug}`, body, "Domain settings saved");
     });
   } catch (e) {
-    root.innerHTML = `<p class="text-red-600 dark:text-red-400">${esc((e as Error).message)}</p>`;
+    root.innerHTML = `<p class="text-destructive text-sm">${esc((e as Error).message)}</p>`;
   }
 }
 
 // Hidden rows are de-emphasised with a muted row background instead of `opacity-50`,
 // which used to drag the grey cell text down to ~2:1. On these surfaces the row text
 // still clears AA: gray-500 on gray-50 = 4.63:1, gray-400 on gray-900 = 6.82:1.
-const HIDDEN_ROW_CLASSES = "bg-gray-50 dark:bg-gray-900";
+const HIDDEN_ROW_CLASSES = "opacity-60";
 
 function renderProjects(
   entries: Array<{ githubId: number; name: string; author: string; stars: number; category: string; hidden: boolean; featured: boolean; manual: boolean }>,
@@ -158,22 +160,21 @@ function renderProjects(
     ? entries
         .map(
           (en) =>
-            `<tr class="hover:bg-gray-100 dark:hover:bg-gray-700 ${en.hidden ? HIDDEN_ROW_CLASSES : ""}">
-              <td class="p-4 text-sm font-medium text-gray-900 dark:text-white">${esc(en.name)} ${en.manual ? '<span class="ml-1 text-xs px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-700">manual</span>' : ""}</td>
-              <td class="p-4 text-sm text-gray-500 dark:text-gray-400">${esc(en.author)}</td>
-              <td class="p-4 text-sm text-gray-500 dark:text-gray-400">${en.stars?.toLocaleString?.() ?? en.stars}</td>
-              <td class="p-4 text-sm text-gray-500 dark:text-gray-400">${esc(en.category)}</td>
-              <td class="p-4">
-                <label class="inline-flex items-center cursor-pointer">
-                  <input type="checkbox" class="sr-only peer proj-vis" data-gid="${en.githubId}" data-featured="${en.featured ? 1 : 0}" ${en.hidden ? "" : "checked"} />
-                  <div class="relative w-9 h-5 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary-300 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-primary-600"></div>
-                  <span class="ms-2 text-xs text-gray-500 dark:text-gray-400">${en.hidden ? "Hidden" : "Visible"}</span>
+            `<tr class="${en.hidden ? HIDDEN_ROW_CLASSES : ""}">
+              <td><span class="dt-strong text-foreground">${esc(en.name)}</span> ${en.manual ? '<span class="dt-badge ml-1">manual</span>' : ""}</td>
+              <td>${esc(en.author)}</td>
+              <td class="text-right tabular-nums">${en.stars?.toLocaleString?.("en-US") ?? en.stars}</td>
+              <td><span class="dt-badge">${esc(en.category)}</span></td>
+              <td>
+                <label class="kf-check items-center">
+                  <input type="checkbox" role="switch" class="kf-switch proj-vis" data-gid="${en.githubId}" data-featured="${en.featured ? 1 : 0}" ${en.hidden ? "" : "checked"} aria-label="Show ${esc(en.name)} in the gallery" />
+                  <span class="text-muted-foreground text-xs">${en.hidden ? "Hidden" : "Visible"}</span>
                 </label>
               </td>
             </tr>`,
         )
         .join("")
-    : `<tr><td colspan="5" class="p-4 text-sm text-gray-500 dark:text-gray-400">No projects (scrape first).</td></tr>`;
+    : `<tr><td colspan="5" class="dv-empty">No projects (scrape first).</td></tr>`;
 
   document.querySelectorAll<HTMLInputElement>(".proj-vis").forEach((el) => {
     el.addEventListener("change", async () => {

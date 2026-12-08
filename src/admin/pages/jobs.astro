@@ -1,0 +1,80 @@
+---
+// Dev-only control panel (injected by astro.config.mjs under `astro dev`).
+import AdminLayout from "../layouts/AdminLayout.astro";
+import { JOBS } from "../api/dev-actions.mjs";
+
+const groups = new Map<string, Array<[string, (typeof JOBS)[keyof typeof JOBS]]>>();
+for (const [id, job] of Object.entries(JOBS)) {
+  if (!groups.has(job.group)) groups.set(job.group, []);
+  groups.get(job.group)!.push([id, job]);
+}
+---
+
+<AdminLayout title="Jobs" eyebrow="Automation" active="jobs">
+  <p style="margin:0 0 18px; color:var(--muted-foreground); font-size:14px; max-width:780px;">
+    Each job runs in the background as its own systemd user service, so it keeps going if the dev server
+    restarts. Its output streams below and stays in workers/logs/jobs/.
+  </p>
+
+  <div class="dv-jobs">
+    {[...groups].map(([group, jobs]) => (
+      <section class="mw-card dv-job-group">
+        <div class="dv-stat-label" style="margin-bottom:10px;">{group}</div>
+        {jobs.map(([id, job]) => (
+          <div class="dv-job" id={`job-${id}`}>
+            <span>{job.label}</span>
+            {job.param === "video" ? (
+              <button class="dv-btn" data-action="job-start" data-job={id} data-prompt="YouTube video id (11 characters)" data-prompt-into="param">Run…</button>
+            ) : job.param === "count" ? (
+              <button class="dv-btn" data-action="job-start" data-job={id} data-prompt="How many articles (1-10)?" data-prompt-default="3" data-prompt-into="param">Run…</button>
+            ) : (
+              <button class={`dv-btn ${job.confirm ? "dv-stop" : ""}`} data-action="job-start" data-job={id} data-confirm={job.confirm}>Run</button>
+            )}
+          </div>
+        ))}
+      </section>
+    ))}
+  </div>
+
+  <div class="dv-grid" style="margin-top:22px;">
+    <section class="mw-card overflow-hidden">
+      <div class="mw-card-head"><strong>History</strong></div>
+      <div class="overflow-x-auto mw-scroll" style="max-height:560px;">
+        <table class="mw-table"><thead><tr><th>Started</th><th>Job</th><th>State</th></tr></thead><tbody id="job-rows"></tbody></table>
+      </div>
+    </section>
+    <section class="mw-card overflow-hidden">
+      <div class="mw-card-head"><strong>Log</strong><span id="job-log-title" style="font-size:12px; color:var(--muted-foreground);">pick a job</span></div>
+      <pre id="job-log" class="dv-log"></pre>
+      <pre id="action-output" class="dv-out"></pre>
+    </section>
+  </div>
+</AdminLayout>
+
+<script>
+  import { devCall, esc, followJob, wireActionButtons } from "../scripts/dev-actions";
+
+  const stateClass: Record<string, string> = { ok: "dv-pill-ok", failed: "dv-pill-bad", running: "dv-pill-warn" };
+  async function refresh() {
+    const { jobs } = await devCall("jobs", undefined, "GET");
+    document.getElementById("job-rows")!.innerHTML = jobs.length
+      ? jobs
+          .map((j: { unit: string; label: string; started: string; state: string; exit: number | null }) =>
+            `<tr><td class="mw-num" style="white-space:nowrap;">${esc(j.started.replace("T", " ").slice(0, 19))}</td><td><a href="#" data-follow="${esc(j.unit)}" data-label="${esc(j.label)}" style="color:var(--foreground); font-weight:600;">${esc(j.label)}</a></td><td><span class="dv-pill ${stateClass[j.state] ?? ""}">${esc(j.state)}${j.exit ? ` (${j.exit})` : ""}</span></td></tr>`)
+          .join("")
+      : `<tr><td colspan="3" style="color:var(--muted-foreground);">No jobs yet.</td></tr>`;
+  }
+  document.getElementById("job-rows")!.addEventListener("click", (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-follow]");
+    if (!a) return;
+    e.preventDefault();
+    followJob(a.dataset.follow!, a.dataset.label);
+  });
+  document.addEventListener("job-finished", () => refresh());
+  wireActionButtons();
+  refresh().then(() => {
+    const unit = new URLSearchParams(location.search).get("follow");
+    if (unit) followJob(unit);
+  });
+  setInterval(refresh, 10000);
+</script>

@@ -1,12 +1,22 @@
 ---
+// Shell of the dev-only control panel, laid out like the shadcn admin kit
+// (components/layout/admin-shell.tsx, sub-header.tsx and its list pages):
+// sidebar, a header with the breadcrumb and the search, then the page with its
+// title row and actions.
 import AdminSideBar from "../components/AdminSideBar.astro";
+import { icon } from "../lib/icons";
+import { buttonVariants, cn } from "../lib/ui";
 
 interface Props {
   title: string;
-  active: "overview" | "submissions" | "domains" | "posts" | "videos" | "newsletter" | "pipeline" | "settings" | "blog-review" | "nightly" | "health";
+  /** The section the page belongs to (the breadcrumb's middle part); may hold a link. */
+  eyebrow?: string;
+  /** One line under the title (the kit's page description). */
+  description?: string;
+  active: "overview" | "jobs" | "nightly" | "projects" | "videos" | "blog" | "domains" | "redirects" | "submissions" | "newsletter" | "settings";
 }
 
-const { title, active } = Astro.props;
+const { title, eyebrow, description, active } = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -19,148 +29,108 @@ const { title, active } = Astro.props;
     <link rel="icon" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script is:inline>
+      // Theme before first paint: "dark" (the default), "light" or "system", kept per browser.
+      (function () {
+        var t = "dark";
+        try { t = localStorage.getItem("mw-admin-theme") || "dark"; } catch (e) {}
+        var dark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", dark);
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
   </head>
-  <body class="mw-admin antialiased">
-    <div class="mw-shell">
+  <body class="mw-admin">
+    <div class="flex min-h-svh w-full">
       <AdminSideBar active={active} />
 
-      <div class="mw-main">
-        <header class="mw-topbar">
-          <div class="flex items-center gap-4 px-[30px] py-[14px]">
-            <div>
-              <div class="text-xs font-semibold" style="color:#9aa0a6;">Admin / {title}</div>
-              <h1 class="mw-display text-[21px] m-0 mt-px">{title}</h1>
+      <div id="content" class="flex min-w-0 flex-1 flex-col">
+        <header class="mw-topbar bg-background/95 supports-[backdrop-filter]:bg-background/80 sticky top-0 z-30 flex h-14 shrink-0 items-center gap-3 border-b px-4 backdrop-blur sm:px-6">
+          <button type="button" class={buttonVariants({ variant: "ghost", size: "icon-sm", className: "md:hidden" })} data-sidebar-trigger aria-controls="admin-sidebar" aria-expanded="false" aria-label="Open the menu">
+            <Fragment set:html={icon("panel-left")} />
+          </button>
+          <nav aria-label="Breadcrumb" class="flex min-w-0 flex-1 items-center gap-2 text-sm">
+            <a href="/admin/" class="text-foreground hidden font-medium no-underline hover:underline sm:inline">MadeWithWhat</a>
+            {eyebrow && <span class="text-muted-foreground hidden sm:inline">/</span>}
+            {eyebrow && <span id="page-crumb" class="text-foreground truncate font-medium [&_a]:no-underline [&_a]:hover:underline" set:html={eyebrow} />}
+            <span class="text-muted-foreground">/</span>
+            <span id="crumb-tail" class="text-muted-foreground truncate">{title}</span>
+          </nav>
+          <details class="dv-more" id="theme-menu">
+            <summary class={buttonVariants({ variant: "ghost", size: "icon-sm" })} aria-label="Theme">
+              <Fragment set:html={icon("sun", "size-4 dark:hidden")} />
+              <Fragment set:html={icon("moon", "size-4 hidden dark:block")} />
+            </summary>
+            <div class="dv-menu" role="menu">
+              <button type="button" role="menuitemradio" data-theme-choice="light"><Fragment set:html={icon("sun")} />Light</button>
+              <button type="button" role="menuitemradio" data-theme-choice="dark"><Fragment set:html={icon("moon")} />Dark</button>
+              <button type="button" role="menuitemradio" data-theme-choice="system"><Fragment set:html={icon("settings")} />System</button>
             </div>
-            <div class="flex-1"></div>
-            <slot name="actions" />
-          </div>
+          </details>
+          <button type="button" data-open-search aria-keyshortcuts="Control+K Meta+K" aria-label="Search the admin"
+            class={buttonVariants({ variant: "outline", className: "bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground h-9 w-9 justify-start rounded-full border-none px-0 font-normal shadow-none sm:w-64 sm:px-3 max-sm:justify-center" })}>
+            <Fragment set:html={icon("search")} />
+            <span class="hidden min-w-0 flex-1 truncate text-left sm:inline">Search pages and content</span>
+            <kbd class="bg-background! hidden h-6 rounded-full! border px-2 font-mono text-[10px] sm:inline-flex">Ctrl K</kbd>
+          </button>
         </header>
 
-        <main class="mw-scroll" style="padding:26px 30px 44px; overflow-y:auto;">
+        <main id="main-content" class="flex flex-1 flex-col p-4 sm:p-6">
+          <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
+            <div class="flex min-w-0 flex-col gap-1">
+              <h1 id="page-title" class="m-0 text-3xl font-medium tracking-tight break-words">{title}</h1>
+              {description && <p id="page-description" class="text-muted-foreground m-0 text-sm">{description}</p>}
+            </div>
+            <div class="flex flex-wrap items-center gap-2 empty:hidden"><slot name="actions" /></div>
+          </div>
           <slot />
-          <footer class="pt-8 text-[12.5px]" style="color:#9aa0a6;">
-            MadeWithWhat Admin · local dev server only, never deployed
-          </footer>
+          <footer class="text-muted-foreground mt-auto pt-10 text-xs">MadeWithWhat Admin · local dev server only, never deployed</footer>
         </main>
       </div>
     </div>
 
-    <div
-      id="admin-toast"
-      class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 text-sm text-white rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity"
-      style="background:#12161a;"
-    ></div>
+    <dialog id="admin-search" class="mw-palette" aria-label="Search the admin">
+      <form method="dialog" class="mw-palette-box">
+        <label class="mw-palette-input">
+          <Fragment set:html={icon("search", "size-4 shrink-0 opacity-50")} />
+          <span class="sr-only">Find a project, video, article, job or page</span>
+          <input id="admin-search-q" type="search" autocomplete="off" placeholder="Find a project, video, article, job or page" role="combobox" aria-expanded="true" aria-controls="admin-search-results" />
+          <kbd>Esc</kbd>
+        </label>
+        <ul id="admin-search-results" class="mw-palette-results" role="listbox" aria-label="Results"></ul>
+      </form>
+    </dialog>
+
+    <div id="admin-toast" role="status" aria-live="polite"
+      class={cn("bg-popover text-popover-foreground pointer-events-none fixed right-4 bottom-4 z-50 max-w-sm rounded-lg border px-4 py-3 text-sm shadow-lg opacity-0 transition-opacity")}></div>
   </body>
 </html>
 
 <script>
   import "flowbite";
+  import "../scripts/admin-search";
+  import "../scripts/row-menu";
+  import { autoPageTables } from "../scripts/table-pager";
+  autoPageTables();
+
+  // Theme switch (the kit's header theme control): light, dark or the system setting.
+  const media = matchMedia("(prefers-color-scheme: dark)");
+  const applyTheme = (t: string) => {
+    document.documentElement.dataset.theme = t;
+    document.documentElement.classList.toggle("dark", t === "dark" || (t === "system" && media.matches));
+    document.querySelectorAll<HTMLElement>("[data-theme-choice]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.themeChoice === t)));
+  };
+  applyTheme(document.documentElement.dataset.theme || "dark");
+  document.querySelectorAll<HTMLElement>("[data-theme-choice]").forEach((b) => b.addEventListener("click", () => {
+    const t = b.dataset.themeChoice!;
+    try { localStorage.setItem("mw-admin-theme", t); } catch { /* storage blocked */ }
+    applyTheme(t);
+    (document.getElementById("theme-menu") as HTMLDetailsElement).open = false;
+  }));
+  media.addEventListener("change", () => { if (document.documentElement.dataset.theme === "system") applyTheme("system"); });
 </script>
 
 <style is:global>
   @import "../../styles/admin.css";
-
-  .mw-admin {
-    margin: 0;
-    background: #f5f6f7;
-    color: #12161a;
-    font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
-  }
-  .mw-display {
-    font-family: "Bricolage Grotesque", "Hanken Grotesk", sans-serif;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-  .mw-shell {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 238px 1fr;
-  }
-  @media (max-width: 900px) {
-    .mw-shell { grid-template-columns: 1fr; }
-    /* Sidebar becomes a compact sticky top bar: brand + horizontally
-       scrollable nav; group titles and the user card are hidden. */
-    .mw-sidebar {
-      position: sticky !important;
-      top: 0;
-      height: auto !important;
-      flex-direction: row !important;
-      align-items: center;
-      z-index: 40;
-      min-width: 0;
-      max-width: 100vw;
-    }
-    .mw-sidebar > a { padding: 10px 12px !important; flex-shrink: 0; }
-    .mw-sidebar nav {
-      display: flex;
-      align-items: center;
-      overflow-x: auto;
-      padding: 6px 8px !important;
-      flex: 1;
-      min-width: 0;
-      scrollbar-width: none;
-    }
-    .mw-sidebar nav::-webkit-scrollbar { display: none; }
-    .mw-sidebar nav a { white-space: nowrap; margin-bottom: 0 !important; flex-shrink: 0; }
-    .mw-nav-group-title { display: none; }
-    .mw-user-card { display: none; }
-    .mw-topbar > div { flex-wrap: wrap; row-gap: 8px; padding: 12px 16px; }
-    .mw-main main { padding: 18px 16px 36px !important; }
-  }
-  .mw-main { display: flex; flex-direction: column; min-width: 0; min-height: 100vh; }
-  .mw-topbar {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: rgba(245, 246, 247, 0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid #e6e8eb;
-  }
-
-  .mw-card { background: #fff; border: 1px solid #e9ebee; border-radius: 16px; }
-  .mw-card-head { display: flex; align-items: center; gap: 12px; padding: 16px 22px; border-bottom: 1px solid #eef0f2; flex-wrap: wrap; }
-  .mw-count { font-size: 12px; font-weight: 600; color: #7c3aed; background: #f2ecfd; padding: 3px 10px; border-radius: 20px; }
-
-  .mw-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  .mw-table thead tr { text-align: left; color: #9aa0a6; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-  .mw-table th { padding: 12px 16px; font-weight: 700; }
-  .mw-table th:first-child { padding-left: 22px; }
-  .mw-table td { padding: 13px 16px; color: #5c6169; }
-  .mw-table td:first-child { padding-left: 22px; }
-  .mw-table tbody tr { border-top: 1px solid #f1f2f4; }
-  .mw-num { font-variant-numeric: tabular-nums; }
-
-  .mw-pill { font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 20px; display: inline-block; }
-  .mw-pill-green { color: #0f9d58; background: #0f9d5818; }
-  .mw-pill-orange { color: #ff5d01; background: #ff5d0118; }
-  .mw-pill-red { color: #e0245e; background: #e0245e18; }
-  .mw-pill-blue { color: #2f6feb; background: #2f6feb18; }
-  .mw-pill-gray { color: #6b7280; background: #6b728022; }
-  .mw-pill-purple { color: #7c3aed; background: #7c3aed18; }
-
-  .mw-chip { font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 9px; cursor: pointer; color: #5c6169; background: #f2f4f6; border: none; font-family: inherit; }
-  .mw-chip[aria-pressed="true"], .mw-chip.active { color: #fff; background: #12161a; }
-
-  .mw-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: #fff; background: #12161a; padding: 10px 16px; border-radius: 11px; cursor: pointer; border: none; font-family: inherit; }
-  .mw-btn-secondary { color: #3a4048; background: #fff; border: 1px solid #e6e8eb; }
-  .mw-btn:disabled { opacity: 0.5; cursor: default; }
-  .mw-btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 9px; }
-
-  .mw-search { display: flex; align-items: center; gap: 9px; background: #fff; border: 1px solid #e3e6ea; border-radius: 11px; padding: 9px 13px; width: 260px; }
-  .mw-search input { border: none; outline: none; background: transparent; font-size: 13.5px; width: 100%; font-family: inherit; color: #12161a; }
-  .mw-search input::placeholder { color: #9aa0a6; }
-
-  .mw-kpi { padding: 18px 20px; }
-  .mw-kpi-label { font-size: 13px; color: #7a808a; font-weight: 600; }
-  .mw-kpi-value { font-family: "Bricolage Grotesque", sans-serif; font-size: 31px; font-weight: 800; letter-spacing: -0.02em; margin-top: 10px; }
-  .mw-kpi-icon { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 15px; }
-
-  .mw-badge { width: 32px; height: 32px; border-radius: 9px; font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; background: #3a3f47; }
-
-  .mw-scroll::-webkit-scrollbar { width: 9px; height: 9px; }
-  .mw-scroll::-webkit-scrollbar-thumb { background: #e0e3e7; border-radius: 20px; }
 </style>

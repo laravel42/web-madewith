@@ -1,0 +1,176 @@
+---
+// Dev-only control panel (injected by astro.config.mjs under `astro dev`).
+// Home: what needs attention first, then the totals, one activity timeline and the common jobs.
+import { readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import AdminLayout from "../layouts/AdminLayout.astro";
+import { JOBS, listJobs } from "../api/dev-actions.mjs";
+import { allVideoEntries } from "../../lib/videos";
+import { icon, type IconName } from "../lib/icons";
+import { ROOT, cronState, deploys, envHas, nightlyRunning, nightlyRuns, parseLogDate, siteTotals } from "../lib/dev-data";
+
+const totals = siteTotals(allVideoEntries().length);
+const cron = cronState();
+const running = nightlyRunning();
+const runs = nightlyRuns();
+const lastRun = runs[0];
+const lastDeploys = deploys(5);
+const jobs = listJobs(ROOT, 60) as Array<{ unit: string; job: string; label: string; started: string; state: string; exit: number | null }>;
+const n = (v: number) => v.toLocaleString("en-US");
+const day = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const time = (d: Date) => d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+const today = new Date();
+const when = (d: Date) => (d.toDateString() === today.toDateString() ? `Today ${time(d)}` : `${day(d)} ${time(d)}`);
+
+// Newest change to anything the build publishes, to tell whether the live site is behind.
+function newestChange(dir: string): number {
+  let newest = 0;
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    newest = Math.max(newest, e.isDirectory() ? newestChange(p) : statSync(p).mtimeMs);
+  }
+  return newest;
+}
+const lastDeploy = lastDeploys[0] ? parseLogDate(lastDeploys[0].started) : null;
+const changed = Math.max(...["src/data", "src/content/blog", "src/config"].map((d) => newestChange(join(ROOT, d))));
+const behind = !!lastDeploy && changed > lastDeploy.getTime() + 60_000;
+
+// ── what needs attention ──
+type Attention = { tone: "warn" | "info" | "bad"; icon: IconName; title: string; detail: string; action?: { label: string; href?: string; attrs?: Record<string, string> } };
+const ICON = { moon: "moon", key: "key-round", pen: "file-text", alert: "triangle-alert", upload: "rocket" } as const;
+const attention: Attention[] = [];
+if (cron.state === "paused") attention.push({ tone: "warn", icon: ICON.moon, title: "Nightly is paused",
+  detail: `No new projects, videos or articles until it runs again.${lastRun ? ` Last run ${lastRun.date}: ${lastRun.outcome === "ok" ? "all steps OK" : lastRun.outcome === "problems" ? "some steps had problems" : "did not finish"}.` : ""}`,
+  action: { label: "Resume nightly", attrs: { "data-action": "cron", "data-paused": "0", "data-confirm": "Resume the nightly cron? It runs workers/nightly.sh on its schedule, deploying if Settings says so." } } });
+if (cron.state === "missing") attention.push({ tone: "warn", icon: ICON.moon, title: "Nightly is not scheduled", detail: "There is no workers/nightly.sh line in the crontab.", action: { label: "Open Nightly", href: "/admin/nightly/" } });
+if (lastRun && lastRun.outcome !== "ok" && !running) attention.push({ tone: "bad", icon: ICON.alert, title: `The ${lastRun.date} nightly run ${lastRun.outcome === "problems" ? "had problems" : "did not finish"}`,
+  detail: lastRun.failures.slice(0, 2).join(" · ") || "Its log says where it stopped.", action: { label: "Open the log", href: `/admin/nightly/?run=${lastRun.date}` } });
+if (totals.drafts) attention.push({ tone: "info", icon: ICON.pen, title: `${totals.drafts} draft${totals.drafts > 1 ? "s" : ""} to review`, detail: "Drafts show on this dev server only until they are published.", action: { label: "Review drafts", href: "/admin/blog/" } });
+const latestByJob = new Map<string, (typeof jobs)[number]>();
+for (const j of jobs) if (!latestByJob.has(j.job)) latestByJob.set(j.job, j);
+for (const j of latestByJob.values()) {
+  if (j.state === "failed" && Date.now() - Date.parse(j.started) < 7 * 864e5)
+    attention.push({ tone: "bad", icon: ICON.alert, title: `${j.label} failed`, detail: `Started ${when(new Date(j.started))}, exit code ${j.exit}.`, action: { label: "Open the log", href: `/admin/jobs/?follow=${encodeURIComponent(j.unit)}` } });
+}
+if (!envHas("GSC_SERVICE_ACCOUNT_FILE")) attention.push({ tone: "warn", icon: ICON.key, title: "Search Console key is not set",
+  detail: "The nightly writer picks article topics from search queries. Add GSC_SERVICE_ACCOUNT_FILE (the service-account JSON) to .env." });
+if (behind) attention.push({ tone: "info", icon: ICON.upload, title: "The live site is behind",
+  detail: `Last content change: ${when(new Date(changed))}. Last deploy: ${when(lastDeploy!)}.`,
+  action: { label: "Build and deploy", attrs: { "data-action": "job-start", "data-job": "build-deploy", "data-confirm": JOBS["build-deploy"].confirm! } } });
+
+// ── one timeline: jobs, nightly runs, deploys ──
+type Event = { at: Date; kind: string; label: string; state: string; tone: string; href?: string };
+const events: Event[] = [
+  ...jobs.map((j) => ({ at: new Date(j.started), kind: "Job", label: j.label, state: j.state === "ok" ? "Done" : j.state === "failed" ? `Failed (${j.exit})` : "Running", tone: j.state === "ok" ? "ok" : j.state === "failed" ? "bad" : "warn", href: `/admin/jobs/?follow=${encodeURIComponent(j.unit)}` })),
+  ...runs.slice(0, 10).flatMap((r) => {
+    const at = new Date(r.started ? r.started.replace(" ", "T") : `${r.date}T03:00:00`);
+    return [{ at, kind: "Nightly", label: `Nightly run: ${r.steps.length} steps`, state: r.outcome === "ok" ? "All steps OK" : r.outcome === "problems" ? "Problems" : "Unfinished", tone: r.outcome === "ok" ? "ok" : r.outcome === "problems" ? "bad" : "warn", href: `/admin/nightly/?run=${r.date}` }];
+  }),
+  ...lastDeploys.flatMap((d) => {
+    const at = parseLogDate(d.started);
+    const ok = /uploaded/.test(d.result);
+    return at ? [{ at, kind: "Deploy", label: ok ? `Deploy: ${d.result}` : "Deploy", state: ok ? "Live" : "Failed or unfinished", tone: ok ? "ok" : "bad" }] : [];
+  }),
+].filter((e) => !Number.isNaN(e.at.getTime())).sort((a, b) => b.at.getTime() - a.at.getTime()).slice(0, 8);
+
+const quick: Array<[string, string]> = [["add-projects", "Add projects"], ["publish-projects", "Publish projects"], ["videos-scrape", "Find new videos"], ["write-articles", "Write articles"], ["build", "Build"], ["deploy", "Deploy"]];
+const tone: Record<string, string> = { ok: "dv-pill-ok", bad: "dv-pill-bad", warn: "dv-pill-warn", info: "dv-pill-info" };
+---
+
+<AdminLayout title="Home" active="overview">
+  <Fragment slot="actions">
+    <a class="dv-button" href="/admin/jobs/">Run a job</a>
+    <button class="dv-button dv-primary" data-action="job-start" data-job="build-deploy" data-confirm={JOBS["build-deploy"].confirm}>Build and deploy</button>
+  </Fragment>
+
+  <div class="dv-row">
+    <section class="mw-card dv-wide" aria-labelledby="attention-h">
+      <div class="mw-card-head">
+        <h2 id="attention-h" class="dv-card-title">Needs you</h2>
+        <span id="attention-count" class={`dv-pill ${attention.length ? "dv-pill-warn" : "dv-pill-ok"}`} data-count={attention.length}>{attention.length || "nothing"}</span>
+      </div>
+      <ul id="attention" class="dv-attention">
+        {attention.map((a) => (
+          <li class={`dv-att dv-att-${a.tone}`}>
+            <span class="dv-att-icon"><Fragment set:html={icon(a.icon)} /></span>
+            <div class="dv-att-text"><strong>{a.title}</strong><span>{a.detail}</span></div>
+            {a.action && (a.action.href
+              ? <a class="dv-button" href={a.action.href}>{a.action.label}</a>
+              : <button class="dv-button" {...a.action.attrs}>{a.action.label}</button>)}
+          </li>
+        ))}
+        {attention.length === 0 && <li class="dv-att-none">Nothing needs you right now.</li>}
+      </ul>
+    </section>
+
+    <section class="mw-card dv-narrow" aria-labelledby="services-h">
+      <div class="mw-card-head"><h2 id="services-h" class="dv-card-title">Services</h2><span id="services-summary" class="dv-muted-sm" style="margin-left:auto;">checking…</span></div>
+      <ul id="services" class="dv-services"></ul>
+    </section>
+  </div>
+
+  <div class="dv-tiles">
+    <a class="mw-card dv-tile" href="/admin/projects/"><span class="dv-tile-label">Projects</span><span class="dv-tile-value">{n(totals.uniqueProjects)}</span><span class="dv-tile-sub">{n(totals.projectPages)} pages in {totals.galleries} galleries</span></a>
+    <a class="mw-card dv-tile" href="/admin/videos/"><span class="dv-tile-label">Videos</span><span class="dv-tile-value">{n(totals.videos)}</span><span class="dv-tile-sub">listed, with an English transcript</span></a>
+    <a class="mw-card dv-tile" href="/admin/blog/"><span class="dv-tile-label">Articles</span><span class="dv-tile-value">{n(totals.articles)}</span><span class="dv-tile-sub">{totals.drafts ? `${totals.drafts} draft(s) waiting` : "no drafts waiting"}</span></a>
+    <a class="mw-card dv-tile" href="/admin/nightly/"><span class="dv-tile-label">Nightly</span><span class="dv-tile-value">{running ? "Running" : cron.state === "active" ? "On" : cron.state === "paused" ? "Paused" : "Off"}</span><span class="dv-tile-sub">{lastRun ? `last run ${lastRun.date}, ${lastRun.outcome === "ok" ? "all steps OK" : lastRun.outcome}` : "no runs yet"}</span></a>
+  </div>
+
+  <div class="dv-row">
+    <section class="mw-card dv-wide" aria-labelledby="activity-h">
+      <div class="mw-card-head"><h2 id="activity-h" class="dv-card-title">Activity</h2><span class="dv-muted-sm">Jobs, nightly runs and deploys</span><a class="dv-head-link" href="/admin/jobs/">All jobs</a></div>
+      <ul class="dv-timeline">
+        {events.map((e) => (
+          <li>
+            <span class="dv-when">{when(e.at)}</span>
+            <span class="dv-kind">{e.kind}</span>
+            {e.href ? <a class="dv-what" href={e.href}>{e.label}</a> : <span class="dv-what">{e.label}</span>}
+            <span class={`dv-pill ${tone[e.tone]}`}>{e.state}</span>
+          </li>
+        ))}
+        {events.length === 0 && <li class="dv-att-none">Nothing has run yet.</li>}
+      </ul>
+    </section>
+
+    <section class="mw-card dv-narrow dv-run" aria-labelledby="run-h">
+      <div class="mw-card-head"><h2 id="run-h" class="dv-card-title">Run</h2><a class="dv-head-link" href="/admin/jobs/">All {Object.keys(JOBS).length} jobs</a></div>
+      <div class="dv-run-grid">
+        {quick.map(([id, label]) => {
+          const job = JOBS[id as keyof typeof JOBS] as { confirm?: string; param?: string };
+          return job.param === "count"
+            ? <button class="dv-button" data-action="job-start" data-job={id} data-prompt="How many articles (1-10)?" data-prompt-default="3" data-prompt-into="param">{label}…</button>
+            : <button class="dv-button" data-action="job-start" data-job={id} data-confirm={job.confirm}>{label}</button>;
+        })}
+      </div>
+      <p class="dv-muted-sm" style="margin:0; padding:0 20px 18px;">Jobs keep running if the dev server restarts. Starting one opens its log on the Jobs page.</p>
+    </section>
+  </div>
+  <pre id="action-output" class="dv-out"></pre>
+</AdminLayout>
+
+<script>
+  import { esc, wireActionButtons } from "../scripts/dev-actions";
+  import { icon } from "../lib/icons";
+  wireActionButtons();
+
+  // The sidebar checks the services; list them here and add any that are down to "Needs you".
+  type Service = { name: string; ok: boolean; detail: string };
+  const known = (window as unknown as { mwServices?: Service[] }).mwServices;
+  if (known) showServices(known);
+  document.addEventListener("services", (e) => showServices((e as CustomEvent).detail as Service[]));
+  function showServices(services: Service[]) {
+    const down = services.filter((s) => !s.ok);
+    document.getElementById("services-summary")!.textContent = down.length ? `${down.length} down` : "All running";
+    document.getElementById("services")!.innerHTML = services.map((s) =>
+      `<li><span class="dv-sdot ${s.ok ? "" : "dv-sdot-bad"}" aria-hidden="true"></span><strong>${esc(s.name.replace(/ \(.*\)$/, ""))}</strong><span title="${esc(s.detail)}">${s.ok ? esc(s.detail) : "down"}</span></li>`).join("");
+    const list = document.getElementById("attention")!;
+    if (!down.length || list.querySelector("[data-services]")) return;
+    list.querySelector(".dv-att-none")?.remove();
+    list.insertAdjacentHTML("afterbegin", down.map((s) =>
+      `<li class="dv-att dv-att-bad" data-services><span class="dv-att-icon">${icon("triangle-alert")}</span><div class="dv-att-text"><strong>${esc(s.name)} is down</strong><span>${esc(s.detail)}</span></div></li>`).join(""));
+    const count = document.getElementById("attention-count")!;
+    const total = Number(count.dataset.count) + down.length;
+    count.textContent = String(total);
+    count.className = "dv-pill dv-pill-bad";
+  }
+</script>

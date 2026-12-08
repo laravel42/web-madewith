@@ -1,15 +1,407 @@
-// Actions behind the dev-only admin panel, served at /admin/dev-api/<action> by
-// a Vite dev-server middleware (devAdminApi in astro.config.mjs). The production
-// build never includes it.
+// Server side of the dev-only control panel, served at /admin/dev-api/<action>
+// by a Vite dev-server middleware (devAdminApi in astro.config.mjs). The
+// production build never includes it.
 //
 // Every call must come from the dev server's own pages: the host must be
 // localhost and the request must carry the x-admin-dev header (a cross-site page
 // cannot add a custom header without a CORS preflight, which this never answers).
 import { execFile, spawn } from "node:child_process";
+import fs from "node:fs";
+import net from "node:net";
+import os from "node:os";
 import { join } from "node:path";
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,180}$/;
+const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+const REPO = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+const SITE_PATH = /^\/[a-z0-9][a-z0-9/._-]*\/$/;
 
+// ── jobs ────────────────────────────────────────────────────────────────────
+// Every long task runs as its own systemd user unit (it survives a dev-server
+// restart) with its output in workers/logs/jobs/<unit>.log.
+const PY = "workers/.venv/bin/python";
+export const JOBS = {
+  "add-projects": { label: "Find, describe and publish new projects", group: "Projects", cmd: "bun run add:projects" },
+  "publish-projects": { label: "Publish projects (Postgres → galleries)", group: "Projects", cmd: "bun run pipeline projects:publish" },
+  "videos-scrape": { label: "Find new videos", group: "Videos", cmd: "bun run pipeline videos:scrape" },
+  "videos-publish": { label: "Transcribe, summarise and publish videos", group: "Videos", cmd: "bun run pipeline videos:publish" },
+  "fix-summaries": { label: "Rewrite malformed video summaries", group: "Videos", cmd: `${PY} workers/videos/summaries.py --fix` },
+  "resummarize": { label: "Rewrite one video's summary", group: "Videos", cmd: `${PY} workers/videos/summaries.py --fix --`, param: "video" },
+  "retranscribe": { label: "Re-enrich one video (chapters, summary)", group: "Videos", cmd: `${PY} workers/videos/enrich_transcripts.py --force --video-id`, param: "video" },
+  "gsc-ideas": { label: "Refresh Search Console article ideas", group: "Blog", cmd: `${PY} workers/posts/gsc_queries.py` },
+  "write-articles": { label: "Write articles with Fable 5.2", group: "Blog", cmd: `${PY} workers/posts/fable_writer.py --count`, param: "count" },
+  "review-drafts": { label: "Review drafts (rules + local editor)", group: "Blog", cmd: `${PY} workers/posts/review.py` },
+  build: { label: "Production build", group: "Site", cmd: "bun run build" },
+  deploy: { label: "Deploy dist/ to production", group: "Site", cmd: "bun run deploy:s3 --delete", confirm: "Upload the current dist/ to madewithwhat.net and delete stale files?" },
+  "build-deploy": { label: "Build, then deploy to production", group: "Site", cmd: "bun run build && bun run deploy:s3 --delete", confirm: "Build the site and deploy it to madewithwhat.net?" },
+  nightly: { label: "Full nightly run (no deploy)", group: "Nightly", cmd: "NIGHTLY_DEPLOY=0 workers/nightly.sh" },
+  "nightly-deploy": { label: "Full nightly run, then deploy", group: "Nightly", cmd: "NIGHTLY_DEPLOY=1 workers/nightly.sh", confirm: "Start a full nightly run that ends by deploying to madewithwhat.net?" },
+};
+
+const jobsDir = (root) => join(root, "workers", "logs", "jobs");
+
+function startJob(root, id, param) {
+  const job = JOBS[id];
+  if (!job) throw new Error("unknown job");
+  let arg = "";
+  if (job.param === "video") {
+    if (!VIDEO_ID.test(param || "")) throw new Error("a video id is required");
+    arg = ` ${param}`;
+  } else if (job.param === "count") {
+    const n = Number(param || 3);
+    if (!Number.isInteger(n) || n < 1 || n > 10) throw new Error("count must be 1-10");
+    arg = ` ${n}`;
+  }
+  const unit = `madewith-job-${id}-${Date.now()}`;
+  fs.mkdirSync(jobsDir(root), { recursive: true });
+  const log = join(jobsDir(root), `${unit}.log`);
+  const command = `${job.cmd}${arg}`;
+  fs.writeFileSync(log, `$ ${command}\n`);
+  fs.appendFileSync(join(jobsDir(root), "index.jsonl"),
+    JSON.stringify({ unit, job: id, label: job.label, command, started: new Date().toISOString() }) + "\n");
+  const child = spawn("systemd-run", [
+    "--user", `--unit=${unit}`, `--working-directory=${root}`,
+    `--setenv=PATH=${os.homedir()}/.bun/bin:${os.homedir()}/.local/bin:/usr/local/bin:/usr/bin:/bin`,
+    "--setenv=PYTHONUNBUFFERED=1", "--setenv=NODE_OPTIONS=--max-old-space-size=12288",
+    "bash", "-lc", `(${command}) >> '${log}' 2>&1; echo "[job finished: exit $?]" >> '${log}'`,
+  ], { cwd: root, detached: true, stdio: "ignore" });
+  child.unref();
+  return { unit, label: job.label };
+}
+
+export function listJobs(root, limit = 30) {
+  const index = join(jobsDir(root), "index.jsonl");
+  if (!fs.existsSync(index)) return [];
+  return fs.readFileSync(index, "utf8").split("\n").filter(Boolean).slice(-limit).reverse().map((line) => {
+    const j = JSON.parse(line);
+    const log = join(jobsDir(root), `${j.unit}.log`);
+    const tail = fs.existsSync(log) ? fs.readFileSync(log, "utf8").slice(-400) : "";
+    const m = tail.match(/\[job finished: exit (\d+)\]\s*$/);
+    return { ...j, state: m ? (m[1] === "0" ? "ok" : "failed") : "running", exit: m ? Number(m[1]) : null };
+  });
+}
+
+function jobLog(root, unit, offset) {
+  if (!/^madewith-job-[a-z-]+-\d+$/.test(unit)) throw new Error("bad job");
+  const log = join(jobsDir(root), `${unit}.log`);
+  if (!fs.existsSync(log)) throw new Error("no such job");
+  const buf = fs.readFileSync(log);
+  const start = Math.max(0, Math.min(offset || 0, buf.length));
+  const text = buf.subarray(start).toString("utf8");
+  return { text, offset: buf.length, done: /\[job finished: exit \d+\]\s*$/.test(buf.toString("utf8").slice(-200)) };
+}
+
+// ── cron ────────────────────────────────────────────────────────────────────
+function crontab() {
+  return new Promise((resolve) => execFile("crontab", ["-l"], (err, out) => resolve(err ? "" : out)));
+}
+
+async function setCron(paused) {
+  const tab = await crontab();
+  const lines = tab.split("\n");
+  const i = lines.findIndex((l) => l.includes("workers/nightly.sh"));
+  if (i < 0) throw new Error("no nightly.sh line in crontab");
+  const bare = lines[i].replace(/^#\s*(PAUSED\s+)?/, "");
+  lines[i] = paused ? `# PAUSED ${bare}` : bare;
+  await new Promise((resolve, reject) => {
+    const p = spawn("crontab", ["-"], { stdio: ["pipe", "ignore", "pipe"] });
+    let err = "";
+    p.stderr.on("data", (d) => (err += d));
+    p.on("close", (code) => (code === 0 ? resolve() : reject(new Error(err || `crontab exited ${code}`))));
+    p.stdin.end(lines.join("\n").replace(/\n*$/, "\n"));
+  });
+  return `nightly cron ${paused ? "paused" : "active"}: ${lines[i]}`;
+}
+
+// ── services ────────────────────────────────────────────────────────────────
+const portOpen = (port) =>
+  new Promise((resolve) => {
+    const s = net.connect(port, "127.0.0.1");
+    s.setTimeout(800);
+    s.once("connect", () => { s.destroy(); resolve(true); });
+    s.once("error", () => resolve(false));
+    s.once("timeout", () => { s.destroy(); resolve(false); });
+  });
+const which = (bin) => new Promise((resolve) => execFile("which", [bin], (err, out) => resolve(err ? "" : out.trim())));
+
+async function services() {
+  const out = [];
+  try {
+    const r = await fetch("http://127.0.0.1:1234/v1/models", { signal: AbortSignal.timeout(1500) });
+    const models = ((await r.json()).data || []).map((m) => m.id);
+    out.push({ name: "LM Studio", ok: r.ok, detail: `${models.length} model(s): ${models.slice(0, 3).join(", ")}` });
+  } catch {
+    out.push({ name: "LM Studio", ok: false, detail: "not answering on :1234 (open LM Studio → Developer → Start server)" });
+  }
+  out.push({ name: "Postgres", ok: await portOpen(5433), detail: "local catalog database, :5433 (bun run db:start)" });
+  out.push({ name: "Redis", ok: await portOpen(6379), detail: ":6379, podman container madewith-redis (dev starts it)" });
+  out.push({ name: "API server", ok: await portOpen(8787), detail: ":8787, used by Technologies, Submissions, Newsletter" });
+  const claude = await which("claude");
+  out.push({ name: "Claude Code (Fable writer)", ok: !!claude, detail: claude || "claude CLI not found" });
+  const vpn = join(os.homedir(), "vpn-wg");
+  const confs = fs.existsSync(vpn) ? fs.readdirSync(vpn).filter((f) => f.endsWith(".conf")).length : 0;
+  out.push({ name: "VPN rotation (transcripts)", ok: confs > 0, detail: `${confs} WireGuard config(s) in ~/vpn-wg` });
+  return out;
+}
+
+// ── settings ────────────────────────────────────────────────────────────────
+export const SETTINGS = {
+  NIGHTLY_POSTS: { label: "Articles per night", type: "int", min: 0, max: 10 },
+  NIGHTLY_WRITER: { label: "Article writer", type: "enum", options: ["fable", "local"] },
+  NIGHTLY_TARGET: { label: "New projects to find per night", type: "int", min: 0, max: 1000 },
+  NIGHTLY_PROJECTS: { label: "Cap on new projects published per night (empty = no cap)", type: "int?", min: 0, max: 5000 },
+  NIGHTLY_DESCRIBE: { label: "Cap on About texts written per night (empty = all new)", type: "int?", min: 0, max: 5000 },
+  NIGHTLY_CRAWL_HOURS: { label: "GitHub crawl time limit (hours)", type: "int", min: 0, max: 12 },
+  NIGHTLY_VIDEOS: { label: "Videos to transcribe per night", type: "int", min: 0, max: 500 },
+  NIGHTLY_DEPLOY: { label: "Deploy at the end of the night", type: "enum", options: ["1", "0"] },
+  NEW_PROJECT_MIN_STARS: { label: "Stars a new project needs (unless it has a website)", type: "int", min: 0, max: 100000 },
+};
+const confPath = (root) => join(root, "workers", "nightly.conf");
+
+function readSettings(root) {
+  const values = {};
+  if (fs.existsSync(confPath(root))) {
+    for (const line of fs.readFileSync(confPath(root), "utf8").split("\n")) {
+      const m = line.match(/^([A-Z_]+)=(.*)$/);
+      if (m && SETTINGS[m[1]]) values[m[1]] = m[2];
+    }
+  }
+  return values;
+}
+
+function writeSettings(root, input) {
+  const values = readSettings(root);
+  for (const [key, spec] of Object.entries(SETTINGS)) {
+    if (!(key in input)) continue;
+    const v = String(input[key]).trim();
+    if (spec.type === "enum" && !spec.options.includes(v)) throw new Error(`${spec.label}: one of ${spec.options.join(", ")}`);
+    if (spec.type.startsWith("int") && !(spec.type === "int?" && v === "")) {
+      const n = Number(v);
+      if (!Number.isInteger(n) || n < spec.min || n > spec.max) throw new Error(`${spec.label}: a whole number from ${spec.min} to ${spec.max}`);
+    }
+    values[key] = v;
+  }
+  const body = Object.keys(SETTINGS).map((k) => `${k}=${values[k] ?? ""}`).join("\n");
+  fs.writeFileSync(confPath(root),
+    "# Options for workers/nightly.sh, edited from the dev control panel (Settings).\n" +
+    "# An environment variable of the same name still wins for a single run.\n" + body + "\n");
+  return "settings saved to workers/nightly.conf; the next nightly run uses them";
+}
+
+// ── projects search ─────────────────────────────────────────────────────────
+let projectIndex = null;
+function projects(root, q, gallery, limit, offset = 0, opts = {}) {
+  const stamp = fs.statSync(join(root, "src", "data")).mtimeMs;
+  if (!projectIndex || projectIndex.stamp !== stamp) {
+    const slugs = JSON.parse(fs.readFileSync(join(root, "src", "config", "domain-catalog.json"), "utf8")).map((d) => d.slug);
+    const rows = [];
+    for (const slug of slugs) {
+      const file = join(root, "src", "data", `${slug}.json`);
+      if (!fs.existsSync(file)) continue;
+      for (const p of JSON.parse(fs.readFileSync(file, "utf8")).projects || []) {
+        rows.push({ gallery: slug, slug: p.slug, name: p.name, repo: p.fullName, stars: Number(p.stars) || 0, category: p.category, desc: (p.desc || "").slice(0, 140), addedAt: p.addedAt });
+      }
+    }
+    projectIndex = { stamp, rows };
+  }
+  const needle = (q || "").toLowerCase();
+  const category = opts.category || "";
+  const hit = projectIndex.rows.filter((r) => (!gallery || r.gallery === gallery) && (!category || r.category === category)
+    && (!needle || `${r.repo} ${r.name} ${r.desc}`.toLowerCase().includes(needle)));
+  const dir = opts.dir === "asc" ? 1 : -1;
+  const key = { name: (r) => r.name.toLowerCase(), gallery: (r) => r.gallery, category: (r) => r.category || "", added: (r) => r.addedAt || "", stars: (r) => r.stars }[opts.sort] || ((r) => r.stars);
+  hit.sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * dir || b.stars - a.stars; });
+  const start = Math.max(0, Math.min(offset, hit.length));
+  const out = { total: projectIndex.rows.length, matches: hit.length, offset: start, rows: hit.slice(start, start + limit) };
+  if (opts.facets) {
+    const counts = {};
+    for (const r of projectIndex.rows) if (r.category) counts[r.category] = (counts[r.category] || 0) + 1;
+    out.categories = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([name, n]) => ({ name, n }));
+  }
+  return out;
+}
+
+// ── search (the Ctrl K palette) ─────────────────────────────────────────────
+const PAGES = [
+  ["Home", "/admin/"], ["Projects", "/admin/projects/"], ["Videos", "/admin/videos/"], ["Articles", "/admin/blog/"],
+  ["Technologies", "/admin/domains/"], ["Jobs", "/admin/jobs/"], ["Nightly", "/admin/nightly/"], ["Redirects", "/admin/redirects/"],
+  ["Submissions", "/admin/submissions/"], ["Newsletter", "/admin/newsletter/"], ["Settings", "/admin/settings/"],
+];
+let searchIndex = null;
+function searchAll(root, q) {
+  const needle = (q || "").trim().toLowerCase();
+  if (!needle) return { results: PAGES.map(([title, href]) => ({ kind: "Page", title, href })) };
+  const stamp = `${fs.statSync(join(root, "src", "data")).mtimeMs}:${fs.statSync(join(root, "src", "content", "blog")).mtimeMs}`;
+  if (!searchIndex || searchIndex.stamp !== stamp) {
+    const articles = walkMd(join(root, "src", "content", "blog")).map((f) => {
+      const front = (fs.readFileSync(f, "utf8").match(/^---\n([\s\S]*?)\n---/) || [, ""])[1];
+      return { slug: fieldValue(front, "slug"), title: fieldValue(front, "title"), draft: /^draft: true$/m.test(front) };
+    }).filter((a) => a.slug);
+    const videos = [];
+    const seen = new Set();
+    for (const f of fs.readdirSync(join(root, "src", "data", "videos")).filter((n) => n.endsWith(".json"))) {
+      const data = JSON.parse(fs.readFileSync(join(root, "src", "data", "videos", f), "utf8"));
+      for (const v of data.videos || []) if (!seen.has(v.id)) { seen.add(v.id); videos.push({ id: v.id, title: v.title, gallery: data.slug }); }
+    }
+    searchIndex = { stamp, articles, videos };
+  }
+  projects(root, "", "", 0); // fills projectIndex
+  const score = (text) => { const t = (text || "").toLowerCase(); return t === needle ? 3 : t.startsWith(needle) ? 2 : t.includes(needle) ? 1 : 0; };
+  const top = (rows, toResult, n) => rows.map((r) => [r, toResult(r)]).filter(([, x]) => x.score > 0)
+    .sort((a, b) => b[1].score - a[1].score || (b[1].rank || 0) - (a[1].rank || 0)).slice(0, n).map(([, x]) => x);
+  const results = [
+    ...top(PAGES, ([title, href]) => ({ kind: "Page", title, href, score: score(title) }), 3),
+    ...top(Object.entries(JOBS), ([id, j]) => ({ kind: "Job", title: j.label, sub: j.group, href: `/admin/jobs/#job-${id}`, score: Math.max(score(j.label), score(id)) }), 4),
+    ...top(searchIndex.articles, (a) => ({ kind: a.draft ? "Draft" : "Article", title: a.title, sub: a.slug, href: `/admin/edit/?type=article&id=${encodeURIComponent(a.slug)}`, score: Math.max(score(a.title), score(a.slug)) }), 6),
+    ...top(projectIndex.rows, (r) => ({ kind: "Project", title: r.name, sub: `${r.repo} · ${r.gallery}`, href: `/admin/edit/?type=project&id=${encodeURIComponent(r.repo)}`, score: Math.max(score(r.name), score(r.repo)), rank: r.stars }), 8),
+    ...top(searchIndex.videos, (v) => ({ kind: "Video", title: v.title, sub: v.gallery, href: `/admin/edit/?type=video&id=${encodeURIComponent(v.id)}`, score: Math.max(score(v.title), v.id.toLowerCase() === needle ? 3 : 0) }), 6),
+  ];
+  // one entry per project (a repo listed in several galleries appears once)
+  const dedup = new Set();
+  return { results: results.filter((r) => (dedup.has(r.href) ? false : dedup.add(r.href))).map(({ score: _s, rank: _r, ...r }) => r) };
+}
+
+// ── editing ─────────────────────────────────────────────────────────────────
+const ARTICLE_FIELDS = ["title", "description", "excerpt", "category", "primaryTechnology", "secondaryTechnology", "date"];
+const ARTICLE_ROOTS = ["src/content/blog", "workers/posts/dist/articles", "workers/posts/output/articles"];
+
+function walkMd(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const p = join(dir, e.name);
+    return e.isDirectory() ? walkMd(p) : e.name.endsWith(".md") ? [p] : [];
+  });
+}
+
+/** Every copy of an article: the site's file plus the writer's output copy hydrate-blog would sync back. */
+function articleFiles(root, slug) {
+  const re = new RegExp(`^slug: "?${slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"?$`, "m");
+  return ARTICLE_ROOTS.flatMap((r) => walkMd(join(root, r))).filter((p) => re.test(fs.readFileSync(p, "utf8")));
+}
+
+function splitArticle(text) {
+  const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!m) throw new Error("the article has no front matter");
+  return { front: m[1], body: m[2] };
+}
+
+const fieldValue = (front, key) => {
+  const m = front.match(new RegExp(`^${key}: (.*)$`, "m"));
+  if (!m) return "";
+  try { return JSON.parse(m[1]); } catch { return m[1].replace(/^"|"$/g, ""); }
+};
+
+function loadArticle(root, slug) {
+  const files = articleFiles(root, slug);
+  if (!files.length) throw new Error(`no article with slug ${slug}`);
+  const site = files.find((f) => f.includes("/src/content/blog/")) ?? files[0];
+  const { front, body } = splitArticle(fs.readFileSync(site, "utf8"));
+  return {
+    slug, path: site.slice(root.length).replace(/^\/+/, ""), copies: files.length, draft: /^draft: true$/m.test(front),
+    updated: fieldValue(front, "updated"), words: body.split(/\s+/).filter(Boolean).length,
+    fields: Object.fromEntries(ARTICLE_FIELDS.map((k) => [k, fieldValue(front, k)])), body: body.replace(/^\n/, ""),
+  };
+}
+
+function setLine(front, key, value, { indent = "", after } = {}) {
+  const re = new RegExp(`^${indent}${key}: .*$`, "m");
+  const line = `${indent}${key}: ${JSON.stringify(value)}`;
+  if (re.test(front)) return value === "" && !indent ? front.replace(new RegExp(`^${key}: .*\n?`, "m"), "") : front.replace(re, line);
+  if (value === "" || indent) return front;
+  const anchor = after && new RegExp(`^${after}: .*$`, "m").exec(front);
+  return anchor ? front.slice(0, anchor.index + anchor[0].length) + `\n${line}` + front.slice(anchor.index + anchor[0].length) : `${front}\n${line}`;
+}
+
+function saveArticle(root, slug, input, body) {
+  const fields = {};
+  for (const k of ARTICLE_FIELDS) if (k in input) fields[k] = String(input[k] ?? "").trim();
+  if (!fields.title) throw new Error("the title cannot be empty");
+  if ((fields.description || "").length > 300) throw new Error("the description is over 300 characters");
+  if (fields.date && !/^\d{4}-\d{2}-\d{2}$/.test(fields.date)) throw new Error("the date must look like 2026-12-07");
+  if (!String(body || "").trim()) throw new Error("the body cannot be empty");
+  const files = articleFiles(root, slug);
+  if (!files.length) throw new Error(`no article with slug ${slug}`);
+  const today = new Date().toISOString().slice(0, 10);
+  for (const file of files) {
+    let { front } = splitArticle(fs.readFileSync(file, "utf8"));
+    for (const [k, v] of Object.entries(fields)) front = setLine(front, k, v, { after: k === "secondaryTechnology" ? "primaryTechnology" : undefined });
+    front = setLine(front, "updated", today, { after: "date" });
+    // Open Graph and the JSON-LD headline repeat the title and description.
+    front = setLine(front, "title", fields.title, { indent: "  " });
+    if (fields.description) front = setLine(front, "description", fields.description, { indent: "  " });
+    const ld = front.match(/^jsonLd: (".*")$/m);
+    if (ld) {
+      try {
+        const graph = JSON.parse(JSON.parse(ld[1]));
+        for (const node of Array.isArray(graph) ? graph : [graph]) {
+          if (node["@type"] === "TechArticle") {
+            node.headline = fields.title;
+            if (fields.description) node.description = fields.description;
+            node.dateModified = today;
+          }
+        }
+        front = front.replace(ld[0], `jsonLd: ${JSON.stringify(JSON.stringify(graph))}`);
+      } catch { /* leave an unreadable jsonLd alone */ }
+    }
+    fs.writeFileSync(file, `---\n${front}\n---\n\n${String(body).trim()}\n`);
+  }
+  return `saved ${slug} (${files.length} file${files.length > 1 ? "s" : ""}); updated ${today}`;
+}
+
+function loadProject(root, repo) {
+  const key = repo.toLowerCase();
+  const slugs = JSON.parse(fs.readFileSync(join(root, "src", "config", "domain-catalog.json"), "utf8")).map((d) => d.slug);
+  const galleries = [];
+  let record = null;
+  for (const slug of slugs) {
+    const file = join(root, "src", "data", `${slug}.json`);
+    if (!fs.existsSync(file)) continue;
+    const p = (JSON.parse(fs.readFileSync(file, "utf8")).projects || []).find((x) => (x.fullName || "").toLowerCase() === key);
+    if (p) { galleries.push({ gallery: slug, slug: p.slug }); record ??= p; }
+  }
+  if (!record) throw new Error(`${repo} is not in any gallery`);
+  const overrides = JSON.parse(fs.readFileSync(join(root, "src", "config", "project-overrides.json"), "utf8"));
+  return {
+    repo: record.fullName, galleries, overridden: Object.keys(overrides[key] || {}).filter((k) => !k.startsWith("_")),
+    originals: Object.keys(overrides[key]?._original || {}), addedAt: record.addedAt || "",
+    fields: { name: record.name, desc: record.desc, descriptionMd: record.descriptionMd || "", category: record.category, demo: record.demo || "" },
+    stars: record.stars,
+  };
+}
+
+function loadVideo(root, id) {
+  let video = null, gallery = "";
+  for (const f of fs.readdirSync(join(root, "src", "data", "videos")).filter((n) => n.endsWith(".json"))) {
+    const data = JSON.parse(fs.readFileSync(join(root, "src", "data", "videos", f), "utf8"));
+    const v = (data.videos || []).find((x) => x.id === id);
+    if (v) { video = v; gallery = data.slug; break; }
+  }
+  if (!video) throw new Error(`no video ${id}`);
+  const overrides = JSON.parse(fs.readFileSync(join(root, "src", "config", "video-overrides.json"), "utf8"))[id] || {};
+  const tPath = join(root, "src", "data", "transcripts", `${id}.json`);
+  const t = fs.existsSync(tPath) ? JSON.parse(fs.readFileSync(tPath, "utf8")) : null;
+  const title = overrides.title ?? video.title ?? "";
+  const pageSlug = `${title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "") || "video"}-${id}`;
+  return {
+    id, gallery, page: `/video/${pageSlug}/`, channel: video.channel || "", views: video.views || 0, addedAt: video.discoveredAt || "",
+    hidden: JSON.parse(fs.readFileSync(join(root, "src", "config", "hidden-videos.json"), "utf8")).includes(id),
+    url: video.url, editedAt: t?.editedAt || null, hasTranscript: !!t, overridden: Object.keys(overrides),
+    fields: { title: overrides.title ?? video.title, description: overrides.description ?? video.description, summary: t?.summary || "", seoDescription: t?.seoDescription || "" },
+  };
+}
+
+function runWithInput(root, cmd, args, input) {
+  return new Promise((resolve) => {
+    const p = spawn(cmd, args, { cwd: root });
+    let out = "";
+    p.stdout.on("data", (d) => (out += d));
+    p.stderr.on("data", (d) => (out += d));
+    p.on("close", (code) => resolve({ code, output: out.trim() }));
+    p.stdin.end(JSON.stringify(input));
+  });
+}
+
+// ── helpers ─────────────────────────────────────────────────────────────────
 function run(root, cmd, args, timeoutMs = 600_000) {
   return new Promise((resolve) => {
     execFile(cmd, args, { cwd: root, timeout: timeoutMs, maxBuffer: 20 * 1024 * 1024 }, (err, stdout, stderr) => {
@@ -35,6 +427,16 @@ async function readJson(req) {
   }
 }
 
+const CONTENT_ACTIONS = {
+  "hide-project": (b) => (REPO.test(b.repo || "") ? [b.repo] : null),
+  "restore-project": (b) => (REPO.test(b.repo || "") ? [b.repo] : null),
+  "hide-video": (b) => (VIDEO_ID.test(b.video || "") ? [b.video] : null),
+  "show-video": (b) => (VIDEO_ID.test(b.video || "") ? [b.video] : null),
+  "unpublish-article": (b) => (SLUG.test(b.slug || "") && (!b.to || SITE_PATH.test(b.to)) ? [b.slug, ...(b.to ? [b.to] : [])] : null),
+  "set-redirect": (b) => (SITE_PATH.test(b.path || "") && SITE_PATH.test(b.to || "") ? [b.path, b.to] : null),
+  "remove-redirect": (b) => (SITE_PATH.test(b.path || "") ? [b.path] : null),
+};
+
 export async function handleDevAdmin(req, res, root) {
   const url = new URL(req.url, "http://localhost");
   const host = (req.headers.host || "").replace(/:\d+$/, "");
@@ -44,47 +446,94 @@ export async function handleDevAdmin(req, res, root) {
   const action = url.pathname.replace(/^\/admin\/dev-api\//, "").replace(/\/$/, "");
   const py = join(root, "workers", ".venv", "bin", "python");
   const posts = join(root, "workers", "posts");
+  const q = url.searchParams;
 
-  if (req.method === "GET" && action === "status") {
-    const part = url.searchParams.get("part") || "";
-    if (!["videos", "projects"].includes(part)) return send(res, 400, { error: "part must be videos or projects" });
-    const { output } = await run(root, py, [join(root, "workers", "admin", "dev_status.py"), part], 180_000);
-    try {
-      return send(res, 200, JSON.parse(output.split("\n").filter((l) => l.startsWith("{")).at(-1) || "{}"));
-    } catch {
-      return send(res, 500, { error: output.slice(-500) });
+  try {
+    if (req.method === "GET") {
+      switch (action) {
+        case "status": {
+          const part = q.get("part") || "";
+          if (!["videos", "projects"].includes(part)) return send(res, 400, { error: "part must be videos or projects" });
+          const { output } = await run(root, py, [join(root, "workers", "admin", "dev_status.py"), part], 180_000);
+          return send(res, 200, JSON.parse(output.split("\n").filter((l) => l.startsWith("{")).at(-1) || "{}"));
+        }
+        case "services": return send(res, 200, { services: await services() });
+        case "jobs": return send(res, 200, { jobs: listJobs(root), catalog: JOBS });
+        case "job-log": return send(res, 200, jobLog(root, q.get("unit") || "", Number(q.get("offset") || 0)));
+        case "settings": return send(res, 200, { values: readSettings(root), schema: SETTINGS });
+        case "nightly-log": {
+          const date = q.get("date") || "";
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return send(res, 400, { error: "bad date" });
+          const file = join(root, "workers", "logs", "nightly", `${date}.log`);
+          if (!fs.existsSync(file)) return send(res, 404, { error: "no log for that date" });
+          return send(res, 200, { date, text: fs.readFileSync(file, "utf8").split("\n").slice(-300).join("\n") });
+        }
+        case "search": return send(res, 200, searchAll(root, q.get("q")));
+        case "projects": return send(res, 200, projects(root, q.get("q"), q.get("gallery"), Math.min(Number(q.get("limit") || 100), 500), Math.max(0, Number(q.get("offset") || 0)),
+          { category: q.get("category"), sort: q.get("sort"), dir: q.get("dir"), facets: q.get("facets") === "1" }));
+        case "content": {
+          const type = q.get("type"), id = q.get("id") || "";
+          if (type === "article" && SLUG.test(id)) return send(res, 200, loadArticle(root, id));
+          if (type === "project" && REPO.test(id)) return send(res, 200, loadProject(root, id));
+          if (type === "video" && VIDEO_ID.test(id)) return send(res, 200, loadVideo(root, id));
+          return send(res, 400, { error: "type must be article, project or video, with a valid id" });
+        }
+        default: return send(res, 404, { error: "unknown action" });
+      }
     }
-  }
-  if (req.method !== "POST") return send(res, 405, { error: "POST only" });
+    if (req.method !== "POST") return send(res, 405, { error: "GET or POST" });
 
-  const body = await readJson(req);
-  const slug = String(body.slug || "");
-  switch (action) {
-    case "approve":
-    case "reject": {
-      if (!SLUG.test(slug)) return send(res, 400, { error: "bad slug" });
-      const r = await run(root, py, [join(posts, "approve.py"), ...(action === "reject" ? ["--reject"] : []), slug]);
-      return send(res, r.code === 0 ? 200 : 500, { ok: r.code === 0, output: r.output });
+    const body = await readJson(req);
+    const slug = String(body.slug || "");
+    switch (action) {
+      case "approve":
+      case "reject": {
+        if (!SLUG.test(slug)) return send(res, 400, { error: "bad slug" });
+        const r = await run(root, py, [join(posts, "approve.py"), ...(action === "reject" ? ["--reject"] : []), slug]);
+        return send(res, r.code === 0 ? 200 : 500, { ok: r.code === 0, output: r.output });
+      }
+      case "review": {
+        if (!SLUG.test(slug)) return send(res, 400, { error: "bad slug" });
+        const r = await run(root, py, [join(posts, "review.py"), ...(body.rulesOnly ? ["--rules-only"] : []), slug]);
+        return send(res, r.code === 0 ? 200 : 500, { ok: r.code === 0, output: r.output });
+      }
+      case "job-start": {
+        const started = startJob(root, String(body.job || ""), body.param);
+        return send(res, 200, { ok: true, ...started, output: `started: ${started.label}` });
+      }
+      case "nightly-start": {
+        // Kept for the Nightly page's buttons; same as the nightly jobs.
+        const started = startJob(root, body.deploy ? "nightly-deploy" : "nightly");
+        return send(res, 200, { ok: true, ...started, output: `started: ${started.label}` });
+      }
+      case "cron": return send(res, 200, { ok: true, output: await setCron(body.paused !== false) });
+      case "settings": return send(res, 200, { ok: true, output: writeSettings(root, body.values || {}) });
+      case "save-article": {
+        if (!SLUG.test(slug)) return send(res, 400, { error: "bad slug" });
+        return send(res, 200, { ok: true, output: saveArticle(root, slug, body.fields || {}, body.body) });
+      }
+      case "revert-field": {
+        const kind = body.type === "project" ? "revert-project" : body.type === "video" ? "revert-video" : null;
+        if (!kind) return send(res, 400, { error: "type must be project or video" });
+        const r = await runWithInput(root, py, [join(root, "workers", "admin", "edit_content.py"), kind], body);
+        return send(res, r.code === 0 ? 200 : 400, r.code === 0 ? { ok: true, output: r.output } : { error: r.output.split("\n").at(-1) });
+      }
+      case "save-project":
+      case "save-video": {
+        const kind = action === "save-project" ? "project" : "video";
+        const r = await runWithInput(root, py, [join(root, "workers", "admin", "edit_content.py"), kind], body);
+        return send(res, r.code === 0 ? 200 : 400, r.code === 0 ? { ok: true, output: r.output } : { error: r.output.split("\n").at(-1) });
+      }
+      default: {
+        const toArgs = CONTENT_ACTIONS[action];
+        if (!toArgs) return send(res, 404, { error: "unknown action" });
+        const args = toArgs(body);
+        if (!args) return send(res, 400, { error: "missing or malformed input" });
+        const r = await run(root, py, [join(root, "workers", "admin", "content_actions.py"), action, ...args]);
+        return send(res, r.code === 0 ? 200 : 400, { ok: r.code === 0, output: r.output });
+      }
     }
-    case "review": {
-      if (!SLUG.test(slug)) return send(res, 400, { error: "bad slug" });
-      const r = await run(root, py, [join(posts, "review.py"), ...(body.rulesOnly ? ["--rules-only"] : []), slug]);
-      return send(res, r.code === 0 ? 200 : 500, { ok: r.code === 0, output: r.output });
-    }
-    case "nightly-start": {
-      // A detached systemd unit, as cron would start it; nightly.sh logs to
-      // workers/logs/nightly/<date>.log and refuses to overlap a running night.
-      const unit = `madewith-nightly-manual-${Date.now()}`;
-      const child = spawn(
-        "systemd-run",
-        ["--user", `--unit=${unit}`, `--working-directory=${root}`, `--setenv=NIGHTLY_DEPLOY=${body.deploy ? 1 : 0}`,
-          join(root, "workers", "nightly.sh")],
-        { cwd: root, detached: true, stdio: "ignore" },
-      );
-      child.unref();
-      return send(res, 200, { ok: true, output: `started ${unit} (deploy ${body.deploy ? "on" : "off"})` });
-    }
-    default:
-      return send(res, 404, { error: "unknown action" });
+  } catch (err) {
+    return send(res, 400, { error: String(err.message || err) });
   }
 }

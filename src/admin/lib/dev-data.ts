@@ -173,3 +173,84 @@ export function lastBuildSitemap(): { urls: number; built: string } | null {
   const xml = readFileSync(path, "utf8");
   return { urls: (xml.match(/<loc>/g) || []).length, built: new Date(statSync(path).mtimeMs).toLocaleString("en-GB") };
 }
+
+// ── dashboard ─────────────────────────────────────────────────────────────
+export interface DeployRun { started: string; result: string }
+
+/** Deploys recorded in workers/logs/deploy.log, newest first. */
+export function deploys(limit = 5): DeployRun[] {
+  const path = join(ROOT, "workers", "logs", "deploy.log");
+  if (!existsSync(path)) return [];
+  const runs: DeployRun[] = [];
+  let current: DeployRun | null = null;
+  for (const line of readFileSync(path, "utf8").split("\n")) {
+    const start = line.match(/^=== deploy (.+)$/);
+    if (start) {
+      current = { started: start[1], result: "unfinished or failed" };
+      runs.push(current);
+    } else if (current && /^done: /.test(line)) {
+      current.result = line.replace(/^done: /, "");
+    }
+  }
+  return runs.reverse().slice(0, limit);
+}
+
+export interface SiteTotals { galleries: number; projectPages: number; uniqueProjects: number; videos: number; articles: number; drafts: number }
+
+export function siteTotals(listedVideos: number): SiteTotals {
+  const slugs = (JSON.parse(readFileSync(join(ROOT, "src", "config", "domain-catalog.json"), "utf8")) as Array<{ slug: string }>).map((d) => d.slug);
+  let galleries = 0, projectPages = 0;
+  const unique = new Set<string>();
+  for (const slug of slugs) {
+    const file = join(ROOT, "src", "data", `${slug}.json`);
+    if (!existsSync(file)) continue;
+    const projects = (JSON.parse(readFileSync(file, "utf8")).projects ?? []) as Array<{ fullName?: string }>;
+    if (projects.length) galleries++;
+    projectPages += projects.length;
+    for (const p of projects) unique.add((p.fullName ?? "").toLowerCase());
+  }
+  const all = articles();
+  return { galleries, projectPages, uniqueProjects: unique.size, videos: listedVideos, articles: all.filter((a) => !a.draft).length, drafts: all.filter((a) => a.draft).length };
+}
+
+export function readJsonFile<T>(rel: string, fallback: T): T {
+  const path = join(ROOT, rel);
+  try {
+    return JSON.parse(readFileSync(path, "utf8")) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+// ── navigation ────────────────────────────────────────────────────────────
+export interface NavCounts { projects: number; videos: number; articles: number; drafts: number; technologies: number; nightly: "active" | "paused" | "missing" }
+let navCache: { at: number; value: NavCounts } | null = null;
+
+/** Counts for the sidebar, reused for 30 seconds (every admin page shows them). */
+export function navCounts(listedVideos: () => number): NavCounts {
+  if (navCache && Date.now() - navCache.at < 30_000) return navCache.value;
+  const t = siteTotals(listedVideos());
+  const value: NavCounts = { projects: t.uniqueProjects, videos: t.videos, articles: t.articles, drafts: t.drafts, technologies: t.galleries, nightly: cronState().state };
+  navCache = { at: Date.now(), value };
+  return value;
+}
+
+/** Whether a variable is set to a non-empty value in .env (the value itself is never read out). */
+export function envHas(name: string): boolean {
+  if ((process.env[name] ?? "").trim()) return true;
+  const path = join(ROOT, ".env");
+  if (!existsSync(path)) return false;
+  return new RegExp(`^${name}=\\s*\\S`, "m").test(readFileSync(path, "utf8"));
+}
+
+const MONTHS: Record<string, number> = { gen: 0, jan: 0, feb: 1, mar: 2, apr: 3, mag: 4, may: 4, giu: 5, jun: 5, lug: 6, jul: 6, ago: 7, aug: 7, set: 8, sep: 8, ott: 9, oct: 9, nov: 10, dic: 11, dec: 11 };
+
+/** Parse the `date` output deploy.log records ("lun 7 dic 2026, 22:12:02, CST"); null when unknown. */
+export function parseLogDate(text: string): Date | null {
+  const m = text.match(/(\d{1,2}) ([a-z]{3})[a-z]* (\d{4}),? (\d{1,2}):(\d{2})(?::(\d{2}))?/i);
+  if (!m || MONTHS[m[2].toLowerCase()] === undefined) {
+    const d = new Date(text);
+    return Number.isNaN(d.getTime()) ? null : d;
+  }
+  return new Date(Number(m[3]), MONTHS[m[2].toLowerCase()], Number(m[1]), Number(m[4]), Number(m[5]), Number(m[6] ?? 0));
+}

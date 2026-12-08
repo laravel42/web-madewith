@@ -1,95 +1,125 @@
 ---
+// Sidebar of the dev-only control panel, built like the shadcn admin kit's
+// app-sidebar (components/layout/app-sidebar.tsx with ui/sidebar.tsx): brand,
+// labelled groups of menu buttons with count badges, a footer line.
+import { allVideoEntries } from "../../lib/videos";
+import { navCounts } from "../lib/dev-data";
+import { icon, type IconName } from "../lib/icons";
+import { cn, sidebarGroupLabel, sidebarMenuBadge, sidebarMenuButton } from "../lib/ui";
+
 interface Props {
-  active: "overview" | "submissions" | "domains" | "posts" | "videos" | "newsletter" | "pipeline" | "settings" | "blog-review" | "nightly" | "health";
+  active: "overview" | "jobs" | "nightly" | "projects" | "videos" | "blog" | "domains" | "redirects" | "submissions" | "newsletter" | "settings";
 }
 const { active } = Astro.props;
+const counts = navCounts(() => allVideoEntries().length);
+const n = (v: number) => v.toLocaleString("en-US");
 
-const groups: Array<{ title: string; items: Array<{ key: Props["active"]; icon: string; label: string; href: string; badge?: boolean }> }> = [
-  { title: "Overview", items: [{ key: "overview", icon: "◧", label: "Overview", href: "/admin/" }] },
-  {
-    title: "Dev tools",
-    items: [
-      { key: "blog-review", icon: "✓", label: "Blog review", href: "/admin/blog-review/" },
-      { key: "nightly", icon: "☾", label: "Nightly runs", href: "/admin/nightly/" },
-      { key: "health", icon: "♥", label: "Content health", href: "/admin/health/" },
-    ],
-  },
+type Item = { key: Props["active"]; icon: IconName; label: string; href: string; count?: string; warn?: boolean; badge?: boolean };
+const groups: Array<{ title: string; items: Item[] }> = [
+  { title: "", items: [{ key: "overview", icon: "house", label: "Home", href: "/admin/" }] },
   {
     title: "Content",
     items: [
-      { key: "domains", icon: "◈", label: "Technologies", href: "/admin/domains/" },
-      { key: "posts", icon: "✎", label: "Blog posts", href: "/admin/posts/" },
-      { key: "videos", icon: "▷", label: "Videos", href: "/admin/videos/" },
+      { key: "projects", icon: "box", label: "Projects", href: "/admin/projects/", count: n(counts.projects) },
+      { key: "videos", icon: "square-play", label: "Videos", href: "/admin/videos/", count: n(counts.videos) },
+      { key: "blog", icon: "file-text", label: "Articles", href: "/admin/blog/", count: counts.drafts ? `${counts.drafts} draft${counts.drafts > 1 ? "s" : ""}` : n(counts.articles), warn: counts.drafts > 0 },
+      { key: "domains", icon: "layers", label: "Technologies", href: "/admin/domains/", count: n(counts.technologies) },
     ],
   },
   {
-    title: "Community",
+    title: "Automation",
     items: [
-      { key: "submissions", icon: "⊕", label: "Submissions", href: "/admin/submissions/", badge: true },
-      { key: "newsletter", icon: "✉", label: "Newsletter", href: "/admin/newsletter/" },
+      { key: "jobs", icon: "zap", label: "Jobs", href: "/admin/jobs/" },
+      { key: "nightly", icon: "moon", label: "Nightly", href: "/admin/nightly/", count: counts.nightly === "active" ? undefined : counts.nightly, warn: counts.nightly !== "active" },
     ],
   },
   {
-    title: "System",
+    title: "Site",
     items: [
-      { key: "pipeline", icon: "↻", label: "Pipeline", href: "/admin/pipeline/" },
-      { key: "settings", icon: "⚙", label: "Settings", href: "/admin/settings/" },
+      { key: "redirects", icon: "route", label: "Redirects", href: "/admin/redirects/" },
+      { key: "submissions", icon: "inbox", label: "Submissions", href: "/admin/submissions/", badge: true },
+      { key: "newsletter", icon: "mail", label: "Newsletter", href: "/admin/newsletter/" },
     ],
   },
+  { title: "", items: [{ key: "settings", icon: "settings", label: "Settings", href: "/admin/settings/" }] },
 ];
 ---
 
-<aside class="mw-sidebar mw-scroll" style="background:#12161a; color:#c9cdd4; display:flex; flex-direction:column; position:sticky; top:0; height:100vh;">
-  <a href="/admin/" style="display:flex; align-items:center; gap:10px; padding:20px 22px 22px; text-decoration:none; color:inherit;">
-    <span style="width:30px; height:30px; border-radius:9px; background:#fff; color:#12161a; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px;">M</span>
-    <div>
-      <div style="font-weight:800; font-size:15px; color:#fff; letter-spacing:-0.01em;">madewithwhat</div>
-      <div style="font-size:11px; color:#7e838d; font-weight:600; letter-spacing:.06em; text-transform:uppercase;">Admin</div>
-    </div>
-  </a>
+<aside id="admin-sidebar" class="mw-sidebar bg-sidebar text-sidebar-foreground border-sidebar-border fixed inset-y-0 left-0 z-50 flex h-svh w-64 -translate-x-full flex-col border-r transition-transform duration-200 ease-linear data-[open=true]:translate-x-0 md:sticky md:top-0 md:z-auto md:translate-x-0" aria-label="Admin">
+  <div class="flex h-14 shrink-0 items-center px-2 py-1">
+    <a href="/admin/" class={cn(sidebarMenuButton, "h-12 hover:bg-sidebar-accent")}>
+      <span class="border-muted-foreground/25 flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg border text-sm font-bold">M</span>
+      <span class="grid min-w-0 flex-1 text-left text-xs leading-tight">
+        <span class="truncate text-sm font-semibold">madewithwhat</span>
+        <span class="text-muted-foreground truncate text-xs">Admin · local dev only</span>
+      </span>
+    </a>
+  </div>
 
-  <nav aria-label="Admin sections" style="flex:1; overflow-y:auto; padding:6px 12px;">
+  <nav aria-label="Admin sections" class="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-2 py-1">
     {groups.map((g) => (
-      <>
-        <div class="mw-nav-group-title" style="font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#616772; padding:14px 12px 7px;">{g.title}</div>
-        {g.items.map((it) => (
-          <a
-            href={it.href}
-            style={`display:flex; align-items:center; gap:11px; padding:9px 12px; border-radius:10px; font-size:13.5px; font-weight:600; margin-bottom:2px; text-decoration:none; ${
-              active === it.key ? "color:#fff; background:#262b32;" : "color:#c9cdd4;"
-            }`}
-          >
-            <span style="width:19px; text-align:center; opacity:.9;">{it.icon}</span>
-            <span style="flex:1;">{it.label}</span>
-            {it.badge && (
-              <span id="pending-badge" class="hidden" style="font-size:11px; font-weight:700; color:#fff; background:#7C3AED; padding:1px 7px; border-radius:20px;">0</span>
-            )}
-          </a>
-        ))}
-      </>
+      <div class="relative flex w-full min-w-0 flex-col">
+        {g.title && <div class={sidebarGroupLabel}>{g.title}</div>}
+        <ul class="flex w-full min-w-0 flex-col gap-1">
+          {g.items.map((it) => (
+            <li class="group/menu-item relative">
+              <a href={it.href} class={cn(sidebarMenuButton, "mw-nav-link pr-12")} aria-current={active === it.key ? "page" : undefined}>
+                <Fragment set:html={icon(it.icon)} />
+                <span>{it.label}</span>
+              </a>
+              {it.count && <span class={cn(sidebarMenuBadge, it.warn && "text-warning-foreground")}>{it.count}</span>}
+              {it.badge && <span id="pending-badge" class={cn(sidebarMenuBadge, "bg-primary text-primary-foreground hidden")}>0</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
     ))}
   </nav>
 
-  <div class="mw-user-card" style="padding:14px; border-top:1px solid #23272e;">
-    <div style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:11px; background:#1b2026;">
-      <span id="admin-user-avatar" style="width:32px; height:32px; border-radius:50%; background:#7C3AED; color:#fff; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center;">·</span>
-      <div style="flex:1; min-width:0;">
-        <div id="admin-user-email" style="font-size:13px; font-weight:600; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">…</div>
-        <div style="font-size:11.5px; color:#7e838d;">Maintainer</div>
-      </div>
-    </div>
+  <div class="border-sidebar-border shrink-0 border-t p-2">
+    <a href="/admin/" id="services-status" class={cn(sidebarMenuButton, "text-muted-foreground")}>
+      <span class="mw-dot bg-muted-foreground/40 size-2 flex-none rounded-full" aria-hidden="true"></span><span>Checking services…</span>
+    </a>
   </div>
 </aside>
+<div id="admin-sidebar-backdrop" class="fixed inset-0 z-40 hidden bg-black/50 md:hidden" aria-hidden="true"></div>
 
 <script>
-  fetch("/admin/api/me")
-    .then((r) => (r.ok ? r.json() : null))
-    .then((me) => {
-      const email = (me && (me as { email?: string }).email) || "unknown";
-      const emailEl = document.getElementById("admin-user-email");
-      const avatarEl = document.getElementById("admin-user-avatar");
-      if (emailEl) emailEl.textContent = email;
-      if (avatarEl) avatarEl.textContent = email.slice(0, 2).toUpperCase();
-    })
-    .catch(() => {});
+  import { devCall } from "../scripts/dev-actions";
+
+  // Footer: one line on the local services the jobs need (cached for a minute per tab).
+  const box = document.getElementById("services-status");
+  if (box) {
+    const dot = box.querySelector(".mw-dot")!;
+    const show = (services: Array<{ name: string; ok: boolean }>) => {
+      const down = services.filter((s) => !s.ok);
+      dot.className = `mw-dot size-2 flex-none rounded-full ${down.length ? "bg-destructive" : "bg-success"}`;
+      box.lastElementChild!.textContent = down.length
+        ? `${down.map((s) => s.name.replace(/ \(.*\)$/, "")).join(", ")} down`
+        : `All ${services.length} services running`;
+      (window as unknown as { mwServices?: unknown }).mwServices = services;
+      document.dispatchEvent(new CustomEvent("services", { detail: services }));
+    };
+    let cached: { at: number; services: Array<{ name: string; ok: boolean; detail: string }> } | null = null;
+    try { cached = JSON.parse(sessionStorage.getItem("mw-services") || "null"); } catch { /* storage blocked */ }
+    if (cached && Date.now() - cached.at < 60_000) show(cached.services);
+    else devCall("services", undefined, "GET")
+      .then(({ services }) => {
+        try { sessionStorage.setItem("mw-services", JSON.stringify({ at: Date.now(), services })); } catch { /* storage blocked */ }
+        show(services);
+      })
+      .catch(() => { box.lastElementChild!.textContent = "Services: could not check"; });
+  }
+
+  // On a phone the sidebar is a sheet opened from the header.
+  const sidebar = document.getElementById("admin-sidebar")!;
+  const backdrop = document.getElementById("admin-sidebar-backdrop")!;
+  const setOpen = (open: boolean) => {
+    sidebar.dataset.open = String(open);
+    backdrop.classList.toggle("hidden", !open);
+    document.querySelectorAll("[data-sidebar-trigger]").forEach((b) => b.setAttribute("aria-expanded", String(open)));
+  };
+  document.querySelectorAll("[data-sidebar-trigger]").forEach((b) => b.addEventListener("click", () => setOpen(sidebar.dataset.open !== "true")));
+  backdrop.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sidebar.dataset.open === "true") setOpen(false); });
 </script>

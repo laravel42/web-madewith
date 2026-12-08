@@ -2,7 +2,7 @@
 import AdminLayout from "../../admin/layouts/AdminLayout.astro";
 ---
 
-<AdminLayout title="Newsletter" active="newsletter">
+<AdminLayout title="Newsletter" eyebrow="Site" active="newsletter">
   <a slot="actions" id="nl-export" href="/admin/api/newsletter/export" class="mw-btn">Export CSV</a>
 
   <section aria-label="Subscriber metrics" class="grid gap-[18px]" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
@@ -23,7 +23,7 @@ import AdminLayout from "../../admin/layouts/AdminLayout.astro";
     <div class="mw-card mw-kpi">
       <div class="flex items-center justify-between">
         <span class="mw-kpi-label">Domain lists</span>
-        <span class="mw-kpi-icon" style="background:#2F6FEB1a; color:#2F6FEB;">◈</span>
+        <span class="mw-kpi-icon" style="background:var(--foreground)1a; color:var(--foreground);">◈</span>
       </div>
       <div id="nl-domain-count" class="mw-kpi-value">—</div>
     </div>
