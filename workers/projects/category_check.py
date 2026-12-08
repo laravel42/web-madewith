@@ -17,6 +17,7 @@ already checked are skipped unless --recheck):
     ... --gallery laravel vue             # some galleries only
     ... --repo owner/name --dry-run       # one project, change nothing
     ... --moved-into Real-time Authentication   # re-judge earlier moves after a prompt change
+    ... --gateway --limit 5000            # Neon AI Gateway (gpt-oss-20b), 16 at a time
 
 By default it takes the projects most likely to be wrong first: Other, then the
 weakest keyword matches. Reclassified projects are written straight into
@@ -27,8 +28,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import signal
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -91,11 +94,25 @@ def category_defs() -> list[dict[str, Any]]:
     return json.loads(CATEGORIES_FILE.read_text(encoding="utf-8"))["categories"]
 
 
-def make_client() -> OpenAI:
-    # Same endpoint as the description writer; the llm.laravel42.com edge
-    # rejects the openai-python User-Agent, so send another one.
+GATEWAY_MODEL = "gpt-oss-20b"
+
+
+def make_client(gateway: bool = False) -> OpenAI:
+    """The local LM Studio server (as the description writer), or with gateway=True the
+    Neon AI Gateway (NEON_AI_GATEWAY_BASE_URL/TOKEN from `neon env pull`), which takes
+    many requests at once and bills prepaid Neon credits."""
+    if gateway:
+        base, token = os.getenv("NEON_AI_GATEWAY_BASE_URL"), os.getenv("NEON_AI_GATEWAY_TOKEN")
+        if not base or not token:
+            sys.exit("NEON_AI_GATEWAY_BASE_URL / NEON_AI_GATEWAY_TOKEN are missing from .env (neon env pull).")
+        return OpenAI(api_key=token, base_url=base.rstrip("/") + "/v1", max_retries=4)
+    # The llm.laravel42.com edge rejects the openai-python User-Agent, so send another one.
     return OpenAI(api_key=LLM_API_KEY, base_url=LLM_BASE_URL,
                   default_headers={"User-Agent": "MadeWithWhat-CategoryCheck/1.0"})
+
+
+# Models that answered "structured output is not supported": asked for plain JSON instead.
+_NO_SCHEMA: set[str] = set()
 
 
 def check_category(client: OpenAI, *, name: str, full_name: str, gallery: str, topics: list[str] | None,
@@ -118,11 +135,27 @@ def check_category(client: OpenAI, *, name: str, full_name: str, gallery: str, t
     }
     for attempt in range(retries):
         try:
-            response = client.chat.completions.create(
-                model=model, messages=[{"role": "user", "content": prompt}], temperature=0, max_tokens=1500,
-                response_format={"type": "json_schema", "json_schema": {"name": "category", "strict": True, "schema": schema}},
-            )
-            out = json.loads(response.choices[0].message.content or "")
+            if model in _NO_SCHEMA:
+                # Plain JSON in the text; the category is still checked against the list below.
+                # (These models also reject a temperature setting.)
+                response = client.chat.completions.create(
+                    model=model, max_tokens=400,
+                    messages=[{"role": "user", "content": prompt + '\n\nReply with only this JSON: {"category": "<one category>", "reason": "<one sentence>"}'}])
+                text = response.choices[0].message.content or ""
+                out = json.loads(text[text.find("{"):text.rfind("}") + 1])
+            else:
+                try:
+                    response = client.chat.completions.create(
+                        model=model, messages=[{"role": "user", "content": prompt}], temperature=0, max_tokens=1500,
+                        response_format={"type": "json_schema", "json_schema": {"name": "category", "strict": True, "schema": schema}},
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    # Newer Claude models on the Neon AI Gateway reject structured output.
+                    if "Structured output is not supported" in str(exc):
+                        _NO_SCHEMA.add(model)
+                        continue
+                    raise
+                out = json.loads(response.choices[0].message.content or "")
             category = out.get("category")
             if category in labels:
                 return {"category": category, "reason": str(out.get("reason") or "").strip(),
@@ -195,8 +228,13 @@ def main() -> int:
                     help="re-judge projects an earlier check moved into these categories, from their original "
                          "category (after a prompt change)")
     ap.add_argument("--dry-run", action="store_true", help="print the verdicts, save and change nothing")
-    ap.add_argument("--model", default=LLM_MODEL)
+    ap.add_argument("--gateway", action="store_true",
+                    help=f"use the Neon AI Gateway ({GATEWAY_MODEL} unless --model) instead of LM Studio")
+    ap.add_argument("--model", default=None, help=f"default: {LLM_MODEL} locally, {GATEWAY_MODEL} on the gateway")
+    ap.add_argument("--workers", type=int, default=0, help="checks at once (default: 1 locally, 16 on the gateway)")
     args = ap.parse_args()
+    args.model = args.model or (GATEWAY_MODEL if args.gateway else LLM_MODEL)
+    workers = max(1, args.workers or (16 if args.gateway else 1))
 
     files = gallery_files()
     tech = {d["slug"]: d.get("techName") or d["slug"]
@@ -230,12 +268,13 @@ def main() -> int:
     queue = sorted(projects.items(), key=priority)
     if args.limit:
         queue = queue[:args.limit]
-    print(f"Checking {len(queue)} project(s) with {args.model}"
-          f"{' (dry run)' if args.dry_run else ''}; {len(checked)} checked before.", flush=True)
+    print(f"Checking {len(queue)} project(s) with {args.model}{' via the Neon AI Gateway' if args.gateway else ''}, "
+          f"{workers} at a time{' (dry run)' if args.dry_run else ''}; {len(checked)} checked before.", flush=True)
 
-    client = make_client()
+    client = make_client(args.gateway)
     pending: dict[str, tuple[str, dict[str, Any]]] = {}
     moves: dict[str, str] = {}
+    verdicts: dict[str, str] = {}
     confirmed = failed = 0
     started = time.time()
 
@@ -244,22 +283,34 @@ def main() -> int:
             record(pending, args.model)
         pending.clear()
 
+    def judge(key: str, p: dict[str, Any], gallery: str) -> tuple[str, dict[str, Any], str, dict[str, Any] | None]:
+        # --moved-into judges again from the category before the earlier move, so the
+        # model is not anchored on the verdict being questioned.
+        base = checked[key]["was"] if args.moved_into else (p.get("category") or "Other")
+        result = check_category(client, name=p.get("name") or "", full_name=p.get("fullName") or key,
+                                gallery=gallery, topics=p.get("topics"), abstract=p.get("desc") or "",
+                                readme=p.get("descriptionMd") or "", current=base, model=args.model)
+        return key, p, base, result
+
+    # A stopped job (SIGTERM) saves what was checked, like Ctrl+C.
+    signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
+    pool = ThreadPoolExecutor(max_workers=workers)
     try:
-        for i, (key, (p, gallery)) in enumerate(queue, 1):
+        futures = [pool.submit(judge, key, p, gallery) for key, (p, gallery) in queue]
+        # Results are handled here, in one thread: the store and the counters need no locks.
+        for i, future in enumerate(as_completed(futures), 1):
+            key, p, base, result = future.result()
             shown = p.get("category") or "Other"
-            # --moved-into judges again from the category before the earlier move, so the
-            # model is not anchored on the verdict being questioned.
-            base = checked[key]["was"] if args.moved_into else shown
-            result = check_category(client, name=p.get("name") or "", full_name=p.get("fullName") or key,
-                                    gallery=gallery, topics=p.get("topics"), abstract=p.get("desc") or "",
-                                    readme=p.get("descriptionMd") or "", current=base, model=args.model)
             if result is None:
                 failed += 1
                 continue
             pending[p.get("fullName") or key] = (base, result)
+            # Every verdict goes to every gallery listing the project, so galleries
+            # that disagreed (one said Testing, the rest DevTools) are brought in line.
+            verdicts[key] = result["category"]
             if result["category"] != shown:
                 moves[key] = result["category"]
-                print(f"[{i}/{len(queue)}] {p.get('fullName')}: {p.get('category')} → {result['category']}"
+                print(f"[{i}/{len(queue)}] {p.get('fullName')}: {shown} → {result['category']}"
                       f" — {result['reason']}", flush=True)
             else:
                 confirmed += 1
@@ -267,12 +318,13 @@ def main() -> int:
                 flush()
             if i % 50 == 0:
                 rate = (time.time() - started) / i
-                print(f"  … {i} checked, {len(moves)} reclassified, ~{rate:.1f}s each", flush=True)
+                print(f"  … {i} checked, {len(moves)} reclassified, ~{rate:.2f}s each", flush=True)
     except KeyboardInterrupt:
         print("\nInterrupted: saving what was checked.", flush=True)
     finally:
+        pool.shutdown(wait=False, cancel_futures=True)
         flush()
-        written = apply_to_catalog(files, moves) if moves and not args.dry_run else 0
+        written = apply_to_catalog(files, verdicts) if verdicts and not args.dry_run else 0
 
     print(f"\n{confirmed} confirmed, {len(moves)} reclassified, {failed} failed"
           + (f"; {written} gallery file(s) updated" if written else "") + ".")
