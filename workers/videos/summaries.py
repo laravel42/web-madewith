@@ -130,6 +130,8 @@ def main() -> int:
     for path in paths:
         data = json.loads(path.read_text(encoding="utf-8"))
         problems = summary_problems(data.get("summary") or "")
+        if data.get("editedAt") and not args.ids:
+            continue  # edited by hand in the control panel: only rewritten when asked by id
         if problems or args.ids:
             bad.append((path, data, problems))
     print(f"{len(bad)} of {len(paths)} summaries to {'rewrite' if args.fix else 'report'}")

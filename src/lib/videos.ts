@@ -1,5 +1,14 @@
 import { filterRelevantVideos, isRelevantVideo } from "./video-relevance";
 import { getTranscript } from "./transcripts";
+import hiddenVideos from "../config/hidden-videos.json";
+import videoOverrides from "../config/video-overrides.json";
+
+/** Title and description edited in the dev control panel, laid over the published data. */
+const OVERRIDES = videoOverrides as Record<string, { title?: string; description?: string }>;
+const withOverrides = (v: Video): Video => (OVERRIDES[v.id] ? { ...v, ...OVERRIDES[v.id] } : v);
+
+/** Videos hidden from the dev control panel (workers/admin/content_actions.py). */
+const HIDDEN_VIDEOS = new Set<string>(hiddenVideos as string[]);
 
 /**
  * Only videos spoken in English with an English transcript are published: the
@@ -79,8 +88,8 @@ const files = import.meta.glob<VideoCatalog>("../data/videos/*.json", {
 const BY_SLUG: Record<string, VideoCatalog> = {};
 for (const path in files) {
   const data = files[path];
-  const videos = filterRelevantVideos(data.slug, data.techName, data.videos)
-    .filter((v) => hasEnglishTranscript(v.id))
+  const videos = filterRelevantVideos(data.slug, data.techName, data.videos.map(withOverrides))
+    .filter((v) => hasEnglishTranscript(v.id) && !HIDDEN_VIDEOS.has(v.id))
     .sort(byAddedDesc);
   BY_SLUG[data.slug] = {
     ...data,

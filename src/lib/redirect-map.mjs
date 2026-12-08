@@ -41,6 +41,14 @@ export function buildRedirectMap(root, galleries = loadGalleries(root), multi = 
     }
   }
 
+  // Redirects added by hand in the dev control panel (workers/admin/content_actions.py).
+  const manualFile = new URL("src/config/manual-redirects.json", root);
+  if (fs.existsSync(manualFile)) {
+    for (const [from, to] of Object.entries(JSON.parse(fs.readFileSync(manualFile, "utf8")))) {
+      if (from !== to && !livePaths.has(from)) map.set(from, to);
+    }
+  }
+
   const authorRepos = new Map(); // login → Map(repo → [{gallery, path}])
   for (const g of galleries) {
     for (const p of g.projects) {

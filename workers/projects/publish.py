@@ -40,9 +40,42 @@ def passes_new_bar(repo: dict) -> bool:
     return bool((repo.get("description") or "").strip()) and (stars >= NEW_MIN_STARS or bool(site))
 
 
+# Projects hidden from the dev control panel (workers/admin/content_actions.py):
+# never published, even when they are already live (that is the point).
+HIDDEN_FILE = ROOT / "src" / "config" / "hidden-projects.json"
+
+
+def _hidden() -> set[str]:
+    try:
+        return {str(n).lower() for n in json.loads(HIDDEN_FILE.read_text(encoding="utf-8"))}
+    except (OSError, json.JSONDecodeError):
+        return set()
+
+
+# Fields edited by hand in the dev control panel: {fullName lowercased: {field: value}},
+# laid over the generated record every time a gallery is published.
+OVERRIDES_FILE = ROOT / "src" / "config" / "project-overrides.json"
+EDITABLE_FIELDS = {"name", "desc", "descriptionMd", "category", "demo"}
+
+
+def _apply_overrides(projects: list[dict]) -> list[dict]:
+    try:
+        overrides = json.loads(OVERRIDES_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return projects
+    for p in projects:
+        edit = overrides.get((p.get("fullName") or "").lower())
+        if edit:
+            p.update({k: v for k, v in edit.items() if k in EDITABLE_FIELDS})
+    return projects
+
+
 def _gate_new(repos: list[dict], live: set[str]) -> list[dict]:
-    """Drop the repos not on the site yet that do not clear the bar."""
-    return [r for r in repos if (r.get("full_name") or "").lower() in live or passes_new_bar(r)]
+    """Drop hidden repos, and the repos not on the site yet that do not clear the bar."""
+    hidden = _hidden()
+    return [r for r in repos
+            if (r.get("full_name") or "").lower() not in hidden
+            and ((r.get("full_name") or "").lower() in live or passes_new_bar(r))]
 
 
 def _live_anywhere() -> set[str]:
@@ -140,8 +173,9 @@ def main() -> None:
                 # slugs are assigned only among what actually goes live.
                 repos = [r for r in repos if (r.get("full_name") or "").lower() in allowed]
             out = DATA_DIR / f"{slug}.json"
-            # Projects already live in this gallery keep their page (see filter_repos).
-            projects = rank_and_keep(domain, repos, KEEP, live=_published_names(out))
+            # Projects already live in this gallery keep their page (see filter_repos);
+            # hidden ones never do.
+            projects = _apply_overrides(rank_and_keep(domain, repos, KEEP, live=_published_names(out) - _hidden()))
             if not projects:
                 print(f"• {slug:<14} no projects")
                 continue

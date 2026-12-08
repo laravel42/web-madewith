@@ -1,4 +1,5 @@
 ---
+import { prepareAboutMarkdown } from "../lib/about-markdown";
 import type { Theme } from "../config/domains";
 import { categoryHref } from "../lib/category-pages";
 import { canonicalProjectPath } from "../lib/project-canonical";
@@ -29,18 +30,7 @@ const displayLong1 = projectDisplayLong(project, "long1");
 // moves down two levels, and the five standard sections name the project
 // instead of repeating the same words on every page (SEO audit, 2026-12-04).
 const aboutName = projectDisplayName(project);
-const ABOUT_SECTIONS: Record<string, string> = {
-  "introduction": `What ${aboutName} is`,
-  "key features": `${aboutName} key features`,
-  "ecosystem and community": `${aboutName} ecosystem and community`,
-  "use cases": `What people build with ${aboutName}`,
-  "conclusion": `${aboutName} in short`,
-};
-const aboutMd = (project.descriptionMd || "").replace(/^(#{1,4})[ \t]+(.+?)[ \t]*#*[ \t]*$/gm, (_m, hashes: string, text: string) => {
-  const level = Math.min(6, hashes.length + 2);
-  const named = hashes.length === 1 ? ABOUT_SECTIONS[text.trim().toLowerCase()] : undefined;
-  return `${"#".repeat(level)} ${named ?? text}`;
-});
+const aboutMd = prepareAboutMarkdown(project.descriptionMd || "", aboutName);
 const descriptionHtml = aboutMd ? renderArticle(aboutMd) : "";
 // Computed facts (activity, rank, license, alternatives): no LLM, unique per page.
 const health = projectHealth(project, getCatalog(theme.slug), theme.slug);
