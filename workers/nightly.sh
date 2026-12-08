@@ -33,6 +33,16 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
+# Options from workers/nightly.conf (the control panel's Settings page). A
+# variable already set in the environment wins, so one run can override it.
+if [[ -f "$ROOT/workers/nightly.conf" ]]; then
+  while IFS='=' read -r key value; do
+    [[ "$key" =~ ^(NIGHTLY_[A-Z_]+|NEW_PROJECT_MIN_STARS)$ ]] || continue
+    [[ -n "${!key+x}" ]] && continue
+    export "$key=$value"
+  done < "$ROOT/workers/nightly.conf"
+fi
+
 # cron starts with a bare PATH: add bun, node, LM Studio and the system tools.
 export PATH="$HOME/.bun/bin:$HOME/.local/share/mise/shims:$HOME/.lmstudio/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
 export PYTHONUNBUFFERED=1
