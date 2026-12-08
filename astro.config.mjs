@@ -234,6 +234,24 @@ function devAdmin() {
   };
 }
 
+// Saving in the admin writes the gallery data (src/data/*.json) and the content and config
+// files, and Vite answered each write with a full reload of every open page, the editor
+// included. Pages render on request under `astro dev`, so a manual refresh still shows the
+// new data; the reload is skipped (the changed modules are still invalidated).
+function quietDataReloads() {
+  const quiet = /[\\/]src[\\/](data|config|content)[\\/]/;
+  return {
+    name: "madewith-quiet-data-reloads",
+    apply: "serve",
+    enforce: "pre",
+    handleHotUpdate({ file, modules, server }) {
+      if (!quiet.test(file)) return;
+      for (const m of modules) server.moduleGraph.invalidateModule(m);
+      return [];
+    },
+  };
+}
+
 // The admin panel's actions (/admin/dev-api/*): a dev-server middleware placed at
 // the front of the stack like devApiProxy, so Astro's routing never sees it.
 function devAdminApi() {
@@ -374,6 +392,6 @@ export default defineConfig({
   devToolbar: { enabled: false },
   vite: {
     // Astro dev doesn't serve the API; devApiProxy forwards those paths.
-    plugins: [devApiProxy(), devAdminApi(), tailwindcss()],
+    plugins: [quietDataReloads(), devApiProxy(), devAdminApi(), tailwindcss()],
   },
 });
