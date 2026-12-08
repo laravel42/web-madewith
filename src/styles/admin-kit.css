@@ -378,6 +378,12 @@
 /* Flowbite's form plugin styles every checkbox and radio (blue fill, its own tick image)
    with !important in Tailwind's base layer. An important declaration in an earlier layer
    wins, so the kit's switch, checkbox and radio are set in the theme layer, before base. */
+/* Small SEO score ring in table rows (src/admin/scripts/seo-ring.ts). */
+.dv-seo-mini { --p: 0; --c: var(--primary); position: relative; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9999px;
+  background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--muted) 0); vertical-align: middle; }
+.dv-seo-mini::before { content: ""; position: absolute; inset: 3px; border-radius: 9999px; background: var(--card); }
+.dv-seo-mini > span { position: relative; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--foreground); }
+
 @layer theme {
 .mw-admin input[type="checkbox"].kf-switch { background-color: var(--input) !important; background-image: none !important; border-color: transparent !important; }
 .mw-admin input[type="checkbox"].kf-switch:checked { background-color: var(--primary) !important; }

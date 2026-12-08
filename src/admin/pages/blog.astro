@@ -6,12 +6,14 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, articles, topicIdeas, writtenTopics } from "../lib/dev-data";
 import { WRITER_MODELS } from "../api/dev-actions.mjs";
-import { readIdeas, readSeo } from "../api/seo.mjs";
+import { readIdeas, readSeo, scoreIndex, scoreOf } from "../api/seo.mjs";
 
 const all = articles();
 const ideas = topicIdeas();
 const usedQueries = new Set(writtenTopics().map((t) => t.query.toLowerCase()));
 // Search Console queries not written yet: one click puts one in the brief.
+// SEO scores (the editor's card or the bulk job), for the table's SEO column.
+const articleScores = scoreIndex(ROOT);
 const freshIdeas = (ideas?.queries ?? []).filter((q) => !usedQueries.has(q.query.toLowerCase())).slice(0, 8);
 
 // ── Ideas tab: the 50 best searches to catch, from DataForSEO keyword suggestions per
@@ -75,7 +77,7 @@ const unsearched = catalog.filter((d) => !searchedGalleries.has(d.slug));
   </div>
   <script type="application/json" id="ideas-data" set:html={JSON.stringify(opportunities)} />
   <pre id="action-output" class="dv-out"></pre>
-  <script type="application/json" id="page-data" set:html={JSON.stringify(all.map((a) => ({ slug: a.slug, title: a.title, date: a.date, category: a.category, primary: a.primary, words: a.words, status: a.status, publishAt: a.publishAt })))} />
+  <script type="application/json" id="page-data" set:html={JSON.stringify(all.map((a) => ({ slug: a.slug, title: a.title, date: a.date, category: a.category, primary: a.primary, words: a.words, status: a.status, publishAt: a.publishAt, seo: scoreOf(articleScores, "article", a.slug) })))} />
 
   <!-- Write an article: the brief and the model (workers/posts/write_article.py, a background job) -->
   <div id="writer-backdrop" class="dt-sheet-backdrop" hidden></div>
@@ -145,10 +147,11 @@ const unsearched = catalog.filter((d) => !searchedGalleries.has(d.slug));
 <script>
   import { devCall, esc, followJob, toast, wireActionButtons } from "../scripts/dev-actions";
   import { createTable } from "../scripts/data-table";
+  import { seoRing } from "../scripts/seo-ring";
   import { icon } from "../lib/icons";
 
   type Status = "draft" | "scheduled" | "published";
-  type Row = { slug: string; title: string; date: string; category: string; primary: string; words: number; status: Status; publishAt: string };
+  type Row = { slug: string; title: string; date: string; category: string; primary: string; words: number; status: Status; publishAt: string; seo: number | null };
   const rows = JSON.parse(document.getElementById("page-data")!.textContent || "[]") as Row[];
   const options = (key: "category" | "primary") => [...new Set(rows.map((r) => r[key]).filter(Boolean))].sort().map((v) => [v, v] as [string, string]);
   const count = (s: Status) => rows.filter((r) => r.status === s).length;
@@ -175,6 +178,7 @@ const unsearched = catalog.filter((d) => !searchedGalleries.has(d.slug));
       { key: "title", label: "Article", fixed: true, sort: (r) => r.title.toLowerCase(), render: (r) => `<div class="min-w-0"><a class="dt-title" style="max-width:520px" href="/admin/edit/?type=article&id=${encodeURIComponent(r.slug)}">${esc(r.title)}</a><span class="dt-sub" style="max-width:520px">${esc(r.slug)}</span></div>` },
       { key: "category", label: "Category", sort: (r) => r.category, render: (r) => `<span class="dt-badge">${esc(r.category)}</span>` },
       { key: "primary", label: "Technology", sort: (r) => r.primary, render: (r) => `<span class="dt-strong">${esc(r.primary)}</span>` },
+      { key: "seo", label: "SEO", sort: (r) => r.seo ?? -1, render: (r) => seoRing(r.seo) },
       { key: "words", label: "Words", align: "right", sort: (r) => r.words, render: (r) => r.words.toLocaleString("en-US") },
       { key: "date", label: "Date", sort: (r) => r.publishAt || r.date, render: (r) => r.status === "scheduled"
         ? `<span class="dv-pill dv-pill-info" title="Goes live">${esc(when(r.publishAt))}</span>`
