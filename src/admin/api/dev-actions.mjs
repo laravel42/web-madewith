@@ -29,8 +29,9 @@ export const JOBS = {
   "resummarize": { label: "Rewrite one video's summary", group: "Videos", cmd: `${PY} workers/videos/summaries.py --fix --`, param: "video" },
   "retranscribe": { label: "Re-enrich one video (chapters, summary)", group: "Videos", cmd: `${PY} workers/videos/enrich_transcripts.py --force --video-id`, param: "video" },
   "gsc-ideas": { label: "Refresh Search Console article ideas", group: "Blog", cmd: `${PY} workers/posts/gsc_queries.py` },
-  "write-articles": { label: "Write articles with Fable 5.2", group: "Blog", cmd: `${PY} workers/posts/fable_writer.py --count`, param: "count" },
-  "review-drafts": { label: "Review drafts (rules + local editor)", group: "Blog", cmd: `${PY} workers/posts/review.py` },
+  "write-article": { label: "Write an article", group: "Blog", cmd: `${PY} workers/posts/write_article.py`, param: "brief" },
+  "review-drafts": { label: "Check every draft (advice only)", group: "Blog", cmd: `${PY} workers/posts/review.py` },
+  "publish-due": { label: "Publish scheduled articles that are due", group: "Blog", cmd: `${PY} workers/posts/publish_due.py` },
   build: { label: "Production build", group: "Site", cmd: "bun run build" },
   deploy: { label: "Deploy dist/ to production", group: "Site", cmd: "bun run deploy:s3 --delete", confirm: "Upload the current dist/ to madewithwhat.net and delete stale files?" },
   "build-deploy": { label: "Build, then deploy to production", group: "Site", cmd: "bun run build && bun run deploy:s3 --delete", confirm: "Build the site and deploy it to madewithwhat.net?" },
@@ -38,15 +39,27 @@ export const JOBS = {
   "nightly-deploy": { label: "Full nightly run, then deploy", group: "Nightly", cmd: "NIGHTLY_DEPLOY=1 workers/nightly.sh", confirm: "Start a full nightly run that ends by deploying to madewithwhat.net?" },
 };
 
+/** Claude Code models the article writer offers (workers/posts/write_article.py MODELS). */
+export const WRITER_MODELS = { "claude-fable-5-2": "Fable 5.2", "claude-opus-5-5": "Opus 5.5", "claude-sonnet-5-5": "Sonnet 5.5" };
+
 const jobsDir = (root) => join(root, "workers", "logs", "jobs");
 
 function startJob(root, id, param) {
   const job = JOBS[id];
   if (!job) throw new Error("unknown job");
   let arg = "";
+  let briefText = "";
   if (job.param === "video") {
     if (!VIDEO_ID.test(param || "")) throw new Error("a video id is required");
     arg = ` ${param}`;
+  } else if (job.param === "brief") {
+    // The admin's "Write an article": the editor's brief and model (workers/posts/write_article.py).
+    const model = String(param?.model || "");
+    const brief = String(param?.brief || "").trim();
+    if (!WRITER_MODELS[model]) throw new Error("pick one of the writer models");
+    if (brief.length < 10 || brief.length > 8000) throw new Error("the brief must be 10 to 8,000 characters");
+    briefText = brief;
+    arg = ` --model ${model} --brief-file '__BRIEF__'`;
   } else if (job.param === "count") {
     const n = Number(param || 3);
     if (!Number.isInteger(n) || n < 1 || n > 10) throw new Error("count must be 1-10");
@@ -55,6 +68,11 @@ function startJob(root, id, param) {
   const unit = `madewith-job-${id}-${Date.now()}`;
   fs.mkdirSync(jobsDir(root), { recursive: true });
   const log = join(jobsDir(root), `${unit}.log`);
+  if (briefText) {
+    const briefFile = join(jobsDir(root), `${unit}.brief.md`);
+    fs.writeFileSync(briefFile, briefText);
+    arg = arg.replace("__BRIEF__", briefFile);
+  }
   const command = `${job.cmd}${arg}`;
   fs.writeFileSync(log, `$ ${command}\n`);
   fs.appendFileSync(join(jobsDir(root), "index.jsonl"),
@@ -146,8 +164,6 @@ async function services() {
 
 // ── settings ────────────────────────────────────────────────────────────────
 export const SETTINGS = {
-  NIGHTLY_POSTS: { label: "Articles per night", type: "int", min: 0, max: 10 },
-  NIGHTLY_WRITER: { label: "Article writer", type: "enum", options: ["fable", "local"] },
   NIGHTLY_TARGET: { label: "New projects to find per night", type: "int", min: 0, max: 1000 },
   NIGHTLY_PROJECTS: { label: "Cap on new projects published per night (empty = no cap)", type: "int?", min: 0, max: 5000 },
   NIGHTLY_DESCRIBE: { label: "Cap on About texts written per night (empty = all new)", type: "int?", min: 0, max: 5000 },
@@ -486,7 +502,22 @@ export async function handleDevAdmin(req, res, root) {
     const body = await readJson(req);
     const slug = String(body.slug || "");
     switch (action) {
-      case "approve":
+      case "schedule-article": {
+        // Approve a draft for a time (ISO 8601 with offset), or now; "now" also starts a build and deploy.
+        if (!SLUG.test(slug)) return send(res, 400, { error: "bad slug" });
+        const at = body.now ? "" : String(body.at || "");
+        if (!body.now && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)$/.test(at)) return send(res, 400, { error: "pick a date and time" });
+        const r = await run(root, py, [join(posts, "approve.py"), slug, ...(at ? ["--at", at] : [])]);
+        if (r.code !== 0) return send(res, 400, { ok: false, error: r.output.split("\n").at(-1) });
+        if (!body.now) return send(res, 200, { ok: true, output: r.output });
+        const started = startJob(root, "build-deploy");
+        return send(res, 200, { ok: true, ...started, output: `${r.output}\nstarted: ${started.label}` });
+      }
+      case "unschedule-article": {
+        if (!SLUG.test(slug)) return send(res, 400, { error: "bad slug" });
+        const r = await run(root, py, [join(posts, "approve.py"), "--unschedule", slug]);
+        return send(res, r.code === 0 ? 200 : 400, r.code === 0 ? { ok: true, output: r.output } : { error: r.output.split("\n").at(-1) });
+      }
       case "reject": {
         if (!SLUG.test(slug)) return send(res, 400, { error: "bad slug" });
         const r = await run(root, py, [join(posts, "approve.py"), ...(action === "reject" ? ["--reject"] : []), slug]);

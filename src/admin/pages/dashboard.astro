@@ -73,7 +73,7 @@ const events: Event[] = [
   }),
 ].filter((e) => !Number.isNaN(e.at.getTime())).sort((a, b) => b.at.getTime() - a.at.getTime()).slice(0, 8);
 
-const quick: Array<[string, string]> = [["add-projects", "Add projects"], ["publish-projects", "Publish projects"], ["videos-scrape", "Find new videos"], ["write-articles", "Write articles"], ["build", "Build"], ["deploy", "Deploy"]];
+const quick: Array<[string, string]> = [["add-projects", "Add projects"], ["publish-projects", "Publish projects"], ["videos-scrape", "Find new videos"], ["write-article", "Write an article"], ["build", "Build"], ["deploy", "Deploy"]];
 const tone: Record<string, string> = { ok: "dv-pill-ok", bad: "dv-pill-bad", warn: "dv-pill-warn", info: "dv-pill-info" };
 ---
 
@@ -137,6 +137,7 @@ const tone: Record<string, string> = { ok: "dv-pill-ok", bad: "dv-pill-bad", war
       <div class="dv-run-grid">
         {quick.map(([id, label]) => {
           const job = JOBS[id as keyof typeof JOBS] as { confirm?: string; param?: string };
+          if (job.param === "brief") return <a class="dv-button" href="/admin/blog/?write=1">{label}…</a>;
           return job.param === "count"
             ? <button class="dv-button" data-action="job-start" data-job={id} data-prompt="How many articles (1-10)?" data-prompt-default="3" data-prompt-into="param">{label}…</button>
             : <button class="dv-button" data-action="job-start" data-job={id} data-confirm={job.confirm}>{label}</button>;

@@ -2,98 +2,103 @@
 // Dev-only control panel (injected by astro.config.mjs under `astro dev`).
 import AdminLayout from "../layouts/AdminLayout.astro";
 import { icon } from "../lib/icons";
-import { articles, reviewLog, topicIdeas, writtenTopics } from "../lib/dev-data";
+import { articles, topicIdeas, writtenTopics } from "../lib/dev-data";
+import { WRITER_MODELS } from "../api/dev-actions.mjs";
 
 const all = articles();
-const drafts = all.filter((a) => a.draft);
-const published = all.filter((a) => !a.draft);
-const verdicts = reviewLog(40);
-const topics = writtenTopics().slice(0, 30);
 const ideas = topicIdeas();
-const usedQueries = new Set(topics.map((t) => t.query.toLowerCase()));
-const fmt = (iso: string) => (iso ? iso.replace("T", " ").slice(0, 16) : "");
+const usedQueries = new Set(writtenTopics().map((t) => t.query.toLowerCase()));
+// Search Console queries not written yet: one click puts one in the brief.
+const freshIdeas = (ideas?.queries ?? []).filter((q) => !usedQueries.has(q.query.toLowerCase())).slice(0, 8);
 ---
 
-<AdminLayout title="Articles" eyebrow="Content" description="New articles start as drafts; the nightly job reviews them. Drafts show on this dev server only." active="blog">
+<AdminLayout title="Articles" eyebrow="Content" description="Articles are written when you ask, and go live only when you approve them and choose when." active="blog">
   <Fragment slot="actions">
     <button class="dv-button" data-action="job-start" data-job="gsc-ideas">Refresh topic ideas</button>
-    <button class="dv-button dv-primary" data-action="job-start" data-job="write-articles" data-prompt="How many articles (1-10)?" data-prompt-default="3" data-prompt-into="param"><Fragment set:html={icon("sparkles")} />Write articles…</button>
+    <button class="dv-button dv-primary" type="button" data-open-writer><Fragment set:html={icon("sparkles")} />Write an article</button>
   </Fragment>
-
 
   <div id="articles-table"></div>
   <pre id="action-output" class="dv-out"></pre>
-  <script type="application/json" id="page-data" set:html={JSON.stringify(all.map((a) => ({ slug: a.slug, title: a.title, date: a.date, category: a.category, primary: a.primary, words: a.words, draft: a.draft })))} />
+  <script type="application/json" id="page-data" set:html={JSON.stringify(all.map((a) => ({ slug: a.slug, title: a.title, date: a.date, category: a.category, primary: a.primary, words: a.words, status: a.status, publishAt: a.publishAt })))} />
 
-  <h2 class="mt-10 mb-3 text-lg font-medium tracking-tight">Writing and review</h2>
-  <div class="dv-grid">
-    <section class="mw-card overflow-hidden">
-      <div class="mw-card-head"><strong>Review verdicts</strong><span class="mw-count">{verdicts.length}</span></div>
-      <div class="overflow-x-auto mw-scroll" style="max-height:520px;">
-        <table class="mw-table">
-          <thead><tr><th>When</th><th>Article</th><th>Verdict</th></tr></thead>
-          <tbody>
-            {verdicts.map((v) => (
-              <tr>
-                <td class="mw-num" style="white-space:nowrap;">{fmt(v.at)}</td>
-                <td>
-                  <div style="font-weight:600; color:var(--foreground);">{v.slug}</div>
-                  <div style="font-size:12px;">{v.reasons.join(" · ")}</div>
-                </td>
-                <td><span class={`dv-pill ${v.decision === "publish" ? "dv-pill-ok" : "dv-pill-bad"}`}>{v.dry_run ? "dry run: " : ""}{v.decision}</span></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+  <!-- Write an article: the brief and the model (workers/posts/write_article.py, a background job) -->
+  <div id="writer-backdrop" class="dt-sheet-backdrop" hidden></div>
+  <aside id="writer" class="dt-sheet" aria-labelledby="writer-title" hidden>
+    <div class="flex items-start gap-3">
+      <div class="flex min-w-0 flex-1 flex-col gap-1">
+        <h2 id="writer-title" class="kf-title text-lg">Write an article</h2>
+        <p class="kf-desc">The model researches your brief, checks its facts and saves a draft. Nothing goes live until you approve it.</p>
       </div>
-    </section>
-
-    <section class="mw-card overflow-hidden">
-      <div class="mw-card-head"><strong>Topics written by the nightly writer</strong><span class="mw-count">{topics.length}</span></div>
-      {topics.length === 0 ? (
-        <div style="padding:22px; color:var(--muted-foreground);">None yet. The Fable writer logs each topic here after a nightly run.</div>
-      ) : (
-        <table class="mw-table">
-          <thead><tr><th>Date</th><th>Article</th><th>Target query</th></tr></thead>
-          <tbody>{topics.map((t) => <tr><td class="mw-num">{t.date}</td><td>{t.title}</td><td>{t.query}</td></tr>)}</tbody>
-        </table>
-      )}
-    </section>
-  </div>
-
-  <div class="dv-grid" style="margin-top:22px;">
-    <section class="mw-card overflow-hidden">
-      <div class="mw-card-head">
-        <strong>Search Console ideas</strong>
-        {ideas && <span style="font-size:12px; color:var(--muted-foreground);">{ideas.source} · {ideas.exported}</span>}
+      <button type="button" class="dt-row-menu" data-close-writer aria-label="Close"><Fragment set:html={icon("x")} /></button>
+    </div>
+    <form id="writer-form" class="kf-group gap-6" onsubmit="return false">
+      <div class="kf-field">
+        <label class="kf-label" for="brief">Brief</label>
+        <textarea id="brief" name="brief" class="dv-input min-h-48" rows="8" placeholder="What should the article cover? Topic, angle, who it is for, anything to include or leave out." required></textarea>
+        <p class="kf-desc">The more specific, the closer the draft. Leave the title to the model, or give one.</p>
       </div>
-      {!ideas ? (
-        <div style="padding:22px; color:var(--muted-foreground);">No query data. Run workers/posts/gsc_queries.py.</div>
-      ) : (
-        <div class="overflow-x-auto mw-scroll" style="max-height:420px;">
-          <table class="mw-table">
-            <thead><tr><th>Query</th><th>Impressions</th><th>Clicks</th></tr></thead>
-            <tbody>
-              {ideas.queries.slice(0, 60).map((q) => (
-                <tr><td>{q.query}{usedQueries.has(q.query.toLowerCase()) && <span class="dv-pill dv-pill-ok" style="margin-left:8px;">written</span>}</td><td class="mw-num">{q.impressions}</td><td class="mw-num">{q.clicks}</td></tr>
-              ))}
-            </tbody>
-          </table>
+      {freshIdeas.length > 0 && (
+        <div class="kf-field">
+          <span class="kf-label">Search Console ideas</span>
+          <div class="flex flex-wrap gap-1.5">
+            {freshIdeas.map((q) => <button type="button" class="dt-badge cursor-pointer border-0 hover:bg-accent" data-idea={q.query} title={`${q.impressions} impressions`}>{q.query}</button>)}
+          </div>
+          <p class="kf-desc">Queries people search that the blog has not answered. A click adds one to the brief.</p>
         </div>
       )}
-    </section>
-  </div>
+      <fieldset class="kf-field m-0 border-0 p-0">
+        <legend class="kf-label mb-3">Model</legend>
+        {Object.entries(WRITER_MODELS).map(([id, name], i) => (
+          <label class="kf-check items-center rounded-lg border p-3 has-[:checked]:border-primary">
+            <input type="radio" name="model" value={id} class="kf-checkbox rounded-full" checked={i === 0} />
+            <span class="kf-check-text"><strong>{name}</strong><span class="kf-desc">{id === "claude-fable-5-2" ? "Strongest research and writing; slowest." : id === "claude-opus-5-5" ? "Thorough, a little faster." : "Fastest and cheapest."}</span></span>
+          </label>
+        ))}
+        <p class="kf-desc mt-1">Claude Code models with web research, on your Claude plan. A run takes several minutes.</p>
+      </fieldset>
+      <p id="writer-error" class="text-destructive m-0 text-sm" role="alert" hidden></p>
+      <div class="flex gap-2">
+        <button type="submit" id="writer-start" class="dv-button dv-primary">Start writing</button>
+        <button type="button" class="dv-button" data-close-writer>Cancel</button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- Approve and schedule -->
+  <dialog id="schedule" class="mw-palette" aria-labelledby="schedule-title">
+    <form method="dialog" class="mw-palette-box flex flex-col gap-5 p-6">
+      <div class="flex flex-col gap-1">
+        <h2 id="schedule-title" class="kf-title text-lg">Approve and schedule</h2>
+        <p id="schedule-article" class="kf-desc"></p>
+      </div>
+      <div class="kf-field">
+        <label class="kf-label" for="schedule-at">Goes live on</label>
+        <input id="schedule-at" type="datetime-local" class="dv-input" required />
+        <p class="kf-desc">The site is built and deployed within 15 minutes of this time. Until then the article stays off the live site.</p>
+      </div>
+      <p id="schedule-error" class="text-destructive m-0 text-sm" role="alert" hidden></p>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="schedule-save" class="dv-button dv-primary">Schedule</button>
+        <button type="button" id="schedule-now" class="dv-button">Publish now instead</button>
+        <button type="submit" class="dv-button ml-auto">Cancel</button>
+      </div>
+    </form>
+  </dialog>
 </AdminLayout>
 
 <script>
-  import { esc, wireActionButtons } from "../scripts/dev-actions";
+  import { devCall, esc, followJob, toast, wireActionButtons } from "../scripts/dev-actions";
   import { createTable } from "../scripts/data-table";
   import { icon } from "../lib/icons";
 
-  type Row = { slug: string; title: string; date: string; category: string; primary: string; words: number; draft: boolean };
+  type Status = "draft" | "scheduled" | "published";
+  type Row = { slug: string; title: string; date: string; category: string; primary: string; words: number; status: Status; publishAt: string };
   const rows = JSON.parse(document.getElementById("page-data")!.textContent || "[]") as Row[];
   const options = (key: "category" | "primary") => [...new Set(rows.map((r) => r[key]).filter(Boolean))].sort().map((v) => [v, v] as [string, string]);
-  const drafts = rows.filter((r) => r.draft).length;
+  const count = (s: Status) => rows.filter((r) => r.status === s).length;
+  const when = (iso: string) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  const params = new URLSearchParams(location.search);
 
   createTable<Row>({
     id: "articles",
@@ -101,10 +106,11 @@ const fmt = (iso: string) => (iso ? iso.replace("T", " ").slice(0, 16) : "");
     rowKey: (r) => r.slug,
     rows,
     tabs: [
-      { key: "published", label: "Published", count: rows.length - drafts, test: (r) => !r.draft },
-      { key: "drafts", label: "Drafts", count: drafts, test: (r) => r.draft },
+      { key: "published", label: "Published", count: count("published"), test: (r) => r.status === "published" },
+      { key: "scheduled", label: "Scheduled", count: count("scheduled"), test: (r) => r.status === "scheduled" },
+      { key: "drafts", label: "Drafts", count: count("draft"), test: (r) => r.status === "draft" },
     ],
-    initial: { tab: new URLSearchParams(location.search).get("tab") === "drafts" || (drafts && location.hash === "#drafts") ? "drafts" : "published", sort: "date" },
+    initial: { tab: ["published", "scheduled", "drafts"].includes(params.get("tab") || "") ? params.get("tab")! : count("draft") ? "drafts" : "published", sort: "date" },
     search: { placeholder: "Search articles", text: (r) => `${r.title} ${r.slug}` },
     filters: [
       { key: "category", label: "Category", options: options("category") },
@@ -115,23 +121,125 @@ const fmt = (iso: string) => (iso ? iso.replace("T", " ").slice(0, 16) : "");
       { key: "category", label: "Category", sort: (r) => r.category, render: (r) => `<span class="dt-badge">${esc(r.category)}</span>` },
       { key: "primary", label: "Technology", sort: (r) => r.primary, render: (r) => `<span class="dt-strong">${esc(r.primary)}</span>` },
       { key: "words", label: "Words", align: "right", sort: (r) => r.words, render: (r) => r.words.toLocaleString("en-US") },
-      { key: "date", label: "Date", sort: (r) => r.date, render: (r) => `<span class="dt-muted">${esc(r.date)}</span>` },
+      { key: "date", label: "Date", sort: (r) => r.publishAt || r.date, render: (r) => r.status === "scheduled"
+        ? `<span class="dv-pill dv-pill-info" title="Goes live">${esc(when(r.publishAt))}</span>`
+        : r.status === "draft" ? `<span class="dv-pill dv-pill-warn">Draft</span>` : `<span class="dt-muted">${esc(r.date)}</span>` },
     ],
-    actions: (r) => r.draft ? [
-      `<a href="/admin/edit/?type=article&id=${encodeURIComponent(r.slug)}">${icon("pencil")}Edit draft</a>`,
-      `<a href="/blog/${esc(r.slug)}/" target="_blank" rel="noopener">${icon("eye")}Preview</a>`,
-      `<button data-action="review" data-slug="${esc(r.slug)}" data-rules-only="1">${icon("check")}Check rules</button>`,
-      `<button data-action="review" data-slug="${esc(r.slug)}" data-rules-only="0">${icon("sparkles")}Full review</button>`,
-      `<button data-action="approve" data-slug="${esc(r.slug)}">${icon("circle-check")}Publish</button>`,
-      `<button class="dv-menu-danger" data-action="reject" data-slug="${esc(r.slug)}" data-confirm="Delete the draft &quot;${esc(r.title)}&quot;?">${icon("trash-2")}Reject</button>`,
-    ] : [
-      `<a href="/admin/edit/?type=article&id=${encodeURIComponent(r.slug)}">${icon("pencil")}Edit article</a>`,
-      `<a href="/blog/${esc(r.slug)}/" target="_blank" rel="noopener">${icon("external-link")}Open page</a>`,
-      `<button class="dv-menu-danger" data-action="unpublish-article" data-slug="${esc(r.slug)}" data-prompt="Unpublish &quot;${esc(r.title)}&quot;? Its URL will redirect to this path (leave empty for its technology gallery):">${icon("eye-off")}Unpublish…</button>`,
-    ],
-    note: (q, total) => `${total.toLocaleString("en-US")} ${q.tab === "drafts" ? "draft" : "article"}${total === 1 ? "" : "s"}${q.q || Object.values(q.filters).some(Boolean) ? " match" : ""}.`,
-    empty: (q) => (q.tab === "drafts" ? "No drafts waiting. Everything written so far was published or rejected." : "No articles match these filters."),
+    actions: (r) => {
+      const edit = `<a href="/admin/edit/?type=article&id=${encodeURIComponent(r.slug)}">${icon("pencil")}Edit</a>`;
+      const preview = `<a href="/blog/${esc(r.slug)}/" target="_blank" rel="noopener">${icon("eye")}Preview</a>`;
+      if (r.status === "draft") return [edit, preview,
+        `<button data-schedule="${esc(r.slug)}">${icon("clock")}Approve and schedule…</button>`,
+        `<button data-publish-now="${esc(r.slug)}">${icon("rocket")}Approve and publish now</button>`,
+        `<button data-action="review" data-slug="${esc(r.slug)}" data-rules-only="1">${icon("check")}Check the rules (advice)</button>`,
+        `<button data-action="review" data-slug="${esc(r.slug)}" data-rules-only="0">${icon("sparkles")}Full review (advice)</button>`,
+        `<button class="dv-menu-danger" data-action="reject" data-slug="${esc(r.slug)}" data-confirm="Delete the draft &quot;${esc(r.title)}&quot;?">${icon("trash-2")}Reject</button>`];
+      if (r.status === "scheduled") return [edit, preview,
+        `<button data-schedule="${esc(r.slug)}" data-rescheduling="1">${icon("clock")}Change the time…</button>`,
+        `<button data-publish-now="${esc(r.slug)}" data-rescheduling="1">${icon("rocket")}Publish now</button>`,
+        `<button class="dv-menu-danger" data-unschedule="${esc(r.slug)}">${icon("undo-2")}Back to drafts</button>`];
+      return [edit, `<a href="/blog/${esc(r.slug)}/" target="_blank" rel="noopener">${icon("external-link")}Open page</a>`,
+        `<button class="dv-menu-danger" data-action="unpublish-article" data-slug="${esc(r.slug)}" data-prompt="Unpublish &quot;${esc(r.title)}&quot;? Its URL will redirect to this path (leave empty for its technology gallery):">${icon("eye-off")}Unpublish…</button>`];
+    },
+    note: (q, total) => `${total.toLocaleString("en-US")} ${q.tab === "drafts" ? "draft" : q.tab === "scheduled" ? "scheduled article" : "article"}${total === 1 ? "" : "s"}${q.q || Object.values(q.filters).some(Boolean) ? " match" : ""}.`,
+    empty: (q) => q.tab === "drafts" ? "No drafts. Write an article to start one." : q.tab === "scheduled" ? "Nothing scheduled. Approve a draft and pick when it goes live." : "No articles match these filters.",
     after: (body) => wireActionButtons(body),
   });
   wireActionButtons();
+
+  // ── Write an article ──
+  const writer = document.getElementById("writer")!;
+  const writerBackdrop = document.getElementById("writer-backdrop")!;
+  const brief = document.getElementById("brief") as HTMLTextAreaElement;
+  const openWriter = () => { writer.hidden = false; writerBackdrop.hidden = false; brief.focus(); };
+  const closeWriter = () => { writer.hidden = true; writerBackdrop.hidden = true; };
+  document.querySelectorAll("[data-open-writer]").forEach((b) => b.addEventListener("click", openWriter));
+  document.querySelectorAll("[data-close-writer]").forEach((b) => b.addEventListener("click", closeWriter));
+  writerBackdrop.addEventListener("click", closeWriter);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !writer.hidden) closeWriter(); });
+  document.querySelectorAll<HTMLButtonElement>("[data-idea]").forEach((b) => b.addEventListener("click", () => {
+    brief.value = (brief.value.trim() ? `${brief.value.trim()}\n` : "") + `Target the search query "${b.dataset.idea}".`;
+    brief.focus();
+  }));
+  if (params.get("write") === "1") openWriter();
+  document.getElementById("writer-start")!.addEventListener("click", async () => {
+    const err = document.getElementById("writer-error")!;
+    err.hidden = true;
+    const model = (document.querySelector<HTMLInputElement>('input[name="model"]:checked'))?.value;
+    if (brief.value.trim().length < 10) { err.textContent = "Write a brief of at least a sentence."; err.hidden = false; return; }
+    try {
+      const r = await devCall("job-start", { job: "write-article", param: { brief: brief.value, model } });
+      toast("Writing started. The draft appears under Drafts when it is done.");
+      followJob(r.unit, r.label);
+    } catch (e) {
+      err.textContent = (e as Error).message;
+      err.hidden = false;
+    }
+  });
+
+  // ── Approve and schedule / publish now / back to drafts ──
+  const dialog = document.getElementById("schedule") as HTMLDialogElement;
+  const atInput = document.getElementById("schedule-at") as HTMLInputElement;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const localValue = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  // datetime-local has no zone: add the browser's offset (the machine that runs the timer).
+  const withOffset = (value: string) => {
+    const off = -new Date(value).getTimezoneOffset();
+    return `${value}${off >= 0 ? "+" : "-"}${pad(Math.floor(Math.abs(off) / 60))}:${pad(Math.abs(off) % 60)}`;
+  };
+  let target: { slug: string; rescheduling: boolean } | null = null;
+  const run = async (fn: () => Promise<{ output?: string; unit?: string; label?: string }>) => {
+    const out = document.getElementById("action-output")!;
+    try {
+      const r = await fn();
+      out.textContent = r.output || "Done.";
+      toast(String(r.output || "Done").split("\n").filter(Boolean).at(-1)!.slice(0, 160));
+      if (r.unit) followJob(r.unit, r.label);
+      else setTimeout(() => location.reload(), 900);
+    } catch (e) {
+      out.textContent = (e as Error).message;
+      toast(`Failed: ${(e as Error).message}`);
+    }
+  };
+  const schedule = async (slug: string, rescheduling: boolean, now: boolean) => {
+    if (rescheduling) await devCall("unschedule-article", { slug });
+    return devCall("schedule-article", now ? { slug, now: true } : { slug, at: withOffset(atInput.value) });
+  };
+  document.getElementById("articles-table")!.addEventListener("click", (e) => {
+    const t = e.target as HTMLElement;
+    const sch = t.closest<HTMLElement>("[data-schedule]");
+    if (sch) {
+      target = { slug: sch.dataset.schedule!, rescheduling: sch.dataset.rescheduling === "1" };
+      const row = rows.find((r) => r.slug === target!.slug);
+      document.getElementById("schedule-article")!.textContent = row?.title ?? target.slug;
+      document.getElementById("schedule-title")!.textContent = target.rescheduling ? "Change when it goes live" : "Approve and schedule";
+      const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1); tomorrow.setHours(9, 0, 0, 0);
+      atInput.value = row?.publishAt ? localValue(new Date(row.publishAt)) : localValue(tomorrow);
+      atInput.min = localValue(new Date());
+      document.getElementById("schedule-error")!.hidden = true;
+      dialog.showModal();
+      return;
+    }
+    const now = t.closest<HTMLElement>("[data-publish-now]");
+    if (now) {
+      const row = rows.find((r) => r.slug === now.dataset.publishNow);
+      if (confirm(`Publish "${row?.title}" now? The site is built and deployed right away.`)) run(() => schedule(now.dataset.publishNow!, now.dataset.rescheduling === "1", true));
+      return;
+    }
+    const back = t.closest<HTMLElement>("[data-unschedule]");
+    if (back) run(() => devCall("unschedule-article", { slug: back.dataset.unschedule! }));
+  });
+  document.getElementById("schedule-save")!.addEventListener("click", () => {
+    const err = document.getElementById("schedule-error")!;
+    if (!atInput.value) { err.textContent = "Pick a date and time."; err.hidden = false; return; }
+    if (new Date(atInput.value).getTime() < Date.now() - 60_000) { err.textContent = "That time has passed: pick a later one, or publish now."; err.hidden = false; return; }
+    const t = target!;
+    dialog.close();
+    run(() => schedule(t.slug, t.rescheduling, false));
+  });
+  document.getElementById("schedule-now")!.addEventListener("click", () => {
+    const t = target!;
+    dialog.close();
+    run(() => schedule(t.slug, t.rescheduling, true));
+  });
 </script>

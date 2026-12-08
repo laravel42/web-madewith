@@ -25,6 +25,8 @@ for (const [id, job] of Object.entries(JOBS)) {
             <span>{job.label}</span>
             {job.param === "video" ? (
               <button class="dv-btn" data-action="job-start" data-job={id} data-prompt="YouTube video id (11 characters)" data-prompt-into="param">Run…</button>
+            ) : job.param === "brief" ? (
+              <a class="dv-btn" href="/admin/blog/?write=1">Write…</a>
             ) : job.param === "count" ? (
               <button class="dv-btn" data-action="job-start" data-job={id} data-prompt="How many articles (1-10)?" data-prompt-default="3" data-prompt-into="param">Run…</button>
             ) : (

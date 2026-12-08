@@ -49,10 +49,17 @@ export interface ArticleRow {
   primary: string;
   words: number;
   draft: boolean;
+  /** When an approved article goes live (ISO 8601), set by workers/posts/approve.py. */
+  publishAt: string;
+  status: "draft" | "scheduled" | "published";
   modified: number;
 }
 
 export function articles(): ArticleRow[] {
+  // An approved article with a publishAt is scheduled until a production build
+  // has published it (its page is in the ledger), even once its time has passed.
+  const ledgerPath = join(ROOT, "src", "config", "published-content.json");
+  const live = new Set(existsSync(ledgerPath) ? Object.keys(JSON.parse(readFileSync(ledgerPath, "utf8"))) : []);
   return walk(BLOG, ".md")
     .map((path) => {
       const text = readFileSync(path, "utf8");
@@ -66,22 +73,14 @@ export function articles(): ArticleRow[] {
         primary: field(text, "primaryTechnology"),
         words: body.split(/\s+/).filter(Boolean).length,
         draft: /^draft: true$/m.test(text),
+        publishAt: field(text, "publishAt"),
+        status: /^draft: true$/m.test(text) ? "draft" as const
+          : field(text, "publishAt") && !live.has(`/blog/${field(text, "slug")}/`) ? "scheduled" as const : "published" as const,
         modified: statSync(path).mtimeMs,
       };
     })
     .sort((a, b) => b.date.localeCompare(a.date) || b.modified - a.modified);
 }
-
-export interface ReviewVerdict {
-  at: string;
-  slug: string;
-  decision: "publish" | "reject";
-  reasons: string[];
-  dry_run?: boolean;
-}
-
-export const reviewLog = (limit = 60): ReviewVerdict[] =>
-  jsonl<ReviewVerdict>(join(ROOT, "workers", "logs", "blog-review.log")).reverse().slice(0, limit);
 
 export const writtenTopics = () =>
   jsonl<{ date: string; slug: string; title: string; query: string }>(
@@ -195,7 +194,7 @@ export function deploys(limit = 5): DeployRun[] {
   return runs.reverse().slice(0, limit);
 }
 
-export interface SiteTotals { galleries: number; projectPages: number; uniqueProjects: number; videos: number; articles: number; drafts: number }
+export interface SiteTotals { galleries: number; projectPages: number; uniqueProjects: number; videos: number; articles: number; drafts: number; scheduled: number }
 
 export function siteTotals(listedVideos: number): SiteTotals {
   const slugs = (JSON.parse(readFileSync(join(ROOT, "src", "config", "domain-catalog.json"), "utf8")) as Array<{ slug: string }>).map((d) => d.slug);
@@ -210,7 +209,7 @@ export function siteTotals(listedVideos: number): SiteTotals {
     for (const p of projects) unique.add((p.fullName ?? "").toLowerCase());
   }
   const all = articles();
-  return { galleries, projectPages, uniqueProjects: unique.size, videos: listedVideos, articles: all.filter((a) => !a.draft).length, drafts: all.filter((a) => a.draft).length };
+  return { galleries, projectPages, uniqueProjects: unique.size, videos: listedVideos, articles: all.filter((a) => a.status === "published").length, drafts: all.filter((a) => a.draft).length, scheduled: all.filter((a) => a.status === "scheduled").length };
 }
 
 export function readJsonFile<T>(rel: string, fallback: T): T {
