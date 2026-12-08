@@ -5,7 +5,9 @@
 import AdminLayout from "../layouts/AdminLayout.astro";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { readSeo, readVisits, searchVisits } from "../api/seo.mjs";
+import { readSeo, readVisits, scoreIndex, scoreOf, searchVisits } from "../api/seo.mjs";
+import { videoSlug } from "../../lib/video-view";
+import { readdirSync } from "node:fs";
 import { icon } from "../lib/icons";
 
 type Month = { month: string; keywords: number; traffic: number };
@@ -31,6 +33,24 @@ for (const g of new Set((seo?.keywords ?? []).map((k) => k.path.match(/^\/([^/]+
 }
 // An article helps only where people want an answer, not one project: not the project's
 // own name, informational or commercial, already near page 1 (4–30), with real demand.
+// The saved SEO score of the page that ranks (the editors' SEO cards, the bulk jobs), when there is one:
+// project pages by repo, articles by slug, galleries by technology, videos by id.
+const scores = scoreIndex(ROOT);
+const videoIdBySlug = new Map<string, string>();
+for (const f of existsSync(join(ROOT, "src", "data", "videos")) ? readdirSync(join(ROOT, "src", "data", "videos")).filter((x) => x.endsWith(".json")) : []) {
+  try { for (const v of JSON.parse(readFileSync(join(ROOT, "src", "data", "videos", f), "utf8")).videos ?? []) videoIdBySlug.set(videoSlug(v), v.id); } catch { /* skip */ }
+}
+function pageScore(path: string): number | null {
+  const repo = repoByPath.get(path);
+  if (repo) return scoreOf(scores, "project", repo);
+  const blog = path.match(/^\/blog\/([^/]+)\/$/)?.[1];
+  if (blog) return scoreOf(scores, "article", blog);
+  const video = path.match(/^\/video\/([^/]+)\/$/)?.[1];
+  if (video && videoIdBySlug.has(video)) return scoreOf(scores, "video", videoIdBySlug.get(video)!);
+  const gallery = path.match(/^\/([^/]+)\/$/)?.[1];
+  if (gallery && techOf.has(gallery)) return scoreOf(scores, "technology", gallery);
+  return null;
+}
 const keywordRows = (seo?.keywords ?? []).map((k) => {
   const m = k.path.match(/^\/([^/]+)\/(project|video)?\/?([^/]*)\/?$/);
   const isProject = k.path.includes("/project/");
@@ -41,7 +61,7 @@ const keywordRows = (seo?.keywords ?? []).map((k) => {
     : k.path.startsWith("/blog/") ? `/admin/edit/?type=article&id=${encodeURIComponent(k.path.split("/")[2] || "")}`
     : m && !m[2] && techOf.has(m[1]) && !m[3] ? `/admin/domains/${m[1]}/` : "";
   const article = !projectName && ["informational", "commercial"].includes(k.intent) && (k.position ?? 99) >= 4 && (k.position ?? 99) <= 30 && k.volume >= 50;
-  return { ...k, updated: k.updated || seo?.fetchedAt || "", kind: projectName ? "project name" : isProject ? "project page" : k.path.startsWith("/blog/") ? "blog" : "gallery or other", edit, article };
+  return { ...k, pageSeo: pageScore(k.path), updated: k.updated || seo?.fetchedAt || "", kind: projectName ? "project name" : isProject ? "project page" : k.path.startsWith("/blog/") ? "blog" : "gallery or other", edit, article };
 });
 
 const n = (v: number) => v.toLocaleString("en-US");
@@ -135,8 +155,9 @@ const trBars = visits ? bars(visits.months.map((m) => ({ month: m.month, value: 
 <script>
   import { devCall, esc, followJob, toast } from "../scripts/dev-actions";
   import { createTable, updatedCell, updatedSort } from "../scripts/data-table";
+  import { seoRing } from "../scripts/seo-ring";
 
-  type Row = { keyword: string; volume: number; intent: string; position: number | null; previous: number | null; change: string; traffic: number; url: string; path: string; kind: string; edit: string; article: boolean; updated: string };
+  type Row = { keyword: string; volume: number; intent: string; position: number | null; previous: number | null; change: string; traffic: number; url: string; path: string; kind: string; edit: string; article: boolean; updated: string; pageSeo: number | null };
   const n = (v: number) => v.toLocaleString("en-US");
 
   // Refresh: free balance check first, then the paid fetch after a yes.
@@ -189,6 +210,7 @@ const trBars = visits ? bars(visits.months.map((m) => ({ month: m.month, value: 
         { key: "position", label: "Position", align: "right", sort: (r) => r.position ?? 999, render: (r) => `${r.position ?? "—"} ${change(r)}` },
         { key: "volume", label: "Searches / mo", align: "right", sort: (r) => r.volume, render: (r) => n(r.volume) },
         { key: "traffic", label: "Est. clicks", align: "right", sort: (r) => r.traffic, render: (r) => n(r.traffic) },
+        { key: "pageSeo", label: "Page SEO", sort: (r) => r.pageSeo ?? -1, render: (r) => seoRing(r.pageSeo) },
         { key: "page", label: "Page", sort: (r) => r.path, render: (r) => `<a class="dt-sub hover:underline" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.path)}</a>` },
         { key: "updated", label: "Updated", sort: (r) => updatedSort(r.updated), render: (r) => updatedCell(r.updated) },
         { key: "intent", label: "Intent", hidden: true, sort: (r) => r.intent, render: (r) => `<span class="dt-muted">${esc(r.intent)}</span>` },
