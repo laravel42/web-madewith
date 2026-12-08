@@ -7,6 +7,10 @@ export default defineConfig({
   functions: {
     // Catalog totals for a signed-in Neon Auth user (functions/catalog.ts).
     catalog: { name: "Catalog stats", source: "./functions/catalog.ts" },
+    // The site's public forms, reached through CloudFront with an origin secret
+    // (functions/forms.ts). Tables: submissions, newsletter_subscribers, form_rate_limits.
+    submissions: { name: "Project submissions", source: "./functions/submissions.ts", env: formsEnv() },
+    newsletter: { name: "Newsletter signups", source: "./functions/newsletter.ts", env: formsEnv() },
   },
   // Branch policy: per-branch tuning
   branch: (branch) => {
@@ -23,3 +27,13 @@ export default defineConfig({
     return {};
   },
 });
+
+// Env for the form Functions, read from the file passed to `neon deploy --env .env`.
+// PostHog mirroring is optional: without a token the records are only stored.
+function formsEnv() {
+  return {
+    FORMS_ORIGIN_SECRET: { value: process.env.FORMS_ORIGIN_SECRET, required: true },
+    POSTHOG_PROJECT_TOKEN: { value: process.env.POSTHOG_PROJECT_TOKEN || process.env.PUBLIC_POSTHOG_PROJECT_TOKEN, required: false },
+    POSTHOG_HOST: { value: process.env.POSTHOG_HOST || process.env.PUBLIC_POSTHOG_HOST, required: false },
+  } as const;
+}
