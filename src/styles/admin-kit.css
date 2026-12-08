@@ -414,3 +414,21 @@
 .mw-admin .dt-check input::before, .mw-admin .dt-check input::after,
 .mw-admin .dv-check input::before, .mw-admin .dv-check input::after { content: none !important; display: none !important; }
 }
+
+  /* SEO score card (the content and technology editors): a ring for the score, one line per check. */
+  .dv-seo-ring { --p: 0; --c: var(--primary); position: relative; flex: none; width: 64px; height: 64px; border-radius: 9999px;
+    background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--muted) 0); display: grid; place-items: center; }
+  .dv-seo-ring::before { content: ""; position: absolute; inset: 6px; border-radius: 9999px; background: var(--card); }
+  .dv-seo-ring span { position: relative; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--foreground); }
+  .dv-seo-checks { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .dv-seo-checks li { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; }
+  .dv-seo-checks li > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .dv-seo-checks li > div span { color: var(--muted-foreground); }
+  .dv-seo-checks li > span { flex: none; margin-top: 1px; }
+  .dv-seo-good { color: var(--success, #22c55e); }
+  .dv-seo-warn { color: var(--warning, #f59e0b); }
+  .dv-seo-bad { color: var(--destructive); }
+  /* "Fix SEO with AI": yellow, dark text, in both themes. */
+  .dv-fix-ai { background: #facc15 !important; border-color: #eab308 !important; color: #1c1917 !important; font-weight: 600; }
+  .dv-fix-ai:hover:not(:disabled) { background: #eab308 !important; }
+  .dv-fix-ai:disabled { opacity: 0.55; }

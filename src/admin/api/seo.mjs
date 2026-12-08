@@ -381,6 +381,14 @@ facts. The page template already links the gallery and similar projects, so link
 characters and say what the viewer learns. The Summary should be 250-600 words, scannable (## headings, short lists), cover the
 key concepts and terms people search for, and stay faithful to the video.`,
   },
+  technology: {
+    what: "a technology gallery page: the ranked list of open-source projects made with one technology. The title is the page's title tag; the description is its meta description; the main text is the page's visible text (hero eyebrow, H1 title and subcopy, category filters, project cards, and any sections under them), converted to Markdown",
+    guide: `People search for examples of what is built with the technology: "<tech> projects", "open source <tech> apps", "made with
+<tech>", "<tech> examples". The title (50-60 characters) and meta description (140-160) should promise that list and say what
+makes it useful (how many projects, ranked by GitHub stars, updated daily). The hero H1 and subcopy carry the main phrase and
+answer the intent at once. Most of the page is project cards: judge whether the copy around them (hero, intro, category names)
+gives search engines and AI answers enough context, and suggest copy for those fields only; never ask to rewrite the cards.`,
+  },
 };
 
 /** opts (for comparisons): { model, endpoint: an OpenAI-compatible /v1 URL, token, save: false }. */
@@ -729,4 +737,74 @@ Keep every accurate sentence of the current text that already does its section's
 export function writeScore(root, result) {
   fs.mkdirSync(join(dir(root), "scores"), { recursive: true });
   fs.writeFileSync(join(dir(root), "scores", `${scoreFile(result.key)}.json`), JSON.stringify(result));
+}
+
+// ── Apply a score's fixes to a technology gallery page (its editor's "Fix SEO with AI") ──
+// Rewrites only the copy the gallery editor owns: title tag, meta description, hero eyebrow,
+// H1 title, subcopy (with its {total} placeholder kept) and the footer text (Markdown under the
+// gallery). Same writer as the project fix. opts.catalog: the page's top project cards, the only
+// projects the footer text may name.
+export async function fixTechnology(root, slug, current, score, opts = {}) {
+  const catalog = JSON.parse(fs.readFileSync(join(root, "src", "config", "domain-catalog.json"), "utf8"));
+  const d = catalog.find((x) => x.slug === slug);
+  if (!d) throw new Error(`no technology ${slug}`);
+  const tech = d.techName || slug;
+  const keep = score.checks.filter((c) => c.status === "good");
+  const fix = score.checks.filter((c) => c.status !== "good");
+  const prompt = `You are editing the copy of one technology gallery page on MadeWithWhat (madewithwhat.net): the ranked list
+of open-source projects made with ${tech} (${current.total || "hundreds of"} projects, ranked by GitHub stars, updated daily). An SEO
+review graded it ${score.score}/100. Raise the score: fix what the review flags WITHOUT losing what it rates good. The project
+cards below the hero are generated; you only write the fields below.
+
+## Current copy
+Title tag: ${current.seoTitle || "(generated)"}
+Meta description: ${current.seoDescription || "(generated)"}
+Hero eyebrow (small line above the H1): ${current.eyebrow || "(none)"}
+Hero H1 title: ${current.heroTitle || "(none)"}
+Hero subcopy: ${current.tagline || "(none)"}
+Footer text (Markdown under the gallery, after the blog and video strips):
+${current.footerMd || "(none yet)"}
+
+## The gallery's top projects (the only projects you may name)
+${opts.catalog || "(not given: name no projects)"}
+
+## What the review says
+${score.summary}
+Keep (rated good): ${keep.map((c) => c.name).join("; ") || "-"}
+Fix:
+${fix.map((c) => `- [${c.status}] ${c.name}: ${c.detail}`).join("\n") || "- (none)"}
+Suggestions:
+${score.suggestions.map((x) => `- ${x}`).join("\n") || "- (none)"}
+The footer text is where depth, a direct answer, a short FAQ or a table belong. Skip any fix that needs data you do not have.
+
+## What to return
+- title: 50-60 characters (count them): "${tech}" early and the promise of the page (open-source projects made with ${tech}).
+  No site name.
+- metaDescription: 150-158 characters (count them): what the list is, how it is ranked, why it is useful. No ellipsis, no quotes.
+- eyebrow: 2-5 words, plain text.
+- heroTitle: the H1, 30-70 characters, with ${tech} and the main search phrase, plain text.
+- tagline: 1-2 sentences, 120-240 characters, plain text; write {total} where the project count goes (the page fills it in).
+- footerMd: 350-550 words of Markdown, no H1 (the page has one): open with a direct 40-60 word answer to "what is built
+  with ${tech}?", then ## sections such as what ${tech} is used for, what people build with it (by category, naming only
+  projects from the list above, linked as Markdown with their paths), how this gallery ranks and updates them, and a short
+  "## FAQ" with 3-4 questions people search: each question its own "### " heading (not bold text), its answer the paragraph
+  under it. Only ## and ### headings, ## for sections and ### only inside one. A small table is fine when every cell comes
+  from the list above. Write {total} for the project count. Keep what is accurate in the current footer text.
+Do not invent numbers, awards, companies, versions or claims; only general, well-known facts about ${tech} itself.`;
+  const started = Date.now();
+  const { out, model } = await fixJson(root, prompt, { type: "object", properties: { title: { type: "string" }, metaDescription: { type: "string" }, eyebrow: { type: "string" }, heroTitle: { type: "string" }, tagline: { type: "string" }, footerMd: { type: "string" } }, required: ["title", "metaDescription", "eyebrow", "heroTitle", "tagline", "footerMd"], additionalProperties: false }, { writer: opts.writer });
+  const clean = (t) => String(t || "").replace(/[\u2010\u2011]/g, "-").replace(/[\u00a0\u202f\u2009]/g, " ").replace(/^["']|["']$/g, "").trim();
+  const result = { title: clean(out.title), metaDescription: clean(out.metaDescription), eyebrow: clean(out.eyebrow), heroTitle: clean(out.heroTitle), tagline: clean(out.tagline),
+    footerMd: String(out.footerMd || "").replace(/[\u2010\u2011]/g, "-").replace(/[\u00a0\u202f\u2009]/g, " ").replace(/^#\s+.*\n+/, "").trim() };
+  if (!result.title || !result.metaDescription || !result.heroTitle) throw new Error("the model returned an empty rewrite; try again");
+  const warnings = [];
+  if (result.title.length < 45 || result.title.length > 60) warnings.push(`Title tag is ${result.title.length} characters (aim for 50-60; the site cuts it at 60)`);
+  if (result.metaDescription.length < 140 || result.metaDescription.length > 160) warnings.push(`Meta description is ${result.metaDescription.length} characters (aim for 150-160)`);
+  if (current.tagline?.includes("{total}") && !result.tagline.includes("{total}")) warnings.push("The subcopy lost its {total} placeholder");
+  const footerWords = result.footerMd.split(/\s+/).filter(Boolean).length;
+  if (footerWords < 250 || footerWords > 700) warnings.push(`Footer text is ${footerWords} words (aim for 350-550)`);
+  if (/^\*\*[^*\n]+\?\*\*\s*$/m.test(result.footerMd)) warnings.push("FAQ questions are bold text, not ### headings");
+  const invented = inventedFacts(Object.values(result).join("\n"), `${Object.values(current).join("\n")}\n${opts.catalog || ""}`, [Number(current.total) || 0]);
+  if (invented.length) warnings.push(`Not in the current copy, check before saving: ${invented.join(", ")}`);
+  return { ...result, warnings, model, seconds: Math.round((Date.now() - started) / 1000) };
 }

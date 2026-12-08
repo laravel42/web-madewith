@@ -10,7 +10,7 @@ import fs from "node:fs";
 import net from "node:net";
 import os from "node:os";
 import { join } from "node:path";
-import { envValue, findIdeas, fixProject, pageTitleTag, readScore, readSeo, refreshSeo, scoreContent, scoreIndex, scoreKey, scoreOf, seoBalance } from "./seo.mjs";
+import { envValue, findIdeas, fixProject, fixTechnology, pageTitleTag, readScore, readSeo, refreshSeo, scoreContent, scoreIndex, scoreKey, scoreOf, seoBalance } from "./seo.mjs";
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,180}$/;
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -30,6 +30,9 @@ export const JOBS = {
   // a rewrite is saved only when Gemini grades it higher than the page's current score.
   "fix-seo": { label: "Fix SEO with AI: projects with 500+ stars scoring below 80", group: "Site", cmd: "bun workers/utils/fix-pages.mjs --min-stars 500 --below 80 --workers 2",
     confirm: "Rewrite the summary, About text, title tag and meta description of every project with 500+ stars whose saved SEO score is below 80, with Claude Opus 5.5 (Claude plan) and Gemini 3.8 Flash grading (Cursor plan)? About a minute per project, two at a time. A rewrite is saved only when it scores higher." },
+  // workers/utils/fix-technologies.mjs: resumable; galleries with footer text scoring 80+ are skipped.
+  "fill-technologies": { label: "Fill technology pages with AI: title, meta, hero and footer text", group: "Site", cmd: "bun workers/utils/fix-technologies.mjs --below 80 --workers 2",
+    confirm: "Write the title tag, meta description, hero copy and footer text of every technology gallery that has no footer text or scores below 80, with Claude Opus 5.5 (Claude plan) and Gemini 3.8 Flash grading (Cursor plan)? About a minute per gallery, two at a time. A rewrite is saved only when it scores higher (or, with no footer yet, no lower)." },
   "check-categories": { label: "Check project categories with AI (next 1,000)", group: "Projects", cmd: `${PY} workers/projects/category_check.py --limit 1000` },
   "videos-scrape": { label: "Find new videos", group: "Videos", cmd: "bun run pipeline videos:scrape" },
   "videos-publish": { label: "Transcribe, summarise and publish videos", group: "Videos", cmd: "bun run pipeline videos:publish" },
@@ -516,7 +519,7 @@ export async function handleDevAdmin(req, res, root) {
         case "seo": return send(res, 200, { snapshot: readSeo(root) });
         case "seo-score": {
           const kind = q.get("type") || "article", id = q.get("id") || q.get("slug") || "";
-          return send(res, 200, { score: ["article", "project", "video"].includes(kind) && id ? readScore(root, scoreKey(kind, id)) : null });
+          return send(res, 200, { score: ["article", "project", "video", "technology"].includes(kind) && id ? readScore(root, scoreKey(kind, id)) : null });
         }
         case "seo-balance": return send(res, 200, { balance: await seoBalance(root) });
         case "status": {
@@ -558,7 +561,16 @@ export async function handleDevAdmin(req, res, root) {
         // Rewrites a project's summary, About text, title tag and meta description (Claude Opus 5.5 through Cursor, or gpt-oss-20b in LM Studio) from
         // its saved SEO score; the editor fills its fields and saves only when the editor does.
         const id = String(body.id || "");
-        if (body.type !== "project" || !/^[\w.-]+\/[\w.-]+$/.test(id)) return send(res, 400, { error: "fixing works on project pages" });
+        if (body.type === "technology") {
+          // A gallery page: rewrites its title tag, meta description and hero copy; the editor saves them.
+          if (!SLUG.test(id)) return send(res, 400, { error: "bad technology" });
+          const tscore = readScore(root, scoreKey("technology", id));
+          if (!tscore) return send(res, 400, { error: "score the page first" });
+          const cur = Object.fromEntries(["seoTitle", "seoDescription", "eyebrow", "heroTitle", "tagline"].map((k) => [k, String(body[k] || "").slice(0, 600)]));
+          return send(res, 200, await fixTechnology(root, id, { ...cur, footerMd: String(body.footerMd || "").slice(0, 20000), total: Number(body.total) || 0 },
+            tscore, { catalog: String(body.catalog || "").slice(0, 8000) }));
+        }
+        if (body.type !== "project" || !/^[\w.-]+\/[\w.-]+$/.test(id)) return send(res, 400, { error: "fixing works on project and technology pages" });
         const score = readScore(root, scoreKey("project", id));
         if (!score) return send(res, 400, { error: "score the page first" });
         const current = { name: String(body.name || ""), category: String(body.category || ""), desc: String(body.desc || ""), descriptionMd: String(body.descriptionMd || ""),
@@ -585,7 +597,14 @@ export async function handleDevAdmin(req, res, root) {
           if (kind === "project") input.keyphrase = String(body.name || input.title);
           // The editor sends the title tag read from the rendered page; otherwise rebuild it.
           if (!body.titleIsTag) input.title = pageTitleTag(kind, input.title, tech);
-        } else return send(res, 400, { error: "type must be article, project or video" });
+        } else if (kind === "technology") {
+          // A gallery page: the editor sends its title tag and meta description (typed or as rendered)
+          // and the page's visible text as Markdown; the main phrase is the technology's name.
+          const d = JSON.parse(fs.readFileSync(join(root, "src", "config", "domain-catalog.json"), "utf8")).find((x) => x.slug === id);
+          if (!SLUG.test(id) || !d) return send(res, 400, { error: `no technology ${id}` });
+          input.keyphrase = d.techName || id;
+          input.context = `the /${id}/ gallery: open-source projects made with ${d.techName || id}, ranked by GitHub stars.`;
+        } else return send(res, 400, { error: "type must be article, project, video or technology" });
         if (input.body.length < 200) return send(res, 400, { error: "the main text is too short to score" });
         // The Score button grades through Cursor's agent CLI (Gemini 3.8 Flash, on the Cursor plan);
         // SCORE_CURSOR_MODEL=off in .env uses the API scorer (scoreProvider) instead, as the bulk

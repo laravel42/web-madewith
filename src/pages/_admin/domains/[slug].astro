@@ -46,6 +46,14 @@ const { slug } = Astro.params;
 
 
 
+      <section class="kf-card">
+        <div class="kf-head"><h2 class="kf-title" id="footer-title">Footer text</h2><p class="kf-desc">Markdown shown under the gallery, after the blog and video strips: an introduction to the technology and what people build with it, for readers and search engines. Use ## and ### headings (the page has its own H1); write {"{total}"} for the project count; about 350-550 words.</p></div>
+        <div class="kf-body">
+          <!-- Not inside a <label>: a click anywhere in the editor would press its first toolbar button. -->
+          <textarea id="f-footerMd" class="dv-input dv-md" spellcheck="true" aria-labelledby="footer-title"></textarea>
+        </div>
+      </section>
+
       <section class="kf-card overflow-hidden">
         <div class="kf-head"><h2 class="kf-title">Projects</h2><p class="kf-desc">Switch a project off to leave it out of the published gallery.</p></div>
         <div class="overflow-x-auto mw-scroll">
@@ -57,6 +65,15 @@ const { slug } = Astro.params;
       </section>
      </div>
      <aside class="kf-tray" aria-label="Gallery settings">
+      <section class="kf-card" id="seo-card">
+        <div class="kf-head"><h2 class="kf-title">SEO score</h2></div>
+        <div class="kf-body">
+          <div id="seo-result"><p class="dv-muted-sm" style="margin:0;">Not scored yet.</p></div>
+          <button class="dv-button dv-primary" id="seo-run" type="button" style="width:100%; margin-top:16px;">Score this page</button>
+          <button class="dv-button dv-fix-ai" id="seo-fix" type="button" style="width:100%; margin-top:8px;" disabled title="Score the page first">Fix SEO with AI</button>
+          <div id="seo-fix-note"></div>
+        </div>
+      </section>
       <section class="kf-card">
         <div class="kf-head"><h2 class="kf-title">URL &amp; meta</h2><p class="kf-desc">Where the gallery lives and what search results show.</p></div>
         <div class="kf-body">
