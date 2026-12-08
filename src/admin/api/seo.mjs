@@ -438,13 +438,23 @@ async function claudeJson(root, prompt, schema, model, timeoutMs = 600_000) {
   }
 }
 
-/** The SEO fix's writer: with { claude: model } the Claude Code CLI (the bulk fix script);
- *  otherwise a Cursor model (SEO_FIX_CURSOR_MODEL, default Claude Opus 5.5 Low, a
+/** The SEO fix's writer: with { claude: model } the Claude Code CLI (the bulk fix scripts);
+ *  otherwise Fable 5.2 through the Claude CLI, then a Cursor model (SEO_FIX_CURSOR_MODEL, default GPT-6.2 Sol Low, a
  *  different family from the Gemini grader), or LM Studio (SEO_FIX_MODEL, gpt-oss-20b) when it is
  *  "off" or Cursor fails. Returns the parsed JSON and the model that wrote it. */
 async function fixJson(root, prompt, schema, { maxTokens = 6000, temperature = 0.3, timeoutMs = 300_000, writer } = {}) {
   if (writer?.claude) return { out: (await claudeJson(root, prompt, schema, writer.claude, Math.max(timeoutMs, 600_000))).out, model: `claude/${writer.claude}` };
-  const cursorModel = envValue(root, "SEO_FIX_CURSOR_MODEL") || "claude-opus-5-5-low";
+  // The editors' button: Fable 5.2 through the Claude CLI (SEO_FIX_CLAUDE_MODEL; "off" skips it),
+  // then a Cursor model, then LM Studio.
+  const claudeModel = envValue(root, "SEO_FIX_CLAUDE_MODEL") || "claude-fable-5-2";
+  if (!writer && claudeModel !== "off") {
+    try {
+      return { out: (await claudeJson(root, prompt, schema, claudeModel, Math.max(timeoutMs, 600_000))).out, model: `claude/${claudeModel}` };
+    } catch (err) {
+      console.warn(`[seo-fix] Claude CLI failed, using Cursor: ${err.message}`);
+    }
+  }
+  const cursorModel = envValue(root, "SEO_FIX_CURSOR_MODEL") || "gpt-6.2-sol-low";
   if (cursorModel !== "off") {
     try {
       return { out: (await cursorJson(root, prompt, schema, cursorModel, timeoutMs)).out, model: `cursor/${cursorModel}` };

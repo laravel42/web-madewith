@@ -310,7 +310,7 @@ function initSeoCard(slug: string, techName: string, total: number) {
       <ul class="dv-seo-checks">${r.checks.map((c) => `<li><span class="${mark[c.status]?.[1] ?? ""}">${icon(mark[c.status]?.[0] ?? "circle-alert")}</span><div><strong>${esc(c.name)}</strong><span>${esc(c.detail)}</span></div></li>`).join("")}</ul>
       ${r.suggestions.length ? `<div class="dv-label" style="margin-top:12px;">Suggestions</div><ul class="dv-panel-list">${r.suggestions.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`;
     fixBtn.disabled = false;
-    fixBtn.title = "Rewrite the title tag, meta description, hero copy and footer text with Claude Opus 5.5 (through Cursor), from this score, and save";
+    fixBtn.title = "Rewrite the title tag, meta description, hero copy and footer text with Fable 5.2, from this score, and save";
   }
   for (const k of COPY_FIELDS) el(k).addEventListener("input", () => { if (last) render(last); });
 

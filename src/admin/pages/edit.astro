@@ -262,7 +262,7 @@ import AdminLayout from "../layouts/AdminLayout.astro";
       ${r.suggestions.length ? `<div class="dv-label" style="margin-top:12px;">Suggestions</div><ul class="dv-panel-list">${r.suggestions.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`;
   }
   let lastScore: SeoScore | null = null;
-  // "Fix SEO with AI" (projects): Claude Opus 5.5 through Cursor (gpt-oss-20b as fallback) rewrites the Summary, About text, title tag and meta description from the
+  // "Fix SEO with AI" (projects): Fable 5.2 through the Claude CLI (GPT-6.2 via Cursor, then gpt-oss-20b, as fallbacks) rewrites the Summary, About text, title tag and meta description from the
   // saved score; the rewrite is saved at once, and Undo saves the previous text back.
   const fixBox = document.getElementById("seo-fix-box")!;
   const fixBtn = document.getElementById("seo-fix") as HTMLButtonElement;
@@ -277,7 +277,7 @@ import AdminLayout from "../layouts/AdminLayout.astro";
   function syncFixButton() {
     fixBox.hidden = type !== "project";
     fixBtn.disabled = !lastScore;
-    fixBtn.title = lastScore ? "Rewrite the Summary, About text, title tag and meta description with Claude Opus 5.5 (through Cursor), from this score, and save" : "Score the page first";
+    fixBtn.title = lastScore ? "Rewrite the Summary, About text, title tag and meta description with Fable 5.2, from this score, and save" : "Score the page first";
   }
   fixBtn.addEventListener("click", async () => {
     const before = { desc: fieldEl("desc")?.value ?? "", descriptionMd: fieldEl("descriptionMd")?.value ?? "", seoTitle: fieldEl("seoTitle")?.value ?? "", seoDescription: fieldEl("seoDescription")?.value ?? "" };

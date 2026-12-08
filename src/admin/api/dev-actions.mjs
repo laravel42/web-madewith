@@ -558,7 +558,7 @@ export async function handleDevAdmin(req, res, root) {
     const slug = String(body.slug || "");
     switch (action) {
       case "seo-fix": {
-        // Rewrites a project's summary, About text, title tag and meta description (Claude Opus 5.5 through Cursor, or gpt-oss-20b in LM Studio) from
+        // Rewrites a project's summary, About text, title tag and meta description (Fable 5.2 through the Claude CLI; GPT-6.2 through Cursor or gpt-oss-20b in LM Studio as fallbacks) from
         // its saved SEO score; the editor fills its fields and saves only when the editor does.
         const id = String(body.id || "");
         if (body.type === "technology") {
