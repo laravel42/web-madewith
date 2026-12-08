@@ -25,7 +25,7 @@
     "status": "workers/.venv/bin/python workers/pipeline.py status",
     "blog:test": "workers/.venv/bin/python workers/posts/tests/run.py",
     "pipeline": "workers/.venv/bin/python workers/pipeline.py",
-    "dev": "astro dev",
+    "dev": "NODE_OPTIONS=--max-old-space-size=12288 astro dev",
     "predev": "node workers/utils/hydrate-blog.mjs",
     "prebuild": "node workers/utils/pull-data.mjs && node workers/utils/hydrate-blog.mjs",
     "build": "NODE_OPTIONS=--max-old-space-size=12288 astro build",
