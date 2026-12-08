@@ -41,7 +41,7 @@ const keywordRows = (seo?.keywords ?? []).map((k) => {
     : k.path.startsWith("/blog/") ? `/admin/edit/?type=article&id=${encodeURIComponent(k.path.split("/")[2] || "")}`
     : m && !m[2] && techOf.has(m[1]) && !m[3] ? `/admin/domains/${m[1]}/` : "";
   const article = !projectName && ["informational", "commercial"].includes(k.intent) && (k.position ?? 99) >= 4 && (k.position ?? 99) <= 30 && k.volume >= 50;
-  return { ...k, kind: projectName ? "project name" : isProject ? "project page" : k.path.startsWith("/blog/") ? "blog" : "gallery or other", edit, article };
+  return { ...k, updated: k.updated || seo?.fetchedAt || "", kind: projectName ? "project name" : isProject ? "project page" : k.path.startsWith("/blog/") ? "blog" : "gallery or other", edit, article };
 });
 
 const n = (v: number) => v.toLocaleString("en-US");
@@ -134,9 +134,9 @@ const trBars = visits ? bars(visits.months.map((m) => ({ month: m.month, value: 
 
 <script>
   import { devCall, esc, followJob, toast } from "../scripts/dev-actions";
-  import { createTable } from "../scripts/data-table";
+  import { createTable, updatedCell, updatedSort } from "../scripts/data-table";
 
-  type Row = { keyword: string; volume: number; intent: string; position: number | null; previous: number | null; change: string; traffic: number; url: string; path: string; kind: string; edit: string; article: boolean };
+  type Row = { keyword: string; volume: number; intent: string; position: number | null; previous: number | null; change: string; traffic: number; url: string; path: string; kind: string; edit: string; article: boolean; updated: string };
   const n = (v: number) => v.toLocaleString("en-US");
 
   // Refresh: free balance check first, then the paid fetch after a yes.
@@ -190,6 +190,7 @@ const trBars = visits ? bars(visits.months.map((m) => ({ month: m.month, value: 
         { key: "volume", label: "Searches / mo", align: "right", sort: (r) => r.volume, render: (r) => n(r.volume) },
         { key: "traffic", label: "Est. clicks", align: "right", sort: (r) => r.traffic, render: (r) => n(r.traffic) },
         { key: "page", label: "Page", sort: (r) => r.path, render: (r) => `<a class="dt-sub hover:underline" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.path)}</a>` },
+        { key: "updated", label: "Updated", sort: (r) => updatedSort(r.updated), render: (r) => updatedCell(r.updated) },
         { key: "intent", label: "Intent", hidden: true, sort: (r) => r.intent, render: (r) => `<span class="dt-muted">${esc(r.intent)}</span>` },
         { key: "kind", label: "Ranks with", hidden: true, sort: (r) => r.kind, render: (r) => `<span class="dt-muted">${esc(r.kind)}</span>` },
         { key: "article", label: "", render: (r) => r.article

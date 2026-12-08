@@ -133,11 +133,12 @@ export async function handleAdmin(req: Request, env: AppEnv, path: string): Prom
     if (method === "GET" && !seg[1]) {
       const overrides = await db.listDomainSettings();
       const ovMap = new Map(overrides.map((o) => [o.slug, o.data]));
+      const editedAt = new Map(overrides.map((o) => [o.slug, o.updatedAt]));
       const domains = await Promise.all(DOMAINS.map(async (d) => {
         const baseline = baselineForSlug(d.slug);
         const merged = mergeDomainSettings(baseline, ovMap.get(d.slug) ?? null);
         const published = await galleryProjectCount(store, d.slug);
-        return { slug: d.slug, techName: d.techName, group: merged.group ?? baseline.group, pageUrl: merged.pageUrl ?? baseline.pageUrl, published, hasOverrides: ovMap.has(d.slug) };
+        return { slug: d.slug, techName: d.techName, group: merged.group ?? baseline.group, pageUrl: merged.pageUrl ?? baseline.pageUrl, published, hasOverrides: ovMap.has(d.slug), settingsUpdatedAt: editedAt.get(d.slug) ?? null };
       }));
       return json({ domains });
     }

@@ -2,6 +2,8 @@
 import AdminLayout from "../../../admin/layouts/AdminLayout.astro";
 import { DOMAINS } from "../../../config/domains";
 import { getCatalog } from "../../../lib/catalog";
+import { statSync } from "node:fs";
+import { join } from "node:path";
 
 const catalogCounts = Object.fromEntries(
   DOMAINS.map((d) => {
@@ -14,15 +16,19 @@ const catalogCounts = Object.fromEntries(
 );
 
 const catalogGroups = Object.fromEntries(DOMAINS.map((d) => [d.slug, d.group]));
+// Updated: when each gallery's data last changed (src/data/<slug>.json); a settings edit can be later.
+const galleryUpdated = Object.fromEntries(DOMAINS.map((d) => {
+  try { return [d.slug, statSync(join(process.cwd(), "src", "data", `${d.slug}.json`)).mtime.toISOString()]; } catch { return [d.slug, ""]; }
+}));
 ---
 
 <AdminLayout title="Technologies" eyebrow="Content" description="Hero copy, URLs, meta tags, categories and project visibility for each technology gallery." active="domains">
   <div id="technologies-table"></div>
-  <script type="application/json" id="page-data" set:html={JSON.stringify({ counts: catalogCounts, groups: catalogGroups })} />
+  <script type="application/json" id="page-data" set:html={JSON.stringify({ counts: catalogCounts, groups: catalogGroups, updated: galleryUpdated })} />
 </AdminLayout>
 
 <script>
   import { initDomainsTable } from "../../../admin/scripts/domains-admin";
-  const { counts, groups } = JSON.parse(document.getElementById("page-data")!.textContent || "{}");
-  initDomainsTable(document.getElementById("technologies-table")!, counts, groups);
+  const { counts, groups, updated } = JSON.parse(document.getElementById("page-data")!.textContent || "{}");
+  initDomainsTable(document.getElementById("technologies-table")!, counts, groups, updated);
 </script>

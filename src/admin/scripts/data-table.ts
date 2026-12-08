@@ -245,3 +245,19 @@ export function createTable<T>(o: TableOptions<T>) {
     },
   };
 }
+
+/** The "Updated" column: today as a time, this year as "8 Dec", older with the year; the full
+ *  date and time on hover. Takes an ISO date or epoch milliseconds; empty shows a dash. */
+export function updatedCell(value?: string | number | null): string {
+  if (value === undefined || value === null || value === "") return `<span class="dt-muted">—</span>`;
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return `<span class="dt-muted">—</span>`;
+  const now = new Date();
+  const text = d.toDateString() === now.toDateString()
+    ? `Today ${d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`
+    : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", ...(d.getFullYear() === now.getFullYear() ? {} : { year: "numeric" }) });
+  return `<span class="dt-muted" title="${esc(d.toLocaleString("en-GB", { dateStyle: "full", timeStyle: "short" }))}">${esc(text)}</span>`;
+}
+
+/** Sort value for an "Updated" cell: epoch milliseconds (0 when unknown). */
+export const updatedSort = (value?: string | number | null): number => (value ? new Date(value).getTime() || 0 : 0);

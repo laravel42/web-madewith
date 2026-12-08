@@ -182,9 +182,9 @@ export class Db {
     );
   }
 
-  async listDomainSettings(): Promise<Array<{ slug: string; data: import("./domain-settings").DomainSettingsPayload }>> {
-    const rows = await this.rows<{ slug: string; data: string }>(`SELECT slug, data FROM domain_settings`);
-    return rows.map((r) => ({ slug: r.slug, data: JSON.parse(r.data) }));
+  async listDomainSettings(): Promise<Array<{ slug: string; data: import("./domain-settings").DomainSettingsPayload; updatedAt: string | null }>> {
+    const rows = await this.rows<{ slug: string; data: string; updated_at: string | null }>(`SELECT slug, data, updated_at FROM domain_settings`);
+    return rows.map((r) => ({ slug: r.slug, data: JSON.parse(r.data), updatedAt: r.updated_at }));
   }
 }
 

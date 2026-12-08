@@ -28,13 +28,13 @@ const hidden = readJsonFile<string[]>("src/config/hidden-projects.json", []);
 
 <script>
   import { devCall, esc, toast, wireActionButtons } from "../scripts/dev-actions";
-  import { createTable, type Query } from "../scripts/data-table";
+  import { createTable, updatedCell, type Query } from "../scripts/data-table";
   import { PAGE_SIZE } from "../scripts/table-pager";
   import { prepareAboutMarkdown } from "../../lib/about-markdown";
   import { icon } from "../lib/icons";
   import { seoRing } from "../scripts/seo-ring";
 
-  type Row = { repo: string; name: string; gallery: string; galleries?: string[]; mixed?: string[]; seo?: number | null; slug?: string; category?: string; stars?: number; addedAt?: string; desc?: string; website?: boolean; kind: "live" | "hidden" | "held" };
+  type Row = { repo: string; name: string; gallery: string; galleries?: string[]; mixed?: string[]; seo?: number | null; slug?: string; category?: string; stars?: number; addedAt?: string; updatedAt?: string; desc?: string; website?: boolean; kind: "live" | "hidden" | "held" };
   const page = JSON.parse(document.getElementById("page-data")!.textContent || "{}") as { hidden: string[]; galleries: Array<[string, string]> };
   const panel = document.getElementById("panel")!;
   const backdrop = document.getElementById("sheet-backdrop")!;
@@ -107,7 +107,8 @@ const hidden = readJsonFile<string[]>("src/config/hidden-projects.json", []);
       { key: "category", label: "Category", sort: true, render: (r) => (r.category ? `<span class="dt-strong">${esc(r.category)}</span>${r.mixed?.length ? ` <span class="dt-muted" title="Other galleries list it as ${esc(r.mixed.join(", "))}">+${r.mixed.length}</span>` : ""}` : r.kind === "held" ? `<span class="dt-muted">${r.website ? "has a website" : "no website"}</span>` : `<span class="dt-muted">—</span>`) },
       { key: "seo", label: "SEO", sort: true, render: (r) => seoRing(r.seo) },
       { key: "stars", label: "Stars", align: "right", sort: true, render: (r) => (r.stars !== undefined ? n(r.stars) : `<span class="dt-muted">—</span>`) },
-      { key: "added", label: "Added", sort: true, render: (r) => `<span class="dt-muted">${esc((r.addedAt || "").slice(0, 10)) || "—"}</span>` },
+      { key: "added", label: "Added", sort: true, render: (r) => updatedCell(r.addedAt) },
+      { key: "updated", label: "Updated", sort: true, render: (r) => updatedCell(r.updatedAt) },
       { key: "desc", label: "Summary", hidden: true, render: (r) => `<span class="dt-sub" style="max-width:420px;">${esc(r.desc || "")}</span>` },
     ],
     actions: (r) => r.kind === "live" ? [

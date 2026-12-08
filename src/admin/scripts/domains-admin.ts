@@ -1,5 +1,5 @@
 import { api, esc, post, toast } from "./admin";
-import { createTable } from "./data-table";
+import { createTable, updatedCell, updatedSort } from "./data-table";
 import { icon } from "../lib/icons";
 
 const ALL_CATEGORIES = [
@@ -23,10 +23,10 @@ function groupLabel(group: unknown, slug: string, fallback: Record<string, strin
   return GROUP_LABELS[key] || key || "—";
 }
 
-type DomainRow = { slug: string; techName: string; group: string; pageUrl: string; projects: number; edited: boolean };
+type DomainRow = { slug: string; techName: string; group: string; pageUrl: string; projects: number; edited: boolean; updated: string };
 
 /** The Technologies list, on the admin's shared data table (scripts/data-table.ts). */
-export async function initDomainsTable(mount: HTMLElement, counts: Record<string, number>, groups: Record<string, string>) {
+export async function initDomainsTable(mount: HTMLElement, counts: Record<string, number>, groups: Record<string, string>, updated: Record<string, string> = {}) {
   mount.innerHTML = `<p class="dt-note">Loading…</p>`;
   let rows: DomainRow[];
   try {
@@ -36,6 +36,8 @@ export async function initDomainsTable(mount: HTMLElement, counts: Record<string
       return {
         slug, techName: String(d.techName ?? slug), group: groupLabel(d.group, slug, groups), pageUrl: String(d.pageUrl ?? ""),
         projects: Math.max(Number(d.published ?? 0), counts[slug] ?? 0), edited: !!d.hasOverrides,
+        // The later of the gallery data's change and the page settings' last edit.
+        updated: [updated[slug] || "", String(d.settingsUpdatedAt || "")].sort().at(-1) || "",
       };
     });
   } catch (e) {
@@ -62,6 +64,7 @@ export async function initDomainsTable(mount: HTMLElement, counts: Record<string
       { key: "group", label: "Category", sort: (r) => r.group, render: (r) => `<span class="dt-badge">${esc(r.group)}</span>` },
       { key: "pageUrl", label: "Page URL", render: (r) => `<a class="dt-muted hover:text-foreground hover:underline" href="${esc(r.pageUrl)}" target="_blank" rel="noopener">${esc(r.pageUrl.replace(/^https?:\/\//, ""))}</a>` },
       { key: "projects", label: "Projects", align: "right", sort: (r) => r.projects, render: (r) => r.projects.toLocaleString("en-US") },
+      { key: "updated", label: "Updated", sort: (r) => updatedSort(r.updated), render: (r) => updatedCell(r.updated) },
       { key: "status", label: "Status", sort: (r) => (r.edited ? 1 : 0), render: (r) => (r.edited ? `<span class="dv-pill dv-pill-ok">Edited</span>` : `<span class="dv-pill dv-pill-info">Default</span>`) },
     ],
     actions: (r) => [

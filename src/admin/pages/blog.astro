@@ -27,19 +27,19 @@ const catalog = (JSON.parse(readFileSync(join(ROOT, "src", "config", "domain-cat
 const coveredBy = [...all.map((a) => norm(a.title)), ...writtenTopics().map((t) => norm(t.query))].filter(Boolean);
 const seoSnapshot = readSeo(ROOT) as { keywords: Array<{ keyword: string; position: number | null; url: string }> } | null;
 const rankOf = new Map((seoSnapshot?.keywords ?? []).map((k) => [k.keyword.toLowerCase(), k]));
-const savedIdeas = (await readIdeas(ROOT)) as Array<{ slug: string; techName: string; ideas: Idea[] }>;
+const savedIdeas = (await readIdeas(ROOT)) as Array<{ slug: string; techName: string; fetchedAt: string; ideas: Idea[] }>;
 const searchedGalleries = new Set(savedIdeas.map((g) => g.slug));
 // "react vs next.js" = "next.js vs react", "alternative" = "alternatives": one row each.
 const topicKey = (k: string) => k.toLowerCase().split(/[^a-z0-9.]+/).filter((w) => w && !["to", "the", "a", "for", "free", "best"].includes(w))
   .map((w) => (w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w)).sort().join(" ");
-const bestByTopic = new Map<string, { keyword: string; volume: number; difficulty: number | null; intent: string; gallery: string; tech: string; position: number | null; url: string; score: number }>();
+const bestByTopic = new Map<string, { keyword: string; volume: number; difficulty: number | null; intent: string; gallery: string; tech: string; position: number | null; url: string; score: number; updated: string }>();
 for (const g of savedIdeas) {
   for (const i of g.ideas) {
     if (!i.fits || coveredBy.some((t) => t.includes(norm(i.keyword)))) continue;
     const rank = rankOf.get(i.keyword.toLowerCase());
     const ease = ((100 - (i.difficulty ?? 50)) / 100) ** 2;
     const boost = rank?.position && rank.position >= 4 && rank.position <= 30 ? 1.5 : 1;
-    const row = { ...i, gallery: g.slug, tech: g.techName, position: rank?.position ?? null, url: rank?.url ?? "", score: Math.round(i.volume * ease * boost) };
+    const row = { ...i, gallery: g.slug, tech: g.techName, position: rank?.position ?? null, url: rank?.url ?? "", score: Math.round(i.volume * ease * boost), updated: g.fetchedAt };
     const key = topicKey(i.keyword);
     if ((bestByTopic.get(key)?.score ?? -1) < row.score) bestByTopic.set(key, row);
   }
@@ -77,7 +77,7 @@ const unsearched = catalog.filter((d) => !searchedGalleries.has(d.slug));
   </div>
   <script type="application/json" id="ideas-data" set:html={JSON.stringify(opportunities)} />
   <pre id="action-output" class="dv-out"></pre>
-  <script type="application/json" id="page-data" set:html={JSON.stringify(all.map((a) => ({ slug: a.slug, title: a.title, date: a.date, category: a.category, primary: a.primary, words: a.words, status: a.status, publishAt: a.publishAt, seo: scoreOf(articleScores, "article", a.slug) })))} />
+  <script type="application/json" id="page-data" set:html={JSON.stringify(all.map((a) => ({ slug: a.slug, title: a.title, date: a.date, category: a.category, primary: a.primary, words: a.words, status: a.status, publishAt: a.publishAt, seo: scoreOf(articleScores, "article", a.slug), updated: a.modified })))} />
 
   <!-- Write an article: the brief and the model (workers/posts/write_article.py, a background job) -->
   <div id="writer-backdrop" class="dt-sheet-backdrop" hidden></div>
@@ -146,12 +146,12 @@ const unsearched = catalog.filter((d) => !searchedGalleries.has(d.slug));
 
 <script>
   import { devCall, esc, followJob, toast, wireActionButtons } from "../scripts/dev-actions";
-  import { createTable } from "../scripts/data-table";
+  import { createTable, updatedCell, updatedSort } from "../scripts/data-table";
   import { seoRing } from "../scripts/seo-ring";
   import { icon } from "../lib/icons";
 
   type Status = "draft" | "scheduled" | "published";
-  type Row = { slug: string; title: string; date: string; category: string; primary: string; words: number; status: Status; publishAt: string; seo: number | null };
+  type Row = { slug: string; title: string; date: string; category: string; primary: string; words: number; status: Status; publishAt: string; seo: number | null; updated: number };
   const rows = JSON.parse(document.getElementById("page-data")!.textContent || "[]") as Row[];
   const options = (key: "category" | "primary") => [...new Set(rows.map((r) => r[key]).filter(Boolean))].sort().map((v) => [v, v] as [string, string]);
   const count = (s: Status) => rows.filter((r) => r.status === s).length;
@@ -183,6 +183,7 @@ const unsearched = catalog.filter((d) => !searchedGalleries.has(d.slug));
       { key: "date", label: "Date", sort: (r) => r.publishAt || r.date, render: (r) => r.status === "scheduled"
         ? `<span class="dv-pill dv-pill-info" title="Goes live">${esc(when(r.publishAt))}</span>`
         : r.status === "draft" ? `<span class="dv-pill dv-pill-warn">Draft</span>` : `<span class="dt-muted">${esc(r.date)}</span>` },
+      { key: "updated", label: "Updated", sort: (r) => r.updated, render: (r) => updatedCell(r.updated) },
     ],
     actions: (r) => {
       const edit = `<a href="/admin/edit/?type=article&id=${encodeURIComponent(r.slug)}">${icon("pencil")}Edit</a>`;
@@ -303,7 +304,7 @@ const unsearched = catalog.filter((d) => !searchedGalleries.has(d.slug));
   });
 
   // ── Ideas tab: a fifth tab on the articles table that swaps in the ideas table ──
-  type Opportunity = { keyword: string; volume: number; difficulty: number | null; intent: string; gallery: string; tech: string; position: number | null; url: string; score: number };
+  type Opportunity = { keyword: string; volume: number; difficulty: number | null; intent: string; gallery: string; tech: string; position: number | null; url: string; score: number; updated: string };
   const nf = (v: number) => v.toLocaleString("en-US");
   const articlesMount = document.getElementById("articles-table")!;
   const ideasPanel = document.getElementById("ideas-panel")!;
@@ -349,6 +350,7 @@ const unsearched = catalog.filter((d) => !searchedGalleries.has(d.slug));
       { key: "difficulty", label: "Difficulty", align: "right", sort: (i) => i.difficulty ?? 101, render: (i) => (i.difficulty === null ? `<span class="dt-muted">—</span>` : String(i.difficulty)) },
       { key: "position", label: "We rank", align: "right", sort: (i) => i.position ?? 999, render: (i) => (i.position ? `#${i.position}` : `<span class="dt-muted">—</span>`) },
       { key: "score", label: "Opportunity", align: "right", sort: (i) => i.score, render: (i) => `<span class="dt-strong">${nf(i.score)}</span>` },
+      { key: "updated", label: "Updated", sort: (i) => updatedSort(i.updated), render: (i) => updatedCell(i.updated) },
       { key: "article", label: "", render: (i) => `<button type="button" class="dv-button" style="height:28px;padding:0 10px;font-size:12px" data-idea="${esc(`${i.gallery}|${i.keyword}`)}">Article</button>` },
     ],
     note: (q, total) => `${nf(total)} idea${total === 1 ? "" : "s"}${q.q || Object.values(q.filters).some(Boolean) ? " match" : ""}. Opportunity = searches × ease; difficulty under 30 is realistic for this site.`,

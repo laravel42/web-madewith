@@ -6,6 +6,13 @@ import { isRelevantVideo } from "../../lib/video-relevance";
 import { hasEnglishTranscript } from "../../lib/videos";
 import { videoSlug } from "../../lib/video-view";
 import { readJsonFile } from "../lib/dev-data";
+import { statSync } from "node:fs";
+import { join } from "node:path";
+
+// Updated: when the video's transcript, summary or SEO text last changed (its transcript file,
+// which edit_content.py and summaries.py rewrite), else when it was found.
+const TRANSCRIPTS = join(process.cwd(), "src", "data", "transcripts");
+const updatedOf = (id: string, fallback: string) => { try { return statSync(join(TRANSCRIPTS, `${id}.json`)).mtime.toISOString(); } catch { return fallback; } };
 
 interface RawVideo { id: string; title: string; description: string; channel?: string; views?: number; discoveredAt?: string; publishedAt?: string }
 interface RawCatalog { slug: string; techName: string; videos: RawVideo[] }
@@ -27,7 +34,7 @@ rows.sort((a, b) => (b.discoveredAt ?? "").localeCompare(a.discoveredAt ?? "") |
 const counts = rows.reduce((m, r) => ({ ...m, [r.status]: (m[r.status] ?? 0) + 1 }), {} as Record<Status, number>);
 const galleries = [...new Set(rows.map((r) => r.gallery))].sort();
 // What the table script needs, nothing more (the descriptions stay out of the page).
-const data = rows.map((r) => ({ id: r.id, title: r.title, channel: r.channel ?? "", views: r.views ?? 0, added: (r.discoveredAt ?? "").slice(0, 10), gallery: r.gallery, status: r.status, href: r.href }));
+const data = rows.map((r) => ({ id: r.id, title: r.title, channel: r.channel ?? "", views: r.views ?? 0, added: r.discoveredAt ?? "", updated: updatedOf(r.id, r.discoveredAt ?? ""), gallery: r.gallery, status: r.status, href: r.href }));
 ---
 
 <AdminLayout title="Videos" eyebrow="Content" description="YouTube videos found for each gallery, with their transcripts and summaries." active="videos">
@@ -45,11 +52,11 @@ const data = rows.map((r) => ({ id: r.id, title: r.title, channel: r.channel ?? 
 
 <script>
   import { devCall, esc, toast, wireActionButtons } from "../scripts/dev-actions";
-  import { createTable } from "../scripts/data-table";
+  import { createTable, updatedCell, updatedSort } from "../scripts/data-table";
   import { icon } from "../lib/icons";
 
   type Status = "listed" | "no-transcript" | "off-topic" | "hidden";
-  type Row = { id: string; title: string; channel: string; views: number; added: string; gallery: string; status: Status; href: string };
+  type Row = { id: string; title: string; channel: string; views: number; added: string; updated: string; gallery: string; status: Status; href: string };
   const page = JSON.parse(document.getElementById("page-data")!.textContent || "{}") as { rows: Row[]; counts: Record<Status, number>; galleries: string[] };
   const n = (v: number) => v.toLocaleString("en-US");
   const BADGE: Record<Status, [string, string]> = {
@@ -75,7 +82,8 @@ const data = rows.map((r) => ({ id: r.id, title: r.title, channel: r.channel ?? 
       { key: "title", label: "Video", fixed: true, sort: (r) => r.title.toLowerCase(), render: (r) => `<div class="dt-name"><img class="dt-thumb-wide" src="https://i.ytimg.com/vi/${encodeURIComponent(r.id)}/mqdefault.jpg" alt="" loading="lazy" width="64" height="40"><div class="min-w-0"><a class="dt-title" href="/admin/edit/?type=video&id=${encodeURIComponent(r.id)}">${esc(r.title)}</a><span class="dt-sub">${esc(r.channel)} · ${esc(r.id)}</span></div></div>` },
       { key: "gallery", label: "Gallery", sort: (r) => r.gallery, render: (r) => `<span class="dt-badge">${esc(r.gallery)}</span>` },
       { key: "views", label: "Views", align: "right", sort: (r) => r.views, render: (r) => n(r.views) },
-      { key: "added", label: "Added", sort: (r) => r.added, render: (r) => `<span class="dt-muted">${esc(r.added) || "—"}</span>` },
+      { key: "added", label: "Added", sort: (r) => updatedSort(r.added), render: (r) => updatedCell(r.added) },
+      { key: "updated", label: "Updated", sort: (r) => updatedSort(r.updated), render: (r) => updatedCell(r.updated) },
       { key: "status", label: "Status", sort: (r) => r.status, render: (r) => `<span class="${BADGE[r.status][1]}">${BADGE[r.status][0]}</span>` },
     ],
     actions: (r) => [
