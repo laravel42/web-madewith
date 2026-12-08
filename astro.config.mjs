@@ -249,6 +249,25 @@ function quietDataReloads() {
       for (const m of modules) server.moduleGraph.invalidateModule(m);
       return [];
     },
+    // A NEW or deleted file under those folders (a job saving a gallery's first settings file,
+    // a new article) reaches the pages through import.meta.glob, and Astro answers it with a bare
+    // {type: "full-reload"} (no file named) that handleHotUpdate never sees. Drop such a reload
+    // when the file event just before it was in those folders; code and page edits still reload.
+    configureServer(server) {
+      let last = { quiet: false, at: 0 };
+      server.watcher.on("all", (_event, file) => { last = { quiet: quiet.test(file), at: Date.now() }; });
+      const channels = new Set([server.ws, server.environments?.client?.hot].filter(Boolean));
+      for (const channel of channels) {
+        const send = channel.send.bind(channel);
+        channel.send = (payload, ...rest) => {
+          if (payload?.type === "full-reload") {
+            const named = String(payload.triggeredBy || payload.path || "");
+            if (named ? quiet.test(named) : last.quiet && Date.now() - last.at < 2000) return;
+          }
+          return send(payload, ...rest);
+        };
+      }
+    },
   };
 }
 
