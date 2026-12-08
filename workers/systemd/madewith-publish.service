@@ -1,0 +1,23 @@
+# Publishes scheduled blog articles once they are due: builds and deploys the
+# site (workers/posts/publish_due.py). Started every 15 minutes by
+# madewith-publish.timer; does nothing when no article is due.
+#
+#   systemctl --user enable --now madewith-publish.timer   # start + on every login
+#   systemctl --user disable --now madewith-publish.timer  # stop scheduled publishing
+#   systemctl --user list-timers madewith-publish.timer    # next run
+#
+# Each publish is logged like an admin job (workers/logs/jobs/), so it shows in
+# the admin's Jobs page.
+[Unit]
+Description=MadeWith: publish scheduled blog articles
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/secret/Code/MadeWith
+Environment=PYTHONUNBUFFERED=1
+Environment=NODE_OPTIONS=--max-old-space-size=12288
+Environment=PATH=/home/secret/.bun/bin:/home/secret/.local/share/mise/shims:/home/secret/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/home/secret/Code/MadeWith/workers/.venv/bin/python workers/posts/publish_due.py
+StandardOutput=append:/home/secret/Code/MadeWith/workers/logs/publish-due.log
+StandardError=append:/home/secret/Code/MadeWith/workers/logs/publish-due.log
+TimeoutStartSec=3600

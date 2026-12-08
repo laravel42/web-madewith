@@ -1,0 +1,12 @@
+# Every 15 minutes: publish blog articles whose scheduled time has passed
+# (madewith-publish.service). Persistent: a run missed while the machine was
+# off happens at the next boot or login.
+[Unit]
+Description=MadeWith: check for scheduled blog articles every 15 minutes
+
+[Timer]
+OnCalendar=*:0/15
+Persistent=true
+
+[Install]
+WantedBy=timers.target

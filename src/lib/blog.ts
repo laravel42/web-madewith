@@ -155,9 +155,12 @@ function articleFromParsed(path: string, data: Record<string, unknown>, body: st
   const slug = String(data.slug ?? "").trim();
   const title = String(data.title ?? "").trim();
   if (!slug || !title) return null;
-  // Drafts from the nightly writer wait for approval (workers/posts/approve.py):
-  // readable in local dev, left out of the production build.
+  // Drafts wait for the editor's approval, and approved articles for their
+  // publishAt time (workers/posts/approve.py): both readable in local dev, left
+  // out of a production build until then. publish_due.py rebuilds when one is due.
   if (String(data.draft ?? "").trim() === "true" && !import.meta.env.DEV) return null;
+  const publishAt = Date.parse(String(data.publishAt ?? "").trim());
+  if (!Number.isNaN(publishAt) && publishAt > Date.now() && !import.meta.env.DEV) return null;
 
   const tags = Array.isArray(data.tags) ? data.tags.map(String) : [];
   const date = String(data.date ?? data.publication_date ?? "").trim();

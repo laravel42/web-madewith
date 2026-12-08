@@ -1,8 +1,12 @@
-"""Editorial review of the blog drafts the nightly writer leaves, with no one in the loop.
+"""Editorial review of blog drafts: advice for the editor, who decides.
 
-    workers/.venv/bin/python workers/posts/review.py             # review every draft
-    workers/.venv/bin/python workers/posts/review.py --dry-run   # show verdicts, change nothing
-    workers/.venv/bin/python workers/posts/review.py <slug> ...  # review only these drafts
+    workers/.venv/bin/python workers/posts/review.py             # verdicts for every draft
+    workers/.venv/bin/python workers/posts/review.py <slug> ...  # verdicts for these drafts
+    workers/.venv/bin/python workers/posts/review.py --apply     # old behaviour: act on the verdicts
+
+Articles are written on request from the admin and published only when the
+editor approves and schedules them (approve.py), so by default this script
+changes nothing: it prints each verdict and logs it.
 
 Each draft (frontmatter "draft: true", see approve.py) goes through:
   1. fixed rules: no "X is not affected" / "no new release" / advisory pieces,
@@ -11,9 +15,9 @@ Each draft (frontmatter "draft: true", see approve.py) goes through:
   2. an editor pass by the local model (LM Studio): would a developer searching
      for this be glad to land on it, is it specific to its technologies, does
      anything read as invented?
-A draft that passes both is published (the draft line is removed); any other is
-deleted. Never-published drafts need no redirect. Verdicts are printed and
-appended to workers/logs/blog-review.log.
+With --apply, a draft that passes both is published (the draft line is removed)
+and any other is deleted. Verdicts are printed and appended to
+workers/logs/blog-review.log.
 """
 from __future__ import annotations
 
@@ -220,10 +224,12 @@ def editor_verdict(client: OpenAI, text: str, related: list[str]) -> tuple[str, 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("slugs", nargs="*")
-    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--apply", action="store_true", help="publish passing drafts and delete the others")
+    ap.add_argument("--dry-run", action="store_true", help="the default: verdicts only (kept for old callers)")
     ap.add_argument("--rules-only", action="store_true",
                     help="skip the local model's editor pass (for drafts whose facts were checked by a stronger model)")
     args = ap.parse_args()
+    args.dry_run = not args.apply
 
     found = drafts()
     todo = {s: p for s, p in found.items() if not args.slugs or s in args.slugs}
@@ -263,7 +269,7 @@ def main() -> int:
         else:
             rejected += 1
     print(f"\nReviewed {len(todo)}: {published_count} published, {rejected} rejected"
-          + (" (dry run: nothing changed)" if args.dry_run else ""))
+          + (" (advice only: nothing changed; you decide in the admin)" if args.dry_run else ""))
     return 0
 
 
