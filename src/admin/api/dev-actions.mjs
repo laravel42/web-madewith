@@ -10,7 +10,7 @@ import fs from "node:fs";
 import net from "node:net";
 import os from "node:os";
 import { join } from "node:path";
-import { findIdeas, pageTitleTag, readScore, readSeo, refreshSeo, scoreContent, scoreIndex, scoreKey, scoreOf, seoBalance } from "./seo.mjs";
+import { envValue, findIdeas, fixProject, pageTitleTag, readScore, readSeo, refreshSeo, scoreContent, scoreIndex, scoreKey, scoreOf, seoBalance } from "./seo.mjs";
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,180}$/;
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -26,6 +26,10 @@ export const JOBS = {
   "publish-projects": { label: "Publish projects (Postgres → galleries)", group: "Projects", cmd: "bun run pipeline projects:publish" },
   // Resumable: each run checks the next 1,000 not checked yet, likeliest-wrong first.
   "score-pages": { label: "Score SEO of articles and projects with 500+ stars", group: "Site", cmd: "bun workers/utils/score-pages.mjs --min-stars 500", confirm: "Score about 7,900 pages with Gemini on the Neon AI Gateway? About $65 in Neon AI credits and two hours. Pages already scored and unchanged are skipped." },
+  // workers/utils/fix-pages.mjs: resumable (projects tried before are skipped), lowest score first;
+  // a rewrite is saved only when Gemini grades it higher than the page's current score.
+  "fix-seo": { label: "Fix SEO with AI: projects with 500+ stars scoring below 80", group: "Site", cmd: "bun workers/utils/fix-pages.mjs --min-stars 500 --below 80 --workers 2",
+    confirm: "Rewrite the summary, About text, title tag and meta description of every project with 500+ stars whose saved SEO score is below 80, with Claude Opus 5.5 (Claude plan) and Gemini 3.8 Flash grading (Cursor plan)? About a minute per project, two at a time. A rewrite is saved only when it scores higher." },
   "check-categories": { label: "Check project categories with AI (next 1,000)", group: "Projects", cmd: `${PY} workers/projects/category_check.py --limit 1000` },
   "videos-scrape": { label: "Find new videos", group: "Videos", cmd: "bun run pipeline videos:scrape" },
   "videos-publish": { label: "Transcribe, summarise and publish videos", group: "Videos", cmd: "bun run pipeline videos:publish" },
@@ -218,6 +222,9 @@ function projects(root, q, gallery, limit, offset = 0, opts = {}) {
   const files = slugs.map((slug) => [slug, join(root, "src", "data", `${slug}.json`)]).filter(([, f]) => fs.existsSync(f));
   const stamp = files.reduce((m, [, f]) => Math.max(m, fs.statSync(f).mtimeMs), 0) + files.length;
   if (!projectIndex || projectIndex.stamp !== stamp) {
+    // When each page last changed for a reader (the sitemap's dates, src/lib/page-lastmod.mjs).
+    let lastmod = {};
+    try { lastmod = JSON.parse(fs.readFileSync(join(root, "src", "config", "page-lastmod.json"), "utf8")); } catch { /* none yet */ }
     const byRepo = new Map();
     for (const [slug, file] of files) {
       for (const p of JSON.parse(fs.readFileSync(file, "utf8")).projects || []) {
@@ -232,6 +239,8 @@ function projects(root, q, gallery, limit, offset = 0, opts = {}) {
         row.stars = Math.max(row.stars, Number(p.stars) || 0);
         if (p.category) row.categories[p.category] = (row.categories[p.category] || 0) + 1;
         if (p.addedAt && (!row.addedAt || p.addedAt < row.addedAt)) row.addedAt = p.addedAt;
+        const changed = lastmod[`/${slug}/project/${p.slug}/`]?.[1];
+        if (changed && (!row.updated || changed > row.updated)) row.updated = changed;
       }
     }
     const rows = [...byRepo.values()].map(({ categories, ...r }) => {
@@ -243,13 +252,21 @@ function projects(root, q, gallery, limit, offset = 0, opts = {}) {
   }
   // SEO scores (workers/logs/seo/scores, from the editor or the bulk job), read fresh each time.
   const scores = scoreIndex(root);
-  for (const r of projectIndex.rows) r.seo = scoreOf(scores, "project", r.repo);
+  // Hand edits and AI fixes (editedAt in project-overrides.json) count from the moment they are saved,
+  // before a build moves the sitemap's date.
+  let overrides = {};
+  try { overrides = JSON.parse(fs.readFileSync(join(root, "src", "config", "project-overrides.json"), "utf8")); } catch { /* none */ }
+  for (const r of projectIndex.rows) {
+    r.seo = scoreOf(scores, "project", r.repo);
+    const edited = overrides[r.repo.toLowerCase()]?.editedAt;
+    r.updatedAt = edited && (!r.updated || edited > r.updated) ? edited : r.updated || r.addedAt || "";
+  }
   const needle = (q || "").toLowerCase();
   const category = opts.category || "";
   const hit = projectIndex.rows.filter((r) => (!gallery || r.galleries.includes(gallery)) && (!category || r.category === category)
     && (!needle || `${r.repo} ${r.name} ${r.desc}`.toLowerCase().includes(needle)));
   const dir = opts.dir === "asc" ? 1 : -1;
-  const key = { name: (r) => r.name.toLowerCase(), gallery: (r) => r.gallery, category: (r) => r.category || "", added: (r) => r.addedAt || "", stars: (r) => r.stars, seo: (r) => r.seo ?? -1 }[opts.sort] || ((r) => r.stars);
+  const key = { name: (r) => r.name.toLowerCase(), gallery: (r) => r.gallery, category: (r) => r.category || "", added: (r) => r.addedAt || "", updated: (r) => r.updatedAt || "", stars: (r) => r.stars, seo: (r) => r.seo ?? -1 }[opts.sort] || ((r) => r.stars);
   hit.sort((a, b) => {
     // Unscored projects go last whichever way SEO is sorted.
     if (opts.sort === "seo" && (a.seo == null) !== (b.seo == null)) return a.seo == null ? 1 : -1;
@@ -407,9 +424,9 @@ function loadProject(root, repo) {
   if (!record) throw new Error(`${repo} is not in any gallery`);
   const overrides = JSON.parse(fs.readFileSync(join(root, "src", "config", "project-overrides.json"), "utf8"));
   return {
-    repo: record.fullName, galleries, overridden: Object.keys(overrides[key] || {}).filter((k) => !k.startsWith("_")),
+    repo: record.fullName, galleries, overridden: Object.keys(overrides[key] || {}).filter((k) => !k.startsWith("_") && k !== "editedAt"),
     originals: Object.keys(overrides[key]?._original || {}), addedAt: record.addedAt || "",
-    fields: { name: record.name, desc: record.desc, descriptionMd: record.descriptionMd || "", category: record.category, demo: record.demo || "" },
+    fields: { name: record.name, desc: record.desc, descriptionMd: record.descriptionMd || "", category: record.category, demo: record.demo || "", seoTitle: record.seoTitle || "", seoDescription: record.seoDescription || "" },
     stars: record.stars,
   };
 }
@@ -537,8 +554,19 @@ export async function handleDevAdmin(req, res, root) {
     const body = await readJson(req);
     const slug = String(body.slug || "");
     switch (action) {
+      case "seo-fix": {
+        // Rewrites a project's summary, About text, title tag and meta description (Claude Opus 5.5 through Cursor, or gpt-oss-20b in LM Studio) from
+        // its saved SEO score; the editor fills its fields and saves only when the editor does.
+        const id = String(body.id || "");
+        if (body.type !== "project" || !/^[\w.-]+\/[\w.-]+$/.test(id)) return send(res, 400, { error: "fixing works on project pages" });
+        const score = readScore(root, scoreKey("project", id));
+        if (!score) return send(res, 400, { error: "score the page first" });
+        const current = { name: String(body.name || ""), category: String(body.category || ""), desc: String(body.desc || ""), descriptionMd: String(body.descriptionMd || ""),
+          seoTitle: String(body.seoTitle || "").slice(0, 200), seoDescription: String(body.seoDescription || "").slice(0, 400) };
+        return send(res, 200, await fixProject(root, id, current, score));
+      }
       case "seo-score": {
-        // Paid (about $0.015, Neon AI credits): Gemini grades the page as it is in the editor.
+        // Gemini grades the page as it is in the editor.
         const kind = String(body.type || "");
         const id = String(body.id || "");
         const input = { title: String(body.title || ""), description: String(body.description || ""), body: String(body.body || ""), keyphrase: "", context: String(body.context || "").slice(0, 300) };
@@ -559,6 +587,17 @@ export async function handleDevAdmin(req, res, root) {
           if (!body.titleIsTag) input.title = pageTitleTag(kind, input.title, tech);
         } else return send(res, 400, { error: "type must be article, project or video" });
         if (input.body.length < 200) return send(res, 400, { error: "the main text is too short to score" });
+        // The Score button grades through Cursor's agent CLI (Gemini 3.8 Flash, on the Cursor plan);
+        // SCORE_CURSOR_MODEL=off in .env uses the API scorer (scoreProvider) instead, as the bulk
+        // job does. If Cursor fails (signed out, not installed), the API scorer takes over.
+        const cursorModel = envValue(root, "SCORE_CURSOR_MODEL") || "gemini-3.8-flash-low";
+        if (cursorModel !== "off") {
+          try {
+            return send(res, 200, await scoreContent(root, kind, scoreKey(kind, id), input, { cursor: cursorModel }));
+          } catch (err) {
+            console.warn(`[seo-score] Cursor failed, using the API scorer: ${err.message}`);
+          }
+        }
         return send(res, 200, await scoreContent(root, kind, scoreKey(kind, id), input));
       }
       case "content-skills": {

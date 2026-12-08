@@ -33,10 +33,14 @@ import AdminLayout from "../layouts/AdminLayout.astro";
         <div class="kf-body" id="where"></div>
       </section>
       <section class="kf-card" aria-labelledby="seo-h" id="seo-card">
-        <div class="kf-head"><h2 id="seo-h" class="kf-title">SEO score</h2><p class="kf-desc">Graded by Gemini on the Neon AI Gateway when you ask, from the text in the editor (saved or not).</p></div>
+        <div class="kf-head"><h2 id="seo-h" class="kf-title">SEO score</h2><p class="kf-desc">Graded by Gemini 3.8 Flash through Cursor when you ask, from the text in the editor (saved or not).</p></div>
         <div class="kf-body">
           <div id="seo-result"><p class="dv-muted-sm" style="margin:0;">Not scored yet.</p></div>
           <button class="dv-button dv-primary" id="seo-run" type="button" style="width:100%; margin-top:16px;">Score this page</button>
+          <div id="seo-fix-box" hidden>
+            <button class="dv-button dv-fix-ai" id="seo-fix" type="button" style="width:100%; margin-top:8px;" disabled title="Score the page first">Fix SEO with AI</button>
+            <div id="seo-fix-note"></div>
+          </div>
         </div>
       </section>
       <section class="kf-card" aria-labelledby="hist-h">
@@ -75,8 +79,10 @@ import AdminLayout from "../layouts/AdminLayout.astro";
     project: [
       { key: "name", label: "Name", kind: "text", half: true },
       { key: "category", label: "Category", kind: "text", half: true },
-      { key: "desc", label: "Summary", hint: "Shown on cards and as the meta description.", kind: "area", max: 400 },
+      { key: "desc", label: "Summary", hint: "Shown on cards, and as the meta description unless one is set below.", kind: "area", max: 400 },
       { key: "demo", label: "Website or demo", hint: "An http(s) address, or leave empty.", kind: "text" },
+      { key: "seoTitle", label: "Title tag", hint: "The <title> search engines show. Leave empty to use the generated one (shown greyed out).", kind: "text", max: 60 },
+      { key: "seoDescription", label: "Meta description", hint: "The description search engines show. Leave empty to use the generated one (shown greyed out).", kind: "area", max: 160 },
       { key: "descriptionMd", label: "About text", kind: "markdown" },
     ],
     video: [
@@ -87,7 +93,7 @@ import AdminLayout from "../layouts/AdminLayout.astro";
     ],
   };
   const LIST: Record<string, [string, string]> = { article: ["/admin/blog/", "Articles"], project: ["/admin/projects/", "Projects"], video: ["/admin/videos/", "Videos"] };
-  const LABEL: Record<string, string> = { name: "Name", desc: "Summary", descriptionMd: "About text", category: "Category", demo: "Website", title: "Title", description: "Description" };
+  const LABEL: Record<string, string> = { name: "Name", desc: "Summary", descriptionMd: "About text", category: "Category", demo: "Website", seoTitle: "Title tag", seoDescription: "Meta description", title: "Title", description: "Description" };
 
   const form = document.getElementById("editor") as HTMLFormElement;
   const params = new URLSearchParams(location.search);
@@ -123,7 +129,7 @@ import AdminLayout from "../layouts/AdminLayout.astro";
     const v = esc(value);
     const fid = `f-${f.key}`;
     const input = f.kind === "area" ? `<textarea id="${fid}" name="${f.key}" class="dv-input" rows="3"${f.max ? ` data-max="${f.max}"` : ""}${off}>${v}</textarea>`
-      : `<input id="${fid}" name="${f.key}" class="dv-input" type="${f.kind === "date" ? "date" : "text"}" value="${v}"${off} />`;
+      : `<input id="${fid}" name="${f.key}" class="dv-input" type="${f.kind === "date" ? "date" : "text"}" value="${v}"${f.max ? ` data-max="${f.max}"` : ""}${off} />`;
     const count = f.max ? `<span class="dv-count" data-count-for="${f.key}"></span>` : "";
     return `<div class="kf-field"><label class="kf-label" for="${fid}">${esc(f.label)}${count}</label>${input}${f.hint ? `<p class="kf-desc">${esc(f.hint)}</p>` : ""}</div>`;
   }
@@ -167,12 +173,14 @@ import AdminLayout from "../layouts/AdminLayout.astro";
   }
 
   function updateCounts() {
-    form.querySelectorAll<HTMLTextAreaElement>("textarea[data-max]").forEach((t) => {
+    form.querySelectorAll<HTMLTextAreaElement | HTMLInputElement>("[data-max]").forEach((t) => {
       const c = form.querySelector<HTMLElement>(`[data-count-for="${t.name}"]`);
       if (!c) return;
       const max = Number(t.dataset.max);
-      c.textContent = `${t.value.length} / ${max}`;
-      c.classList.toggle("dv-over", t.value.length > max);
+      // An empty title tag or meta description falls back to the generated one (the placeholder).
+      const len = (t.value || t.placeholder).length;
+      c.textContent = `${t.value ? "" : "generated, "}${len} / ${max}`;
+      c.classList.toggle("dv-over", len > max);
     });
   }
   form.addEventListener("input", () => { setDirty(true); updateCounts(); });
@@ -232,7 +240,10 @@ import AdminLayout from "../layouts/AdminLayout.astro";
   }
   const currentKey = () => {
     const i = scoreInput();
-    return `${i.title.length}:${i.description.length}:${i.body.length}`;
+    // An edited title tag or meta description counts too (adds 0 when empty, so older keys still match).
+    const tag = type === "project" ? (fieldEl("seoTitle")?.value ?? "").length : 0;
+    const meta = type === "project" ? (fieldEl("seoDescription")?.value ?? "").length : 0;
+    return `${i.title.length + tag}:${i.description.length + meta}:${i.body.length}`;
   };
   function renderSeo(r: SeoScore | null) {
     const box = document.getElementById("seo-result")!;
@@ -251,9 +262,60 @@ import AdminLayout from "../layouts/AdminLayout.astro";
       ${r.suggestions.length ? `<div class="dv-label" style="margin-top:12px;">Suggestions</div><ul class="dv-panel-list">${r.suggestions.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`;
   }
   let lastScore: SeoScore | null = null;
+  // "Fix SEO with AI" (projects): Claude Opus 5.5 through Cursor (gpt-oss-20b as fallback) rewrites the Summary, About text, title tag and meta description from the
+  // saved score; the rewrite is saved at once, and Undo saves the previous text back.
+  const fixBox = document.getElementById("seo-fix-box")!;
+  const fixBtn = document.getElementById("seo-fix") as HTMLButtonElement;
+  const fixNote = document.getElementById("seo-fix-note")!;
+  const fieldEl = (name: string) => form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${name}"]`);
+  const setField = (name: string, value: string) => {
+    const el = fieldEl(name);
+    if (!el) return;
+    el.value = value;
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  function syncFixButton() {
+    fixBox.hidden = type !== "project";
+    fixBtn.disabled = !lastScore;
+    fixBtn.title = lastScore ? "Rewrite the Summary, About text, title tag and meta description with Claude Opus 5.5 (through Cursor), from this score, and save" : "Score the page first";
+  }
+  fixBtn.addEventListener("click", async () => {
+    const before = { desc: fieldEl("desc")?.value ?? "", descriptionMd: fieldEl("descriptionMd")?.value ?? "", seoTitle: fieldEl("seoTitle")?.value ?? "", seoDescription: fieldEl("seoDescription")?.value ?? "" };
+    fixBtn.disabled = true;
+    fixBtn.textContent = "Rewriting…";
+    fixNote.innerHTML = "";
+    try {
+      const r = await devCall("seo-fix", { type, id, name: fieldEl("name")?.value ?? "", category: fieldEl("category")?.value ?? "", ...before,
+        seoTitle: before.seoTitle || fieldEl("seoTitle")?.placeholder || "", seoDescription: before.seoDescription || fieldEl("seoDescription")?.placeholder || "" });
+      setField("desc", r.summary);
+      setField("descriptionMd", r.about);
+      if (r.title) setField("seoTitle", r.title);
+      if (r.metaDescription) setField("seoDescription", r.metaDescription);
+      fixBtn.textContent = "Saving…";
+      const saved = await save();
+      fixNote.innerHTML = `<p class="dv-muted-sm" style="margin:10px 0 0;">Rewritten by ${esc(r.model)} in ${r.seconds}s (${r.words} words)${saved ? " and saved. Score again to see the new grade." : ". <strong>Not saved</strong>: press Save."}</p>`
+        + (r.warnings.length ? `<ul class="dv-panel-list" style="margin-top:6px;">${r.warnings.map((w: string) => `<li class="dv-seo-warn">${esc(w)}</li>`).join("")}</ul>` : "")
+        + `<button class="dv-button dv-sm" id="seo-fix-undo" type="button" style="margin-top:8px;">Undo</button>`;
+      document.getElementById("seo-fix-undo")!.addEventListener("click", async () => {
+        setField("desc", before.desc);
+        setField("descriptionMd", before.descriptionMd);
+        setField("seoTitle", before.seoTitle);
+        setField("seoDescription", before.seoDescription);
+        const back = await save();
+        fixNote.innerHTML = `<p class="dv-muted-sm" style="margin:10px 0 0;">The previous text is back${back ? " and saved" : ", not saved yet: press Save"}.</p>`;
+      });
+    } catch (err) {
+      toast(`Could not fix: ${(err as Error).message}`);
+    } finally {
+      fixBtn.textContent = "Fix SEO with AI";
+      syncFixButton();
+    }
+  });
+
   async function showSeo() {
     try { lastScore = (await devCall("seo-score", undefined, "GET", `?type=${encodeURIComponent(type)}&id=${encodeURIComponent(id)}`)).score; } catch { lastScore = null; }
     renderSeo(lastScore);
+    syncFixButton();
   }
   form.addEventListener("input", () => { if (lastScore) renderSeo(lastScore); });
   // The title tag and meta description exactly as the page sends them (layout trims
@@ -279,8 +341,12 @@ import AdminLayout from "../layouts/AdminLayout.astro";
       lastScore = await devCall("seo-score", {
         type, id, ...fields, name: fields.title, contentKey: currentKey(),
         ...(head ? { title: head.title, description: head.description || fields.description, titleIsTag: true } : {}),
+        // The title tag and meta description as typed in the editor, saved or not.
+        ...(type === "project" && fieldEl("seoTitle")?.value.trim() ? { title: fieldEl("seoTitle")!.value.trim(), titleIsTag: true } : {}),
+        ...(type === "project" && fieldEl("seoDescription")?.value.trim() ? { description: fieldEl("seoDescription")!.value.trim() } : {}),
       });
       renderSeo(lastScore);
+      syncFixButton();
     } catch (err) {
       toast(`Could not score: ${(err as Error).message}`);
     } finally {
@@ -289,7 +355,18 @@ import AdminLayout from "../layouts/AdminLayout.astro";
     }
   });
 
-  async function load() {
+  // The generated title tag and meta description, read from the rendered page, as greyed-out
+  // placeholders of the empty override fields (an override shows in the page head instead).
+  async function headPlaceholders() {
+    const head = await pageHead();
+    const t = fieldEl("seoTitle"), d = fieldEl("seoDescription");
+    if (t) t.placeholder = !t.value && head ? head.title : "";
+    if (d) d.placeholder = !d.value && head ? head.description : "";
+    updateCounts();
+  }
+  // keepForm: after a save, refresh the data, header and sidebar but leave the form (and its
+  // cursor and scroll position) as it is; what was typed is what was saved.
+  async function load(keepForm = false) {
     try {
       data = await devCall("content", undefined, "GET", `?type=${encodeURIComponent(type)}&id=${encodeURIComponent(id)}`);
     } catch (e) {
@@ -317,8 +394,9 @@ import AdminLayout from "../layouts/AdminLayout.astro";
       openPage.href = data.hasTranscript && !data.hidden ? data.page : data.url;
     }
     openPage.hidden = false;
-    render();
+    if (!keepForm) render();
     sidebar();
+    if (type === "project") headPlaceholders();
   }
 
   async function save(): Promise<boolean> {
@@ -341,7 +419,7 @@ import AdminLayout from "../layouts/AdminLayout.astro";
       out.textContent = r.output;
       toast(r.output);
       setDirty(false);
-      await load();
+      await load(true);
       return true;
     } catch (e) {
       out.textContent = (e as Error).message;
@@ -411,4 +489,8 @@ import AdminLayout from "../layouts/AdminLayout.astro";
   .dv-seo-good { color: var(--success, #22c55e); }
   .dv-seo-warn { color: var(--warning, #f59e0b); }
   .dv-seo-bad { color: var(--destructive); }
+  /* "Fix SEO with AI": yellow, dark text, in both themes. */
+  .dv-fix-ai { background: #facc15 !important; border-color: #eab308 !important; color: #1c1917 !important; font-weight: 600; }
+  .dv-fix-ai:hover:not(:disabled) { background: #eab308 !important; }
+  .dv-fix-ai:disabled { opacity: 0.55; }
 </style>
