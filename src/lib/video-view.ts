@@ -2,12 +2,14 @@ import { GROUP_META, getResolvedTheme, type DomainGroup } from "../config/domain
 import { blogTechFor } from "./blog-tech";
 import { formatBlogDate } from "./blog-dates";
 import { videoDisplayDescription, videoDisplayTitle, truncatePreviewText, stripIcons, videoDescriptionParagraphs } from "./preview-text";
-import { allVideoEntries, byYoutubePublishedAtDesc, type Video, type VideoEntry } from "./videos";
+import { allVideoEntries, byAddedDesc, type Video, type VideoEntry } from "./videos";
 
 export interface VideoCardItem {
   slug: string;
   /** When the video entered our catalog (discovered_at); drives list order. */
+  /** When the video was published on MadeWithWhat (the crawl's discoveredAt); what the site shows. */
   addedIso: string;
+  addedLabel: string;
   href: string;
   title: string;
   excerpt: string;
@@ -165,6 +167,7 @@ function toItem(entry: VideoEntry): VideoCardItem {
     viewsLabel: formatViews(video.views),
     dateIso: video.publishedAt,
     addedIso: video.discoveredAt ?? video.publishedAt,
+    addedLabel: formatBlogDate(video.discoveredAt ?? video.publishedAt),
     dateLabel: formatBlogDate(video.publishedAt),
     duration: video.duration,
     durationSeconds: video.durationSeconds,
@@ -177,17 +180,22 @@ function toItem(entry: VideoEntry): VideoCardItem {
 
 let CARDS: VideoCardItem[] | null = null;
 
-/** Every relevant video as a card item, newest YouTube upload first. */
+/** Every relevant video as a card item, last added first. */
 export function allVideoCards(): VideoCardItem[] {
   if (!CARDS) {
     CARDS = allVideoEntries()
       .map(toItem)
-      .sort((a, b) => byYoutubePublishedAtDesc({ publishedAt: a.dateIso }, { publishedAt: b.dateIso }));
+      .sort((a, b) =>
+        byAddedDesc(
+          { discoveredAt: a.addedIso, publishedAt: a.dateIso, views: a.views },
+          { discoveredAt: b.addedIso, publishedAt: b.dateIso, views: b.views },
+        ),
+      );
   }
   return CARDS;
 }
 
-/** Videos for one stack slug (e.g. "laravel"), newest first. */
+/** Videos for one stack slug (e.g. "laravel"), last added first. */
 export function videoCardsForDomain(techSlug: string): VideoCardItem[] {
   return allVideoCards().filter((c) => c.techSlug === techSlug);
 }

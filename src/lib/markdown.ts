@@ -31,10 +31,22 @@ const CALLOUTS: Record<string, string> = {
   CAUTION: "Caution",
 };
 
+/**
+ * Python dunder names (`__init__`, `__name__`) written without backticks are
+ * read by Markdown as bold markers: "**__init__**" rendered as a bold "init".
+ * Outside fenced and inline code, wrap them in backticks first.
+ */
+export function protectDunders(md: string): string {
+  return md
+    .split(/(```[\s\S]*?```|`[^`\n]*`)/g)
+    .map((part, i) => (i % 2 ? part : part.replace(/(?<![\w`\\])(__[A-Za-z][A-Za-z0-9_]*?__)(?![\w`])/g, "`$1`")))
+    .join("");
+}
+
 /** Render an article's Markdown to HTML, upgrading GitHub-style callouts. */
 export function renderArticle(md: string): string {
   if (!md?.trim()) return "";
-  const html = marked.parse(md, { async: false, gfm: true, breaks: false }) as string;
+  const html = marked.parse(protectDunders(md), { async: false, gfm: true, breaks: false }) as string;
   return html.replace(
     /<blockquote>\s*<p>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(?:<br\s*\/?>)?\s*/gi,
     (_m, type: string) => {

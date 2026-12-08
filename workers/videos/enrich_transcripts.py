@@ -27,6 +27,8 @@ from typing import Any
 
 from dotenv import load_dotenv
 
+from summaries import SUMMARY_RULE, regenerate_summary, summary_problems
+
 ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = Path(__file__).resolve().parent / "data" / "transcripts"
 OUT_DIR = ROOT / "src" / "data" / "transcripts"
@@ -233,10 +235,7 @@ Requirements:
 {transcript_rule}- seoDescription: a single cohesive, natural paragraph of ~450-520 characters describing what the
   video teaches and its value. Weave in the core topics/technologies as keywords. No clickbait, no
   "in this video", no hashtags, no emojis.
-- summary: an elegant, scannable Markdown "key concepts" document. Use `##` section headings, **bold**
-  for key terms, bullet lists, and GitHub-style callouts (> [!TIP], > [!NOTE], > [!IMPORTANT]) where
-  they add value. Capture the most important concepts, decisions, examples, warnings, and takeaways.
-  Be substantive but do not pad; add no facts absent from the speech.
+{SUMMARY_RULE}
 
 Video title: {title}
 Language: {raw.get('language', 'unknown')}
@@ -394,6 +393,12 @@ def enrich_one(client: Any, model: str, use_chat: bool, max_output_tokens: int,
                              prompt_for(raw, title, duration, include_transcripts=False),
                              max_output_tokens, use_chat=use_chat, log=log)
         result = normalize_result(raw, generated, duration)
+    # The summary is the page's Summary tab: rewrite it alone (from the clean
+    # transcription) when it came back malformed (see summaries.py).
+    problems = summary_problems(result["summary"])
+    if problems:
+        log(f"    summary rejected ({', '.join(problems)}) — rewriting it")
+        result["summary"] = regenerate_summary(client, model, title, result.get("transcription") or "", log=log)
     output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     log(f"    ok in {time.time() - t_video:.1f}s — {len(result['chapters'])} chapters, "
         f"seo {len(result['seoDescription'])} chars, summary {len(result['summary']):,} chars, "

@@ -1,4 +1,16 @@
 import { filterRelevantVideos, isRelevantVideo } from "./video-relevance";
+import { getTranscript } from "./transcripts";
+
+/**
+ * Only videos spoken in English with an English transcript are published: the
+ * page's value is the transcript, chapters and summary, and the site is English.
+ * A video found by the crawl waits until it is transcribed; one with no English
+ * captions never appears (its old URL, if it had one, redirects to /video/).
+ */
+export function hasEnglishTranscript(videoId: string): boolean {
+  const t = getTranscript(videoId);
+  return !!t && /^en(-|$)/i.test(t.language || "en") && !!(t.transcription || t.summary);
+}
 
 export interface Video {
   id: string;
@@ -45,6 +57,20 @@ export function byYoutubePublishedAtDesc(
   return youtubePublishedAtMs(b.publishedAt) - youtubePublishedAtMs(a.publishedAt);
 }
 
+/**
+ * Most recently added to the site first (discoveredAt, the day the crawl found
+ * it), most viewed first within a day, then newest upload. A nightly crawl often
+ * adds tutorials uploaded years ago; ordering by upload date would bury them.
+ */
+export function byAddedDesc(
+  a: { discoveredAt?: string | null; publishedAt?: string | null; views?: number | null },
+  b: { discoveredAt?: string | null; publishedAt?: string | null; views?: number | null },
+): number {
+  const day = (v: { discoveredAt?: string | null; publishedAt?: string | null }) =>
+    (v.discoveredAt || v.publishedAt || "").slice(0, 10);
+  return day(b).localeCompare(day(a)) || (b.views ?? 0) - (a.views ?? 0) || byYoutubePublishedAtDesc(a, b);
+}
+
 const files = import.meta.glob<VideoCatalog>("../data/videos/*.json", {
   eager: true,
   import: "default",
@@ -53,7 +79,9 @@ const files = import.meta.glob<VideoCatalog>("../data/videos/*.json", {
 const BY_SLUG: Record<string, VideoCatalog> = {};
 for (const path in files) {
   const data = files[path];
-  const videos = filterRelevantVideos(data.slug, data.techName, data.videos).sort(byYoutubePublishedAtDesc);
+  const videos = filterRelevantVideos(data.slug, data.techName, data.videos)
+    .filter((v) => hasEnglishTranscript(v.id))
+    .sort(byAddedDesc);
   BY_SLUG[data.slug] = {
     ...data,
     videos,
@@ -81,8 +109,8 @@ export function allVideoEntries(): VideoEntry[] {
       entries.push({ domainSlug: catalog.slug, techName: catalog.techName, video });
     }
   }
-  // Catalogs load already sorted; re-sort across domains by YouTube upload time.
-  return entries.sort((a, b) => byYoutubePublishedAtDesc(a.video, b.video));
+  // Catalogs load already sorted; re-sort across domains, last added first.
+  return entries.sort((a, b) => byAddedDesc(a.video, b.video));
 }
 
 export function videoCount(): number {

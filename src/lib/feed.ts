@@ -9,7 +9,7 @@ import {
   videoDisplayDescription,
   videoDisplayTitle,
 } from "./preview-text";
-import { allVideoEntries, byYoutubePublishedAtDesc, latestVideoScrapedAt, type VideoEntry } from "./videos";
+import { allVideoEntries, byAddedDesc, latestVideoScrapedAt, type VideoEntry } from "./videos";
 
 function escapeXml(s: string): string {
   return s
@@ -382,7 +382,7 @@ export function buildVideosRssXml(site: URL, limit = 100): string {
   const base = new URL("/", site).href;
   const feedUrl = new URL("/video/rss.xml", site).href;
   const videos = allVideoEntries()
-    .sort((a, b) => byYoutubePublishedAtDesc(a.video, b.video))
+    .sort((a, b) => byAddedDesc(a.video, b.video))
     .slice(0, limit);
   const updated = new Date(latestVideoScrapedAt()).toUTCString();
   const items = videos
