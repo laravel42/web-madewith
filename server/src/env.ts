@@ -5,6 +5,7 @@
  * cron CLI.
  */
 import { Pool } from "pg";
+import { pgConnectionString } from "./pg-url";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Db } from "./db";
@@ -54,7 +55,7 @@ export function createRuntime(): Runtime {
   const redisUrl = process.env.REDIS_URL || "redis://127.0.0.1:6379";
   const dataDir = resolve(process.env.DATA_DIR || join(REPO_ROOT, "server", ".data"));
 
-  const pool = new Pool({ connectionString: databaseUrl });
+  const pool = new Pool({ connectionString: pgConnectionString(databaseUrl) });
   const redis = createRedis(redisUrl);
   const store = fsStore(dataDir);
   const kv = redisKv(redis);

@@ -1,11 +1,16 @@
 /**
- * OpenAI fallback for low-confidence classifications — the Workers AI
- * replacement. The rule engine (shared/classify.mjs) handles clear cases; repos
- * below LOW_CONFIDENCE get a one-label second opinion from a small model over
- * OpenAI's official Chat Completions API. Results are cached in Redis by repo id.
+ * LLM second opinion for low-confidence classifications. The rule engine
+ * (shared/classify.mjs) handles clear cases; repos below LOW_CONFIDENCE get a
+ * one-label answer from a small model over a Chat Completions API:
  *
- * Entirely optional: when OPENAI_API_KEY is absent or a call fails, the
- * rule engine's answer stands.
+ *   1. the Neon AI Gateway, when NEON_AI_GATEWAY_BASE_URL + NEON_AI_GATEWAY_TOKEN
+ *      are set (written to .env by `neon deploy`; model NEON_AI_GATEWAY_MODEL,
+ *      default claude-haiku-4-5);
+ *   2. OpenAI, when OPENAI_API_KEY is set (also the fallback if the gateway fails,
+ *      e.g. before the Neon account has AI Gateway credits).
+ *
+ * Results are cached in Redis by repo id. Entirely optional: with neither
+ * configured, or when every call fails, the rule engine's answer stands.
  */
 import { CATEGORIES, CATEGORY_BLURBS, LOW_CONFIDENCE, classifyDetailed, type Category } from "./classify";
 import type { Project } from "./scrape";
@@ -24,9 +29,28 @@ ${CATEGORIES.map((c) => `- ${c}: ${CATEGORY_BLURBS.get(c) ?? ""}`).join("\n")}
 Reply with the category name only — nothing else.`;
 
 export interface AiOpts {
+  /** OpenAI key (fallback provider). */
   apiKey?: string;
   model?: string;
 }
+
+interface Provider { name: string; endpoint: string; apiKey: string; model: string }
+
+/** The providers to try, in order: Neon AI Gateway, then OpenAI. */
+export function aiProviders(opts: AiOpts = {}): Provider[] {
+  const list: Provider[] = [];
+  const base = (process.env.NEON_AI_GATEWAY_BASE_URL || "").replace(/\/+$/, "");
+  const token = process.env.NEON_AI_GATEWAY_TOKEN;
+  if (base && token) {
+    // The gateway's unified, OpenAI Chat Completions-compatible dialect (/v1).
+    list.push({ name: "Neon AI Gateway", endpoint: `${base}/v1/chat/completions`, apiKey: token, model: process.env.NEON_AI_GATEWAY_MODEL || "claude-haiku-4-5" });
+  }
+  if (opts.apiKey) list.push({ name: "OpenAI", endpoint: ENDPOINT, apiKey: opts.apiKey, model: opts.model || DEFAULT_MODEL });
+  return list;
+}
+
+/** Whether any model provider is configured. */
+export const aiConfigured = (opts: AiOpts = {}) => aiProviders(opts).length > 0;
 
 /** Extract a valid category from a model reply, or null. */
 export function parseCategory(reply: unknown): Category | null {
@@ -37,15 +61,15 @@ export function parseCategory(reply: unknown): Category | null {
   return null;
 }
 
-async function askModel(apiKey: string, model: string, project: Project): Promise<string | null> {
-  const res = await fetch(ENDPOINT, {
+async function askProvider(provider: Provider, project: Project): Promise<string | null> {
+  const res = await fetch(provider.endpoint, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${apiKey}`,
+      Authorization: `Bearer ${provider.apiKey}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      model,
+      model: provider.model,
       max_tokens: 16,
       temperature: 0,
       messages: [
@@ -57,9 +81,25 @@ async function askModel(apiKey: string, model: string, project: Project): Promis
       ],
     }),
   });
-  if (!res.ok) throw new Error(`OpenAI ${res.status}`);
+  if (!res.ok) {
+    const body = (await res.text().catch(() => "")).slice(0, 200);
+    throw new Error(`${provider.name} ${res.status}${body ? `: ${body}` : ""}`);
+  }
   const data = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
   return data.choices?.[0]?.message?.content ?? null;
+}
+
+/** Ask each provider in turn; the first answer wins. Throws the last error when all fail. */
+export async function askModel(project: Project, opts: AiOpts = {}): Promise<{ reply: string | null; provider: string }> {
+  let last: Error = new Error("no AI provider configured");
+  for (const provider of aiProviders(opts)) {
+    try {
+      return { reply: await askProvider(provider, project), provider: provider.name };
+    } catch (e) {
+      last = e as Error;
+    }
+  }
+  throw last;
 }
 
 /**
@@ -67,9 +107,7 @@ async function askModel(apiKey: string, model: string, project: Project): Promis
  * Returns how many were re-labeled by the model.
  */
 export async function refineCategories(kv: Kv, projects: Project[], opts: AiOpts): Promise<number> {
-  const apiKey = opts.apiKey;
-  if (!apiKey) return 0;
-  const model = opts.model || DEFAULT_MODEL;
+  if (!aiConfigured(opts)) return 0;
   let changed = 0;
 
   for (const p of projects) {
@@ -84,7 +122,7 @@ export async function refineCategories(kv: Kv, projects: Project[], opts: AiOpts
         continue;
       }
 
-      const category = parseCategory(await askModel(apiKey, model, p));
+      const category = parseCategory((await askModel(p, opts)).reply);
       if (!category) continue; // contract violated — keep the rule-based answer
       await kv.put(cacheKey, category, { ttlSeconds: CACHE_TTL }).catch(() => {});
       if (p.category !== category) { p.category = category; changed++; }

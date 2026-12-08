@@ -14,7 +14,9 @@ RUN_PREFIX = "spawn:"
 _tech_cache: dict[str, int | None] = {}
 
 
-def database_url() -> str:
+def database_url(direct: bool = False) -> str:
+    """The catalog database (Neon). direct=True picks Neon's unpooled URL, for schema
+    changes and anything needing session state; normal traffic uses the pooled one."""
     import os
     from pathlib import Path
 
@@ -26,6 +28,8 @@ def database_url() -> str:
     if root_env.exists():
         load_dotenv(root_env)
     load_dotenv()
+    if direct and os.environ.get("DATABASE_URL_UNPOOLED") and not os.environ.get("SCRAPE_DATABASE_URL"):
+        return os.environ["DATABASE_URL_UNPOOLED"]
     return os.environ.get("SCRAPE_DATABASE_URL") or os.environ.get("DATABASE_URL") or ""
 
 
@@ -33,8 +37,8 @@ def correlation_id(slug: str, shard: str) -> str:
     return f"{RUN_PREFIX}{slug}:{shard}"
 
 
-def connect():
-    url = database_url()
+def connect(direct: bool = False):
+    url = database_url(direct)
     if not url:
         raise RuntimeError(
             "DATABASE_URL is required (set it in the repo-root .env, "

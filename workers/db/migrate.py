@@ -23,7 +23,7 @@ MIGRATIONS = [HERE / "schema.sql", *sorted((ROOT / "workers" / "videos" / "migra
 
 
 def main() -> int:
-    conn = db.connect()
+    conn = db.connect(direct=True)  # schema changes over Neon's direct connection
     try:
         for path in MIGRATIONS:
             with conn.cursor() as cur:
