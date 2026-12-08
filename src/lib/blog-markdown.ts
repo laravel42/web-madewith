@@ -303,7 +303,8 @@ export function renderBlogMarkdown(source: string): string {
     }
 
     if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
-      const item = trimmed.slice(2);
+      // Checklist items render as plain bullets.
+      const item = trimmed.slice(2).replace(/^\[[ xX]\]\s+/, "");
       if (isSeoMetadataLine(item)) continue;
       if (listOrdered && listBuf.length) flushList();
       listBuf.push(item);
@@ -528,7 +529,11 @@ function isSeoMetadataLine(trimmed: string): boolean {
   if (/^primary_keyphrase:/i.test(line)) return true;
   if (/^<meta\s/i.test(line)) return true;
 
-  if (/^[\[{]/.test(line)) return true;
+  // Leaked JSON-LD or front-matter values ({...}, ["...", ...], [{...}]); not a
+  // Markdown link ("[label](url) ...") or checklist item ("[ ] ..."), which this
+  // used to swallow along with every source list written as "- [Title](url)".
+  if (line.startsWith("{")) return true;
+  if (line.startsWith("[") && !/^\[[^\]]*\]\(/.test(line) && !/^\[[ xX]\]\s/.test(line)) return true;
   if (/^"@context"/.test(line)) return true;
   if (/^"@type"/.test(line)) return true;
   if (/^"[\w@]+"\s*:/.test(line)) return true;

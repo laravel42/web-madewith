@@ -206,49 +206,15 @@ function loadFileArticles(): BlogArticle[] {
   return [...bySlug.values()].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 }
 
-/** Seed posts from the blog design handoff — used until factory articles are synced. */
-function seedArticles(): BlogArticle[] {
-  const rows: Array<[string, string, string, string, string, string, string]> = [
-    ["laravel-2025-field-guide", "Laravel", "Tutorial", "Getting started with Laravel: a 2025 field guide", "Set up a modern Laravel project from scratch — tooling, structure and your first deploy.", "Sarah Dev", "2025-03-04"],
-    ["react-production-patterns", "React", "Patterns", "12 patterns for production-grade React apps", "Conventions for structuring, testing and scaling real React codebases without the churn.", "Lindsey Cole", "2025-02-18"],
-    ["nextjs-build-performance", "Next.js", "Performance", "How one team cut Next.js build times by 60%", "A concrete walkthrough of the profiling and caching wins behind a much faster pipeline.", "Devhouse", "2025-01-27"],
-    ["django-large-projects", "Django", "Guide", "Structuring large Django projects that scale", "Apps, services and settings layouts that keep a growing Django codebase maintainable.", "J. Kemp", "2025-01-15"],
-    ["vue-composables", "Vue.js", "Tutorial", "Composables that keep Vue apps tidy", "Extract reusable logic with the Composition API — and know when a composable is overkill.", "Pixel", "2025-01-08"],
-    ["ollama-production", "Ollama", "AI / LLM", "Running local LLMs with Ollama in production", "Model selection, GPU sizing and a caching layer for a self-hosted inference endpoint.", "Opsteam", "2024-12-19"],
-    ["strapi-nextjs-headless", "Strapi", "Headless", "A headless CMS workflow with Strapi + Next.js", "Model content once, serve it everywhere — with preview, webhooks and typed responses.", "Writeonce", "2024-12-05"],
-    ["symfony-service-container", "Symfony", "Guide", "The Symfony service container, demystified", "How autowiring really works, and how to lean on it without losing the plot.", "Buildco", "2024-11-22"],
-    ["fastapi-typed-rest", "FastAPI", "Tutorial", "Build a typed REST API with FastAPI", "From path operations to dependency injection and automatic OpenAPI docs.", "Sarah Dev", "2024-11-09"],
-    ["svelte5-runes", "Svelte", "Patterns", "State patterns in Svelte 5 runes", "When to reach for $state, $derived and stores — with examples that scale.", "Lindsey Cole", "2024-10-28"],
-    ["langchain-rag-pipelines", "LangChain", "AI / LLM", "Composing retrieval pipelines with LangChain", "Chains, retrievers and evaluators for a RAG app you can actually maintain.", "Opsteam", "2024-10-14"],
-    ["shopware-black-friday", "Shopware", "Performance", "Scaling Shopware for Black Friday traffic", "Caching layers, queue tuning and the metrics that matter under real load.", "Shopkit", "2024-10-02"],
-    ["astro-islands-architecture", "Astro", "Performance", "Islands architecture with Astro, explained", "Ship mostly-static pages and hydrate only what needs to be interactive.", "Pixel", "2024-09-20"],
-    ["wordpress-block-themes", "WordPress", "Guide", "A modern block theme workflow in WordPress", "theme.json, patterns and full-site editing without fighting the platform.", "Writeonce", "2024-09-06"],
-  ];
-
-  return rows.map(([slug, tech, category, title, excerpt, author, date]) => ({
-    slug,
-    title,
-    description: excerpt,
-    excerpt,
-    date,
-    updated: date,
-    author,
-    category,
-    primaryTechnology: tech,
-    tags: [tech, category],
-    readMin: READ_MINUTES[title] ?? 7,
-  }));
-}
-
 let cache: BlogArticle[] | null = null;
 
 export function getArticles(): BlogArticle[] {
   if (cache) return cache;
-  const fileArticles = loadFileArticles();
-  const seeds = seedArticles();
+  // Only real articles from src/content/blog. The design handoff's placeholder
+  // posts (fake authors, no body) were removed on 2026-12-07; their URLs
+  // redirect through src/config/published-content.json.
   const bySlug = new Map<string, BlogArticle>();
-  for (const article of seeds) bySlug.set(article.slug, article);
-  for (const article of fileArticles) bySlug.set(article.slug, { ...bySlug.get(article.slug), ...article });
+  for (const article of loadFileArticles()) bySlug.set(article.slug, article);
   cache = [...bySlug.values()].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
   return cache;
 }
