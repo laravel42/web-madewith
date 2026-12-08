@@ -1,5 +1,6 @@
 ---
 import "../styles/large-screens.css";
+import { TITLE_MAX, fitDescription } from "../lib/seo-text";
 import NetworkFooter from "../components/NetworkFooter.astro";
 import ChatWidget from "../components/ChatWidget.astro";
 import PageShell from "../components/PageShell.astro";
@@ -29,7 +30,12 @@ const { title, description, active = "blog", accent = "#2f6feb", headerCta, ogTy
 // (#fbfcfb page, #f2f4f7 code chip). The raw accent stays available for the
 // non-text uses (the blockquote rule) as `--blog-accent-raw`.
 const accentText = readableOnLight(accent);
-const pageTitle = title.includes("MadeWithWhat") ? title : `${title} — MadeWithWhat`;
+// The brand only when the title still fits the 60 characters search results show:
+// " — MadeWithWhat" pushed almost every article title past it (SEO audit, 2026-12-08).
+const branded = `${title} — MadeWithWhat`;
+const pageTitle = title.includes("MadeWithWhat") || branded.length > TITLE_MAX ? title : branded;
+// Safety net for the 160 characters search results show (article decks ran 180-220).
+const metaDescription = fitDescription(description);
 const site = Astro.site ?? new URL(Astro.url.origin);
 const canonicalHref = canonical ?? new URL(Astro.url.pathname, site).href;
 const ogImage = image ?? new URL("/og.png", site).href;
@@ -41,19 +47,19 @@ const ogImage = image ?? new URL("/og.png", site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
     <title>{pageTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonicalHref} />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="MadeWithWhat" />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonicalHref} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={ogImage} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <SelfHostedFonts families={["hanken", "bricolage", "newsreader", "mono"]} preload={["bricolage", "hanken"]} />

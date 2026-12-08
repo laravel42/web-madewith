@@ -1,4 +1,5 @@
 import type { Project } from "./catalog";
+import { fitTitle } from "./seo-text";
 
 const NON_LATIN = /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af\u0600-\u06ff\u0400-\u04ff\u0900-\u097f]/;
 const NON_LATIN_RUN = /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af\u0600-\u06ff\u0400-\u04ff\u0900-\u097f]+/g;
@@ -169,6 +170,31 @@ export function projectMetaDescription(project: Project, techName: string): stri
  * page has a unique title.
  */
 const sharedNames = new WeakMap<object, Set<string>>();
+// What a project is, for its page title: its category as a noun.
+const CATEGORY_NOUN: Record<string, string> = {
+  Apps: "app", Libraries: "library", DevTools: "developer tool", "UI Kits": "UI kit", Templates: "starter template",
+  Examples: "example project", "AI & ML": "AI project", APIs: "API project", Dashboards: "admin dashboard",
+  "E-commerce": "e-commerce project", Authentication: "auth project", SaaS: "SaaS app", "Real-time": "real-time app",
+  Blogs: "blog and CMS project", Mobile: "mobile app", Testing: "testing tool",
+};
+
+/**
+ * A project page's title: its name and what it is, within 60 characters
+ * ("bliptext: open-source app made with Svelte"), worded like the meta
+ * description ("made with" only where the tech is in the project's own code).
+ * Shorter forms take over when the name is long. SEO audit, 2026-12-08: titles
+ * were the name and "Made with X" only, 25-45 characters that said nothing of the project.
+ */
+export function projectPageTitle(project: Pick<Project, "category" | "relation">, titleName: string, techName: string): string {
+  const noun = CATEGORY_NOUN[project.category] ?? "project";
+  const what = project.category === "Docs"
+    ? `${techName} resource`
+    : project.relation === "built" ? `${noun} made with ${techName}`
+      : project.relation === "works" ? `${noun} for ${techName}`
+        : `${techName} ${noun}`;
+  return fitTitle([`${titleName}: open-source ${what}`, `${titleName}: ${what}`, `${titleName} — Made with ${techName}`, `${titleName} — ${techName}`, titleName]);
+}
+
 export function projectTitleName(project: Project, galleryProjects: Project[]): string {
   let shared = sharedNames.get(galleryProjects);
   if (!shared) {

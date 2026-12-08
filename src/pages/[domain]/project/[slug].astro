@@ -1,9 +1,8 @@
 ---
-import { fitTitle } from "../../../lib/seo-text";
 import { safeJsonForScript } from "../../../lib/json-script";
 import { DOMAINS, type Theme } from "../../../config/domains";
 import { getCatalog, relatedProjects, type Project } from "../../../lib/catalog";
-import { projectDisplayName, projectMetaDescription, projectPreviewExcerpt, projectTitleName } from "../../../lib/preview-text";
+import { projectDisplayName, projectMetaDescription, projectPageTitle, projectPreviewExcerpt, projectTitleName } from "../../../lib/preview-text";
 import { canonicalUrl } from "../../../config/domain-settings";
 import { canonicalProjectPath } from "../../../lib/project-canonical";
 import CatalogLayout from "../../../layouts/CatalogLayout.astro";
@@ -25,7 +24,7 @@ const data = getCatalog(theme.slug);
 const related = relatedProjects(data, project, 6);
 const displayName = projectDisplayName(project);
 const titleName = projectTitleName(project, data.projects);
-const title = fitTitle([`${titleName} — Made with ${theme.techName}`, `${titleName} — ${theme.techName}`, titleName]);
+const title = projectPageTitle(project, titleName, theme.techName);
 const description = projectMetaDescription(project, theme.techName);
 
 const site = Astro.site!.href;
