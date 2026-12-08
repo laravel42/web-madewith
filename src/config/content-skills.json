@@ -1,0 +1,89 @@
+{
+  "generators": {
+    "articles": "Blog articles, written on request (workers/posts/write_article.py, Claude Code)",
+    "project-descriptions": "Project READMEs and one-line summaries (workers/projects/discovery_worker.py)",
+    "video-summaries": "Video summaries and chapters (workers/videos/enrich_transcripts.py, summaries.py)",
+    "video-descriptions": "Video description rewrites (workers/videos/rewrite_descriptions.py)",
+    "bulk-articles": "Bulk blog writer (workers/posts/content_factory.py, pipeline.py blog)"
+  },
+  "skills": [
+    {
+      "name": "ai-seo",
+      "source": "coreyhaines31/marketingskills",
+      "enabled": true,
+      "generators": [
+        "articles",
+        "project-descriptions",
+        "video-summaries",
+        "video-descriptions",
+        "bulk-articles"
+      ],
+      "digest": "- Lead each section with a direct answer: a short passage (about 40-60 words) that makes sense on its own, under a heading phrased the way people search.\n- Use tables for comparisons and numbered lists for steps; keep one idea per paragraph.\n- Back claims with specific numbers and name their source and date (\"According to ...\"). Never invent data, quotes or citations.\n- No keyword stuffing, and no separate text written for AI: the same text serves people and AI. Don't chop the text into tiny fragments."
+    },
+    {
+      "name": "programmatic-seo",
+      "source": "coreyhaines31/marketingskills",
+      "enabled": true,
+      "generators": [
+        "articles",
+        "project-descriptions",
+        "video-summaries",
+        "video-descriptions",
+        "bulk-articles"
+      ],
+      "digest": "- Every page must say something specific to it, not a template with the names swapped. Lead with what only this site's data shows (the catalog: stars, stacks, related projects).\n- Match what the person searching actually wants; no thin, duplicate or doorway text."
+    },
+    {
+      "name": "seo-audit",
+      "source": "coreyhaines31/marketingskills",
+      "enabled": true,
+      "generators": [
+        "articles",
+        "project-descriptions",
+        "video-summaries",
+        "video-descriptions",
+        "bulk-articles"
+      ],
+      "digest": "- Use the main phrase in the first 100 words and related terms naturally; keep headings descriptive and in order (H2, then H3).\n- Titles about 50-60 characters with the main phrase near the front; descriptions 150-160 characters with a clear reason to click.\n- Be accurate and specific: first-hand detail and properly sourced facts (experience, expertise, trust)."
+    },
+    {
+      "name": "site-architecture",
+      "source": "coreyhaines31/marketingskills",
+      "enabled": true,
+      "generators": [
+        "articles",
+        "project-descriptions",
+        "video-summaries",
+        "video-descriptions",
+        "bulk-articles"
+      ],
+      "digest": "- Where links are allowed, link related pages on the site with descriptive anchor text (never \"click here\"), about 5-10 internal links per 1,000 words, including the parent gallery page."
+    },
+    {
+      "name": "schema",
+      "source": "coreyhaines31/marketingskills",
+      "enabled": true,
+      "generators": [
+        "articles",
+        "project-descriptions",
+        "video-summaries",
+        "video-descriptions",
+        "bulk-articles"
+      ],
+      "digest": "- Describe only what is really there: facts the site marks up as structured data (names, versions, licenses, dates) must be accurate and visible in the text. Don't add JSON-LD yourself unless asked; the site generates it."
+    },
+    {
+      "name": "link-building",
+      "source": "coreyhaines31/marketingskills",
+      "enabled": true,
+      "generators": [
+        "articles",
+        "project-descriptions",
+        "video-summaries",
+        "video-descriptions",
+        "bulk-articles"
+      ],
+      "digest": "- Make the content worth linking to: original data from the catalog, comparison tables, checklists and concrete examples other people can reference."
+    }
+  ]
+}

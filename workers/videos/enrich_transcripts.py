@@ -30,6 +30,9 @@ from dotenv import load_dotenv
 from summaries import SUMMARY_RULE, regenerate_summary, summary_problems
 
 ROOT = Path(__file__).resolve().parents[2]
+import sys  # noqa: E402
+sys.path.insert(0, str(ROOT / "workers" / "utils"))
+from content_skills import with_skills  # noqa: E402
 RAW_DIR = Path(__file__).resolve().parent / "data" / "transcripts"
 OUT_DIR = ROOT / "src" / "data" / "transcripts"
 
@@ -199,6 +202,11 @@ def normalize_result(raw: dict[str, Any], generated: dict[str, Any], duration_se
 
 
 def prompt_for(raw: dict[str, Any], title: str, duration_seconds: float, include_transcripts: bool = True) -> str:
+    """The enrichment prompt, with the site's SEO skill guidelines in front (content_skills)."""
+    return with_skills(_prompt_for(raw, title, duration_seconds, include_transcripts), "video-summaries")
+
+
+def _prompt_for(raw: dict[str, Any], title: str, duration_seconds: float, include_transcripts: bool = True) -> str:
     if include_transcripts:
         chapter_schema = """{"title": "Chapter title", "description": "One sentence on what this chapter covers.",
       "startTime": 0, "endTime": 60.5, "transcript": "Markdown of the literal speech in this chapter."}"""

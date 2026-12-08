@@ -22,6 +22,8 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "workers" / "utils"))
+from content_skills import with_skills  # noqa: E402
 OUT_DIR = ROOT / "src" / "data" / "transcripts"
 
 SUMMARY_RULE = """- summary: a scannable Markdown "key concepts" document of 250-600 words. Start with the first `##`
@@ -58,6 +60,11 @@ def summary_problems(summary: str) -> list[str]:
 
 
 def summary_prompt(title: str, transcription: str, problems: list[str] | None = None) -> str:
+    """The summary prompt, with the site's SEO skill guidelines in front (content_skills)."""
+    return with_skills(_summary_prompt(title, transcription, problems), "video-summaries")
+
+
+def _summary_prompt(title: str, transcription: str, problems: list[str] | None = None) -> str:
     fix = f"\nA previous attempt was rejected: {', '.join(problems)}. Fix that.\n" if problems else ""
     return f"""You write the Summary tab of a developer video page. Read the transcription of the video and
 return JSON only: {{"summary": "<Markdown>"}}.

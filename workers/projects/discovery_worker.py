@@ -68,6 +68,8 @@ REPO_ROOT = BASE_DIR.parent.parent
 load_dotenv(REPO_ROOT / ".env", override=True)
 
 sys.path.insert(0, str(BASE_DIR))
+sys.path.insert(0, str(REPO_ROOT / "workers" / "utils"))
+from content_skills import with_skills  # noqa: E402
 from madewith_scraper import db  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -768,7 +770,7 @@ FILLER_RETRIES = int(os.getenv("DISCOVERY_FILLER_RETRIES", "2"))
 def generate_readme(repo: dict[str, Any], domain: dict[str, Any], client: OpenAI,
                      context_text: str, source_label: str) -> str:
     target = target_words_for(context_text)
-    prompt = build_prompt(repo, domain, context_text, source_label, target)
+    prompt = with_skills(build_prompt(repo, domain, context_text, source_label, target), "project-descriptions")
     last_exc: Exception | None = None
     low = int(target * (1 - WORD_TOLERANCE_LOW))
     high = int(target * (1 + WORD_TOLERANCE))
@@ -886,7 +888,7 @@ def clean_abstract(raw: str) -> str:
 
 def generate_abstract(repo: dict[str, Any], client: OpenAI,
                        context_text: str, source_label: str) -> str:
-    prompt = build_abstract_prompt(repo, context_text, source_label)
+    prompt = with_skills(build_abstract_prompt(repo, context_text, source_label), "project-descriptions")
     last_exc: Exception | None = None
     correction = ""
     for attempt in range(LLM_MAX_RETRIES):

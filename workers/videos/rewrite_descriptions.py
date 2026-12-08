@@ -34,6 +34,8 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "workers" / "utils"))
+from content_skills import with_skills  # noqa: E402
 # override=True: this project's .env is the source of truth for LLM
 # credentials/endpoint — an already-exported shell OPENAI_API_KEY/
 # OPENAI_BASE_URL (e.g. left over from routing some other tool through
@@ -100,9 +102,9 @@ def rewrite_one(client, model: str, video: dict, log) -> str | None:
     import openai
 
     fatal = (openai.AuthenticationError, openai.PermissionDeniedError, openai.NotFoundError, openai.BadRequestError)
-    prompt = PROMPT.format(tech=video.get("catalog_slug") or "software development",
+    prompt = with_skills(PROMPT.format(tech=video.get("catalog_slug") or "software development",
                            title=video["title"],
-                           description=(video.get("description") or "")[:4000])
+                           description=(video.get("description") or "")[:4000]), "video-descriptions")
     for attempt in range(3):
         try:
             response = client.chat.completions.create(
