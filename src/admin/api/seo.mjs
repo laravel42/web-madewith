@@ -286,13 +286,14 @@ export async function searchVisits(root, maxAgeMs = 60 * 60 * 1000) {
   return visits;
 }
 
-// ── Article SEO score (the article editor's "SEO score" card) ──
+// ── SEO score (the editor's "SEO score" card, for articles, projects and videos) ──
 // The countable facts are measured here (words, where the main phrase appears, title and
 // description lengths, links, headings, tables); a Gemini model on the Neon AI Gateway
 // reads the article with those facts and the site's skill digests
 // (src/config/content-skills.json) and grades what needs judgement: search intent,
 // answer-first structure, sourcing, depth. About $0.015 a score in Neon AI credits. The
-// last score per article is kept in workers/logs/seo/scores/<slug>.json.
+// last score per page is kept in workers/logs/seo/scores/ (an article by its slug,
+// a project or video as <kind>-<id>).
 export const SCORE_MODEL = "gemini-3-8-flash";
 
 const words = (s) => (s.match(/[\p{L}\p{N}][\p{L}\p{N}'.-]*/gu) || []);
@@ -315,6 +316,7 @@ export function articleFacts({ title = "", description = "", keyphrase = "", bod
     keyphraseInH2: h2.some((h) => has(h, keyphrase)),
     titleLength: title.length,
     descriptionLength: description.length,
+    h1: (text.match(/^#\s+/gm) || []).length,
     h2: h2.length,
     h3: (text.match(/^###\s+/gm) || []).length,
     tables: (text.match(/^\|.*\|\s*$\n^\|[\s:|-]+\|\s*$/gm) || []).length,
@@ -334,22 +336,51 @@ function skillRubric(root) {
   }
 }
 
-export async function scoreArticle(root, slug, input) {
-  const base = envValue(root, "NEON_AI_GATEWAY_BASE_URL"), token = envValue(root, "NEON_AI_GATEWAY_TOKEN");
-  if (!base || !token) throw new Error("NEON_AI_GATEWAY_BASE_URL / NEON_AI_GATEWAY_TOKEN are missing from .env (neon env pull)");
+// What each kind of page is, for the grader. Projects and videos follow the formats their
+// writers produce (workers/projects/discovery_worker.py, workers/videos/summaries.py).
+const KINDS = {
+  article: {
+    what: "a blog article. The page shows the title as its H1, so the body starts at H2 and has no H1 of its own; never ask for one",
+    guide: `Titles about 50-60 characters, descriptions 140-160, the main phrase in the title, description, first 100 words and an
+H2; descriptive internal links to the site's galleries and projects; tables for comparisons; specific, sourced claims with a
+Sources section; a direct answer under each heading.`,
+  },
+  project: {
+    what: "a project page: one open-source project in a technology gallery. The title is the page's title tag; the description is the summary shown on cards and as the meta description; the main text is the About section as the page shows it (about 450 words; its headings sit under the page's own H1, the project name, and H2, so ### is correct there)",
+    guide: `The main phrase is the project's name: people search for it to learn what the project is. The summary should be 140-300
+characters, start with the name and say what the project is and what it is built with. The About text should explain what it
+does, for whom, its concrete features, stack, license and status, with specifics a searcher wants and no filler or invented
+facts. The page template already links the gallery and similar projects, so links in the text are optional.`,
+  },
+  video: {
+    what: "a video page: a developer video with an Overview and a Summary tab. The title is the page's title tag; the description is the SEO description (the Overview and the meta description); the main text is the Summary tab (a Markdown key-concepts document)",
+    guide: `Infer the main phrase from the title: what someone would search to find this topic. The SEO description should be 140-160
+characters and say what the viewer learns. The Summary should be 250-600 words, scannable (## headings, short lists), cover the
+key concepts and terms people search for, and stay faithful to the video.`,
+  },
+};
+
+/** opts (for comparisons): { model, endpoint: an OpenAI-compatible /v1 URL, token, save: false }. */
+export async function scoreContent(root, kind, key, input, opts = {}) {
+  const k = KINDS[kind];
+  if (!k) throw new Error(`unknown kind ${kind}`);
+  const model = opts.model ?? SCORE_MODEL;
+  const gateway = envValue(root, "NEON_AI_GATEWAY_BASE_URL");
+  const endpoint = opts.endpoint ?? (gateway ? `${gateway.replace(/\/$/, "")}/v1` : "");
+  const token = opts.token ?? envValue(root, "NEON_AI_GATEWAY_TOKEN");
+  if (!endpoint || !token) throw new Error("NEON_AI_GATEWAY_BASE_URL / NEON_AI_GATEWAY_TOKEN are missing from .env (neon env pull)");
   const facts = articleFacts(input);
   const prompt = `You are an SEO editor for MadeWithWhat (madewithwhat.net), a directory of open-source projects grouped by
-the technology they are built with, with a developer blog. Score this blog article for how well it can rank on Google and be
-cited by AI answers for its main search phrase, from 0 to 100.
+the technology they are built with, with a developer blog. Score this page, ${k.what}, for how well it can rank on Google and
+be cited by AI answers for its main search phrase, from 0 to 100.${input.context ? `\nAbout this page: ${input.context}` : ""}
 
 Measured facts (trust these numbers; do not recount): ${JSON.stringify(facts)}
 
 The site's SEO rules (from its skills):
 ${skillRubric(root)}
 
-Guidance: titles about 50-60 characters, descriptions 140-160, the main phrase in the title, description, first 100 words and an
-H2; descriptive internal links to the site's galleries and projects; tables for comparisons; specific, sourced claims with a
-Sources section; a direct answer under each heading. Judge search-intent match, depth and originality from the text itself.
+Guidance for this kind of page: ${k.guide}
+Judge search-intent match, depth and originality from the text itself.
 Give 6 to 10 checks, the most important first, each with a status ("good", "warn" or "bad") and one sentence that names the
 concrete fix when it is not good. Then up to 5 suggestions, most valuable first. Be strict: 90+ only for an article that is
 already excellent.
@@ -358,7 +389,7 @@ Main search phrase: ${facts.keyphrase || "(not set: infer it from the title)"}
 Title: ${input.title}
 Description: ${input.description}
 
-Article (Markdown):
+Main text (Markdown):
 ${String(input.body).slice(0, 60000)}`;
   const schema = {
     type: "object",
@@ -371,32 +402,67 @@ ${String(input.body).slice(0, 60000)}`;
     required: ["score", "summary", "checks", "suggestions"],
     additionalProperties: false,
   };
-  const res = await fetch(`${base.replace(/\/$/, "")}/v1/chat/completions`, {
+  const started = Date.now();
+  const res = await fetch(`${endpoint}/chat/completions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "content-type": "application/json" },
-    body: JSON.stringify({ model: SCORE_MODEL, messages: [{ role: "user", content: prompt }], response_format: { type: "json_schema", json_schema: { name: "seo_score", strict: true, schema } } }),
-    signal: AbortSignal.timeout(120_000),
+    body: JSON.stringify({ model, messages: [{ role: "user", content: prompt }], response_format: { type: "json_schema", json_schema: { name: "seo_score", strict: true, schema } } }),
+    signal: AbortSignal.timeout(opts.timeoutMs ?? 120_000),
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(`Neon AI Gateway ${res.status}: ${JSON.stringify(data).slice(0, 200)}`);
+  if (!res.ok) throw new Error(`${opts.endpoint ? "model server" : "Neon AI Gateway"} ${res.status}: ${JSON.stringify(data).slice(0, 200)}`);
   const out = JSON.parse(data.choices?.[0]?.message?.content || "{}");
   const result = {
-    slug, model: SCORE_MODEL, scoredAt: new Date().toISOString(),
+    key, kind, model, scoredAt: new Date().toISOString(), seconds: Math.round((Date.now() - started) / 100) / 10,
     score: Math.max(0, Math.min(100, Math.round(Number(out.score) || 0))),
     summary: String(out.summary || ""), checks: Array.isArray(out.checks) ? out.checks.slice(0, 12) : [],
     suggestions: Array.isArray(out.suggestions) ? out.suggestions.slice(0, 5) : [], facts,
-    contentKey: `${input.title.length}:${input.description.length}:${String(input.body).length}`,
+    // What the editor compares to mark a score outdated (its own field lengths, before the title tag).
+    contentKey: input.contentKey ?? `${input.title.length}:${input.description.length}:${String(input.body).length}`,
     tokens: data.usage ? { in: data.usage.prompt_tokens, out: data.usage.completion_tokens } : null,
   };
-  fs.mkdirSync(join(dir(root), "scores"), { recursive: true });
-  fs.writeFileSync(join(dir(root), "scores", `${slug}.json`), JSON.stringify(result));
+  if (opts.save !== false) {
+    fs.mkdirSync(join(dir(root), "scores"), { recursive: true });
+    fs.writeFileSync(join(dir(root), "scores", `${scoreFile(key)}.json`), JSON.stringify(result));
+  }
   return result;
 }
 
-export function readScore(root, slug) {
+/** The title tag a project or video page sends (src/pages/[domain]/project/[slug].astro,
+ *  src/pages/video/[slug].astro; fitTitle in src/lib/seo-text.ts, 60 characters). */
+export function pageTitleTag(kind, name, tech) {
+  if (kind === "video") return `${name} — ${tech} video`;
+  return [`${name} — Made with ${tech}`, `${name} — ${tech}`, name].find((t) => t.length <= 60) ?? name;
+}
+
+// Articles keep their slug as the file name; projects and videos are "<kind>-<id>".
+export const scoreKey = (kind, id) => (kind === "article" ? id : `${kind}-${id}`);
+const scoreFile = (key) => key.toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+
+export function readScore(root, key) {
   try {
-    return JSON.parse(fs.readFileSync(join(dir(root), "scores", `${slug}.json`), "utf8"));
+    return JSON.parse(fs.readFileSync(join(dir(root), "scores", `${scoreFile(key)}.json`), "utf8"));
   } catch {
     return null;
   }
 }
+
+// ── Scores for list pages (Projects and Articles tables) ──
+// Every saved score's number, by file name, re-reading only files changed since the last
+// look (the bulk job keeps adding them).
+let scoreCache = { files: new Map() };
+export function scoreIndex(root) {
+  const d = join(dir(root), "scores");
+  let names;
+  try { names = fs.readdirSync(d).filter((f) => f.endsWith(".json")); } catch { return new Map(); }
+  const files = new Map();
+  for (const f of names) {
+    const mtime = fs.statSync(join(d, f)).mtimeMs;
+    const cached = scoreCache.files.get(f);
+    if (cached && cached.mtime === mtime) { files.set(f, cached); continue; }
+    try { files.set(f, { mtime, score: JSON.parse(fs.readFileSync(join(d, f), "utf8")).score }); } catch { /* being written */ }
+  }
+  scoreCache = { files };
+  return new Map([...files].map(([f, v]) => [f.slice(0, -5), v.score]));
+}
+export const scoreOf = (index, kind, id) => index.get(scoreFile(scoreKey(kind, id))) ?? null;

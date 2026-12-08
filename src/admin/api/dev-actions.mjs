@@ -10,7 +10,7 @@ import fs from "node:fs";
 import net from "node:net";
 import os from "node:os";
 import { join } from "node:path";
-import { findIdeas, readScore, readSeo, refreshSeo, scoreArticle, seoBalance } from "./seo.mjs";
+import { findIdeas, pageTitleTag, readScore, readSeo, refreshSeo, scoreContent, scoreIndex, scoreKey, scoreOf, seoBalance } from "./seo.mjs";
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,180}$/;
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -25,6 +25,7 @@ export const JOBS = {
   "add-projects": { label: "Find, describe and publish new projects", group: "Projects", cmd: "bun run add:projects" },
   "publish-projects": { label: "Publish projects (Postgres → galleries)", group: "Projects", cmd: "bun run pipeline projects:publish" },
   // Resumable: each run checks the next 1,000 not checked yet, likeliest-wrong first.
+  "score-pages": { label: "Score SEO of articles and projects with 500+ stars", group: "Site", cmd: "node workers/utils/score-pages.mjs --min-stars 500", confirm: "Score about 7,900 pages with Gemini on the Neon AI Gateway? About $65 in Neon AI credits and an hour. Pages already scored and unchanged are skipped." },
   "check-categories": { label: "Check project categories with AI (next 1,000)", group: "Projects", cmd: `${PY} workers/projects/category_check.py --limit 1000` },
   "videos-scrape": { label: "Find new videos", group: "Videos", cmd: "bun run pipeline videos:scrape" },
   "videos-publish": { label: "Transcribe, summarise and publish videos", group: "Videos", cmd: "bun run pipeline videos:publish" },
@@ -240,13 +241,21 @@ function projects(root, q, gallery, limit, offset = 0, opts = {}) {
     });
     projectIndex = { stamp, rows };
   }
+  // SEO scores (workers/logs/seo/scores, from the editor or the bulk job), read fresh each time.
+  const scores = scoreIndex(root);
+  for (const r of projectIndex.rows) r.seo = scoreOf(scores, "project", r.repo);
   const needle = (q || "").toLowerCase();
   const category = opts.category || "";
   const hit = projectIndex.rows.filter((r) => (!gallery || r.galleries.includes(gallery)) && (!category || r.category === category)
     && (!needle || `${r.repo} ${r.name} ${r.desc}`.toLowerCase().includes(needle)));
   const dir = opts.dir === "asc" ? 1 : -1;
-  const key = { name: (r) => r.name.toLowerCase(), gallery: (r) => r.gallery, category: (r) => r.category || "", added: (r) => r.addedAt || "", stars: (r) => r.stars }[opts.sort] || ((r) => r.stars);
-  hit.sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * dir || b.stars - a.stars; });
+  const key = { name: (r) => r.name.toLowerCase(), gallery: (r) => r.gallery, category: (r) => r.category || "", added: (r) => r.addedAt || "", stars: (r) => r.stars, seo: (r) => r.seo ?? -1 }[opts.sort] || ((r) => r.stars);
+  hit.sort((a, b) => {
+    // Unscored projects go last whichever way SEO is sorted.
+    if (opts.sort === "seo" && (a.seo == null) !== (b.seo == null)) return a.seo == null ? 1 : -1;
+    const x = key(a), y = key(b);
+    return (x < y ? -1 : x > y ? 1 : 0) * dir || b.stars - a.stars;
+  });
   const start = Math.max(0, Math.min(offset, hit.length));
   const out = { total: projectIndex.rows.length, matches: hit.length, offset: start, rows: hit.slice(start, start + limit) };
   if (opts.facets) {
@@ -488,7 +497,10 @@ export async function handleDevAdmin(req, res, root) {
     if (req.method === "GET") {
       switch (action) {
         case "seo": return send(res, 200, { snapshot: readSeo(root) });
-        case "seo-score": return send(res, 200, { score: SLUG.test(q.get("slug") || "") ? readScore(root, q.get("slug")) : null });
+        case "seo-score": {
+          const kind = q.get("type") || "article", id = q.get("id") || q.get("slug") || "";
+          return send(res, 200, { score: ["article", "project", "video"].includes(kind) && id ? readScore(root, scoreKey(kind, id)) : null });
+        }
         case "seo-balance": return send(res, 200, { balance: await seoBalance(root) });
         case "status": {
           const part = q.get("part") || "";
@@ -526,14 +538,26 @@ export async function handleDevAdmin(req, res, root) {
     const slug = String(body.slug || "");
     switch (action) {
       case "seo-score": {
-        // Paid (about $0.015, Neon AI credits): Gemini grades the article as it is in the editor.
-        if (!SLUG.test(slug)) return send(res, 400, { error: "bad slug" });
-        const files = articleFiles(root, slug);
-        if (!files.length) return send(res, 404, { error: `no article with slug ${slug}` });
-        const { front } = splitArticle(fs.readFileSync(files.find((f) => f.includes("/src/content/blog/")) ?? files[0], "utf8"));
-        const input = { title: String(body.title || ""), description: String(body.description || ""), body: String(body.body || ""), keyphrase: fieldValue(front, "primaryKeyphrase") };
-        if (input.body.length < 200) return send(res, 400, { error: "the article is too short to score" });
-        return send(res, 200, await scoreArticle(root, slug, input));
+        // Paid (about $0.015, Neon AI credits): Gemini grades the page as it is in the editor.
+        const kind = String(body.type || "");
+        const id = String(body.id || "");
+        const input = { title: String(body.title || ""), description: String(body.description || ""), body: String(body.body || ""), keyphrase: "", context: String(body.context || "").slice(0, 300) };
+        input.contentKey = `${input.title.length}:${input.description.length}:${input.body.length}`;
+        if (kind === "article") {
+          if (!SLUG.test(id)) return send(res, 400, { error: "bad slug" });
+          const files = articleFiles(root, id);
+          if (!files.length) return send(res, 404, { error: `no article with slug ${id}` });
+          input.keyphrase = fieldValue(splitArticle(fs.readFileSync(files.find((f) => f.includes("/src/content/blog/")) ?? files[0], "utf8")).front, "primaryKeyphrase");
+        } else if (kind === "project" || kind === "video") {
+          if (kind === "project" ? !/^[\w.-]+\/[\w.-]+$/.test(id) : !/^[\w-]{11}$/.test(id)) return send(res, 400, { error: `bad ${kind} id` });
+          // Grade the title tag the page really sends (src/pages/[domain]/project/[slug].astro,
+          // src/pages/video/[slug].astro; fitTitle in src/lib/seo-text.ts, 60 characters).
+          const tech = JSON.parse(fs.readFileSync(join(root, "src", "config", "domain-catalog.json"), "utf8")).find((d) => d.slug === String(body.gallery || ""))?.techName || String(body.gallery || "");
+          if (kind === "project") input.keyphrase = input.title;
+          input.title = pageTitleTag(kind, input.title, tech);
+        } else return send(res, 400, { error: "type must be article, project or video" });
+        if (input.body.length < 200) return send(res, 400, { error: "the main text is too short to score" });
+        return send(res, 200, await scoreContent(root, kind, scoreKey(kind, id), input));
       }
       case "content-skills": {
         // The Skills page: which SEO skills the content generators apply (workers/utils/content_skills.py).

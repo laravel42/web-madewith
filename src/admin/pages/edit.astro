@@ -32,19 +32,12 @@ import AdminLayout from "../layouts/AdminLayout.astro";
         <div class="kf-head"><h2 id="where-h" class="kf-title">Where it appears</h2><p class="kf-desc">The live pages that show it.</p></div>
         <div class="kf-body" id="where"></div>
       </section>
-      <section class="kf-card" aria-labelledby="seo-h" id="seo-card" hidden>
-        <div class="kf-head"><h2 id="seo-h" class="kf-title">SEO score</h2><p class="kf-desc">Graded by Gemini on the Neon AI Gateway, from the text in the editor (saved or not).</p></div>
+      <section class="kf-card" aria-labelledby="seo-h" id="seo-card">
+        <div class="kf-head"><h2 id="seo-h" class="kf-title">SEO score</h2><p class="kf-desc">Graded by Gemini on the Neon AI Gateway when you ask, from the text in the editor (saved or not).</p></div>
         <div class="kf-body">
           <div id="seo-result"><p class="dv-muted-sm" style="margin:0;">Not scored yet.</p></div>
-          <button class="dv-button dv-primary" id="seo-run" type="button" style="width:100%; margin-top:16px;">Score this article</button>
+          <button class="dv-button dv-primary" id="seo-run" type="button" style="width:100%; margin-top:16px;">Score this page</button>
           <p class="dv-muted-sm" style="margin:8px 0 0;">About $0.015 in Neon AI credits per score.</p>
-        </div>
-      </section>
-      <section class="kf-card" aria-labelledby="save-h" id="save-card">
-        <div class="kf-head"><h2 id="save-h" class="kf-title">When you save</h2><p class="kf-desc">What changes, and when it goes live.</p></div>
-        <div class="kf-body">
-          <ul id="on-save" class="dv-panel-list"></ul>
-          <button class="dv-button" id="save-deploy" type="button" style="width:100%; margin-top:16px;">Save and deploy</button>
         </div>
       </section>
       <section class="kf-card" aria-labelledby="hist-h">
@@ -187,7 +180,6 @@ import AdminLayout from "../layouts/AdminLayout.astro";
 
   function sidebar() {
     const where = document.getElementById("where")!;
-    const onSave = document.getElementById("on-save")!;
     const history = document.getElementById("history")!;
     const dangerText = document.getElementById("danger-text")!;
     const danger = document.getElementById("danger") as HTMLButtonElement;
@@ -199,7 +191,6 @@ import AdminLayout from "../layouts/AdminLayout.astro";
       const g = data.galleries as Array<{ gallery: string; slug: string }>;
       where.innerHTML = `<ul class="dv-links">${g.map((x) => `<li><a href="/${esc(x.gallery)}/project/${esc(x.slug)}/" target="_blank" rel="noopener">/${esc(x.gallery)}/project/${esc(x.slug)}/</a></li>`).join("")}</ul>`
         + facts([["Stars", n(data.stars)], ["Added", day(data.addedAt) || "—"]]);
-      onSave.innerHTML = "<li>The gallery files change now; the live page changes with the next deploy.</li><li>Your edit is kept when the nightly publish refreshes this project.</li>";
       const edited = data.overridden as string[];
       history.innerHTML = edited.length
         ? `<ul class="dv-history">${edited.map((f) => revert(f, (data.originals as string[]).includes(f))).join("")}</ul>`
@@ -209,7 +200,6 @@ import AdminLayout from "../layouts/AdminLayout.astro";
     } else if (type === "video") {
       where.innerHTML = `<ul class="dv-links">${data.hasTranscript && !data.hidden ? `<li><a href="${esc(data.page)}" target="_blank" rel="noopener">${esc(data.page)}</a></li>` : ""}<li><a href="${esc(data.url)}" target="_blank" rel="noopener">On YouTube</a> · ${esc(data.channel)}</li></ul>`
         + facts([["Views", n(data.views)], ["Added", day(data.addedAt) || "—"]]);
-      onSave.innerHTML = "<li>Title and description are kept on top of the fetched data, so a new fetch does not undo them.</li><li>An edited summary is marked, so the summary fixer leaves it alone.</li>";
       const edited = (data.overridden as string[]).filter((f) => f === "title" || f === "description");
       history.innerHTML = (edited.length || data.editedAt)
         ? `<ul class="dv-history">${edited.map((f) => revert(f, true)).join("")}${data.editedAt ? `<li><span><strong>Summary</strong> edited ${esc(day(data.editedAt))}</span><button type="button" class="dv-button dv-sm" data-action="job-start" data-job="resummarize" data-param="${esc(id)}" data-confirm="Rewrite this summary with the summariser? Your edited text will be replaced.">Rewrite</button></li>` : ""}</ul>`
@@ -220,22 +210,30 @@ import AdminLayout from "../layouts/AdminLayout.astro";
     } else {
       where.innerHTML = `<ul class="dv-links"><li><a href="/blog/${esc(id)}/" target="_blank" rel="noopener">/blog/${esc(id)}/</a></li><li><code>${esc(data.path)}</code></li></ul>`
         + facts([["Words", n(data.words)], ["Published", day(data.fields.date) || "—"]]);
-      // Articles show the SEO score in place of "When you save" (and its Save and deploy button).
-      document.getElementById("save-card")!.hidden = true;
-      document.getElementById("seo-card")!.hidden = false;
-      showSeo();
       history.innerHTML = `<p class="dv-muted-sm" style="margin:0;">${data.updated ? `Last updated ${esc(day(data.updated))}.` : "Not updated since it was published."}${data.draft ? " This is a draft: it shows on the dev server only." : ""}</p>`;
       dangerText.textContent = "Unpublishing deletes the article; its URL redirects to a path you choose, or to its technology gallery.";
       danger.textContent = "Unpublish…";
     }
     wireActionButtons(history);
+    showSeo();
   }
 
   // ── SEO score (articles) ──
   type SeoScore = { score: number; summary: string; checks: Array<{ name: string; status: "good" | "warn" | "bad"; detail: string }>; suggestions: string[]; scoredAt: string; model: string; contentKey: string };
-  const currentKey = () => {
+  // What the grader reads for each kind of page: title, meta description, main text.
+  function scoreInput(): { title: string; description: string; body: string; gallery?: string; context?: string } {
     const v = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
-    return `${(v.title ?? "").length}:${(v.description ?? "").length}:${(v.body ?? "").length}`;
+    if (type === "project") {
+      const galleries = (data.galleries as Array<{ gallery: string }>).map((g) => g.gallery).join(", ");
+      // The About text as the page renders it (headings two levels down, renamed per project).
+      return { title: v.name ?? "", description: v.desc ?? "", body: prepareAboutMarkdown(v.descriptionMd ?? "", v.name ?? ""), gallery: data.galleries[0]?.gallery ?? "", context: `${data.repo} on GitHub, listed in the ${galleries} galler${galleries.includes(",") ? "ies" : "y"}; category ${v.category ?? ""}.` };
+    }
+    if (type === "video") return { title: v.title ?? "", description: v.seoDescription || v.description || "", body: v.summary ?? "", gallery: data.gallery ?? "", context: `a YouTube video by ${data.channel ?? "its channel"} in the ${data.gallery ?? ""} gallery.` };
+    return { title: v.title ?? "", description: v.description ?? "", body: v.body ?? "" };
+  }
+  const currentKey = () => {
+    const i = scoreInput();
+    return `${i.title.length}:${i.description.length}:${i.body.length}`;
   };
   function renderSeo(r: SeoScore | null) {
     const box = document.getElementById("seo-result")!;
@@ -254,17 +252,16 @@ import AdminLayout from "../layouts/AdminLayout.astro";
   }
   let lastScore: SeoScore | null = null;
   async function showSeo() {
-    try { lastScore = (await devCall("seo-score", undefined, "GET", `?slug=${encodeURIComponent(id)}`)).score; } catch { lastScore = null; }
+    try { lastScore = (await devCall("seo-score", undefined, "GET", `?type=${encodeURIComponent(type)}&id=${encodeURIComponent(id)}`)).score; } catch { lastScore = null; }
     renderSeo(lastScore);
   }
-  form.addEventListener("input", () => { if (type === "article" && lastScore) renderSeo(lastScore); });
+  form.addEventListener("input", () => { if (lastScore) renderSeo(lastScore); });
   document.getElementById("seo-run")!.addEventListener("click", async (e) => {
     const btn = e.currentTarget as HTMLButtonElement;
-    const v = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
     btn.disabled = true;
     btn.textContent = "Scoring…";
     try {
-      lastScore = await devCall("seo-score", { slug: id, title: v.title ?? "", description: v.description ?? "", body: v.body ?? "" });
+      lastScore = await devCall("seo-score", { type, id, ...scoreInput() });
       renderSeo(lastScore);
     } catch (err) {
       toast(`Could not score: ${(err as Error).message}`);
@@ -342,12 +339,6 @@ import AdminLayout from "../layouts/AdminLayout.astro";
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); }
   });
   discard.addEventListener("click", () => { if (confirm("Discard your changes?")) render(); });
-  document.getElementById("save-deploy")!.addEventListener("click", async () => {
-    if (!confirm("Save, then build the site and deploy it to madewithwhat.net?")) return;
-    if (!dirty.hidden && !(await save())) return;
-    const r = await devCall("job-start", { job: "build-deploy" });
-    followJob(r.unit, r.label);
-  });
   document.getElementById("history")!.addEventListener("click", async (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-revert]");
     if (!b || !confirm(`Revert ${LABEL[b.dataset.revert!] ?? b.dataset.revert}? Your edit is discarded.`)) return;
