@@ -9,85 +9,94 @@ type RowState = {
   row: HTMLElement;
   destroy: () => void;
 };
-
 function loopWidth(row: HTMLElement) {
   const track = row.querySelector(".grid-slideshow__track");
   return track ? track.scrollWidth / 2 : 0;
 }
 
-function wrapScroll(row: HTMLElement, half: number) {
-  if (half <= 0) return;
-  if (row.scrollLeft >= half) row.scrollLeft -= half;
-  else if (row.scrollLeft < 0) row.scrollLeft += half;
+// The track holds the cards twice, so scrollLeft and scrollLeft ± half show the same thing. A row
+// rests between half/2 and 1.5·half, with room to swipe either way; it is moved back into that
+// band only while nothing scrolls it (moving it mid-fling would stop the fling dead).
+function recentred(left: number, half: number) {
+  if (half <= 0) return left;
+  if (left < half * 0.5) return left + half;
+  if (left >= half * 1.5) return left - half;
+  return left;
 }
 
-function bindDrag(row: HTMLElement, mobile: MediaQueryList) {
+type Row = HTMLElement & { __marquee?: Controller };
+type Controller = { setScroll: (left: number) => void; isOwn: () => boolean; busy: () => boolean };
+
+/**
+ * Touch: the browser scrolls the row itself (touch-action allows pan-x), with momentum and
+ * rubber-banding, and the script only pauses autoplay and recentres when the row is still.
+ * Mouse (a narrow desktop window): drag to scroll, a click after a drag does not open the card.
+ */
+function bindDrag(row: Row, mobile: MediaQueryList) {
+  let lastSet = -1;
+  let touching = false;
+  let settleTimer = 0;
   let dragging = false;
   let moved = false;
-  let axis: "x" | "y" | null = null;
-  let programmatic = false;
   let startX = 0;
-  let startY = 0;
   let startScroll = 0;
   let pointerId: number | null = null;
 
   const setScroll = (left: number) => {
-    programmatic = true;
     row.scrollLeft = left;
-    programmatic = false;
+    lastSet = row.scrollLeft;
+  };
+  // A scroll event the script caused (autoplay, recentring): the position is still the one it set.
+  const isOwn = () => lastSet >= 0 && Math.abs(row.scrollLeft - lastSet) < 1.5;
+  const interact = () => row.dispatchEvent(new CustomEvent("marquee-interact"));
+
+  const settle = () => {
+    window.clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(() => {
+      if (touching || dragging) return;
+      const half = loopWidth(row);
+      const next = recentred(row.scrollLeft, half);
+      if (next !== row.scrollLeft) setScroll(next);
+    }, 140);
+  };
+
+  const onTouchStart = () => { touching = true; interact(); };
+  const onTouchEnd = () => { touching = false; interact(); settle(); };
+
+  const onDown = (e: PointerEvent) => {
+    if (!mobile.matches) return;
+    if (e.pointerType !== "mouse") { interact(); return; } // touch and pen scroll natively
+    if (e.button > 0) return;
+    dragging = true;
+    moved = false;
+    startX = e.clientX;
+    startScroll = row.scrollLeft;
+    pointerId = e.pointerId;
+    interact();
+  };
+
+  const onMove = (e: PointerEvent) => {
+    if (!dragging || e.pointerId !== pointerId) return;
+    const dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) < 5) return;
+    if (!moved) {
+      moved = true;
+      row.classList.add("is-dragging");
+      row.setPointerCapture(e.pointerId);
+    }
+    setScroll(startScroll - dx);
+    e.preventDefault();
+    interact();
   };
 
   const endDrag = (e: PointerEvent) => {
     if (!dragging || e.pointerId !== pointerId) return;
     dragging = false;
     pointerId = null;
-    axis = null;
     row.classList.remove("is-dragging");
-    try {
-      row.releasePointerCapture(e.pointerId);
-    } catch {
-      /* already released */
-    }
-    row.dispatchEvent(new CustomEvent("marquee-interact"));
-  };
-
-  const onDown = (e: PointerEvent) => {
-    if (!mobile.matches || e.button > 0) return;
-    dragging = true;
-    moved = false;
-    axis = null;
-    startX = e.clientX;
-    startY = e.clientY;
-    startScroll = row.scrollLeft;
-    pointerId = e.pointerId;
-    row.dispatchEvent(new CustomEvent("marquee-interact"));
-  };
-
-  const onMove = (e: PointerEvent) => {
-    if (!dragging || e.pointerId !== pointerId) return;
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
-
-    if (!axis) {
-      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-      axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
-      if (axis === "y") {
-        dragging = false;
-        pointerId = null;
-        return;
-      }
-      row.classList.add("is-dragging");
-      row.setPointerCapture(e.pointerId);
-    }
-
-    if (axis !== "x") return;
-    if (Math.abs(dx) > 4) moved = true;
-    let next = startScroll - dx;
-    const half = loopWidth(row);
-    if (half > 0) next = ((next % half) + half) % half;
-    setScroll(next);
-    e.preventDefault();
-    row.dispatchEvent(new CustomEvent("marquee-interact"));
+    try { row.releasePointerCapture(e.pointerId); } catch { /* already released */ }
+    interact();
+    settle();
   };
 
   const onClick = (e: MouseEvent) => {
@@ -98,14 +107,14 @@ function bindDrag(row: HTMLElement, mobile: MediaQueryList) {
   };
 
   const onScroll = () => {
-    if (programmatic) return;
-    const half = loopWidth(row);
-    programmatic = true;
-    wrapScroll(row, half);
-    programmatic = false;
-    if (!dragging) row.dispatchEvent(new CustomEvent("marquee-interact"));
+    if (isOwn()) return;
+    interact();
+    settle();
   };
 
+  row.addEventListener("touchstart", onTouchStart, { passive: true });
+  row.addEventListener("touchend", onTouchEnd, { passive: true });
+  row.addEventListener("touchcancel", onTouchEnd, { passive: true });
   row.addEventListener("pointerdown", onDown);
   row.addEventListener("pointermove", onMove);
   row.addEventListener("pointerup", endDrag);
@@ -113,20 +122,35 @@ function bindDrag(row: HTMLElement, mobile: MediaQueryList) {
   row.addEventListener("click", onClick, true);
   row.addEventListener("scroll", onScroll, { passive: true });
 
-  (row as HTMLElement & { __marqueeSetScroll?: typeof setScroll }).__marqueeSetScroll = setScroll;
+  row.__marquee = { setScroll, isOwn, busy: () => touching || dragging };
 
   return () => {
+    window.clearTimeout(settleTimer);
+    row.removeEventListener("touchstart", onTouchStart);
+    row.removeEventListener("touchend", onTouchEnd);
+    row.removeEventListener("touchcancel", onTouchEnd);
     row.removeEventListener("pointerdown", onDown);
     row.removeEventListener("pointermove", onMove);
     row.removeEventListener("pointerup", endDrag);
     row.removeEventListener("pointercancel", endDrag);
     row.removeEventListener("click", onClick, true);
     row.removeEventListener("scroll", onScroll);
+    delete row.__marquee;
   };
 }
 
-function bindAutoplay(row: HTMLElement, mobile: MediaQueryList, reduceMotion: boolean) {
-  if (reduceMotion) return () => {};
+function bindAutoplay(row: Row, mobile: MediaQueryList, reduceMotion: boolean) {
+  const control = row.__marquee;
+  const setScroll = control?.setScroll ?? ((left: number) => { row.scrollLeft = left; });
+  // Start in the middle band (the same cards as position 0), so the first swipe can go either way.
+  const centre = () => {
+    const half = loopWidth(row);
+    if (half > 0 && row.scrollLeft < half * 0.5) setScroll(row.scrollLeft + half);
+  };
+  if (reduceMotion) {
+    if (mobile.matches) requestAnimationFrame(centre);
+    return () => {};
+  }
 
   const reverse = row.dataset.reverse === "true";
   let paused = false;
@@ -134,14 +158,11 @@ function bindAutoplay(row: HTMLElement, mobile: MediaQueryList, reduceMotion: bo
   let resumeTimer = 0;
   let last = performance.now();
   let raf = 0;
-  const setScroll =
-    (row as HTMLElement & { __marqueeSetScroll?: (left: number) => void }).__marqueeSetScroll ??
-    ((left: number) => {
-      row.scrollLeft = left;
-    });
+  let pos = -1; // sub-pixel position: scrollLeft rounds, so small steps are kept here
 
   const pause = () => {
     paused = true;
+    pos = -1;
     window.clearTimeout(resumeTimer);
     resumeTimer = window.setTimeout(() => {
       paused = false;
@@ -163,7 +184,7 @@ function bindAutoplay(row: HTMLElement, mobile: MediaQueryList, reduceMotion: bo
 
   const tick = (now: number) => {
     raf = requestAnimationFrame(tick);
-    if (!mobile.matches || !visible || paused) {
+    if (!mobile.matches || !visible || paused || control?.busy()) {
       last = now;
       return;
     }
@@ -177,17 +198,15 @@ function bindAutoplay(row: HTMLElement, mobile: MediaQueryList, reduceMotion: bo
     const speed = half / (duration * 1000);
     const dt = Math.min(64, now - last);
     last = now;
-    let next = row.scrollLeft + (reverse ? -1 : 1) * speed * dt;
-    if (next >= half) next -= half;
-    if (next < 0) next += half;
-    setScroll(next);
+    if (pos < 0 || Math.abs(pos - row.scrollLeft) > 2) pos = row.scrollLeft;
+    pos = recentred(pos + (reverse ? -1 : 1) * speed * dt, half);
+    setScroll(pos);
   };
 
   const sync = () => {
     if (mobile.matches) {
       io.observe(row);
-      const half = loopWidth(row);
-      if (reverse && half > 0 && row.scrollLeft < 8) setScroll(half / 2);
+      centre();
       if (!raf) {
         last = performance.now();
         raf = requestAnimationFrame(tick);
