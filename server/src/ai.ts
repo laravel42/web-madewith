@@ -13,6 +13,8 @@
  * configured, or when every call fails, the rule engine's answer stands.
  */
 import { CATEGORIES, CATEGORY_BLURBS, LOW_CONFIDENCE, classifyDetailed, type Category } from "./classify";
+// @ts-expect-error: a plain .mjs module shared with the admin (the admin's Logs page)
+import { traceLlm } from "../../src/admin/api/llm-trace.mjs";
 import type { Project } from "./scrape";
 import type { Kv } from "./types";
 
@@ -62,31 +64,36 @@ export function parseCategory(reply: unknown): Category | null {
 }
 
 async function askProvider(provider: Provider, project: Project): Promise<string | null> {
-  const res = await fetch(provider.endpoint, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${provider.apiKey}`,
-      "Content-Type": "application/json",
+  const messages = [
+    { role: "system", content: SYSTEM },
+    {
+      role: "user",
+      content: `Repository: ${project.fullName}\nDescription: ${project.desc || "(none)"}\nTopics: ${project.topics.join(", ") || "(none)"}`,
     },
-    body: JSON.stringify({
-      model: provider.model,
-      max_tokens: 16,
-      temperature: 0,
-      messages: [
-        { role: "system", content: SYSTEM },
-        {
-          role: "user",
-          content: `Repository: ${project.fullName}\nDescription: ${project.desc || "(none)"}\nTopics: ${project.topics.join(", ") || "(none)"}`,
-        },
-      ],
-    }),
-  });
-  if (!res.ok) {
-    const body = (await res.text().catch(() => "")).slice(0, 200);
-    throw new Error(`${provider.name} ${res.status}${body ? `: ${body}` : ""}`);
+  ];
+  const t0 = Date.now();
+  const trace = { source: "api-server", caller: `classify ${project.fullName}`, provider: provider.name, endpoint: provider.endpoint, model: provider.model, prompt: messages, params: { max_tokens: 16, temperature: 0 } };
+  try {
+    const res = await fetch(provider.endpoint, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${provider.apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ model: provider.model, max_tokens: 16, temperature: 0, messages }),
+    });
+    if (!res.ok) {
+      const body = (await res.text().catch(() => "")).slice(0, 200);
+      throw new Error(`${provider.name} ${res.status}${body ? `: ${body}` : ""}`);
+    }
+    const data = (await res.json()) as { choices?: Array<{ message?: { content?: string } }>; usage?: unknown };
+    const reply = data.choices?.[0]?.message?.content ?? null;
+    traceLlm({ ...trace, response: reply ?? "", usage: data.usage, ms: Date.now() - t0 });
+    return reply;
+  } catch (e) {
+    traceLlm({ ...trace, ms: Date.now() - t0, error: (e as Error).message });
+    throw e;
   }
-  const data = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
-  return data.choices?.[0]?.message?.content ?? null;
 }
 
 /** Ask each provider in turn; the first answer wins. Throws the last error when all fail. */

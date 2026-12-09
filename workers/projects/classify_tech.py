@@ -40,6 +40,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from madewith_scraper import db  # noqa: E402
 from tech_spec import SPEC  # noqa: E402
 from madewith_scraper.domains import technology_slug  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utils"))
+import llm_trace  # noqa: E402  every LLM call is logged with its full prompt (admin → Logs)
+llm_trace.install()
 
 try:
     from madewith_scraper.signals import SIGNALS

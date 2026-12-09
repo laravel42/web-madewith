@@ -25,6 +25,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "workers" / "utils"))
 from content_skills import skill_names  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utils"))
+import llm_trace  # noqa: E402  every LLM call is logged with its full prompt (admin → Logs)
+llm_trace.install()
 BLOG = ROOT / "src" / "content" / "blog"
 IDEAS = ROOT / "workers" / "posts" / "data" / "topic-ideas.json"
 TOPICS_LOG = ROOT / "workers" / "posts" / "data" / "written-topics.jsonl"
@@ -118,6 +121,8 @@ def stream_writer(prompt: str, model: str, timeout: int) -> dict | None:
     started = time.time()
     result = None
     last_thinking = False
+    # The whole agent run for the Logs page: its notes, each tool call and (shortened) tool result.
+    steps: list[str] = []
     try:
         for line in proc.stdout:  # type: ignore[union-attr]
             if time.time() - started > timeout:
@@ -142,11 +147,18 @@ def stream_writer(prompt: str, model: str, timeout: int) -> dict | None:
                     last_thinking = False
                     if block.get("type") == "text" and block.get("text", "").strip():
                         print(f"{stamp} {block['text'].strip()}", flush=True)
-                    elif block.get("type") == "tool_use" and block.get("name") != "ToolSearch":  # tool loading, not work
-                        print(f"{stamp} → {_describe_tool(block.get('name', ''), block.get('input') or {})}", flush=True)
+                        steps.append(f"{stamp} {block['text'].strip()}")
+                    elif block.get("type") == "tool_use":
+                        steps.append(f"{stamp} → {block.get('name', '')} {json.dumps(block.get('input') or {}, ensure_ascii=False)}")
+                        if block.get("name") != "ToolSearch":  # tool loading, not work
+                            print(f"{stamp} → {_describe_tool(block.get('name', ''), block.get('input') or {})}", flush=True)
             elif kind == "user":
                 content = event.get("message", {}).get("content")
                 for block in content if isinstance(content, list) else []:
+                    if block.get("type") == "tool_result":
+                        body = block.get("content", "")
+                        body = body if isinstance(body, str) else json.dumps(body, ensure_ascii=False)
+                        steps.append(f"{stamp}   {'✗' if block.get('is_error') else '←'} {body[:4000]}{' …' if len(body) > 4000 else ''}")
                     if block.get("type") == "tool_result" and block.get("is_error"):
                         print(f"{stamp}   ✗ {_short(block.get('content', ''), 200)}", flush=True)
             elif kind == "result":
@@ -158,6 +170,12 @@ def stream_writer(prompt: str, model: str, timeout: int) -> dict | None:
             proc.kill()
     if result is None:
         print(f"Writer exited {proc.returncode} without a result.", flush=True)
+    final = str((result or {}).get("result", ""))
+    llm_trace.record(provider="claude-cli", endpoint="claude", model=model, prompt=prompt, caller="write_article.stream_writer",
+                     params={"allowedTools": TOOLS, "output": "stream-json"}, ms=round((time.time() - started) * 1000),
+                     response="\n".join(steps + ([f"[result]\n{final}"] if final else [])),
+                     error=None if result and not result.get("is_error") else (final[:500] or f"exit {proc.returncode} without a result"),
+                     usage={k: result.get(k) for k in ("usage", "num_turns", "total_cost_usd") if k in result} if result else None)
     return result
 
 

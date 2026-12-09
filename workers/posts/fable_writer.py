@@ -26,6 +26,9 @@ import sys
 import time
 from datetime import date
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utils"))
+import llm_trace  # noqa: E402  every LLM call is logged with its full prompt (admin → Logs)
+llm_trace.install()
 
 ROOT = Path(__file__).resolve().parents[2]
 POSTS = ROOT / "workers" / "posts"
@@ -108,20 +111,28 @@ def main() -> int:
 
     before = set(BLOG.rglob("*.md"))
     started = time.time()
+    trace = dict(provider="claude-cli", endpoint="claude", model=args.model, prompt=prompt,
+                 params={"allowedTools": TOOLS}, caller="fable_writer.main")
     try:
         result = run(["claude", "-p", prompt, "--model", args.model, "--output-format", "json",
                       "--allowedTools", TOOLS], capture_output=True, timeout=args.timeout)
     except subprocess.TimeoutExpired:
         print(f"Writer timed out after {args.timeout}s; keeping whatever it finished.")
+        llm_trace.record(**trace, ms=round((time.time() - started) * 1000), error=f"timed out after {args.timeout}s")
         result = None
     if result is not None:
         try:
             out = json.loads(result.stdout)
+            llm_trace.record(**trace, response=str(out.get("result", "")), ms=round((time.time() - started) * 1000),
+                             error=str(out.get("result", ""))[:500] if out.get("is_error") else None,
+                             usage={k: out.get(k) for k in ("usage", "num_turns", "total_cost_usd") if k in out})
             print(f"Writer ({args.model}) finished in {time.time() - started:.0f}s, "
                   f"{out.get('num_turns', '?')} turns, ${out.get('total_cost_usd', 0):.2f}"
                   + (" — reported an error" if out.get("is_error") else ""))
             print(str(out.get("result", ""))[-1500:])
         except json.JSONDecodeError:
+            llm_trace.record(**trace, response=result.stdout, ms=round((time.time() - started) * 1000),
+                             error=f"exit {result.returncode}: {result.stderr[-500:]}")
             print(f"Writer exited {result.returncode}: {result.stdout[-800:]} {result.stderr[-800:]}")
 
     new = sorted(set(BLOG.rglob("*.md")) - before)

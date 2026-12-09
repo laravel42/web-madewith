@@ -36,6 +36,9 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "workers" / "utils"))
 from content_skills import with_skills  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utils"))
+import llm_trace  # noqa: E402  every LLM call is logged with its full prompt (admin → Logs)
+llm_trace.install()
 # override=True: this project's .env is the source of truth for LLM
 # credentials/endpoint — an already-exported shell OPENAI_API_KEY/
 # OPENAI_BASE_URL (e.g. left over from routing some other tool through

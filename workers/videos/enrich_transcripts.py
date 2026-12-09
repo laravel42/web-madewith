@@ -33,6 +33,9 @@ ROOT = Path(__file__).resolve().parents[2]
 import sys  # noqa: E402
 sys.path.insert(0, str(ROOT / "workers" / "utils"))
 from content_skills import with_skills  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utils"))
+import llm_trace  # noqa: E402  every LLM call is logged with its full prompt (admin → Logs)
+llm_trace.install()
 RAW_DIR = Path(__file__).resolve().parent / "data" / "transcripts"
 OUT_DIR = ROOT / "src" / "data" / "transcripts"
 
@@ -542,7 +545,7 @@ def main() -> int:
                 raise SystemExit(
                     f"Aborting: {type(exc).__name__} — every video would fail the same way. "
                     "Check OPENAI_API_KEY and the model name "
-                    f"(model={model}; override with OPENAI_MODEL or --model).")
+                    f"(model={model}; override with ENRICH_MODEL, LLM_MODEL or --model).")
     print(f"\nDone in {clock(time.time() - t_start)} — written={written} skipped={skipped} failed={failed}")
     return 1 if failed else 0
 

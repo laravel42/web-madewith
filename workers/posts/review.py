@@ -36,6 +36,9 @@ from openai import OpenAI
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from approve import DRAFT_LINE, ROOT, SITE, drafts, field, frontmatter  # noqa: E402
 from content_factory import TECHNOLOGIES, gh_get  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utils"))
+import llm_trace  # noqa: E402  every LLM call is logged with its full prompt (admin → Logs)
+llm_trace.install()
 
 load_dotenv(ROOT / ".env", override=True)
 LLM_BASE_URL = os.getenv("FACTORY_BASE_URL") or os.getenv("LLM_BASE_URL") or "http://localhost:1234/v1"

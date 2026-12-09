@@ -34,6 +34,9 @@ sys.argv = [sys.argv[0]]
 
 import discovery_worker as w  # noqa: E402
 from openai import OpenAI  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utils"))
+import llm_trace  # noqa: E402  every LLM call is logged with its full prompt (admin → Logs)
+llm_trace.install()
 
 sys.argv = _ARGV
 

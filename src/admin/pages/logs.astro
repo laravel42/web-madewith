@@ -1,0 +1,121 @@
+---
+// Dev-only control panel (injected by astro.config.mjs under `astro dev`): every LLM call the
+// admin, the jobs and the API server make, with the full prompt and reply. Written by
+// src/admin/api/llm-trace.mjs and workers/utils/llm_trace.py to workers/logs/llm/<day>.jsonl.
+import AdminLayout from "../layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="Logs" eyebrow="Automation" description="Every LLM call made by the admin, the jobs and the API server, with its full prompt and reply. Click a row to read it." active="logs">
+  <Fragment slot="actions">
+    <label class="dt-select" style="min-width:150px;"><span class="sr-only">Day</span><select id="log-day" class="dv-input"><option>Loading…</option></select></label>
+    <button class="dv-button" type="button" id="log-refresh">Refresh</button>
+  </Fragment>
+
+  <div id="llm-log"></div>
+
+  <dialog id="call-dialog" class="call-dialog" aria-labelledby="call-title">
+    <div class="call-head">
+      <div class="min-w-0">
+        <h2 id="call-title" class="dv-card-title" style="margin:0;"></h2>
+        <p id="call-meta" class="dv-muted-sm" style="margin:4px 0 0;"></p>
+      </div>
+      <button type="button" class="dv-button" id="call-close">Close</button>
+    </div>
+    <div id="call-body" class="call-body"></div>
+  </dialog>
+</AdminLayout>
+
+<script>
+  import { devCall, esc } from "../scripts/dev-actions";
+  import { createTable, updatedCell } from "../scripts/data-table";
+  import { PAGE_SIZE } from "../scripts/table-pager";
+
+  type Row = { id: string; at: string; source: string; caller: string; provider: string; model: string; ms: number | null; ok: boolean; error: string | null;
+    usage: Record<string, unknown> | null; preview: string; promptChars: number; responseChars: number };
+  type Call = Row & { endpoint: string; prompt: unknown; response: string; params: Record<string, unknown> | null };
+
+  const daySelect = document.getElementById("log-day") as HTMLSelectElement;
+  let day = "";
+  let sources: string[] = [];
+  const n = (v: number) => v.toLocaleString("en-US");
+  const secs = (ms: number | null) => (ms === null ? "—" : ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(1)} s`);
+  const tokens = (u: Record<string, unknown> | null) => {
+    if (!u) return "";
+    const inn = Number(u.prompt_tokens ?? u.input_tokens ?? (u.usage as Record<string, number> | undefined)?.input_tokens ?? 0);
+    const out = Number(u.completion_tokens ?? u.output_tokens ?? (u.usage as Record<string, number> | undefined)?.output_tokens ?? 0);
+    return inn || out ? `${n(inn)} → ${n(out)}` : "";
+  };
+
+  const table = createTable<Row>({
+    id: "llm-log",
+    mount: document.getElementById("llm-log")!,
+    rowKey: (r) => r.id,
+    search: { placeholder: "Search prompts, replies, models" },
+    filters: [
+      { key: "source", label: "Source", options: [] },
+      { key: "status", label: "Status", options: [["ok", "Answered"], ["error", "Failed"]] },
+    ],
+    columns: [
+      { key: "at", label: "Time", fixed: true, render: (r) => `<span class="dt-strong" title="${esc(r.at)}">${new Date(r.at).toLocaleTimeString("en-GB")}</span>` },
+      { key: "source", label: "Source", render: (r) => `<span class="dt-strong">${esc(r.source)}</span><div class="dt-sub">${esc(r.caller)}</div>` },
+      { key: "model", label: "Model", render: (r) => `${esc(r.model)}<div class="dt-sub">${esc(r.provider)}</div>` },
+      { key: "prompt", label: "Prompt", render: (r) => `<span class="dt-sub" style="max-width:520px;display:block;">${esc(r.preview)}</span>` },
+      { key: "ms", label: "Took", align: "right", render: (r) => secs(r.ms) },
+      { key: "tokens", label: "Tokens in → out", align: "right", render: (r) => tokens(r.usage) || `<span class="dt-muted">${n(r.promptChars)} → ${n(r.responseChars)} chars</span>` },
+      { key: "status", label: "Status", render: (r) => (r.ok ? `<span class="dv-pill dv-pill-ok">answered</span>` : `<span class="dv-pill dv-pill-warn" title="${esc(r.error || "")}">failed</span>`) },
+      { key: "when", label: "Logged", hidden: true, render: (r) => updatedCell(r.at) },
+    ],
+    load: async (q) => {
+      const params = new URLSearchParams({ day, q: q.q, source: q.filters.source || "", status: q.filters.status || "", offset: String(q.page * PAGE_SIZE), limit: String(PAGE_SIZE) });
+      const r: { days: string[]; day: string; total: number; sources: string[]; rows: Row[] } = await devCall("llm-log", undefined, "GET", `?${params}`);
+      if (!day || daySelect.options.length !== r.days.length) {
+        daySelect.innerHTML = (r.days.length ? r.days : [r.day]).map((d) => `<option value="${d}" ${d === r.day ? "selected" : ""}>${d}</option>`).join("");
+      }
+      day = r.day;
+      if (r.sources.join() !== sources.join()) {
+        sources = r.sources;
+        const sel = document.querySelector<HTMLSelectElement>('#llm-log select[data-filter="source"]');
+        if (sel) sel.innerHTML = `<option value="">Source</option>${sources.map((s) => `<option value="${esc(s)}" ${q.filters.source === s ? "selected" : ""}>${esc(s)}</option>`).join("")}`;
+      }
+      return { rows: r.rows, total: r.total };
+    },
+    empty: () => "No LLM calls logged on this day.",
+    note: (_q, total) => `${n(total)} calls on ${day}`,
+    onRowClick: (r) => open(r),
+  });
+
+  daySelect.addEventListener("change", () => { day = daySelect.value; table.refresh(); });
+  document.getElementById("log-refresh")!.addEventListener("click", () => table.refresh());
+
+  // ── one call in full ──
+  const dialog = document.getElementById("call-dialog") as HTMLDialogElement;
+  const pre = (label: string, text: string) => `<section class="call-part"><h3>${esc(label)}</h3><pre>${esc(text)}</pre></section>`;
+  function promptParts(p: unknown): string {
+    if (typeof p === "string") return pre("Prompt", p);
+    if (Array.isArray(p)) return p.map((m: { role?: string; content?: unknown }) => pre(`Prompt · ${m.role ?? "message"}`, typeof m.content === "string" ? m.content : JSON.stringify(m.content, null, 2))).join("");
+    if (p && typeof p === "object") return Object.entries(p as Record<string, unknown>).filter(([, v]) => v != null).map(([k, v]) => pre(`Prompt · ${k}`, typeof v === "string" ? v : JSON.stringify(v, null, 2))).join("");
+    return pre("Prompt", String(p ?? ""));
+  }
+  async function open(r: Row) {
+    document.getElementById("call-title")!.textContent = `${r.model} · ${r.source}`;
+    document.getElementById("call-meta")!.textContent = "Loading…";
+    document.getElementById("call-body")!.innerHTML = "";
+    dialog.showModal();
+    const { call }: { call: Call } = await devCall("llm-call", undefined, "GET", `?day=${encodeURIComponent(day)}&id=${encodeURIComponent(r.id)}`);
+    document.getElementById("call-meta")!.textContent = [new Date(call.at).toLocaleString("en-GB"), call.caller, call.provider, call.endpoint, secs(call.ms), tokens(call.usage) && `tokens ${tokens(call.usage)}`].filter(Boolean).join(" · ");
+    document.getElementById("call-body")!.innerHTML =
+      (call.error ? pre("Error", call.error) : "") + promptParts(call.prompt) + pre("Reply", call.response || "(empty)") +
+      (call.params ? pre("Parameters", JSON.stringify(call.params, null, 2)) : "") + (call.usage ? pre("Usage", JSON.stringify(call.usage, null, 2)) : "");
+  }
+  document.getElementById("call-close")!.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+</script>
+
+<style>
+  .call-dialog { width: min(1100px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--background); color: var(--foreground); }
+  .call-dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+  .call-head { position: sticky; top: 0; display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--border); background: var(--background); }
+  .call-body { padding: 8px 20px 20px; }
+  .call-part h3 { margin: 16px 0 6px; font-size: 13px; font-weight: 600; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: 0.04em; }
+  .call-part pre { margin: 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--muted); font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; max-height: 60vh; overflow: auto; }
+</style>

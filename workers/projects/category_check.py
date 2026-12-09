@@ -49,6 +49,9 @@ load_dotenv(ROOT / ".env", override=True)
 
 from madewith_scraper import ai_categories  # noqa: E402
 from madewith_scraper.classify_engine import classify_detailed  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utils"))
+import llm_trace  # noqa: E402  every LLM call is logged with its full prompt (admin → Logs)
+llm_trace.install()
 
 LLM_BASE_URL = os.getenv("LLM_BASE_URL") or "http://localhost:1234/v1"
 LLM_MODEL = os.getenv("LLM_MODEL") or "openai/gpt-oss-20b"

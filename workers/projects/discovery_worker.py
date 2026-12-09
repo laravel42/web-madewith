@@ -71,6 +71,9 @@ sys.path.insert(0, str(BASE_DIR))
 sys.path.insert(0, str(REPO_ROOT / "workers" / "utils"))
 from content_skills import with_skills  # noqa: E402
 from madewith_scraper import db  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utils"))
+import llm_trace  # noqa: E402  every LLM call is logged with its full prompt (admin → Logs)
+llm_trace.install()
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("project-discovery")

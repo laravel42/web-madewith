@@ -55,6 +55,9 @@ from PIL import Image, ImageDraw, ImageFont
 BASE_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE_DIR.parents[1] / "workers" / "utils"))
 from content_skills import with_skills  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utils"))
+import llm_trace  # noqa: E402  every LLM call is logged with its full prompt (admin → Logs)
+llm_trace.install()
 REPO_ROOT_ENV = BASE_DIR.parent.parent / ".env"
 PARENT_ENV = BASE_DIR.parent / ".env"
 LOCAL_ENV = BASE_DIR / ".env"

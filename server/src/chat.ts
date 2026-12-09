@@ -10,6 +10,8 @@
  * (default gpt-4o-mini), SITE_ORIGIN (where the built site is served;
  * default https://madewithwhat.net).
  */
+// @ts-expect-error: a plain .mjs module shared with the admin (the admin's Logs page)
+import { traceLlm } from "../../src/admin/api/llm-trace.mjs";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -145,25 +147,26 @@ export async function handleChat(req: Request, env: AppEnv): Promise<Response> {
 
   const contextText = await buildContext(message);
 
+  const chatModel = process.env.CHAT_MODEL || "gpt-4o-mini";
+  const chatMessages = [
+    { role: "system", content: SYSTEM },
+    { role: "user", content: `Context from the catalogs:\n###\n${contextText}\n###\n\nVisitor question: **${message}**` },
+  ];
+  const t0 = Date.now();
+  const trace = { source: "api-server", caller: "chat widget", provider: "openai", endpoint: "https://api.openai.com/v1", model: chatModel, prompt: chatMessages, params: { stream: true, max_tokens: 700 } };
   let upstream: Response;
   try {
     upstream = await fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: { Authorization: `Bearer ${env.openaiApiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: process.env.CHAT_MODEL || "gpt-4o-mini",
-        stream: true,
-        max_tokens: 700,
-        messages: [
-          { role: "system", content: SYSTEM },
-          { role: "user", content: `Context from the catalogs:\n###\n${contextText}\n###\n\nVisitor question: **${message}**` },
-        ],
-      }),
+      body: JSON.stringify({ model: chatModel, stream: true, max_tokens: 700, messages: chatMessages }),
     });
-  } catch {
+  } catch (e) {
+    traceLlm({ ...trace, ms: Date.now() - t0, error: (e as Error).message });
     return sseOnce({ error: "I couldn't reach the assistant right now. Please try again." });
   }
 
+  if (!upstream.ok) traceLlm({ ...trace, ms: Date.now() - t0, error: `OpenAI ${upstream.status}` });
   if (upstream.status === 429) {
     return new Response("Too Many Requests", {
       status: 429,
@@ -178,6 +181,7 @@ export async function handleChat(req: Request, env: AppEnv): Promise<Response> {
   const reader = upstream.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
+  let answer = "";
   return sseResponse(
     new ReadableStream({
       async start(controller) {
@@ -193,11 +197,12 @@ export async function handleChat(req: Request, env: AppEnv): Promise<Response> {
               if (!data || data === "[DONE]") continue;
               try {
                 const delta = JSON.parse(data)?.choices?.[0]?.delta?.content;
-                if (typeof delta === "string" && delta) controller.enqueue(sseEvent({ chunk: delta }));
+                if (typeof delta === "string" && delta) { answer += delta; controller.enqueue(sseEvent({ chunk: delta })); }
               } catch { /* keep-alive comments */ }
             }
           }
         } finally {
+          traceLlm({ ...trace, response: answer, ms: Date.now() - t0 });
           controller.enqueue(sseEvent({ done: true }));
           controller.close();
         }

@@ -24,6 +24,9 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "workers" / "utils"))
 from content_skills import with_skills  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utils"))
+import llm_trace  # noqa: E402  every LLM call is logged with its full prompt (admin → Logs)
+llm_trace.install()
 OUT_DIR = ROOT / "src" / "data" / "transcripts"
 
 SUMMARY_RULE = """- summary: a scannable Markdown "key concepts" document of 250-600 words. Start with the first `##`
