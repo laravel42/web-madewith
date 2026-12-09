@@ -21,7 +21,7 @@ import { ApiStack } from "../lib/api-stack";
 // actually running as, onto the narrow .env IAM user instead — which lacks
 // the permissions CDK needs (no cloudformation:DescribeStacks, for one).
 const OVERRIDE_ALLOWLIST = new Set([
-  "OPENAI_API_KEY", "OPENAI_BASE_URL", "OPENROUTER_API_KEY", "CHAT_MODEL",
+  "OPENAI_API_KEY", "OPENAI_BASE_URL", "CHAT_MODEL",
   "PUBLIC_POSTHOG_PROJECT_TOKEN", "PUBLIC_POSTHOG_HOST", "SITE_URL",
   "CHAT_ORIGIN_SECRET",
 ]);
