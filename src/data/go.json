@@ -1,6 +1,6 @@
 {
   "slug": "go",
-  "scrapedAt": "2026-12-08T13:03:36.790462+00:00",
+  "scrapedAt": "2026-12-09T00:11:37.224211+00:00",
   "source": "scrapy-github",
   "totalRepos": 128,
   "projects": [
@@ -8,17 +8,17 @@
       "slug": "fiber",
       "name": "fiber",
       "fullName": "gofiber/fiber",
-      "category": "APIs",
+      "category": "Libraries",
       "relation": "built",
       "stars": 40393,
       "author": "gofiber",
       "avatar": "https://avatars.githubusercontent.com/u/59947262?v=4",
-      "desc": "Fiber is a Go web framework inspired by Express that runs on top of Fasthttp for high performance. It offers Express-style routing, middleware chaining, JSON handling, static file serving and template rendering, all built into the core.",
+      "desc": "Fiber is an Express-inspired web framework built with Go for developers who need fast REST APIs, microservices and web applications. It runs on Fasthttp and builds in Express-style routing, middleware chaining, JSON handling, static file serving and template rendering.",
       "demo": "https://gofiber.io",
       "repoUrl": "https://github.com/gofiber/fiber",
       "long1": "⚡️ Express inspired web framework written in Go. Maintained by gofiber on GitHub, where it has earned 40,393 stars from the community.",
       "long2": "It's actively developed around go, golang, fiber, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nFiber is an Express-style web framework written in Go that focuses on speed and simplicity. It uses the high-performance Fasthttp engine to deliver HTTP requests with minimal overhead, making it suitable for building REST APIs, microservices, or full-stack applications. Developers who are familiar with Node.js/Express routing can adopt Fiber quickly while benefiting from Go’s compiled performance.\n\n# Key Features\nFiber offers a concise API that mirrors Express routing conventions:\n- **Route declaration**: `app.Get(\"/\", handler)` and dynamic segments like `/user/:name` or wildcards such as `/files/*`.\n- **Middleware chaining**: Register middleware with `app.Use()` to log requests, limit traffic, or add custom logic in the order of registration.\n- **Built-in context helpers**: `c.JSON`, `c.SendString`, `c.Status`, and `c.Bind` for JSON serialization, string responses, status codes, and request body binding.\n- **Static file serving**: The `static.New()` middleware serves HTML, CSS, JavaScript, and images from specified directories with options for compression and caching.\n- **Template rendering**: Swapable view engines via the same interface; example shown with an HTML engine that renders server-side templates.\n- **Performance focus**: Built on Fasthttp, Fiber achieves higher throughput than many other Go frameworks, as demonstrated in benchmark comparisons on the project site.\n\n# Ecosystem and Community\nFiber maintains a curated ecosystem of officially supported packages:\n- **Core middleware** (32 items) covering authentication, caching, compression, rate limiting, security headers, sessions, etc.\n- **Storage drivers** (34 drivers) that provide a unified interface for databases and key-value stores such as Redis, PostgreSQL, MongoDB, DynamoDB, and many others.\n- **Template engines** (9 engines) including Ace, Amber, Django, Handlebars, Mustache, Pug, Slim, and more.\n- **Contrib integrations** (24 packages) for tracing, logging, authentication, API documentation, real-time communication, and monitoring tools like Prometheus, Sentry, and New Relic.\n\nThe project is actively maintained by the GoFiber team, who publish regular updates and contribute to the official middleware and driver catalogs. Community support channels include a Discord server where developers discuss implementation details and troubleshoot issues.\n\n# Use Cases\nFiber is used for:\n- **RESTful APIs**: Fast JSON responses with built-in `c.JSON` and request binding.\n- **Microservices**: Lightweight binaries that start quickly and handle high request rates.\n- **Static site hosting**: Serve static assets efficiently with the `static.New()` middleware.\n- **Server-side rendering**: Render templates on the fly using interchangeable view engines.\n- **Middleware-heavy applications**: Chain logging, rate limiting, authentication, and other cross-cutting concerns without altering handler logic.\n\nThese scenarios demonstrate Fiber’s versatility for building high-performance web services in Go.",
+      "descriptionMd": "# Introduction\nFiber is an Express-style web framework written in Go that focuses on speed and simplicity. It is built for Go developers creating REST APIs, microservices, or full-stack applications, and is released under the MIT license with more than 40,000 GitHub stars as of December 2026.\n\nFiber uses the high-performance Fasthttp engine to deliver HTTP requests with minimal overhead. Developers who are familiar with Node.js/Express routing can adopt Fiber quickly while benefiting from Go’s compiled performance.\n\n# Key Features\nFiber offers a concise API that mirrors Express routing conventions:\n- **Route declaration**: `app.Get(\"/\", handler)` maps a path to a handler, with dynamic segments like `/user/:name` or wildcards such as `/files/*` for flexible URL matching.\n- **Middleware chaining**: Register middleware with `app.Use()` to log requests, limit traffic, or add custom logic that runs in the order of registration.\n- **Built-in context helpers**: `c.JSON`, `c.SendString`, `c.Status`, and `c.Bind` handle JSON serialization, string responses, status codes, and request body binding without extra packages.\n- **Static file serving**: The `static.New()` middleware serves HTML, CSS, JavaScript, and images from specified directories, with options for compression and caching.\n- **Template rendering**: Swappable view engines share the same interface, so an HTML engine that renders server-side templates can be replaced by another engine without rewriting handlers.\n- **Performance focus**: Built on Fasthttp, Fiber achieves higher throughput than many other Go frameworks, according to the benchmark comparisons published on the project site.\n\n# Ecosystem and Community\nFiber is maintained by the GoFiber team, who publish regular updates and contribute to the official middleware and driver catalogs.\n\nProject details:\n- **License**: MIT, which permits use, modification, and redistribution in both commercial and open-source projects.\n- **Repository**: gofiber/fiber on GitHub, maintained by gofiber.\n- **Status**: Actively maintained, with repository updates in December 2026.\n- **Popularity**: More than 40,000 GitHub stars as of December 2026.\n\nAccording to the official Fiber package catalogs, the ecosystem includes:\n- **Core middleware** (32 items) covering authentication, caching, compression, rate limiting, security headers, sessions, etc.\n- **Storage drivers** (34 drivers) that provide a unified interface for databases and key-value stores such as Redis, PostgreSQL, MongoDB, DynamoDB, and many others.\n- **Template engines** (9 engines) including Ace, Amber, Django, Handlebars, Mustache, Pug, Slim, and more.\n- **Contrib integrations** (24 packages) for tracing, logging, authentication, API documentation, real-time communication, and monitoring tools like Prometheus, Sentry, and New Relic.\n\nContributions go through the gofiber/fiber GitHub repository, which is tagged for Hacktoberfest. Community support channels include a Discord server where developers discuss implementation details and troubleshoot issues.\n\n# Use Cases\nFiber is used for:\n- **RESTful APIs**: JSON backends with fast responses using the built-in `c.JSON` helper and request binding.\n- **Microservices**: Lightweight Go binaries that start quickly and handle high request rates.\n- **Static site hosting**: Serve HTML, CSS, JavaScript, and image assets efficiently with the `static.New()` middleware.\n- **Server-side rendering**: Render templates on the fly using interchangeable view engines such as Handlebars, Pug, or Django.\n- **Middleware-heavy applications**: Chain logging, rate limiting, authentication, and other cross-cutting concerns without altering handler logic.\n\nThese scenarios demonstrate Fiber’s versatility for building high-performance web services in Go.",
       "stack": [
         "Go",
         "Golang",
@@ -26,7 +26,7 @@
         "Web"
       ],
       "updated": "5 days ago",
-      "pushedAt": "2026-12-03T09:43:48-06:00",
+      "pushedAt": "2026-12-03T15:43:48+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -82,6 +82,8 @@
       "forks": 2239,
       "issues": 20,
       "watchers": 297,
+      "seoTitle": "fiber: Fast Express-Style Go Web Framework for REST APIs",
+      "seoDescription": "Fiber is an Express-style Go web framework built on Fasthttp for high-speed REST APIs and microservices. MIT licensed, with more than 40,000 GitHub stars.",
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -93,12 +95,12 @@
       "stars": 40255,
       "author": "evanw",
       "avatar": "https://avatars.githubusercontent.com/u/406394?v=4",
-      "desc": "esbuild is a fast JavaScript bundler that compiles and bundles JS, TS, JSX, CSS, and ESM/CommonJS modules in seconds, offering tree-shaking, minification, source maps, a CLI, API, and plugin support.",
+      "desc": "esbuild is a fast JavaScript bundler and minifier for web developers who want quick builds. Built with Go, it compiles JavaScript, TypeScript, JSX and CSS, outputs ESM or CommonJS modules, and offers tree shaking, source maps, a CLI, an API and plugin support.",
       "demo": "https://esbuild.github.io/",
       "repoUrl": "https://github.com/evanw/esbuild",
       "long1": "An extremely fast bundler for the web. Maintained by evanw on GitHub, where it has earned 40,255 stars from the community.",
       "long2": "It's actively developed around typescript, minifier, javascript, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction  \nesbuild is an extremely fast bundler for the web that compiles JavaScript, TypeScript, JSX, and CSS in a single pass. It targets developers who need rapid build times without sacrificing modern features like tree shaking, minification, or source maps. The tool is designed to replace slower traditional bundlers such as Parcel, Rollup, or Webpack when speed is critical.\n\n# Key Features  \n- **Speed**: Production bundles of the three.js library complete in 0.39 s with esbuild versus 14.91 s (Parcel 2) and 41.21 s (Webpack 5).  \n- **Zero-cache builds**: Every run starts from scratch, eliminating cache management overhead.  \n- **Built-in support for JavaScript, CSS, TypeScript, and JSX/TSX**: No external loaders are required.  \n- **ESM and CommonJS output**: Generates modules compatible with both module systems.  \n- **CSS handling**: Bundles plain CSS and CSS modules in the same pass.  \n- **Tree shaking & minification**: Removes unused code and compresses bundles automatically.  \n- **Source maps**: Generates source maps for debugging without extra configuration.  \n- **Local server, watch mode, and plugin API**: Enables rapid development cycles and extensibility.\n\n# Ecosystem and Community  \nThe esbuild repository is maintained by evanw on GitHub and has attracted a broad user base across the web-development community. The project’s topics include bundler, commonjs, compiler, css, esm, javascript, jsx, minifier, react, tsx, and typescript, reflecting its wide applicability to modern JavaScript stacks.\n\n# Use Cases  \n- **Single-page applications** that require fast rebuilds during development.  \n- **Library authors** who need quick production builds of large dependencies like three.js.  \n- **Static site generators** that bundle assets with minimal configuration.  \n- **CI pipelines** where build speed directly reduces deployment time.  \n- **Tooling developers** building custom bundlers or compilers that can integrate esbuild’s API for performance.",
+      "descriptionMd": "# Introduction\nesbuild is an extremely fast bundler for the web that compiles JavaScript, TypeScript, JSX, and CSS in a single pass. It targets developers who need rapid build times without sacrificing modern features like tree shaking, minification, or source maps, and it is built with Go. The tool is designed to replace slower traditional bundlers such as Parcel, Rollup, or Webpack when speed is critical.\n\nesbuild works as a single compiler: it reads your entry files, resolves ESM and CommonJS imports, transforms TypeScript and JSX into plain JavaScript, bundles CSS alongside it, and writes optimized output. Every build starts from scratch instead of relying on a cache. You can run esbuild from the command line, call it through its API, or extend it with plugins.\n\n# Key Features\n- **Speed**: Production bundles of the three.js library complete in 0.39 s with esbuild, so even large dependencies build in well under a second.\n- **Zero-cache builds**: Every run starts from scratch, eliminating cache management overhead and stale-cache bugs.\n- **Built-in support for JavaScript, CSS, TypeScript, and JSX/TSX**: No external loaders are required, which keeps configuration short.\n- **ESM and CommonJS output**: Generates modules compatible with both module systems, so one build can serve different consumers.\n- **CSS handling**: Bundles plain CSS and CSS modules in the same pass as your scripts.\n- **Tree shaking & minification**: Removes unused code and compresses bundles automatically to cut download size.\n- **Source maps**: Generates source maps for debugging without extra configuration.\n- **Local server, watch mode, and plugin API**: Enables rapid development cycles and lets you add custom behavior to the build.\n\nThe three.js benchmark reported by the esbuild project compares production build times for the same workload:\n\n| Bundler | three.js production build |\n|---|---|\n| esbuild | 0.39 s |\n| Parcel 2 | 14.91 s |\n| Webpack 5 | 41.21 s |\n\n# Ecosystem and Community\nThe esbuild repository (evanw/esbuild) is maintained by evanw on GitHub and is released under the MIT license, so it can be used freely in commercial and open-source projects. It has more than 40,000 GitHub stars as of December 2026, reflecting a broad user base across the web-development community.\n\nThe core compiler is written in Go, while the repository also contains JavaScript and TypeScript code. People contribute through the GitHub repository by reporting issues and proposing changes, and the plugin API lets developers extend esbuild without modifying the compiler itself.\n\nesbuild sits at the build step of modern JavaScript stacks. It compiles React components written in JSX or TSX, handles TypeScript projects, and works with code that mixes ESM and CommonJS modules. Its speed makes it a common choice as an alternative to Parcel, Rollup, and Webpack, and its API allows other tools to embed it.\n\n# Use Cases\n- **Single-page applications** that need fast rebuilds during development, using watch mode and the local server.\n- **React apps** written in JSX or TSX, compiled and bundled without extra loaders.\n- **JavaScript and TypeScript libraries** published as both ESM and CommonJS packages, including quick production builds of large code bases like three.js.\n- **Static sites** whose scripts and CSS are bundled and minified with minimal configuration.\n- **CI pipelines** where build speed directly reduces deployment time.\n- **Custom build tools and compilers** that integrate the esbuild API and plugins for performance.",
       "stack": [
         "Go",
         "Minifier",
@@ -107,7 +109,7 @@
         "Jsx"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-08-09T11:17:12-06:00",
+      "pushedAt": "2026-08-09T17:17:12+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -184,6 +186,8 @@
       "forks": 1538,
       "issues": 727,
       "watchers": 273,
+      "seoTitle": "esbuild: Fast JavaScript Bundler and Minifier Built in Go",
+      "seoDescription": "esbuild is an extremely fast JavaScript bundler written in Go. Bundle and minify JS, TypeScript, JSX and CSS in one pass, with tree shaking and source maps.",
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -208,8 +212,8 @@
         "Api",
         "Chatbot"
       ],
-      "updated": "4 days ago",
-      "pushedAt": "2026-12-03T21:14:04-06:00",
+      "updated": "5 days ago",
+      "pushedAt": "2026-12-04T03:14:04+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -331,12 +335,12 @@
       "stars": 24172,
       "author": "air-verse",
       "avatar": "https://avatars.githubusercontent.com/u/171542067?v=4",
-      "desc": "Air is a command-line tool that watches Go source files and automatically rebuilds and restarts the application when changes are detected, enabling developers to focus on coding without manual reloads.",
+      "desc": "air is a command-line live-reload tool for Go developers. It watches source files and automatically rebuilds and restarts the application when changes are detected, so developers can focus on coding without manual reloads. It is built with Go.",
       "demo": null,
       "repoUrl": "https://github.com/air-verse/air",
       "long1": "☁️ Live reload for Go apps. Maintained by air-verse on GitHub, where it has earned 24,172 stars from the community.",
       "long2": "It's actively developed around tools, go, live-reload, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nAir is a command-line utility written in Go that provides live reload for Go applications during development. It watches source files and automatically rebuilds and restarts the binary whenever changes are detected, allowing developers to focus on coding without manual recompilation steps. Air works from any project root and supports custom build commands, entrypoints, and runtime arguments.\n\n# Key Features\n- **Live file watching** – Monitors Go source files and other watched paths, triggering rebuilds only when relevant changes occur.\n- **Customizable build & run** – Specify `build.cmd`, `build.entrypoint`, and default binary arguments in a `.air.toml` configuration or via command-line flags. Supports excluding directories and adding environment files (`env_files`).\n- **Docker integration** – Official Docker image `cosmtrek/air` is available; can be used directly or combined with Docker Compose for containerized development workflows.\n- **Cross-platform support** – Works on Linux, macOS, Windows (WSL), and any platform where Go is installed. Installation methods include `go install`, Homebrew, Scoop, mise, and a dedicated install script.\n- **Extensible configuration** – `.air.toml` supports runtime overrides (`-c` flag), startup banners, proxy reloads for browsers, and watch rules that run arbitrary commands instead of rebuilding.\n- **Task runner capabilities** – Air can execute custom tasks defined in the config, making it useful as a lightweight development task runner alongside live reload.\n\n# Ecosystem and Community\nAir is distributed under an open-source license and has a Docker image on Docker Hub (`cosmtrek/air`). It integrates with popular Go tooling such as `go install`, Homebrew, Scoop, and mise for easy installation. The project provides comprehensive documentation in multiple languages (English, Simplified Chinese, Traditional Chinese, Japanese) and includes example configuration files (`air_example.toml`) to help users get started quickly.",
+      "descriptionMd": "# Introduction\nair is a command-line utility written in Go that provides live reload for Go applications during development. It is aimed at Go developers who want to focus on coding instead of manual recompilation steps.\n\nIt watches source files and automatically rebuilds and restarts the binary whenever changes are detected. The tool works from any project root and supports custom build commands, entrypoints, and runtime arguments. Settings live in a `.air.toml` file, and the repository ships an example configuration (`air_example.toml`) to start from.\n\n# Key Features\n- **Live file watching** – Monitors Go source files and other watched paths, triggering rebuilds only when relevant changes occur, so unrelated edits do not cost you a restart.\n- **Customizable build & run** – Specify `build.cmd`, `build.entrypoint`, and default binary arguments in `.air.toml` or via command-line flags, so the tool follows your existing build process.\n- **Directory exclusion and env files** – Skip directories you do not want watched and load environment files through `env_files`, keeping local settings out of your code.\n- **Docker integration** – The official Docker image `cosmtrek/air` can be used directly or combined with Docker Compose for containerized development workflows.\n- **Cross-platform support** – Works on Linux, macOS, Windows (WSL), and any platform where Go is installed, so a whole team can share one setup.\n- **Extensible configuration** – Supports runtime overrides with the `-c` flag, startup banners, proxy reloads for browsers, and watch rules that run arbitrary commands instead of rebuilding.\n- **Task runner capabilities** – Custom tasks defined in the config let the tool double as a lightweight development task runner alongside live reload.\n\nCommon settings and flags at a glance:\n\n| Setting or flag | What it controls |\n|---|---|\n| `build.cmd` | The command used to build the project |\n| `build.entrypoint` | The binary that is started after each build |\n| `env_files` | Environment files loaded for the running app |\n| `-c` | Overrides the configuration at runtime |\n\n# Ecosystem and Community\nair is maintained by air-verse in the public air-verse/air GitHub repository, where issues and contributions are handled, and is released under the GPL-3.0 license. The project has more than 24,000 GitHub stars as of December 2026. The codebase is mainly Go, with Shell, Makefile and Dockerfile files supporting builds and packaging.\n\nInstallation methods include `go install`, Homebrew, Scoop, mise, and a dedicated install script, and the official `cosmtrek/air` image is published on Docker Hub. Documentation is available in English, Simplified Chinese, Traditional Chinese and Japanese, and the `air_example.toml` file gives new users a working configuration to copy. The repository topics also list Gin, a popular Go web framework whose servers benefit from automatic restarts during development.\n\n# Use Cases\n- **Go web APIs and servers**, such as Gin applications, that rebuild and restart automatically after each code edit.\n- **Containerized development environments** that run the `cosmtrek/air` image with Docker Compose, so the app inside the container reloads when files on the host change.\n- **Browser-facing Go apps** that use proxy reloads, so the page refreshes once the new binary is running.\n- **Custom watch workflows** where watch rules run arbitrary commands instead of a full rebuild.\n- **Lightweight task automation** with tasks defined in the config file, replacing a separate task runner for everyday development jobs.",
       "stack": [
         "Tools",
         "Go",
@@ -344,7 +348,7 @@
         "Gin"
       ],
       "updated": "3 months ago",
-      "pushedAt": "2026-08-26T20:41:09-06:00",
+      "pushedAt": "2026-08-27T02:41:09+00:00",
       "license": "GPL-3.0",
       "langs": [
         {
@@ -413,6 +417,8 @@
       "forks": 1050,
       "issues": 19,
       "watchers": 76,
+      "seoTitle": "air: Live Reload Tool for Go Apps During Development",
+      "seoDescription": "air is a live-reload tool for Go that watches your source files and rebuilds and restarts your app on every change, so you can code without manual restarts.",
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -437,8 +443,8 @@
         "Dns Over Tls",
         "Docker"
       ],
-      "updated": "4 days ago",
-      "pushedAt": "2026-12-03T22:02:59-06:00",
+      "updated": "5 days ago",
+      "pushedAt": "2026-12-04T04:02:59+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -483,7 +489,7 @@
       "slug": "goquery",
       "name": "goquery",
       "fullName": "PuerkitoBio/goquery",
-      "category": "Other",
+      "category": "Libraries",
       "relation": "built",
       "stars": 14999,
       "author": "PuerkitoBio",
@@ -502,7 +508,7 @@
         "Goquery"
       ],
       "updated": "1 week ago",
-      "pushedAt": "2026-11-30T08:43:30-06:00",
+      "pushedAt": "2026-11-30T14:43:30+00:00",
       "license": "BSD-3-Clause",
       "langs": [
         {
@@ -577,7 +583,7 @@
         "Bash"
       ],
       "updated": "1 week ago",
-      "pushedAt": "2026-12-01T05:01:25-06:00",
+      "pushedAt": "2026-12-01T11:01:25+00:00",
       "license": "GPL-3.0",
       "langs": [
         {
@@ -651,8 +657,8 @@
         "Invoices",
         "Payments"
       ],
-      "updated": "5 days ago",
-      "pushedAt": "2026-12-03T03:12:33-06:00",
+      "updated": "6 days ago",
+      "pushedAt": "2026-12-03T09:12:33+00:00",
       "license": "AGPL-3.0",
       "langs": [
         {
@@ -727,7 +733,7 @@
       "slug": "hatchet",
       "name": "hatchet",
       "fullName": "hatchet-dev/hatchet",
-      "category": "AI & ML",
+      "category": "Apps",
       "relation": "built",
       "stars": 8389,
       "author": "hatchet-dev",
@@ -746,7 +752,7 @@
         "Distributed"
       ],
       "updated": "5 days ago",
-      "pushedAt": "2026-12-03T15:13:51-06:00",
+      "pushedAt": "2026-12-03T21:13:51+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -870,7 +876,7 @@
         "Docker"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-08-04T17:35:18-06:00",
+      "pushedAt": "2026-08-04T23:35:18+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -953,7 +959,7 @@
         "Model Serving"
       ],
       "updated": "5 days ago",
-      "pushedAt": "2026-12-03T07:30:14-06:00",
+      "pushedAt": "2026-12-03T13:30:14+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -1036,7 +1042,7 @@
         "Clickhouse"
       ],
       "updated": "6 months ago",
-      "pushedAt": "2026-06-13T23:49:11-06:00",
+      "pushedAt": "2026-06-14T05:49:11+00:00",
       "license": "AGPL-3.0",
       "langs": [
         {
@@ -1118,8 +1124,8 @@
         "Development",
         "Docker"
       ],
-      "updated": "4 days ago",
-      "pushedAt": "2026-12-03T22:16:00-06:00",
+      "updated": "5 days ago",
+      "pushedAt": "2026-12-04T04:16:00+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -1201,7 +1207,7 @@
         "Template Engine"
       ],
       "updated": "9 months ago",
-      "pushedAt": "2026-03-13T08:22:48-06:00",
+      "pushedAt": "2026-03-13T14:22:48+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -1280,7 +1286,7 @@
         "Framework"
       ],
       "updated": "5 months ago",
-      "pushedAt": "2026-07-23T18:04:07-06:00",
+      "pushedAt": "2026-07-24T00:04:07+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -1341,7 +1347,7 @@
       "slug": "wemall",
       "name": "wemall",
       "fullName": "shen100/wemall",
-      "category": "Other",
+      "category": "E-commerce",
       "relation": "built",
       "stars": 2297,
       "author": "shen100",
@@ -1359,7 +1365,7 @@
         "Go"
       ],
       "updated": "9 years ago",
-      "pushedAt": "2017-08-24T22:51:06-05:00",
+      "pushedAt": "2017-08-25T03:51:06+00:00",
       "license": "GPL-2.0",
       "langs": [
         {
@@ -1413,7 +1419,7 @@
         "Visualization"
       ],
       "updated": "1 year ago",
-      "pushedAt": "2025-10-26T20:24:37-06:00",
+      "pushedAt": "2025-10-27T02:24:37+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -1486,7 +1492,7 @@
         "Spring Boot"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-08-11T05:40:44-06:00",
+      "pushedAt": "2026-08-11T11:40:44+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -1545,7 +1551,7 @@
       "slug": "kubernetes-course",
       "name": "kubernetes-course",
       "fullName": "wardviaene/kubernetes-course",
-      "category": "DevTools",
+      "category": "Examples",
       "relation": "built",
       "stars": 1734,
       "author": "wardviaene",
@@ -1563,7 +1569,7 @@
         "Wordpress"
       ],
       "updated": "4 years ago",
-      "pushedAt": "2023-03-17T09:48:10-06:00",
+      "pushedAt": "2023-03-17T15:48:10+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -1616,7 +1622,7 @@
         "Openapi3"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-08-01T21:13:31-06:00",
+      "pushedAt": "2026-08-02T03:13:31+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -1680,7 +1686,7 @@
       "slug": "gowebly",
       "name": "gowebly",
       "fullName": "gowebly/gowebly",
-      "category": "Apps",
+      "category": "Templates",
       "relation": "built",
       "stars": 1220,
       "author": "gowebly",
@@ -1698,7 +1704,7 @@
         "Golang Application"
       ],
       "updated": "8 months ago",
-      "pushedAt": "2026-04-18T03:31:27-06:00",
+      "pushedAt": "2026-04-18T09:31:27+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -1778,7 +1784,7 @@
         "Observability"
       ],
       "updated": "1 year ago",
-      "pushedAt": "2025-07-10T07:56:17-06:00",
+      "pushedAt": "2025-07-10T13:56:17+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -1860,7 +1866,7 @@
         "Laravel"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-07-30T10:48:13-06:00",
+      "pushedAt": "2026-07-30T16:48:13+00:00",
       "license": "—",
       "langs": [
         {
@@ -1942,7 +1948,7 @@
         "Vecty"
       ],
       "updated": "6 years ago",
-      "pushedAt": "2020-08-17T23:53:00-05:00",
+      "pushedAt": "2020-08-18T04:53:00+00:00",
       "license": "—",
       "langs": [
         {
@@ -1976,7 +1982,7 @@
       "slug": "netgoat",
       "name": "netgoat",
       "fullName": "netgoat-xyz/netgoat",
-      "category": "Other",
+      "category": "Apps",
       "relation": "built",
       "stars": 892,
       "author": "netgoat-xyz",
@@ -1995,7 +2001,7 @@
         "Hackclub"
       ],
       "updated": "3 months ago",
-      "pushedAt": "2026-09-04T14:20:49-06:00",
+      "pushedAt": "2026-09-04T20:20:49+00:00",
       "license": "AGPL-3.0",
       "langs": [
         {
@@ -2061,7 +2067,7 @@
         "Local Development"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-08-11T11:15:34-06:00",
+      "pushedAt": "2026-08-11T17:15:34+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -2125,7 +2131,7 @@
       "slug": "huskyci",
       "name": "huskyCI",
       "fullName": "globocom/huskyCI",
-      "category": "DevTools",
+      "category": "Testing",
       "relation": "built",
       "stars": 597,
       "author": "globocom",
@@ -2144,7 +2150,7 @@
         "Python"
       ],
       "updated": "3 years ago",
-      "pushedAt": "2024-05-15T11:21:31-06:00",
+      "pushedAt": "2024-05-15T17:21:31+00:00",
       "license": "BSD-3-Clause",
       "langs": [
         {
@@ -2205,7 +2211,7 @@
       "slug": "iota-sdk",
       "name": "iota-sdk",
       "fullName": "iota-uz/iota-sdk",
-      "category": "Dashboards",
+      "category": "Libraries",
       "relation": "built",
       "stars": 487,
       "author": "iota-uz",
@@ -2222,8 +2228,8 @@
         "Go",
         "Golang"
       ],
-      "updated": "5 days ago",
-      "pushedAt": "2026-12-03T03:23:02-06:00",
+      "updated": "6 days ago",
+      "pushedAt": "2026-12-03T09:23:02+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -2285,7 +2291,7 @@
       "slug": "bucketeer",
       "name": "bucketeer",
       "fullName": "bucketeer-io/bucketeer",
-      "category": "Testing",
+      "category": "Apps",
       "relation": "built",
       "stars": 479,
       "author": "bucketeer-io",
@@ -2304,7 +2310,7 @@
         "Experiments"
       ],
       "updated": "3 months ago",
-      "pushedAt": "2026-09-07T00:45:52-06:00",
+      "pushedAt": "2026-09-07T06:45:52+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -2368,7 +2374,7 @@
       "slug": "android-ota-payload-extractor",
       "name": "android-ota-payload-extractor",
       "fullName": "tobyxdd/android-ota-payload-extractor",
-      "category": "Mobile",
+      "category": "DevTools",
       "relation": "built",
       "stars": 437,
       "author": "tobyxdd",
@@ -2387,7 +2393,7 @@
         "Ota"
       ],
       "updated": "4 years ago",
-      "pushedAt": "2023-03-09T01:41:33-06:00",
+      "pushedAt": "2023-03-09T07:41:33+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -2432,8 +2438,8 @@
         "Cms",
         "Email"
       ],
-      "updated": "6 days ago",
-      "pushedAt": "2026-12-02T05:21:35-06:00",
+      "updated": "1 week ago",
+      "pushedAt": "2026-12-02T11:21:35+00:00",
       "license": "AGPL-3.0",
       "langs": [
         {
@@ -2475,7 +2481,7 @@
       "slug": "ketchup",
       "name": "ketchup",
       "fullName": "ketchuphq/ketchup",
-      "category": "Blogs",
+      "category": "Apps",
       "relation": "built",
       "stars": 394,
       "author": "ketchuphq",
@@ -2492,7 +2498,7 @@
         "React"
       ],
       "updated": "9 years ago",
-      "pushedAt": "2018-06-05T23:13:35-05:00",
+      "pushedAt": "2018-06-06T04:13:35+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -2556,7 +2562,7 @@
         "Elment Plus"
       ],
       "updated": "7 months ago",
-      "pushedAt": "2026-05-17T19:04:10-06:00",
+      "pushedAt": "2026-05-18T01:04:10+00:00",
       "license": "LGPL-3.0",
       "langs": [
         {
@@ -2604,7 +2610,7 @@
         "Encryption"
       ],
       "updated": "4 years ago",
-      "pushedAt": "2023-01-16T15:07:13-06:00",
+      "pushedAt": "2023-01-16T21:07:13+00:00",
       "license": "GPL-3.0",
       "langs": [
         {
@@ -2654,7 +2660,7 @@
         "Devops"
       ],
       "updated": "3 months ago",
-      "pushedAt": "2026-09-04T07:42:58-06:00",
+      "pushedAt": "2026-09-04T13:42:58+00:00",
       "license": "—",
       "langs": [
         {
@@ -2715,7 +2721,7 @@
       "slug": "pencode",
       "name": "pencode",
       "fullName": "ffuf/pencode",
-      "category": "Other",
+      "category": "DevTools",
       "relation": "built",
       "stars": 244,
       "author": "ffuf",
@@ -2733,7 +2739,7 @@
         "Url Encoder"
       ],
       "updated": "3 years ago",
-      "pushedAt": "2024-01-20T04:49:27-06:00",
+      "pushedAt": "2024-01-20T10:49:27+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -2757,7 +2763,7 @@
       "slug": "tue",
       "name": "tue",
       "fullName": "norunners/tue",
-      "category": "Other",
+      "category": "DevTools",
       "relation": "built",
       "stars": 244,
       "author": "norunners",
@@ -2775,7 +2781,7 @@
         "Wasm"
       ],
       "updated": "6 months ago",
-      "pushedAt": "2026-06-21T13:02:38-06:00",
+      "pushedAt": "2026-06-21T19:02:38+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -2821,7 +2827,7 @@
         "Typescripts"
       ],
       "updated": "1 year ago",
-      "pushedAt": "2025-09-27T08:16:52-06:00",
+      "pushedAt": "2025-09-27T14:16:52+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -2872,7 +2878,7 @@
       "slug": "bugsnag-go",
       "name": "bugsnag-go",
       "fullName": "bugsnag/bugsnag-go",
-      "category": "DevTools",
+      "category": "Libraries",
       "relation": "built",
       "stars": 200,
       "author": "bugsnag",
@@ -2890,7 +2896,7 @@
         "Crash"
       ],
       "updated": "8 months ago",
-      "pushedAt": "2026-04-14T09:36:58-06:00",
+      "pushedAt": "2026-04-14T15:36:58+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -2973,7 +2979,7 @@
         "Generics"
       ],
       "updated": "5 months ago",
-      "pushedAt": "2026-07-23T00:24:02-06:00",
+      "pushedAt": "2026-07-23T06:24:02+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -3051,7 +3057,7 @@
         "Wordpress"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-08-09T17:42:50-06:00",
+      "pushedAt": "2026-08-09T23:42:50+00:00",
       "license": "AGPL-3.0",
       "langs": [
         {
@@ -3126,7 +3132,7 @@
         "Llm"
       ],
       "updated": "2 years ago",
-      "pushedAt": "2024-09-22T06:51:23-06:00",
+      "pushedAt": "2024-09-22T12:51:23+00:00",
       "license": "—",
       "langs": [
         {
@@ -3183,7 +3189,7 @@
         "Claude"
       ],
       "updated": "6 months ago",
-      "pushedAt": "2026-05-25T19:24:36-06:00",
+      "pushedAt": "2026-05-26T01:24:36+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -3259,7 +3265,7 @@
         "Go"
       ],
       "updated": "3 months ago",
-      "pushedAt": "2026-09-02T06:48:10-06:00",
+      "pushedAt": "2026-09-02T12:48:10+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -3341,7 +3347,7 @@
         "Mysql"
       ],
       "updated": "4 years ago",
-      "pushedAt": "2023-06-01T23:15:37-06:00",
+      "pushedAt": "2023-06-02T05:15:37+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -3398,7 +3404,7 @@
         "Wordpress"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-08-10T07:03:03-06:00",
+      "pushedAt": "2026-08-10T13:03:03+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -3455,7 +3461,7 @@
       "slug": "pinecms",
       "name": "pinecms",
       "fullName": "xiusin/pinecms",
-      "category": "Blogs",
+      "category": "Apps",
       "relation": "built",
       "stars": 156,
       "author": "xiusin",
@@ -3473,7 +3479,7 @@
         "Gin"
       ],
       "updated": "2 years ago",
-      "pushedAt": "2025-03-06T03:50:41-06:00",
+      "pushedAt": "2025-03-06T09:50:41+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -3535,7 +3541,7 @@
         "Go Documentation"
       ],
       "updated": "3 weeks ago",
-      "pushedAt": "2026-11-16T13:34:03-06:00",
+      "pushedAt": "2026-11-16T19:34:03+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -3596,7 +3602,7 @@
       "slug": "greact",
       "name": "greact",
       "fullName": "gernest/greact",
-      "category": "Libraries",
+      "category": "UI Kits",
       "relation": "built",
       "stars": 145,
       "author": "gernest",
@@ -3615,7 +3621,7 @@
         "Wasm"
       ],
       "updated": "7 years ago",
-      "pushedAt": "2020-03-01T07:21:57-06:00",
+      "pushedAt": "2020-03-01T13:21:57+00:00",
       "license": "—",
       "langs": [
         {
@@ -3665,7 +3671,7 @@
       "slug": "dottask",
       "name": "dottask",
       "fullName": "devfeel/dottask",
-      "category": "DevTools",
+      "category": "Libraries",
       "relation": "built",
       "stars": 134,
       "author": "devfeel",
@@ -3683,7 +3689,7 @@
         "Cron"
       ],
       "updated": "4 years ago",
-      "pushedAt": "2023-04-15T23:16:01-06:00",
+      "pushedAt": "2023-04-16T05:16:01+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -3730,7 +3736,7 @@
       "slug": "go-cms",
       "name": "go-cms",
       "fullName": "xiya-team/go-cms",
-      "category": "Blogs",
+      "category": "Apps",
       "relation": "built",
       "stars": 133,
       "author": "xiya-team",
@@ -3749,7 +3755,7 @@
         "Nginx"
       ],
       "updated": "7 years ago",
-      "pushedAt": "2020-03-04T03:23:37-06:00",
+      "pushedAt": "2020-03-04T09:23:37+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -3778,7 +3784,7 @@
       "slug": "backendbankexample",
       "name": "backendBankExample",
       "fullName": "MaksimDzhangirov/backendBankExample",
-      "category": "Authentication",
+      "category": "Examples",
       "relation": "built",
       "stars": 131,
       "author": "MaksimDzhangirov",
@@ -3797,7 +3803,7 @@
         "Jwt"
       ],
       "updated": "2 years ago",
-      "pushedAt": "2025-05-20T10:01:54-06:00",
+      "pushedAt": "2025-05-20T16:01:54+00:00",
       "license": "—",
       "langs": [
         {
@@ -3858,7 +3864,7 @@
         "Golang"
       ],
       "updated": "9 months ago",
-      "pushedAt": "2026-02-22T11:38:22-06:00",
+      "pushedAt": "2026-02-22T17:38:22+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -3911,7 +3917,7 @@
         "Devops"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-08-06T04:52:13-06:00",
+      "pushedAt": "2026-08-06T10:52:13+00:00",
       "license": "—",
       "langs": [
         {
@@ -3993,7 +3999,7 @@
         "Web Framework"
       ],
       "updated": "6 years ago",
-      "pushedAt": "2020-11-08T07:36:30-06:00",
+      "pushedAt": "2020-11-08T13:36:30+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -4065,7 +4071,7 @@
         "Golang"
       ],
       "updated": "6 months ago",
-      "pushedAt": "2026-06-12T11:22:31-06:00",
+      "pushedAt": "2026-06-12T17:22:31+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -4100,7 +4106,7 @@
       "slug": "go-deliver",
       "name": "go-deliver",
       "fullName": "0x09AL/go-deliver",
-      "category": "Other",
+      "category": "DevTools",
       "relation": "built",
       "stars": 114,
       "author": "0x09AL",
@@ -4119,7 +4125,7 @@
         "Red Team"
       ],
       "updated": "8 years ago",
-      "pushedAt": "2018-06-18T12:05:26-05:00",
+      "pushedAt": "2018-06-18T17:05:26+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -4162,7 +4168,7 @@
         "Payload"
       ],
       "updated": "7 months ago",
-      "pushedAt": "2026-04-27T07:53:11-06:00",
+      "pushedAt": "2026-04-27T13:53:11+00:00",
       "license": "BSD-3-Clause",
       "langs": [
         {
@@ -4188,7 +4194,7 @@
       "slug": "proscenium",
       "name": "proscenium",
       "fullName": "joelmoss/proscenium",
-      "category": "DevTools",
+      "category": "Libraries",
       "relation": "built",
       "stars": 104,
       "author": "joelmoss",
@@ -4207,7 +4213,7 @@
         "Bundler"
       ],
       "updated": "5 months ago",
-      "pushedAt": "2026-07-14T05:57:19-06:00",
+      "pushedAt": "2026-07-14T11:57:19+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -4280,7 +4286,7 @@
         "Grafana"
       ],
       "updated": "6 months ago",
-      "pushedAt": "2026-06-11T20:53:14-06:00",
+      "pushedAt": "2026-06-12T02:53:14+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -4346,7 +4352,7 @@
         "Wordpress"
       ],
       "updated": "2 weeks ago",
-      "pushedAt": "2026-11-23T23:03:17-06:00",
+      "pushedAt": "2026-11-24T05:03:17+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -4424,7 +4430,7 @@
         "Fiber"
       ],
       "updated": "5 days ago",
-      "pushedAt": "2026-12-03T15:52:55-06:00",
+      "pushedAt": "2026-12-03T21:52:55+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -4507,7 +4513,7 @@
         "Mcp"
       ],
       "updated": "5 months ago",
-      "pushedAt": "2026-07-21T09:23:47-06:00",
+      "pushedAt": "2026-07-21T15:23:47+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -4577,7 +4583,7 @@
         "Golang"
       ],
       "updated": "5 months ago",
-      "pushedAt": "2026-07-13T11:46:50-06:00",
+      "pushedAt": "2026-07-13T17:46:50+00:00",
       "license": "—",
       "langs": [
         {
@@ -4665,7 +4671,7 @@
         "Docker"
       ],
       "updated": "5 months ago",
-      "pushedAt": "2026-07-18T08:46:55-06:00",
+      "pushedAt": "2026-07-18T14:46:55+00:00",
       "license": "—",
       "langs": [
         {
@@ -4725,7 +4731,7 @@
         "Netlify Alternative"
       ],
       "updated": "7 months ago",
-      "pushedAt": "2026-05-08T05:14:37-06:00",
+      "pushedAt": "2026-05-08T11:14:37+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -4805,7 +4811,7 @@
         "Rails"
       ],
       "updated": "6 years ago",
-      "pushedAt": "2021-04-01T23:12:43-06:00",
+      "pushedAt": "2021-04-02T05:12:43+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -4848,7 +4854,7 @@
         "Openapi"
       ],
       "updated": "2 years ago",
-      "pushedAt": "2025-02-09T09:16:14-06:00",
+      "pushedAt": "2025-02-09T15:16:14+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -4910,7 +4916,7 @@
       "slug": "gho",
       "name": "gho",
       "fullName": "nyarime/gho",
-      "category": "Other",
+      "category": "Libraries",
       "relation": "built",
       "stars": 90,
       "author": "nyarime",
@@ -4929,7 +4935,7 @@
         "Gho"
       ],
       "updated": "7 months ago",
-      "pushedAt": "2026-05-05T17:58:12-06:00",
+      "pushedAt": "2026-05-05T23:58:12+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -4977,7 +4983,7 @@
       "slug": "vox",
       "name": "vox",
       "fullName": "aisk/vox",
-      "category": "DevTools",
+      "category": "Libraries",
       "relation": "built",
       "stars": 89,
       "author": "aisk",
@@ -4995,7 +5001,7 @@
         "Webframework"
       ],
       "updated": "2 months ago",
-      "pushedAt": "2026-10-02T11:50:51-06:00",
+      "pushedAt": "2026-10-02T17:50:51+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -5046,7 +5052,7 @@
       "slug": "taskwing",
       "name": "TaskWing",
       "fullName": "josephgoksu/TaskWing",
-      "category": "DevTools",
+      "category": "AI & ML",
       "relation": "built",
       "stars": 87,
       "author": "josephgoksu",
@@ -5065,7 +5071,7 @@
         "Claude Code"
       ],
       "updated": "7 months ago",
-      "pushedAt": "2026-05-12T17:43:19-06:00",
+      "pushedAt": "2026-05-12T23:43:19+00:00",
       "license": "—",
       "langs": [
         {
@@ -5129,7 +5135,7 @@
       "slug": "quickpress",
       "name": "quickpress",
       "fullName": "incogbyte/quickpress",
-      "category": "Other",
+      "category": "Testing",
       "relation": "built",
       "stars": 83,
       "author": "incogbyte",
@@ -5146,7 +5152,7 @@
         "Ssrf Payload"
       ],
       "updated": "4 years ago",
-      "pushedAt": "2022-12-10T11:22:47-06:00",
+      "pushedAt": "2022-12-10T17:22:47+00:00",
       "license": "—",
       "langs": [
         {
@@ -5192,7 +5198,7 @@
         "Client"
       ],
       "updated": "2 years ago",
-      "pushedAt": "2025-03-24T10:06:27-06:00",
+      "pushedAt": "2025-03-24T16:06:27+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -5247,7 +5253,7 @@
         "Metrics"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-08-11T09:42:49-06:00",
+      "pushedAt": "2026-08-11T15:42:49+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -5324,7 +5330,7 @@
         "Htmx"
       ],
       "updated": "9 months ago",
-      "pushedAt": "2026-03-08T13:35:37-06:00",
+      "pushedAt": "2026-03-08T19:35:37+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -5397,7 +5403,7 @@
         "Cloud Run"
       ],
       "updated": "8 months ago",
-      "pushedAt": "2026-04-16T11:50:43-06:00",
+      "pushedAt": "2026-04-16T17:50:43+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -5479,7 +5485,7 @@
         "Database Anonymizer"
       ],
       "updated": "4 years ago",
-      "pushedAt": "2022-07-17T16:40:12-05:00",
+      "pushedAt": "2022-07-17T21:40:12+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -5533,7 +5539,7 @@
       "slug": "gomarvin",
       "name": "gomarvin",
       "fullName": "tompston/gomarvin",
-      "category": "APIs",
+      "category": "DevTools",
       "relation": "built",
       "stars": 58,
       "author": "tompston",
@@ -5552,7 +5558,7 @@
         "Boilerpate"
       ],
       "updated": "3 years ago",
-      "pushedAt": "2023-09-14T12:19:56-06:00",
+      "pushedAt": "2023-09-14T18:19:56+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -5634,7 +5640,7 @@
         "Llm"
       ],
       "updated": "1 year ago",
-      "pushedAt": "2025-07-19T18:05:46-06:00",
+      "pushedAt": "2025-07-20T00:05:46+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -5692,7 +5698,7 @@
       "slug": "native-image",
       "name": "native-image",
       "fullName": "paketo-buildpacks/native-image",
-      "category": "Apps",
+      "category": "DevTools",
       "relation": "built",
       "stars": 58,
       "author": "paketo-buildpacks",
@@ -5711,7 +5717,7 @@
         "Jvm Applications"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-08-01T21:05:03-06:00",
+      "pushedAt": "2026-08-02T03:05:03+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -5783,7 +5789,7 @@
         "Golang Library"
       ],
       "updated": "3 months ago",
-      "pushedAt": "2026-09-06T22:26:27-06:00",
+      "pushedAt": "2026-09-07T04:26:27+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -5834,7 +5840,7 @@
       "slug": "unchained",
       "name": "unchained",
       "fullName": "alexandrevicenzi/unchained",
-      "category": "Libraries",
+      "category": "Authentication",
       "relation": "built",
       "stars": 57,
       "author": "alexandrevicenzi",
@@ -5853,7 +5859,7 @@
         "Golang"
       ],
       "updated": "7 years ago",
-      "pushedAt": "2020-04-03T05:35:25-06:00",
+      "pushedAt": "2020-04-03T11:35:25+00:00",
       "license": "BSD-3-Clause",
       "langs": [
         {
@@ -5903,7 +5909,7 @@
       "slug": "scribe",
       "name": "scribe",
       "fullName": "oliver-kriska/scribe",
-      "category": "AI & ML",
+      "category": "Docs",
       "relation": "built",
       "stars": 57,
       "author": "oliver-kriska",
@@ -5922,7 +5928,7 @@
         "Knowledge Base"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-08-11T08:22:24-06:00",
+      "pushedAt": "2026-08-11T14:22:24+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -5985,7 +5991,7 @@
       "slug": "gosumer",
       "name": "gosumer",
       "fullName": "Romaixn/gosumer",
-      "category": "Other",
+      "category": "Libraries",
       "relation": "built",
       "stars": 56,
       "author": "Romaixn",
@@ -6004,7 +6010,7 @@
         "Symfony"
       ],
       "updated": "7 months ago",
-      "pushedAt": "2026-05-18T04:04:50-06:00",
+      "pushedAt": "2026-05-18T10:04:50+00:00",
       "license": "AGPL-3.0",
       "langs": [
         {
@@ -6047,7 +6053,7 @@
       "slug": "formula",
       "name": "formula",
       "fullName": "yidane/formula",
-      "category": "Other",
+      "category": "Libraries",
       "relation": "built",
       "stars": 55,
       "author": "yidane",
@@ -6066,7 +6072,7 @@
         "Golang"
       ],
       "updated": "5 years ago",
-      "pushedAt": "2022-03-22T00:37:02-06:00",
+      "pushedAt": "2022-03-22T06:37:02+00:00",
       "license": "GPL-3.0",
       "langs": [
         {
@@ -6106,7 +6112,7 @@
       "slug": "flash",
       "name": "flash",
       "fullName": "goflash/flash",
-      "category": "DevTools",
+      "category": "Libraries",
       "relation": "built",
       "stars": 54,
       "author": "goflash",
@@ -6125,7 +6131,7 @@
         "Framework"
       ],
       "updated": "1 year ago",
-      "pushedAt": "2025-08-26T13:32:11-06:00",
+      "pushedAt": "2025-08-26T19:32:11+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -6183,7 +6189,7 @@
       "slug": "fragrance",
       "name": "fragrance",
       "fullName": "ichtrojan/fragrance",
-      "category": "DevTools",
+      "category": "Templates",
       "relation": "built",
       "stars": 53,
       "author": "ichtrojan",
@@ -6201,7 +6207,7 @@
         "Java"
       ],
       "updated": "6 years ago",
-      "pushedAt": "2020-08-31T00:08:26-05:00",
+      "pushedAt": "2020-08-31T05:08:26+00:00",
       "license": "—",
       "langs": [
         {
@@ -6255,7 +6261,7 @@
         "Docker"
       ],
       "updated": "5 months ago",
-      "pushedAt": "2026-07-09T14:34:26-06:00",
+      "pushedAt": "2026-07-09T20:34:26+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -6313,7 +6319,7 @@
         "Desktop Pet"
       ],
       "updated": "6 weeks ago",
-      "pushedAt": "2026-10-24T10:11:07-06:00",
+      "pushedAt": "2026-10-24T16:11:07+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -6362,7 +6368,7 @@
       "slug": "cdn",
       "name": "cdn",
       "fullName": "mstgnz/cdn",
-      "category": "DevTools",
+      "category": "Apps",
       "relation": "built",
       "stars": 50,
       "author": "mstgnz",
@@ -6380,7 +6386,7 @@
         "Fiber"
       ],
       "updated": "2 months ago",
-      "pushedAt": "2026-09-28T13:26:02-06:00",
+      "pushedAt": "2026-09-28T19:26:02+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -6458,8 +6464,8 @@
         "Kv Cache",
         "Self Hosted"
       ],
-      "updated": "4 days ago",
-      "pushedAt": "2026-12-03T22:31:30-06:00",
+      "updated": "5 days ago",
+      "pushedAt": "2026-12-04T04:31:30+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -6539,7 +6545,7 @@
         "Fullstack"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-07-28T09:31:31-06:00",
+      "pushedAt": "2026-07-28T15:31:31+00:00",
       "license": "MPL-2.0",
       "langs": [
         {
@@ -6620,7 +6626,7 @@
         "Docker"
       ],
       "updated": "11 months ago",
-      "pushedAt": "2026-01-22T03:56:28-06:00",
+      "pushedAt": "2026-01-22T09:56:28+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -6691,7 +6697,7 @@
         "Homelab"
       ],
       "updated": "6 days ago",
-      "pushedAt": "2026-12-02T06:18:10-06:00",
+      "pushedAt": "2026-12-02T12:18:10+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -6752,7 +6758,7 @@
       "slug": "bypass-cors",
       "name": "bypass-cors",
       "fullName": "Shivam010/bypass-cors",
-      "category": "Other",
+      "category": "DevTools",
       "relation": "built",
       "stars": 43,
       "author": "Shivam010",
@@ -6771,7 +6777,7 @@
         "Cross Origin Resource Sharing"
       ],
       "updated": "5 years ago",
-      "pushedAt": "2022-05-25T14:25:59-05:00",
+      "pushedAt": "2022-05-25T19:25:59+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -6799,7 +6805,7 @@
       "slug": "goth-complete-setup",
       "name": "goth-complete-setup",
       "fullName": "ajaen4/goth-complete-setup",
-      "category": "Libraries",
+      "category": "Templates",
       "relation": "built",
       "stars": 43,
       "author": "ajaen4",
@@ -6817,7 +6823,7 @@
         "Htmx"
       ],
       "updated": "2 years ago",
-      "pushedAt": "2024-12-14T13:27:50-06:00",
+      "pushedAt": "2024-12-14T19:27:50+00:00",
       "license": "—",
       "langs": [
         {
@@ -6851,7 +6857,7 @@
       "slug": "candy",
       "name": "candy",
       "fullName": "aosfather/candy",
-      "category": "Other",
+      "category": "Libraries",
       "relation": "built",
       "stars": 42,
       "author": "aosfather",
@@ -6869,7 +6875,7 @@
         "Information"
       ],
       "updated": "8 years ago",
-      "pushedAt": "2018-10-22T10:25:52-05:00",
+      "pushedAt": "2018-10-22T15:25:52+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -6893,7 +6899,7 @@
       "slug": "clean-ddd-full-stack-go-poc",
       "name": "clean-ddd-full-stack-go-poc",
       "fullName": "ntorga/clean-ddd-full-stack-go-poc",
-      "category": "DevTools",
+      "category": "Apps",
       "relation": "built",
       "stars": 41,
       "author": "ntorga",
@@ -6911,7 +6917,7 @@
         "Go"
       ],
       "updated": "3 years ago",
-      "pushedAt": "2024-05-01T15:57:46-06:00",
+      "pushedAt": "2024-05-01T21:57:46+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -6972,7 +6978,7 @@
         "Http"
       ],
       "updated": "3 years ago",
-      "pushedAt": "2024-05-01T14:42:27-06:00",
+      "pushedAt": "2024-05-01T20:42:27+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -7010,7 +7016,7 @@
       "slug": "go-apispec",
       "name": "go-apispec",
       "fullName": "antst/go-apispec",
-      "category": "APIs",
+      "category": "Docs",
       "relation": "built",
       "stars": 39,
       "author": "antst",
@@ -7028,8 +7034,8 @@
         "Echo",
         "Fiber"
       ],
-      "updated": "5 months ago",
-      "pushedAt": "2026-06-24T05:00:37-06:00",
+      "updated": "6 months ago",
+      "pushedAt": "2026-06-24T11:00:37+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -7110,7 +7116,7 @@
         "Wireguard"
       ],
       "updated": "3 years ago",
-      "pushedAt": "2023-07-09T05:45:25-06:00",
+      "pushedAt": "2023-07-09T11:45:25+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -7174,7 +7180,7 @@
         "Golang"
       ],
       "updated": "5 days ago",
-      "pushedAt": "2026-12-03T12:58:24-06:00",
+      "pushedAt": "2026-12-03T18:58:24+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -7253,7 +7259,7 @@
         "Go"
       ],
       "updated": "10 months ago",
-      "pushedAt": "2026-01-29T05:39:36-06:00",
+      "pushedAt": "2026-01-29T11:39:36+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -7304,7 +7310,7 @@
       "slug": "unolog",
       "name": "unolog",
       "fullName": "happytoolin/unolog",
-      "category": "DevTools",
+      "category": "Libraries",
       "relation": "built",
       "stars": 34,
       "author": "happytoolin",
@@ -7322,7 +7328,7 @@
         "Go"
       ],
       "updated": "6 weeks ago",
-      "pushedAt": "2026-10-29T15:05:12-06:00",
+      "pushedAt": "2026-10-29T21:05:12+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -7402,7 +7408,7 @@
         "Homelab"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-07-27T10:54:16-06:00",
+      "pushedAt": "2026-07-27T16:54:16+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -7465,7 +7471,7 @@
       "slug": "ionic-resource-generator",
       "name": "ionic-resource-generator",
       "fullName": "hc-oss/ionic-resource-generator",
-      "category": "Mobile",
+      "category": "DevTools",
       "relation": "built",
       "stars": 30,
       "author": "hc-oss",
@@ -7484,7 +7490,7 @@
         "Cordova"
       ],
       "updated": "7 years ago",
-      "pushedAt": "2020-03-30T10:28:16-06:00",
+      "pushedAt": "2020-03-30T16:28:16+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -7544,7 +7550,7 @@
         "Php"
       ],
       "updated": "9 months ago",
-      "pushedAt": "2026-03-18T12:18:17-06:00",
+      "pushedAt": "2026-03-18T18:18:17+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -7605,7 +7611,7 @@
       "slug": "pomdok",
       "name": "pomdok",
       "fullName": "jolicode/pomdok",
-      "category": "Libraries",
+      "category": "DevTools",
       "relation": "built",
       "stars": 26,
       "author": "jolicode",
@@ -7623,7 +7629,7 @@
         "Multi Apps"
       ],
       "updated": "5 years ago",
-      "pushedAt": "2022-01-21T03:39:43-06:00",
+      "pushedAt": "2022-01-21T09:39:43+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -7672,7 +7678,7 @@
       "slug": "nenya",
       "name": "nenya",
       "fullName": "gumieri/nenya",
-      "category": "AI & ML",
+      "category": "Apps",
       "relation": "built",
       "stars": 26,
       "author": "gumieri",
@@ -7691,7 +7697,7 @@
         "Ai Security"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-08-01T22:44:24-06:00",
+      "pushedAt": "2026-08-02T04:44:24+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -7753,7 +7759,7 @@
       "slug": "certexfil",
       "name": "certexfil",
       "fullName": "sourcefrenchy/certexfil",
-      "category": "Other",
+      "category": "Testing",
       "relation": "built",
       "stars": 26,
       "author": "sourcefrenchy",
@@ -7772,7 +7778,7 @@
         "Leakage"
       ],
       "updated": "3 years ago",
-      "pushedAt": "2024-02-23T09:30:21-06:00",
+      "pushedAt": "2024-02-23T15:30:21+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -7802,7 +7808,7 @@
       "slug": "hono-go",
       "name": "hono.go",
       "fullName": "evex-dev/hono.go",
-      "category": "DevTools",
+      "category": "Libraries",
       "relation": "built",
       "stars": 25,
       "author": "evex-dev",
@@ -7821,7 +7827,7 @@
         "Honogo"
       ],
       "updated": "2 years ago",
-      "pushedAt": "2024-08-15T04:32:34-06:00",
+      "pushedAt": "2024-08-15T10:32:34+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -7864,7 +7870,7 @@
         "Templ"
       ],
       "updated": "2 years ago",
-      "pushedAt": "2025-03-02T10:52:41-06:00",
+      "pushedAt": "2025-03-02T16:52:41+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -7937,7 +7943,7 @@
         "Wpm"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-08-05T23:50:31-06:00",
+      "pushedAt": "2026-08-06T05:50:31+00:00",
       "license": "—",
       "langs": [
         {
@@ -8009,7 +8015,7 @@
         "Go"
       ],
       "updated": "5 months ago",
-      "pushedAt": "2026-07-09T13:01:21-06:00",
+      "pushedAt": "2026-07-09T19:01:21+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -8071,7 +8077,7 @@
         "Markdown"
       ],
       "updated": "1 week ago",
-      "pushedAt": "2026-11-28T17:26:03-06:00",
+      "pushedAt": "2026-11-28T23:26:03+00:00",
       "license": "—",
       "langs": [
         {
@@ -8127,7 +8133,7 @@
       "slug": "wpsecadv",
       "name": "wpsecadv",
       "fullName": "typisttech/wpsecadv",
-      "category": "Libraries",
+      "category": "Other",
       "relation": "built",
       "stars": 23,
       "author": "typisttech",
@@ -8145,7 +8151,7 @@
         "Vulnerability"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-08-11T00:33:32-06:00",
+      "pushedAt": "2026-08-11T06:33:32+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -8177,7 +8183,7 @@
       "slug": "january",
       "name": "january",
       "fullName": "akshanshgusain/january",
-      "category": "APIs",
+      "category": "Libraries",
       "relation": "built",
       "stars": 23,
       "author": "akshanshgusain",
@@ -8195,7 +8201,7 @@
         "Go"
       ],
       "updated": "1 year ago",
-      "pushedAt": "2025-10-10T22:50:24-06:00",
+      "pushedAt": "2025-10-11T04:50:24+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -8261,7 +8267,7 @@
         "Themes"
       ],
       "updated": "8 years ago",
-      "pushedAt": "2018-06-18T10:17:05-05:00",
+      "pushedAt": "2018-06-18T15:17:05+00:00",
       "license": "GPL-2.0",
       "langs": [
         {
@@ -8323,7 +8329,7 @@
         "Golang"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-08-18T02:08:23-06:00",
+      "pushedAt": "2026-08-18T08:08:23+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -8386,7 +8392,7 @@
       "slug": "docker-hello-world",
       "name": "docker-hello-world",
       "fullName": "jonashackt/docker-hello-world",
-      "category": "DevTools",
+      "category": "Examples",
       "relation": "built",
       "stars": 16,
       "author": "jonashackt",
@@ -8405,7 +8411,7 @@
         "Github Container Registry"
       ],
       "updated": "6 months ago",
-      "pushedAt": "2026-06-18T15:46:48-06:00",
+      "pushedAt": "2026-06-18T21:46:48+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -8437,7 +8443,7 @@
       "slug": "nostarch-evasion-engineering",
       "name": "nostarch-evasion-engineering",
       "fullName": "dc401/nostarch-evasion-engineering",
-      "category": "Blogs",
+      "category": "Examples",
       "relation": "built",
       "stars": 16,
       "author": "dc401",
@@ -8455,7 +8461,7 @@
         "Payload"
       ],
       "updated": "8 months ago",
-      "pushedAt": "2026-04-20T09:26:28-06:00",
+      "pushedAt": "2026-04-20T15:26:28+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -8498,7 +8504,7 @@
         "Go"
       ],
       "updated": "5 days ago",
-      "pushedAt": "2026-12-03T07:59:39-06:00",
+      "pushedAt": "2026-12-03T13:59:39+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -8578,7 +8584,7 @@
         "Package Manger"
       ],
       "updated": "2 years ago",
-      "pushedAt": "2025-04-18T06:28:20-06:00",
+      "pushedAt": "2025-04-18T12:28:20+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -8621,7 +8627,7 @@
         "Srt"
       ],
       "updated": "5 months ago",
-      "pushedAt": "2026-07-24T04:22:31-06:00",
+      "pushedAt": "2026-07-24T10:22:31+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -8692,7 +8698,7 @@
         "Code Review"
       ],
       "updated": "2 weeks ago",
-      "pushedAt": "2026-11-21T19:01:33-06:00",
+      "pushedAt": "2026-11-22T01:01:33+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -8772,7 +8778,7 @@
         "Migration"
       ],
       "updated": "2 years ago",
-      "pushedAt": "2024-10-06T13:02:16-06:00",
+      "pushedAt": "2024-10-06T19:02:16+00:00",
       "license": "GPL-3.0",
       "langs": [
         {
@@ -8847,7 +8853,7 @@
         "Claude"
       ],
       "updated": "4 months ago",
-      "pushedAt": "2026-08-10T06:56:55-06:00",
+      "pushedAt": "2026-08-10T12:56:55+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -8923,7 +8929,7 @@
         "Devops"
       ],
       "updated": "8 years ago",
-      "pushedAt": "2018-08-06T17:20:35-05:00",
+      "pushedAt": "2018-08-06T22:20:35+00:00",
       "license": "MPL-2.0",
       "langs": [
         {
