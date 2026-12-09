@@ -2,7 +2,7 @@
 import { safeJsonForScript } from "../../../lib/json-script";
 import { DOMAINS, type Theme } from "../../../config/domains";
 import { getCatalog, relatedProjects, type Project } from "../../../lib/catalog";
-import { projectDisplayName, projectMetaDescription, projectPageTitle, projectPreviewExcerpt, projectTitleName } from "../../../lib/preview-text";
+import { projectDisplayName, projectHead, projectPreviewExcerpt, projectTitleName } from "../../../lib/preview-text";
 import { canonicalUrl } from "../../../config/domain-settings";
 import { canonicalProjectPath } from "../../../lib/project-canonical";
 import CatalogLayout from "../../../layouts/CatalogLayout.astro";
@@ -24,9 +24,9 @@ const data = getCatalog(theme.slug);
 const related = relatedProjects(data, project, 6);
 const displayName = projectDisplayName(project);
 const titleName = projectTitleName(project, data.projects);
-// A title tag or meta description written in the admin editor wins over the generated one.
-const title = project.seoTitle?.trim() || projectPageTitle(project, titleName, theme.techName);
-const description = project.seoDescription?.trim() || projectMetaDescription(project, theme.techName);
+// A title tag or meta description written in the admin editor wins over the generated one;
+// either way a name chosen in the editor leads it (the page's keyphrase).
+const { title, description } = projectHead(project, titleName, theme.techName);
 
 const site = Astro.site!.href;
 // A repo listed in several galleries has one canonical page (see lib/repo-galleries.mjs).

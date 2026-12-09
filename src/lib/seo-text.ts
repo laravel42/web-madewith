@@ -58,3 +58,52 @@ function clipAtWord(text: string, max: number): string {
   const space = cut.lastIndexOf(" ");
   return dropDanglingWords(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:—-]+$/, "");
 }
+
+// ── The page's keyphrase first (project pages) ──────────────────────────────
+// Search engines and the SEO grader look for the exact name at the start of the title tag and
+// meta description and in the opening words. When the text opens with a shorter form of the
+// name ("shadcn/ui" where the project is named "shadcn-ui/ui"), the template swaps in the exact
+// name. Only a fuller name replaces a shorter form: a bare repo slug ("framework", "query")
+// never replaces the brand the text uses ("Laravel", "TanStack Query"), and nothing is prefixed.
+const alnum = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** The words at the start of `text` that are a shorter form of `name` ("shadcn/ui" for "shadcn-ui/ui"), or "". */
+export function leadingAlias(text: string, name: string): string {
+  const target = alnum(name);
+  const words = text.trimStart().split(/\s+/).slice(0, 6);
+  // The opening words already spell the full name ("Laravel IDE Helper" for laravel-ide-helper): leave them.
+  const leads = words.map((_, i) => alnum(words.slice(0, i + 1).join(" ")));
+  if (leads.includes(target)) return "";
+  for (let n = Math.min(3, words.length); n >= 1; n--) {
+    const lead = words.slice(0, n).join(" ").replace(/[:,;.!?—–]+$/, "");
+    const key = alnum(lead);
+    if (key.length >= 4 && key.length < target.length && key.length * 2 >= target.length && target.includes(key)) return lead;
+  }
+  return "";
+}
+
+/** `text` with a shorter form of `name` at its start replaced by the exact name; otherwise as it is. */
+export function leadWithName(text: string, name: string): string {
+  const t = text.trim();
+  if (!name || !t || t.toLowerCase().startsWith(name.toLowerCase())) return t;
+  const alias = leadingAlias(t, name);
+  return alias ? t.replace(new RegExp(`^${escapeRe(alias)}`), name) : t;
+}
+
+/** A title tag led by the exact name where the text opens with a shorter form of it, fitting TITLE_MAX. */
+export function leadTitle(title: string, name: string, max = TITLE_MAX): string {
+  return shortenTitle(leadWithName(title, name), max);
+}
+
+/** A meta description led by the exact name where it opens with a shorter form of it, fitting DESCRIPTION_MAX. */
+export function leadDescription(text: string, name: string, max = DESCRIPTION_MAX): string {
+  return fitDescription(leadWithName(text, name), max);
+}
+
+/** The project's name when it was chosen on purpose (in the admin editor), not the repo slug
+ *  GitHub gives: "shadcn-ui/ui" for shadcn-ui/ui, "" for laravel-gitscrum. The page leads with it. */
+export function chosenName(project: { name?: string; fullName: string }): string {
+  const name = (project.name || "").trim();
+  return name && name.toLowerCase() !== (project.fullName.split("/").pop() || "").toLowerCase() ? name : "";
+}

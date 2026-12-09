@@ -1,5 +1,6 @@
 import type { Project } from "./catalog";
-import { fitTitle } from "./seo-text";
+import { chosenName, fitTitle, leadDescription, leadTitle } from "./seo-text";
+export { chosenName };
 
 const NON_LATIN = /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af\u0600-\u06ff\u0400-\u04ff\u0900-\u097f]/;
 const NON_LATIN_RUN = /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af\u0600-\u06ff\u0400-\u04ff\u0900-\u097f]+/g;
@@ -252,4 +253,15 @@ export function truncatePreviewText(text: string, max = 120): string {
   const cleaned = englishDisplayText(text);
   if (cleaned.length <= max) return cleaned;
   return `${cleaned.slice(0, max).trim()}…`;
+}
+
+
+/** A project page's title tag and meta description: the editor's, else the generated ones; a
+ *  chosen name (chosenName) replaces a shorter form of it at their start (leadTitle, leadDescription). */
+export function projectHead(project: Project, titleName: string, techName: string) {
+  const name = chosenName(project);
+  return {
+    title: leadTitle(project.seoTitle?.trim() || projectPageTitle(project, titleName, techName), name),
+    description: leadDescription(project.seoDescription?.trim() || projectMetaDescription(project, techName), name),
+  };
 }

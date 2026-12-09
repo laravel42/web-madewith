@@ -20,7 +20,7 @@
 import fs from "node:fs";
 import { join } from "node:path";
 import { prepareAboutMarkdown } from "../../src/lib/about-markdown.ts";
-import { projectMetaDescription, projectPageTitle, projectTitleName } from "../../src/lib/preview-text.ts";
+import { chosenName, projectHead, projectMetaDescription, projectPageTitle, projectTitleName } from "../../src/lib/preview-text.ts";
 import { fitDescription, shortenTitle } from "../../src/lib/seo-text.ts";
 import { SCORE_RULES, readScore, scoreContent, scoreKey, scoreProvider } from "../../src/admin/api/seo.mjs";
 
@@ -85,11 +85,10 @@ if (!flag("--no-projects")) {
   }
   for (const { p, galleries, tech, siblings } of [...byRepo.values()].sort((a, b) => (b.p.stars || 0) - (a.p.stars || 0))) {
     if ((p.stars || 0) < MIN_STARS) continue;
-    const name = p.name || "", body = prepareAboutMarkdown(p.descriptionMd || "", name);
+    const name = p.name || "", body = prepareAboutMarkdown(p.descriptionMd || "", name, chosenName(p));
     if (body.length < 200) continue;
     // As src/pages/[domain]/project/[slug].astro builds them and CatalogLayout trims them.
-    const titleTag = shortenTitle(p.seoTitle?.trim() || projectPageTitle(p, projectTitleName(p, siblings), tech));
-    const meta = fitDescription(p.seoDescription?.trim() || projectMetaDescription(p, tech));
+    const { title: titleTag, description: meta } = projectHead(p, projectTitleName(p, siblings), tech);
     pages.push({ kind: "project", id: p.fullName, input: {
       title: titleTag, description: meta, body, keyphrase: name, contentKey: `${name.length + (p.seoTitle || "").length}:${(p.desc || "").length + (p.seoDescription || "").length}:${body.length}`,
       context: `${p.fullName} on GitHub, listed in the ${galleries.join(", ")} galler${galleries.length > 1 ? "ies" : "y"}; category ${p.category || ""}.`,
