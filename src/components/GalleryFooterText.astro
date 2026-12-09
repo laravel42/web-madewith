@@ -9,9 +9,9 @@ interface Props { theme: Theme; total: string; }
 const { theme, total } = Astro.props;
 const md = (theme.footerMd || "").replaceAll("{total}", total).trim();
 const html = md ? renderArticle(md) : "";
-// An accordion, one item per ## section: the H2 stays a real heading inside its <summary> (the
-// outline is unchanged and every section stays in the HTML), the first one starts open, and
-// any text before the first H2 is always shown.
+// An accordion, one item per ## section: the H2 stays a real heading inside its <summary> (every
+// section stays in the HTML) and the first one starts open. Text before the first H2 becomes the
+// first item, under an "About the <tech> gallery" heading, so the footer is all accordion.
 // split() puts text before the first H2 first; when the text starts with an H2 there is none.
 const chunks = html.split(/(?=<h2[\s>])/);
 const intro = chunks[0].trimStart().startsWith("<h2") ? "" : chunks[0];
@@ -20,6 +20,7 @@ const sections = parts.map((part) => {
   const end = part.indexOf("</h2>") + "</h2>".length;
   return { heading: part.slice(0, end), body: part.slice(end) };
 });
+if (intro.trim()) sections.unshift({ heading: `<h2>About the ${theme.techName.replace(/&/g, "&amp;").replace(/</g, "&lt;")} gallery</h2>`, body: intro });
 // Dark page shells (terminal variants, Next's black editorial shell) take the light ink, as
 // CategoryBrowse and LlmInfo do. On #000: ink 16.8:1, body 12.6:1; on #fbfcfb: 17.6:1 and 9.9:1.
 const dark = theme.variant === "terminal" || !!theme.darkShell;
@@ -31,7 +32,6 @@ const border = dark ? "#1f2622" : "#eef0ef";
   <section class="mw-full-bleed gallery-footer-text" data-role="seo-footer" style={`background:${theme.bg}; border-top:1px solid ${border}; padding:48px 0 64px; --gft-ink:${textCol}; --gft-body:${bodyCol}; --gft-font:${theme.dispFont}; --gft-line:${border};`}>
     <div class="shell-pad-x" style="max-width:1200px; margin:0 auto; padding:0 32px;">
       <div class="gft">
-        {intro.trim() && <div class="gft-intro" set:html={intro} />}
         {sections.map((s, i) => (
           <details class="gft-item" open={i === 0}>
             <summary><Fragment set:html={s.heading} /><span class="gft-chevron" aria-hidden="true"></span></summary>
@@ -58,7 +58,6 @@ const border = dark ? "#1f2622" : "#eef0ef";
   .gft-chevron { flex: none; width: 10px; height: 10px; border-right: 2px solid var(--gft-ink); border-bottom: 2px solid var(--gft-ink); transform: rotate(45deg); transition: transform .2s ease; margin-right: 4px; }
   .gft-item[open] .gft-chevron { transform: rotate(-135deg); }
   .gft-body { padding: 0 0 20px; }
-  .gft-intro { margin-bottom: 20px; }
   .gft :global(p) { margin: 0 0 14px; }
   .gft :global(ul), .gft :global(ol) { margin: 0 0 14px; padding-left: 22px; }
   .gft :global(li) { margin: 4px 0; }
