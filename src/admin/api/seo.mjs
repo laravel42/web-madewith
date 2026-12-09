@@ -9,6 +9,8 @@
 // Credentials: DATAFORSEO_LOGIN and DATAFORSEO_PASSWORD (the API password from the
 // dashboard's API Access tab) in the repo .env, sent as HTTP basic auth.
 import { prepareAboutMarkdown } from "../../lib/about-markdown.ts";
+import { traceLlm } from "./llm-trace.mjs";
+import { fitDescription, shortenTitle } from "../../lib/seo-text.ts";
 import fs from "node:fs";
 import { join } from "node:path";
 import pg from "pg";
@@ -238,6 +240,25 @@ export function envValue(root, key) {
   return m ? m[1].replace(/^(['"])(.*)\1$/, "$2") : "";
 }
 
+/** The LM Studio model for writing (Settings → LLM Content generation, LLM_MODEL in .env, read
+ *  fresh so a change applies at once); SEO_FIX_MODEL in the environment still wins for the fix. */
+export function llmModel(root) {
+  const path = join(root, ".env");
+  const m = fs.existsSync(path) && fs.readFileSync(path, "utf8").match(/^\s*LLM_MODEL\s*=\s*(.*?)\s*$/m);
+  return (m && m[1].replace(/^(['"])(.*)\1$/, "$2")) || process.env.LLM_MODEL || "openai/gpt-oss-20b";
+}
+
+/** LM Studio's cap on a reply's thinking, in tokens (LLM_REASONING_BUDGET in .env, default 1024; 0 turns
+ *  it off). Sent as `thinking: { type: "enabled", budget_tokens }`, which LM Studio 0.4 honours on
+ *  /v1/chat/completions alongside a JSON schema (tested 2026-12-09: qwen3.8-27b thought 1,014 tokens
+ *  instead of 4,800+). Without it a reasoning model can think past the timeout. */
+export function reasoningBudget(root) {
+  const v = envValue(root, "LLM_REASONING_BUDGET");
+  const n = v === "" ? 1024 : Number(v);
+  return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+}
+const thinkingField = (root) => (reasoningBudget(root) ? { thinking: { type: "enabled", budget_tokens: reasoningBudget(root) } } : {});
+
 async function hogql(root, query) {
   const key = envValue(root, "POSTHOG_PERSONAL_API_KEY");
   if (!key) throw new Error("POSTHOG_PERSONAL_API_KEY is missing from .env");
@@ -324,7 +345,11 @@ const has = (text, phrase) => !!phrase && text.toLowerCase().includes(phrase.toL
 
 export function articleFacts({ title = "", description = "", keyphrase = "", body = "" }) {
   const text = body.replace(/```[\s\S]*?```/g, " ");
-  const first100 = words(text.replace(/^#+ .*$/gm, " ")).slice(0, 100).join(" ");
+  // The opening 100 words as written (not re-joined word tokens, which would split a keyphrase
+  // like "shadcn-ui/ui" at its slash and never match it).
+  const prose = text.replace(/^#+ .*$/gm, " ");
+  const hundredth = [...prose.matchAll(/[\p{L}\p{N}][\p{L}\p{N}'.-]*/gu)][99];
+  const first100 = hundredth ? prose.slice(0, hundredth.index + hundredth[0].length) : prose;
   const h2 = [...text.matchAll(/^##\s+(.+)$/gm)].map((m) => m[1]);
   const links = [...text.matchAll(/\]\((\S+?)\)/g)].map((m) => m[1]);
   const internal = links.filter((u) => u.startsWith("/") || /^https?:\/\/(www\.)?madewithwhat\.net/.test(u));
@@ -395,26 +420,34 @@ gives search engines and AI answers enough context, and suggest copy for those f
 /** One prompt through Cursor's agent CLI (cursor-agent, on the Cursor plan it is signed in with),
  *  answered as one JSON object for `schema`. It runs in an empty, trusted folder so the agent
  *  reads no project files (that would add tokens and time); the prompt carries everything. */
-async function cursorJson(root, prompt, schema, model, timeoutMs = 300_000) {
+async function cursorJson(root, prompt, schema, model, timeoutMs = 300_000, caller = "") {
   const { execFile } = await import("node:child_process");
   const cwd = join(dir(root), "cursor-grader");
   fs.mkdirSync(cwd, { recursive: true });
   const ask = `${prompt}\n\nDo not use any tool or read any file. Reply with only one JSON object, no prose and no code fence, matching this JSON schema: ${JSON.stringify(schema)}`;
   const args = ["-p", ask, "--model", model, "--output-format", "json", "--trust"];
-  const stdout = await new Promise((resolve, reject) => execFile("cursor-agent", args, { cwd, maxBuffer: 50e6, timeout: timeoutMs },
-    (err, so, se) => (err ? reject(new Error(`cursor-agent ${err.code ?? ""}: ${String(se || so || err.message).slice(0, 200)}`)) : resolve(so))));
-  const outer = JSON.parse(stdout.slice(stdout.indexOf("{")));
-  if (outer.is_error) throw new Error(`cursor-agent: ${String(outer.result).slice(0, 200)}`);
-  const text = String(outer.result || "");
-  return {
-    out: JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)),
-    usage: outer.usage ? { prompt_tokens: outer.usage.inputTokens || 0, completion_tokens: outer.usage.outputTokens || 0 } : null,
-  };
+  const t0 = Date.now();
+  const trace = { caller, provider: "cursor-agent", endpoint: "cursor-agent", model, prompt: ask };
+  let text = "", usage = null;
+  try {
+    const stdout = await new Promise((resolve, reject) => execFile("cursor-agent", args, { cwd, maxBuffer: 50e6, timeout: timeoutMs },
+      (err, so, se) => (err ? reject(new Error(`cursor-agent ${err.code ?? ""}: ${String(se || so || err.message).slice(0, 200)}`)) : resolve(so))));
+    const outer = JSON.parse(stdout.slice(stdout.indexOf("{")));
+    text = String(outer.result || "");
+    usage = outer.usage ? { prompt_tokens: outer.usage.inputTokens || 0, completion_tokens: outer.usage.outputTokens || 0 } : null;
+    if (outer.is_error) throw new Error(`cursor-agent: ${text.slice(0, 200)}`);
+    const out = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+    traceLlm({ ...trace, response: text, usage, ms: Date.now() - t0 });
+    return { out, usage };
+  } catch (err) {
+    traceLlm({ ...trace, response: text, usage, ms: Date.now() - t0, error: err.message });
+    throw err;
+  }
 }
 
 /** One prompt through the Claude Code CLI (claude -p, on the Claude plan it is signed in with),
  *  with no tools and no MCP servers, from an empty folder; answered as one JSON object. */
-async function claudeJson(root, prompt, schema, model, timeoutMs = 600_000) {
+async function claudeJson(root, prompt, schema, model, timeoutMs = 600_000, caller = "") {
   const { execFile } = await import("node:child_process");
   const cwd = join(dir(root), "claude-writer");
   fs.mkdirSync(cwd, { recursive: true });
@@ -422,6 +455,9 @@ async function claudeJson(root, prompt, schema, model, timeoutMs = 600_000) {
   const args = ["-p", ask, "--model", model, "--output-format", "json", "--tools", "", "--strict-mcp-config", "--no-session-persistence"];
   // Two tries: a reply cut short or without JSON is asked again once.
   for (let attempt = 1; ; attempt++) {
+    const t0 = Date.now();
+    const trace = { caller: attempt > 1 ? `${caller} (retry)` : caller, provider: "claude-cli", endpoint: "claude", model, prompt: ask };
+    let text = "", usage = null;
     try {
       const stdout = await new Promise((resolve, reject) => {
         const child = execFile("claude", args, { cwd, maxBuffer: 50e6, timeout: timeoutMs },
@@ -429,53 +465,49 @@ async function claudeJson(root, prompt, schema, model, timeoutMs = 600_000) {
         child.stdin?.end(); // no input: otherwise the CLI waits for stdin before it starts
       });
       const outer = JSON.parse(stdout.slice(stdout.indexOf("{")));
-      if (outer.is_error) throw new Error(`claude: ${String(outer.result).slice(0, 200)}`);
-      const text = String(outer.result || "");
-      return { out: JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) };
+      text = String(outer.result || "");
+      usage = outer.usage ? { prompt_tokens: (outer.usage.input_tokens || 0) + (outer.usage.cache_read_input_tokens || 0), completion_tokens: outer.usage.output_tokens || 0 } : null;
+      if (outer.is_error) throw new Error(`claude: ${text.slice(0, 200)}`);
+      const out = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+      traceLlm({ ...trace, response: text, usage, ms: Date.now() - t0 });
+      return { out };
     } catch (err) {
+      traceLlm({ ...trace, response: text, usage, ms: Date.now() - t0, error: err.message });
       if (attempt >= 2 || / 143:|SIGTERM/.test(err.message)) throw err; // a stopped job is not retried
     }
   }
 }
 
 /** The SEO fix's writer: with { claude: model } the Claude Code CLI (the bulk fix scripts);
- *  otherwise Fable 5.2 through the Claude CLI, then a Cursor model (SEO_FIX_CURSOR_MODEL, default GPT-6.2 Sol Low, a
- *  different family from the Gemini grader), or LM Studio (SEO_FIX_MODEL, gpt-oss-20b) when it is
- *  "off" or Cursor fails. Returns the parsed JSON and the model that wrote it. */
-async function fixJson(root, prompt, schema, { maxTokens = 6000, temperature = 0.3, timeoutMs = 300_000, writer } = {}) {
-  if (writer?.claude) return { out: (await claudeJson(root, prompt, schema, writer.claude, Math.max(timeoutMs, 600_000))).out, model: `claude/${writer.claude}` };
-  // The editors' button: Fable 5.2 through the Claude CLI (SEO_FIX_CLAUDE_MODEL; "off" skips it),
-  // then a Cursor model, then LM Studio.
-  const claudeModel = envValue(root, "SEO_FIX_CLAUDE_MODEL") || "claude-fable-5-2";
-  if (!writer && claudeModel !== "off") {
-    try {
-      return { out: (await claudeJson(root, prompt, schema, claudeModel, Math.max(timeoutMs, 600_000))).out, model: `claude/${claudeModel}` };
-    } catch (err) {
-      console.warn(`[seo-fix] Claude CLI failed, using Cursor: ${err.message}`);
-    }
-  }
-  const cursorModel = envValue(root, "SEO_FIX_CURSOR_MODEL") || "gpt-6.2-sol-low";
-  if (cursorModel !== "off") {
-    try {
-      return { out: (await cursorJson(root, prompt, schema, cursorModel, timeoutMs)).out, model: `cursor/${cursorModel}` };
-    } catch (err) {
-      console.warn(`[seo-fix] Cursor failed, using LM Studio: ${err.message}`);
-    }
-  }
+ *  otherwise, for the editors' "Fix SEO with AI" button and the local fix job, the LM Studio model
+ *  chosen in Settings (llmModel; LLM_BASE_URL). Returns the parsed JSON and the model that wrote it. */
+async function fixJson(root, prompt, schema, { maxTokens = 8000, temperature = 0.3, timeoutMs = 300_000, writer, caller = "seo-fix" } = {}) {
+  if (writer?.claude) return { out: (await claudeJson(root, prompt, schema, writer.claude, Math.max(timeoutMs, 600_000), caller)).out, model: `claude/${writer.claude}` };
   const endpoint = (envValue(root, "LLM_BASE_URL") || "http://localhost:1234/v1").replace(/\/$/, "");
-  const model = envValue(root, "SEO_FIX_MODEL") || "openai/gpt-oss-20b";
-  const res = await fetch(`${endpoint}/chat/completions`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${envValue(root, "LLM_API_KEY") || "lm-studio"}`, "content-type": "application/json" },
-    body: JSON.stringify({
-      model, temperature, max_tokens: maxTokens, messages: [{ role: "user", content: prompt }],
-      response_format: { type: "json_schema", json_schema: { name: "fix", strict: true, schema } },
-    }),
-    signal: AbortSignal.timeout(timeoutMs),
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(`LM Studio ${res.status}: ${JSON.stringify(data).slice(0, 200)}`);
-  return { out: JSON.parse(data.choices?.[0]?.message?.content || "{}"), model };
+  const model = process.env.SEO_FIX_MODEL || llmModel(root);
+  const messages = [{ role: "user", content: prompt }];
+  const t0 = Date.now();
+  const trace = { caller, provider: "lmstudio", endpoint, model, prompt: messages, params: { temperature, max_tokens: maxTokens, response_format: "json_schema", reasoning_budget: reasoningBudget(root) || null } };
+  let data = {};
+  try {
+    const res = await fetch(`${endpoint}/chat/completions`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${envValue(root, "LLM_API_KEY") || "lm-studio"}`, "content-type": "application/json" },
+      body: JSON.stringify({ model, temperature, max_tokens: maxTokens, messages, ...thinkingField(root), response_format: { type: "json_schema", json_schema: { name: "fix", strict: true, schema } } }),
+      signal: AbortSignal.timeout(timeoutMs),
+    }).catch((err) => {
+      throw new Error(`LM Studio is not answering at ${endpoint} (${err.message}). Start its server with ${model} available.`);
+    });
+    data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(`LM Studio ${res.status}: ${JSON.stringify(data).slice(0, 200)}`);
+    const text = data.choices?.[0]?.message?.content || "{}";
+    const out = JSON.parse(text);
+    traceLlm({ ...trace, response: text, usage: data.usage, ms: Date.now() - t0 });
+    return { out, model };
+  } catch (err) {
+    traceLlm({ ...trace, response: data.choices?.[0]?.message?.content ?? "", usage: data.usage, ms: Date.now() - t0, error: err.message });
+    throw err;
+  }
 }
 
 export async function scoreContent(root, kind, key, input, opts = {}) {
@@ -522,35 +554,53 @@ ${String(input.body).slice(0, 60000)}`;
   const started = Date.now();
   let data, out;
   if (opts.cursor) {
-    const r = await cursorJson(root, prompt, schema, opts.cursor, opts.timeoutMs ?? 300_000);
+    const r = await cursorJson(root, prompt, schema, opts.cursor, opts.timeoutMs ?? 300_000, `seo-score ${key}`);
     out = r.out;
     data = { usage: r.usage };
   } else if (opts.cli) {
     // Claude Code headless (opts.cli = model, e.g. claude-fable-5-2), on the Claude plan the
     // CLI is signed in with. With opts.skills it first loads the site's SEO skills
-    // (.claude/skills, the Skills page) with its Skill tool and grades against them in full.
+    // (.claude/skills, chosen in src/config/content-skills.json) with its Skill tool and grades against them in full.
     const { execFile } = await import("node:child_process");
     const skills = opts.skills ? JSON.parse(fs.readFileSync(join(root, "src", "config", "content-skills.json"), "utf8")).skills
       .filter((x) => x.enabled && fs.existsSync(join(root, ".claude", "skills", x.name, "SKILL.md"))).map((x) => x.name) : [];
     const ask = `${prompt}${skills.length ? `\n\nBefore grading, load these SEO skills with the Skill tool and grade against them in full: ${skills.join(", ")}.` : ""}
 \nDo not edit any file. Reply with only one JSON object, no prose and no code fence, matching this JSON schema: ${JSON.stringify(schema)}`;
     const args = ["-p", ask, "--model", opts.cli, "--output-format", "json", "--allowedTools", skills.length ? "Skill" : "Read"];
-    const stdout = await new Promise((resolve, reject) => execFile("claude", args, { cwd: root, maxBuffer: 50e6, timeout: opts.timeoutMs ?? 600_000 },
-      (err, so, se) => (err ? reject(new Error(`claude ${err.code ?? ""}: ${String(se || err.message).slice(0, 200)}`)) : resolve(so))));
-    const outer = JSON.parse(stdout);
-    const text = String(outer.result || "");
-    out = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
-    data = { usage: outer.usage ? { prompt_tokens: (outer.usage.input_tokens || 0) + (outer.usage.cache_read_input_tokens || 0), completion_tokens: outer.usage.output_tokens || 0 } : null };
+    const t0 = Date.now();
+    const trace = { caller: `seo-score ${key}`, provider: "claude-cli", endpoint: "claude", model: opts.cli, prompt: ask };
+    let text = "";
+    try {
+      const stdout = await new Promise((resolve, reject) => execFile("claude", args, { cwd: root, maxBuffer: 50e6, timeout: opts.timeoutMs ?? 600_000 },
+        (err, so, se) => (err ? reject(new Error(`claude ${err.code ?? ""}: ${String(se || err.message).slice(0, 200)}`)) : resolve(so))));
+      const outer = JSON.parse(stdout);
+      text = String(outer.result || "");
+      data = { usage: outer.usage ? { prompt_tokens: (outer.usage.input_tokens || 0) + (outer.usage.cache_read_input_tokens || 0), completion_tokens: outer.usage.output_tokens || 0 } : null };
+      out = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+      traceLlm({ ...trace, response: text, usage: data.usage, ms: Date.now() - t0 });
+    } catch (err) {
+      traceLlm({ ...trace, response: text, ms: Date.now() - t0, error: err.message });
+      throw err;
+    }
   } else {
-    const res = await fetch(`${endpoint}/chat/completions`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}`, "content-type": "application/json" },
-      body: JSON.stringify({ model, messages: [{ role: "user", content: prompt }], response_format: { type: "json_schema", json_schema: { name: "seo_score", strict: true, schema } } }),
-      signal: AbortSignal.timeout(opts.timeoutMs ?? 120_000),
-    });
-    data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(`${opts.endpoint ? "model server" : provider.label} ${res.status}: ${JSON.stringify(data).slice(0, 200)}`);
-    out = JSON.parse(data.choices?.[0]?.message?.content || "{}");
+    const messages = [{ role: "user", content: prompt }];
+    const t0 = Date.now();
+    const trace = { caller: `seo-score ${key}`, provider: opts.endpoint ? "model-server" : provider.name, endpoint, model, prompt: messages, params: { response_format: "json_schema" } };
+    try {
+      const res = await fetch(`${endpoint}/chat/completions`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}`, "content-type": "application/json" },
+        body: JSON.stringify({ model, messages, ...(opts.endpoint ? thinkingField(root) : {}), response_format: { type: "json_schema", json_schema: { name: "seo_score", strict: true, schema } } }),
+        signal: AbortSignal.timeout(opts.timeoutMs ?? 120_000),
+      });
+      data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(`${opts.endpoint ? "model server" : provider.label} ${res.status}: ${JSON.stringify(data).slice(0, 200)}`);
+      out = JSON.parse(data.choices?.[0]?.message?.content || "{}");
+      traceLlm({ ...trace, response: data.choices?.[0]?.message?.content ?? "", usage: data.usage, ms: Date.now() - t0 });
+    } catch (err) {
+      traceLlm({ ...trace, response: data?.choices?.[0]?.message?.content ?? "", usage: data?.usage, ms: Date.now() - t0, error: err.message });
+      throw err;
+    }
   }
   const result = {
     key, kind, model, rules: SCORE_RULES, scoredAt: new Date().toISOString(), seconds: Math.round((Date.now() - started) / 100) / 10,
@@ -606,6 +656,45 @@ export function scoreIndex(root) {
   return new Map([...files].map(([f, v]) => [f.slice(0, -5), v.score]));
 }
 export const scoreOf = (index, kind, id) => index.get(scoreFile(scoreKey(kind, id))) ?? null;
+
+// ── Title tag and meta description length ──────────────────────────────────
+// Models write in tokens and cannot count characters, so "150-158 characters" lands near the
+// target, not on it; word counts they follow far better. The fixes ask for three options of each
+// in the same call, at different word counts, and the code keeps the longest one that fits and
+// ends cleanly. No maxLength in the schema: LM Studio enforces it by cutting the text mid-sentence
+// (tested 2026-12-09: all three meta options came back cut at 160). Only when no option fits is the
+// model asked once to shorten, and after that the text is cut at a word or sentence.
+export const LENGTHS = { title: { min: 45, max: 60, words: [6, 7, 8] }, meta: { min: 140, max: 160, words: [18, 20, 22] } };
+export const optionsSchema = () => ({ type: "array", items: { type: "string" }, minItems: 3, maxItems: 3 });
+const lengthAsk = (kind) => `${LENGTHS[kind].words.join(", ")} words long (${LENGTHS[kind].min}-${LENGTHS[kind].max} characters; longer is cut)`;
+// A hard cap can stop an option mid-phrase: a meta description must end a sentence, a title must not end on a joining word.
+const endsCleanly = (t, kind) => (kind === "meta" ? /[.!?]$/.test(t)
+  : !/[\s:,;&|/(—–-]$/.test(t) && !/\b(and|or|for|with|the|a|an|of|to|in|on|by|&)$/i.test(t));
+const unquote = (t) => String(t || "").replace(/[\u2010\u2011]/g, "-").replace(/[\u00a0\u202f\u2009]/g, " ").trim().replace(/^["'“]|["'”]$/g, "").trim();
+
+/** The best of the model's options: the longest that fits and ends cleanly, preferring the target range. */
+export function pickOption(options, kind) {
+  const { min, max } = LENGTHS[kind];
+  const list = (Array.isArray(options) ? options : [options]).map(unquote).filter(Boolean);
+  const fits = list.filter((t) => t.length <= max && endsCleanly(t, kind));
+  const pool = fits.filter((t) => t.length >= min).length ? fits.filter((t) => t.length >= min) : fits;
+  if (pool.length) return { text: pool.reduce((a, b) => (b.length > a.length ? b : a)), fits: true };
+  return { text: list.reduce((a, b) => (b.length < a.length ? b : a), list[0] ?? ""), fits: false };
+}
+
+/** A title or meta description that fits: the picked option, else one "cut N characters" request, else a clean cut. */
+async function fitOption(root, options, kind, what, opts) {
+  const { min, max } = LENGTHS[kind];
+  let { text, fits } = pickOption(options, kind);
+  if (fits || !text) return text;
+  const r = await fixJson(root, `This ${what} is ${text.length} characters; it must be ${min}-${max}. Cut at least ${text.length - max + 3} characters, ` +
+    `about ${Math.ceil((text.length - max + 3) / 6)} words (drop a word or a clause, shorten a phrase); keep the meaning and the name, add nothing new, no ellipsis${kind === "meta" ? ", end with a full stop" : ""}.\n\n${text}`,
+    { type: "object", properties: { text: { type: "string" } }, required: ["text"], additionalProperties: false },
+    { maxTokens: 1500, temperature: 0.2, timeoutMs: 120_000, writer: opts.writer, caller: opts.caller }).catch(() => null);
+  const next = pickOption([r?.out?.text || ""], kind);
+  if (next.fits) return next.text;
+  return kind === "meta" ? fitDescription(text, max) : shortenTitle(text, max);
+}
 
 // ── Apply a score's fixes to a project page (the SEO card's "Fix with gpt-oss") ──
 // gpt-oss-20b in LM Studio (chosen 2026-12-08: fast, reliable, no invented facts in the
@@ -691,10 +780,11 @@ Apply a fix or suggestion only when the current text or the facts give you what 
 projects, features or comparisons); skip the rest. A table is fine only when every cell comes from the text or the facts.
 
 ## What to return
-- title: the title tag, 50-60 characters (count them): the project name first, then what it is, and ${tech} when it fits
-  (e.g. "react-redux: Official React Bindings for Redux"). No site name.
-- metaDescription: 150-158 characters (count them), one or two plain sentences: what ${name} is and why a developer would use it, with
-  the name early. Not a copy of the title or the summary. No ellipsis, no quotes.
+- titles: three options for the title tag, ${lengthAsk("title")}: the project name first, then what it is, and ${tech} when it fits (e.g. "react-redux: Official React Bindings
+  for Redux"). No site name.
+- metaDescriptions: three options for the meta description, ${lengthAsk("meta")}, each one complete plain sentence ending
+  with a full stop: what ${name} is and why a developer would use it,
+  with the name early. Not a copy of the title or the summary. No ellipsis, no quotes.
 - summary: 140-300 characters, starting with the name: what it is, who it is for, and what it is built with (stack only).
 - about: Markdown with exactly these four top-level headings, in this order (write the heading on the left; the page shows
   the one on the right, so the section must answer that):
@@ -704,7 +794,7 @@ ${FIX_SECTIONS.map((h, i) => `  ${h}  →  shown as "${shown[i]}": ${SECTION_JOB
   no "Conclusion". Use ${name} by name in the first sentence and in a few places after, naturally, never stuffed.
 Keep every accurate sentence of the current text that already does its section's job; reword only what a fix needs.`;
   const started = Date.now();
-  const { out, model } = await fixJson(root, prompt, { type: "object", properties: { summary: { type: "string" }, about: { type: "string" }, title: { type: "string" }, metaDescription: { type: "string" } }, required: ["summary", "about", "title", "metaDescription"], additionalProperties: false }, { writer: opts.writer });
+  const { out, model } = await fixJson(root, prompt, { type: "object", properties: { summary: { type: "string" }, about: { type: "string" }, titles: optionsSchema(), metaDescriptions: optionsSchema() }, required: ["summary", "about", "titles", "metaDescriptions"], additionalProperties: false }, { writer: opts.writer, caller: `seo-fix project ${repo}` });
   // gpt-oss writes thousands as "55 000" (narrow no-break space) and non-breaking hyphens
   // ("open‑source"); the description writer cleans the same (discovery_worker clean_typography).
   const tidy = (t) => {
@@ -713,20 +803,9 @@ Keep every accurate sentence of the current text that already does its section's
     return x.replace(/[\u2010\u2011]/g, "-").replace(/[\u00a0\u202f\u2009]/g, " ").trim();
   };
   const summary = tidy(out.summary), about = tidy(out.about);
-  let title = tidy(out.title).replace(/^["']|["']$/g, ""), metaDescription = tidy(out.metaDescription).replace(/^["']|["']$/g, "");
-  // gpt-oss often overshoots the limits, and the site would cut the text mid-sentence: ask it
-  // to shorten what is too long (a second, small request).
-  const shorten = async (text, limit, min, max, what) => {
-    for (let i = 0; i < 3 && text.length > limit; i++) {
-      const r2 = await fixJson(root, `Shorten this ${what} to ${min}-${max} characters (it is ${text.length}). Keep the meaning and the project name, add nothing new, no ellipsis.\n\n${text}`,
-        { type: "object", properties: { text: { type: "string" } }, required: ["text"], additionalProperties: false }, { maxTokens: 1500, temperature: 0.2, timeoutMs: 120_000, writer: opts.writer }).catch(() => null);
-      const next = tidy(r2?.out?.text || "");
-      if (next && next.length < text.length) text = next;
-    }
-    return text;
-  };
-  title = await shorten(title, 60, 48, 58, "page title tag");
-  metaDescription = await shorten(metaDescription, 160, 145, 155, "meta description");
+  // Three options each, the best fit kept (fitOption); at most one shortening request each.
+  const title = tidy(await fitOption(root, (out.titles ?? [out.title]).map(tidy), "title", "page title tag", { writer: opts.writer, caller: `seo-fix shorten title ${repo}` }));
+  const metaDescription = tidy(await fitOption(root, (out.metaDescriptions ?? [out.metaDescription]).map(tidy), "meta", "meta description", { writer: opts.writer, caller: `seo-fix shorten meta description ${repo}` }));
   if (!summary || !about) throw new Error("the model returned an empty rewrite; try again");
   const words = about.split(/\s+/).filter(Boolean).length;
   const warnings = [];
@@ -788,9 +867,11 @@ ${score.suggestions.map((x) => `- ${x}`).join("\n") || "- (none)"}
 The footer text is where depth, a direct answer, a short FAQ or a table belong. Skip any fix that needs data you do not have.
 
 ## What to return
-- title: 50-60 characters (count them): "${tech}" early and the promise of the page (open-source projects made with ${tech}).
-  No site name.
-- metaDescription: 150-158 characters (count them): what the list is, how it is ranked, why it is useful. No ellipsis, no quotes.
+- titles: three options for the title tag, ${lengthAsk("title")}: "${tech}"
+  early and the promise of the page (open-source projects made with ${tech}). No site name.
+- metaDescriptions: three options for the meta description, ${lengthAsk("meta")}, each complete sentences ending with a
+  full stop: what the list is, how it is ranked, why it is useful. No ellipsis,
+  no quotes.
 - eyebrow: 2-5 words, plain text.
 - heroTitle: the H1, 30-70 characters, with ${tech} and the main search phrase, plain text.
 - tagline: 1-2 sentences, 120-240 characters, plain text; write {total} where the project count goes (the page fills it in).
@@ -802,9 +883,11 @@ The footer text is where depth, a direct answer, a short FAQ or a table belong. 
   from the list above. Write {total} for the project count. Keep what is accurate in the current footer text.
 Do not invent numbers, awards, companies, versions or claims; only general, well-known facts about ${tech} itself.`;
   const started = Date.now();
-  const { out, model } = await fixJson(root, prompt, { type: "object", properties: { title: { type: "string" }, metaDescription: { type: "string" }, eyebrow: { type: "string" }, heroTitle: { type: "string" }, tagline: { type: "string" }, footerMd: { type: "string" } }, required: ["title", "metaDescription", "eyebrow", "heroTitle", "tagline", "footerMd"], additionalProperties: false }, { writer: opts.writer });
+  const { out, model } = await fixJson(root, prompt, { type: "object", properties: { titles: optionsSchema(), metaDescriptions: optionsSchema(), eyebrow: { type: "string" }, heroTitle: { type: "string" }, tagline: { type: "string" }, footerMd: { type: "string" } }, required: ["titles", "metaDescriptions", "eyebrow", "heroTitle", "tagline", "footerMd"], additionalProperties: false }, { writer: opts.writer, caller: `seo-fix technology ${slug}` });
   const clean = (t) => String(t || "").replace(/[\u2010\u2011]/g, "-").replace(/[\u00a0\u202f\u2009]/g, " ").replace(/^["']|["']$/g, "").trim();
-  const result = { title: clean(out.title), metaDescription: clean(out.metaDescription), eyebrow: clean(out.eyebrow), heroTitle: clean(out.heroTitle), tagline: clean(out.tagline),
+  const fitOpts = (what) => ({ writer: opts.writer, caller: `seo-fix shorten ${what} ${slug}` });
+  const result = { title: await fitOption(root, out.titles ?? [out.title], "title", "page title tag", fitOpts("title")),
+    metaDescription: await fitOption(root, out.metaDescriptions ?? [out.metaDescription], "meta", "meta description", fitOpts("meta description")), eyebrow: clean(out.eyebrow), heroTitle: clean(out.heroTitle), tagline: clean(out.tagline),
     footerMd: String(out.footerMd || "").replace(/[\u2010\u2011]/g, "-").replace(/[\u00a0\u202f\u2009]/g, " ").replace(/^#\s+.*\n+/, "").trim() };
   if (!result.title || !result.metaDescription || !result.heroTitle) throw new Error("the model returned an empty rewrite; try again");
   const warnings = [];

@@ -2,8 +2,9 @@
 /**
  * Bulk "Fix SEO with AI": rewrite the Summary, About text, title tag and meta description of
  * every project with --min-stars or more whose saved SEO score is below --below (80), with Claude
- * Opus 5.5 through the Claude Code CLI (the Claude plan it is signed in with), then grade the
- * rewrite with Gemini 3.8 Flash through Cursor (as the editor's Score button does).
+ * Opus 5.5 through the Claude Code CLI (the Claude plan it is signed in with), or with
+ * --writer lmstudio the LM Studio model chosen in Settings (as the editor's button does), then grade
+ * the rewrite with Gemini 3.8 Flash through Cursor (as the editor's Score button does).
  *
  * A rewrite is saved (workers/admin/edit_content.py, so it lands in project-overrides.json and
  * survives publishes) only when its new score beats the old one and it has no fact the page
@@ -13,16 +14,18 @@
  *   bun workers/utils/fix-pages.mjs --dry-run            # what would be fixed
  *   bun workers/utils/fix-pages.mjs --limit 5            # the first five, lowest score first
  *   bun workers/utils/fix-pages.mjs                      # all of them, 2 at a time
- * Flags: --min-stars 500  --below 80  --workers 2  --model claude-opus-5-5  --grader gemini-3.8-flash-low
+ * --rescore also takes pages scored under older rules: each is graded again as it is first, and
+ * rewritten only if it still scores below --below.
+ * Flags: --min-stars 500  --below 80  --workers 2  --writer claude|lmstudio  --model claude-opus-5-5  --grader gemini-3.8-flash-low
  *        --limit N  --retry  --dry-run
  */
 import fs from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { prepareAboutMarkdown } from "../../src/lib/about-markdown.ts";
-import { projectMetaDescription, projectPageTitle, projectTitleName } from "../../src/lib/preview-text.ts";
-import { fitDescription, shortenTitle } from "../../src/lib/seo-text.ts";
-import { SCORE_RULES, fixProject, readScore, scoreContent, scoreKey, writeScore } from "../../src/admin/api/seo.mjs";
+import { chosenName, projectMetaDescription, projectPageTitle, projectTitleName } from "../../src/lib/preview-text.ts";
+import { fitDescription, leadDescription, leadTitle, shortenTitle } from "../../src/lib/seo-text.ts";
+import { SCORE_RULES, fixProject, llmModel, readScore, scoreContent, scoreKey, writeScore } from "../../src/admin/api/seo.mjs";
 
 const ROOT = new URL("../..", import.meta.url).pathname.replace(/\/$/, "");
 const args = process.argv.slice(2);
@@ -32,8 +35,11 @@ const MIN_STARS = Number(opt("--min-stars", 500));
 const BELOW = Number(opt("--below", 80)); // a page scoring 80 or more is good enough
 const LIMIT = Number(opt("--limit", 0));
 const WORKERS = Math.max(1, Number(opt("--workers", 2)));
-const MODEL = opt("--model", "claude-opus-5-5");
+const LOCAL = opt("--writer", "claude") === "lmstudio";
+const MODEL = LOCAL ? (process.env.SEO_FIX_MODEL || llmModel(ROOT)) : opt("--model", "claude-opus-5-5");
+const WRITER = LOCAL ? `${MODEL} (LM Studio)` : `${MODEL} (Claude CLI)`;
 const GRADER = opt("--grader", "gemini-3.8-flash-low");
+const RESCORE = flag("--rescore");
 const LOG = join(ROOT, "workers", "logs", "seo", "fix-pages.jsonl");
 const PY = join(ROOT, "workers", ".venv", "bin", "python");
 
@@ -67,15 +73,15 @@ for (const row of byRepo.values()) {
   counts.stars++;
   const saved = readScore(ROOT, scoreKey("project", p.fullName));
   if (!saved) { counts.unscored++; continue; }
-  if (saved.rules !== SCORE_RULES) { counts.outdated++; continue; }
-  if (saved.score >= BELOW) { counts.good++; continue; }
+  if (saved.rules !== SCORE_RULES && !RESCORE) { counts.outdated++; continue; }
+  if (saved.rules === SCORE_RULES && saved.score >= BELOW) { counts.good++; continue; }
   if (tried.has(p.fullName.toLowerCase())) { counts.tried++; continue; }
   queue.push({ ...row, saved });
 }
 queue.sort((a, b) => a.saved.score - b.saved.score);
 const todo = LIMIT ? queue.slice(0, LIMIT) : queue;
 console.log(`${counts.stars} projects with ${MIN_STARS}+ stars: ${counts.good} already score ${BELOW}+, ${counts.unscored} not scored, `
-  + `${counts.outdated} scored under older rules, ${counts.tried} tried before; fixing ${todo.length} below ${BELOW} with ${MODEL} (Claude CLI), `
+  + `${counts.outdated} scored under older rules, ${counts.tried} tried before; fixing ${todo.length} below ${BELOW} with ${WRITER}, `
   + `graded by ${GRADER} (Cursor), ${WORKERS} at a time${flag("--dry-run") ? " (dry run)" : ""}.`);
 if (flag("--dry-run")) {
   for (const r of todo.slice(0, 15)) console.log(`  ${r.saved.score}  ${r.p.fullName} (${r.p.stars} stars)`);
@@ -85,7 +91,7 @@ if (flag("--dry-run")) {
 // ── fix them ──
 let stopping = false;
 for (const sig of ["SIGTERM", "SIGINT"]) process.on(sig, () => { stopping = true; console.log("Stopping after the fixes in flight (each one is saved as it finishes)."); });
-const stats = { kept: 0, worse: 0, flagged: 0, failed: 0, gain: 0 };
+const stats = { kept: 0, worse: 0, flagged: 0, failed: 0, fine: 0, gain: 0 };
 const started = Date.now();
 let next = 0, done = 0;
 
@@ -100,21 +106,36 @@ async function fixOne({ p, galleries, tech, siblings, saved }, say) {
     name: p.name, category: p.category, desc: p.desc || "", descriptionMd: p.descriptionMd || "",
     seoTitle: p.seoTitle || generatedTitle, seoDescription: p.seoDescription || generatedMeta,
   };
+  if (saved.rules !== SCORE_RULES) {
+    // Scored under older rules: grade the page as it is now first (as score-pages.mjs builds it).
+    const body = prepareAboutMarkdown(p.descriptionMd || "", p.name || "", chosenName(p));
+    say(`old score ${saved.score} is from older rules; grading the page as it is with ${GRADER} (Cursor)…`);
+    saved = await scoreContent(ROOT, "project", scoreKey("project", p.fullName), {
+      title: leadTitle(current.seoTitle, chosenName(p)), description: leadDescription(current.seoDescription, chosenName(p)), body, keyphrase: p.name,
+      contentKey: `${(p.name || "").length + (p.seoTitle || "").length}:${(p.desc || "").length + (p.seoDescription || "").length}:${body.length}`,
+      context: `${p.fullName} on GitHub, listed in the ${galleries.join(", ")} galler${galleries.length > 1 ? "ies" : "y"}; category ${p.category || ""}.`,
+    }, { cursor: GRADER, save: false });
+    writeScore(ROOT, saved);
+    if (saved.score >= BELOW) {
+      say(`✓ scores ${saved.score} under the current rules: good enough, not rewritten`);
+      return { kept: false, rescored: true, before: saved.score, grade: saved, f: { model: null, words: null, warnings: [] }, seconds: Math.round((Date.now() - t0) / 1000) };
+    }
+  }
   say(`score ${saved.score}/100 (${saved.model}); to fix: ${open(saved.checks).join(" · ") || "nothing flagged"}`);
   say(`title (${current.seoTitle.length}): ${current.seoTitle}`);
   say(`meta  (${current.seoDescription.length}): ${current.seoDescription}`);
-  say(`writing with ${MODEL} (Claude CLI)…`);
-  const f = await fixProject(ROOT, p.fullName, current, saved, { writer: { claude: MODEL } });
+  say(`writing with ${WRITER}…`);
+  const f = await fixProject(ROOT, p.fullName, current, saved, LOCAL ? {} : { writer: { claude: MODEL } });
   say(`written in ${f.seconds}s: ${f.words} words, summary ${f.summary.length} chars`);
   say(`new title (${f.title.length}): ${f.title}`);
   say(`new meta  (${f.metaDescription.length}): ${f.metaDescription}`);
   for (const w of f.warnings) say(`warning: ${w}`);
   const input = {
-    title: shortenTitle(f.title || current.seoTitle), description: fitDescription(f.metaDescription || current.seoDescription),
-    body: prepareAboutMarkdown(f.about, p.name), keyphrase: p.name,
+    title: leadTitle(f.title || current.seoTitle, chosenName(p)), description: leadDescription(f.metaDescription || current.seoDescription, chosenName(p)),
+    body: prepareAboutMarkdown(f.about, p.name, chosenName(p)), keyphrase: p.name,
     context: `${p.fullName} on GitHub, listed in the ${galleries.join(", ")} galler${galleries.length > 1 ? "ies" : "y"}; category ${p.category || ""}.`,
     // As the editor and score-pages.mjs count it, with the new title tag and meta description.
-    contentKey: `${p.name.length + (f.title || "").length}:${f.summary.length + (f.metaDescription || "").length}:${prepareAboutMarkdown(f.about, p.name).length}`,
+    contentKey: `${p.name.length + (f.title || "").length}:${f.summary.length + (f.metaDescription || "").length}:${prepareAboutMarkdown(f.about, p.name, chosenName(p)).length}`,
   };
   say(`grading with ${GRADER} (Cursor)…`);
   const grade = await scoreContent(ROOT, "project", scoreKey("project", p.fullName), input, { cursor: GRADER, save: false });
@@ -122,7 +143,8 @@ async function fixOne({ p, galleries, tech, siblings, saved }, say) {
   const invented = f.warnings.find((w) => w.startsWith("Not in the page's facts") || w.startsWith("A date the facts"));
   const kept = !invented && grade.score > saved.score;
   if (kept) {
-    const payload = { repo: p.fullName, desc: f.summary, descriptionMd: f.about, seoTitle: f.title, seoDescription: f.metaDescription };
+    // Saved as graded: fitted to 60 and 160 characters (gpt-oss sometimes overshoots past the editor's 200-character cap).
+    const payload = { repo: p.fullName, desc: f.summary, descriptionMd: f.about, seoTitle: shortenTitle(f.title), seoDescription: fitDescription(f.metaDescription) };
     const r = spawnSync(PY, [join(ROOT, "workers", "admin", "edit_content.py"), "project"], { input: JSON.stringify(payload), encoding: "utf8" });
     if (r.status !== 0) throw new Error(`save failed: ${(r.stderr || r.stdout).trim().split("\n").at(-1)}`);
     writeScore(ROOT, grade);
@@ -130,7 +152,7 @@ async function fixOne({ p, galleries, tech, siblings, saved }, say) {
   } else {
     say(`✗ kept the old text: ${invented ? `held back (${invented})` : `the rewrite scored ${grade.score}, not better than ${saved.score}`}`);
   }
-  return { kept, invented, grade, f, seconds: Math.round((Date.now() - t0) / 1000) };
+  return { kept, invented, before: saved.score, grade, f, seconds: Math.round((Date.now() - t0) / 1000) };
 }
 
 async function worker(n) {
@@ -141,9 +163,9 @@ async function worker(n) {
     console.log(`\n${time()} [w${n}] ▶ ${i + 1}/${todo.length} ${row.p.fullName} (${row.p.stars.toLocaleString("en-US")} stars, ${row.p.category}, ${row.galleries.join(", ")})`);
     const entry = { repo: row.p.fullName, at: new Date().toISOString(), before: row.saved.score };
     try {
-      const { kept, invented, grade, f, seconds } = await fixOne(row, say);
-      Object.assign(entry, { after: grade.score, kept, reason: kept ? "better" : invented ? invented : "not better", writer: f.model, seconds, words: f.words, warnings: f.warnings });
-      if (kept) { stats.kept++; stats.gain += grade.score - row.saved.score; } else if (invented) stats.flagged++; else stats.worse++;
+      const { kept, invented, rescored, before, grade, f, seconds } = await fixOne(row, say);
+      Object.assign(entry, { before, oldRules: row.saved.rules !== SCORE_RULES ? row.saved.score : undefined, after: grade.score, kept, reason: rescored ? "rescored, already good" : kept ? "better" : invented ? invented : "not better", writer: f.model, seconds, words: f.words, warnings: f.warnings });
+      if (rescored) stats.fine++; else if (kept) { stats.kept++; stats.gain += grade.score - before; } else if (invented) stats.flagged++; else stats.worse++;
     } catch (err) {
       Object.assign(entry, { error: String(err.message).slice(0, 300) });
       stats.failed++;
@@ -152,10 +174,10 @@ async function worker(n) {
     fs.appendFileSync(LOG, JSON.stringify(entry) + "\n");
     done++;
     const mins = (Date.now() - started) / 60000;
-    console.log(`${time()} [w${n}] ■ ${done}/${todo.length} done in ${entry.seconds ?? "-"}s · so far ${stats.kept} saved, ${stats.worse} not better, `
+    console.log(`${time()} [w${n}] ■ ${done}/${todo.length} done in ${entry.seconds ?? "-"}s · so far ${stats.kept} saved, ${stats.fine} already good, ${stats.worse} not better, `
       + `${stats.flagged} held back, ${stats.failed} failed · ETA ${Math.round((mins / done) * (todo.length - done))} min`);
   }
 }
 await Promise.all(Array.from({ length: WORKERS }, (_, n) => worker(n + 1)));
-console.log(`Done: ${stats.kept} saved (average +${stats.kept ? Math.round(stats.gain / stats.kept) : 0} points), ${stats.worse} not better, `
+console.log(`Done: ${stats.kept} saved (average +${stats.kept ? Math.round(stats.gain / stats.kept) : 0} points), ${stats.fine} already good after a fresh grade, ${stats.worse} not better, `
   + `${stats.flagged} held back for an unsupported fact or date, ${stats.failed} failed. Log: workers/logs/seo/fix-pages.jsonl`);

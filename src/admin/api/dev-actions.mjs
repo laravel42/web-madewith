@@ -10,7 +10,9 @@ import fs from "node:fs";
 import net from "node:net";
 import os from "node:os";
 import { join } from "node:path";
-import { envValue, findIdeas, fixProject, fixTechnology, pageTitleTag, readScore, readSeo, refreshSeo, scoreContent, scoreIndex, scoreKey, scoreOf, seoBalance } from "./seo.mjs";
+import { chosenName, leadDescription, leadTitle } from "../../lib/seo-text.ts";
+import { listLlmLog, llmLogDays, readLlmCall } from "./llm-trace.mjs";
+import { envValue, findIdeas, fixProject, llmModel, fixTechnology, pageTitleTag, readScore, readSeo, refreshSeo, scoreContent, scoreIndex, scoreKey, scoreOf, seoBalance } from "./seo.mjs";
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,180}$/;
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -30,6 +32,8 @@ export const JOBS = {
   // a rewrite is saved only when Gemini grades it higher than the page's current score.
   "fix-seo": { label: "Fix SEO with AI: projects with 500+ stars scoring below 80", group: "Site", cmd: "bun workers/utils/fix-pages.mjs --min-stars 500 --below 80 --workers 2",
     confirm: "Rewrite the summary, About text, title tag and meta description of every project with 500+ stars whose saved SEO score is below 80, with Claude Opus 5.5 (Claude plan) and Gemini 3.8 Flash grading (Cursor plan)? About a minute per project, two at a time. A rewrite is saved only when it scores higher." },
+  "fix-seo-local": { label: "Fix SEO with LM Studio: every scored project below 80", group: "Site", cmd: "bun workers/utils/fix-pages.mjs --writer lmstudio --min-stars 0 --rescore --below 80 --workers 2",
+    confirm: "Rewrite every scored project page below 80 with the LM Studio model chosen in Settings (free, local), graded by Gemini 3.8 Flash (Cursor plan)? Pages scored under older rules are graded again first and rewritten only if still below 80. A rewrite is saved only when it scores higher. LM Studio must be running." },
   // workers/utils/fix-technologies.mjs: resumable; galleries with footer text scoring 80+ are skipped.
   "fill-technologies": { label: "Fill technology pages with AI: title, meta, hero and footer text", group: "Site", cmd: "bun workers/utils/fix-technologies.mjs --below 80 --workers 2",
     confirm: "Write the title tag, meta description, hero copy and footer text of every technology gallery that has no footer text or scores below 80, with Claude Opus 5.5 (Claude plan) and Gemini 3.8 Flash grading (Cursor plan)? About a minute per gallery, two at a time. A rewrite is saved only when it scores higher (or, with no footer yet, no lower)." },
@@ -215,6 +219,29 @@ function writeSettings(root, input) {
   return "settings saved to workers/nightly.conf; the next nightly run uses them";
 }
 
+// ── LLM content generation model (Settings) ─────────────────────────────────
+// The LM Studio model every local writer uses: project About texts (discovery_worker.py),
+// articles (content_factory.py), video summaries and descriptions, and the SEO fix. Saved as
+// LLM_MODEL in .env, which they all read; per-tool variables (FACTORY_MODEL, ENRICH_MODEL,
+// DESC_MODEL, SEO_FIX_MODEL) still win when set.
+async function llmModels(root) {
+  const base = (envValue(root, "LLM_BASE_URL") || "http://localhost:1234/v1").replace(/\/+$/, "");
+  const auth = { Authorization: `Bearer ${envValue(root, "LLM_API_KEY") || "lm-studio"}` };
+  // LM Studio's own API says what each model is and whether it is loaded; /v1/models only lists ids.
+  const rich = await fetch(`${base.replace(/\/v1$/, "")}/api/v0/models`, { headers: auth, signal: AbortSignal.timeout(5000) })
+    .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (rich?.data) return rich.data.filter((m) => m.type === "llm" || m.type === "vlm").map((m) => ({ id: m.id, loaded: m.state === "loaded", vision: m.type === "vlm" }));
+  const plain = await fetch(`${base}/models`, { headers: auth, signal: AbortSignal.timeout(5000) }).then((r) => r.json());
+  return (plain.data || []).filter((m) => !/embed/i.test(m.id)).map((m) => ({ id: m.id, loaded: null, vision: false }));
+}
+
+function saveLlmModel(root, id) {
+  const path = join(root, ".env");
+  const text = fs.existsSync(path) ? fs.readFileSync(path, "utf8") : "";
+  const line = `LLM_MODEL=${id}`;
+  fs.writeFileSync(path, /^\s*LLM_MODEL\s*=.*$/m.test(text) ? text.replace(/^\s*LLM_MODEL\s*=.*$/m, line) : `${text.replace(/\n?$/, "\n")}${line}\n`);
+}
+
 // ── projects search ─────────────────────────────────────────────────────────
 let projectIndex = null;
 function projects(root, q, gallery, limit, offset = 0, opts = {}) {
@@ -289,7 +316,7 @@ function projects(root, q, gallery, limit, offset = 0, opts = {}) {
 // ── search (the Ctrl K palette) ─────────────────────────────────────────────
 const PAGES = [
   ["Home", "/admin/"], ["Projects", "/admin/projects/"], ["Videos", "/admin/videos/"], ["Articles", "/admin/blog/"],
-  ["Technologies", "/admin/domains/"], ["SEO", "/admin/seo/"], ["Skills", "/admin/skills/"], ["Jobs", "/admin/jobs/"], ["Nightly", "/admin/nightly/"], ["Redirects", "/admin/redirects/"],
+  ["Pages", "/admin/domains/"], ["SEO", "/admin/seo/"], ["Competitors", "/admin/competitors/"], ["Jobs", "/admin/jobs/"], ["Logs", "/admin/logs/"], ["Nightly", "/admin/nightly/"], ["Redirects", "/admin/redirects/"],
   ["Submissions", "/admin/submissions/"], ["Newsletter", "/admin/newsletter/"], ["Settings", "/admin/settings/"],
 ];
 let searchIndex = null;
@@ -428,7 +455,7 @@ function loadProject(root, repo) {
   const overrides = JSON.parse(fs.readFileSync(join(root, "src", "config", "project-overrides.json"), "utf8"));
   return {
     repo: record.fullName, galleries, overridden: Object.keys(overrides[key] || {}).filter((k) => !k.startsWith("_") && k !== "editedAt"),
-    originals: Object.keys(overrides[key]?._original || {}), addedAt: record.addedAt || "",
+    originals: Object.keys(overrides[key]?._original || {}), addedAt: record.addedAt || "", editedAt: overrides[key]?.editedAt || "",
     fields: { name: record.name, desc: record.desc, descriptionMd: record.descriptionMd || "", category: record.category, demo: record.demo || "", seoTitle: record.seoTitle || "", seoDescription: record.seoDescription || "" },
     stars: record.stars,
   };
@@ -532,6 +559,25 @@ export async function handleDevAdmin(req, res, root) {
         case "jobs": return send(res, 200, { jobs: listJobs(root), catalog: JOBS });
         case "job-log": return send(res, 200, jobLog(root, q.get("unit") || "", Number(q.get("offset") || 0)));
         case "settings": return send(res, 200, { values: readSettings(root), schema: SETTINGS });
+        case "llm-log": {
+          // The Logs page: one day's LLM calls (workers/logs/llm/<day>.jsonl), newest first.
+          const days = llmLogDays();
+          const day = q.get("day") || days[0] || new Date().toISOString().slice(0, 10);
+          return send(res, 200, { days, day, ...listLlmLog({ day, q: q.get("q") || "", source: q.get("source") || "", status: q.get("status") || "",
+            offset: Math.max(0, Number(q.get("offset")) || 0), limit: Math.min(200, Math.max(1, Number(q.get("limit")) || 50)) }) });
+        }
+        case "llm-call": {
+          const call = readLlmCall(String(q.get("day") || ""), String(q.get("id") || ""));
+          return call ? send(res, 200, { call }) : send(res, 404, { error: "no such call" });
+        }
+        case "llm-models": {
+          const current = llmModel(root);
+          try {
+            return send(res, 200, { current, models: await llmModels(root) });
+          } catch (err) {
+            return send(res, 200, { current, models: [], error: `LM Studio is not answering: ${err.message}` });
+          }
+        }
         case "nightly-log": {
           const date = q.get("date") || "";
           if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return send(res, 400, { error: "bad date" });
@@ -558,7 +604,7 @@ export async function handleDevAdmin(req, res, root) {
     const slug = String(body.slug || "");
     switch (action) {
       case "seo-fix": {
-        // Rewrites a project's summary, About text, title tag and meta description (Fable 5.2 through the Claude CLI; GPT-6.2 through Cursor or gpt-oss-20b in LM Studio as fallbacks) from
+        // Rewrites a project's summary, About text, title tag and meta description (the LM Studio model chosen in Settings) from
         // its saved SEO score; the editor fills its fields and saves only when the editor does.
         const id = String(body.id || "");
         if (body.type === "technology") {
@@ -597,6 +643,12 @@ export async function handleDevAdmin(req, res, root) {
           if (kind === "project") input.keyphrase = String(body.name || input.title);
           // The editor sends the title tag read from the rendered page; otherwise rebuild it.
           if (!body.titleIsTag) input.title = pageTitleTag(kind, input.title, tech);
+          // Typed in the editor or read from the page: the template leads both with the exact name.
+          if (kind === "project") {
+            const lead = chosenName({ name: input.keyphrase, fullName: id });
+            input.title = leadTitle(input.title, lead);
+            input.description = leadDescription(input.description, lead);
+          }
         } else if (kind === "technology") {
           // A gallery page: the editor sends its title tag and meta description (typed or as rendered)
           // and the page's visible text as Markdown; the main phrase is the technology's name.
@@ -618,26 +670,6 @@ export async function handleDevAdmin(req, res, root) {
           }
         }
         return send(res, 200, await scoreContent(root, kind, scoreKey(kind, id), input));
-      }
-      case "content-skills": {
-        // The Skills page: which SEO skills the content generators apply (workers/utils/content_skills.py).
-        const file = join(root, "src", "config", "content-skills.json");
-        const config = JSON.parse(fs.readFileSync(file, "utf8"));
-        const generators = Object.keys(config.generators || {});
-        const skills = Array.isArray(body.skills) ? body.skills : null;
-        if (!skills) return send(res, 400, { error: "skills must be a list" });
-        const clean = [];
-        for (const sk of skills) {
-          const name = String(sk?.name || "");
-          if (!/^[a-z0-9][a-z0-9-]{0,63}$/.test(name) || !fs.existsSync(join(root, ".claude", "skills", name, "SKILL.md"))) return send(res, 400, { error: `skill not installed: ${name}` });
-          const gens = (Array.isArray(sk.generators) ? sk.generators : []).map(String);
-          if (gens.some((g) => !generators.includes(g))) return send(res, 400, { error: `unknown generator for ${name}` });
-          const digest = String(sk.digest ?? "");
-          if (digest.length > 3000) return send(res, 400, { error: `${name}: keep the digest under 3,000 characters` });
-          clean.push({ name, source: String(sk.source || ""), enabled: Boolean(sk.enabled), generators: gens, digest });
-        }
-        fs.writeFileSync(file, JSON.stringify({ ...config, skills: clean }, null, 2) + "\n");
-        return send(res, 200, { ok: true, saved: clean.length });
       }
       case "seo-ideas": {
         // Paid (about $0.04 a gallery): article ideas for one gallery's technology.
@@ -688,6 +720,13 @@ export async function handleDevAdmin(req, res, root) {
       }
       case "cron": return send(res, 200, { ok: true, output: await setCron(body.paused !== false) });
       case "settings": return send(res, 200, { ok: true, output: writeSettings(root, body.values || {}) });
+      case "llm-model": {
+        const id = String(body.model || "");
+        const models = await llmModels(root).catch(() => []);
+        if (!models.some((m) => m.id === id)) return send(res, 400, { error: `LM Studio has no model "${id}"` });
+        saveLlmModel(root, id);
+        return send(res, 200, { ok: true, output: `LLM_MODEL=${id} saved to .env: new content and the SEO fix use it from now on (jobs already running keep the model they started with)` });
+      }
       case "save-article": {
         if (!SLUG.test(slug)) return send(res, 400, { error: "bad slug" });
         return send(res, 200, { ok: true, output: saveArticle(root, slug, body.fields || {}, body.body) });

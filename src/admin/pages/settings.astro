@@ -6,7 +6,7 @@ import { cronState } from "../lib/dev-data";
 const cron = cronState();
 ---
 
-<AdminLayout title="Settings" description="How the nightly run works: what it adds each night and whether it deploys." active="settings">
+<AdminLayout title="Settings" description="Which local model writes the content, and how the nightly run works: what it adds each night and whether it deploys." active="settings">
   <Fragment slot="actions">
     <button class="dv-button" id="reset" type="button">Reset</button>
     <button class="dv-button dv-primary" id="save" type="button">Save settings</button>
@@ -14,6 +14,19 @@ const cron = cronState();
 
   <div class="kf-layout">
     <div class="kf-main">
+      <section class="kf-card" aria-labelledby="llm-h">
+        <div class="kf-head">
+          <h2 id="llm-h" class="kf-title">LLM Content generation</h2>
+          <p class="kf-desc">The LM Studio model that writes new content (project About texts, articles, video summaries and descriptions) and the "Fix SEO with AI" rewrites. Saved as LLM_MODEL in .env when you pick one. A model that is not loaded yet loads on its first request, which can take a minute.</p>
+        </div>
+        <div class="kf-body">
+          <div class="kf-field">
+            <label for="llm-model" class="kf-label">Model</label>
+            <select id="llm-model" class="dv-input" disabled><option>Loading…</option></select>
+            <p class="kf-desc" id="llm-note"></p>
+          </div>
+        </div>
+      </section>
       <section class="kf-card" aria-labelledby="nightly-h">
         <div class="kf-head">
           <h2 id="nightly-h" class="kf-title">Nightly run</h2>
@@ -85,4 +98,30 @@ const cron = cronState();
   });
   document.getElementById("reset")!.addEventListener("click", () => { load(); toast("Back to the saved settings."); });
   load();
+
+  // LLM Content generation: LM Studio's chat models; picking one saves it at once.
+  const llmSelect = document.getElementById("llm-model") as HTMLSelectElement;
+  const llmNote = document.getElementById("llm-note")!;
+  type LlmModel = { id: string; loaded: boolean | null; vision: boolean };
+  async function loadModels() {
+    const r: { current: string; models: LlmModel[]; error?: string } = await devCall("llm-models", undefined, "GET");
+    const list = r.models.some((m) => m.id === r.current) ? r.models : [{ id: r.current, loaded: null, vision: false }, ...r.models];
+    llmSelect.innerHTML = list.map((m) => `<option value="${esc(m.id)}" ${m.id === r.current ? "selected" : ""}>${esc(m.id)}${m.loaded ? " · loaded" : ""}${m.vision ? " · vision" : ""}</option>`).join("");
+    llmSelect.disabled = !r.models.length;
+    llmNote.textContent = r.error ?? `${r.models.length} models in LM Studio; ${r.models.filter((m) => m.loaded).length} loaded now.`;
+  }
+  llmSelect.addEventListener("change", async () => {
+    llmSelect.disabled = true;
+    try {
+      const r = await devCall("llm-model", { model: llmSelect.value });
+      llmNote.textContent = r.output;
+      toast(`Content model: ${llmSelect.value}`);
+    } catch (e) {
+      toast(`Not saved: ${(e as Error).message}`);
+      await loadModels();
+    } finally {
+      llmSelect.disabled = false;
+    }
+  });
+  loadModels().catch((e) => { llmNote.textContent = (e as Error).message; });
 </script>

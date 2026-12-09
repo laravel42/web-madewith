@@ -62,6 +62,7 @@ import AdminLayout from "../layouts/AdminLayout.astro";
   import { prepareBlogBody, renderBlogMarkdown } from "../../lib/blog-markdown";
   import { renderArticle } from "../../lib/markdown";
   import { prepareAboutMarkdown } from "../../lib/about-markdown";
+  import { chosenName } from "../../lib/preview-text";
 
   type Field = { key: string; label: string; kind: "text" | "area" | "markdown" | "date"; hint?: string; half?: boolean; max?: number };
   // Hints show under the field, as the kit's FieldDescription.
@@ -164,7 +165,7 @@ import AdminLayout from "../layouts/AdminLayout.astro";
     const nameInput = form.querySelector<HTMLInputElement>('input[name="name"]');
     const renderers: Record<string, (md: string) => string> = {
       article: (m) => renderBlogMarkdown(prepareBlogBody(m)),
-      project: (m) => renderArticle(prepareAboutMarkdown(m, nameInput?.value.trim() || String(data.fields.name ?? ""))),
+      project: (m) => { const nm = nameInput?.value.trim() || String(data.fields.name ?? ""); return renderArticle(prepareAboutMarkdown(m, nm, chosenName({ name: nm, fullName: String(data.repo ?? "") }))); },
       video: (m) => renderArticle(m),
     };
     form.querySelectorAll<HTMLTextAreaElement>("textarea.dv-md:not([disabled])").forEach((t) => mountMarkdownEditor(t, renderers[type]));
@@ -190,14 +191,14 @@ import AdminLayout from "../layouts/AdminLayout.astro";
     const history = document.getElementById("history")!;
     const dangerText = document.getElementById("danger-text")!;
     const danger = document.getElementById("danger") as HTMLButtonElement;
-    const facts = (pairs: Array<[string, string]>) => `<div class="dv-facts" style="margin-top:12px;">${pairs.map(([k, v]) => `<div><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("")}</div>`;
+    const facts = (pairs: Array<[string, string]>) => `<div class="dv-facts" style="margin-top:12px;${pairs.length > 2 ? "grid-template-columns:repeat(3,minmax(0,1fr))" : ""}">${pairs.map(([k, v]) => `<div><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("")}</div>`;
     const revert = (field: string, restores: boolean) =>
       `<li><span><strong>${esc(LABEL[field] ?? field)}</strong> edited by hand</span><button type="button" class="dv-button dv-sm" data-revert="${esc(field)}" title="${restores ? "Put the generated text back now" : "Stop overriding; the generated text returns with the next project publish"}">Revert</button></li>`;
 
     if (type === "project") {
       const g = data.galleries as Array<{ gallery: string; slug: string }>;
       where.innerHTML = `<ul class="dv-links">${g.map((x) => `<li><a href="/${esc(x.gallery)}/project/${esc(x.slug)}/" target="_blank" rel="noopener">/${esc(x.gallery)}/project/${esc(x.slug)}/</a></li>`).join("")}</ul>`
-        + facts([["Stars", n(data.stars)], ["Added", day(data.addedAt) || "—"]]);
+        + facts([["Stars", n(data.stars)], ["Added", day(data.addedAt) || "—"], ["Edited", day(data.editedAt) || "—"]]);
       const edited = data.overridden as string[];
       history.innerHTML = edited.length
         ? `<ul class="dv-history">${edited.map((f) => revert(f, (data.originals as string[]).includes(f))).join("")}</ul>`
@@ -233,7 +234,7 @@ import AdminLayout from "../layouts/AdminLayout.astro";
     if (type === "project") {
       const galleries = (data.galleries as Array<{ gallery: string }>).map((g) => g.gallery).join(", ");
       // The About text as the page renders it (headings two levels down, renamed per project).
-      return { title: v.name ?? "", description: v.desc ?? "", body: prepareAboutMarkdown(v.descriptionMd ?? "", v.name ?? ""), gallery: data.galleries[0]?.gallery ?? "", context: `${data.repo} on GitHub, listed in the ${galleries} galler${galleries.includes(",") ? "ies" : "y"}; category ${v.category ?? ""}.` };
+      return { title: v.name ?? "", description: v.desc ?? "", body: prepareAboutMarkdown(v.descriptionMd ?? "", v.name ?? "", chosenName({ name: v.name ?? "", fullName: String(data.repo ?? "") })), gallery: data.galleries[0]?.gallery ?? "", context: `${data.repo} on GitHub, listed in the ${galleries} galler${galleries.includes(",") ? "ies" : "y"}; category ${v.category ?? ""}.` };
     }
     if (type === "video") return { title: v.title ?? "", description: v.seoDescription || v.description || "", body: v.summary ?? "", gallery: data.gallery ?? "", context: `a YouTube video by ${data.channel ?? "its channel"} in the ${data.gallery ?? ""} gallery.` };
     return { title: v.title ?? "", description: v.description ?? "", body: v.body ?? "" };
@@ -262,7 +263,7 @@ import AdminLayout from "../layouts/AdminLayout.astro";
       ${r.suggestions.length ? `<div class="dv-label" style="margin-top:12px;">Suggestions</div><ul class="dv-panel-list">${r.suggestions.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`;
   }
   let lastScore: SeoScore | null = null;
-  // "Fix SEO with AI" (projects): Fable 5.2 through the Claude CLI (GPT-6.2 via Cursor, then gpt-oss-20b, as fallbacks) rewrites the Summary, About text, title tag and meta description from the
+  // "Fix SEO with AI" (projects): the LM Studio model chosen in Settings rewrites the Summary, About text, title tag and meta description from the
   // saved score; the rewrite is saved at once, and Undo saves the previous text back.
   const fixBox = document.getElementById("seo-fix-box")!;
   const fixBtn = document.getElementById("seo-fix") as HTMLButtonElement;
@@ -277,7 +278,7 @@ import AdminLayout from "../layouts/AdminLayout.astro";
   function syncFixButton() {
     fixBox.hidden = type !== "project";
     fixBtn.disabled = !lastScore;
-    fixBtn.title = lastScore ? "Rewrite the Summary, About text, title tag and meta description with Fable 5.2, from this score, and save" : "Score the page first";
+    fixBtn.title = lastScore ? "Rewrite the Summary, About text, title tag and meta description with the LM Studio model chosen in Settings, from this score, and save" : "Score the page first";
   }
   fixBtn.addEventListener("click", async () => {
     const before = { desc: fieldEl("desc")?.value ?? "", descriptionMd: fieldEl("descriptionMd")?.value ?? "", seoTitle: fieldEl("seoTitle")?.value ?? "", seoDescription: fieldEl("seoDescription")?.value ?? "" };

@@ -16,7 +16,6 @@ type Snapshot = {
   overview: { keywords: number; traffic: number; value: number; top3: number; top10: number; page2: number; deeper: number; isNew: number; up: number; down: number; lost: number };
   history: Month[];
   keywords: Array<{ keyword: string; volume: number; intent: string; position: number | null; previous: number | null; change: string; traffic: number; url: string; path: string }>;
-  competitors: Array<{ domain: string; shared: number; avgPosition: number; keywords: number; traffic: number }>;
 };
 const seo = readSeo(process.cwd()) as Snapshot | null;
 const ROOT = process.cwd();
@@ -90,7 +89,7 @@ const split = (e: Record<string, number>) => Object.entries(e).sort((a, b) => b[
 const trBars = visits ? bars(visits.months.map((m) => ({ month: m.month, value: m.total, tip: `${monthTip(m.month)}${m.month === thisMonth ? " (so far)" : ""}: ${n(m.total)} visits — ${split(m.engines)}` }))) : [];
 ---
 
-<AdminLayout title="SEO" eyebrow="Site" description="How madewithwhat.net does in search: rankings and competitors from DataForSEO, real search visits from PostHog." active="seo">
+<AdminLayout title="SEO" eyebrow="Site" description="How madewithwhat.net does in search: rankings from DataForSEO, real search visits from PostHog. Competing sites are on the Competitors page." active="seo">
   <Fragment slot="actions">
     <button class="dv-button dv-primary" type="button" id="seo-refresh"><Fragment set:html={icon("refresh-cw")} />Refresh data</button>
   </Fragment>
@@ -132,17 +131,6 @@ const trBars = visits ? bars(visits.months.map((m) => ({ month: m.month, value: 
           </section>
         ))}
 
-        <section class="mw-card dv-wide" style="flex-basis:420px;">
-          <div class="mw-card-head"><h2 class="dv-card-title">Competing sites</h2><span class="dv-muted-sm">sharing the most keywords</span></div>
-          <table class="mw-table">
-            <thead><tr><th>Site</th><th style="text-align:right;">Shared keywords</th><th style="text-align:right;">Their avg. position</th><th style="text-align:right;">Their est. visits</th></tr></thead>
-            <tbody>
-              {seo.competitors.slice(0, 10).map((c) => (
-                <tr><td><a href={`https://${c.domain}/`} target="_blank" rel="noopener" style="color:var(--foreground);">{c.domain}</a></td><td class="mw-num" style="text-align:right;">{n(c.shared)}</td><td class="mw-num" style="text-align:right;">{c.avgPosition}</td><td class="mw-num" style="text-align:right;">{n(c.traffic)}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
       </div>
 
       <h2 class="mt-6 mb-3 text-lg font-medium tracking-tight">Keywords</h2>
@@ -155,6 +143,7 @@ const trBars = visits ? bars(visits.months.map((m) => ({ month: m.month, value: 
 <script>
   import { devCall, esc, followJob, toast } from "../scripts/dev-actions";
   import { createTable, updatedCell, updatedSort } from "../scripts/data-table";
+  import { icon } from "../lib/icons";
   import { seoRing } from "../scripts/seo-ring";
 
   type Row = { keyword: string; volume: number; intent: string; position: number | null; previous: number | null; change: string; traffic: number; url: string; path: string; kind: string; edit: string; article: boolean; updated: string; pageSeo: number | null };
@@ -184,9 +173,10 @@ const trBars = visits ? bars(visits.months.map((m) => ({ month: m.month, value: 
     const section = (r: Row) => r.path.split("/")[1] || "home";
     const sections = [...new Set(rows.map(section))].sort();
     const band = (p: number | null) => (p === null ? "" : p <= 3 ? "top3" : p <= 10 ? "page1" : p <= 20 ? "page2" : "deeper");
-    const change = (r: Row) => r.change === "new" ? `<span class="dv-pill dv-pill-info">new</span>`
-      : r.change === "up" ? `<span class="dv-pill dv-pill-ok">up from ${r.previous}</span>`
-      : r.change === "down" ? `<span class="dv-pill dv-pill-warn">down from ${r.previous}</span>` : "";
+    const change = (r: Row) => r.change === "up" ? `<span class="dv-pill dv-pill-ok">up from ${r.previous}</span>`
+      : r.change === "down" && r.previous != null
+        ? `<span class="text-destructive inline-flex items-center gap-0.5 tabular-nums" title="Down from ${r.previous}">${icon("arrow-down", "size-3.5")}<span>${r.previous}</span></span>`
+        : "";
     createTable<Row>({
       id: "seo-keywords",
       mount,
@@ -207,11 +197,11 @@ const trBars = visits ? bars(visits.months.map((m) => ({ month: m.month, value: 
       initial: { tab: "all", sort: "traffic", dir: "desc" },
       columns: [
         { key: "keyword", label: "Keyword", fixed: true, sort: (r) => r.keyword, render: (r) => `<span class="dt-strong">${esc(r.keyword)}</span>` },
-        { key: "position", label: "Position", align: "right", sort: (r) => r.position ?? 999, render: (r) => `${r.position ?? "—"} ${change(r)}` },
+        { key: "position", label: "Position", align: "right", className: "whitespace-nowrap", sort: (r) => r.position ?? 999, render: (r) => `<span class="inline-flex w-full items-center justify-end gap-1.5">${change(r)}<span>${r.position ?? "—"}</span></span>` },
         { key: "volume", label: "Searches / mo", align: "right", sort: (r) => r.volume, render: (r) => n(r.volume) },
         { key: "traffic", label: "Est. clicks", align: "right", sort: (r) => r.traffic, render: (r) => n(r.traffic) },
-        { key: "pageSeo", label: "Page SEO", sort: (r) => r.pageSeo ?? -1, render: (r) => seoRing(r.pageSeo) },
         { key: "page", label: "Page", sort: (r) => r.path, render: (r) => `<a class="dt-sub hover:underline" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.path)}</a>` },
+        { key: "pageSeo", label: "Score", sort: (r) => r.pageSeo ?? -1, render: (r) => seoRing(r.pageSeo) },
         { key: "updated", label: "Updated", sort: (r) => updatedSort(r.updated), render: (r) => updatedCell(r.updated) },
         { key: "intent", label: "Intent", hidden: true, sort: (r) => r.intent, render: (r) => `<span class="dt-muted">${esc(r.intent)}</span>` },
         { key: "kind", label: "Ranks with", hidden: true, sort: (r) => r.kind, render: (r) => `<span class="dt-muted">${esc(r.kind)}</span>` },

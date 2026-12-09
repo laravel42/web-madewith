@@ -1,0 +1,74 @@
+---
+// Dev-only control panel (injected by astro.config.mjs under `astro dev`): the sites that
+// compete with madewithwhat.net in Google, from the same DataForSEO snapshot as the SEO
+// page (src/admin/api/seo.mjs). "Refresh data" fetches a new snapshot for both (paid).
+import AdminLayout from "../layouts/AdminLayout.astro";
+import { readSeo } from "../api/seo.mjs";
+import { icon } from "../lib/icons";
+
+type Snapshot = {
+  fetchedAt: string; market: string; cost: number; balance: number | null;
+  competitors: Array<{ domain: string; shared: number; avgPosition: number; keywords: number; traffic: number }>;
+};
+const seo = readSeo(process.cwd()) as Snapshot | null;
+const n = (v: number) => v.toLocaleString("en-US");
+const when = seo ? new Date(seo.fetchedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "";
+const rivals = [...(seo?.competitors ?? [])].sort((a, b) => b.shared - a.shared);
+---
+
+<AdminLayout title="Competitors" eyebrow="Site" description="The sites that rank for the same Google searches as madewithwhat.net, from DataForSEO." active="competitors">
+  <Fragment slot="actions">
+    <button class="dv-button dv-primary" type="button" id="seo-refresh"><Fragment set:html={icon("refresh-cw")} />Refresh data</button>
+  </Fragment>
+
+  {!seo ? (
+    <section class="mw-card p-6"><p class="dv-muted-sm m-0">No data yet. "Refresh data" fetches the first snapshot from DataForSEO (about $0.25).</p></section>
+  ) : (
+    <>
+      <p class="dv-muted-sm" style="margin:0 0 14px;">
+        Snapshot from {when} · {seo.market}. The same snapshot as the <a href="/admin/seo/">SEO</a> page; refreshing here updates both.
+        Positions and visits are DataForSEO's estimates from its own crawl of Google.
+      </p>
+      <section class="mw-card">
+        <div class="mw-card-head"><h2 class="dv-card-title">Competing sites</h2><span class="dv-muted-sm">{rivals.length} sites, most shared keywords first</span></div>
+        <div class="overflow-x-auto mw-scroll">
+          <table class="mw-table">
+            <thead><tr><th>Site</th><th style="text-align:right;">Shared keywords</th><th style="text-align:right;">Their avg. position</th><th style="text-align:right;">Their ranking keywords</th><th style="text-align:right;">Their est. visits</th></tr></thead>
+            <tbody>
+              {rivals.map((c) => (
+                <tr>
+                  <td><a href={`https://${c.domain}/`} target="_blank" rel="noopener" style="color:var(--foreground);">{c.domain}</a></td>
+                  <td class="mw-num" style="text-align:right;">{n(c.shared)}</td>
+                  <td class="mw-num" style="text-align:right;">{c.avgPosition}</td>
+                  <td class="mw-num" style="text-align:right;">{n(c.keywords)}</td>
+                  <td class="mw-num" style="text-align:right;">{n(c.traffic)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </>
+  )}
+</AdminLayout>
+
+<script>
+  import { devCall, toast } from "../scripts/dev-actions";
+
+  // Refresh: free balance check first, then the paid fetch after a yes (as on the SEO page).
+  document.getElementById("seo-refresh")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    btn.disabled = true;
+    try {
+      const { balance } = await devCall("seo-balance", undefined, "GET");
+      if (!confirm(`Fetch fresh data from DataForSEO? It costs about $0.25. Balance: $${Number(balance).toFixed(2)}.`)) return;
+      toast("Fetching from DataForSEO…");
+      await devCall("seo-refresh", {});
+      location.reload();
+    } catch (err) {
+      toast(`Refresh failed: ${(err as Error).message}`);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>

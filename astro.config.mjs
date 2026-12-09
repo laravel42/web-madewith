@@ -216,8 +216,9 @@ function devAdmin() {
           "/admin/blog": "src/admin/pages/blog.astro",
           "/admin/redirects": "src/admin/pages/redirects.astro",
           "/admin/seo": "src/admin/pages/seo.astro",
-          "/admin/skills": "src/admin/pages/skills.astro",
+          "/admin/competitors": "src/admin/pages/competitors.astro",
           "/admin/settings": "src/admin/pages/settings.astro",
+          "/admin/logs": "src/admin/pages/logs.astro",
           "/admin/edit": "src/admin/pages/edit.astro",
           "/admin/login": "src/admin/pages/login.astro",
           // Older pages that talk to the local API server (server/, :8787).
