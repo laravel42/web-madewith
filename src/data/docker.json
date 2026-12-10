@@ -1,6 +1,6 @@
 {
   "slug": "docker",
-  "scrapedAt": "2026-12-09T00:11:39.603956+00:00",
+  "scrapedAt": "2026-12-10T00:01:26.437087+00:00",
   "source": "scrapy-github",
   "totalRepos": 177,
   "projects": [
@@ -80,7 +80,7 @@
       "slug": "giropops-monitoring",
       "name": "giropops-monitoring",
       "fullName": "badtuxx/giropops-monitoring",
-      "category": "DevTools",
+      "category": "Apps",
       "relation": "built",
       "stars": 1340,
       "author": "badtuxx",
@@ -152,8 +152,8 @@
         "Node",
         "Node"
       ],
-      "updated": "2 years ago",
-      "pushedAt": "2024-07-03T02:39:15+00:00",
+      "updated": "4 years ago",
+      "pushedAt": "2023-03-07T10:02:31+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -517,13 +517,13 @@
       "fullName": "angristan/feedbin-docker",
       "category": "Apps",
       "relation": "built",
-      "stars": 278,
+      "stars": 280,
       "author": "angristan",
       "avatar": "https://avatars.githubusercontent.com/u/11699655?u=03a18584b40e4d9fd656b2120c3e75232960b9ac&v=4",
       "desc": "Feedbin-Docker provides a fully containerized deployment of the Feedbin RSS reader, bundling Rails, Sidekiq, Redis, Postgres, Elasticsearch, Minio, and Caddy for easy self-hosting.",
       "demo": null,
       "repoUrl": "https://github.com/angristan/feedbin-docker",
-      "long1": "Self-host your own Feedbin RSS reader in Docker. Maintained by angristan on GitHub, where it has earned 278 stars from the community.",
+      "long1": "Self-host your own Feedbin RSS reader in Docker. Maintained by angristan on GitHub, where it has earned 280 stars from the community.",
       "long2": "It's actively developed around feedbin, rss, docker, and is a solid reference for anyone building with these tools.",
       "descriptionMd": "# Introduction\nFeedbin-Docker is a Docker-based deployment for the open-source Feedbin RSS reader. It bundles all required services—web application, background workers, image processing, content extraction, caching, storage, search and reverse proxy—into separate containers so you can run a full Feedbin instance on any host that supports Docker Compose. The project is aimed at developers or sysadmins who want to self-host an RSS reader without manually configuring each dependency.\n\n# Key Features\n- **Complete service stack** – `web`, `workers`, `refresher`, `image`, `extract`, `camo`, `minio`, `redis`, `memcached`, `postgresql`, `elasticsearch` and `caddy` are all defined in the compose file, giving a ready-to-run environment.\n- **Modular containers** – You can disable or replace individual services (e.g., drop `image` to save resources, swap `caddy` for another reverse proxy) without breaking Feedbin’s core functionality.\n- **Easy configuration** – Copy `.env.example` to `.env`, fill all variables, and copy the example compose file. Adjust Caddy’s `Caddyfile` for custom domains or HTTPS settings.\n- **Database migration helper** – Run `docker-compose run --rm feedbin-web rake db:setup` to prepare PostgreSQL before launching containers.\n- **Admin creation shortcut** – After deployment, create an admin user with `docker-compose exec feedbin-web rake feedbin:make_admin[youremail@domain.tld]`.\n- **Resource recommendations** – The README advises at least 2 GB of RAM to avoid out-of-memory kills during operation.\n- **Optional privacy and search tweaks** – Disable `camo` for direct browser requests, or omit `elasticsearch` if full-text search is unnecessary.\n\nThese features provide a straightforward path from cloning the repository to running a fully functional Feedbin instance behind HTTPS.",
       "stack": [
@@ -829,7 +829,7 @@
       "slug": "docker-alpine-python3",
       "name": "docker-alpine-python3",
       "fullName": "Docker-Hub-frolvlad/docker-alpine-python3",
-      "category": "DevTools",
+      "category": "Templates",
       "relation": "built",
       "stars": 225,
       "author": "Docker-Hub-frolvlad",
@@ -1168,13 +1168,13 @@
         "Docker Php",
         "Composer"
       ],
-      "updated": "9 months ago",
-      "pushedAt": "2026-03-07T09:10:29+00:00",
+      "updated": "5 weeks ago",
+      "pushedAt": "2026-11-05T17:11:17+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
           "name": "Dockerfile",
-          "pct": 72,
+          "pct": 71,
           "size": 0
         },
         {
@@ -1184,7 +1184,7 @@
         },
         {
           "name": "Makefile",
-          "pct": 9,
+          "pct": 10,
           "size": 0
         }
       ],
@@ -1768,7 +1768,7 @@
       "slug": "dorisoy-pos",
       "name": "Dorisoy.POS",
       "fullName": "dorisoy/Dorisoy.POS",
-      "category": "Dashboards",
+      "category": "Apps",
       "relation": "built",
       "stars": 93,
       "author": "dorisoy",
@@ -2327,7 +2327,7 @@
       "slug": "fake-smtp-server",
       "name": "fake-smtp-server",
       "fullName": "haravich/fake-smtp-server",
-      "category": "DevTools",
+      "category": "Testing",
       "relation": "built",
       "stars": 59,
       "author": "haravich",
@@ -2925,6 +2925,68 @@
       "addedAt": "2026-12-07T18:22:24.172378+00:00"
     },
     {
+      "slug": "web",
+      "name": "web",
+      "fullName": "dockette/web",
+      "category": "DevTools",
+      "relation": "built",
+      "stars": 49,
+      "author": "dockette",
+      "avatar": "https://avatars.githubusercontent.com/u/15856518?v=4",
+      "desc": "Dockette/web offers ready-to-use Docker images that bundle Nginx, PHP-FPM, Supervisor and Cron on Debian Bookworm, supporting PHP versions 7.0 through 8.5 to simplify web development and production deployments.",
+      "demo": null,
+      "repoUrl": "https://github.com/dockette/web",
+      "long1": "🐳 All-in-one web container — Nginx, PHP-FPM, Supervisor, Cron. Maintained by dockette on GitHub, where it has earned 49 stars from the community.",
+      "long2": "It's actively developed around docker, nginx, php, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nDockette / Web is a Docker image that bundles Nginx, PHP-FPM, Supervisor, and Cron into a single container. It targets developers who need a ready-to-run environment for PHP applications on Debian Bookworm. The image supports every major PHP version from 7.0 to 8.5, allowing teams to test or deploy code against multiple runtimes without building separate images.\n\n# Key Features\n- **Wide PHP support** – Images are available for PHP 7.0 through 8.5, each tagged with the corresponding version (`php-70`, `php-71`, …, `php-85`).  \n- **Pre-configured Nginx** – The container ships with a sensible default configuration that serves PHP applications via FastCGI. Custom sites can be added by mounting a file to `/etc/nginx/sites.d/site.conf`.  \n- **PHP-FPM with common extensions** – Each image includes the standard FPM pool and a set of frequently used extensions, reducing the need for manual installation inside the container.  \n- **Supervisor integration** – Supervisor runs alongside Nginx and PHP-FPM to manage processes, ensuring that services restart automatically if they fail.  \n- **Cron support** – A cron daemon is included; users can bind a crontab file to `/etc/cron.d/app` to schedule background tasks. The format requires a username field (e.g., `www-data`).  \n- **Debian Bookworm base** – All images are built on the stable Debian Bookworm distribution, providing a consistent and secure foundation.  \n- **Production-ready defaults** – Configuration files are tuned for performance and security out of the box, while still allowing easy overrides through volume mounts.  \n\n# Ecosystem and Community\nThe project is maintained by the Dockette organization on GitHub. Documentation is available in the repository README, which includes usage examples, custom configuration instructions, and links to Docker Hub for pulling images. A Gitter channel offers support, and the owner accepts sponsorships via GitHub Sponsors. The image is released under an open-source license (not specified in the source but implied by the public repository).",
+      "stack": [
+        "Dockerfile",
+        "Docker",
+        "Nginx",
+        "Php",
+        "Website"
+      ],
+      "updated": "7 weeks ago",
+      "pushedAt": "2026-10-23T14:41:54+00:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Dockerfile",
+          "pct": 80,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 16,
+          "size": 0
+        },
+        {
+          "name": "HTML",
+          "pct": 4,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "docker",
+        "nginx",
+        "php",
+        "website",
+        "cron",
+        "laravel",
+        "nette",
+        "php8",
+        "supervisor",
+        "symfony",
+        "docker-image",
+        "dockette"
+      ],
+      "forks": 13,
+      "issues": 1,
+      "watchers": 5,
+      "addedAt": "2026-12-07T18:22:24.172378+00:00"
+    },
+    {
       "slug": "docker-alpine-mono",
       "name": "docker-alpine-mono",
       "fullName": "Docker-Hub-frolvlad/docker-alpine-mono",
@@ -3010,67 +3072,6 @@
       "forks": 7,
       "issues": 4,
       "watchers": 1,
-      "addedAt": "2026-12-07T18:22:24.172378+00:00"
-    },
-    {
-      "slug": "web",
-      "name": "web",
-      "fullName": "dockette/web",
-      "category": "DevTools",
-      "relation": "built",
-      "stars": 48,
-      "author": "dockette",
-      "avatar": "https://avatars.githubusercontent.com/u/15856518?v=4",
-      "desc": "Dockette/web offers ready-to-use Docker images that bundle Nginx, PHP-FPM, Supervisor and Cron on Debian Bookworm, supporting PHP versions 7.0 through 8.5 to simplify web development and production deployments.",
-      "demo": null,
-      "repoUrl": "https://github.com/dockette/web",
-      "long1": ":whale: Dockette full modern web container (Nginx / PHP+FPM / Supervisor / Cron) all-in-one. Maintained by dockette on GitHub, where it has earned 48 stars from the community.",
-      "long2": "It's actively developed around docker, nginx, php, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nDockette / Web is a Docker image that bundles Nginx, PHP-FPM, Supervisor, and Cron into a single container. It targets developers who need a ready-to-run environment for PHP applications on Debian Bookworm. The image supports every major PHP version from 7.0 to 8.5, allowing teams to test or deploy code against multiple runtimes without building separate images.\n\n# Key Features\n- **Wide PHP support** – Images are available for PHP 7.0 through 8.5, each tagged with the corresponding version (`php-70`, `php-71`, …, `php-85`).  \n- **Pre-configured Nginx** – The container ships with a sensible default configuration that serves PHP applications via FastCGI. Custom sites can be added by mounting a file to `/etc/nginx/sites.d/site.conf`.  \n- **PHP-FPM with common extensions** – Each image includes the standard FPM pool and a set of frequently used extensions, reducing the need for manual installation inside the container.  \n- **Supervisor integration** – Supervisor runs alongside Nginx and PHP-FPM to manage processes, ensuring that services restart automatically if they fail.  \n- **Cron support** – A cron daemon is included; users can bind a crontab file to `/etc/cron.d/app` to schedule background tasks. The format requires a username field (e.g., `www-data`).  \n- **Debian Bookworm base** – All images are built on the stable Debian Bookworm distribution, providing a consistent and secure foundation.  \n- **Production-ready defaults** – Configuration files are tuned for performance and security out of the box, while still allowing easy overrides through volume mounts.  \n\n# Ecosystem and Community\nThe project is maintained by the Dockette organization on GitHub. Documentation is available in the repository README, which includes usage examples, custom configuration instructions, and links to Docker Hub for pulling images. A Gitter channel offers support, and the owner accepts sponsorships via GitHub Sponsors. The image is released under an open-source license (not specified in the source but implied by the public repository).",
-      "stack": [
-        "Dockerfile",
-        "Docker",
-        "Nginx",
-        "Php",
-        "Website"
-      ],
-      "updated": "10 months ago",
-      "pushedAt": "2026-02-21T18:17:27+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Dockerfile",
-          "pct": 84,
-          "size": 0
-        },
-        {
-          "name": "Shell",
-          "pct": 11,
-          "size": 0
-        },
-        {
-          "name": "HTML",
-          "pct": 5,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "docker",
-        "nginx",
-        "php",
-        "website",
-        "cron",
-        "laravel",
-        "nette",
-        "php7",
-        "php8",
-        "supervisor",
-        "symfony"
-      ],
-      "forks": 13,
-      "issues": 1,
-      "watchers": 5,
       "addedAt": "2026-12-07T18:22:24.172378+00:00"
     },
     {
@@ -3232,7 +3233,7 @@
       "slug": "alpine-nginx",
       "name": "alpine-nginx",
       "fullName": "yobasystems/alpine-nginx",
-      "category": "DevTools",
+      "category": "Apps",
       "relation": "built",
       "stars": 42,
       "author": "yobasystems",
@@ -3299,22 +3300,22 @@
         "Kooldev",
         "Kool Dev"
       ],
-      "updated": "7 months ago",
-      "pushedAt": "2026-05-18T18:56:47+00:00",
+      "updated": "3 weeks ago",
+      "pushedAt": "2026-11-16T13:29:01+00:00",
       "license": "MIT",
       "langs": [
         {
           "name": "Dockerfile",
-          "pct": 67,
-          "size": 0
-        },
-        {
-          "name": "Go Template",
-          "pct": 17,
+          "pct": 66,
           "size": 0
         },
         {
           "name": "Shell",
+          "pct": 18,
+          "size": 0
+        },
+        {
+          "name": "Go Template",
           "pct": 16,
           "size": 0
         }
@@ -3619,7 +3620,7 @@
       "slug": "alpine-xfce-vnc",
       "name": "alpine-xfce-vnc",
       "fullName": "edgelevel/alpine-xfce-vnc",
-      "category": "DevTools",
+      "category": "Apps",
       "relation": "built",
       "stars": 38,
       "author": "edgelevel",
@@ -6214,7 +6215,7 @@
       "slug": "docker-nginx-php-fpm",
       "name": "docker-nginx-php-fpm",
       "fullName": "lsl/docker-nginx-php-fpm",
-      "category": "DevTools",
+      "category": "Apps",
       "relation": "built",
       "stars": 18,
       "author": "lsl",
@@ -7007,7 +7008,7 @@
       "slug": "dockerfiles-pixibixi",
       "name": "dockerfiles",
       "fullName": "PixiBixi/dockerfiles",
-      "category": "DevTools",
+      "category": "Templates",
       "relation": "built",
       "stars": 14,
       "author": "PixiBixi",
@@ -7364,7 +7365,7 @@
       "slug": "wdmrc-proxy",
       "name": "wdmrc-proxy",
       "fullName": "slothds/wdmrc-proxy",
-      "category": "DevTools",
+      "category": "Apps",
       "relation": "built",
       "stars": 13,
       "author": "slothds",
@@ -8619,7 +8620,7 @@
       "slug": "docker-lighttpd",
       "name": "docker-lighttpd",
       "fullName": "jitesoft/docker-lighttpd",
-      "category": "DevTools",
+      "category": "Apps",
       "relation": "built",
       "stars": 10,
       "author": "jitesoft",

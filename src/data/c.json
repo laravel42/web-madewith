@@ -1,8 +1,8 @@
 {
   "slug": "c",
-  "scrapedAt": "2026-12-09T00:11:38.539436+00:00",
+  "scrapedAt": "2026-12-10T00:01:25.089632+00:00",
   "source": "scrapy-github",
-  "totalRepos": 37,
+  "totalRepos": 38,
   "projects": [
     {
       "slug": "oj",
@@ -88,7 +88,7 @@
         "Fiber",
         "Http Client"
       ],
-      "updated": "1 week ago",
+      "updated": "2 weeks ago",
       "pushedAt": "2026-11-29T10:13:51+00:00",
       "license": "LGPL-2.1",
       "langs": [
@@ -917,13 +917,13 @@
       "fullName": "ecewo/ecewo",
       "category": "Libraries",
       "relation": "built",
-      "stars": 248,
+      "stars": 251,
       "author": "ecewo",
       "avatar": "https://avatars.githubusercontent.com/u/254168763?v=4",
       "desc": "ecewo is an asynchronous, single-threaded web framework written in C that provides an Express.js-style API for building HTTP/1.1 servers. It uses libuv for the event loop, llhttp for parsing, and a radix-tree router, all exposed through a single header and designed to be FFI-friendly.",
       "demo": null,
       "repoUrl": "https://github.com/ecewo/ecewo",
-      "long1": "Asynchronous web framework for C. Maintained by ecewo on GitHub, where it has earned 248 stars from the community.",
+      "long1": "Asynchronous web framework for C. Maintained by ecewo on GitHub, where it has earned 251 stars from the community.",
       "long2": "It's actively developed around async, c, framework, and is a solid reference for anyone building with these tools.",
       "descriptionMd": "# Introduction\necewo is an asynchronous web framework written in C that provides a lightweight, single-threaded event loop powered by libuv. It offers an Express.js-style API with routes, middleware, and handlers while keeping the public interface minimal through a single header file `ecewo.h`. Designed for performance and FFI friendliness, ecewo allows developers to build high-throughput HTTP/1.1 servers in pure C without manual memory management or complex boilerplate.\n\n# Key Features\n- **Event loop & async I/O** – Built on libuv with a custom arena allocator that frees request data automatically after the response is sent.\n- **HTTP/1.1 parsing** – Uses llhttp for fast, compliant request parsing and supports buffered bodies by default with optional streaming via middleware.\n- **Radix-tree router** – O(1) average route lookup using rax; supports dynamic parameters (`/users/:id`) and wildcard routes.\n- **Middleware system** – Global, path-prefix, and route-specific chains; per-request context storage for data passing between middleware and handlers.\n- **Typed response helpers** – `ecewo_send_text`, `ecewo_send_html`, `ecewo_send_json` and a generic send function with full status code support.\n- **Memory model** – Per-request arenas, app-lifetime arena, and pooled scratch arenas reduce heap churn; no manual frees required in user code.\n- **Extensibility** – Plugin loader (`ecewo_add`) allows adding functionality such as clustering, cookies, CORS, static file serving, WebSocket support, PostgreSQL integration, and more.\n- **Configuration knobs** – Max connections, backlog, idle timeout, request timeout, shutdown drain timeout, and listen address can be tuned before the server starts.\n\n# Ecosystem and Community\necewo supports a rich plugin ecosystem that extends core capabilities:\n- `ecewo-cluster` for multi-threading\n- `ecewo-cookie`, `ecewo-cors`, `ecewo-helmet`\n- `ecewo-fs`, `ecewo-static`, `ecewo-multipart`\n- `ecewo-https` for TLS, `ecewo-session` for session handling\n- `ecewo-ws` for WebSocket upgrades\n- `ecewo-postgres` for asynchronous PostgreSQL access\n- `ecewo-mock` for request mocking\n\nDocumentation is available in the `/docs` directory and includes sections on configuration, FFI bindings, and advanced integration patterns. The project is released under an open-source license that permits commercial use.\n\n# Use Cases\nDevelopers can quickly spin up a production-ready HTTP server with minimal code:\n\n```c\n#include \"ecewo.h\"\nvoid hello(ecewo_request_t *req, ecewo_response_t *res) {\n    ecewo_send_text(res, ECEWO_OK, \"Hello, World!\");\n}\nint main(void) {\n    ecewo_app_t *app = ecewo_create();\n    ECEWO_GET(app, \"/\", hello);\n    ecewo_listen(app, 3000);\n}\n```\n\nThe framework powers example applications such as a blog platform that combines ecewo with PostgreSQL for data persistence. Its single-threaded design and efficient memory handling make it suitable for microservices, API gateways, or embedded web servers where C performance is required.",
       "stack": [
@@ -932,8 +932,8 @@
         "Framework",
         "Web"
       ],
-      "updated": "5 months ago",
-      "pushedAt": "2026-06-24T19:31:33+00:00",
+      "updated": "3 months ago",
+      "pushedAt": "2026-09-06T15:14:52+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -992,13 +992,13 @@
       "fullName": "lcp0578/book-note",
       "category": "Apps",
       "relation": "built",
-      "stars": 161,
+      "stars": 219,
       "author": "lcp0578",
       "avatar": "https://avatars.githubusercontent.com/u/10859621?u=abc84d40c3d41168dfab5169d1dfa74994670092&v=4",
       "desc": "Book-note is a personal knowledge-management repository that collects, organizes, and annotates reading materials across diverse subjects such as AI, water resources, and engineering.",
       "demo": null,
       "repoUrl": "https://github.com/lcp0578/book-note",
-      "long1": ":open_book: book note,读书笔记. Maintained by lcp0578 on GitHub, where it has earned 161 stars from the community.",
+      "long1": ":open_book: book note,读书笔记. Maintained by lcp0578 on GitHub, where it has earned 219 stars from the community.",
       "long2": "It's actively developed around note, books, php, and is a solid reference for anyone building with these tools.",
       "descriptionMd": "# Introduction\nbook-note is a personal reading-management system written in C that helps users keep track of books, notes, and learning progress. The project was started on June 6 2017 by an individual who had accumulated many printed and electronic copies of books but lacked a coherent way to organize them. book-note provides a simple command-line interface for adding books, creating reading lists, and attaching notes to specific titles or chapters.\n\nThe repository contains a rich collection of categorized book references organized into folders such as **AI**, **Water**, **BIM**, **Mathematics**, **WebGL & three.js**, **Fortran**, **Computer Technology Exams**, and **PHP**. Each category hosts its own README that lists relevant titles, often with links to the books’ own documentation or supplementary resources. This structure turns book-note into a lightweight knowledge base where each entry can be expanded with personal annotations, making it useful for students, researchers, and lifelong learners who want a single place to store reading material and related insights.\n\n# Key Features\n- **Hierarchical Book Catalog** – Books are grouped by subject area (e.g., AI, Water Resources, BIM) and stored in nested directories. Each book folder contains a README that lists the title, author, publication details, and sometimes links to external resources or PDFs.\n- **Custom Reading Lists** – Users can create their own reading lists by adding books to dedicated folders. The README for each list can include goals, deadlines, or progress notes, allowing readers to track completion status.\n- **Note Attachment** – Within a book’s folder, users may add plain-text files that serve as personal annotations or summaries. These notes are versioned alongside the book metadata, ensuring that insights stay tied to the correct edition.\n- **Cross-Reference Links** – Some README files include hyperlinks to related books or external documentation (e.g., links to online courses or official manuals), enabling quick navigation between resources.\n- **Language and Platform Flexibility** – Although the core is written in C, the project relies only on standard POSIX utilities. It can be compiled on any Unix-like system with a C compiler, making it portable across Linux distributions, macOS, and other Unix variants.\n- **Extensible Structure** – The folder hierarchy is intentionally simple: top-level categories, subfolders for individual books, and optional note files. Users can add new categories or books without modifying code, simply by creating directories and README files.\n\nThe combination of a minimal C implementation with an organized directory layout gives book-note a lightweight footprint while still offering a structured way to manage large collections of reading material.",
       "stack": [
@@ -1041,6 +1041,73 @@
       "forks": 43,
       "watchers": 7,
       "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "c-from-the-ground-up",
+      "name": "c-from-the-ground-up",
+      "fullName": "dunamismax/c-from-the-ground-up",
+      "category": "Examples",
+      "relation": "built",
+      "stars": 181,
+      "author": "dunamismax",
+      "avatar": "https://avatars.githubusercontent.com/u/65822992?u=bfc1261e7990bc3654b4ac55c13ef5285707fdb5&v=4",
+      "desc": "A free, progressive course in C: 38 small, runnable programs that take you from your first printf to pointers, memory, sockets, threads and a terminal game you build yourself.",
+      "demo": "https://cfromthegroundup.com",
+      "repoUrl": "https://github.com/dunamismax/c-from-the-ground-up",
+      "long1": "A free, progressive course in C: 38 small, runnable programs that take you from your first printf to pointers, memory, sockets, threads and a terminal game you build yourself. Maintained by dunamismax on GitHub, where it has earned 181 stars from the community.",
+      "long2": "It's actively developed around beginner-friendly, c, c-programming, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "",
+      "stack": [
+        "Beginner Friendly",
+        "C",
+        "C Programming",
+        "C23"
+      ],
+      "updated": "1 week ago",
+      "pushedAt": "2026-11-30T14:24:45+00:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 61,
+          "size": 0
+        },
+        {
+          "name": "TypeScript",
+          "pct": 27,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 12,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/dunamismax/c-from-the-ground-up/releases/tag/v2.0.0",
+          "name": "v2.0.0"
+        },
+        {
+          "url": "https://github.com/dunamismax/c-from-the-ground-up/releases/tag/v1.0.0",
+          "name": "v1.0.0"
+        }
+      ],
+      "topics": [
+        "beginner-friendly",
+        "c",
+        "c-programming",
+        "c23",
+        "course",
+        "education",
+        "learn-c",
+        "mdbook",
+        "memory-management",
+        "ncurses",
+        "pointers",
+        "posix"
+      ],
+      "addedAt": "2026-12-10T00:01:25.089632+00:00"
     },
     {
       "slug": "nginx-jwt-module",
@@ -1208,8 +1275,8 @@
         "Mysql",
         "Jquery"
       ],
-      "updated": "4 years ago",
-      "pushedAt": "2023-02-02T19:21:03+00:00",
+      "updated": "5 years ago",
+      "pushedAt": "2022-05-04T14:34:08+00:00",
       "license": "—",
       "langs": [
         {

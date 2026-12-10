@@ -1,6 +1,6 @@
 {
   "slug": "actix-web",
-  "scrapedAt": "2026-12-09T00:11:25.162185+00:00",
+  "scrapedAt": "2026-12-10T00:01:11.434096+00:00",
   "source": "scrapy-github",
   "totalRepos": 118,
   "projects": [
@@ -627,7 +627,7 @@
         "Async",
         "Actix Web"
       ],
-      "updated": "5 days ago",
+      "updated": "6 days ago",
       "pushedAt": "2026-12-03T19:23:37+00:00",
       "license": "Apache-2.0",
       "langs": [
@@ -1356,7 +1356,7 @@
         "Actix Web",
         "Actix"
       ],
-      "updated": "6 days ago",
+      "updated": "1 week ago",
       "pushedAt": "2026-12-02T16:37:13+00:00",
       "license": "Apache-2.0",
       "langs": [
@@ -1562,7 +1562,7 @@
         "Rust",
         "Sdk"
       ],
-      "updated": "3 weeks ago",
+      "updated": "4 weeks ago",
       "pushedAt": "2026-11-14T21:01:30+00:00",
       "license": "MIT",
       "langs": [
@@ -1852,49 +1852,85 @@
       "addedAt": "2026-07-15T22:28:32.668300+00:00"
     },
     {
-      "slug": "actix-sqlx-mysql-user-crud",
-      "name": "actix_sqlx_mysql_user_crud",
-      "fullName": "jamesjmeyer210/actix_sqlx_mysql_user_crud",
-      "category": "APIs",
+      "slug": "litellm-rs",
+      "name": "litellm-rs",
+      "fullName": "majiayu000/litellm-rs",
+      "category": "AI & ML",
       "relation": "built",
-      "stars": 128,
-      "author": "jamesjmeyer210",
-      "avatar": "https://avatars.githubusercontent.com/u/44786362?u=0a85893dd52f9d6525eaecb94a37219759041934&v=4",
-      "desc": "A Rust microservice that implements a user CRUD against MySQL using Actix-web and SQLx, featuring modular DAO and controller layers, many-to-many user–group relations, and full integration test coverage.",
-      "demo": null,
-      "repoUrl": "https://github.com/jamesjmeyer210/actix_sqlx_mysql_user_crud",
-      "long1": "A user crud written in Rust, designed to connect to a MySQL database with full integration test coverage. Maintained by jamesjmeyer210 on GitHub, where it has earned 128 stars from the community.",
-      "long2": "It's actively developed around actix-web, sqlx, mysql, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\n\n**actix_sqlx_mysql_user_crud** is a Rust-based user CRUD application that connects to a MySQL database using SQLx. It demonstrates how to structure a microservice-style data access layer with full integration test coverage. The project models three tables—`Users`, `Groups`, and the join table `UsersToGroups`—and exposes CRUD operations for users while handling many-to-many relationships with groups.\n\nThe application is designed as a minimal, modular example suitable for developers looking to understand how to implement a DAO pattern in Rust without relying on heavyweight frameworks. It includes a simple configuration file (`config.json`) and a SQL schema script (`schema.sql`) that can be executed against a local MySQL instance. After setting up the database, running `cargo test` verifies all data-access paths before launching the service with `cargo run`.\n\n# Key Features\n\n- **Modular architecture** – The codebase is split into small modules: controllers, DAO, models, and tests, making the flow from HTTP request to database operation clear.\n- **SQLx integration** – Uses SQLx’s compile-time query checking against a MySQL database, ensuring type safety for all queries.\n- **Many-to-many handling** – Implements a `UsersToGroups` join table, allowing each user to belong to multiple groups and vice versa. The DAO returns a `User` struct containing a `Vec`.\n- **Full integration tests** – Every public method of the DAO is exercised in an end-to-end test that spins up a real MySQL instance, providing confidence that the CRUD logic works against live data.\n- **Configuration via JSON** – Database credentials and connection details are read from `config.json`, keeping secrets out of source code while allowing easy environment changes.\n- **Simple setup scripts** – The included `schema.sql` can be run with a single MySQL command, and the README provides step-by-step instructions for installing MySQL, running tests, and starting the service.\n\nThe project serves as a concise reference for Rust developers who need a clear example of how to build a CRUD microservice that interacts with MySQL using SQLx, while maintaining test coverage and clean separation between data access and request handling.",
+      "stars": 130,
+      "author": "majiayu000",
+      "avatar": "https://avatars.githubusercontent.com/u/19658300?u=1eb9733a3d6f5752d800c90a8c9bdb086e7823ce&v=4",
+      "desc": "Litellm-rs is a self-hosted Rust gateway that exposes OpenAI-compatible HTTP APIs for LLM inference, providing load balancing, failover, cost tracking and real-time streaming across multiple providers.",
+      "demo": "https://docs.rs/litellm-rs",
+      "repoUrl": "https://github.com/majiayu000/litellm-rs",
+      "long1": "Self-hosted Rust LLM gateway with OpenAI-compatible APIs, load balancing, failover, and a reusable Rust kernel. Maintained by majiayu000 on GitHub, where it has earned 130 stars from the community.",
+      "long2": "It's actively developed around ai-gateway, anthropic, api-client, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nlitellm-rs is a Rust library that implements a self-hosted LLM gateway with an OpenAI-compatible HTTP API. It allows developers to route requests to multiple large language model providers—such as Anthropic, AWS Bedrock, Gemini, Ollama, and others—through a single, unified interface. The crate focuses on high performance by leveraging Tokio for async I/O and Rust’s type system for compile-time safety.\n\nThe gateway supports versioned inference contracts, intelligent load balancing, automatic cost tracking, and real-time streaming responses. It can run in two modes: as a lightweight client library that calls external providers directly, or as a full gateway service backed by a storage backend like SQLite or PostgreSQL to enable persistence, monitoring, and failover.\n\n# Key Features\n- **OpenAI-Compatible Gateway** – Exposes the same HTTP contract used by OpenAI, enabling existing clients to switch providers without code changes.  \n- **Multi-Provider Support** – Runtime adapters for Anthropic, AWS Bedrock, Gemini, Ollama, and any provider that can be wrapped with an HTTP client.  \n- **Unified Request Types** – Shared structs for messages, embeddings, and usage statistics reduce boilerplate across providers.  \n- **High Performance** – Built on Tokio and Rust’s async ecosystem to achieve low latency and high throughput.  \n- **Intelligent Routing** – Smart load balancing and failover logic selects the best provider based on availability and cost.  \n- **Cost Optimization** – Tracks per-request costs and can automatically choose cheaper providers when multiple options are available.  \n- **Streaming Support** – Provides real-time response streaming via async streams, matching OpenAI’s `stream` parameter behavior.  \n- **Extensible Provider Macros** – A set of procedural macros (`define_openai_compatible_provider`, `define_http_provider_with_hooks`, etc.) simplify adding new providers or customizing request/response handling.  \n- **Gateway Mode with Persistence** – When configured with a database, the gateway can store requests and responses, enabling audit trails and retry logic.\n\n# Ecosystem and Community\nlitellm-rs ships with comprehensive documentation on docs.rs, including quick-start examples for both client usage and running the full gateway service. The crate is distributed under an open-source license that allows commercial use. A YAML configuration file (`gateway.yaml`) demonstrates how to enable provider adapters, set up routing rules, and connect to a storage backend. Community interaction occurs through GitHub issues and pull requests; contributors can submit new provider implementations or improvements to the existing macros.\n\n# Use Cases\n- **Internal LLM Proxy** – Organizations can host litellm-rs behind their firewall to control access to external LLM services while keeping a single API surface for internal applications.  \n- **Cost-Aware Routing** – Applications that need to balance performance and expense can use the gateway’s cost tracking to route less critical requests to cheaper providers.  \n- **Streaming Chatbots** – The streaming API enables building chat interfaces that display partial responses as they arrive, improving user experience in real-time applications.  \n- **Embedding Generation** – The library exposes embedding endpoints with support for multiple providers, useful for semantic search or vector database ingestion pipelines.  \n\nThese scenarios illustrate how litellm-rs can serve as a flexible, high-performance bridge between Rust applications and the growing ecosystem of large language model services.",
       "stack": [
         "Rust",
-        "Actix Web",
-        "Sqlx",
-        "Mysql",
-        "Crud"
+        "Ai Gateway",
+        "Anthropic",
+        "Api Client",
+        "Async Rust"
       ],
-      "updated": "3 years ago",
-      "pushedAt": "2023-11-26T20:13:52+00:00",
-      "license": "Unlicense",
+      "updated": "3 days ago",
+      "pushedAt": "2026-12-07T11:37:21+00:00",
+      "license": "MIT",
       "langs": [
         {
           "name": "Rust",
-          "pct": 100,
+          "pct": 97,
+          "size": 0
+        },
+        {
+          "name": "Python",
+          "pct": 2,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 1,
           "size": 0
         }
       ],
-      "versions": [],
-      "topics": [
-        "actix-web",
-        "sqlx",
-        "mysql",
-        "crud",
-        "microservice",
-        "test-driven-development",
-        "integration-testing",
-        "rust"
+      "versions": [
+        {
+          "url": "https://github.com/majiayu000/litellm-rs/releases/tag/v0.10.1",
+          "name": "v0.10.1"
+        },
+        {
+          "url": "https://github.com/majiayu000/litellm-rs/releases/tag/v0.10.0",
+          "name": "v0.10.0"
+        },
+        {
+          "url": "https://github.com/majiayu000/litellm-rs/releases/tag/v0.9.0",
+          "name": "v0.9.0"
+        },
+        {
+          "url": "https://github.com/majiayu000/litellm-rs/releases/tag/v0.8.2",
+          "name": "v0.8.2"
+        },
+        {
+          "url": "https://github.com/majiayu000/litellm-rs/releases/tag/v0.7.0",
+          "name": "v0.7.0"
+        }
       ],
-      "forks": 32,
+      "topics": [
+        "ai-gateway",
+        "anthropic",
+        "api-client",
+        "async-rust",
+        "aws-bedrock",
+        "embeddings",
+        "gemini",
+        "llm",
+        "load-balancing",
+        "multi-provider",
+        "ollama",
+        "openai"
+      ],
+      "forks": 16,
+      "issues": 7,
       "watchers": 2,
       "addedAt": "2026-07-15T22:28:32.668300+00:00"
     },
@@ -1919,7 +1955,7 @@
         "Actix Web",
         "Experimental"
       ],
-      "updated": "6 days ago",
+      "updated": "1 week ago",
       "pushedAt": "2026-12-02T15:47:35+00:00",
       "license": "Apache-2.0",
       "langs": [
@@ -1970,6 +2006,53 @@
       "addedAt": "2026-12-04T00:14:59.200820+00:00"
     },
     {
+      "slug": "actix-sqlx-mysql-user-crud",
+      "name": "actix_sqlx_mysql_user_crud",
+      "fullName": "jamesjmeyer210/actix_sqlx_mysql_user_crud",
+      "category": "APIs",
+      "relation": "built",
+      "stars": 128,
+      "author": "jamesjmeyer210",
+      "avatar": "https://avatars.githubusercontent.com/u/44786362?u=0a85893dd52f9d6525eaecb94a37219759041934&v=4",
+      "desc": "A Rust microservice that implements a user CRUD against MySQL using Actix-web and SQLx, featuring modular DAO and controller layers, many-to-many user–group relations, and full integration test coverage.",
+      "demo": null,
+      "repoUrl": "https://github.com/jamesjmeyer210/actix_sqlx_mysql_user_crud",
+      "long1": "A user crud written in Rust, designed to connect to a MySQL database with full integration test coverage. Maintained by jamesjmeyer210 on GitHub, where it has earned 128 stars from the community.",
+      "long2": "It's actively developed around actix-web, sqlx, mysql, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\n**actix_sqlx_mysql_user_crud** is a Rust-based user CRUD application that connects to a MySQL database using SQLx. It demonstrates how to structure a microservice-style data access layer with full integration test coverage. The project models three tables—`Users`, `Groups`, and the join table `UsersToGroups`—and exposes CRUD operations for users while handling many-to-many relationships with groups.\n\nThe application is designed as a minimal, modular example suitable for developers looking to understand how to implement a DAO pattern in Rust without relying on heavyweight frameworks. It includes a simple configuration file (`config.json`) and a SQL schema script (`schema.sql`) that can be executed against a local MySQL instance. After setting up the database, running `cargo test` verifies all data-access paths before launching the service with `cargo run`.\n\n# Key Features\n\n- **Modular architecture** – The codebase is split into small modules: controllers, DAO, models, and tests, making the flow from HTTP request to database operation clear.\n- **SQLx integration** – Uses SQLx’s compile-time query checking against a MySQL database, ensuring type safety for all queries.\n- **Many-to-many handling** – Implements a `UsersToGroups` join table, allowing each user to belong to multiple groups and vice versa. The DAO returns a `User` struct containing a `Vec`.\n- **Full integration tests** – Every public method of the DAO is exercised in an end-to-end test that spins up a real MySQL instance, providing confidence that the CRUD logic works against live data.\n- **Configuration via JSON** – Database credentials and connection details are read from `config.json`, keeping secrets out of source code while allowing easy environment changes.\n- **Simple setup scripts** – The included `schema.sql` can be run with a single MySQL command, and the README provides step-by-step instructions for installing MySQL, running tests, and starting the service.\n\nThe project serves as a concise reference for Rust developers who need a clear example of how to build a CRUD microservice that interacts with MySQL using SQLx, while maintaining test coverage and clean separation between data access and request handling.",
+      "stack": [
+        "Rust",
+        "Actix Web",
+        "Sqlx",
+        "Mysql",
+        "Crud"
+      ],
+      "updated": "3 years ago",
+      "pushedAt": "2023-11-26T20:13:52+00:00",
+      "license": "Unlicense",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "actix-web",
+        "sqlx",
+        "mysql",
+        "crud",
+        "microservice",
+        "test-driven-development",
+        "integration-testing",
+        "rust"
+      ],
+      "forks": 32,
+      "watchers": 2,
+      "addedAt": "2026-07-15T22:28:32.668300+00:00"
+    },
+    {
       "slug": "actix-governor",
       "name": "actix-governor",
       "fullName": "AaronErhardt/actix-governor",
@@ -1990,7 +2073,7 @@
         "Actix Web",
         "Rate Limiting"
       ],
-      "updated": "3 months ago",
+      "updated": "4 months ago",
       "pushedAt": "2026-08-24T20:26:44+00:00",
       "license": "GPL-3.0",
       "langs": [
@@ -2282,73 +2365,6 @@
       "addedAt": "2026-07-15T22:28:32.668300+00:00"
     },
     {
-      "slug": "litellm-rs",
-      "name": "litellm-rs",
-      "fullName": "majiayu000/litellm-rs",
-      "category": "AI & ML",
-      "relation": "built",
-      "stars": 104,
-      "author": "majiayu000",
-      "avatar": "https://avatars.githubusercontent.com/u/19658300?u=1eb9733a3d6f5752d800c90a8c9bdb086e7823ce&v=4",
-      "desc": "Litellm-rs is a self-hosted Rust gateway that exposes OpenAI-compatible HTTP APIs for LLM inference, providing load balancing, failover, cost tracking and real-time streaming across multiple providers.",
-      "demo": null,
-      "repoUrl": "https://github.com/majiayu000/litellm-rs",
-      "long1": "A high-performance AI Gateway written in Rust — call 100+ LLM APIs using OpenAI format. Maintained by majiayu000 on GitHub, where it has earned 104 stars from the community.",
-      "long2": "It's actively developed around ai-gateway, anthropic, api-client, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nlitellm-rs is a Rust library that implements a self-hosted LLM gateway with an OpenAI-compatible HTTP API. It allows developers to route requests to multiple large language model providers—such as Anthropic, AWS Bedrock, Gemini, Ollama, and others—through a single, unified interface. The crate focuses on high performance by leveraging Tokio for async I/O and Rust’s type system for compile-time safety.\n\nThe gateway supports versioned inference contracts, intelligent load balancing, automatic cost tracking, and real-time streaming responses. It can run in two modes: as a lightweight client library that calls external providers directly, or as a full gateway service backed by a storage backend like SQLite or PostgreSQL to enable persistence, monitoring, and failover.\n\n# Key Features\n- **OpenAI-Compatible Gateway** – Exposes the same HTTP contract used by OpenAI, enabling existing clients to switch providers without code changes.  \n- **Multi-Provider Support** – Runtime adapters for Anthropic, AWS Bedrock, Gemini, Ollama, and any provider that can be wrapped with an HTTP client.  \n- **Unified Request Types** – Shared structs for messages, embeddings, and usage statistics reduce boilerplate across providers.  \n- **High Performance** – Built on Tokio and Rust’s async ecosystem to achieve low latency and high throughput.  \n- **Intelligent Routing** – Smart load balancing and failover logic selects the best provider based on availability and cost.  \n- **Cost Optimization** – Tracks per-request costs and can automatically choose cheaper providers when multiple options are available.  \n- **Streaming Support** – Provides real-time response streaming via async streams, matching OpenAI’s `stream` parameter behavior.  \n- **Extensible Provider Macros** – A set of procedural macros (`define_openai_compatible_provider`, `define_http_provider_with_hooks`, etc.) simplify adding new providers or customizing request/response handling.  \n- **Gateway Mode with Persistence** – When configured with a database, the gateway can store requests and responses, enabling audit trails and retry logic.\n\n# Ecosystem and Community\nlitellm-rs ships with comprehensive documentation on docs.rs, including quick-start examples for both client usage and running the full gateway service. The crate is distributed under an open-source license that allows commercial use. A YAML configuration file (`gateway.yaml`) demonstrates how to enable provider adapters, set up routing rules, and connect to a storage backend. Community interaction occurs through GitHub issues and pull requests; contributors can submit new provider implementations or improvements to the existing macros.\n\n# Use Cases\n- **Internal LLM Proxy** – Organizations can host litellm-rs behind their firewall to control access to external LLM services while keeping a single API surface for internal applications.  \n- **Cost-Aware Routing** – Applications that need to balance performance and expense can use the gateway’s cost tracking to route less critical requests to cheaper providers.  \n- **Streaming Chatbots** – The streaming API enables building chat interfaces that display partial responses as they arrive, improving user experience in real-time applications.  \n- **Embedding Generation** – The library exposes embedding endpoints with support for multiple providers, useful for semantic search or vector database ingestion pipelines.  \n\nThese scenarios illustrate how litellm-rs can serve as a flexible, high-performance bridge between Rust applications and the growing ecosystem of large language model services.",
-      "stack": [
-        "Rust",
-        "Ai Gateway",
-        "Anthropic",
-        "Api Client",
-        "Async Rust"
-      ],
-      "updated": "4 months ago",
-      "pushedAt": "2026-08-11T12:12:22+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 100,
-          "size": 0
-        },
-        {
-          "name": "Shell",
-          "pct": 0,
-          "size": 0
-        },
-        {
-          "name": "JavaScript",
-          "pct": 0,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/majiayu000/litellm-rs/releases/tag/v0.5.0",
-          "name": "v0.5.0"
-        }
-      ],
-      "topics": [
-        "ai-gateway",
-        "anthropic",
-        "api-client",
-        "async-rust",
-        "aws-bedrock",
-        "embeddings",
-        "gemini",
-        "llm",
-        "load-balancing",
-        "multi-provider",
-        "ollama",
-        "openai"
-      ],
-      "forks": 16,
-      "issues": 7,
-      "watchers": 2,
-      "addedAt": "2026-07-15T22:28:32.668300+00:00"
-    },
-    {
       "slug": "realworld-v1-rust-actix-web-diesel",
       "name": "realworld-v1-rust-actix-web-diesel",
       "fullName": "snamiki1212/realworld-v1-rust-actix-web-diesel",
@@ -2593,82 +2609,6 @@
       "addedAt": "2026-07-15T22:28:32.668300+00:00"
     },
     {
-      "slug": "zeronet-rs",
-      "name": "zeronet-rs",
-      "fullName": "ZeroNetX/zeronet-rs",
-      "category": "Apps",
-      "relation": "built",
-      "stars": 83,
-      "author": "ZeroNetX",
-      "avatar": "https://avatars.githubusercontent.com/u/96244217?v=4",
-      "desc": "ZeroNetX/zeronet-rs is a Rust implementation of the ZeroNet protocol that enables decentralized file sharing and web hosting without central servers.",
-      "demo": "https://zeronet.dev",
-      "repoUrl": "https://github.com/ZeroNetX/zeronet-rs",
-      "long1": "Rust Implementation of ZeroNet Protocol. Maintained by ZeroNetX on GitHub, where it has earned 83 stars from the community.",
-      "long2": "It's actively developed around actix-web, async, p2p, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nzeronet-rs is a Rust implementation of the ZeroNet protocol that enables decentralized web hosting through peer-to-peer networking. It allows users to host and access content without relying on traditional servers, making it suitable for privacy-focused projects or distributed applications that need resilient distribution.\n\n# Key Features\n- **ZeroNet Protocol Support** – Implements the core ZeroNet specifications for content distribution.\n- **Peer-to-Peer Networking** – Connects directly with other nodes to fetch and serve files.\n- **Content Management** – Handles `content.json` and `data.json` files, enabling structured site data.\n- **Signing & Publishing** – Provides tools to sign updates and publish new versions of sites.\n- **Configuration Flexibility** – Offers a configurable setup for network parameters and security settings.\n\n# Use Cases\n- Decentralized web hosting where censorship resistance is required.  \n- Building distributed applications that need direct node communication without central servers.",
-      "stack": [
-        "Actix Web",
-        "Async",
-        "P2P",
-        "Rust"
-      ],
-      "updated": "2 years ago",
-      "pushedAt": "2025-04-27T03:19:55+00:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 67,
-          "size": 0
-        },
-        {
-          "name": "JavaScript",
-          "pct": 26,
-          "size": 0
-        },
-        {
-          "name": "CoffeeScript",
-          "pct": 7,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/ZeroNetX/zeronet-rs/releases/tag/v0.3.1",
-          "name": "v0.3.1"
-        },
-        {
-          "url": "https://github.com/ZeroNetX/zeronet-rs/releases/tag/v0.2.0",
-          "name": "v0.2.0"
-        },
-        {
-          "url": "https://github.com/ZeroNetX/zeronet-rs/releases/tag/v0.1.3",
-          "name": "v0.1.3"
-        },
-        {
-          "url": "https://github.com/ZeroNetX/zeronet-rs/releases/tag/v0.1.2",
-          "name": "v0.1.2"
-        },
-        {
-          "url": "https://github.com/ZeroNetX/zeronet-rs/releases/tag/v0.1.1",
-          "name": "v0.1.1"
-        }
-      ],
-      "topics": [
-        "actix-web",
-        "async",
-        "p2p",
-        "rust",
-        "tokio-rs",
-        "zeronet"
-      ],
-      "forks": 13,
-      "issues": 10,
-      "watchers": 5,
-      "addedAt": "2026-07-15T22:28:32.668300+00:00"
-    },
-    {
       "slug": "gitlab-ci-dashboard",
       "name": "gitlab-ci-dashboard",
       "fullName": "larscom/gitlab-ci-dashboard",
@@ -2752,6 +2692,82 @@
       "addedAt": "2026-07-15T22:28:32.668300+00:00"
     },
     {
+      "slug": "zeronet-rs",
+      "name": "zeronet-rs",
+      "fullName": "ZeroNetX/zeronet-rs",
+      "category": "Apps",
+      "relation": "built",
+      "stars": 83,
+      "author": "ZeroNetX",
+      "avatar": "https://avatars.githubusercontent.com/u/96244217?v=4",
+      "desc": "ZeroNetX/zeronet-rs is a Rust implementation of the ZeroNet protocol that enables decentralized file sharing and web hosting without central servers.",
+      "demo": "https://zeronet.dev",
+      "repoUrl": "https://github.com/ZeroNetX/zeronet-rs",
+      "long1": "Rust Implementation of ZeroNet Protocol. Maintained by ZeroNetX on GitHub, where it has earned 83 stars from the community.",
+      "long2": "It's actively developed around actix-web, async, p2p, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nzeronet-rs is a Rust implementation of the ZeroNet protocol that enables decentralized web hosting through peer-to-peer networking. It allows users to host and access content without relying on traditional servers, making it suitable for privacy-focused projects or distributed applications that need resilient distribution.\n\n# Key Features\n- **ZeroNet Protocol Support** – Implements the core ZeroNet specifications for content distribution.\n- **Peer-to-Peer Networking** – Connects directly with other nodes to fetch and serve files.\n- **Content Management** – Handles `content.json` and `data.json` files, enabling structured site data.\n- **Signing & Publishing** – Provides tools to sign updates and publish new versions of sites.\n- **Configuration Flexibility** – Offers a configurable setup for network parameters and security settings.\n\n# Use Cases\n- Decentralized web hosting where censorship resistance is required.  \n- Building distributed applications that need direct node communication without central servers.",
+      "stack": [
+        "Actix Web",
+        "Async",
+        "P2P",
+        "Rust"
+      ],
+      "updated": "2 years ago",
+      "pushedAt": "2025-04-27T03:19:55+00:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 67,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 26,
+          "size": 0
+        },
+        {
+          "name": "CoffeeScript",
+          "pct": 7,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/ZeroNetX/zeronet-rs/releases/tag/v0.3.1",
+          "name": "v0.3.1"
+        },
+        {
+          "url": "https://github.com/ZeroNetX/zeronet-rs/releases/tag/v0.2.0",
+          "name": "v0.2.0"
+        },
+        {
+          "url": "https://github.com/ZeroNetX/zeronet-rs/releases/tag/v0.1.3",
+          "name": "v0.1.3"
+        },
+        {
+          "url": "https://github.com/ZeroNetX/zeronet-rs/releases/tag/v0.1.2",
+          "name": "v0.1.2"
+        },
+        {
+          "url": "https://github.com/ZeroNetX/zeronet-rs/releases/tag/v0.1.1",
+          "name": "v0.1.1"
+        }
+      ],
+      "topics": [
+        "actix-web",
+        "async",
+        "p2p",
+        "rust",
+        "tokio-rs",
+        "zeronet"
+      ],
+      "forks": 13,
+      "issues": 10,
+      "watchers": 5,
+      "addedAt": "2026-07-15T22:28:32.668300+00:00"
+    },
+    {
       "slug": "uibeam",
       "name": "uibeam",
       "fullName": "ohkami-rs/uibeam",
@@ -2772,7 +2788,7 @@
         "Rust Lang",
         "Template Engine"
       ],
-      "updated": "3 months ago",
+      "updated": "4 months ago",
       "pushedAt": "2026-08-25T11:35:41+00:00",
       "license": "MIT",
       "langs": [
@@ -3128,7 +3144,7 @@
         "Diesel",
         "Diesel Rs"
       ],
-      "updated": "2 years ago",
+      "updated": "3 years ago",
       "pushedAt": "2024-06-09T12:23:58+00:00",
       "license": "GPL-3.0",
       "langs": [
@@ -3693,7 +3709,7 @@
       "slug": "fullstack-rust-app",
       "name": "fullstack-rust-app",
       "fullName": "wpcodevo/fullstack-rust-app",
-      "category": "DevTools",
+      "category": "Examples",
       "relation": "built",
       "stars": 54,
       "author": "wpcodevo",
@@ -4130,7 +4146,7 @@
         "Reqwest",
         "Rust"
       ],
-      "updated": "5 weeks ago",
+      "updated": "6 weeks ago",
       "pushedAt": "2026-10-31T17:43:42+00:00",
       "license": "MIT",
       "langs": [
@@ -5185,7 +5201,7 @@
         "Inertiajs",
         "Inertiajs Adapter"
       ],
-      "updated": "9 months ago",
+      "updated": "10 months ago",
       "pushedAt": "2026-02-22T17:51:01+00:00",
       "license": "MIT",
       "langs": [
