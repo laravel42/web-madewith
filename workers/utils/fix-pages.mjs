@@ -16,7 +16,7 @@
  *   bun workers/utils/fix-pages.mjs                      # all of them, 2 at a time
  * --rescore also takes pages scored under older rules: each is graded again as it is first, and
  * rewritten only if it still scores below --below.
- * Flags: --min-stars 500  --below 80  --workers 2  --writer claude|lmstudio  --model claude-opus-5-5  --grader gemini-3.8-flash-low
+ * Flags: --min-stars 500  --below 80  --order score|stars  --workers 2  --writer claude|lmstudio  --model claude-opus-5-5  --grader gemini-3.8-flash-low
  *        --limit N  --retry  --dry-run
  */
 import fs from "node:fs";
@@ -78,7 +78,8 @@ for (const row of byRepo.values()) {
   if (tried.has(p.fullName.toLowerCase())) { counts.tried++; continue; }
   queue.push({ ...row, saved });
 }
-queue.sort((a, b) => a.saved.score - b.saved.score);
+// Lowest score first, or with --order stars the most-starred projects first.
+queue.sort(opt("--order", "score") === "stars" ? (a, b) => (b.p.stars || 0) - (a.p.stars || 0) : (a, b) => a.saved.score - b.saved.score);
 const todo = LIMIT ? queue.slice(0, LIMIT) : queue;
 console.log(`${counts.stars} projects with ${MIN_STARS}+ stars: ${counts.good} already score ${BELOW}+, ${counts.unscored} not scored, `
   + `${counts.outdated} scored under older rules, ${counts.tried} tried before; fixing ${todo.length} below ${BELOW} with ${WRITER}, `

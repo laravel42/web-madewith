@@ -7,7 +7,7 @@
 //   bun workers/utils/score-pages.mjs                      # articles + projects with 500+ stars
 //   bun workers/utils/score-pages.mjs --min-stars 1000     # a different star cutoff
 //   bun workers/utils/score-pages.mjs --limit 20 --dry-run
-//   ... --no-articles | --no-projects | --workers 8 | --rescore
+//   ... --no-articles | --no-projects | --workers 8 | --rescore | --missing (never-scored pages only)
 //
 // Pages are graded on what they really send: a project's title tag and meta description are
 // built with the page's own functions and its layout's trims (src/lib/preview-text.ts,
@@ -100,6 +100,8 @@ if (!flag("--no-projects")) {
 const todo = pages.filter((pg) => {
   if (flag("--rescore")) return true;
   const saved = readScore(ROOT, scoreKey(pg.kind, pg.id));
+  // --missing: only pages never scored (an outdated score is left as it is).
+  if (flag("--missing")) return !saved;
   // Re-score pages graded under older rules (before the title and meta fixes) or changed since.
   return !saved || saved.rules !== SCORE_RULES || saved.contentKey !== pg.input.contentKey;
 });

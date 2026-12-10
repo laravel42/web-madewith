@@ -590,7 +590,7 @@ ${String(input.body).slice(0, 60000)}`;
       const res = await fetch(`${endpoint}/chat/completions`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}`, "content-type": "application/json" },
-        body: JSON.stringify({ model, messages, ...(opts.endpoint ? thinkingField(root) : {}), response_format: { type: "json_schema", json_schema: { name: "seo_score", strict: true, schema } } }),
+        body: JSON.stringify({ model, messages, ...(/localhost|127\.0\.0\.1/.test(opts.endpoint || "") ? thinkingField(root) : {}), response_format: { type: "json_schema", json_schema: { name: "seo_score", strict: true, schema } } }),
         signal: AbortSignal.timeout(opts.timeoutMs ?? 120_000),
       });
       data = await res.json().catch(() => ({}));
