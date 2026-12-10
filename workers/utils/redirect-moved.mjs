@@ -67,7 +67,9 @@ function targetFor(repo, fromPath) {
   return (primary && list.find((p) => p.startsWith(`/${primary}/`))) || list[0];
 }
 
-const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
+// The committed list too: a page that came back for a while (its redirect dropped) and then left
+// again gets its redirect back, even if it was not in the last commit's galleries.
+const previous = { ...(headVersion("src/data/redirects.json") ?? {}), ...(existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {}) };
 const next = {};
 let added = 0;
 for (const [from, entry] of Object.entries(previous)) {

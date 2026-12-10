@@ -412,6 +412,9 @@ def _write_star_snapshot(cur, repo_id: int, stars: int) -> None:
 
 
 def _link_technology(cur, repo_id: int, tech_id: int, status: str = "discovered", confidence: float = 0.5) -> None:
+    # A crawl finding the repo again must not undo a verdict: once classify_tech.py has judged a
+    # pair (verified, kept, uncertain or rejected), "discovered" leaves its status and confidence
+    # alone. Before 2026-12-09 it reset them, and 721 projects moved out of a gallery came back.
     cur.execute(
         """
         INSERT INTO repository_technologies (
@@ -419,8 +422,10 @@ def _link_technology(cur, repo_id: int, tech_id: int, status: str = "discovered"
           created_at, updated_at
         ) VALUES (%s, %s, %s, %s, '[]'::json, NOW(), NOW())
         ON CONFLICT (repository_id, technology_id) DO UPDATE
-          SET confidence = EXCLUDED.confidence,
-              status = EXCLUDED.status,
+          SET confidence = CASE WHEN EXCLUDED.status = 'discovered' AND repository_technologies.status <> 'discovered'
+                                THEN repository_technologies.confidence ELSE EXCLUDED.confidence END,
+              status = CASE WHEN EXCLUDED.status = 'discovered' AND repository_technologies.status <> 'discovered'
+                            THEN repository_technologies.status ELSE EXCLUDED.status END,
               updated_at = NOW()
         """,
         (repo_id, tech_id, confidence, status),
