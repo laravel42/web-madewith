@@ -21,6 +21,9 @@ export interface BlogArticle {
   sourcePath?: string;
   canonical?: string;
   jsonLd?: string;
+  /** Title tag and meta description written in the admin editor; empty: built from title and description. */
+  seoTitle?: string;
+  seoDescription?: string;
 }
 
 export const BLOG_CATEGORIES = ["All", "Tutorial", "Patterns", "Performance", "Guide", "AI / LLM", "Headless"] as const;
@@ -183,6 +186,8 @@ function articleFromParsed(path: string, data: Record<string, unknown>, body: st
     body: body || undefined,
     sourcePath: path,
     canonical: data.canonical ? String(data.canonical) : undefined,
+    seoTitle: String(data.seoTitle ?? "").trim() || undefined,
+    seoDescription: String(data.seoDescription ?? "").trim() || undefined,
     jsonLd: data.jsonLd ? String(data.jsonLd) : undefined,
   };
 }

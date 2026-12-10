@@ -69,8 +69,10 @@ import AdminLayout from "../layouts/AdminLayout.astro";
   const FORMS: Record<string, Field[]> = {
     article: [
       { key: "title", label: "Title", kind: "text" },
-      { key: "description", label: "Description", hint: "The meta description search engines show. Up to 300 characters.", kind: "area", max: 300 },
+      { key: "description", label: "Description", hint: "The article's description (Open Graph, structured data, and the meta description unless one is set below). Up to 300 characters.", kind: "area", max: 300 },
       { key: "excerpt", label: "Excerpt", hint: "The short text on article cards.", kind: "area" },
+      { key: "seoTitle", label: "Title tag", hint: "The <title> search engines show. Leave empty to use the generated one (shown greyed out).", kind: "text", max: 60 },
+      { key: "seoDescription", label: "Meta description", hint: "The description search engines show. Leave empty to use the generated one (shown greyed out).", kind: "area", max: 160 },
       { key: "category", label: "Category", kind: "text", half: true, hint: "Comparison, Ecosystem Guide, Stack Guide, …" },
       { key: "date", label: "Publication date", kind: "date", half: true },
       { key: "primaryTechnology", label: "Main technology", kind: "text", half: true },
@@ -242,8 +244,8 @@ import AdminLayout from "../layouts/AdminLayout.astro";
   const currentKey = () => {
     const i = scoreInput();
     // An edited title tag or meta description counts too (adds 0 when empty, so older keys still match).
-    const tag = type === "project" ? (fieldEl("seoTitle")?.value ?? "").length : 0;
-    const meta = type === "project" ? (fieldEl("seoDescription")?.value ?? "").length : 0;
+    const tag = type !== "video" ? (fieldEl("seoTitle")?.value ?? "").length : 0;
+    const meta = type !== "video" ? (fieldEl("seoDescription")?.value ?? "").length : 0;
     return `${i.title.length + tag}:${i.description.length + meta}:${i.body.length}`;
   };
   function renderSeo(r: SeoScore | null) {
@@ -343,8 +345,8 @@ import AdminLayout from "../layouts/AdminLayout.astro";
         type, id, ...fields, name: fields.title, contentKey: currentKey(),
         ...(head ? { title: head.title, description: head.description || fields.description, titleIsTag: true } : {}),
         // The title tag and meta description as typed in the editor, saved or not.
-        ...(type === "project" && fieldEl("seoTitle")?.value.trim() ? { title: fieldEl("seoTitle")!.value.trim(), titleIsTag: true } : {}),
-        ...(type === "project" && fieldEl("seoDescription")?.value.trim() ? { description: fieldEl("seoDescription")!.value.trim() } : {}),
+        ...(type !== "video" && fieldEl("seoTitle")?.value.trim() ? { title: fieldEl("seoTitle")!.value.trim(), titleIsTag: true } : {}),
+        ...(type !== "video" && fieldEl("seoDescription")?.value.trim() ? { description: fieldEl("seoDescription")!.value.trim() } : {}),
       });
       renderSeo(lastScore);
       syncFixButton();
@@ -397,7 +399,7 @@ import AdminLayout from "../layouts/AdminLayout.astro";
     openPage.hidden = false;
     if (!keepForm) render();
     sidebar();
-    if (type === "project") headPlaceholders();
+    if (type !== "video") headPlaceholders();
   }
 
   async function save(): Promise<boolean> {

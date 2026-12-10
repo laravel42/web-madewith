@@ -1,0 +1,247 @@
+---
+// Dev-only control panel (injected by astro.config.mjs under `astro dev`): Google Search Console
+// for the site. workers/utils/gsc_report.py reads the Search Analytics API with the service
+// account in GSC_SERVICE_ACCOUNT_FILE and saves workers/logs/seo/gsc/report-<days>.json;
+// "Refresh" fetches it again (free). Design: the "Search Console" artboard of the SEO dashboard canvas.
+import AdminLayout from "../layouts/AdminLayout.astro";
+import { existsSync, readFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import { envValue } from "../api/seo.mjs";
+import { icon } from "../lib/icons";
+
+type Row = { clicks: number; impressions: number; ctr: number; position: number };
+type Totals = { clicks: number; impressions: number; ctr: number; position: number | null };
+type Report = {
+  site: string; fetchedAt: string; days: number; period: { start: string; end: string }; previous: { start: string; end: string };
+  totals: Totals; previousTotals: Totals; byDay: Array<Row & { date: string }>;
+  queries: Array<Row & { query: string; prevClicks?: number; prevPosition?: number; page?: string }>;
+  pages: Array<Row & { page: string; prevClicks?: number; prevPosition?: number }>;
+  countries: Array<Row & { country: string }>; devices: Array<Row & { device: string }>;
+  opportunities: Array<Row & { query: string; page?: string; prevPosition?: number }>;
+  edits: Array<{ path: string; url: string; label: string; day: string; before: Totals; after: Totals | null; daysAfter: number }>;
+};
+
+const ROOT = process.cwd();
+const RANGES = [7, 28, 90, 365];
+const days = RANGES.includes(Number(Astro.url.searchParams.get("days"))) ? Number(Astro.url.searchParams.get("days")) : 28;
+const keyFile = envValue(ROOT, "GSC_SERVICE_ACCOUNT_FILE").replace(/^~/, homedir());
+const site = envValue(ROOT, "GSC_SITE");
+const connected = !!keyFile && existsSync(keyFile) && !!site;
+const file = join(ROOT, "workers", "logs", "seo", "gsc", `report-${days}.json`);
+const report = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as Report) : null;
+
+const n = (v: number) => v.toLocaleString("en-US");
+const fmtDay = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+function change(now: number | null, before: number | null, kind: "count" | "ctr" | "position") {
+  if (now === null || before === null || !before) return { text: "no earlier data", tone: "" };
+  if (kind === "position") {
+    const d = before - now; // lower is better
+    return Math.abs(d) < 0.05 ? { text: "same as before", tone: "" } : { text: `${Math.abs(d).toFixed(1)} places ${d > 0 ? "higher" : "lower"}`, tone: d > 0 ? "text-success" : "text-warning-foreground" };
+  }
+  if (kind === "ctr") {
+    const d = now - before;
+    return { text: `${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(1)} pt`, tone: d >= 0 ? "text-success" : "text-warning-foreground" };
+  }
+  const pct = Math.round(((now - before) / before) * 100);
+  return { text: `${pct >= 0 ? "+" : "−"}${Math.abs(pct)}%`, tone: pct >= 0 ? "text-success" : "text-warning-foreground" };
+}
+const t = report?.totals, p = report?.previousTotals;
+const tiles = report && t && p ? [
+  { label: "Clicks", value: n(t.clicks), ...change(t.clicks, p.clicks, "count") },
+  { label: "Impressions", value: n(t.impressions), ...change(t.impressions, p.impressions, "count") },
+  { label: "Click-through rate", value: `${t.ctr.toFixed(1)}%`, ...change(t.ctr, p.ctr, "ctr") },
+  { label: "Average position", value: t.position?.toFixed(1) ?? "—", ...change(t.position, p.position, "position") },
+] : [];
+
+// Markers on the charts: deploys (the jobs log) and pages edited in the admin, by day.
+const markers = new Map<string, string[]>();
+if (report) {
+  const jobsIndex = join(ROOT, "workers", "logs", "jobs", "index.jsonl");
+  if (existsSync(jobsIndex)) {
+    for (const line of readFileSync(jobsIndex, "utf8").split("\n")) {
+      try { const j = JSON.parse(line); if (["build-deploy", "scheduled-publish", "nightly-deploy"].includes(j.job)) { const d = String(j.started).slice(0, 10); markers.set(d, [...(markers.get(d) ?? []), "deploy"]); } } catch { /* skip */ }
+    }
+  }
+  for (const e of report.edits) markers.set(e.day, [...(markers.get(e.day) ?? []), "edit"]);
+}
+// One single-series bar chart per measure (never two scales on one chart).
+function bars(key: "clicks" | "impressions") {
+  if (!report) return [];
+  const rows = report.byDay, W = 560, H = 170, top = 24, bottom = 22, gap = rows.length > 60 ? 1 : 3;
+  const max = Math.max(1, ...rows.map((r) => r[key]));
+  const bw = (W - gap * (rows.length + 1)) / Math.max(1, rows.length);
+  return rows.map((r, i) => {
+    const h = Math.round(((H - top - bottom) * r[key]) / max);
+    const m = markers.get(r.date) ?? [];
+    return { x: gap + i * (bw + gap), y: H - bottom - h, w: bw, h, W, H, tip: `${fmtDay(r.date)}: ${n(r[key])} ${key}`,
+      deploy: m.includes("deploy"), edits: m.filter((x) => x === "edit").length };
+  });
+}
+const clickBars = bars("clicks"), impBars = bars("impressions");
+const axis = report?.byDay.length ? [report.byDay[0].date, report.byDay[Math.floor(report.byDay.length / 2)].date, report.byDay.at(-1)!.date].map(fmtDay) : [];
+const tableRows = report ? [
+  ...report.queries.map((r) => ({ tab: "queries", name: r.query, ...r })),
+  ...report.pages.map((r) => ({ tab: "pages", name: r.page.replace(/^https?:\/\/[^/]+/, ""), ...r, page: undefined })),
+  ...report.opportunities.map((r) => ({ tab: "opportunities", name: r.query, ...r })),
+  ...report.countries.map((r) => ({ tab: "countries", name: r.country.toUpperCase(), ...r })),
+  ...report.devices.map((r) => ({ tab: "devices", name: r.device.toLowerCase(), ...r })),
+] : [];
+const counts = report ? { queries: report.queries.length, pages: report.pages.length, opportunities: report.opportunities.length, countries: report.countries.length, devices: report.devices.length } : null;
+---
+
+<AdminLayout title="Search Console" eyebrow="Site" description={`Clicks, impressions and positions straight from Google Search Console${site ? ` for ${site}` : ""}. Google's data lags two to three days.`} active="search-console">
+  <Fragment slot="actions">
+    {connected && (
+      <>
+        <nav class="gsc-range" aria-label="Date range">
+          {RANGES.map((d) => <a href={`?days=${d}`} aria-current={d === days ? "page" : undefined}>{d === 365 ? "12 months" : d === 90 ? "3 months" : `${d} days`}</a>)}
+        </nav>
+        <button class="dv-button dv-primary" type="button" id="gsc-refresh" data-days={days}><Fragment set:html={icon("refresh-cw")} />Refresh</button>
+      </>
+    )}
+  </Fragment>
+
+  {!connected ? (
+    <section class="mw-card p-6" style="max-width:760px;">
+      <h2 class="dv-card-title" style="margin:0 0 10px;">Connect Search Console</h2>
+      <p class="dv-muted-sm" style="margin:0 0 14px;">This page reads Google Search Console with a service account, a robot Google account with read access to the property. Set one up once:</p>
+      <ol class="gsc-steps">
+        <li>In the Google Cloud console, create a service account in any project, enable the <strong>Google Search Console API</strong> for that project, and download a <strong>JSON key</strong> for the account.</li>
+        <li>In Search Console, open the property{site && <> <code>{site}</code></>}, go to <strong>Settings → Users and permissions</strong>, and add the service account's email as a user (Restricted is enough).</li>
+        <li>Save the key as <code>~/.config/madewith/gsc-service-account.json</code> and set <code>GSC_SERVICE_ACCOUNT_FILE</code> to that path in <code>.env</code>{site ? <> (<code>GSC_SITE</code> is already set)</> : <>, with <code>GSC_SITE=sc-domain:madewithwhat.net</code></>}.</li>
+        <li>Reload this page and press <strong>Refresh</strong>. The same key also lets deploys resubmit the sitemap to Google.</li>
+      </ol>
+    </section>
+  ) : !report ? (
+    <section class="mw-card p-6"><p class="dv-muted-sm m-0">No report for the last {days} days yet. "Refresh" fetches it from Google (free, about a minute).</p></section>
+  ) : (
+    <>
+      <p class="dv-muted-sm" style="margin:0 0 14px;">{fmtDay(report.period.start)} to {fmtDay(report.period.end)}, compared with {fmtDay(report.previous.start)} to {fmtDay(report.previous.end)} · fetched {new Date(report.fetchedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}.</p>
+      <div class="dv-tiles">
+        {tiles.map((x) => <div class="mw-card dv-tile"><span class="dv-tile-label">{x.label}</span><span class="dv-tile-value">{x.value}</span><span class={`dv-tile-sub ${x.tone}`}>{x.text}{x.tone && <span class="text-muted-foreground"> vs previous {days} days</span>}</span></div>)}
+      </div>
+
+      <div class="dv-row">
+        {[["Clicks by day", clickBars], ["Impressions by day", impBars]].map(([title, list]) => (
+          <section class="mw-card dv-narrow seo-chart" style="flex-basis:420px;">
+            <div class="mw-card-head" style="justify-content:space-between;"><h2 class="dv-card-title">{title as string}</h2><span class="dv-muted-sm"><span class="gsc-key gsc-key-deploy"></span>deploy <span class="gsc-key gsc-key-edit"></span>edits</span></div>
+            <svg viewBox={`0 0 ${(list as typeof clickBars)[0]?.W ?? 560} ${(list as typeof clickBars)[0]?.H ?? 170}`} role="img" aria-label={`${title}: ${(list as typeof clickBars).map((b) => b.tip).join("; ")}`} class="seo-svg">
+              <line x1="0" x2="100%" y1={((list as typeof clickBars)[0]?.H ?? 170) - 22} y2={((list as typeof clickBars)[0]?.H ?? 170) - 22} class="seo-base" />
+              {(list as typeof clickBars).map((b) => (
+                <g class="seo-bar" tabindex="0">
+                  <title>{b.tip}{b.deploy ? " · deploy" : ""}{b.edits ? ` · ${b.edits} page${b.edits > 1 ? "s" : ""} edited` : ""}</title>
+                  {b.deploy && <line x1={b.x + b.w / 2} x2={b.x + b.w / 2} y1="4" y2={b.H - 22} class="gsc-mark-deploy" />}
+                  {b.edits > 0 && <line x1={b.x + b.w / 2} x2={b.x + b.w / 2} y1="4" y2={b.H - 22} class="gsc-mark-edit" />}
+                  {b.h > 0 && <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="2" class={title === "Clicks by day" ? "seo-fill" : "seo-fill-2"} />}
+                </g>
+              ))}
+              {axis.map((a, i) => <text x={i === 0 ? 4 : i === 1 ? 280 : 556} y={((list as typeof clickBars)[0]?.H ?? 170) - 6} text-anchor={i === 0 ? "start" : i === 1 ? "middle" : "end"} class="seo-axis">{a}</text>)}
+            </svg>
+          </section>
+        ))}
+      </div>
+
+      <div id="gsc-table"></div>
+
+      {report.edits.length > 0 && (
+        <>
+          <h2 class="mt-6 mb-1 text-lg font-medium tracking-tight">Did the edit help?</h2>
+          <p class="dv-muted-sm" style="margin:0 0 12px;">Pages changed in the admin in the last 60 days: clicks and average position over the 14 days before the change and up to 14 days after.</p>
+          <div id="gsc-edits"></div>
+        </>
+      )}
+      <script type="application/json" id="gsc-data" set:html={JSON.stringify({ rows: tableRows, counts, edits: report.edits })} />
+    </>
+  )}
+</AdminLayout>
+
+<script>
+  import { devCall, esc, toast } from "../scripts/dev-actions";
+  import { createTable } from "../scripts/data-table";
+
+  type Row = { tab: string; name: string; clicks: number; impressions: number; ctr: number; position: number; prevPosition?: number; prevClicks?: number; page?: string };
+  type Totals = { clicks: number; impressions: number; ctr: number; position: number | null };
+  type Edit = { path: string; url: string; label: string; day: string; before: Totals; after: Totals | null; daysAfter: number };
+  const n = (v: number) => v.toLocaleString("en-US");
+
+  document.getElementById("gsc-refresh")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    btn.disabled = true;
+    toast("Fetching from Search Console (about a minute)…");
+    try {
+      const r = await devCall("gsc-refresh", { days: Number(btn.dataset.days) });
+      toast(r.output.split("\n").at(-1));
+      location.reload();
+    } catch (err) {
+      toast(`Search Console: ${(err as Error).message}`);
+      btn.disabled = false;
+    }
+  });
+
+  const data = document.getElementById("gsc-data");
+  if (data) {
+    const { rows, counts, edits } = JSON.parse(data.textContent || "{}") as { rows: Row[]; counts: Record<string, number>; edits: Edit[] };
+    const moved = (r: Row) => {
+      if (r.prevPosition == null) return `<span class="dv-pill dv-pill-info">new</span>`;
+      const d = Math.round(r.prevPosition - r.position);
+      if (!d) return `<span class="dt-muted">no change</span>`;
+      return `<span class="dv-pill ${d > 0 ? "dv-pill-ok" : "dv-pill-warn"}">${d > 0 ? "↑" : "↓"} ${Math.abs(d)} place${Math.abs(d) > 1 ? "s" : ""}</span>`;
+    };
+    const tab = (key: string, label: string) => ({ key, label, count: counts[key], test: (r: Row) => r.tab === key });
+    createTable<Row>({
+      id: "gsc-table", mount: document.getElementById("gsc-table")!, rows, rowKey: (r) => `${r.tab}|${r.name}`,
+      tabs: [tab("queries", "Queries"), tab("pages", "Pages"), tab("opportunities", "Opportunities"), tab("countries", "Countries"), tab("devices", "Devices")],
+      search: { placeholder: "Search", text: (r) => `${r.name} ${r.page ?? ""}` },
+      filters: [{ key: "band", label: "Position", options: [["top3", "Top 3"], ["page1", "Page 1"], ["page2", "Page 2"], ["deeper", "Deeper"]],
+        test: (r, v) => (v === "top3" ? r.position <= 3 : v === "page1" ? r.position <= 10 : v === "page2" ? r.position > 10 && r.position <= 20 : r.position > 20) }],
+      columns: [
+        { key: "name", label: "Query, page or segment", fixed: true, render: (r) => r.tab === "pages" ? `<a href="${esc(r.name)}" target="_blank" rel="noopener" class="dt-strong">${esc(r.name)}</a>` : `<span class="dt-strong">${esc(r.name)}</span>` },
+        { key: "clicks", label: "Clicks", align: "right", sort: (r) => r.clicks, render: (r) => n(r.clicks) },
+        { key: "impressions", label: "Impressions", align: "right", sort: (r) => r.impressions, render: (r) => n(r.impressions) },
+        { key: "ctr", label: "CTR", align: "right", sort: (r) => r.ctr, render: (r) => `${r.ctr.toFixed(1)}%` },
+        { key: "position", label: "Position", align: "right", sort: (r) => -r.position, render: (r) => r.position.toFixed(1) },
+        { key: "change", label: "Change", sort: (r) => (r.prevPosition ?? r.position) - r.position, render: (r) => (r.tab === "countries" || r.tab === "devices" ? `<span class="dt-muted">—</span>` : moved(r)) },
+        { key: "page", label: "Page", render: (r) => (r.page ? `<a href="${esc(r.page.replace(/^https?:\/\/[^/]+/, ""))}" target="_blank" rel="noopener" class="dt-sub">${esc(r.page.replace(/^https?:\/\/[^/]+/, ""))}</a>` : `<span class="dt-muted">—</span>`) },
+      ],
+      empty: () => "Nothing in this view.",
+    });
+
+    const editMount = document.getElementById("gsc-edits");
+    const arrow = (a: number | null | undefined, b: number | null | undefined, lowerBetter = false, fix = 0) => {
+      if (a == null || b == null) return `<span class="dt-muted">—</span>`;
+      const better = lowerBetter ? b < a : b > a;
+      return `${(+a).toFixed(fix)} → <strong class="${b === a ? "" : better ? "text-success" : "text-warning-foreground"}">${(+b).toFixed(fix)}</strong>`;
+    };
+    if (editMount) createTable<Edit>({
+      id: "gsc-edits", mount: editMount, rows: edits, rowKey: (e) => `${e.path}|${e.day}`,
+      columns: [
+        { key: "page", label: "Page", fixed: true, render: (e) => `<a href="${esc(e.path)}" target="_blank" rel="noopener" class="dt-strong">${esc(e.label.split(" · ")[0])}</a>` },
+        { key: "change", label: "Change", render: (e) => `<span class="dt-sub">${esc(e.label.split(" · ")[1] ?? "")} · ${esc(e.day)}</span>` },
+        { key: "clicks", label: "Clicks before → after", align: "right", sort: (e) => (e.after?.clicks ?? 0) - e.before.clicks, render: (e) => (e.after ? arrow(e.before.clicks, e.after.clicks) : `<span class="dt-muted">not live long enough</span>`) },
+        { key: "position", label: "Position before → after", align: "right", sort: (e) => (e.before.position ?? 99) - (e.after?.position ?? 99), render: (e) => arrow(e.before.position, e.after?.position, true, 1) },
+        { key: "days", label: "Days after", align: "right", render: (e) => n(e.daysAfter) },
+      ],
+    });
+  }
+</script>
+
+<style>
+  .gsc-range { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 8px; background: var(--muted); }
+  .gsc-range a { padding: 5px 11px; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--muted-foreground); text-decoration: none; }
+  .gsc-range a[aria-current="page"] { background: var(--background); color: var(--foreground); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); font-weight: 600; }
+  .gsc-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.55; }
+  .gsc-steps code { font-size: 12.5px; }
+  .seo-svg { display: block; width: 100%; height: auto; padding: 4px 16px 12px; }
+  .seo-base { stroke: var(--border); stroke-width: 1; }
+  .seo-fill { fill: var(--primary); }
+  .seo-fill-2 { fill: var(--muted-foreground); }
+  .seo-bar:hover .seo-fill, .seo-bar:hover .seo-fill-2, .seo-bar:focus .seo-fill { opacity: 0.8; }
+  .seo-bar:focus { outline: none; }
+  .seo-axis { fill: var(--muted-foreground); font-size: 10px; }
+  .gsc-mark-deploy { stroke: #2563eb; stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .gsc-mark-edit { stroke: #ea580c; stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .gsc-key { display: inline-block; width: 10px; height: 0; border-top: 2px dashed; vertical-align: middle; margin: 0 4px 0 10px; }
+  .gsc-key-deploy { border-color: #2563eb; }
+  .gsc-key-edit { border-color: #ea580c; }
+</style>

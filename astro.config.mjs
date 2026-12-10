@@ -217,6 +217,8 @@ function devAdmin() {
           "/admin/redirects": "src/admin/pages/redirects.astro",
           "/admin/seo": "src/admin/pages/seo.astro",
           "/admin/competitors": "src/admin/pages/competitors.astro",
+          "/admin/search-console": "src/admin/pages/search-console.astro",
+          "/admin/site-audit": "src/admin/pages/site-audit.astro",
           "/admin/settings": "src/admin/pages/settings.astro",
           "/admin/logs": "src/admin/pages/logs.astro",
           "/admin/edit": "src/admin/pages/edit.astro",

@@ -13,6 +13,8 @@ import "../styles/blog-card-cover.css";
 interface Props {
   title: string;
   description: string;
+  /** A title tag set in the admin editor: used as written, no brand added. */
+  titleTag?: string;
   active?: "network" | "blog" | "rss";
   /** Raw brand accent, as hex. Text vars are derived from it, never set to it. */
   accent?: string;
@@ -25,7 +27,7 @@ interface Props {
   image?: string;
 }
 
-const { title, description, active = "blog", accent = "#2f6feb", headerCta, ogType = "website", canonical, image } = Astro.props;
+const { title, description, titleTag, active = "blog", accent = "#2f6feb", headerCta, ogType = "website", canonical, image } = Astro.props;
 // `--blog-accent` paints prose links and inline code, both on light surfaces
 // (#fbfcfb page, #f2f4f7 code chip). The raw accent stays available for the
 // non-text uses (the blockquote rule) as `--blog-accent-raw`.
@@ -33,7 +35,7 @@ const accentText = readableOnLight(accent);
 // The brand only when the title still fits the 60 characters search results show:
 // " — MadeWithWhat" pushed almost every article title past it (SEO audit, 2026-12-08).
 const branded = `${title} — MadeWithWhat`;
-const pageTitle = title.includes("MadeWithWhat") || branded.length > TITLE_MAX ? title : branded;
+const pageTitle = titleTag?.trim() || (title.includes("MadeWithWhat") || branded.length > TITLE_MAX ? title : branded);
 // Safety net for the 160 characters search results show (article decks ran 180-220).
 const metaDescription = fitDescription(description);
 const site = Astro.site ?? new URL(Astro.url.origin);

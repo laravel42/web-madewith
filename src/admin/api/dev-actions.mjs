@@ -32,6 +32,8 @@ export const JOBS = {
   // a rewrite is saved only when Gemini grades it higher than the page's current score.
   "fix-seo": { label: "Fix SEO with AI: projects with 500+ stars scoring below 80", group: "Site", cmd: "bun workers/utils/fix-pages.mjs --min-stars 500 --below 80 --workers 2",
     confirm: "Rewrite the summary, About text, title tag and meta description of every project with 500+ stars whose saved SEO score is below 80, with Claude Opus 5.5 (Claude plan) and Gemini 3.8 Flash grading (Cursor plan)? About a minute per project, two at a time. A rewrite is saved only when it scores higher." },
+  // workers/utils/site-audit.mjs: reads every page of dist/ (offline, ~30 s); the Site audit page shows the latest run.
+  "site-audit": { label: "Site audit: check every page of the built site", group: "Site", cmd: "bun workers/utils/site-audit.mjs" },
   "fix-seo-local": { label: "Fix SEO with LM Studio: every scored project below 80", group: "Site", cmd: "bun workers/utils/fix-pages.mjs --writer lmstudio --min-stars 0 --rescore --below 80 --workers 2",
     confirm: "Rewrite every scored project page below 80 with the LM Studio model chosen in Settings (free, local), graded by Gemini 3.8 Flash (Cursor plan)? Pages scored under older rules are graded again first and rewritten only if still below 80. A rewrite is saved only when it scores higher. LM Studio must be running." },
   // workers/utils/fix-technologies.mjs: resumable; galleries with footer text scoring 80+ are skipped.
@@ -316,7 +318,7 @@ function projects(root, q, gallery, limit, offset = 0, opts = {}) {
 // ── search (the Ctrl K palette) ─────────────────────────────────────────────
 const PAGES = [
   ["Home", "/admin/"], ["Projects", "/admin/projects/"], ["Videos", "/admin/videos/"], ["Articles", "/admin/blog/"],
-  ["Pages", "/admin/domains/"], ["SEO", "/admin/seo/"], ["Competitors", "/admin/competitors/"], ["Jobs", "/admin/jobs/"], ["Logs", "/admin/logs/"], ["Nightly", "/admin/nightly/"], ["Redirects", "/admin/redirects/"],
+  ["Pages", "/admin/domains/"], ["SEO", "/admin/seo/"], ["Search Console", "/admin/search-console/"], ["Site audit", "/admin/site-audit/"], ["Competitors", "/admin/competitors/"], ["Jobs", "/admin/jobs/"], ["Logs", "/admin/logs/"], ["Nightly", "/admin/nightly/"], ["Redirects", "/admin/redirects/"],
   ["Submissions", "/admin/submissions/"], ["Newsletter", "/admin/newsletter/"], ["Settings", "/admin/settings/"],
 ];
 let searchIndex = null;
@@ -354,7 +356,7 @@ function searchAll(root, q) {
 }
 
 // ── editing ─────────────────────────────────────────────────────────────────
-const ARTICLE_FIELDS = ["title", "description", "excerpt", "category", "primaryTechnology", "secondaryTechnology", "date"];
+const ARTICLE_FIELDS = ["title", "description", "excerpt", "category", "primaryTechnology", "secondaryTechnology", "date", "seoTitle", "seoDescription"];
 const ARTICLE_ROOTS = ["src/content/blog", "workers/posts/dist/articles", "workers/posts/output/articles"];
 
 function walkMd(dir) {
@@ -409,6 +411,8 @@ function saveArticle(root, slug, input, body) {
   for (const k of ARTICLE_FIELDS) if (k in input) fields[k] = String(input[k] ?? "").trim();
   if (!fields.title) throw new Error("the title cannot be empty");
   if ((fields.description || "").length > 300) throw new Error("the description is over 300 characters");
+  if ((fields.seoTitle || "").length > 70) throw new Error("the title tag is over 70 characters");
+  if ((fields.seoDescription || "").length > 200) throw new Error("the meta description is over 200 characters");
   if (fields.date && !/^\d{4}-\d{2}-\d{2}$/.test(fields.date)) throw new Error("the date must look like 2026-12-07");
   if (!String(body || "").trim()) throw new Error("the body cannot be empty");
   const files = articleFiles(root, slug);
@@ -416,7 +420,7 @@ function saveArticle(root, slug, input, body) {
   const today = new Date().toISOString().slice(0, 10);
   for (const file of files) {
     let { front } = splitArticle(fs.readFileSync(file, "utf8"));
-    for (const [k, v] of Object.entries(fields)) front = setLine(front, k, v, { after: k === "secondaryTechnology" ? "primaryTechnology" : undefined });
+    for (const [k, v] of Object.entries(fields)) front = setLine(front, k, v, { after: k === "secondaryTechnology" ? "primaryTechnology" : k === "seoTitle" ? "description" : k === "seoDescription" ? "seoTitle" : undefined });
     front = setLine(front, "updated", today, { after: "date" });
     // Open Graph and the JSON-LD headline repeat the title and description.
     front = setLine(front, "title", fields.title, { indent: "  " });
@@ -559,6 +563,22 @@ export async function handleDevAdmin(req, res, root) {
         case "jobs": return send(res, 200, { jobs: listJobs(root), catalog: JOBS });
         case "job-log": return send(res, 200, jobLog(root, q.get("unit") || "", Number(q.get("offset") || 0)));
         case "settings": return send(res, 200, { values: readSettings(root), schema: SETTINGS });
+        case "site-audit": {
+          // The Site audit page: the latest crawl (workers/utils/site-audit.mjs) and the history of all.
+          const dir = join(root, "workers", "logs", "seo", "audit");
+          const runs = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^\d{4}-.*\.json$/.test(f)).sort() : [];
+          const history = fs.existsSync(join(dir, "index.jsonl"))
+            ? fs.readFileSync(join(dir, "index.jsonl"), "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)).slice(-12) : [];
+          return send(res, 200, { latest: runs.length ? JSON.parse(fs.readFileSync(join(dir, runs.at(-1)), "utf8")) : null, history });
+        }
+        case "gsc": {
+          // The Search Console page: the saved report (workers/utils/gsc_report.py) for a range, and whether it can refresh.
+          const days = [7, 28, 90, 365].includes(Number(q.get("days"))) ? Number(q.get("days")) : 28;
+          const file = join(root, "workers", "logs", "seo", "gsc", `report-${days}.json`);
+          const key = envValue(root, "GSC_SERVICE_ACCOUNT_FILE").replace(/^~/, os.homedir());
+          return send(res, 200, { days, connected: !!key && fs.existsSync(key) && !!envValue(root, "GSC_SITE"), site: envValue(root, "GSC_SITE"),
+            report: fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null });
+        }
         case "llm-log": {
           // The Logs page: one day's LLM calls (workers/logs/llm/<day>.jsonl), newest first.
           const days = llmLogDays();
@@ -720,6 +740,12 @@ export async function handleDevAdmin(req, res, root) {
       }
       case "cron": return send(res, 200, { ok: true, output: await setCron(body.paused !== false) });
       case "settings": return send(res, 200, { ok: true, output: writeSettings(root, body.values || {}) });
+      case "gsc-refresh": {
+        // Fetch a fresh Search Console report for a range (free; about a minute, 60 edits compared included).
+        const days = [7, 28, 90, 365].includes(Number(body.days)) ? Number(body.days) : 28;
+        const r = await run(root, join(root, "workers", ".venv", "bin", "python"), [join(root, "workers", "utils", "gsc_report.py"), "--days", String(days)], 300_000);
+        return r.code === 0 ? send(res, 200, { ok: true, output: r.output }) : send(res, 400, { error: r.output.split("\n").at(-1) || "Search Console failed" });
+      }
       case "llm-model": {
         const id = String(body.model || "");
         const models = await llmModels(root).catch(() => []);
