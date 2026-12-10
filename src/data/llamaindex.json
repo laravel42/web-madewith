@@ -1,6 +1,6 @@
 {
   "slug": "llamaindex",
-  "scrapedAt": "2026-12-10T00:01:20.560453+00:00",
+  "scrapedAt": "2026-12-10T03:40:45.788550+00:00",
   "source": "scrapy-github",
   "totalRepos": 145,
   "projects": [
@@ -67,12 +67,12 @@
       "stars": 13867,
       "author": "StarTrail-org",
       "avatar": "https://avatars.githubusercontent.com/u/288858980?v=4",
-      "desc": "LEANN is a low-storage vector index that recomputes embeddings on demand and compresses proximity graphs, enabling up to 50× smaller indices while preserving state-of-the-art accuracy for RAG on personal devices.",
+      "desc": "LEANN is a low-storage vector index built with FastAPI, LangChain, LlamaIndex and Faiss that recomputes embeddings on demand to shrink index size by up to 50× while keeping state-of-the-art RAG accuracy.",
       "demo": "https://arxiv.org/abs/2506.08276",
       "repoUrl": "https://github.com/StarTrail-org/LEANN",
       "long1": "[MLsys2026 Best Paper]: https://arxiv.org/abs/2506.08276. RAG on Everything with LEANN. Enjoy 97% storage savings while running a fast, accurate, and 100% private RAG application on your personal device. Maintained by StarTrail-org on GitHub, where it has earned 13,867 stars from the community.",
       "long2": "It's actively developed around ai, faiss, langchain, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction  \nLEANN is a low-storage vector index designed to accelerate embedding-based vector search for recommendation and retrieval-augmented generation (RAG) workloads. It replaces stored embeddings with on-the-fly recomputation, allowing high-dimensional vectors to be queried without the large memory footprint typical of conventional indices. Developers building RAG pipelines or recommendation engines can deploy LEANN on personal devices or in edge environments where storage is limited.\n\n# Key Features  \n- **Storage efficiency** – Compresses proximity graph indices while preserving search accuracy, reducing index size by up to 50× compared with standard approaches.  \n- **On-the-fly embedding recomputation** – Eliminates the need to store high-dimensional embeddings, saving space and simplifying data pipelines.  \n- **Accuracy preservation** – Maintains state-of-the-art recall rates on real-world benchmarks, matching or exceeding conventional indices.  \n- **Latency parity** – Offers comparable query latency for RAG applications despite its compact representation.  \n- **Python-friendly API** – Integrates smoothly with popular libraries such as LangChain, LlamaIndex, and Faiss for vector search workflows.\n\n# Ecosystem and Community  \nLEANN is implemented in Python and designed to work alongside existing open-source tooling. It can be combined with:\n\n- **LangChain** for building conversational agents that rely on vector retrieval.  \n- **LlamaIndex** (formerly GPT-OSS) to index large text corpora before querying.  \n- **Faiss** as an optional backend for nearest-neighbor search when higher throughput is required.\n\nThe project encourages contributions through pull requests and issue discussions, fostering a collaborative environment focused on improving storage efficiency and expanding compatibility with other vector-search ecosystems.\n\n# Use Cases  \nLEANN is suited to scenarios where storage constraints or privacy requirements limit the use of traditional vector indices:\n\n- **Edge RAG deployments** – Run retrieval-augmented generation models on laptops or IoT devices without storing massive embedding tables.  \n- **Personal recommendation systems** – Build lightweight recommendation engines that can be updated locally while keeping memory usage minimal.  \n- **Privacy-first data pipelines** – Recompute embeddings from encrypted sources, reducing the risk of exposing high-dimensional vectors in storage.  \n- **Large-scale document search** – Index millions of text chunks with a fraction of the disk space normally needed, enabling faster scaling.",
+      "descriptionMd": "# Introduction\nLEANN is a low-storage vector index designed for developers building recommendation engines or retrieval-augmented generation (RAG) pipelines who need to run models on personal devices or edge environments. Built with FastAPI, LangChain, LlamaIndex and Faiss, it replaces stored embeddings with on-the-fly recomputation so that high-dimensional vectors can be queried without the large memory footprint typical of conventional indices.\n\nThe core idea is simple: instead of persisting every embedding vector in disk or RAM, LEANN stores only a compressed proximity graph. When a query arrives, it recomputes the necessary embeddings from the original text and traverses the graph to find nearest neighbours. This approach keeps storage minimal while preserving search accuracy.\n\n# Key Features\n- **Storage efficiency** – Compresses proximity-graph indices so that an index can be up to 50× smaller than standard approaches, freeing disk space on laptops or IoT devices.\n- **On-the-fly embedding recomputation** – Eliminates the need to store high-dimensional embeddings, simplifying data pipelines and reducing storage costs.\n- **Accuracy preservation** – Maintains state-of-the-art recall rates on real-world benchmarks, matching or exceeding conventional indices such as Faiss HNSW.\n- **Latency parity** – Delivers query latency comparable to larger indices because the compressed graph allows fast traversal after recomputation.\n- **Python-friendly API** – Exposes a simple Python interface that integrates seamlessly with LangChain, LlamaIndex and Faiss for end-to-end vector search workflows.\n- **FastAPI integration** – Provides an HTTP endpoint out of the box, enabling easy deployment as a microservice or edge function.\n\n# Ecosystem and Community\nLEANN is maintained by StarTrail-org and released under the MIT license. The project welcomes contributions through pull requests and issue discussions, fostering collaboration across the open-source vector-search community. It is designed to work alongside popular libraries:\n- **LangChain** – for building conversational agents that rely on vector retrieval.\n- **LlamaIndex** (formerly GPT-OSS) – to index large text corpora before querying.\n- **Faiss** – as an optional backend when higher throughput is required.\n\nThe repository hosts a FastAPI application that serves the index, and it can be combined with Ollama for local LLM inference, keeping the entire stack offline-first and privacy-friendly.\n\n# What people build with LEANN\n- **Edge RAG deployments** – Run retrieval-augmented generation models on laptops or IoT devices without storing massive embedding tables.\n- **Personal recommendation systems** – Build lightweight recommendation engines that can be updated locally while keeping memory usage minimal.\n- **Privacy-first data pipelines** – Recompute embeddings from encrypted sources, reducing the risk of exposing high-dimensional vectors in storage.\n- **Large-scale document search** – Index millions of text chunks with a fraction of the disk space normally needed, enabling faster scaling for internal knowledge bases or research archives.",
       "stack": [
         "Python",
         "Ai",
@@ -139,6 +139,8 @@
       "forks": 1296,
       "issues": 50,
       "watchers": 13855,
+      "seoTitle": "LEANN: Low-Storage Vector Index Built With FastAPI",
+      "seoDescription": "LEANN delivers a compact vector index that recomputes embeddings in real time, cutting storage needs by 50× without sacrificing accuracy.",
       "addedAt": "2026-07-15T22:28:33.149859+00:00"
     },
     {
@@ -417,7 +419,7 @@
       "slug": "nodetool",
       "name": "nodetool",
       "fullName": "nodetool-ai/nodetool",
-      "category": "AI & ML",
+      "category": "Apps",
       "relation": "built",
       "stars": 693,
       "author": "nodetool-ai",
@@ -435,7 +437,7 @@
         "Openai",
         "Ollama"
       ],
-      "updated": "today",
+      "updated": "yesterday",
       "pushedAt": "2026-12-09T14:24:33+00:00",
       "license": "AGPL-3.0",
       "langs": [
@@ -800,7 +802,7 @@
       "slug": "mcpadapt",
       "name": "mcpadapt",
       "fullName": "grll/mcpadapt",
-      "category": "AI & ML",
+      "category": "Libraries",
       "relation": "built",
       "stars": 426,
       "author": "grll",
@@ -872,15 +874,15 @@
       "slug": "openllmetry-js",
       "name": "openllmetry-js",
       "fullName": "traceloop/openllmetry-js",
-      "category": "AI & ML",
+      "category": "Libraries",
       "relation": "built",
-      "stars": 411,
+      "stars": 414,
       "author": "traceloop",
       "avatar": "https://avatars.githubusercontent.com/u/125419530?v=4",
       "desc": "Traceloop/openllmetry-js is a TypeScript SDK that adds OpenTelemetry-based observability to LLM applications, enabling automatic tracing and metrics for calls to models like OpenAI with minimal code.",
       "demo": "https://www.traceloop.com/openllmetry",
       "repoUrl": "https://github.com/traceloop/openllmetry-js",
-      "long1": "Sister project to OpenLLMetry, but in Typescript. Open-source observability for your LLM application, based on OpenTelemetry. Maintained by traceloop on GitHub, where it has earned 411 stars from the community.",
+      "long1": "Sister project to OpenLLMetry, but in Typescript. Open-source observability for your LLM application, based on OpenTelemetry. Maintained by traceloop on GitHub, where it has earned 414 stars from the community.",
       "long2": "It's actively developed around datascience, llmops, metrics, and is a solid reference for anyone building with these tools.",
       "descriptionMd": "# Introduction\nopenllmetry-js is an open-source observability library that adds OpenTelemetry instrumentation to JavaScript and TypeScript projects using large language models (LLMs). It enables developers to capture metrics, traces, and logs from LLM calls with just a few lines of code. The SDK works with popular runtimes such as Node.js and Next.js, making it suitable for server-side or edge deployments that need visibility into LLM operations.\n\n# Key Features\n- **Zero-config instrumentation** – initialize the SDK with `traceloop.initialize({ appName: \"your_app\" })` and decorate functions using `@traceloop.workflow(\"workflow_name\")`.  \n- **Automatic trace collection** – every decorated workflow automatically records start, end, and error events for OpenTelemetry exporters.  \n- **LLM integration** – the SDK is designed to wrap calls to any LLM client (e.g., OpenAI) so that completions are traced without modifying the underlying API logic.  \n- **TypeScript support** – fully typed decorators and helper functions simplify usage in strongly-typed codebases.  \n- **Cross-platform compatibility** – works with Node.js, Next.js, and any environment that supports the OpenTelemetry JavaScript SDK.\n\n# Ecosystem and Community\nopenllmetry-js is part of the Traceloop ecosystem, which includes a Python SDK for similar observability in Python projects. The library follows the OpenTelemetry specification, allowing integration with standard exporters such as Jaeger, Prometheus, or any OTLP-compatible backend. Documentation and examples are available on the project website, and community discussions can be found on the Traceloop GitHub repository.",
       "stack": [
@@ -1445,7 +1447,7 @@
         "Llm Security",
         "Memory Poisoning"
       ],
-      "updated": "today",
+      "updated": "yesterday",
       "pushedAt": "2026-12-09T12:39:20+00:00",
       "license": "Apache-2.0",
       "langs": [
@@ -1593,7 +1595,7 @@
       "slug": "corpusos",
       "name": "corpusos",
       "fullName": "Corpus-OS/corpusos",
-      "category": "AI & ML",
+      "category": "Libraries",
       "relation": "built",
       "stars": 207,
       "author": "Corpus-OS",
@@ -1705,7 +1707,7 @@
       "slug": "mcp-toolbox-sdk-python",
       "name": "mcp-toolbox-sdk-python",
       "fullName": "googleapis/mcp-toolbox-sdk-python",
-      "category": "AI & ML",
+      "category": "Libraries",
       "relation": "built",
       "stars": 193,
       "author": "googleapis",
@@ -2160,7 +2162,7 @@
       "slug": "llamaindex-rag-wsl-cuda",
       "name": "LlamaIndex-RAG-WSL-CUDA",
       "fullName": "marklysze/LlamaIndex-RAG-WSL-CUDA",
-      "category": "AI & ML",
+      "category": "Examples",
       "relation": "built",
       "stars": 133,
       "author": "marklysze",
@@ -2268,7 +2270,7 @@
       "slug": "novice-chatgpt",
       "name": "novice-ChatGPT",
       "fullName": "aiplaybookin/novice-ChatGPT",
-      "category": "AI & ML",
+      "category": "Examples",
       "relation": "listed",
       "stars": 122,
       "author": "aiplaybookin",
@@ -2509,7 +2511,7 @@
       "slug": "ingest-anything",
       "name": "ingest-anything",
       "fullName": "AstraBert/ingest-anything",
-      "category": "DevTools",
+      "category": "Libraries",
       "relation": "built",
       "stars": 93,
       "author": "AstraBert",
@@ -2581,7 +2583,7 @@
       "slug": "pdfmux",
       "name": "pdfmux",
       "fullName": "NameetP/pdfmux",
-      "category": "AI & ML",
+      "category": "Libraries",
       "relation": "built",
       "stars": 89,
       "author": "NameetP",
@@ -2599,8 +2601,8 @@
         "Ocr",
         "Pdf"
       ],
-      "updated": "2 weeks ago",
-      "pushedAt": "2026-11-24T11:25:00+00:00",
+      "updated": "yesterday",
+      "pushedAt": "2026-12-09T09:13:06+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -2722,7 +2724,7 @@
         "Crewai",
         "Langgraph"
       ],
-      "updated": "5 days ago",
+      "updated": "6 days ago",
       "pushedAt": "2026-12-04T14:29:12+00:00",
       "license": "MIT",
       "langs": [
@@ -2845,7 +2847,7 @@
       "slug": "mcp-toolbox-sdk-js",
       "name": "mcp-toolbox-sdk-js",
       "fullName": "googleapis/mcp-toolbox-sdk-js",
-      "category": "AI & ML",
+      "category": "Libraries",
       "relation": "listed",
       "stars": 78,
       "author": "googleapis",
@@ -2863,8 +2865,8 @@
         "Langchain",
         "Langchain Js"
       ],
-      "updated": "1 week ago",
-      "pushedAt": "2026-12-01T05:25:47+00:00",
+      "updated": "yesterday",
+      "pushedAt": "2026-12-09T06:22:07+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -2885,6 +2887,10 @@
       ],
       "versions": [
         {
+          "url": "https://github.com/googleapis/mcp-toolbox-sdk-js/releases/tag/core-v1.2.1",
+          "name": "core-v1.2.1"
+        },
+        {
           "url": "https://github.com/googleapis/mcp-toolbox-sdk-js/releases/tag/adk-v1.2.0",
           "name": "adk-v1.2.0"
         },
@@ -2899,10 +2905,6 @@
         {
           "url": "https://github.com/googleapis/mcp-toolbox-sdk-js/releases/tag/core-v1.1.0",
           "name": "core-v1.1.0"
-        },
-        {
-          "url": "https://github.com/googleapis/mcp-toolbox-sdk-js/releases/tag/adk-v1.0.0",
-          "name": "adk-v1.0.0"
         }
       ],
       "topics": [
@@ -2921,10 +2923,90 @@
       "addedAt": "2026-07-15T22:28:33.149859+00:00"
     },
     {
+      "slug": "opendockit",
+      "name": "OpenDocKit",
+      "fullName": "hyeonsang010716/OpenDocKit",
+      "category": "Libraries",
+      "relation": "built",
+      "stars": 77,
+      "author": "hyeonsang010716",
+      "avatar": "https://avatars.githubusercontent.com/u/67507183?u=a827e65e516c381ccade4d136d591f3fcd03939c&v=4",
+      "desc": "OpenDocKit converts PDFs, Office files, HWP/HWPX, OpenDocument, RTF, EPUB, HTML, emails and images into clean, LLM-ready Markdown using a single Python function without GPUs or model downloads.",
+      "demo": "https://pypi.org/project/opendockit/",
+      "repoUrl": "https://github.com/hyeonsang010716/OpenDocKit",
+      "long1": "Convert PDF, Office, HWP/HWPX, OpenDocument, RTF, EPUB, HTML, email and images into clean, LLM-ready Markdown. Maintained by hyeonsang010716 on GitHub, where it has earned 77 stars from the community.",
+      "long2": "It's actively developed around document-conversion, document-parsing, docx, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nOpenDocKit is a Python library that converts PDFs, Office files, HWP/HWPX, OpenDocument, RTF, EPUB, HTML, emails and images into clean, LLM-ready Markdown. It focuses on preserving document structure—headings, tables, lists, footnotes, equations—and handling real-world file quirks such as merged cells, multi-column PDFs, borderless tables, nested SmartArt, and Korean office formats. The library is designed for developers who need deterministic, offline conversion without GPU or large model downloads.\n\n# Key Features\n- **Broad format support** – PDF, DOCX, PPTX, XLSX, HWP/HWPX, ODF, RTF, EPUB, HTML, email, images.\n- **Structure preservation** – headings, tables (including merged cells and nested lists), footnotes, speaker notes, charts as data tables, SmartArt as nested lists, equations converted to LaTeX.\n- **Korean document handling** – a from-scratch HWP 5.x parser with CP949 detection, NFC normalization, and form-heavy table support.\n- **Content detection by type** – files are read according to their actual content rather than file extension; warnings report mismatches.\n- **Safe on untrusted uploads** – bounded memory/time limits, isolated worker processes, protection against zip bombs and runaway merged-cell counts.\n- **Vision model integration** – optional image description or transcription using OpenAI, Claude, or Gemini; images are replaced with `[Image]` placeholders in the Markdown output.\n- **Hard character budget** – `max_chars` stops processing before truncation, saving parsing time and vision calls for oversized files.\n- **One-line API** – a single function call (`convert_file`) returns a result object with `.text`, `.sections`, `.warnings`, and image data.\n- **Extensible loaders** – ready-made loaders for LangChain, LlamaIndex, LightRAG, MCP server, Open WebUI, Dify, Hermes Agent, and Claude Code.\n\n# Ecosystem and Community\nOpenDocKit ships with optional integrations that add functionality without pulling heavy dependencies. Install the extras to enable specific features:\n- `opendockit[openai]`, `[anthropic]`, or `[gemini]` for vision model support.\n- `opendockit[langchain]` and `opendockit[llamaindex]` provide loaders that return documents compatible with those frameworks.\n- `opendockit[lightrag]` adds a parser engine for LightRAG.\n- `opendockit[mcp]` starts an MCP server so agents can read Markdown documents directly.\n- `opendockit[open-webui]` supplies a document loader for Open WebUI.\n\nThe library is MIT licensed and includes permissive dependencies (no GPU, no ML models). Optional LibreOffice installation expands support to legacy `.doc` and `.ppt` files, preserving pictures, headers, footers, and charts. Documentation covers command-line usage, async conversion with vision models, and server deployment via `opendockit-mcp`. Community interaction occurs through the project's GitHub repository, where issues and pull requests are managed.\n\n# Use Cases\n- **LLM-ready document ingestion** – Convert complex reports, presentations, or academic papers into Markdown that preserves structure for retrieval-augmented generation.\n- **Korean office automation** – Process HWP/HWPX files from Korean businesses while maintaining tables and equations.\n- **Image-rich content extraction** – Describe or transcribe images in PDFs or slides using OpenAI, Claude, or Gemini, integrating the results into the Markdown text.\n- **Agent document access** – Run an MCP server so conversational agents can read documents as clean Markdown without additional parsing logic.\n- **Batch conversion pipelines** – Use the command-line interface to process large collections of files, outputting JSON metadata, character counts, or writing Markdown directly to disk.\n\nThese scenarios demonstrate how OpenDocKit serves developers needing reliable, offline document conversion for downstream language-model workflows.",
+      "stack": [
+        "Python",
+        "Document Conversion",
+        "Document Parsing",
+        "Docx",
+        "Hwp"
+      ],
+      "updated": "yesterday",
+      "pushedAt": "2026-12-09T09:36:02+00:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Python",
+          "pct": 63,
+          "size": 0
+        },
+        {
+          "name": "Rich Text Format",
+          "pct": 37,
+          "size": 0
+        },
+        {
+          "name": "Rust",
+          "pct": 0,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/hyeonsang010716/OpenDocKit/releases/tag/v0.4.1",
+          "name": "v0.4.1"
+        },
+        {
+          "url": "https://github.com/hyeonsang010716/OpenDocKit/releases/tag/v0.4.0",
+          "name": "v0.4.0"
+        },
+        {
+          "url": "https://github.com/hyeonsang010716/OpenDocKit/releases/tag/v0.3.16",
+          "name": "v0.3.16"
+        },
+        {
+          "url": "https://github.com/hyeonsang010716/OpenDocKit/releases/tag/v0.3.15",
+          "name": "v0.3.15"
+        },
+        {
+          "url": "https://github.com/hyeonsang010716/OpenDocKit/releases/tag/v0.3.14",
+          "name": "v0.3.14"
+        }
+      ],
+      "topics": [
+        "document-conversion",
+        "document-parsing",
+        "docx",
+        "hwp",
+        "hwpx",
+        "llm",
+        "markdown",
+        "pdf",
+        "pptx",
+        "python",
+        "rag",
+        "xlsx"
+      ],
+      "addedAt": "2026-12-04T00:14:59.869704+00:00"
+    },
+    {
       "slug": "llama-index-javascript",
       "name": "llama-index-javascript",
       "fullName": "Azure-Samples/llama-index-javascript",
-      "category": "AI & ML",
+      "category": "Templates",
       "relation": "built",
       "stars": 76,
       "author": "Azure-Samples",
@@ -2990,90 +3072,10 @@
       "addedAt": "2026-07-15T22:28:33.149859+00:00"
     },
     {
-      "slug": "opendockit",
-      "name": "OpenDocKit",
-      "fullName": "hyeonsang010716/OpenDocKit",
-      "category": "AI & ML",
-      "relation": "built",
-      "stars": 69,
-      "author": "hyeonsang010716",
-      "avatar": "https://avatars.githubusercontent.com/u/67507183?u=a827e65e516c381ccade4d136d591f3fcd03939c&v=4",
-      "desc": "OpenDocKit converts PDFs, Office files, HWP/HWPX, OpenDocument, RTF, EPUB, HTML, emails and images into clean, LLM-ready Markdown using a single Python function without GPUs or model downloads.",
-      "demo": "https://pypi.org/project/opendockit/",
-      "repoUrl": "https://github.com/hyeonsang010716/OpenDocKit",
-      "long1": "Convert PDF, Office, HWP/HWPX, OpenDocument, RTF, EPUB, HTML, email and images into clean, LLM-ready Markdown. Maintained by hyeonsang010716 on GitHub, where it has earned 69 stars from the community.",
-      "long2": "It's actively developed around document-conversion, document-parsing, docx, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nOpenDocKit is a Python library that converts PDFs, Office files, HWP/HWPX, OpenDocument, RTF, EPUB, HTML, emails and images into clean, LLM-ready Markdown. It focuses on preserving document structure—headings, tables, lists, footnotes, equations—and handling real-world file quirks such as merged cells, multi-column PDFs, borderless tables, nested SmartArt, and Korean office formats. The library is designed for developers who need deterministic, offline conversion without GPU or large model downloads.\n\n# Key Features\n- **Broad format support** – PDF, DOCX, PPTX, XLSX, HWP/HWPX, ODF, RTF, EPUB, HTML, email, images.\n- **Structure preservation** – headings, tables (including merged cells and nested lists), footnotes, speaker notes, charts as data tables, SmartArt as nested lists, equations converted to LaTeX.\n- **Korean document handling** – a from-scratch HWP 5.x parser with CP949 detection, NFC normalization, and form-heavy table support.\n- **Content detection by type** – files are read according to their actual content rather than file extension; warnings report mismatches.\n- **Safe on untrusted uploads** – bounded memory/time limits, isolated worker processes, protection against zip bombs and runaway merged-cell counts.\n- **Vision model integration** – optional image description or transcription using OpenAI, Claude, or Gemini; images are replaced with `[Image]` placeholders in the Markdown output.\n- **Hard character budget** – `max_chars` stops processing before truncation, saving parsing time and vision calls for oversized files.\n- **One-line API** – a single function call (`convert_file`) returns a result object with `.text`, `.sections`, `.warnings`, and image data.\n- **Extensible loaders** – ready-made loaders for LangChain, LlamaIndex, LightRAG, MCP server, Open WebUI, Dify, Hermes Agent, and Claude Code.\n\n# Ecosystem and Community\nOpenDocKit ships with optional integrations that add functionality without pulling heavy dependencies. Install the extras to enable specific features:\n- `opendockit[openai]`, `[anthropic]`, or `[gemini]` for vision model support.\n- `opendockit[langchain]` and `opendockit[llamaindex]` provide loaders that return documents compatible with those frameworks.\n- `opendockit[lightrag]` adds a parser engine for LightRAG.\n- `opendockit[mcp]` starts an MCP server so agents can read Markdown documents directly.\n- `opendockit[open-webui]` supplies a document loader for Open WebUI.\n\nThe library is MIT licensed and includes permissive dependencies (no GPU, no ML models). Optional LibreOffice installation expands support to legacy `.doc` and `.ppt` files, preserving pictures, headers, footers, and charts. Documentation covers command-line usage, async conversion with vision models, and server deployment via `opendockit-mcp`. Community interaction occurs through the project's GitHub repository, where issues and pull requests are managed.\n\n# Use Cases\n- **LLM-ready document ingestion** – Convert complex reports, presentations, or academic papers into Markdown that preserves structure for retrieval-augmented generation.\n- **Korean office automation** – Process HWP/HWPX files from Korean businesses while maintaining tables and equations.\n- **Image-rich content extraction** – Describe or transcribe images in PDFs or slides using OpenAI, Claude, or Gemini, integrating the results into the Markdown text.\n- **Agent document access** – Run an MCP server so conversational agents can read documents as clean Markdown without additional parsing logic.\n- **Batch conversion pipelines** – Use the command-line interface to process large collections of files, outputting JSON metadata, character counts, or writing Markdown directly to disk.\n\nThese scenarios demonstrate how OpenDocKit serves developers needing reliable, offline document conversion for downstream language-model workflows.",
-      "stack": [
-        "Python",
-        "Document Conversion",
-        "Document Parsing",
-        "Docx",
-        "Hwp"
-      ],
-      "updated": "6 days ago",
-      "pushedAt": "2026-12-03T21:45:58+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 61,
-          "size": 0
-        },
-        {
-          "name": "Rich Text Format",
-          "pct": 39,
-          "size": 0
-        },
-        {
-          "name": "Rust",
-          "pct": 0,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/hyeonsang010716/OpenDocKit/releases/tag/v0.4.0",
-          "name": "v0.4.0"
-        },
-        {
-          "url": "https://github.com/hyeonsang010716/OpenDocKit/releases/tag/v0.3.16",
-          "name": "v0.3.16"
-        },
-        {
-          "url": "https://github.com/hyeonsang010716/OpenDocKit/releases/tag/v0.3.15",
-          "name": "v0.3.15"
-        },
-        {
-          "url": "https://github.com/hyeonsang010716/OpenDocKit/releases/tag/v0.3.14",
-          "name": "v0.3.14"
-        },
-        {
-          "url": "https://github.com/hyeonsang010716/OpenDocKit/releases/tag/v0.3.13",
-          "name": "v0.3.13"
-        }
-      ],
-      "topics": [
-        "document-conversion",
-        "document-parsing",
-        "docx",
-        "hwp",
-        "hwpx",
-        "llm",
-        "markdown",
-        "pdf",
-        "pptx",
-        "python",
-        "rag",
-        "xlsx"
-      ],
-      "addedAt": "2026-12-04T00:14:59.869704+00:00"
-    },
-    {
       "slug": "nopii",
       "name": "NoPII",
       "fullName": "Enigma-Vault/NoPII",
-      "category": "AI & ML",
+      "category": "Apps",
       "relation": "listed",
       "stars": 68,
       "author": "Enigma-Vault",
@@ -3320,7 +3322,7 @@
       "slug": "langgraph-ai-interview-agent",
       "name": "langgraph-AI-interview-agent",
       "fullName": "zzzlip/langgraph-AI-interview-agent",
-      "category": "AI & ML",
+      "category": "Apps",
       "relation": "built",
       "stars": 58,
       "author": "zzzlip",
@@ -3563,7 +3565,7 @@
       "slug": "watsonx-developer-hub",
       "name": "watsonx-developer-hub",
       "fullName": "IBM/watsonx-developer-hub",
-      "category": "AI & ML",
+      "category": "Docs",
       "relation": "listed",
       "stars": 51,
       "author": "IBM",
@@ -3581,8 +3583,8 @@
         "Autogen",
         "Beeai"
       ],
-      "updated": "1 week ago",
-      "pushedAt": "2026-11-30T13:53:56+00:00",
+      "updated": "3 days ago",
+      "pushedAt": "2026-12-07T07:19:09+00:00",
       "license": "Apache-2.0",
       "langs": [
         {
@@ -3624,7 +3626,7 @@
       "slug": "rag-learning",
       "name": "RAG-learning",
       "fullName": "BeamusWayne/RAG-learning",
-      "category": "AI & ML",
+      "category": "Examples",
       "relation": "built",
       "stars": 50,
       "author": "BeamusWayne",
@@ -3817,7 +3819,7 @@
       "slug": "llm-ollama-llamaindex-bootstrap",
       "name": "llm-ollama-llamaindex-bootstrap",
       "fullName": "tyrell/llm-ollama-llamaindex-bootstrap",
-      "category": "AI & ML",
+      "category": "Templates",
       "relation": "built",
       "stars": 49,
       "author": "tyrell",
@@ -4236,7 +4238,7 @@
       "slug": "ragformation",
       "name": "RAGformation",
       "fullName": "RAGformation/RAGformation",
-      "category": "AI & ML",
+      "category": "Apps",
       "relation": "built",
       "stars": 36,
       "author": "RAGformation",
@@ -4478,7 +4480,7 @@
       "slug": "resume-matcher",
       "name": "resume-matcher",
       "fullName": "AstraBert/resume-matcher",
-      "category": "AI & ML",
+      "category": "Apps",
       "relation": "built",
       "stars": 30,
       "author": "AstraBert",
@@ -5061,7 +5063,7 @@
       "slug": "rag-tui",
       "name": "rag-tui",
       "fullName": "rasinmuhammed/rag-tui",
-      "category": "AI & ML",
+      "category": "DevTools",
       "relation": "works",
       "stars": 21,
       "author": "rasinmuhammed",
@@ -5139,7 +5141,7 @@
       "slug": "llamaindex-rag",
       "name": "llamaindex_rag",
       "fullName": "rogers0602/llamaindex_rag",
-      "category": "AI & ML",
+      "category": "APIs",
       "relation": "built",
       "stars": 21,
       "author": "rogers0602",
@@ -5827,7 +5829,7 @@
       "slug": "rag-performance",
       "name": "RAG-Performance",
       "fullName": "SciPhi-AI/RAG-Performance",
-      "category": "AI & ML",
+      "category": "Testing",
       "relation": "built",
       "stars": 18,
       "author": "SciPhi-AI",
@@ -6085,7 +6087,7 @@
       "slug": "llama-index-zoom-assistant",
       "name": "llama_index_zoom_assistant",
       "fullName": "TuanaCelik/llama_index_zoom_assistant",
-      "category": "AI & ML",
+      "category": "Real-time",
       "relation": "built",
       "stars": 15,
       "author": "TuanaCelik",
@@ -6102,7 +6104,7 @@
         "Llamaindex",
         "Llm"
       ],
-      "updated": "1 year ago",
+      "updated": "2 years ago",
       "pushedAt": "2025-06-10T13:41:56+00:00",
       "license": "—",
       "langs": [
@@ -6250,7 +6252,7 @@
       "slug": "llama-index-vector-search-javascript",
       "name": "llama-index-vector-search-javascript",
       "fullName": "Azure-Samples/llama-index-vector-search-javascript",
-      "category": "AI & ML",
+      "category": "Examples",
       "relation": "built",
       "stars": 15,
       "author": "Azure-Samples",
@@ -6658,7 +6660,7 @@
       "slug": "rag-framework-evaluation",
       "name": "RAG-Framework-Evaluation",
       "fullName": "oztrkoguz/RAG-Framework-Evaluation",
-      "category": "AI & ML",
+      "category": "Testing",
       "relation": "listed",
       "stars": 14,
       "author": "oztrkoguz",
@@ -6710,7 +6712,7 @@
       "slug": "ai-agent-architecture-patterns",
       "name": "ai-agent-architecture-patterns",
       "fullName": "devwithmohit/ai-agent-architecture-patterns",
-      "category": "AI & ML",
+      "category": "Docs",
       "relation": "listed",
       "stars": 13,
       "author": "devwithmohit",
@@ -7101,7 +7103,7 @@
       "slug": "mdkeychunker",
       "name": "MDKeyChunker",
       "fullName": "bhavik-mangla/MDKeyChunker",
-      "category": "AI & ML",
+      "category": "Libraries",
       "relation": "built",
       "stars": 11,
       "author": "bhavik-mangla",
@@ -7343,7 +7345,7 @@
       "slug": "sulci-oss",
       "name": "sulci-oss",
       "fullName": "sulci-io/sulci-oss",
-      "category": "AI & ML",
+      "category": "Libraries",
       "relation": "built",
       "stars": 11,
       "author": "sulci-io",
@@ -7422,7 +7424,7 @@
       "slug": "rag-api",
       "name": "rag-api",
       "fullName": "iamarunbrahma/rag-api",
-      "category": "AI & ML",
+      "category": "APIs",
       "relation": "built",
       "stars": 11,
       "author": "iamarunbrahma",
@@ -7478,7 +7480,7 @@
       "slug": "browser-ai",
       "name": "browser-ai",
       "fullName": "AstraBert/browser-ai",
-      "category": "AI & ML",
+      "category": "Apps",
       "relation": "built",
       "stars": 10,
       "author": "AstraBert",
@@ -7521,7 +7523,7 @@
       "slug": "llamaindex-rag-linux-cuda",
       "name": "LlamaIndex-RAG-Linux-CUDA",
       "fullName": "marklysze/LlamaIndex-RAG-Linux-CUDA",
-      "category": "AI & ML",
+      "category": "Examples",
       "relation": "built",
       "stars": 10,
       "author": "marklysze",
@@ -7768,7 +7770,7 @@
       "slug": "recollect",
       "name": "recollect",
       "fullName": "cobusgreyling/recollect",
-      "category": "AI & ML",
+      "category": "Libraries",
       "relation": "built",
       "stars": 10,
       "author": "cobusgreyling",
@@ -7831,7 +7833,7 @@
       "slug": "tokensense",
       "name": "Tokensense",
       "fullName": "SahilSelokar/Tokensense",
-      "category": "AI & ML",
+      "category": "Libraries",
       "relation": "built",
       "stars": 10,
       "author": "SahilSelokar",
@@ -7888,7 +7890,7 @@
       "slug": "complydoc",
       "name": "complydoc",
       "fullName": "complydoc/complydoc",
-      "category": "AI & ML",
+      "category": "DevTools",
       "relation": "built",
       "stars": 10,
       "author": "complydoc",

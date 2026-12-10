@@ -1,8 +1,8 @@
 {
   "slug": "go",
-  "scrapedAt": "2026-12-10T00:01:23.737503+00:00",
+  "scrapedAt": "2026-12-10T03:40:48.874221+00:00",
   "source": "scrapy-github",
-  "totalRepos": 133,
+  "totalRepos": 136,
   "projects": [
     {
       "slug": "fiber",
@@ -25,7 +25,7 @@
         "Fiber",
         "Web"
       ],
-      "updated": "today",
+      "updated": "yesterday",
       "pushedAt": "2026-12-09T15:13:13+00:00",
       "license": "MIT",
       "langs": [
@@ -422,7 +422,7 @@
       "slug": "gluetun",
       "name": "gluetun",
       "fullName": "passteque/gluetun",
-      "category": "DevTools",
+      "category": "Apps",
       "relation": "built",
       "stars": 16294,
       "author": "passteque",
@@ -504,7 +504,7 @@
         "Html Parsing",
         "Goquery"
       ],
-      "updated": "today",
+      "updated": "yesterday",
       "pushedAt": "2026-12-09T14:41:11+00:00",
       "license": "BSD-3-Clause",
       "langs": [
@@ -566,12 +566,12 @@
       "stars": 13152,
       "author": "89luca89",
       "avatar": "https://avatars.githubusercontent.com/u/598882?v=4",
-      "desc": "Distrobox lets users run any Linux distribution inside a terminal container using Podman, Docker or Lilipod, sharing the host’s HOME, storage, USB devices, graphics and audio for seamless integration.",
+      "desc": "distrobox is a Go-built terminal container tool for developers that lets you run any Linux distribution inside the current shell while sharing HOME, graphics, audio and USB devices.",
       "demo": "https://distrobox.it/",
       "repoUrl": "https://github.com/89luca89/distrobox",
       "long1": "Use any linux distribution inside your terminal. Enable both backward and forward compatibility with software and freedom to use whatever distribution you’re more comfortable with. Mirror available at: https://gitlab.com/89luca89/distrobox. Maintained by 89luca89 on GitHub, where it has earned 13,152 stars from the community.",
       "long2": "It's actively developed around almalinux, alpine, archlinux, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction  \nDistrobox is a command-line tool that lets you run any Linux distribution inside your current terminal session. By wrapping podman, Docker or lilipod, it creates containers that are tightly integrated with the host: the user’s HOME directory, X11/Wayland sockets, audio, USB devices and systemd journal are all shared automatically. Distrobox is aimed at developers, testers and power users who need a mutable environment on an immutable OS such as Fedora Silverblue or SteamOS, or who want to mix stable base systems with bleeding-edge tools without leaving the terminal.\n\n# Key Features  \n- **Container creation and management** – `distrobox-create`, `distrobox-enter`, `distrobox-ephemeral`, `distrobox-list`, `distrobox-rm` and `distrobox-stop` provide a full lifecycle for containers.  \n- **Fast entry** – Benchmarks show that entering a container takes under 400 ms on modest hardware, making it practical as a default terminal environment.  \n- **Host integration** – The container shares the user’s HOME, external storage, USB devices, graphical sockets (X11/Wayland), audio and SSH agent. It also mounts `/dev` and the udev database for device access.  \n- **POSIX-sh implementation** – Written in plain shell, Distrobox runs on any distribution that supports podman or Docker without requiring additional dependencies beyond a POSIX shell interpreter.  \n- **Application entry generation** – `distrobox-generate-entry` creates desktop entries so containers appear in the host’s application launcher.  \n- **Export and host execution** – Inside a container, `distrobox-export` can move applications back to the host, while `distrobox-host-exec` runs host commands from within the container.\n\n# Ecosystem and Community  \nThe project is maintained on GitHub under 89luca89/distrobox. Its documentation lives in the repository and on https://distrobox.it, covering installation, configuration, troubleshooting and advanced usage such as running Wayland or X11 applications, using GPU support with nvidia-container-toolkit, or integrating VS Code. Community discussion occurs via a Matrix room and Telegram group, where users share tips and report issues. The tool is compatible with a wide range of container managers (podman, Docker, lilipod) and host distributions including Debian, Ubuntu, Fedora, Arch Linux, CentOS, AlmaLinux, Rocky Linux, openSUSE, and others.\n\n# Use Cases  \n- **Immutable OS development** – Run a mutable environment on Fedora Silverblue or Endless OS without leaving the terminal.  \n- **Cross-distribution testing** – Spin up containers of Debian, Arch, or openSUSE to test software across distros from a single host.  \n- **Graphics and audio workflows** – Share Wayland/X11 sockets and audio devices so GUI applications run inside the container while appearing on the host desktop.  \n- **USB device access** – Mount external USB sticks directly into the container for data transfer or development.  \n- **Container-based IDEs** – Launch VS Code or other editors from a container entry, keeping dependencies isolated yet accessible.  \n- **Gaming on Steam Deck** – Use Distrobox to run different Linux distributions or graphics stacks without reinstalling the system.  \n- **Temporary environments** – `distrobox-ephemeral` creates disposable containers that are destroyed automatically after exiting.",
+      "descriptionMd": "# Introduction\nDistrobox is a command-line utility written in Go that creates lightweight containers around Podman, Docker or Lilipod. It targets developers, testers and power users who need a mutable environment on an immutable OS such as Fedora Silverblue or SteamOS, or who want to mix stable base systems with bleeding-edge tools without leaving the terminal.\n\nThe tool wraps container runtimes to expose the host’s HOME directory, X11/Wayland sockets, audio devices, USB peripherals and systemd journal inside the container. Users launch a new shell session that behaves like a native installation of any distribution, while all files remain on the host.\n\n# Key Features\n- **Container lifecycle** – Commands such as `create`, `enter`, `ephemeral`, `list`, `rm` and `stop` manage containers from creation to deletion.\n- **Fast entry** – Benchmarks show that entering a container takes under 400 ms on modest hardware, making it practical as a default terminal environment.\n- **Host integration** – The container shares the user’s HOME, external storage, USB devices, graphical sockets (X11/Wayland), audio and SSH agent, while mounting `/dev` and the udev database for device access.\n- **Cross-runtime support** – Works with Podman, Docker or Lilipod on any distribution that provides a POSIX shell interpreter.\n- **Desktop integration** – `generate-entry` creates desktop entries so containers appear in the host’s application launcher.\n- **Export and host execution** – Inside a container, `export` moves applications back to the host, while `host-exec` runs host commands from within the container.\n\n# Ecosystem and Community\nThe project is maintained by 89luca89 on GitHub (repo 89luca89/distrobox) and is released under the GPL-3.0 license. The repository contains full documentation, installation guides and advanced usage examples for Wayland/X11, GPU support via nvidia-container-toolkit, and VS Code integration. Community discussion occurs in a Matrix room and a Telegram group where users share tips and report issues. Distrobox is compatible with podman, Docker or Lilipod on Debian, Ubuntu, Fedora, Arch Linux, CentOS, AlmaLinux, Rocky Linux, openSUSE and other distributions.\n\n# What people build with distrobox\n- **Immutable OS development** – Run a mutable environment on Fedora Silverblue or Endless OS without leaving the terminal.\n- **Cross-distribution testing** – Spin up containers of Debian, Arch, or openSUSE to test software across distros from a single host.\n- **Graphics and audio workflows** – Share Wayland/X11 sockets and audio devices so GUI applications run inside the container while appearing on the host desktop.\n- **USB device access** – Mount external USB sticks directly into the container for data transfer or development.\n- **Container-based IDEs** – Launch VS Code or other editors from a container entry, keeping dependencies isolated yet accessible.\n- **Gaming on Steam Deck** – Use distrobox to run different Linux distributions or graphics stacks without reinstalling the system.\n- **Temporary environments** – `ephemeral` creates disposable containers that are destroyed automatically after exiting.",
       "stack": [
         "Go",
         "Almalinux",
@@ -630,6 +630,8 @@
       "forks": 562,
       "issues": 151,
       "watchers": 59,
+      "seoTitle": "distrobox: terminal container tool built with Go",
+      "seoDescription": "Distrobox lets developers run any Linux distribution inside a terminal container, sharing HOME, graphics and USB devices.",
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -641,12 +643,12 @@
       "stars": 10959,
       "author": "getlago",
       "avatar": "https://avatars.githubusercontent.com/u/75492405?v=4",
-      "desc": "Lago is an open-source cloud billing platform that tracks AI token usage, manages subscriptions and pricing plans, applies prepaid credits, and generates detailed invoices and revenue reports for customers.",
+      "desc": "lago is an open-source SaaS billing platform built in Go that tracks AI token usage, manages subscriptions and pricing plans, applies prepaid credits, and generates detailed invoices and revenue reports for customers.",
       "demo": "https://www.getlago.com",
       "repoUrl": "https://github.com/getlago/lago",
       "long1": "Open Source Metering and Usage Based Billing API ⭐️ Consumption tracking, Subscription management, Pricing iterations, Payment orchestration & Revenue analytics. Maintained by getlago on GitHub, where it has earned 10,959 stars from the community.",
       "long2": "It's actively developed around billing, fintech, invoices, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nLago is an open-source cloud billing platform that turns AI token usage, subscriptions, and hybrid pricing into automated invoices. It captures input, output, and cached tokens from models like OpenAI, Anthropic, Google Gemini, and Mistral, then applies rates, prepaid credits, and subscription fees to generate itemized bills. Lago is designed for fintech teams, SaaS founders, and enterprises that need granular usage data, real-time credit balances, and a single source of truth for revenue reporting.\n\n# Key Features\n- **Usage metering** – Capture every token type (input, output, cached) across multiple AI providers and gateways.\n- **Dynamic pricing** – Set per-token rates, apply prepaid credits, and combine subscription fees with usage charges on the same invoice.\n- **Real-time wallets** – Wallet balances refresh within a second of new events, enabling live dashboards and balance alerts.\n- **Self-hosted deployment** – Run Lago on-premises or in any VPC; full control over data and compliance.\n- **Role-based access control** – Define user roles and permissions for secure administration.\n- **AI assistants** – Natural-language agents help with invoices, subscriptions, and financial reports.\n- **Integrations** – Connect to AI providers (OpenAI, Anthropic, Google Gemini, Mistral), gateways (Ramp Router, Databricks), payment processors, accounting systems, CRMs, and data warehouses.\n\n# Ecosystem and Community\nLago is maintained under the GitHub organization `getlago`. The repository hosts a comprehensive CLI for managing plans and events, a JSON schema for plan definitions, and documentation covering ingestion, pricing, invoicing, and wallet management. The project integrates with popular AI stacks and supports custom connectors via its SDK. Users can contribute through issue reports, pull requests, or by extending the integration catalog.\n\n# Use Cases\n- **AI SaaS billing** – Companies like CoreWeave, Mistral AI, and PayPal use Lago to meter token usage and bill customers without building a billing service.\n- **Hybrid pricing models** – Combine subscription fees with per-token charges for products that offer both fixed plans and usage tiers.\n- **Real-time revenue dashboards** – Finance teams pull live wallet balances and MRR reports to monitor cash flow and forecast revenue.\n- **Compliance-heavy environments** – Deploy Lago on-premises to keep data within regulated jurisdictions while still automating billing.",
+      "descriptionMd": "# Introduction\nLago is an open-source SaaS billing platform written in Go. It is designed for fintech teams, SaaS founders and enterprises that need granular usage data, real-time credit balances and a single source of truth for revenue reporting. Lago ingests token events from AI providers such as OpenAI, Anthropic, Google Gemini and Mistral, applies per-token rates, prepaid credits and subscription fees, and produces itemised invoices.\n\n# Key Features\n- **Usage metering** – Captures every token type (input, output, cached) across multiple AI providers and gateways. \n- **Dynamic pricing** – Set per-token rates, apply prepaid credits and combine subscription fees with usage charges on the same invoice. \n- **Real-time wallets** – Wallet balances refresh within a second of new events, enabling live dashboards and balance alerts. \n- **Self-hosted deployment** – Run Lago on-premises or in any VPC; full control over data and compliance. \n- **Role-based access control** – Define user roles and permissions for secure administration. \n- **AI assistants** – Natural-language agents help with invoices, subscriptions and financial reports. \n- **Integrations** – Connect to AI providers (OpenAI, Anthropic, Google Gemini, Mistral), gateways (Ramp Router, Databricks), payment processors, accounting systems, CRMs and data warehouses.\n\n# Ecosystem and Community\nLago is maintained by the GitHub organization `getlago`. The repository contains a comprehensive CLI for managing plans and events, a JSON schema for plan definitions, and documentation covering ingestion, pricing, invoicing and wallet management. Lago is released under the AGPL-3.0 license, making it free to use and modify while requiring derivative works to remain open source. Contributions come through issue reports, pull requests or by extending the integration catalog. The project also offers a Go SDK for building custom connectors.\n\n# What people build with lago\n- **AI SaaS billing** – Companies such as CoreWeave, Mistral AI and PayPal use Lago to meter token usage and bill customers without building a billing service from scratch. \n- **Hybrid pricing models** – Businesses combine subscription fees with per-token charges for products that offer both fixed plans and usage tiers. \n- **Real-time revenue dashboards** – Finance teams pull live wallet balances and MRR reports to monitor cash flow and forecast revenue. \n- **Compliance-heavy environments** – Deploy Lago on-premises to keep data within regulated jurisdictions while still automating billing.",
       "stack": [
         "Go",
         "Billing",
@@ -724,6 +726,8 @@
       "forks": 811,
       "issues": 20,
       "watchers": 49,
+      "seoTitle": "lago: Open-Source Metering & Billing Platform in Go",
+      "seoDescription": "Lago is an open-source Go platform that meters AI usage, manages subscriptions and pricing, applies prepaid credits.",
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -735,12 +739,12 @@
       "stars": 8389,
       "author": "hatchet-dev",
       "avatar": "https://avatars.githubusercontent.com/u/118301880?v=4",
-      "desc": "Hatchet is an orchestration layer that routes background tasks, AI agent workflows and distributed applications to containers, serverless functions or sandboxes, providing persistence, retries, scheduling and event-driven triggers for reliable scaling.",
+      "desc": "hatchet is an open-source distributed task orchestrator built on Go that routes background tasks, AI agent workflows and event-driven workloads to containers, serverless functions or sandboxes.",
       "demo": "https://hatchet.run",
       "repoUrl": "https://github.com/hatchet-dev/hatchet",
       "long1": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows. Maintained by hatchet-dev on GitHub, where it has earned 8,389 stars from the community.",
       "long2": "It's actively developed around event-driven, golang, workflow-engine, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nHatchet is an orchestration layer that routes tasks from SDKs to containers, serverless functions, and sandboxes. It stores every task’s history, enabling automatic retries, manual replays, and debugging for distributed applications. Designed for developers building AI agents, complex workflows, or any event-driven system, Hatchet provides a single scalable platform that can run millions of tasks daily.\n\n# Key Features\nHatchet offers a rich set of capabilities to manage workloads reliably:\n- **Background tasks**: simple functions defined in SDKs.\n- **Retries** with configurable policies such as exponential backoff.\n- **Scheduled tasks** and **cron jobs** for time-based execution.\n- **Task routing** based on worker labels or weighted affinity rules.\n- **Event triggers** and **webhook triggers** to build reactive systems.\n- **Durable execution** for fault-tolerant, long-running workflows.\n- **Sandbox orchestration** that routes workloads to isolated environments.\n- **Durable streams** for persistent messaging between stack components.\n- **Complex conditions** like durable sleep or event waits to pause and resume flows.\n- **DAGs** for constructing data pipelines and simple workflows.\n\n# Ecosystem and Community\nHatchet supports multiple languages through SDKs, including Go, Node.js, Python, and TypeScript. The project’s open-source repository on GitHub hosts these SDKs and documentation. Users can run Hatchet locally or deploy it to the cloud, with global deployments available across the US and EU. A real-time web UI provides monitoring, alerting, and logging, while OpenTelemetry integration allows observability through Prometheus metrics.\n\n# Use Cases\nDevelopers use Hatchet for:\n- Orchestrating AI agents that require reliable task execution.\n- Building complex workflows that span microservices and serverless functions.\n- Implementing event-driven architectures where tasks react to external triggers.\n- Scheduling batch jobs or cron jobs with fine-grained priority control.\n- Routing workloads to specific worker pools based on labels or affinity.",
+      "descriptionMd": "# Introduction\nHatchet is an open-source distributed task orchestrator written in Go. It was created for developers who need a reliable way to run millions of background jobs, AI-agent workflows, or any event-driven process across microservices, containers and serverless functions. Hatchet routes each task from an SDK call into the appropriate worker pool, records every state change in a Postgres database, and guarantees persistence, retries, scheduling and observability.\n\nThe core architecture consists of three layers: the **API gateway** that accepts SDK requests, the **worker engine** that pulls jobs via gRPC or RabbitMQ, and the **Postgres backend** that stores task history and state. A lightweight Docker image can be deployed locally for development, while a Helm chart or Terraform module supports production deployments in Kubernetes clusters across US and EU regions.\n\n# Key Features\n- **Background tasks**: Define simple functions in Go, Node.js, Python or TypeScript SDKs and let Hatchet execute them asynchronously. \n- **Retries with policies**: Configure exponential backoff, jitter and maximum attempts per job for fault-tolerant execution. \n- **Scheduled jobs & cron**: Schedule tasks to run at specific times or intervals using a built-in scheduler that persists schedules in Postgres. \n- **Task routing by labels**: Assign worker labels or weighted affinity rules so jobs land on the right container, serverless function or sandbox. \n- **Event and webhook triggers**: Build reactive systems where external events fire new tasks without polling. \n- **Durable execution**: Long-running workflows survive restarts; Hatchet keeps a durable state machine that can be replayed manually for debugging. \n- **Sandbox orchestration**: Route workloads to isolated environments, useful for AI agents that need secure runtimes. \n- **Durable streams**: Persist messages between stack components so downstream services can consume them reliably. \n- **Complex conditions**: Use durable sleep or event waits to pause and resume flows based on external signals. \n- **DAGs for pipelines**: Construct directed acyclic graphs that represent data pipelines or multi-step workflows.\n\n# Ecosystem and Community\nHatchet is maintained by the hatchet-dev organization on GitHub, which releases new versions every two weeks and actively accepts pull requests. The project is licensed under MIT, allowing unrestricted commercial use. It has more than 8,000 GitHub stars as of December 2026 and a growing community that contributes SDKs for Go, Node.js, Python and TypeScript. Documentation includes a real-time web UI for monitoring, alerting and logging, and OpenTelemetry integration exposes Prometheus metrics for observability.\n\nThe repository hosts several related projects: the **hatchet-cli** tool for local debugging, the **hatchet-operator** Helm chart for Kubernetes deployments, and the **hatchet-sdk** packages that expose language-specific APIs. Community members often integrate Hatchet with existing CI/CD pipelines, data processing workflows, or AI-agent orchestration layers.\n\n# Use Cases\n- **AI agent orchestration**: Run large-scale inference jobs where each request is a task that can be retried and monitored. \n- **Microservice choreography**: Coordinate stateful services by routing events between containers and serverless functions, ensuring idempotent execution. \n- **Event-driven architecture**: Trigger tasks in response to external webhooks or internal signals without polling loops. \n- **Batch processing**: Schedule nightly ETL jobs or periodic data refreshes with fine-grained priority control. \n- **Sandboxed workloads**: Deploy untrusted code snippets into isolated sandboxes, automatically cleaning up after execution.\n\nThese scenarios demonstrate how Hatchet’s durable, event-driven design lets teams build scalable, observable systems without reinventing persistence or retry logic.",
       "stack": [
         "Go",
         "Event Driven",
@@ -848,13 +852,15 @@
       "forks": 551,
       "issues": 118,
       "watchers": 23,
+      "seoTitle": "hatchet: Open-Source Distributed Task Orchestrator in Go",
+      "seoDescription": "Hatchet is a task engine written in Go that routes jobs, AI workflows and workloads to containers or serverless functions for reliable execution.",
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
       "slug": "pulse",
       "name": "Pulse",
       "fullName": "rcourtman/Pulse",
-      "category": "DevTools",
+      "category": "Dashboards",
       "relation": "built",
       "stars": 6477,
       "author": "rcourtman",
@@ -955,7 +961,7 @@
         "Model Interpretability",
         "Model Serving"
       ],
-      "updated": "6 days ago",
+      "updated": "1 week ago",
       "pushedAt": "2026-12-03T13:30:14+00:00",
       "license": "Apache-2.0",
       "langs": [
@@ -1618,7 +1624,7 @@
         "Linux",
         "Local Development"
       ],
-      "updated": "today",
+      "updated": "yesterday",
       "pushedAt": "2026-12-09T12:41:03+00:00",
       "license": "MIT",
       "langs": [
@@ -1845,7 +1851,7 @@
       "slug": "sensu-go",
       "name": "sensu-go",
       "fullName": "sensu/sensu-go",
-      "category": "DevTools",
+      "category": "Apps",
       "relation": "built",
       "stars": 1109,
       "author": "sensu",
@@ -2064,13 +2070,13 @@
       "fullName": "netgoat-xyz/netgoat",
       "category": "Apps",
       "relation": "built",
-      "stars": 892,
+      "stars": 904,
       "author": "netgoat-xyz",
       "avatar": "https://avatars.githubusercontent.com/u/236023433?v=4",
       "desc": "NetGoat is a self-hosted control plane that bundles reverse proxy, DNS, automatic TLS and a readable WAF into one panel, giving users full ownership of edge routing, certificates, rules and live traffic analytics.",
-      "demo": "https://netgoat.xyz",
+      "demo": "https://netgoat.app",
       "repoUrl": "https://github.com/netgoat-xyz/netgoat",
-      "long1": "A Cloudflare alternative for local and cloud use, can be used ontop of cloudflare for cloudflares paid features, but for free!. Maintained by netgoat-xyz on GitHub, where it has earned 892 stars from the community.",
+      "long1": "A Cloudflare alternative for local and cloud use, can be used ontop of cloudflare for cloudflares paid features, but for free!. Maintained by netgoat-xyz on GitHub, where it has earned 904 stars from the community.",
       "long2": "It's actively developed around cloudflare, dns, foss, and is a solid reference for anyone building with these tools.",
       "descriptionMd": "# Introduction\nNetGoat is a self-hosted control plane that unifies reverse proxy routing, DNS management, automatic TLS renewal, a readable web application firewall (WAF), and live traffic analytics in a single panel. It targets developers and sysadmins who want to own the edge between their users and origin servers without relying on third-party dashboards or telemetry.\n\n# Key Features\n- **Unified Edge Panel** – Manage routes, certificates, WAF rules, and view real-time traffic from one web interface (`netgoat.local/dashboard`).  \n- **Dynamic Routing** – Match requests by path, host, or header and forward them to a pool of upstreams. Failover is automatic: when an upstream stops responding, the next one in the pool takes over.  \n- **Automatic TLS** – Certificates are issued and rotated at the edge; the panel displays issuance dates and renewal status.  \n- **Readable WAF** – Define rules that match method, path, header, or IP address and choose to block, challenge, or log. Rules stream to the edge on every snapshot.  \n- **Traffic Analytics** – View requests, bandwidth per domain, blocked traffic, and alerts for spikes directly in the dashboard.  \n- **Self-hosted Docker Compose stack** – Deploy with a single compose file that includes the control plane, panel, and MongoDB. Secrets are generated locally; no external telemetry is sent.  \n- **Edge Agents** – Lightweight agents run on your origin servers (or behind NAT/Tailscale) and pull configuration snapshots from the panel. They keep serving traffic even if the control plane goes offline.\n\n# Ecosystem and Community\nNetGoat integrates with several cloud and networking services:\n- Cloudflare: mirror a zone and shift traffic gradually.\n- Tailscale: reach origins on a tailnet without public ports.\n- AWS: place ALB or CloudFront origins behind NetGoat rules.\n- Google Cloud Run: route services through the same pipeline.\n- Sentry: forward edge errors with contextual route data.\n- Grafana: scrape request, cache, and WAF metrics.\n- ngrok: give a local tunnel a stable hostname.\n\nThe project is released under AGPL-3.0, encouraging users to run it entirely on their own infrastructure without external telemetry.\n\n# Use Cases\n- **Homelab edge control** – Place NetGoat in front of home servers to manage DNS, TLS, and routing while keeping origins private behind NAT or Tailscale.  \n- **Multi-tenant web services** – Route traffic for several domains from a single panel, applying per-domain WAF rules and monitoring bandwidth.  \n- **Cloud migration** – Gradually shift traffic from Cloudflare or AWS to NetGoat by mirroring zones and updating routes without downtime.",
       "stack": [
@@ -2080,8 +2086,8 @@
         "Foss",
         "Hackclub"
       ],
-      "updated": "3 months ago",
-      "pushedAt": "2026-09-04T20:20:49+00:00",
+      "updated": "4 weeks ago",
+      "pushedAt": "2026-11-10T14:28:52+00:00",
       "license": "AGPL-3.0",
       "langs": [
         {
@@ -2638,15 +2644,15 @@
       "slug": "stormkit-io",
       "name": "stormkit-io",
       "fullName": "stormkit-io/stormkit-io",
-      "category": "DevTools",
+      "category": "Apps",
       "relation": "built",
-      "stars": 256,
+      "stars": 272,
       "author": "stormkit-io",
       "avatar": "https://avatars.githubusercontent.com/u/41553612?v=4",
       "desc": "Stormkit is a self-hostable platform that replaces Vercel and Netlify by providing automated CI/CD, custom domain support, environment management, and zero-downtime deployments on user-controlled infrastructure.",
       "demo": "https://www.stormkit.io",
       "repoUrl": "https://github.com/stormkit-io/stormkit-io",
-      "long1": "Self-hostable alternative to Vercel/Netlify. Deploy modern web apps with automated CI/CD, custom domains, and environment management. Maintained by stormkit-io on GitHub, where it has earned 256 stars from the community.",
+      "long1": "Self-hostable alternative to Vercel/Netlify. Deploy modern web apps with automated CI/CD, custom domains, and environment management. Maintained by stormkit-io on GitHub, where it has earned 272 stars from the community.",
       "long2": "It's actively developed around deployment, hosting, ci-cd, and is a solid reference for anyone building with these tools.",
       "descriptionMd": "# Introduction\n\nStormkit is a self-hostable application platform that enables developers to deploy web applications directly from Git repositories. It provides git-driven deployments, preview environments, managed Postgres databases, end-user authentication, mailer services, cron triggers and real-time analytics—all without vendor lock-in. The platform targets teams that want full control over their infrastructure while still benefiting from automated CI/CD workflows.\n\nStormkit supports a wide range of frameworks and runtimes, including server-side rendered sites, static site generators, React, Node.js, Remix, Strapi CMS, and more. By running on your own servers or cloud instances, it keeps data and logs within your environment, ensuring compliance with strict security policies.\n\n# Key Features\n\n- **Git-driven deployments** – Connect a GitHub, GitLab or Bitbucket repository; every push to the configured branch triggers an automatic deployment.\n- **Zero-configuration builds** – Deployments are launched without manual setup; the platform detects build settings for supported frameworks.\n- **Preview environments** – Each pull request generates a unique URL with automatic TLS certificates, allowing stakeholders to review changes before merging.\n- **Managed Postgres database** – A built-in PostgreSQL instance is provisioned per application, simplifying data persistence.\n- **End-user authentication & mailer** – Built-in services for user sign-ups and email notifications reduce the need for external providers.\n- **Cron triggers** – Schedule recurring tasks directly within the platform’s dashboard.\n- **Real-time analytics** – Monitor visitor counts, performance metrics, errors, and usage statistics in a single pane.\n- **Custom TLS certificates** – Use your own certificates for custom domains or let Stormkit provision them automatically.\n- **Audit logs & approval mode** – Track every deployment action and enforce team approvals when needed.\n- **Zero-downtime rolling updates** – Deploy new versions without interrupting active users.\n\n# Ecosystem and Community\n\nStormkit integrates with major Git hosting services: GitHub, GitLab, Bitbucket, and Enterprise-grade options. It supports a broad set of cloud providers for self-hosting, including on-premises servers and public clouds such as Hetzner Cloud. The platform is open source under the MIT license, allowing teams to run it locally or in their own data centers. Documentation covers installation via a simple shell script (`curl -sSL https://www.stormkit.io/install.sh | sh`), local development guides, automated testing setups, and enterprise-grade features. Community support channels include Discord, Slack, and email for paid plans, while free users can rely on community forums and the official documentation.\n\n# Use Cases\n\n- **Rapid prototype deployment** – Developers push code to a repository and receive an instant preview URL with TLS protection.\n- **Enterprise web services** – Companies host their own Stormkit instance to keep user data in-house while using built-in authentication and analytics.\n- **Static site hosting** – Jamstack sites built with Next.js, Remix or other static generators can be deployed without external CI/CD pipelines.\n- **Microservice orchestration** – Multiple applications share a single Stormkit deployment environment, each with its own database and domain configuration.\n- **Continuous integration testing** – Automated E2E tests run after every deployment, ensuring code quality before production releases.",
       "stack": [
@@ -2656,18 +2662,18 @@
         "Ci Cd",
         "Devops"
       ],
-      "updated": "3 months ago",
-      "pushedAt": "2026-09-04T13:42:58+00:00",
+      "updated": "2 days ago",
+      "pushedAt": "2026-12-08T14:40:37+00:00",
       "license": "—",
       "langs": [
         {
           "name": "Go",
-          "pct": 66,
+          "pct": 69,
           "size": 0
         },
         {
           "name": "TypeScript",
-          "pct": 33,
+          "pct": 30,
           "size": 0
         },
         {
@@ -2678,24 +2684,24 @@
       ],
       "versions": [
         {
-          "url": "https://github.com/stormkit-io/stormkit-io/releases/tag/v2026.09.04.1",
-          "name": "v2026.09.04.1"
+          "url": "https://github.com/stormkit-io/stormkit-io/releases/tag/v2026.12.08.2",
+          "name": "v2026.12.08.2"
         },
         {
-          "url": "https://github.com/stormkit-io/stormkit-io/releases/tag/v2026.09.03.1",
-          "name": "v2026.09.03.1"
+          "url": "https://github.com/stormkit-io/stormkit-io/releases/tag/v2026.12.08.1",
+          "name": "v2026.12.08.1"
         },
         {
-          "url": "https://github.com/stormkit-io/stormkit-io/releases/tag/v2026.09.02.1",
-          "name": "v2026.09.02.1"
+          "url": "https://github.com/stormkit-io/stormkit-io/releases/tag/v2026.12.07.1",
+          "name": "v2026.12.07.1"
         },
         {
-          "url": "https://github.com/stormkit-io/stormkit-io/releases/tag/v2026.08.27.1",
-          "name": "v2026.08.27.1"
+          "url": "https://github.com/stormkit-io/stormkit-io/releases/tag/v2026.12.05.1",
+          "name": "v2026.12.05.1"
         },
         {
-          "url": "https://github.com/stormkit-io/stormkit-io/releases/tag/v2026.08.25.1",
-          "name": "v2026.08.25.1"
+          "url": "https://github.com/stormkit-io/stormkit-io/releases/tag/v2026.12.04.2",
+          "name": "v2026.12.04.2"
         }
       ],
       "topics": [
@@ -2810,12 +2816,12 @@
       "stars": 227,
       "author": "life4",
       "avatar": "https://avatars.githubusercontent.com/u/48201596?v=4",
-      "desc": "🌐 Interact with browser from Go. Manually crafted WebAPI interoperation library.",
+      "desc": "GWeb is a Go library that enables direct interaction with browser APIs via WebAssembly, allowing developers to manipulate the DOM, handle events, render canvas graphics, and perform networking from Go code.",
       "demo": "https://gweb.orsinium.dev/",
       "repoUrl": "https://github.com/life4/gweb",
       "long1": "🌐 Interact with browser from Go. Manually crafted WebAPI interoperation library. Maintained by life4 on GitHub, where it has earned 227 stars from the community.",
       "long2": "It's actively developed around go, golang, webapi, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nGWeb is a lightweight framework that lets developers build web applications with Go, JavaScript and WebAssembly. It exposes a simple API for manipulating the DOM, handling events, and rendering graphics or audio directly in the browser. The library targets modern browsers and can be used to create interactive demos, games, or multimedia tools without relying on large frameworks.\n\n# Key Features\n- **DOM manipulation** – set page title, create elements, and append them with a concise syntax.  \n- **Styling helpers** – apply CSS properties programmatically for dynamic visual changes.  \n- **Event handling** – register listeners for mouse movement, clicks, or custom events on any element.  \n- **Template support** – work with `` and Shadow DOM to encapsulate component markup.  \n- **Dynamic CSS loading** – load external stylesheets such as Bootstrap and execute callbacks when ready.  \n- **Canvas rendering** – draw shapes, animate scenes (e.g., Pac-Man, breakout), and calculate FPS for performance monitoring.  \n- **Audio visualization** – capture microphone input and display an oscilloscope in real time.  \n- **MIDI playback** – render a simple synth keyboard that plays MIDI notes.  \n- **Networking** – make HTTP requests from the browser using WebAssembly-enabled Go code.\n\n# Use Cases\nGWeb is well suited for building lightweight interactive web demos, educational tools, or prototype games that run entirely in the browser. Its canvas and audio APIs enable real-time graphics and sound projects such as simple arcade games, visualizers, or MIDI instruments. The dynamic CSS loader allows developers to integrate third-party stylesheets on demand, making it useful for rapid prototyping of UI components without a full build pipeline.",
       "stack": [
         "Go",
         "Golang",
@@ -2872,6 +2878,86 @@
         "jquery",
         "react",
         "vue"
+      ],
+      "addedAt": "2026-12-10T00:01:23.737503+00:00"
+    },
+    {
+      "slug": "coddy-agent",
+      "name": "coddy-agent",
+      "fullName": "coddy-project/coddy-agent",
+      "category": "AI & ML",
+      "relation": "built",
+      "stars": 222,
+      "author": "coddy-project",
+      "avatar": "https://avatars.githubusercontent.com/u/270343782?v=4",
+      "desc": "Coddy Agent is a single static Go binary that runs a general-purpose agent with a ReAct loop, filesystem and shell tools, MCP, rules, skills, subagents, hooks, background tasks, long-term memory, and a web UI, supporting ACP, Telegram, cron, swarm relay, and any OpenAI-compatible provider.",
+      "demo": "https://coddy.dev",
+      "repoUrl": "https://github.com/coddy-project/coddy-agent",
+      "long1": "General-purpose agent in one static Go binary: console TUI, ACP server for editors, OpenAI-compatible API with embedded web UI, Telegram gateway, cron scheduler, swarm relay, remote mode. Rules, skills, subagents, hooks, MCP, background tasks, long-term memory, context compaction. Any OpenAI-compatible provider, distroless-ready. Maintained by coddy-project on GitHub, where it has earned 222 stars from the community.",
+      "long2": "It's actively developed around acp, agent-client-protocol, cli, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nCoddy Agent is a general-purpose autonomous agent written in Go that runs from a single static binary or container image. It implements a ReAct loop with filesystem and shell tools, MCP, project rules, skills, subagents, hooks, background tasks, and long-term memory. The agent can be driven from a desktop app, terminal, web UI, editor over ACP, or Telegram, and it supports remote control through a swarm relay.\n\n# Key Features\n- **One-binary distribution** – Coddy ships as a single static binary or distroless Docker image that includes the CLI, TUI, and web UI. Installation is available via shell script, package managers (apt, dnf, brew), PowerShell, Termux, or direct download of .deb/.rpm packages.\n- **ReAct loop with tool calls** – The core loop handles reasoning, tool invocation, and observations, with safeguards against runaway loops and repeated tool usage. Hooks can approve, deny, or modify any tool call before execution.\n- **Subagents and bounded tasks** – `spawn_agent` delegates a child agent a specific task with its own context and session, allowing nested planning without leaking state between agents.\n- **Background tasks and long-term memory** – Long commands run detached; a background memory subagent can recall notes from disk and persist new information across turns. The `/compact` command triggers automatic summarization when the transcript exceeds a threshold.\n- **Multi-surface interaction** – Coddy exposes its functionality through several interfaces:\n  - Desktop app with shared sessions, settings, and history.\n  - Terminal TUI showing streaming transcripts, tool boxes, and permission modals.\n  - Web UI (SPA) at `/` with chat, history, plan documents, tasks panel, scheduler, documentation reader, swarm map, and live settings.\n  - Editor integration via ACP (e.g., Zed, VS Code) where Coddy appears in the editor’s agent panel.\n  - Telegram bot for chat-based control.\n- **Swarm relay** – A single relay node lists all fleet members; each node runs `coddy serve` with a unique `swarm.join` entry. The relay enables remote access to any node without exposing individual ports.\n- **Container-friendly and on-prem LLM support** – Coddy is built for containers and can run with local or self-hosted large language models, using environment variables like `OPENAI_API_KEY` or custom config files (`~/.coddy/config.yaml`).\n- **Extensible hooks and plugins** – Hooks are defined in a JSON file (`hooks.json`) that follows the Claude Code shape. They allow custom commands at every lifecycle point.\n- **Cross-platform binaries** – Releases provide binaries for Linux (amd64, arm64), macOS, Windows, and Termux on Android. Docker images are available for both amd64 and arm64 architectures.\n\n# Ecosystem and Community\nCoddy’s documentation is hosted on its website (`coddy.dev`) and includes a comprehensive install guide, Docker Compose examples, and tutorials for each surface (desktop, terminal, editor, browser, Telegram). The project provides a public GitHub repository with release assets, source code, and a `Dockerfile` that builds the container image. A Homebrew tap (`coddy-project/coddy-agent`) offers macOS users quick installation via `brew install`. Community interaction occurs through the repository’s issue tracker and pull request system; contributors can submit changes directly to the GitHub repo. The license is open source, allowing modification and redistribution under its terms.",
+      "stack": [
+        "Go",
+        "Acp",
+        "Agent Client Protocol",
+        "Cli",
+        "Llm"
+      ],
+      "updated": "yesterday",
+      "pushedAt": "2026-12-09T09:19:12+00:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 94,
+          "size": 0
+        },
+        {
+          "name": "Gherkin",
+          "pct": 5,
+          "size": 0
+        },
+        {
+          "name": "Python",
+          "pct": 1,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/coddy-project/coddy-agent/releases/tag/1.4.74",
+          "name": "1.4.74"
+        },
+        {
+          "url": "https://github.com/coddy-project/coddy-agent/releases/tag/1.4.73",
+          "name": "1.4.73"
+        },
+        {
+          "url": "https://github.com/coddy-project/coddy-agent/releases/tag/1.4.72",
+          "name": "1.4.72"
+        },
+        {
+          "url": "https://github.com/coddy-project/coddy-agent/releases/tag/1.4.71",
+          "name": "1.4.71"
+        },
+        {
+          "url": "https://github.com/coddy-project/coddy-agent/releases/tag/1.4.70",
+          "name": "1.4.70"
+        }
+      ],
+      "topics": [
+        "acp",
+        "agent-client-protocol",
+        "cli",
+        "llm",
+        "mcp",
+        "openai",
+        "skills",
+        "ai-agent",
+        "anthropic",
+        "coding-agent",
+        "distroless",
+        "golang"
       ],
       "addedAt": "2026-12-10T00:01:23.737503+00:00"
     },
@@ -2944,86 +3030,6 @@
       "forks": 28,
       "watchers": 2,
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
-      "slug": "coddy-agent",
-      "name": "coddy-agent",
-      "fullName": "coddy-project/coddy-agent",
-      "category": "DevTools",
-      "relation": "built",
-      "stars": 222,
-      "author": "coddy-project",
-      "avatar": "https://avatars.githubusercontent.com/u/270343782?v=4",
-      "desc": "General-purpose agent in one static Go binary: console TUI, ACP server for editors, OpenAI-compatible API with embedded web UI, Telegram gateway, cron scheduler, swarm relay, remote mode. Rules, skills, subagents, hooks, MCP, background tasks, long-term memory, context compaction. Any OpenAI-compatible provider, distroless-ready.",
-      "demo": "https://coddy.dev",
-      "repoUrl": "https://github.com/coddy-project/coddy-agent",
-      "long1": "General-purpose agent in one static Go binary: console TUI, ACP server for editors, OpenAI-compatible API with embedded web UI, Telegram gateway, cron scheduler, swarm relay, remote mode. Rules, skills, subagents, hooks, MCP, background tasks, long-term memory, context compaction. Any OpenAI-compatible provider, distroless-ready. Maintained by coddy-project on GitHub, where it has earned 222 stars from the community.",
-      "long2": "It's actively developed around acp, agent-client-protocol, cli, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Go",
-        "Acp",
-        "Agent Client Protocol",
-        "Cli",
-        "Llm"
-      ],
-      "updated": "yesterday",
-      "pushedAt": "2026-12-09T09:19:12+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 94,
-          "size": 0
-        },
-        {
-          "name": "Gherkin",
-          "pct": 5,
-          "size": 0
-        },
-        {
-          "name": "Python",
-          "pct": 1,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "name": "1.4.74",
-          "url": "https://github.com/coddy-project/coddy-agent/releases/tag/1.4.74"
-        },
-        {
-          "name": "1.4.73",
-          "url": "https://github.com/coddy-project/coddy-agent/releases/tag/1.4.73"
-        },
-        {
-          "name": "1.4.72",
-          "url": "https://github.com/coddy-project/coddy-agent/releases/tag/1.4.72"
-        },
-        {
-          "name": "1.4.71",
-          "url": "https://github.com/coddy-project/coddy-agent/releases/tag/1.4.71"
-        },
-        {
-          "name": "1.4.70",
-          "url": "https://github.com/coddy-project/coddy-agent/releases/tag/1.4.70"
-        }
-      ],
-      "topics": [
-        "acp",
-        "agent-client-protocol",
-        "cli",
-        "llm",
-        "mcp",
-        "openai",
-        "skills",
-        "ai-agent",
-        "anthropic",
-        "coding-agent",
-        "distroless",
-        "golang"
-      ],
-      "addedAt": "2026-12-10T00:01:23.737503+00:00"
     },
     {
       "slug": "bugsnag-go",
@@ -3321,7 +3327,7 @@
       "slug": "ai-context",
       "name": "ai-context",
       "fullName": "Tanq16/ai-context",
-      "category": "AI & ML",
+      "category": "DevTools",
       "relation": "built",
       "stars": 176,
       "author": "Tanq16",
@@ -3476,63 +3482,6 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
-      "slug": "ark-admin-zero",
-      "name": "ark-admin-zero",
-      "fullName": "arklnk/ark-admin-zero",
-      "category": "Dashboards",
-      "relation": "built",
-      "stars": 169,
-      "author": "arklnk",
-      "avatar": "https://avatars.githubusercontent.com/u/90560497?v=4",
-      "desc": "ark-admin-zero is a lightweight permission management system built with Go-Zero on the backend and Vue3, TypeScript, Element-Plus on the frontend. It provides role-based access control, user and menu administration, and integrates MySQL and Redis for data persistence.",
-      "demo": "https://docs.arklnk.com",
-      "repoUrl": "https://github.com/arklnk/ark-admin-zero",
-      "long1": "🚀 基于Go-Zero + Vue3 + TypeScript + Element-Plus开发的简单高效权限管理系统。 A simple and efficient permission management system based on Go-Zero + Vue3 + TypeScript + Element-Plus. Maintained by arklnk on GitHub, where it has earned 169 stars from the community.",
-      "long2": "It's actively developed around admin, go-zero, vue, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nark-admin-zero is a lightweight permission management system that combines a Go-Zero back-end with a modern Vue 3 front-end written in TypeScript and styled with Element-Plus. It delivers user authentication, role-based access control, and CRUD interfaces for administrators. The project targets developers who need a quick start to build secure admin dashboards without extensive boilerplate.\n\n# Key Features\n- **Go-Zero powered API** – fast, type-safe services written in Go that expose REST endpoints for users, roles, permissions, and menus.\n- **Vue 3 + TypeScript UI** – a responsive single-page application built with the Composition API, providing a clean separation of logic and template.\n- **Element-Plus component library** – ready-made form controls, tables, and navigation elements that reduce development time.\n- **Role & permission management** – hierarchical menus, button permissions, and role assignment interfaces.\n- **Docker-Compose deployment** – a single command (`docker-compose up -d`) spins up MySQL, Redis, and the Go server for instant testing.\n- **Demo credentials** – built-in demo accounts (demo/123456) allow immediate exploration of all features.\n- **Browser support** – works on modern browsers and Internet Explorer 10+.\n\n# Ecosystem and Community\nDocumentation is available at [https://docs.arklnk.com](https://docs.arklnk.com), covering installation, configuration, and API usage. The source code is split into two repositories: the back-end (`ark-admin-zero`) and the front-end (`ark-admin-vuenext`). Docker images are provided through `docker-compose`, simplifying local development and CI pipelines. Redis is used for session caching, while MySQL stores user and permission data. The project integrates with Go-Zero’s built-in validation and copier utilities, and relies on Element-Plus for UI components. Community interaction occurs via GitHub issues and pull requests; contributors can submit enhancements or bug fixes directly to the repository.",
-      "stack": [
-        "Go",
-        "Admin",
-        "Go Zero",
-        "Vue",
-        "Mysql"
-      ],
-      "updated": "4 years ago",
-      "pushedAt": "2023-06-02T05:15:37+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 66,
-          "size": 0
-        },
-        {
-          "name": "Smarty",
-          "pct": 34,
-          "size": 0
-        },
-        {
-          "name": "Makefile",
-          "pct": 0,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/arklnk/ark-admin-zero/releases/tag/v1.0.0",
-          "name": "v1.0.0"
-        }
-      ],
-      "topics": [
-        "admin",
-        "go-zero",
-        "vue",
-        "mysql",
-        "redis"
-      ],
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
       "slug": "trellis-cli",
       "name": "trellis-cli",
       "fullName": "roots/trellis-cli",
@@ -3609,6 +3558,63 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
+      "slug": "ark-admin-zero",
+      "name": "ark-admin-zero",
+      "fullName": "arklnk/ark-admin-zero",
+      "category": "Dashboards",
+      "relation": "built",
+      "stars": 169,
+      "author": "arklnk",
+      "avatar": "https://avatars.githubusercontent.com/u/90560497?v=4",
+      "desc": "ark-admin-zero is a lightweight permission management system built with Go-Zero on the backend and Vue3, TypeScript, Element-Plus on the frontend. It provides role-based access control, user and menu administration, and integrates MySQL and Redis for data persistence.",
+      "demo": "https://docs.arklnk.com",
+      "repoUrl": "https://github.com/arklnk/ark-admin-zero",
+      "long1": "🚀 基于Go-Zero + Vue3 + TypeScript + Element-Plus开发的简单高效权限管理系统。 A simple and efficient permission management system based on Go-Zero + Vue3 + TypeScript + Element-Plus. Maintained by arklnk on GitHub, where it has earned 169 stars from the community.",
+      "long2": "It's actively developed around admin, go-zero, vue, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nark-admin-zero is a lightweight permission management system that combines a Go-Zero back-end with a modern Vue 3 front-end written in TypeScript and styled with Element-Plus. It delivers user authentication, role-based access control, and CRUD interfaces for administrators. The project targets developers who need a quick start to build secure admin dashboards without extensive boilerplate.\n\n# Key Features\n- **Go-Zero powered API** – fast, type-safe services written in Go that expose REST endpoints for users, roles, permissions, and menus.\n- **Vue 3 + TypeScript UI** – a responsive single-page application built with the Composition API, providing a clean separation of logic and template.\n- **Element-Plus component library** – ready-made form controls, tables, and navigation elements that reduce development time.\n- **Role & permission management** – hierarchical menus, button permissions, and role assignment interfaces.\n- **Docker-Compose deployment** – a single command (`docker-compose up -d`) spins up MySQL, Redis, and the Go server for instant testing.\n- **Demo credentials** – built-in demo accounts (demo/123456) allow immediate exploration of all features.\n- **Browser support** – works on modern browsers and Internet Explorer 10+.\n\n# Ecosystem and Community\nDocumentation is available at [https://docs.arklnk.com](https://docs.arklnk.com), covering installation, configuration, and API usage. The source code is split into two repositories: the back-end (`ark-admin-zero`) and the front-end (`ark-admin-vuenext`). Docker images are provided through `docker-compose`, simplifying local development and CI pipelines. Redis is used for session caching, while MySQL stores user and permission data. The project integrates with Go-Zero’s built-in validation and copier utilities, and relies on Element-Plus for UI components. Community interaction occurs via GitHub issues and pull requests; contributors can submit enhancements or bug fixes directly to the repository.",
+      "stack": [
+        "Go",
+        "Admin",
+        "Go Zero",
+        "Vue",
+        "Mysql"
+      ],
+      "updated": "4 years ago",
+      "pushedAt": "2023-06-02T05:15:37+00:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 66,
+          "size": 0
+        },
+        {
+          "name": "Smarty",
+          "pct": 34,
+          "size": 0
+        },
+        {
+          "name": "Makefile",
+          "pct": 0,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/arklnk/ark-admin-zero/releases/tag/v1.0.0",
+          "name": "v1.0.0"
+        }
+      ],
+      "topics": [
+        "admin",
+        "go-zero",
+        "vue",
+        "mysql",
+        "redis"
+      ],
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
       "slug": "pinecms",
       "name": "pinecms",
       "fullName": "xiusin/pinecms",
@@ -3674,7 +3680,7 @@
       "slug": "go-swagger3",
       "name": "go-swagger3",
       "fullName": "parvez3019/go-swagger3",
-      "category": "APIs",
+      "category": "Docs",
       "relation": "built",
       "stars": 154,
       "author": "parvez3019",
@@ -4481,12 +4487,12 @@
       "stars": 103,
       "author": "Balanov",
       "avatar": "https://avatars.githubusercontent.com/u/29678847?u=679cff312d5f6bc54ec85b26408332cf61a8969b&v=4",
-      "desc": "The lossless, headless coding agent harness. One 7 MB static binary, four tools, plain stdin/stdout, no silent cuts.",
+      "desc": "UNCUT is a lossless, headless coding agent that runs as a single 7 MB static binary and provides four command-line tools using plain stdin/stdout for seamless integration.",
       "demo": "https://balanov.pro/uncut/",
       "repoUrl": "https://github.com/Balanov/uncut",
       "long1": "The lossless, headless coding agent harness. One 7 MB static binary, four tools, plain stdin/stdout, no silent cuts. Maintained by Balanov on GitHub, where it has earned 103 stars from the community.",
       "long2": "It's actively developed around agent-harness, cli, coding-agent, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nUNCUT is a lossless, headless coding agent written in Go that runs as a single 7 MB static binary. It accepts commands via stdin/stdout and outputs raw JSON, enabling easy integration into CI pipelines or local development workflows.\n\n# Key Features\n- **Lossless execution** – Benchmarks show exact byte-for-byte output matching the input script (442,400 bytes in, 442,400 bytes out).  \n- **Headless operation** – No GUI; interacts purely through standard streams.  \n- **Lightweight footprint** – 7 MB binary versus ~107 MB node_modules for comparable tooling.  \n- **JSONL session support** – Each run produces a JSON Lines file that can be parsed or logged automatically.  \n- **Cross-platform** – Compiles for Linux, macOS, and Windows with a single `go install` command.  \n- **OpenAI-compatible interface** – Exposes an API compatible with OpenAI’s specification, allowing local models to be used without network calls.\n\n# Ecosystem and Community\nUNCUT is released under the MIT license. The project includes comprehensive documentation on its GitHub repository, a `BENCHMARKS.md` file detailing performance tests, and a `CITE THIS WORK` section providing BibTeX for academic referencing. It ships with four built-in tools that can be invoked directly from the command line.",
       "stack": [
         "Agent Harness",
         "Cli",
@@ -4613,10 +4619,88 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
+      "slug": "reward",
+      "name": "reward",
+      "fullName": "rewardenv/reward",
+      "category": "DevTools",
+      "relation": "built",
+      "stars": 101,
+      "author": "rewardenv",
+      "avatar": "https://avatars.githubusercontent.com/u/78220732?v=4",
+      "desc": "Reward is a CLI tool that orchestrates Docker-based development environments, enabling multiple local setups to run concurrently without port conflicts by proxying requests through Traefik and managing shared services such as databases and SSL certificates.",
+      "demo": "https://rewardenv.readthedocs.io",
+      "repoUrl": "https://github.com/rewardenv/reward",
+      "long1": "Reward is a Swiss Army knife CLI utility for orchestrating Docker based development environments. Maintained by rewardenv on GitHub, where it has earned 101 stars from the community.",
+      "long2": "It's actively developed around magento2, magento, magento1, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nReward is a command-line utility written in Go that orchestrates Docker-based development environments. It allows developers to spin up and manage multiple local sites simultaneously without port conflicts by routing requests through a shared proxy layer. Reward targets teams working with PHP frameworks, eCommerce platforms, and content management systems such as Magento 1, Magento 2, PWA Studio, Laravel, Symfony, Shopware 6, and WordPress.\n\n# Key Features\n- **Docker Compose orchestration** – every environment is defined in a single `docker-compose.yml` file that Reward generates and controls.\n- **Shared services proxy** – Traefik handles SSL termination and routes traffic to the correct container based on domain names like `*.test`, eliminating the need for manual `/etc/hosts` edits.\n- **Wildcard HTTPS support** – Reward issues self-signed wildcard certificates so all local domains can be accessed over HTTPS out of the box.\n- **Database connectivity helpers** – an SSH tunnel is automatically established, enabling tools such as Sequel Pro or TablePlus to connect to any running database container.\n- **Common admin interfaces** – Portainer gives quick visibility into running containers; PHPMyAdmin (or Adminer) and ElasticHQ provide database and Elasticsearch management from a single UI.\n- **Multi-platform support** – Reward runs on Linux, macOS, Windows (including WSL2), and Docker Desktop for Linux.\n- **Extensible environment definitions** – developers can override or extend the default configuration per project, allowing custom services or additional packages to be added without affecting other environments.\n- **Advanced tooling integration** – optional support for Blackfire profiling, Allure reporting, Xdebug, and LiveReload enhances debugging and testing workflows.\n\n# Ecosystem and Community\nReward integrates with a range of popular development stacks:\n- **Magento 1 & Magento 2** – dedicated initialization scripts set up the required PHP, Composer, and database services.\n- **PWA Studio** – Node environments are automatically provisioned for front-end development.\n- **Laravel, Symfony, Shopware 6** – standard PHP frameworks receive preconfigured Docker images and environment variables.\n- **WordPress** – a ready-to-use WordPress container is available, complete with database and admin tools.\nReward’s documentation includes step-by-step guides for each platform, command references, and troubleshooting tips. A Slack community channel exists where users can ask questions and share configuration snippets.\n\n# Use Cases\n- **Local multi-site development** – Run several Magento or WordPress sites on the same machine without port clashes; each site receives its own domain under `*.test`.\n- **Rapid environment provisioning** – Spin up a fresh Laravel or Symfony project with a single command, automatically installing dependencies and configuring services.\n- **Database debugging across projects** – Connect to any running MySQL or PostgreSQL instance from a GUI client via the SSH tunnel provided by Reward.\n- **Testing and CI integration** – Use Reward’s Docker Compose files in continuous-integration pipelines to spin up consistent test environments for functional tests, including Magento 2 functional testing frameworks.",
+      "stack": [
+        "Go",
+        "Magento2",
+        "Magento",
+        "Magento1",
+        "Wordpress"
+      ],
+      "updated": "2 weeks ago",
+      "pushedAt": "2026-11-24T05:03:17+00:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 54,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 37,
+          "size": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 9,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.15",
+          "name": "v0.7.15"
+        },
+        {
+          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.14",
+          "name": "v0.7.14"
+        },
+        {
+          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.13",
+          "name": "v0.7.13"
+        },
+        {
+          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.12",
+          "name": "v0.7.12"
+        },
+        {
+          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.11",
+          "name": "v0.7.11"
+        }
+      ],
+      "topics": [
+        "magento2",
+        "magento",
+        "magento1",
+        "wordpress",
+        "development",
+        "golang",
+        "itgcommerce"
+      ],
+      "forks": 15,
+      "issues": 8,
+      "watchers": 4,
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
       "slug": "apispec",
       "name": "apispec",
       "fullName": "ehabterra/apispec",
-      "category": "APIs",
+      "category": "Docs",
       "relation": "built",
       "stars": 101,
       "author": "ehabterra",
@@ -4693,84 +4777,6 @@
       "forks": 2,
       "issues": 1,
       "watchers": 1,
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
-      "slug": "reward",
-      "name": "reward",
-      "fullName": "rewardenv/reward",
-      "category": "DevTools",
-      "relation": "built",
-      "stars": 101,
-      "author": "rewardenv",
-      "avatar": "https://avatars.githubusercontent.com/u/78220732?v=4",
-      "desc": "Reward is a CLI tool that orchestrates Docker-based development environments, enabling multiple local setups to run concurrently without port conflicts by proxying requests through Traefik and managing shared services such as databases and SSL certificates.",
-      "demo": "https://rewardenv.readthedocs.io",
-      "repoUrl": "https://github.com/rewardenv/reward",
-      "long1": "Reward is a Swiss Army knife CLI utility for orchestrating Docker based development environments. Maintained by rewardenv on GitHub, where it has earned 101 stars from the community.",
-      "long2": "It's actively developed around magento2, magento, magento1, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nReward is a command-line utility written in Go that orchestrates Docker-based development environments. It allows developers to spin up and manage multiple local sites simultaneously without port conflicts by routing requests through a shared proxy layer. Reward targets teams working with PHP frameworks, eCommerce platforms, and content management systems such as Magento 1, Magento 2, PWA Studio, Laravel, Symfony, Shopware 6, and WordPress.\n\n# Key Features\n- **Docker Compose orchestration** – every environment is defined in a single `docker-compose.yml` file that Reward generates and controls.\n- **Shared services proxy** – Traefik handles SSL termination and routes traffic to the correct container based on domain names like `*.test`, eliminating the need for manual `/etc/hosts` edits.\n- **Wildcard HTTPS support** – Reward issues self-signed wildcard certificates so all local domains can be accessed over HTTPS out of the box.\n- **Database connectivity helpers** – an SSH tunnel is automatically established, enabling tools such as Sequel Pro or TablePlus to connect to any running database container.\n- **Common admin interfaces** – Portainer gives quick visibility into running containers; PHPMyAdmin (or Adminer) and ElasticHQ provide database and Elasticsearch management from a single UI.\n- **Multi-platform support** – Reward runs on Linux, macOS, Windows (including WSL2), and Docker Desktop for Linux.\n- **Extensible environment definitions** – developers can override or extend the default configuration per project, allowing custom services or additional packages to be added without affecting other environments.\n- **Advanced tooling integration** – optional support for Blackfire profiling, Allure reporting, Xdebug, and LiveReload enhances debugging and testing workflows.\n\n# Ecosystem and Community\nReward integrates with a range of popular development stacks:\n- **Magento 1 & Magento 2** – dedicated initialization scripts set up the required PHP, Composer, and database services.\n- **PWA Studio** – Node environments are automatically provisioned for front-end development.\n- **Laravel, Symfony, Shopware 6** – standard PHP frameworks receive preconfigured Docker images and environment variables.\n- **WordPress** – a ready-to-use WordPress container is available, complete with database and admin tools.\nReward’s documentation includes step-by-step guides for each platform, command references, and troubleshooting tips. A Slack community channel exists where users can ask questions and share configuration snippets.\n\n# Use Cases\n- **Local multi-site development** – Run several Magento or WordPress sites on the same machine without port clashes; each site receives its own domain under `*.test`.\n- **Rapid environment provisioning** – Spin up a fresh Laravel or Symfony project with a single command, automatically installing dependencies and configuring services.\n- **Database debugging across projects** – Connect to any running MySQL or PostgreSQL instance from a GUI client via the SSH tunnel provided by Reward.\n- **Testing and CI integration** – Use Reward’s Docker Compose files in continuous-integration pipelines to spin up consistent test environments for functional tests, including Magento 2 functional testing frameworks.",
-      "stack": [
-        "Go",
-        "Magento2",
-        "Magento",
-        "Magento1",
-        "Wordpress"
-      ],
-      "updated": "2 weeks ago",
-      "pushedAt": "2026-11-24T05:03:17+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 54,
-          "size": 0
-        },
-        {
-          "name": "Shell",
-          "pct": 37,
-          "size": 0
-        },
-        {
-          "name": "Dockerfile",
-          "pct": 9,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.15",
-          "name": "v0.7.15"
-        },
-        {
-          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.14",
-          "name": "v0.7.14"
-        },
-        {
-          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.13",
-          "name": "v0.7.13"
-        },
-        {
-          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.12",
-          "name": "v0.7.12"
-        },
-        {
-          "url": "https://github.com/rewardenv/reward/releases/tag/v0.7.11",
-          "name": "v0.7.11"
-        }
-      ],
-      "topics": [
-        "magento2",
-        "magento",
-        "magento1",
-        "wordpress",
-        "development",
-        "golang",
-        "itgcommerce"
-      ],
-      "forks": 15,
-      "issues": 8,
-      "watchers": 4,
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -5283,86 +5289,6 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
-      "slug": "vodmax",
-      "name": "VodMax",
-      "fullName": "silirim/VodMax",
-      "category": "Apps",
-      "relation": "built",
-      "stars": 87,
-      "author": "silirim",
-      "avatar": "https://avatars.githubusercontent.com/u/175448662?u=4bcac38f5b96da857fa7275d2a3b2f00f49eff6d&v=4",
-      "desc": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG guide, timeshift, DVR, movies and series. Apps for Android, Android TV, Fire TV and LG webOS.",
-      "demo": "https://vodmax.silirim.com",
-      "repoUrl": "https://github.com/silirim/VodMax",
-      "long1": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG guide, timeshift, DVR, movies and series. Apps for Android, Android TV, Fire TV and LG webOS. Maintained by silirim on GitHub, where it has earned 87 stars from the community.",
-      "long2": "It's actively developed around android-tv, dvr, epg, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
-      "stack": [
-        "Go",
-        "Android Tv",
-        "Dvr",
-        "Epg",
-        "Fire Tv"
-      ],
-      "updated": "3 weeks ago",
-      "pushedAt": "2026-11-16T20:52:07+00:00",
-      "license": "AGPL-3.0",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 73,
-          "size": 0
-        },
-        {
-          "name": "JavaScript",
-          "pct": 20,
-          "size": 0
-        },
-        {
-          "name": "CSS",
-          "pct": 7,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/silirim/VodMax/releases/tag/v0.6.20-beta.1",
-          "name": "v0.6.20-beta.1"
-        },
-        {
-          "url": "https://github.com/silirim/VodMax/releases/tag/v0.6.19",
-          "name": "v0.6.19"
-        },
-        {
-          "url": "https://github.com/silirim/VodMax/releases/tag/v0.6.19-beta.1",
-          "name": "v0.6.19-beta.1"
-        },
-        {
-          "url": "https://github.com/silirim/VodMax/releases/tag/v0.6.18",
-          "name": "v0.6.18"
-        },
-        {
-          "url": "https://github.com/silirim/VodMax/releases/tag/v0.6.17",
-          "name": "v0.6.17"
-        }
-      ],
-      "topics": [
-        "android-tv",
-        "dvr",
-        "epg",
-        "fire-tv",
-        "jellyfin-alternative",
-        "live-tv",
-        "m3u",
-        "media-server",
-        "plex-alternative",
-        "self-hosted",
-        "webos",
-        "wireguard"
-      ],
-      "addedAt": "2026-12-10T00:01:23.737503+00:00"
-    },
-    {
       "slug": "taskwing",
       "name": "TaskWing",
       "fullName": "josephgoksu/TaskWing",
@@ -5446,20 +5372,100 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
+      "slug": "vodmax",
+      "name": "VodMax",
+      "fullName": "silirim/VodMax",
+      "category": "Apps",
+      "relation": "built",
+      "stars": 87,
+      "author": "silirim",
+      "avatar": "https://avatars.githubusercontent.com/u/175448662?u=4bcac38f5b96da857fa7275d2a3b2f00f49eff6d&v=4",
+      "desc": "VodMax is a free, open-source self-hosted media center that streams live TV from M3U/Xtream Codes playlists, provides an EPG guide, pause/recording, and plays movies and series from user folders on Android, Fire TV, LG webOS and browsers.",
+      "demo": "https://vodmax.silirim.com",
+      "repoUrl": "https://github.com/silirim/VodMax",
+      "long1": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG guide, timeshift, DVR, movies and series. Apps for Android, Android TV, Fire TV and LG webOS. Maintained by silirim on GitHub, where it has earned 87 stars from the community.",
+      "long2": "It's actively developed around android-tv, dvr, epg, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nVodMax is a self-hosted media center that delivers live TV, movies and series from your own playlists or local folders. It runs on Linux, Android TV, Fire TV, LG webOS and any browser, giving you a single interface for all devices in the home. The platform supports full channel guides, pause/rewind, recordings, and optional AI assistants for scheduling and recommendations.\n\n# Key Features\n- **Live TV with Full Guide** – XMLTV-based program grid shows now/next information, channel numbers, favourites, and allows browsing without zapping.\n- **Pause, Rewind & Record** – Live streams can be paused or rewound; recordings start from the current moment or by rule (“record every match”).\n- **Movies & Series Library** – Supports folders named like Jellyfin, Kodi or Plex libraries, including .nfo files and artwork. Posters, plots, next-episode links, audio/subtitle languages are displayed.\n- **Android App for Offline Playback** – Copies films, episodes and recordings to the phone, SD card or USB stick for network-free viewing.\n- **Playlist Support** – Xtream Codes, M3U, Stalker portals, and M3U files from Google Drive or Dropbox links can be added as playlists.\n- **Multiview & Picture-in-Picture** – View 2 or 4 channels simultaneously; on Android phones the video continues in a small window while other apps run.\n- **App Integration** – Appears as an HDHomeRun tuner to Plex, Jellyfin and Emby; provides M3U and XMLTV feeds for TiviMate, Kodi, VLC.\n- **Private by Design** – Playlists are served only through VPN (built-in WireGuard or user-supplied), credentials are encrypted, no telemetry is collected.\n- **Family Profiles** – Supports multiple profiles, kids’ profiles, device pairing with a short code, and six language options.\n- **Large Catalog Handling** – Optimised for hundreds of thousands of titles; instant search returns a single card per title instead of duplicates.\n\n# Ecosystem and Community\nVodMax integrates natively with Plex, Jellyfin, Emby, TiviMate, Kodi, VLC, and HDHomeRun. It runs on x86-64, ARM64, ARMv7 hardware, Docker containers, Raspberry Pi, NAS or any Linux server. Documentation is available on the project website and GitHub repository.\n\n# Use Cases\n- **Home TV Decoder** – Replace a traditional set-top box with a fully featured live-TV experience that includes pause/rewind and recording.\n- **Offline Movie Library** – Transfer movies from the server to an Android device for watching without internet access.\n- **Multi-Device Streaming** – Watch the same content on TV, phone or browser while keeping playback state synchronized across devices.\n- **Family-Friendly Access** – Create separate profiles for children with restricted content and easy parental controls.",
+      "stack": [
+        "Go",
+        "Android Tv",
+        "Dvr",
+        "Epg",
+        "Fire Tv"
+      ],
+      "updated": "3 weeks ago",
+      "pushedAt": "2026-11-16T20:52:07+00:00",
+      "license": "AGPL-3.0",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 73,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 20,
+          "size": 0
+        },
+        {
+          "name": "CSS",
+          "pct": 7,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/silirim/VodMax/releases/tag/v0.6.20-beta.1",
+          "name": "v0.6.20-beta.1"
+        },
+        {
+          "url": "https://github.com/silirim/VodMax/releases/tag/v0.6.19",
+          "name": "v0.6.19"
+        },
+        {
+          "url": "https://github.com/silirim/VodMax/releases/tag/v0.6.19-beta.1",
+          "name": "v0.6.19-beta.1"
+        },
+        {
+          "url": "https://github.com/silirim/VodMax/releases/tag/v0.6.18",
+          "name": "v0.6.18"
+        },
+        {
+          "url": "https://github.com/silirim/VodMax/releases/tag/v0.6.17",
+          "name": "v0.6.17"
+        }
+      ],
+      "topics": [
+        "android-tv",
+        "dvr",
+        "epg",
+        "fire-tv",
+        "jellyfin-alternative",
+        "live-tv",
+        "m3u",
+        "media-server",
+        "plex-alternative",
+        "self-hosted",
+        "webos",
+        "wireguard"
+      ],
+      "addedAt": "2026-12-10T00:01:23.737503+00:00"
+    },
+    {
       "slug": "shim",
       "name": "shim",
       "fullName": "Balanov/shim",
-      "category": "AI & ML",
+      "category": "DevTools",
       "relation": "built",
       "stars": 85,
       "author": "Balanov",
       "avatar": "https://avatars.githubusercontent.com/u/29678847?u=679cff312d5f6bc54ec85b26408332cf61a8969b&v=4",
-      "desc": "Tiny local-first AI harness: any model, MCP and Agent Skills, natural-language CLI. Zero dependencies. MIT.",
+      "desc": "Shim is a tiny, local-first AI harness written in Go that lets users run any model, MCP server, or Agent Skill from a single natural-language CLI. It requires no dependencies, stores prompts as plain files, and works offline with Ollama or OpenAI-compatible APIs.",
       "demo": "https://balanov.pro/shim/",
       "repoUrl": "https://github.com/Balanov/shim",
       "long1": "Tiny local-first AI harness: any model, MCP and Agent Skills, natural-language CLI. Zero dependencies. MIT. Maintained by Balanov on GitHub, where it has earned 85 stars from the community.",
       "long2": "It's actively developed around agent-skills, agents, ai, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nShim is a tiny local-first AI harness that lets you run any model, MCP server or Agent Skill from the terminal with a single command line interface. It translates natural language requests into allowlisted commands, routes them through a lightweight router, and executes them against locally hosted or remote models without bundling weights or telemetry.\n\n# Key Features\n- **One-binary CLI** – A static binary that requires no dependencies, making installation as simple as downloading from releases or running `go install` on Go 1.25+.\n- **Natural-language command routing** – The router interprets chat text and maps it to a preapproved command; mutating actions prompt for confirmation.\n- **Local-first execution** – Works with Ollama, LM Studio, llama.cpp, and other local inference servers; no API keys are stored in the configuration.\n- **Model-agnostic adapters** – Supports OpenAI-compatible, Anthropic, Gemini, GitHub Models, Hugging Face routers, and custom endpoints via a single `shim model add` command.\n- **Agent Skill integration** – Discovers `SKILL.md` files in standard directories, loads full instructions on demand, and treats skills as untrusted code that must be reviewed before use.\n- **MCP support** – Adds MCP servers over stdio or HTTP, enabling communication with any protocol-compliant service.\n- **Zero telemetry** – No background services, no data collection; the binary is 7.29 MiB stripped and starts in under 10 ms on a Windows machine.\n\n# Ecosystem and Community\nShim integrates directly with popular model providers through preset adapters: Ollama, LM Studio, llama.cpp, OpenAI, OpenRouter, Anthropic, Gemini, GitHub Models, Hugging Face, and custom endpoints. It discovers Agent Skills from global `skills/`, `.shim/skills/`, `.agents/skills/`, and `.claude/skills/` directories, allowing users to extend functionality with plain Markdown files. The project is released under the MIT license, and its source code, documentation, and issue tracker are hosted on GitHub at github.com/Balanov/shim. Community interaction occurs through GitHub issues and pull requests, where contributors can submit new skill definitions or model adapters.",
       "stack": [
         "Go",
         "Agent Skills",
@@ -6543,68 +6549,10 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
-      "slug": "avahi2dns",
-      "name": "avahi2dns",
-      "fullName": "LouisBrunner/avahi2dns",
-      "category": "Apps",
-      "relation": "built",
-      "stars": 51,
-      "author": "LouisBrunner",
-      "avatar": "https://avatars.githubusercontent.com/u/7120871?v=4",
-      "desc": "avahi2dns is a lightweight DNS server written in Go that forwards mDNS queries to Avahi via D-Bus, enabling musl-based systems like Alpine Linux to resolve local hostnames without native mdns support.",
-      "demo": null,
-      "repoUrl": "https://github.com/LouisBrunner/avahi2dns",
-      "long1": "Small DNS server which interface with avahi (perfect for Alpine Linux and musl). Maintained by LouisBrunner on GitHub, where it has earned 51 stars from the community.",
-      "long2": "It's actively developed around alpine, avahi, dns, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\navahi2dns is a lightweight DNS server written in Go that forwards mDNS queries to Avahi via D-Bus. It fills the gap left by musl, which does not support multicast DNS out of the box, making it suitable for Alpine Linux and other musl-based distributions. The tool listens on UDP port 53 (or a custom port) and resolves hostnames ending in common local suffixes such as `local`, `home`, or `lan`. It is designed to run as a background service or inside Docker containers that use the host network mode.\n\n# Key Features\n- **mDNS forwarding** – Interacts with Avahi through D-Bus to resolve multicast DNS queries.\n- **Customizable domains** – Specify which domain suffixes to handle via command-line flags (`-d`) or environment variables.\n- **Flexible binding options** – Choose address and port (`--addr`, `--port`) for local or network-wide exposure.\n- **Debug logging** – Enable verbose output with the `--debug` flag to trace query handling.\n- **IPv6 support** – Resolve AAAA records only when requested with `--v6only`.\n- **Zero-configuration installation** – Available in Alpine’s testing repository and installable as a binary on any Linux distribution.\n\n# Ecosystem and Community\navahi2dns is packaged for Alpine Linux under the `testing` repository. Installation steps include adding the repository, installing the package, and enabling it with OpenRC:\n\n```sh\necho \"@testing https://dl-cdn.alpinelinux.org/alpine/edge/testing\" >> /etc/apk/repositories\napk add avahi2dns@testing\napk add avahi2dns-openrc@testing\nrc-update add avahi2dns\nrc-service avahi2dns start\n```\n\nThe project also provides an OpenRC service file (`openrc/avahi2dns`) and documentation that references the Alpine wiki for setup guidance. Releases are published on GitHub, allowing users to download precompiled binaries for various architectures.\n\n# Use Cases\n- **Docker networking** – Run avahi2dns inside a container with `--net=host` so that other containers can resolve local hostnames via mDNS.\n- **Home networks** – Resolve devices on a LAN without installing Avahi on every client, especially useful when clients use musl-based systems like Alpine.\n- **Development environments** – Quickly spin up a DNS forwarder during local development to test services that rely on multicast DNS resolution.",
-      "stack": [
-        "Go",
-        "Alpine",
-        "Avahi",
-        "Dns",
-        "Docker"
-      ],
-      "updated": "5 months ago",
-      "pushedAt": "2026-07-09T20:34:26+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 89.08794788273615,
-          "size": 7111
-        },
-        {
-          "name": "Makefile",
-          "pct": 8.00551240290654,
-          "size": 639
-        },
-        {
-          "name": "Shell",
-          "pct": 2.906539714357304,
-          "size": 232
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "alpine",
-        "avahi",
-        "dns",
-        "docker",
-        "hacktoberfest",
-        "mdns",
-        "multicast-dns",
-        "musl"
-      ],
-      "forks": 8,
-      "issues": 2,
-      "watchers": 2,
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
       "slug": "mcd-desktop-pet",
       "name": "mcd-desktop-pet",
       "fullName": "kv-chiu/mcd-desktop-pet",
-      "category": "DevTools",
+      "category": "Apps",
       "relation": "built",
       "stars": 51,
       "author": "kv-chiu",
@@ -6666,6 +6614,142 @@
         "care",
         "life"
       ],
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
+      "slug": "avahi2dns",
+      "name": "avahi2dns",
+      "fullName": "LouisBrunner/avahi2dns",
+      "category": "Apps",
+      "relation": "built",
+      "stars": 51,
+      "author": "LouisBrunner",
+      "avatar": "https://avatars.githubusercontent.com/u/7120871?v=4",
+      "desc": "avahi2dns is a lightweight DNS server written in Go that forwards mDNS queries to Avahi via D-Bus, enabling musl-based systems like Alpine Linux to resolve local hostnames without native mdns support.",
+      "demo": null,
+      "repoUrl": "https://github.com/LouisBrunner/avahi2dns",
+      "long1": "Small DNS server which interface with avahi (perfect for Alpine Linux and musl). Maintained by LouisBrunner on GitHub, where it has earned 51 stars from the community.",
+      "long2": "It's actively developed around alpine, avahi, dns, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\navahi2dns is a lightweight DNS server written in Go that forwards mDNS queries to Avahi via D-Bus. It fills the gap left by musl, which does not support multicast DNS out of the box, making it suitable for Alpine Linux and other musl-based distributions. The tool listens on UDP port 53 (or a custom port) and resolves hostnames ending in common local suffixes such as `local`, `home`, or `lan`. It is designed to run as a background service or inside Docker containers that use the host network mode.\n\n# Key Features\n- **mDNS forwarding** – Interacts with Avahi through D-Bus to resolve multicast DNS queries.\n- **Customizable domains** – Specify which domain suffixes to handle via command-line flags (`-d`) or environment variables.\n- **Flexible binding options** – Choose address and port (`--addr`, `--port`) for local or network-wide exposure.\n- **Debug logging** – Enable verbose output with the `--debug` flag to trace query handling.\n- **IPv6 support** – Resolve AAAA records only when requested with `--v6only`.\n- **Zero-configuration installation** – Available in Alpine’s testing repository and installable as a binary on any Linux distribution.\n\n# Ecosystem and Community\navahi2dns is packaged for Alpine Linux under the `testing` repository. Installation steps include adding the repository, installing the package, and enabling it with OpenRC:\n\n```sh\necho \"@testing https://dl-cdn.alpinelinux.org/alpine/edge/testing\" >> /etc/apk/repositories\napk add avahi2dns@testing\napk add avahi2dns-openrc@testing\nrc-update add avahi2dns\nrc-service avahi2dns start\n```\n\nThe project also provides an OpenRC service file (`openrc/avahi2dns`) and documentation that references the Alpine wiki for setup guidance. Releases are published on GitHub, allowing users to download precompiled binaries for various architectures.\n\n# Use Cases\n- **Docker networking** – Run avahi2dns inside a container with `--net=host` so that other containers can resolve local hostnames via mDNS.\n- **Home networks** – Resolve devices on a LAN without installing Avahi on every client, especially useful when clients use musl-based systems like Alpine.\n- **Development environments** – Quickly spin up a DNS forwarder during local development to test services that rely on multicast DNS resolution.",
+      "stack": [
+        "Go",
+        "Alpine",
+        "Avahi",
+        "Dns",
+        "Docker"
+      ],
+      "updated": "5 months ago",
+      "pushedAt": "2026-07-09T20:34:26+00:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 89.08794788273615,
+          "size": 7111
+        },
+        {
+          "name": "Makefile",
+          "pct": 8.00551240290654,
+          "size": 639
+        },
+        {
+          "name": "Shell",
+          "pct": 2.906539714357304,
+          "size": 232
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "alpine",
+        "avahi",
+        "dns",
+        "docker",
+        "hacktoberfest",
+        "mdns",
+        "multicast-dns",
+        "musl"
+      ],
+      "forks": 8,
+      "issues": 2,
+      "watchers": 2,
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
+      "slug": "cdn",
+      "name": "cdn",
+      "fullName": "mstgnz/cdn",
+      "category": "Apps",
+      "relation": "built",
+      "stars": 50,
+      "author": "mstgnz",
+      "avatar": "https://avatars.githubusercontent.com/u/9930661?u=7601059ac2b98f7d89333e0f63c21ab49d5dd640&v=4",
+      "desc": "CDN Service is a high-performance, cloud-native content delivery platform written in Go that supports multi-cloud storage (MinIO, AWS S3/Glacier), real-time image processing, Redis caching, circuit breaking, rate limiting, and observability via Prometheus, Jaeger, WebSocket monitoring.",
+      "demo": null,
+      "repoUrl": "https://github.com/mstgnz/cdn",
+      "long1": "CDN Service is a high-performance, cloud-native content delivery solution built with Go. Maintained by mstgnz on GitHub, where it has earned 50 stars from the community.",
+      "long2": "It's actively developed around go, minio, cdn, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nCDN Service is a high-performance, cloud-native content delivery solution written in Go. It manages digital assets across multiple cloud providers and delivers them with low latency to end users. The project targets organizations that need scalable storage, real-time image processing, and advanced monitoring without building infrastructure from scratch.\n\nThe service supports multi-cloud storage, including MinIO and AWS S3 (with Glacier archival), and offers a REST API for uploading, retrieving, resizing, and deleting files. It is designed to run in containerized environments with Docker Compose or Kubernetes, and it integrates Redis for caching and rate limiting.\n\n# Key Features\n\n- **Multi-Cloud Storage** – Connects to MinIO or AWS S3 buckets; supports Glacier for archival.\n- **Image Processing** – Real-time resizing, batch processing, and URL-based transformations using ImageMagick. Supports JPEG, PNG, WebP, and other formats.\n- **Performance Optimizations** – Redis caching layer, worker pools for concurrent operations, rate limiting, circuit breaker pattern, and dynamic ImageMagick version management.\n- **Security** – Token-based authentication with a mandatory general token and optional bucket-scoped tokens. Bucket-scoped tokens restrict write access to a single bucket. CORS configuration, request size limits, and trusted proxy support are included.\n- **Observability** – Prometheus metrics, Jaeger tracing integration, structured logging with zerolog, health check endpoints, and WebSocket-based live monitoring of upload speed, cache hit rate, CPU, memory, disk usage, and recent errors.\n- **Developer Experience** – Scalar documentation, standardized API responses, hot reload for configuration changes, Docker support, and graceful shutdown handling.\n\n# Ecosystem and Community\n\nThe project is distributed under an open-source license (not specified in the source). It includes comprehensive documentation generated with Scalar, which provides interactive API reference pages. The repository contains a Docker Compose file that bundles MinIO, Redis, and the CDN Service for quick local deployment. Configuration is driven by environment variables; a `.env.example` file illustrates all available settings. Tokens are stored in a git-ignored `config/tokens.json`, allowing secure per-bucket access control without embedding secrets in image layers.\n\n# Use Cases\n\n- **Content Delivery for Web Applications** – Serve static assets, images, and media files from S3 or MinIO with automatic caching and real-time resizing.\n- **Archival Management** – Store infrequently accessed data in Glacier while keeping hot copies in standard storage buckets.\n- **Microservice Architecture** – Expose a lightweight file service that other services can call via REST or WebSocket for live monitoring.\n- **Multi-Tenant Storage** – Use bucket-scoped tokens to isolate write permissions between different tenants or applications.\n\nThe CDN Service is suitable for teams that require a self-hosted, cloud-agnostic solution with built-in image optimization and observability features.",
+      "stack": [
+        "Go",
+        "Minio",
+        "Cdn",
+        "Fiber"
+      ],
+      "updated": "2 months ago",
+      "pushedAt": "2026-09-28T19:26:02+00:00",
+      "license": "Apache-2.0",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 93,
+          "size": 0
+        },
+        {
+          "name": "Python",
+          "pct": 5,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 2,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/mstgnz/cdn/releases/tag/v1.13.0",
+          "name": "v1.13.0"
+        },
+        {
+          "url": "https://github.com/mstgnz/cdn/releases/tag/v1.12.1",
+          "name": "v1.12.1"
+        },
+        {
+          "url": "https://github.com/mstgnz/cdn/releases/tag/v1.12.0",
+          "name": "v1.12.0"
+        },
+        {
+          "url": "https://github.com/mstgnz/cdn/releases/tag/v1.11.1",
+          "name": "v1.11.1"
+        },
+        {
+          "url": "https://github.com/mstgnz/cdn/releases/tag/v1.11.0",
+          "name": "v1.11.0"
+        }
+      ],
+      "topics": [
+        "go",
+        "minio",
+        "cdn",
+        "fiber",
+        "docker",
+        "imagick",
+        "s3",
+        "aws"
+      ],
+      "forks": 11,
+      "issues": 1,
+      "watchers": 1,
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -6749,88 +6833,10 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
-      "slug": "cdn",
-      "name": "cdn",
-      "fullName": "mstgnz/cdn",
-      "category": "Apps",
-      "relation": "built",
-      "stars": 50,
-      "author": "mstgnz",
-      "avatar": "https://avatars.githubusercontent.com/u/9930661?u=7601059ac2b98f7d89333e0f63c21ab49d5dd640&v=4",
-      "desc": "CDN Service is a high-performance, cloud-native content delivery platform written in Go that supports multi-cloud storage (MinIO, AWS S3/Glacier), real-time image processing, Redis caching, circuit breaking, rate limiting, and observability via Prometheus, Jaeger, WebSocket monitoring.",
-      "demo": null,
-      "repoUrl": "https://github.com/mstgnz/cdn",
-      "long1": "CDN Service is a high-performance, cloud-native content delivery solution built with Go. Maintained by mstgnz on GitHub, where it has earned 50 stars from the community.",
-      "long2": "It's actively developed around go, minio, cdn, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\n\nCDN Service is a high-performance, cloud-native content delivery solution written in Go. It manages digital assets across multiple cloud providers and delivers them with low latency to end users. The project targets organizations that need scalable storage, real-time image processing, and advanced monitoring without building infrastructure from scratch.\n\nThe service supports multi-cloud storage, including MinIO and AWS S3 (with Glacier archival), and offers a REST API for uploading, retrieving, resizing, and deleting files. It is designed to run in containerized environments with Docker Compose or Kubernetes, and it integrates Redis for caching and rate limiting.\n\n# Key Features\n\n- **Multi-Cloud Storage** – Connects to MinIO or AWS S3 buckets; supports Glacier for archival.\n- **Image Processing** – Real-time resizing, batch processing, and URL-based transformations using ImageMagick. Supports JPEG, PNG, WebP, and other formats.\n- **Performance Optimizations** – Redis caching layer, worker pools for concurrent operations, rate limiting, circuit breaker pattern, and dynamic ImageMagick version management.\n- **Security** – Token-based authentication with a mandatory general token and optional bucket-scoped tokens. Bucket-scoped tokens restrict write access to a single bucket. CORS configuration, request size limits, and trusted proxy support are included.\n- **Observability** – Prometheus metrics, Jaeger tracing integration, structured logging with zerolog, health check endpoints, and WebSocket-based live monitoring of upload speed, cache hit rate, CPU, memory, disk usage, and recent errors.\n- **Developer Experience** – Scalar documentation, standardized API responses, hot reload for configuration changes, Docker support, and graceful shutdown handling.\n\n# Ecosystem and Community\n\nThe project is distributed under an open-source license (not specified in the source). It includes comprehensive documentation generated with Scalar, which provides interactive API reference pages. The repository contains a Docker Compose file that bundles MinIO, Redis, and the CDN Service for quick local deployment. Configuration is driven by environment variables; a `.env.example` file illustrates all available settings. Tokens are stored in a git-ignored `config/tokens.json`, allowing secure per-bucket access control without embedding secrets in image layers.\n\n# Use Cases\n\n- **Content Delivery for Web Applications** – Serve static assets, images, and media files from S3 or MinIO with automatic caching and real-time resizing.\n- **Archival Management** – Store infrequently accessed data in Glacier while keeping hot copies in standard storage buckets.\n- **Microservice Architecture** – Expose a lightweight file service that other services can call via REST or WebSocket for live monitoring.\n- **Multi-Tenant Storage** – Use bucket-scoped tokens to isolate write permissions between different tenants or applications.\n\nThe CDN Service is suitable for teams that require a self-hosted, cloud-agnostic solution with built-in image optimization and observability features.",
-      "stack": [
-        "Go",
-        "Minio",
-        "Cdn",
-        "Fiber"
-      ],
-      "updated": "2 months ago",
-      "pushedAt": "2026-09-28T19:26:02+00:00",
-      "license": "Apache-2.0",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 93,
-          "size": 0
-        },
-        {
-          "name": "Python",
-          "pct": 5,
-          "size": 0
-        },
-        {
-          "name": "Shell",
-          "pct": 2,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/mstgnz/cdn/releases/tag/v1.13.0",
-          "name": "v1.13.0"
-        },
-        {
-          "url": "https://github.com/mstgnz/cdn/releases/tag/v1.12.1",
-          "name": "v1.12.1"
-        },
-        {
-          "url": "https://github.com/mstgnz/cdn/releases/tag/v1.12.0",
-          "name": "v1.12.0"
-        },
-        {
-          "url": "https://github.com/mstgnz/cdn/releases/tag/v1.11.1",
-          "name": "v1.11.1"
-        },
-        {
-          "url": "https://github.com/mstgnz/cdn/releases/tag/v1.11.0",
-          "name": "v1.11.0"
-        }
-      ],
-      "topics": [
-        "go",
-        "minio",
-        "cdn",
-        "fiber",
-        "docker",
-        "imagick",
-        "s3",
-        "aws"
-      ],
-      "forks": 11,
-      "issues": 1,
-      "watchers": 1,
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
       "slug": "gowdk",
       "name": "GoWDK",
       "fullName": "cssbruno/GoWDK",
-      "category": "DevTools",
+      "category": "Libraries",
       "relation": "built",
       "stars": 49,
       "author": "cssbruno",
@@ -7551,12 +7557,12 @@
       "stars": 37,
       "author": "carbogninalberto",
       "avatar": "https://avatars.githubusercontent.com/u/17618905?u=de6a39a3890d53984a2d9ebdc4ce1553169d19ec&v=4",
-      "desc": "⚡ Open-source alternative to Linear: issues, cycles, projects & real-time collaboration. Fast and keyboard-driven. Built for Agentic Coding at scale.",
+      "desc": "Kuayle is an open-source, self-hosted issue tracker that replaces Linear and Jira. It supports multi-assignee issues, cycles, projects, real-time collaboration, keyboard shortcuts, GitHub PR integration, and has no paid tier.",
       "demo": "https://kuayle.com",
       "repoUrl": "https://github.com/carbogninalberto/kuayle",
       "long1": "⚡ Open-source alternative to Linear: issues, cycles, projects & real-time collaboration. Fast and keyboard-driven. Built for Agentic Coding at scale. Maintained by carbogninalberto on GitHub, where it has earned 37 stars from the community.",
       "long2": "It's actively developed around apache2, apache2-license, boards, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nKuayle is a self-hosted issue tracker that offers a keyboard-first workflow and no paid tier. It lets teams plan work in cycles and projects, assign multiple people to a single issue, and keep private teams fully isolated. The platform is designed for software teams, agencies, and studios that want full ownership of their tracking data.\n\n# Key Features\n- **Keyboard-first navigation** – create issues with `C`, search with `⌘K`, and navigate boards without leaving the keyboard.  \n- **Multi-assignee and sub-issue support** – attach several users to an issue, break it into child tasks, and maintain a full change history for titles and descriptions.  \n- **Cycles and project planning** – each cycle functions like an issue list; unfinished issues automatically carry over with their relations when a cycle ends.  \n- **Private teams** – create workspaces that are fully isolated; only members see issues, comments, attachments, and real-time updates.  \n- **GitHub App integration** – install the app to link branches, commits, and pull requests to Kuayle issues; status changes can be automated on branch creation, PR open, or merge.  \n- **Dev Machines (opt-in)** – launch isolated multi-container workspaces that combine an IDE, terminal, and browser for agent-driven coding directly from a chat or issue.  \n- **Docker Compose deployment** – run the stack with Caddy, PostgreSQL 17, Redis 7, a Go API, and a SvelteKit front end; update via `selfhosting/update.sh` or the in-app updater.\n\n# Ecosystem and Community\nKuayle integrates directly with GitHub through its dedicated app, allowing pull requests to move issues automatically. The deployment stack uses Caddy for reverse proxying, PostgreSQL 17 as the database, Redis 7 for caching, a Go-based backend API, and a SvelteKit front end. Documentation covers installation, configuration of secrets (`DOMAIN`, `JWT_SECRET`, `POSTGRES_PASSWORD`), migration, seeding, and optional Dev Machine setup.\n\n# Use Cases\n- **Software teams** that need to own their issue tracker without subscription costs; the platform supports branch-linked workflow automation and cycle carry-over.  \n- **Agencies and studios** that require separate private workspaces for each client, with guest access when needed.  \n- **On-prem deployments** where data must stay within a company’s network and backup policy; Kuayle stores all issues, comments, and files locally.",
       "stack": [
         "Go",
         "Apache2",
@@ -7621,6 +7627,82 @@
         "project-management-system"
       ],
       "addedAt": "2026-12-10T00:01:23.737503+00:00"
+    },
+    {
+      "slug": "frankendeploy",
+      "name": "frankendeploy",
+      "fullName": "yoanbernabeu/frankendeploy",
+      "category": "DevTools",
+      "relation": "built",
+      "stars": 36,
+      "author": "yoanbernabeu",
+      "avatar": "https://avatars.githubusercontent.com/u/59195351?u=c17235d5c960ab31bbe5134a39802fbd22e26d0a&v=4",
+      "desc": "FrankenDeploy automates production-ready deployments of Symfony applications to any VPS, providing zero-downtime releases, automatic HTTPS via Let’s Encrypt, Docker-based infrastructure, and simple CLI commands for quick setup.",
+      "demo": "https://yoanbernabeu.github.io/frankendeploy/",
+      "repoUrl": "https://github.com/yoanbernabeu/frankendeploy",
+      "long1": "Deploy Symfony. Production-ready deployments on any VPS. From local to production in minutes. Maintained by yoanbernabeu on GitHub, where it has earned 36 stars from the community.",
+      "long2": "It's actively developed around cli, deployment, devops, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nFrankendeploy is a command-line tool that deploys PHP applications to any VPS in minutes. It automates server setup, Docker image creation, HTTPS provisioning with Caddy and Let’s Encrypt, and zero-downtime rolling releases. The workflow is simple: add a server, initialize the project, then run `frankendeploy deploy` to push changes.\n\n# Key Features\n- **One-command deployment** – `frankendeploy init`, `dev up`, and `deploy` handle everything from local development to production.\n- **Auto-detection of Symfony projects** – scans for PHP version, extensions, database driver, and asset tools to generate an optimized Dockerfile.\n- **Docker native** – produces multi-stage Dockerfiles tailored for Symfony and FrankenPHP, eliminating manual container configuration.\n- **Automatic HTTPS** – embeds a Caddy reverse proxy that requests Let’s Encrypt certificates on first run.\n- **Zero-downtime releases** – health checks and automatic rollback keep services online during updates.\n- **Hook & config system** – YAML file supports pre/post deployment hooks, shared files, and environment variables.\n\n# Ecosystem and Community\nFrankendeploy works closely with FrankenPHP, a modern PHP application server by Kévin Dunglas. It also integrates Caddy for reverse proxying and Let’s Encrypt for SSL certificates. The tool is Docker-centric, generating production-ready images that can run on any VPS without Kubernetes or complex infrastructure. Documentation covers setup commands, configuration options, and deployment workflows, providing a clear path from local development to live hosting.",
+      "stack": [
+        "Go",
+        "Cli",
+        "Deployment",
+        "Devops",
+        "Docker"
+      ],
+      "updated": "2 months ago",
+      "pushedAt": "2026-09-29T06:48:11+00:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 97,
+          "size": 0
+        },
+        {
+          "name": "Go Template",
+          "pct": 2,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 1,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/yoanbernabeu/frankendeploy/releases/tag/v0.17.0",
+          "name": "v0.17.0"
+        },
+        {
+          "url": "https://github.com/yoanbernabeu/frankendeploy/releases/tag/v0.16.4",
+          "name": "v0.16.4"
+        },
+        {
+          "url": "https://github.com/yoanbernabeu/frankendeploy/releases/tag/v0.16.3",
+          "name": "v0.16.3"
+        },
+        {
+          "url": "https://github.com/yoanbernabeu/frankendeploy/releases/tag/v0.16.2",
+          "name": "v0.16.2"
+        },
+        {
+          "url": "https://github.com/yoanbernabeu/frankendeploy/releases/tag/v0.16.1",
+          "name": "v0.16.1"
+        }
+      ],
+      "topics": [
+        "cli",
+        "deployment",
+        "devops",
+        "docker",
+        "frankenphp",
+        "golang",
+        "php",
+        "symfony"
+      ],
+      "addedAt": "2026-12-10T03:40:48.874221+00:00"
     },
     {
       "slug": "infercrane",
@@ -7785,7 +7867,7 @@
       "slug": "gomicro",
       "name": "gomicro",
       "fullName": "afteracademy/gomicro",
-      "category": "DevTools",
+      "category": "Apps",
       "relation": "built",
       "stars": 34,
       "author": "afteracademy",
@@ -8122,79 +8204,6 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
-      "slug": "chat-demo",
-      "name": "chat-demo",
-      "fullName": "mgjules/chat-demo",
-      "category": "Real-time",
-      "relation": "built",
-      "stars": 25,
-      "author": "mgjules",
-      "avatar": "https://avatars.githubusercontent.com/u/38979769?u=b2833510bd1a461f85a692481cf26567b7d8d969&v=4",
-      "desc": "chat-demo is a real-time WebSocket chat demo built with Go on the backend and HTMX, Templ, and AlpineJS on the frontend, featuring JWT authentication, profanity filtering, abuse limits, and a responsive design.",
-      "demo": "https://chat-demo.mgjules.dev/",
-      "repoUrl": "https://github.com/mgjules/chat-demo",
-      "long1": "Websocket chat demo made in HTMX, Templ, AlpineJS and Go. Maintained by mgjules on GitHub, where it has earned 25 stars from the community.",
-      "long2": "It's actively developed around go, htmx, websocket-chat, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nchat-demo is a real-time websocket chat application written in Go that demonstrates how to combine HTMX, Templ and AlpineJS for dynamic front-end interactions. The demo shows how a lightweight Go server can serve an HTML interface that updates instantly as users send messages. It targets developers who want a minimal example of building a live chat with modern web technologies without a heavy JavaScript framework.\n\n# Key Features\n- **WebSocket communication** – Messages are transmitted over websockets, giving instant delivery and low latency.\n- **JWT authentication** – Users authenticate with JSON Web Tokens; the server validates tokens before allowing message exchange.\n- **Rate limiting** – The application limits message frequency to prevent abuse of the chat channel.\n- **Profanity filtering** – A simple filter removes offensive words from messages before broadcasting them to other clients.\n- **Responsive design** – The UI adapts to mobile and desktop browsers, ensuring a consistent experience across devices.\n- **HTMX integration** – HTMX is used for dynamic content updates without full page reloads, keeping the interface fast and lightweight.\n- **Templ templating** – Go’s Templ library generates secure HTML templates at compile time, reducing runtime overhead and guarding against injection attacks.\n- **AlpineJS usage** – AlpineJS handles small reactive components on the client side, such as toggling UI elements or managing local state during a chat session.\n- **Docker support** – A Dockerfile is provided; building and running the container exposes port 8080 and requires only an environment variable for `JWT_SECRET`.\n- **Apache License 2.0** – The project is released under a permissive open-source license, allowing modification and redistribution with minimal restrictions.\n\nThe README supplies detailed installation steps for both local development (using Go 1.23+) and Docker deployment, including how to set the required environment variables. The source code includes a `preview.png` illustrating the chat interface, and the repository contains a LICENSE file that documents the Apache License 2.0 terms.",
-      "stack": [
-        "Go",
-        "Htmx",
-        "Websocket Chat",
-        "Templ"
-      ],
-      "updated": "2 years ago",
-      "pushedAt": "2025-03-02T16:52:41+00:00",
-      "license": "Apache-2.0",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 66,
-          "size": 0
-        },
-        {
-          "name": "templ",
-          "pct": 31,
-          "size": 0
-        },
-        {
-          "name": "Dockerfile",
-          "pct": 3,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.2.0",
-          "name": "v0.2.0"
-        },
-        {
-          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.1.0",
-          "name": "v0.1.0"
-        },
-        {
-          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.0.5",
-          "name": "v0.0.5"
-        },
-        {
-          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.0.4",
-          "name": "v0.0.4"
-        },
-        {
-          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.0.3",
-          "name": "v0.0.3"
-        }
-      ],
-      "topics": [
-        "go",
-        "htmx",
-        "websocket-chat",
-        "templ",
-        "alpinejs",
-        "demo"
-      ],
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
       "slug": "pomdok",
       "name": "pomdok",
       "fullName": "jolicode/pomdok",
@@ -8303,6 +8312,79 @@
       ],
       "issues": 2,
       "watchers": 1,
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
+      "slug": "chat-demo",
+      "name": "chat-demo",
+      "fullName": "mgjules/chat-demo",
+      "category": "Real-time",
+      "relation": "built",
+      "stars": 25,
+      "author": "mgjules",
+      "avatar": "https://avatars.githubusercontent.com/u/38979769?u=b2833510bd1a461f85a692481cf26567b7d8d969&v=4",
+      "desc": "chat-demo is a real-time WebSocket chat demo built with Go on the backend and HTMX, Templ, and AlpineJS on the frontend, featuring JWT authentication, profanity filtering, abuse limits, and a responsive design.",
+      "demo": "https://chat-demo.mgjules.dev/",
+      "repoUrl": "https://github.com/mgjules/chat-demo",
+      "long1": "Websocket chat demo made in HTMX, Templ, AlpineJS and Go. Maintained by mgjules on GitHub, where it has earned 25 stars from the community.",
+      "long2": "It's actively developed around go, htmx, websocket-chat, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nchat-demo is a real-time websocket chat application written in Go that demonstrates how to combine HTMX, Templ and AlpineJS for dynamic front-end interactions. The demo shows how a lightweight Go server can serve an HTML interface that updates instantly as users send messages. It targets developers who want a minimal example of building a live chat with modern web technologies without a heavy JavaScript framework.\n\n# Key Features\n- **WebSocket communication** – Messages are transmitted over websockets, giving instant delivery and low latency.\n- **JWT authentication** – Users authenticate with JSON Web Tokens; the server validates tokens before allowing message exchange.\n- **Rate limiting** – The application limits message frequency to prevent abuse of the chat channel.\n- **Profanity filtering** – A simple filter removes offensive words from messages before broadcasting them to other clients.\n- **Responsive design** – The UI adapts to mobile and desktop browsers, ensuring a consistent experience across devices.\n- **HTMX integration** – HTMX is used for dynamic content updates without full page reloads, keeping the interface fast and lightweight.\n- **Templ templating** – Go’s Templ library generates secure HTML templates at compile time, reducing runtime overhead and guarding against injection attacks.\n- **AlpineJS usage** – AlpineJS handles small reactive components on the client side, such as toggling UI elements or managing local state during a chat session.\n- **Docker support** – A Dockerfile is provided; building and running the container exposes port 8080 and requires only an environment variable for `JWT_SECRET`.\n- **Apache License 2.0** – The project is released under a permissive open-source license, allowing modification and redistribution with minimal restrictions.\n\nThe README supplies detailed installation steps for both local development (using Go 1.23+) and Docker deployment, including how to set the required environment variables. The source code includes a `preview.png` illustrating the chat interface, and the repository contains a LICENSE file that documents the Apache License 2.0 terms.",
+      "stack": [
+        "Go",
+        "Htmx",
+        "Websocket Chat",
+        "Templ"
+      ],
+      "updated": "2 years ago",
+      "pushedAt": "2025-03-02T16:52:41+00:00",
+      "license": "Apache-2.0",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 66,
+          "size": 0
+        },
+        {
+          "name": "templ",
+          "pct": 31,
+          "size": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 3,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.2.0",
+          "name": "v0.2.0"
+        },
+        {
+          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.1.0",
+          "name": "v0.1.0"
+        },
+        {
+          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.0.5",
+          "name": "v0.0.5"
+        },
+        {
+          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.0.4",
+          "name": "v0.0.4"
+        },
+        {
+          "url": "https://github.com/mgjules/chat-demo/releases/tag/v0.0.3",
+          "name": "v0.0.3"
+        }
+      ],
+      "topics": [
+        "go",
+        "htmx",
+        "websocket-chat",
+        "templ",
+        "alpinejs",
+        "demo"
+      ],
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
@@ -8514,6 +8596,68 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
+      "slug": "wpds",
+      "name": "wpds",
+      "fullName": "PeterBooker/wpds",
+      "category": "DevTools",
+      "relation": "built",
+      "stars": 23,
+      "author": "PeterBooker",
+      "avatar": "https://avatars.githubusercontent.com/u/1855507?v=4",
+      "desc": "WPDS is a cross-platform Go CLI that downloads the latest stable zip of every WordPress plugin and theme from the Directory, tracks revisions to update only changed items, and includes built-in search.",
+      "demo": null,
+      "repoUrl": "https://github.com/PeterBooker/wpds",
+      "long1": "Slurps the latest stable version of every Plugin and/or Theme in the WordPress Directory. Maintained by PeterBooker on GitHub, where it has earned 23 stars from the community.",
+      "long2": "It's actively developed around wordpress, cli, plugins, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nWPDS (WordPress Directory Slurper) is a cross-platform command-line tool written in Go that downloads the latest stable version of every plugin and theme from the WordPress Directory. Designed for developers, site administrators, and security auditors, WPDS pulls each package as a ZIP file, avoiding the overhead of an SVN checkout. The tool tracks the repository revision number so subsequent updates only fetch changed items, reducing bandwidth and time after the initial sync.\n\n# Key Features\n- **Full directory download** – Pulls every plugin or theme from the WordPress Directory into local folders.\n- **Incremental updates** – Stores the last processed SVN revision in a hidden file (`.last-revision`), allowing `wpds update plugins` or `wpds update themes` to fetch only new or modified packages.\n- **Cross-platform support** – Compiled binaries are available for Windows, macOS, and Linux; no external dependencies are required.\n- **Built-in search** – Search the local cache of downloaded packages with a simple CLI query, returning formatted results.\n- **Progress reporting** – Displays how many items have been processed and an estimated completion time during downloads.\n\n# Ecosystem and Community\nWPDS is released under the GNU General Public License v2.0+, ensuring that users can modify and redistribute the tool freely. The project’s source code resides on GitHub, where contributors can view issues, pull requests, and release notes. Documentation is provided in the repository README, including installation instructions, usage examples, and FAQ sections that cover common questions such as download duration and disk space requirements.\n\n# Use Cases\n- **Security scanning** – Auditors can quickly obtain a local copy of every plugin and theme to run static analysis or vulnerability checks.\n- **Backup and mirroring** – Site owners may mirror the WordPress Directory on their own infrastructure for offline access or compliance purposes.\n- **Development testing** – Developers working on themes or plugins can download the entire directory to test compatibility across many packages without relying on external services.",
+      "stack": [
+        "Go",
+        "Wordpress",
+        "Cli",
+        "Plugins",
+        "Themes"
+      ],
+      "updated": "8 years ago",
+      "pushedAt": "2018-06-18T15:17:05+00:00",
+      "license": "GPL-2.0",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/PeterBooker/wpds/releases/tag/v0.7.0",
+          "name": "v0.7.0"
+        },
+        {
+          "url": "https://github.com/PeterBooker/wpds/releases/tag/v0.6.0",
+          "name": "v0.6.0"
+        },
+        {
+          "url": "https://github.com/PeterBooker/wpds/releases/tag/v0.4.0",
+          "name": "v0.4.0"
+        },
+        {
+          "url": "https://github.com/PeterBooker/wpds/releases/tag/v0.3.0",
+          "name": "v0.3.0"
+        },
+        {
+          "url": "https://github.com/PeterBooker/wpds/releases/tag/v0.2.0",
+          "name": "v0.2.0"
+        }
+      ],
+      "topics": [
+        "wordpress",
+        "cli",
+        "plugins",
+        "themes"
+      ],
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
       "slug": "wpsecadv",
       "name": "wpsecadv",
       "fullName": "typisttech/wpsecadv",
@@ -8629,66 +8773,164 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
-      "slug": "wpds",
-      "name": "wpds",
-      "fullName": "PeterBooker/wpds",
-      "category": "DevTools",
+      "slug": "memcode",
+      "name": "memcode",
+      "fullName": "memcode-ai/memcode",
+      "category": "AI & ML",
       "relation": "built",
-      "stars": 23,
-      "author": "PeterBooker",
-      "avatar": "https://avatars.githubusercontent.com/u/1855507?v=4",
-      "desc": "WPDS is a cross-platform Go CLI that downloads the latest stable zip of every WordPress plugin and theme from the Directory, tracks revisions to update only changed items, and includes built-in search.",
-      "demo": null,
-      "repoUrl": "https://github.com/PeterBooker/wpds",
-      "long1": "Slurps the latest stable version of every Plugin and/or Theme in the WordPress Directory. Maintained by PeterBooker on GitHub, where it has earned 23 stars from the community.",
-      "long2": "It's actively developed around wordpress, cli, plugins, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nWPDS (WordPress Directory Slurper) is a cross-platform command-line tool written in Go that downloads the latest stable version of every plugin and theme from the WordPress Directory. Designed for developers, site administrators, and security auditors, WPDS pulls each package as a ZIP file, avoiding the overhead of an SVN checkout. The tool tracks the repository revision number so subsequent updates only fetch changed items, reducing bandwidth and time after the initial sync.\n\n# Key Features\n- **Full directory download** – Pulls every plugin or theme from the WordPress Directory into local folders.\n- **Incremental updates** – Stores the last processed SVN revision in a hidden file (`.last-revision`), allowing `wpds update plugins` or `wpds update themes` to fetch only new or modified packages.\n- **Cross-platform support** – Compiled binaries are available for Windows, macOS, and Linux; no external dependencies are required.\n- **Built-in search** – Search the local cache of downloaded packages with a simple CLI query, returning formatted results.\n- **Progress reporting** – Displays how many items have been processed and an estimated completion time during downloads.\n\n# Ecosystem and Community\nWPDS is released under the GNU General Public License v2.0+, ensuring that users can modify and redistribute the tool freely. The project’s source code resides on GitHub, where contributors can view issues, pull requests, and release notes. Documentation is provided in the repository README, including installation instructions, usage examples, and FAQ sections that cover common questions such as download duration and disk space requirements.\n\n# Use Cases\n- **Security scanning** – Auditors can quickly obtain a local copy of every plugin and theme to run static analysis or vulnerability checks.\n- **Backup and mirroring** – Site owners may mirror the WordPress Directory on their own infrastructure for offline access or compliance purposes.\n- **Development testing** – Developers working on themes or plugins can download the entire directory to test compatibility across many packages without relying on external services.",
+      "stars": 21,
+      "author": "memcode-ai",
+      "avatar": "https://avatars.githubusercontent.com/u/289931528?v=4",
+      "desc": "Memcode is an open-source coding agent CLI that runs inside a Git repository, understands plain-language tasks, reads and edits code, remembers context across sessions, and can be deployed as a gateway on messaging platforms.",
+      "demo": "https://memcode.ai/docs",
+      "repoUrl": "https://github.com/memcode-ai/memcode",
+      "long1": "Open Source Coding Agent. Maintained by memcode-ai on GitHub, where it has earned 21 stars from the community.",
+      "long2": "It's actively developed around agent, ai, ai-agent, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nmemcode is an agentic coding CLI that runs inside a git repository. It lets developers describe tasks in natural language and then reads, searches, edits, or runs commands on the codebase while asking for confirmation before risky changes. The tool remembers the project state across sessions, so you can pause and resume without re-explaining context.\n\n# Key Features\n- **Agentic workflow** – Provide a plain-language request (e.g., “add a /healthz endpoint that returns 200”) and memcode plans, executes, and verifies the change.  \n- **Persistent memory** – The agent stores project files and past interactions, allowing incremental work over multiple sessions.  \n- **Safety prompts** – Before any file modification or command execution, memcode asks for explicit approval.  \n- **Model selection & cost preview** – Choose an LLM model and view the estimated session cost before running tasks.  \n- **Undo support** – Revert edits made during a session if needed.  \n- **Gateway mode** – Run the same binary as a long-lived service that listens on popular communication channels (Telegram, Discord, Slack, email, Signal, Matrix, Mattermost, Microsoft Teams, Google Chat, SMS, GitHub, WhatsApp). Each inbound message becomes an agent job and the result is posted back.  \n- **Migration helpers** – If you already use OpenClaw or Hermes, migrate channels, API keys, skills, and memory with a single command (`memcode claw migrate` or `memcode hermes migrate`).  \n\n# Ecosystem and Community\nmemcode integrates directly with many messaging platforms: Telegram, Discord, Slack, email, Signal, Matrix, Mattermost, Microsoft Teams, Google Chat, SMS, GitHub, and WhatsApp. The gateway mode turns any of these channels into a coding assistant that can read code, run commands, or edit files based on user messages. Documentation is available on the project website, covering installation, quickstart usage, agent configuration, and gateway deployment. The tool is written in Go and released under an open-source license, allowing developers to self-host or extend its capabilities.",
       "stack": [
         "Go",
-        "Wordpress",
-        "Cli",
-        "Plugins",
-        "Themes"
+        "Agent",
+        "Ai",
+        "Ai Agent",
+        "Ai Memory"
       ],
-      "updated": "8 years ago",
-      "pushedAt": "2018-06-18T15:17:05+00:00",
-      "license": "GPL-2.0",
+      "updated": "2 days ago",
+      "pushedAt": "2026-12-08T04:41:26+00:00",
+      "license": "MIT",
       "langs": [
         {
           "name": "Go",
           "pct": 100,
           "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 0,
+          "size": 0
+        },
+        {
+          "name": "Python",
+          "pct": 0,
+          "size": 0
         }
       ],
       "versions": [
         {
-          "url": "https://github.com/PeterBooker/wpds/releases/tag/v0.7.0",
-          "name": "v0.7.0"
+          "url": "https://github.com/memcode-ai/memcode/releases/tag/v0.56.24",
+          "name": "v0.56.24"
         },
         {
-          "url": "https://github.com/PeterBooker/wpds/releases/tag/v0.6.0",
-          "name": "v0.6.0"
+          "url": "https://github.com/memcode-ai/memcode/releases/tag/v0.56.22",
+          "name": "v0.56.22"
         },
         {
-          "url": "https://github.com/PeterBooker/wpds/releases/tag/v0.4.0",
-          "name": "v0.4.0"
+          "url": "https://github.com/memcode-ai/memcode/releases/tag/v0.56.21",
+          "name": "v0.56.21"
         },
         {
-          "url": "https://github.com/PeterBooker/wpds/releases/tag/v0.3.0",
-          "name": "v0.3.0"
+          "url": "https://github.com/memcode-ai/memcode/releases/tag/v0.56.20",
+          "name": "v0.56.20"
         },
         {
-          "url": "https://github.com/PeterBooker/wpds/releases/tag/v0.2.0",
-          "name": "v0.2.0"
+          "url": "https://github.com/memcode-ai/memcode/releases/tag/v0.56.19",
+          "name": "v0.56.19"
         }
       ],
       "topics": [
-        "wordpress",
+        "agent",
+        "ai",
+        "ai-agent",
+        "ai-memory",
+        "claude",
         "cli",
-        "plugins",
-        "themes"
+        "code-assistant",
+        "coding-agent",
+        "developer-tools",
+        "golang",
+        "llm",
+        "mcp"
       ],
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+      "addedAt": "2026-12-10T03:40:48.874221+00:00"
+    },
+    {
+      "slug": "swobu",
+      "name": "swobu",
+      "fullName": "swobuforge/swobu",
+      "category": "Apps",
+      "relation": "built",
+      "stars": 21,
+      "author": "swobuforge",
+      "avatar": "https://avatars.githubusercontent.com/u/280741125?v=4",
+      "desc": "Swobu is an open-source LLM switchboard that consolidates Claude, Codex and other AI agent providers into a single endpoint, routing requests across cloud credits, regional quotas, free APIs and local GPU pools while maintaining provider-agnostic protocols.",
+      "demo": "https://swobu.com",
+      "repoUrl": "https://github.com/swobuforge/swobu",
+      "long1": "LLM switchboard for Claude Code, Codex and AI agents — pool providers, cloud credits, regions and local models behind stable routes. Maintained by swobuforge on GitHub, where it has earned 21 stars from the community.",
+      "long2": "It's actively developed around ai-gateway, ai-proxy, aws-bedrock, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nSwobu is an LLM switchboard that consolidates multiple large-language-model providers into a single endpoint. It aggregates capacity from AWS credits, Azure quotas, free APIs and local GPUs, allowing agents to call one URL while Swobu routes requests to the most suitable backend. The tool is written in Go, released under AGPL-3.0, and supports over 40 provider integrations.\n\n# Key Features\n- **Unified endpoint** – Clients send requests to a single address; Swobu translates them into the protocol of each configured target (OpenAI, Claude, DeepSeek, Groq, etc.).  \n- **Capacity aggregation** – Swobu pools regional quotas, free tier limits and local GPU resources, exposing them as one logical capacity pool.  \n- **Failover routing** – Requests are automatically redirected to the next tier or provider if a service becomes unavailable, without changing client configuration.  \n- **Cockpit dashboard** – Visualizes workspace capacity, target health, request metrics (e.g., 1.2 s latency observed in Cockpit) and allows fine-grained policy control.  \n- **Secure sharing** – A single public HTTPS endpoint can be shared; credentials and routing logic remain on the owner’s Swobu instance.  \n- **Local-first policy** – Prioritizes local targets before hosted fallbacks, with optional regional restrictions (e.g., EU-only configuration).  \n\n# Ecosystem and Community\nSwobu integrates with major cloud providers: AWS Bedrock, Azure OpenAI, Google Cloud credits, and open-source models such as DeepSeek. It supports protocols from OpenAI, Claude, Codex, and others, translating requests at runtime. The project ships a single Go binary (v2.2.0, 8.9 MB for Linux AMD64) that includes the cockpit, routing engine, sharing utilities, and all provider integrations. Documentation is available on the Swobu website, and the source code resides in a public GitHub repository under the AGPL-3.0 license.",
+      "stack": [
+        "Go",
+        "Ai Gateway",
+        "Ai Proxy",
+        "Aws Bedrock",
+        "Azure Openai"
+      ],
+      "updated": "8 weeks ago",
+      "pushedAt": "2026-10-11T20:07:28+00:00",
+      "license": "AGPL-3.0",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 98,
+          "size": 0
+        },
+        {
+          "name": "Gosu",
+          "pct": 2,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 0,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/swobuforge/swobu/releases/tag/swobu-v2.4.4",
+          "name": "swobu-v2.4.4"
+        },
+        {
+          "url": "https://github.com/swobuforge/swobu/releases/tag/swobu-v2.4.3",
+          "name": "swobu-v2.4.3"
+        },
+        {
+          "url": "https://github.com/swobuforge/swobu/releases/tag/swobu-v2.4.2",
+          "name": "swobu-v2.4.2"
+        },
+        {
+          "url": "https://github.com/swobuforge/swobu/releases/tag/swobu-v2.4.1",
+          "name": "swobu-v2.4.1"
+        },
+        {
+          "url": "https://github.com/swobuforge/swobu/releases/tag/swobu-v2.4.0",
+          "name": "swobu-v2.4.0"
+        }
+      ],
+      "topics": [
+        "ai-gateway",
+        "ai-proxy",
+        "aws-bedrock",
+        "azure-openai",
+        "claude-code",
+        "codex",
+        "codex-cli",
+        "coding-agent",
+        "deepseek",
+        "failover",
+        "groq",
+        "llm-gateway"
+      ],
+      "addedAt": "2026-12-10T03:40:48.874221+00:00"
     },
     {
       "slug": "aima",
@@ -8887,7 +9129,7 @@
         "Docker Compose",
         "Go"
       ],
-      "updated": "6 days ago",
+      "updated": "1 week ago",
       "pushedAt": "2026-12-03T13:59:39+00:00",
       "license": "MIT",
       "langs": [
@@ -9063,7 +9305,7 @@
       "slug": "ducklab",
       "name": "ducklab",
       "fullName": "jrullan/ducklab",
-      "category": "AI & ML",
+      "category": "DevTools",
       "relation": "built",
       "stars": 11,
       "author": "jrullan",
@@ -9215,6 +9457,53 @@
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     },
     {
+      "slug": "snowcapper",
+      "name": "snowcapper",
+      "fullName": "korenyoni/snowcapper",
+      "category": "DevTools",
+      "relation": "built",
+      "stars": 10,
+      "author": "korenyoni",
+      "avatar": "https://avatars.githubusercontent.com/u/10080107?v=4",
+      "desc": "Snowcapper is a Go-based single binary that provides immutable configuration management for Alpine Linux, allowing users to declaratively specify packages, binaries, files, services and init scripts in a YAML-like format and bootstrap them onto an Alpine image.",
+      "demo": "https://k0ren.com",
+      "repoUrl": "https://github.com/korenyoni/snowcapper",
+      "long1": "Immutable config management for Alpine Linux. Maintained by korenyoni on GitHub, where it has earned 10 stars from the community.",
+      "long2": "It's actively developed around alpine, configuration, configuration-management, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction  \nSnowcapper is a single-binary tool that bootstraps services onto an Alpine Linux image. It reads declarative configuration files written in YAML and installs packages, downloads binaries, writes configuration files, and registers init scripts—all in one pass. The tool targets system administrators who need reproducible, immutable deployments on lightweight containers or virtual machines.\n\n# Key Features  \n- **Declarative provisioning** – A single YAML file describes package lists, binary downloads, file contents, service arguments, and init scripts.  \n- **Immutable infrastructure support** – Snowcapper builds a clean Alpine image with only the specified components, ensuring repeatable builds.  \n- **Cross-platform binaries** – Downloads can be sourced from URLs or local paths; format options include zip archives for Linux binaries.  \n- **OpenRC integration** – Supports registering services with OpenRC by specifying init script content.  \n- **Extensibility via `extends`** – Configuration files may inherit from other `.snc` files, allowing modular reuse of common settings.\n\n# Use Cases  \nSnowcapper is useful when provisioning lightweight Alpine environments for production or testing. Typical scenarios include:  \n\n- Deploying a HashiCorp Vault server on an isolated VM or container with a single configuration file that pulls the binary, writes a secure config, and registers the service with OpenRC.  \n- Building custom Alpine images for CI pipelines where reproducibility and minimal attack surface are critical.  \n- Quickly spinning up development environments that mirror production setups without manual package installation steps.\n\nThe example in the repository shows how to extend from an external file, install Vault, download its binary from HashiCorp’s releases, configure it with a file-based storage backend, and expose it via OpenRC. This pattern can be adapted for any service that requires binaries, configuration files, and init scripts on Alpine Linux.",
+      "stack": [
+        "Go",
+        "Alpine",
+        "Configuration",
+        "Configuration Management",
+        "Devops"
+      ],
+      "updated": "8 years ago",
+      "pushedAt": "2018-08-06T22:20:35+00:00",
+      "license": "MPL-2.0",
+      "langs": [
+        {
+          "name": "Go",
+          "pct": 100,
+          "size": 100
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "alpine",
+        "configuration",
+        "configuration-management",
+        "devops",
+        "go",
+        "golang",
+        "immutable-infrastructure",
+        "linux"
+      ],
+      "issues": 1,
+      "watchers": 1,
+      "addedAt": "2026-12-07T18:22:24.098150+00:00"
+    },
+    {
       "slug": "agents",
       "name": "agents",
       "fullName": "eloylp/agents",
@@ -9288,53 +9577,6 @@
         "mcp",
         "model-context-protocol"
       ],
-      "addedAt": "2026-12-07T18:22:24.098150+00:00"
-    },
-    {
-      "slug": "snowcapper",
-      "name": "snowcapper",
-      "fullName": "korenyoni/snowcapper",
-      "category": "DevTools",
-      "relation": "built",
-      "stars": 10,
-      "author": "korenyoni",
-      "avatar": "https://avatars.githubusercontent.com/u/10080107?v=4",
-      "desc": "Snowcapper is a Go-based single binary that provides immutable configuration management for Alpine Linux, allowing users to declaratively specify packages, binaries, files, services and init scripts in a YAML-like format and bootstrap them onto an Alpine image.",
-      "demo": "https://k0ren.com",
-      "repoUrl": "https://github.com/korenyoni/snowcapper",
-      "long1": "Immutable config management for Alpine Linux. Maintained by korenyoni on GitHub, where it has earned 10 stars from the community.",
-      "long2": "It's actively developed around alpine, configuration, configuration-management, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction  \nSnowcapper is a single-binary tool that bootstraps services onto an Alpine Linux image. It reads declarative configuration files written in YAML and installs packages, downloads binaries, writes configuration files, and registers init scripts—all in one pass. The tool targets system administrators who need reproducible, immutable deployments on lightweight containers or virtual machines.\n\n# Key Features  \n- **Declarative provisioning** – A single YAML file describes package lists, binary downloads, file contents, service arguments, and init scripts.  \n- **Immutable infrastructure support** – Snowcapper builds a clean Alpine image with only the specified components, ensuring repeatable builds.  \n- **Cross-platform binaries** – Downloads can be sourced from URLs or local paths; format options include zip archives for Linux binaries.  \n- **OpenRC integration** – Supports registering services with OpenRC by specifying init script content.  \n- **Extensibility via `extends`** – Configuration files may inherit from other `.snc` files, allowing modular reuse of common settings.\n\n# Use Cases  \nSnowcapper is useful when provisioning lightweight Alpine environments for production or testing. Typical scenarios include:  \n\n- Deploying a HashiCorp Vault server on an isolated VM or container with a single configuration file that pulls the binary, writes a secure config, and registers the service with OpenRC.  \n- Building custom Alpine images for CI pipelines where reproducibility and minimal attack surface are critical.  \n- Quickly spinning up development environments that mirror production setups without manual package installation steps.\n\nThe example in the repository shows how to extend from an external file, install Vault, download its binary from HashiCorp’s releases, configure it with a file-based storage backend, and expose it via OpenRC. This pattern can be adapted for any service that requires binaries, configuration files, and init scripts on Alpine Linux.",
-      "stack": [
-        "Go",
-        "Alpine",
-        "Configuration",
-        "Configuration Management",
-        "Devops"
-      ],
-      "updated": "8 years ago",
-      "pushedAt": "2018-08-06T22:20:35+00:00",
-      "license": "MPL-2.0",
-      "langs": [
-        {
-          "name": "Go",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "alpine",
-        "configuration",
-        "configuration-management",
-        "devops",
-        "go",
-        "golang",
-        "immutable-infrastructure",
-        "linux"
-      ],
-      "issues": 1,
-      "watchers": 1,
       "addedAt": "2026-12-07T18:22:24.098150+00:00"
     }
   ]

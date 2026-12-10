@@ -1,8 +1,8 @@
 {
   "slug": "rust",
-  "scrapedAt": "2026-12-10T00:01:24.013157+00:00",
+  "scrapedAt": "2026-12-10T03:40:49.151326+00:00",
   "source": "scrapy-github",
-  "totalRepos": 81,
+  "totalRepos": 87,
   "projects": [
     {
       "slug": "influxdb",
@@ -1084,7 +1084,7 @@
         "Cli",
         "Developer Tools"
       ],
-      "updated": "today",
+      "updated": "yesterday",
       "pushedAt": "2026-12-09T15:20:06+00:00",
       "license": "Apache-2.0",
       "langs": [
@@ -1968,7 +1968,7 @@
         "Pdf",
         "Pdf Generation"
       ],
-      "updated": "6 days ago",
+      "updated": "1 week ago",
       "pushedAt": "2026-12-03T12:30:32+00:00",
       "license": "MIT",
       "langs": [
@@ -2111,12 +2111,12 @@
       "stars": 191,
       "author": "ferrumox",
       "avatar": "https://avatars.githubusercontent.com/u/266860157?v=4",
-      "desc": "A local LLM server built for concurrent work. Drop-in replacement for Ollama and/or OpenAI and Ollama APIs on one port. Requests that share a prompt reuse each other's KV cache instead of each prefilling it. Rust, wrapping llama.cpp.",
+      "desc": "Ferrumox/Fox is a local LLM inference engine written in Rust that serves concurrent requests on a single port, acting as a drop-in replacement for Ollama and OpenAI APIs while reusing KV cache across shared prompts to improve efficiency.",
       "demo": "https://ferrumox.com",
       "repoUrl": "https://github.com/ferrumox/fox",
       "long1": "A local LLM server built for concurrent work. Drop-in replacement for Ollama and/or OpenAI and Ollama APIs on one port. Requests that share a prompt reuse each other's KV cache instead of each prefilling it. Rust, wrapping llama.cpp. Maintained by ferrumox on GitHub, where it has earned 191 stars from the community.",
       "long2": "It's actively developed around cuda, gguf, inference-engine, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nfox is a local inference engine developed by Ferrumox, an independent AI research lab in Spain. It focuses on delivering efficient, private, and controllable language model inference for edge devices. The project targets developers who need to run advanced LLMs—such as those based on the llama-cpp architecture—without relying on cloud APIs or large GPU clusters.\n\nfox supports CUDA, ROCm, Vulkan, and MLX backends, allowing users to choose the hardware that best fits their deployment environment. It is designed for real-time inference with strict memory and latency constraints, making it suitable for embedded systems, mobile applications, and privacy-sensitive use cases where data must stay on device.\n\n# Key Features\n- **Hardware-agnostic acceleration** – fox can run on NVIDIA GPUs via CUDA, AMD GPUs via ROCm, or any Vulkan-capable GPU, providing flexibility across platforms.\n- **Model format compatibility** – The engine accepts GGUF and other lightweight model formats commonly used with llama-cpp, enabling quick loading of large language models.\n- **Local inference only** – All computation stays on the host device; no external API calls are required, ensuring data privacy and low latency.\n- **Efficient memory usage** – fox implements streaming and batching techniques that keep GPU memory consumption below typical limits for large mixture-of-experts models.\n- **OpenAPI support** – An optional local OpenAI-compatible API layer allows existing applications to interface with fox as if it were a cloud service, simplifying integration.\n- **Rust ecosystem integration** – While the core engine is written in Rust, it exposes bindings that can be used from other languages, facilitating adoption in diverse codebases.\n\nfox’s design reflects Ferrumox’s research focus on “efficient intelligence,” aiming to achieve more with less compute while maintaining human agency over model behavior.",
       "stack": [
         "Rust",
         "Cuda",
@@ -2769,19 +2769,19 @@
       "stars": 103,
       "author": "nika-open",
       "avatar": "https://avatars.githubusercontent.com/u/358249135?v=4",
-      "desc": "Intent as Code: say what you want done, keep it as a file. Checked before it runs, run with the model you choose, proven afterwards. Rust engine, CLI/TUI and TypeScript SDK. AGPL-3.0 🦋",
+      "desc": "Nika is an open-source workflow language and Rust engine that lets users write repeatable tasks as plain files, validate them before execution, and run them locally via CLI/TUI or TypeScript SDK.",
       "demo": "https://nika.sh",
       "repoUrl": "https://github.com/nika-open/nika",
       "long1": "Intent as Code: say what you want done, keep it as a file. Checked before it runs, run with the model you choose, proven afterwards. Rust engine, CLI/TUI and TypeScript SDK. AGPL-3.0 🦋. Maintained by nika-open on GitHub, where it has earned 103 stars from the community.",
       "long2": "It's actively developed around automation, cli, devops, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nNika is an open-source workflow language and engine that automates tasks on your computer. It lets you describe a job in a plain text file with steps, tools, optional AI calls or agents, and then run it locally. The Rust-based engine checks the file for syntax errors before executing each step, keeping a record of the run.\n\n# Key Features\n- **File-driven workflow** – A single `.nika` file contains all steps, tool invocations, limits, and optional AI calls, making the job repeatable and versionable in Git.  \n- **Native Rust engine** – Runs locally on macOS or Linux with a single install script (`curl -LsSf https://nika.sh/install.sh | sh`). The engine executes steps in parallel where possible.  \n- **Built-in toolset** – 30 pre-bundled tools for reading, writing, fetching, filtering, and charting data are available without external dependencies.  \n- **AI integration** – Supports 17 AI providers (12 cloud, 5 local) that can be swapped with a single line change in the file.  \n- **Structured output** – Each run produces three versions of the result: raw output, draft, and final, all stored together in one file for easy comparison.  \n- **Check before run** – `nika check` validates the workflow file against syntax rules and limits, preventing runtime errors.  \n- **Parallel execution** – Steps that do not depend on each other are executed concurrently, reducing total run time.  \n\n# Ecosystem and Community\nNika ships with example workflows for data reports, research summaries, document translation, support ticket handling, and content creation. The project is licensed under an open-source license (details available in the repository). Documentation covers installation, workflow syntax, tool usage, and AI provider configuration. A community forum and issue tracker are provided for discussion and bug reporting.\n\n# Use Cases\n- **Data reporting** – Automate reading sales files, calculating totals, drawing charts, and saving reports without any model calls.  \n- **Research summarization** – Pull recent news articles, read team updates from git logs, and let an AI draft a brief that combines all inputs.  \n- **Document translation** – Chain language-model calls with file I/O tools to translate documents and save the translated version automatically.  \n- **Support ticket triage** – Fetch new tickets, run sentiment analysis via an AI provider, and route them to appropriate teams using built-in routing tools.  \n- **Content creation** – Generate blog drafts by combining market data, KPI tables, and AI-written prose, then export the final article.",
       "stack": [
         "Automation",
         "Cli",
         "Devops",
         "Rust"
       ],
-      "updated": "today",
+      "updated": "yesterday",
       "pushedAt": "2026-12-09T12:55:00+00:00",
       "license": "Apache-2.0",
       "langs": [
@@ -3158,20 +3158,58 @@
       "addedAt": "2026-12-07T18:22:24.107538+00:00"
     },
     {
+      "slug": "poem-admin",
+      "name": "poem_admin",
+      "fullName": "lingdu1234/poem_admin",
+      "category": "Dashboards",
+      "relation": "built",
+      "stars": 77,
+      "author": "lingdu1234",
+      "avatar": "https://avatars.githubusercontent.com/u/42494223?u=a4c9b325eca7cd5ae2efa162f8dc2b330af6cec2&v=4",
+      "desc": "Poem_admin is a Rust-based backend administration framework built on Poem or Axum, paired with a Vue 3 (TypeScript) frontend that offers type safety, dynamic routing, permission management and internationalization. It uses Vite, Element-Plus, supports dark mode and theme customization.",
+      "demo": "https://314.iu1314.top/",
+      "repoUrl": "https://github.com/lingdu1234/poem_admin",
+      "long1": "rust poem admin. Maintained by lingdu1234 on GitHub, where it has earned 77 stars from the community.",
+      "long2": "It's actively developed around vue, rust, poem, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\npoem_admin is an admin dashboard designed to work with the Poem and Axum backends written in Rust. It provides a type-safe, high-performance interface for managing content and users. The solution targets developers who need a ready-made management panel that integrates smoothly with Rust services.\n\n# Key Features\n- **TypeScript + Vue 3**: Built with Vite, Vue 3, and TypeScript to give strong typing and modern UI patterns.  \n- **Element-Plus components**: Uses Element-Plus for UI widgets without heavy abstraction layers.  \n- **Dynamic routing**: Routes are generated at runtime based on backend data, simplifying navigation changes.  \n- **Permission management**: Built-in role-based access control allows fine-grained user permissions.  \n- **Internationalization (i18n)**: Supports multiple languages out of the box.  \n- **Dark mode & theme customization**: Offers a dark theme and lets users adjust colors to fit their preferences.\n\n# Ecosystem and Community\npoem_admin works with two Rust backends—Poem and Axum—letting teams choose either for API services. The project is distributed via GitHub, where documentation covers setup, configuration, and deployment steps. It relies on Vite for bundling, Element-Plus for UI components, and standard TypeScript tooling.",
+      "stack": [
+        "Vue",
+        "Rust",
+        "Poem"
+      ],
+      "updated": "4 years ago",
+      "pushedAt": "2022-11-24T01:28:22+00:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "vue",
+        "rust",
+        "poem"
+      ],
+      "addedAt": "2026-12-07T18:22:24.107538+00:00"
+    },
+    {
       "slug": "moose",
       "name": "moose",
       "fullName": "moooossee/moose",
-      "category": "AI & ML",
+      "category": "Apps",
       "relation": "built",
       "stars": 77,
       "author": "moooossee",
       "avatar": "https://avatars.githubusercontent.com/u/283811976?u=8ff10f2ee5a2b21615b0ce403f0a87b9cb761302&v=4",
-      "desc": "Chat with local and cloud AI",
+      "desc": "Moose is a native Linux chat application that lets users converse with local and cloud AI models such as Ollama or OpenRouter, manage conversations in folders, edit images, extract text from scans, and export chats with files in JSON or Markdown.",
       "demo": "https://moooossee.github.io/",
       "repoUrl": "https://github.com/moooossee/moose",
       "long1": "Chat with local and cloud AI. Maintained by moooossee on GitHub, where it has earned 77 stars from the community.",
       "long2": "It's actively developed around ai, chatgpt-alternative, desktop-app, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nMoose is a native Linux desktop application that lets users chat with large-language models locally or through cloud services such as OpenRouter. Built with GTK 4 and libadwaita in Rust, Moose offers a single interface for conversations, file handling, image creation, and text extraction from scanned documents.\n\nThe app supports local inference via an embedded Ollama engine or any external Ollama instance, and it can connect to public providers like Groq, Anthropic, Google Gemini, and others. Users can manage models, adjust context windows, and keep related chats in folders for easy retrieval.\n\n# Key Features\n- **Unified chat hub** – Conversations, files, and formatted answers live together; drag messages into folders and search within them.\n- **Local model management** – Install or update Ollama directly from Moose; the app estimates memory needs to help choose models that fit your system.\n- **Image creation & editing** – Generate images with local image engines, upscale existing ones, and edit photos on-device using GPU or CPU options.\n- **Text recognition** – OCR scans PDFs and photos in chosen languages, displaying uncertain regions for manual correction.\n- **Document generation** – Turn chat answers into PDF, Word, Excel, PowerPoint, Markdown, CSV, or OpenDocument files; exported chats include source files in JSON.\n- **Web & calculator tools** – Enable DuckDuckGo searches or local calculations within a conversation, with sources shown alongside answers.\n- **Privacy controls** – Local-Only mode keeps inference on the device; cloud connections request permission before sharing messages or files.\n\n# Ecosystem and Community\nMoose is released under GPL-3.0-or-later and is available as a Flatpak from Flathub (io.github.moooossee.Moose). The project’s source code lives on GitHub, where contributors can submit translations, bug reports, or design improvements. Documentation covers installation, model discovery, keyboard shortcuts, and privacy settings. Community interaction occurs through the repository issues page and the project's Atom feed for news updates.\n\n# Use Cases\n- **Developer assistance** – Ask coding questions, review snippets, or debug logic while keeping a history of related chats.\n- **Content creation** – Generate images, extract text from scans, or produce formatted documents directly from conversation prompts.\n- **Research & data analysis** – Run local models for quick queries, use the calculator tool for on-the-fly calculations, and export results with source references.\n- **Offline AI workflows** – Operate entirely locally with Ollama-managed models, useful in environments without internet access or where privacy is critical.",
       "stack": [
         "Rust",
         "Ai",
@@ -3292,44 +3330,6 @@
       "addedAt": "2026-12-07T18:22:24.107538+00:00"
     },
     {
-      "slug": "poem-admin",
-      "name": "poem_admin",
-      "fullName": "lingdu1234/poem_admin",
-      "category": "Dashboards",
-      "relation": "built",
-      "stars": 77,
-      "author": "lingdu1234",
-      "avatar": "https://avatars.githubusercontent.com/u/42494223?u=a4c9b325eca7cd5ae2efa162f8dc2b330af6cec2&v=4",
-      "desc": "Poem_admin is a Rust-based backend administration framework built on Poem or Axum, paired with a Vue 3 (TypeScript) frontend that offers type safety, dynamic routing, permission management and internationalization. It uses Vite, Element-Plus, supports dark mode and theme customization.",
-      "demo": "https://314.iu1314.top/",
-      "repoUrl": "https://github.com/lingdu1234/poem_admin",
-      "long1": "rust poem admin. Maintained by lingdu1234 on GitHub, where it has earned 77 stars from the community.",
-      "long2": "It's actively developed around vue, rust, poem, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\npoem_admin is an admin dashboard designed to work with the Poem and Axum backends written in Rust. It provides a type-safe, high-performance interface for managing content and users. The solution targets developers who need a ready-made management panel that integrates smoothly with Rust services.\n\n# Key Features\n- **TypeScript + Vue 3**: Built with Vite, Vue 3, and TypeScript to give strong typing and modern UI patterns.  \n- **Element-Plus components**: Uses Element-Plus for UI widgets without heavy abstraction layers.  \n- **Dynamic routing**: Routes are generated at runtime based on backend data, simplifying navigation changes.  \n- **Permission management**: Built-in role-based access control allows fine-grained user permissions.  \n- **Internationalization (i18n)**: Supports multiple languages out of the box.  \n- **Dark mode & theme customization**: Offers a dark theme and lets users adjust colors to fit their preferences.\n\n# Ecosystem and Community\npoem_admin works with two Rust backends—Poem and Axum—letting teams choose either for API services. The project is distributed via GitHub, where documentation covers setup, configuration, and deployment steps. It relies on Vite for bundling, Element-Plus for UI components, and standard TypeScript tooling.",
-      "stack": [
-        "Vue",
-        "Rust",
-        "Poem"
-      ],
-      "updated": "4 years ago",
-      "pushedAt": "2022-11-24T01:28:22+00:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "vue",
-        "rust",
-        "poem"
-      ],
-      "addedAt": "2026-12-07T18:22:24.107538+00:00"
-    },
-    {
       "slug": "axocoatl",
       "name": "axocoatl",
       "fullName": "axocoatl/axocoatl",
@@ -3338,12 +3338,12 @@
       "stars": 74,
       "author": "axocoatl",
       "avatar": "https://avatars.githubusercontent.com/u/272660081?v=4",
-      "desc": "Run coding agents unattended. Agents write the code. Axocoatl writes the receipt. Claude Code, Codex or a local model in a sandbox; the host runs your checks, a different model reviews, and every run ends with a CI exit code and a signed receipt.",
+      "desc": "Axocoatl is a local-first tool that runs coding agents unattended, records their actions, and produces a signed receipt for offline verification. It supports Claude, Codex or any local model in a sandbox, while the host executes checks and reviews before returning a CI exit code.",
       "demo": "https://axocoatl.ai",
       "repoUrl": "https://github.com/axocoatl/axocoatl",
       "long1": "Run coding agents unattended. Agents write the code. Axocoatl writes the receipt. Claude Code, Codex or a local model in a sandbox; the host runs your checks, a different model reviews, and every run ends with a CI exit code and a signed receipt. Maintained by axocoatl on GitHub, where it has earned 74 stars from the community.",
       "long2": "It's actively developed around agentic, agents, ai, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nAxocoatl is a local-first tool that runs coding agents unattended. It lets agents write code, then records the changes in a signed receipt that can be inspected and verified offline. The workflow starts from a dashboard session, proceeds through checks and reviews, and ends with a downloadable receipt that lists file hashes, timestamps, and model verdicts.\n\n# Key Features\n- **Unattended agent execution** – Agents perform coding tasks without human intervention, following the conversation in the dashboard.\n- **Signed receipts** – Each completed turn is signed with an Ed25519 key stored locally. The receipt contains file hashes, coverage limits, sandbox policies, and review outcomes, allowing offline verification.\n- **Rootless Podman sandbox** – Code runs inside a rootless Podman container, ensuring isolation and no direct network access unless routed through the daemon’s proxy.\n- **Local-first workspace** – All data, including receipts and keys, reside on the user’s machine; no telemetry or external accounts are required.\n- **Multi-model workflow** – A writer model generates code while a separate reviewer model reads the output. The system supports up to three review rounds before approval.\n- **CI integration** – GitHub Actions can verify receipts against trusted keys and enforce that all changed files are covered by a receipt before merging.\n\n# Ecosystem and Community\nAxocoatl is released under Apache-2.0, allowing free use in commercial or open-source projects. The project provides a Rust executable that can be installed via cargo or downloaded directly. Documentation includes a full dashboard walkthrough, examples of task setup, and instructions for verifying receipts locally or in CI pipelines. The repository hosts an actions/verify-receipt workflow that reads trusted keys from the base branch and fails if a receipt is missing or invalid.\n\n# Use Cases\n- **Automated code generation** – Teams can delegate routine coding tasks to agents while retaining control over the final output through signed receipts.\n- **Secure CI pipelines** – By verifying receipts in pull requests, teams ensure that only approved changes are merged, even when code is generated by external models.\n- **Offline auditability** – The signed receipt allows auditors to confirm that a repository’s state matches the recorded changes without needing network access or the original agent run.",
       "stack": [
         "Rust",
         "Agentic",
@@ -3477,12 +3477,12 @@
       "stars": 64,
       "author": "PierrunoYT",
       "avatar": "https://avatars.githubusercontent.com/u/95778421?u=9a298775bf1d210d984fddfdad50d8a92975b93a&v=4",
-      "desc": "A modern desktop Deezer and Spotify downloader. Search for tracks, albums, artists, and playlists, paste music URLs for direct download, and save audio with full metadata and cover art.",
+      "desc": "Wavekeep is a modern desktop application written in Rust that lets users search and download tracks, albums, artists, and playlists from Deezer, Spotify, SoundCloud, and YouTube, saving the audio with full metadata and cover art.",
       "demo": null,
       "repoUrl": "https://github.com/PierrunoYT/Wavekeep",
       "long1": "A modern desktop Deezer and Spotify downloader. Search for tracks, albums, artists, and playlists, paste music URLs for direct download, and save audio with full metadata and cover art. Maintained by PierrunoYT on GitHub, where it has earned 64 stars from the community.",
       "long2": "It's actively developed around deezer, deezer-downloader, desktop-app, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\n\nWavekeep is a desktop application that lets users download music from Deezer, Spotify, SoundCloud, and YouTube. It searches tracks, albums, artists, or playlists, accepts direct URLs, and saves audio files with full metadata and cover art. The tool targets musicians, collectors, and hobbyists who want offline copies of their favorite songs while keeping track of download history and settings.\n\n# Key Features\n\n- **Multi-source support** – Search and download from Deezer (MP3 128/320 kbps or FLAC), Spotify (96/160/320 kbps or lossless FLAC via librespot), SoundCloud (best available stream, AAC or MP3, with Widevine handling for DRM-protected tracks), and YouTube (Opus, AAC, or MP3 without re-encoding).  \n- **URL paste** – Paste any Deezer, Spotify, SoundCloud, or YouTube track/album/playlist URL to add it directly to the queue.  \n- **Smart queue management** – Drag-and-drop ordering, pause/resume, retry, and configurable simultaneous downloads (default 3).  \n- **Full metadata embedding** – Title, artist, album, year, disc number, and cover art are written into MP3, FLAC, OGG, or M4A files. Deezer downloads also add an album-artist tag.  \n- **Custom folder structure** – Choose from Flat, Artist/Track, Artist/Album/Track, Album/Track, or a user-defined template.  \n- **Download history and export** – Persistent CSV/JSON logs with open-in-file-manager support.  \n- **Theming and internationalization** – Dark (default), Light, System, or custom JSON themes; English, Spanish, French, German, Portuguese, and Italian languages.  \n- **System tray integration** – Minimize to tray with status indicators and quick controls; optional close-to-tray behavior.  \n- **Secure credential handling** – ARL tokens are authenticated before storage and kept in the OS credential store when available, otherwise stored securely in `settings.json`.  \n\n# Ecosystem and Community\n\nWavekeep is distributed as a prebuilt Windows installer on GitHub releases and can be rebuilt from source on macOS or Linux. The project maintains an active Discord community (https://discord.gg/dvuWBeXSf3) where users share tips, report bugs, and discuss feature requests. Documentation is available in the repository’s README and includes sections on upgrading from the former name “Deezy,” installing dependencies for YouTube downloads (yt-dlp, Deno, ffmpeg), and troubleshooting account-related issues. The source code is written primarily in Rust, with a Tauri v2 front end that provides the desktop UI. All releases are signed and include release notes detailing changes and fixes.",
       "stack": [
         "Rust",
         "Deezer",
@@ -3894,54 +3894,10 @@
       "addedAt": "2026-12-07T18:22:24.107538+00:00"
     },
     {
-      "slug": "mage-os-database-changelog",
-      "name": "mage-os-database-changelog",
-      "fullName": "EcomDev/mage-os-database-changelog",
-      "category": "DevTools",
-      "relation": "built",
-      "stars": 52,
-      "author": "EcomDev",
-      "avatar": "https://avatars.githubusercontent.com/u/1301975?v=4",
-      "desc": "EcomDev/mage-os-database-changelog is a Rust tool that connects to MySQL as a replication client and aggregates row-level binlog changes into concise event aggregates for Magento databases.",
-      "demo": null,
-      "repoUrl": "https://github.com/EcomDev/mage-os-database-changelog",
-      "long1": "Connects to MySQL as a replication service and aggregates updates into database tables into easy to use event aggregates. Maintained by EcomDev on GitHub, where it has earned 52 stars from the community.",
-      "long2": "It's actively developed around magento, mariadb, mysql, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nMage-OS Database Changelog Generator is a Rust tool that connects to a MySQL or MariaDB instance as a replication client and aggregates binary log events into human-readable JSON or binary streams. It is designed for developers working with Magento 2 or Mage-OS who need to track database changes, perform incremental syncs, or audit data modifications. By reading the binlog in ROW format, the generator produces concise event aggregates that can be consumed by downstream services or stored for historical analysis.\n\n# Key Features\n- **Replication-based change capture** – connects to MySQL/MariaDB using the replication protocol and streams binlog events without affecting normal database operations.\n- **Event aggregation** – groups updates into JSON objects that describe entity changes (e.g., product creation, option modifications) along with metadata such as file name, position, and timestamp.\n- **Configurable batching** – supports `batch_size` and `batch_duration` settings to control when aggregated events are emitted, balancing throughput and latency.\n- **Multiple output formats** – can dump events as plain JSON lines for debugging or as a binary mspack stream for efficient machine consumption.\n- **Lightweight Rust implementation** – compiled to a single static binary that runs on Linux, macOS, or Windows with minimal runtime dependencies.\n- **Flexible configuration** – accepts both JSON and TOML files; only requires database name and connection URL for basic operation.\n\n# Use Cases\n- **Incremental data synchronization** – feed the generated event stream into an ETL pipeline to keep a search index or analytics store in sync with Magento’s catalog changes.\n- **Audit logging** – capture product, customer, or order modifications over time without modifying application code or database triggers.\n- **Debugging and monitoring** – use the JSON dump command to inspect recent binlog activity during development or troubleshooting sessions.\n- **Historical replay** – replay a binary stream into another MySQL instance or a custom data store for testing or migration purposes.\n\n# Ecosystem and Community\nMage-OS Database Changelog Generator is released under an open-source license (not specified in the source) and integrates with any system that can consume JSON or binary streams. It requires MySQL 5.7+, 8.0+ or MariaDB equivalents, and a replication user with `SELECT`, `REPLICATION SLAVE`, and `REPLICATION CLIENT` privileges. The tool is compatible with Mage-OS 2.4+ and Magento 2.4+.",
-      "stack": [
-        "Rust",
-        "Magento",
-        "Mariadb",
-        "Mysql",
-        "Mage Os"
-      ],
-      "updated": "4 years ago",
-      "pushedAt": "2023-05-31T08:13:04+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "magento",
-        "mariadb",
-        "mysql",
-        "mage-os",
-        "magento2"
-      ],
-      "forks": 3,
-      "watchers": 2,
-      "addedAt": "2026-12-07T18:22:24.107538+00:00"
-    },
-    {
       "slug": "crepuscularity",
       "name": "crepuscularity",
       "fullName": "softwarecorporation/crepuscularity",
-      "category": "DevTools",
+      "category": "Libraries",
       "relation": "built",
       "stars": 52,
       "author": "softwarecorporation",
@@ -4017,6 +3973,50 @@
       "addedAt": "2026-12-08T13:03:36.805807+00:00"
     },
     {
+      "slug": "mage-os-database-changelog",
+      "name": "mage-os-database-changelog",
+      "fullName": "EcomDev/mage-os-database-changelog",
+      "category": "DevTools",
+      "relation": "built",
+      "stars": 52,
+      "author": "EcomDev",
+      "avatar": "https://avatars.githubusercontent.com/u/1301975?v=4",
+      "desc": "EcomDev/mage-os-database-changelog is a Rust tool that connects to MySQL as a replication client and aggregates row-level binlog changes into concise event aggregates for Magento databases.",
+      "demo": null,
+      "repoUrl": "https://github.com/EcomDev/mage-os-database-changelog",
+      "long1": "Connects to MySQL as a replication service and aggregates updates into database tables into easy to use event aggregates. Maintained by EcomDev on GitHub, where it has earned 52 stars from the community.",
+      "long2": "It's actively developed around magento, mariadb, mysql, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nMage-OS Database Changelog Generator is a Rust tool that connects to a MySQL or MariaDB instance as a replication client and aggregates binary log events into human-readable JSON or binary streams. It is designed for developers working with Magento 2 or Mage-OS who need to track database changes, perform incremental syncs, or audit data modifications. By reading the binlog in ROW format, the generator produces concise event aggregates that can be consumed by downstream services or stored for historical analysis.\n\n# Key Features\n- **Replication-based change capture** – connects to MySQL/MariaDB using the replication protocol and streams binlog events without affecting normal database operations.\n- **Event aggregation** – groups updates into JSON objects that describe entity changes (e.g., product creation, option modifications) along with metadata such as file name, position, and timestamp.\n- **Configurable batching** – supports `batch_size` and `batch_duration` settings to control when aggregated events are emitted, balancing throughput and latency.\n- **Multiple output formats** – can dump events as plain JSON lines for debugging or as a binary mspack stream for efficient machine consumption.\n- **Lightweight Rust implementation** – compiled to a single static binary that runs on Linux, macOS, or Windows with minimal runtime dependencies.\n- **Flexible configuration** – accepts both JSON and TOML files; only requires database name and connection URL for basic operation.\n\n# Use Cases\n- **Incremental data synchronization** – feed the generated event stream into an ETL pipeline to keep a search index or analytics store in sync with Magento’s catalog changes.\n- **Audit logging** – capture product, customer, or order modifications over time without modifying application code or database triggers.\n- **Debugging and monitoring** – use the JSON dump command to inspect recent binlog activity during development or troubleshooting sessions.\n- **Historical replay** – replay a binary stream into another MySQL instance or a custom data store for testing or migration purposes.\n\n# Ecosystem and Community\nMage-OS Database Changelog Generator is released under an open-source license (not specified in the source) and integrates with any system that can consume JSON or binary streams. It requires MySQL 5.7+, 8.0+ or MariaDB equivalents, and a replication user with `SELECT`, `REPLICATION SLAVE`, and `REPLICATION CLIENT` privileges. The tool is compatible with Mage-OS 2.4+ and Magento 2.4+.",
+      "stack": [
+        "Rust",
+        "Magento",
+        "Mariadb",
+        "Mysql",
+        "Mage Os"
+      ],
+      "updated": "4 years ago",
+      "pushedAt": "2023-05-31T08:13:04+00:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "magento",
+        "mariadb",
+        "mysql",
+        "mage-os",
+        "magento2"
+      ],
+      "forks": 3,
+      "watchers": 2,
+      "addedAt": "2026-12-07T18:22:24.107538+00:00"
+    },
+    {
       "slug": "romtranslate-studio",
       "name": "romtranslate-studio",
       "fullName": "crimsondawnacademy-design/romtranslate-studio",
@@ -4025,12 +4025,12 @@
       "stars": 48,
       "author": "crimsondawnacademy-design",
       "avatar": "https://avatars.githubusercontent.com/u/277920422?v=4",
-      "desc": "Translate retro games with AI on your own computer: extract the text, translate, validate, reinsert and export a patch. GBA, NDS, NES, SNES, PS1, PS2, PSP and GameCube (experimental).",
+      "desc": "RomTranslate Studio lets users translate retro games locally using AI: extract text, translate via chosen model, validate, reinsert into a copy, and export an IPS/BPS patch for GBA, NDS, NES, SNES, PS1, PS2, PSP, and experimental GameCube support.",
       "demo": "https://romtranslate-studio.pages.dev",
       "repoUrl": "https://github.com/crimsondawnacademy-design/romtranslate-studio",
       "long1": "Translate retro games with AI on your own computer: extract the text, translate, validate, reinsert and export a patch. GBA, NDS, NES, SNES, PS1, PS2, PSP and GameCube (experimental). Maintained by crimsondawnacademy-design on GitHub, where it has earned 48 stars from the community.",
       "long2": "It's actively developed around ai, local-first, react, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\nRomTranslate Studio is a desktop application that translates retro video games using artificial intelligence. Users drag a ROM file into the window, and the tool automatically detects the console type, extracts dialogue strings, sends them to a chosen AI model, and writes the translated text back into a copy of the original game. The translation process keeps the source ROM unchanged and outputs a small patch (IPS or BPS) that can be applied to the original file.\n\nThe app supports major retro platforms such as Game Boy Advance, Nintendo DS, NES, Super Nintendo, PlayStation 1/2, PSP, and others. It works on macOS, Windows, and Linux, and offers three AI options: a local Ollama model, an OpenAI Codex CLI for ChatGPT plans, or any API-compatible service. The interface is button-driven; no code editing or byte-level manipulation is required.\n\n# Key Features\n- **Automatic console detection** – the app identifies the ROM’s platform and displays the heuristics used.\n- **Structured text extraction** – only strings that appear to be dialogue are queued for translation; non-text data is discarded automatically.\n- **AI integration** – users choose between a local Ollama model, ChatGPT via Codex CLI, or an external API. The app shows the size of each string and ensures it fits within the original space limits.\n- **Progress monitoring** – a progress bar tracks translation status, and a summary reports how many strings were translated or failed.\n- **Manual editing** – clicking a row in the table opens the source string for on-the-fly correction before patching.\n- **Patch generation** – after translation, the app writes a small IPS/BPS file containing only the changes, which can be applied to the original ROM.\n- **Local-first privacy** – when using a local model or the Codex CLI, no data leaves the user’s machine. With an online API, only extracted strings are sent and the user is prompted for permission.\n\n# Ecosystem and Community\nRomTranslate Studio is released under the MIT license, allowing free use and modification. The project includes comprehensive documentation on its website, covering installation for macOS, Windows, and Linux, detailed usage steps, and a FAQ section. Community translations are showcased on the site, and users can view or contribute patches through the provided interface. The source code is open-source, enabling developers to inspect how ROM parsing, string extraction, and patching are implemented.",
       "stack": [
         "Rust",
         "Ai",
@@ -4095,88 +4095,6 @@
         "gba"
       ],
       "addedAt": "2026-12-10T00:01:24.013157+00:00"
-    },
-    {
-      "slug": "nika-supernovae-st",
-      "name": "nika",
-      "fullName": "supernovae-st/nika",
-      "category": "DevTools",
-      "relation": "built",
-      "stars": 44,
-      "author": "supernovae-st",
-      "avatar": "https://avatars.githubusercontent.com/u/33066282?v=4",
-      "desc": "Nika is an open-source workflow language and Rust engine that lets users write repeatable tasks as plain files, have them checked for safety, then execute locally or via AI agents, preserving the instructions for reuse.",
-      "demo": "https://nika.sh",
-      "repoUrl": "https://github.com/supernovae-st/nika",
-      "long1": "Intent as Code | the workflow language for AI. One file, 4 verbs, one Rust binary. Local-first, any model, AGPL-3.0. 🦋. Maintained by supernovae-st on GitHub, where it has earned 44 stars from the community.",
-      "long2": "It's actively developed around automation, cli, devops, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nNika is an open-source workflow language and engine that automates repetitive tasks on your computer. It lets you write a single readable file—called a `.nika` file—that lists tools, code snippets, and optional AI calls or agents. The Nika CLI checks the file for correctness and then executes each step locally in parallel, recording the results so you can rerun the workflow with new inputs without rewriting anything.\n\n# Key Features\n- **Declarative workflow files** – A plain-text `.nika` file describes every step, tool, and limit, making the entire process versionable and shareable.  \n- **Native Rust engine** – Nika runs natively on macOS and Linux, providing fast execution without external runtimes.  \n- **Parallel step execution** – Independent steps are run concurrently, reducing overall runtime for multi-step jobs.  \n- **Built-in tool library** – 30 pre-packaged tools cover reading, writing, fetching data, filtering, charting, and more, all available out of the box.  \n- **AI integration flexibility** – Optional AI calls or agents can be inserted; Nika supports up to 17 providers (12 cloud, 5 local) with a single configuration line.  \n- **Structured output and drafts** – Each run produces three versions: raw result, draft, and final file, all stored together for easy comparison.  \n- **File-centric handoffs** – All intermediate data and context stay in the `.nika` file, eliminating fragmented state across tools or scripts.\n\n# Ecosystem and Community\nNika ships with a set of example workflows that demonstrate common use cases such as sales charts, market briefs, and document translation. The project includes comprehensive documentation accessible via the `nika check` command, which validates workflow files before execution. Nika is cross-platform for macOS and Linux and is released under an open-source license that allows modification and redistribution.\n\n# Use Cases\n- **Data reporting** – Automate reading sales data, calculating totals, and generating charts without manual scripting.  \n- **Weekly briefs** – Pull team updates, market news, and KPI summaries into a single markdown brief written by an AI agent.  \n- **Research automation** – Fetch external sources, process them with Python scripts, and compile findings in a structured report.  \n- **Content translation** – Run a sequence of translation tools and post-processing steps to produce multilingual documents.",
-      "stack": [
-        "Automation",
-        "Cli",
-        "Devops",
-        "Rust"
-      ],
-      "updated": "4 months ago",
-      "pushedAt": "2026-08-11T16:15:47+00:00",
-      "license": "AGPL-3.0",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 96,
-          "size": 0
-        },
-        {
-          "name": "Shell",
-          "pct": 3,
-          "size": 0
-        },
-        {
-          "name": "HTML",
-          "pct": 1,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/supernovae-st/nika/releases/tag/v0.108.0",
-          "name": "v0.108.0"
-        },
-        {
-          "url": "https://github.com/supernovae-st/nika/releases/tag/v0.107.2",
-          "name": "v0.107.2"
-        },
-        {
-          "url": "https://github.com/supernovae-st/nika/releases/tag/v0.107.1",
-          "name": "v0.107.1"
-        },
-        {
-          "url": "https://github.com/supernovae-st/nika/releases/tag/v0.107.0",
-          "name": "v0.107.0"
-        },
-        {
-          "url": "https://github.com/supernovae-st/nika/releases/tag/v0.106.1",
-          "name": "v0.106.1"
-        }
-      ],
-      "topics": [
-        "automation",
-        "cli",
-        "devops",
-        "rust",
-        "workflow-engine",
-        "yaml",
-        "agents",
-        "ai",
-        "dag",
-        "llm",
-        "workflow",
-        "mcp"
-      ],
-      "forks": 1,
-      "issues": 5,
-      "watchers": 1,
-      "addedAt": "2026-12-07T18:22:24.107538+00:00"
     },
     {
       "slug": "operator",
@@ -4261,6 +4179,88 @@
       "addedAt": "2026-12-07T18:22:24.107538+00:00"
     },
     {
+      "slug": "nika-supernovae-st",
+      "name": "nika",
+      "fullName": "supernovae-st/nika",
+      "category": "DevTools",
+      "relation": "built",
+      "stars": 44,
+      "author": "supernovae-st",
+      "avatar": "https://avatars.githubusercontent.com/u/33066282?v=4",
+      "desc": "Nika is an open-source workflow language and Rust engine that lets users write repeatable tasks as plain files, have them checked for safety, then execute locally or via AI agents, preserving the instructions for reuse.",
+      "demo": "https://nika.sh",
+      "repoUrl": "https://github.com/supernovae-st/nika",
+      "long1": "Intent as Code | the workflow language for AI. One file, 4 verbs, one Rust binary. Local-first, any model, AGPL-3.0. 🦋. Maintained by supernovae-st on GitHub, where it has earned 44 stars from the community.",
+      "long2": "It's actively developed around automation, cli, devops, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nNika is an open-source workflow language and engine that automates repetitive tasks on your computer. It lets you write a single readable file—called a `.nika` file—that lists tools, code snippets, and optional AI calls or agents. The Nika CLI checks the file for correctness and then executes each step locally in parallel, recording the results so you can rerun the workflow with new inputs without rewriting anything.\n\n# Key Features\n- **Declarative workflow files** – A plain-text `.nika` file describes every step, tool, and limit, making the entire process versionable and shareable.  \n- **Native Rust engine** – Nika runs natively on macOS and Linux, providing fast execution without external runtimes.  \n- **Parallel step execution** – Independent steps are run concurrently, reducing overall runtime for multi-step jobs.  \n- **Built-in tool library** – 30 pre-packaged tools cover reading, writing, fetching data, filtering, charting, and more, all available out of the box.  \n- **AI integration flexibility** – Optional AI calls or agents can be inserted; Nika supports up to 17 providers (12 cloud, 5 local) with a single configuration line.  \n- **Structured output and drafts** – Each run produces three versions: raw result, draft, and final file, all stored together for easy comparison.  \n- **File-centric handoffs** – All intermediate data and context stay in the `.nika` file, eliminating fragmented state across tools or scripts.\n\n# Ecosystem and Community\nNika ships with a set of example workflows that demonstrate common use cases such as sales charts, market briefs, and document translation. The project includes comprehensive documentation accessible via the `nika check` command, which validates workflow files before execution. Nika is cross-platform for macOS and Linux and is released under an open-source license that allows modification and redistribution.\n\n# Use Cases\n- **Data reporting** – Automate reading sales data, calculating totals, and generating charts without manual scripting.  \n- **Weekly briefs** – Pull team updates, market news, and KPI summaries into a single markdown brief written by an AI agent.  \n- **Research automation** – Fetch external sources, process them with Python scripts, and compile findings in a structured report.  \n- **Content translation** – Run a sequence of translation tools and post-processing steps to produce multilingual documents.",
+      "stack": [
+        "Automation",
+        "Cli",
+        "Devops",
+        "Rust"
+      ],
+      "updated": "4 months ago",
+      "pushedAt": "2026-08-11T16:15:47+00:00",
+      "license": "AGPL-3.0",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 96,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 3,
+          "size": 0
+        },
+        {
+          "name": "HTML",
+          "pct": 1,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/supernovae-st/nika/releases/tag/v0.108.0",
+          "name": "v0.108.0"
+        },
+        {
+          "url": "https://github.com/supernovae-st/nika/releases/tag/v0.107.2",
+          "name": "v0.107.2"
+        },
+        {
+          "url": "https://github.com/supernovae-st/nika/releases/tag/v0.107.1",
+          "name": "v0.107.1"
+        },
+        {
+          "url": "https://github.com/supernovae-st/nika/releases/tag/v0.107.0",
+          "name": "v0.107.0"
+        },
+        {
+          "url": "https://github.com/supernovae-st/nika/releases/tag/v0.106.1",
+          "name": "v0.106.1"
+        }
+      ],
+      "topics": [
+        "automation",
+        "cli",
+        "devops",
+        "rust",
+        "workflow-engine",
+        "yaml",
+        "agents",
+        "ai",
+        "dag",
+        "llm",
+        "workflow",
+        "mcp"
+      ],
+      "forks": 1,
+      "issues": 5,
+      "watchers": 1,
+      "addedAt": "2026-12-07T18:22:24.107538+00:00"
+    },
+    {
       "slug": "elpis",
       "name": "Elpis",
       "fullName": "MasihMoafi/Elpis",
@@ -4336,6 +4336,88 @@
       "addedAt": "2026-12-07T18:22:24.107538+00:00"
     },
     {
+      "slug": "signet",
+      "name": "signet",
+      "fullName": "Prismer-AI/signet",
+      "category": "Authentication",
+      "relation": "built",
+      "stars": 40,
+      "author": "Prismer-AI",
+      "avatar": "https://avatars.githubusercontent.com/u/202446192?v=4",
+      "desc": "Signet provides cryptographic receipts for AI agent actions and proofs for authorizations, enabling verifiable identity, delegation, and policy enforcement independent of any provider.",
+      "demo": "https://signet-auth.vercel.app/",
+      "repoUrl": "https://github.com/Prismer-AI/signet",
+      "long1": "Cryptographic trust and authorization evidence for AI agents. Every action a receipt, every grant a proof. Maintained by Prismer-AI on GitHub, where it has earned 40 stars from the community.",
+      "long2": "It's actively developed around agent-security, ai-agents, audit-trail, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nSignet is a cryptographic trust layer for AI agents that signs every tool call with an Ed25519 key, chains receipts with SHA-256 hashes, and attaches delegation and policy evidence to each action. It lets developers prove exactly what an agent did—who authorized it, which policy was in force, and the full sequence of calls—without relying on a provider’s logs or network connectivity. Signet is designed for agents running on any infrastructure; the proof remains with the user and can be verified offline by auditors, customers, or incident responders.\n\n# Key Features\n\n- **Signed receipts** – Every tool invocation is signed with the agent’s private key, producing an immutable record that breaks if any field is altered.\n- **Hash-chained audit trail** – Receipts are linked via a SHA-256 chain; deleting or reordering entries invalidates the chain, providing tamper evidence.\n- **Offline verification** – Verification requires only the public key; no API calls, log servers, or network access are needed.\n- **Delegation chains** – Signet embeds scoped delegation proofs that show who granted an agent permission to act and under what constraints.\n- **Policy attestation** – When a YAML policy is satisfied, a signed `PolicyAttestation` is attached, proving compliance with the policy at execution time.\n- **MCP proxy support** – Any MCP server can be wrapped with Signet’s proxy; tool calls are signed automatically without modifying agent or server code, and responses can be co-signed for bilateral audit.\n- **Traceability across workflows** – Receipts include `trace_id` and `parent_receipt_id`, enabling reconstruction of multi-step agent workflows.\n- **Cross-language SDKs** – Rust core (`signet-core`) plus Python (`signet-auth`), TypeScript packages (`@signet-auth/*`), and WebAssembly support allow integration in diverse environments.\n\n# Ecosystem and Community\n\nSignet offers a suite of SDKs and tools across languages:\n\n| Language | Package |\n|----------|---------|\n| Rust | `signet-core` (crates.io) |\n| Python | `signet-auth` (PyPI) |\n| TypeScript/JavaScript | `@signet-auth/core`, `@signet-auth/mcp`, `@signet-auth/mcp-server`, `@signet-auth/mcp-tools`, `@signet-auth/node`, `@signet-auth/vercel-ai` (npm) |\n\nThe project is released under the Apache-2.0 / MIT dual license, encouraging both commercial and open-source use. Documentation is available in Markdown within the repository, covering installation, CLI usage, MCP integration, and team deployment runbooks. A live demo runs at , where users can sign a tool call in the browser and observe verification failures when tampering occurs.\n\nSignet supports major AI agent frameworks that emit MCP requests, including LangChain, CrewAI, Claude Code, Codex, OpenAI Agents, and Vercel AI SDK. By wrapping any MCP server with Signet’s proxy, developers can add cryptographic receipts to existing agents without code changes. The community engages through GitHub issues and pull requests; the repository hosts CI workflows and automated releases on GitHub Actions.\n\n# Use Cases\n\n- **MCP builders** – Wrap an MCP server with Signet’s proxy to sign every `tools/call` automatically, adding tamper-evident receipts without altering agent code.\n- **Security and compliance teams** – Provide auditors with immutable evidence of agent actions that satisfies EU AI Act Art. 12, SOC 2 CC7.2, ISO 27001 A.8.15 requirements.\n- **Enterprise agent platforms** – Prove what an agent did, who authorized it, and which policy governed the action, even when running on customer infrastructure.\n- **Framework users** – Integrate Signet with LangChain, CrewAI, Claude Code, or Vercel AI SDK to add cryptographic receipts to tool calls in existing workflows.\n- **Agent-to-agent deployments** – Use bilateral co-signing so both parties hold keys and can verify each other’s actions independently.\n\nThese scenarios demonstrate how Signet turns ordinary agent logs into verifiable evidence that remains trustworthy regardless of the hosting provider or network state.",
+      "stack": [
+        "Rust",
+        "Agent Security",
+        "Ai Agents",
+        "Audit Trail",
+        "Cryptographic Signing"
+      ],
+      "updated": "4 weeks ago",
+      "pushedAt": "2026-11-10T11:05:27+00:00",
+      "license": "Apache-2.0",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 73,
+          "size": 0
+        },
+        {
+          "name": "TypeScript",
+          "pct": 14,
+          "size": 0
+        },
+        {
+          "name": "Python",
+          "pct": 13,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/Prismer-AI/signet/releases/tag/v0.11.0",
+          "name": "v0.11.0"
+        },
+        {
+          "url": "https://github.com/Prismer-AI/signet/releases/tag/v0.10.0",
+          "name": "v0.10.0"
+        },
+        {
+          "url": "https://github.com/Prismer-AI/signet/releases/tag/v0.9.3",
+          "name": "v0.9.3"
+        },
+        {
+          "url": "https://github.com/Prismer-AI/signet/releases/tag/v0.9.2",
+          "name": "v0.9.2"
+        },
+        {
+          "url": "https://github.com/Prismer-AI/signet/releases/tag/v0.9.1",
+          "name": "v0.9.1"
+        }
+      ],
+      "topics": [
+        "agent-security",
+        "ai-agents",
+        "audit-trail",
+        "cryptographic-signing",
+        "ed25519",
+        "mcp",
+        "mcp-security",
+        "open-source",
+        "python",
+        "rust",
+        "typescript",
+        "wasm"
+      ],
+      "forks": 1,
+      "watchers": 1,
+      "addedAt": "2026-12-07T18:22:24.107538+00:00"
+    },
+    {
       "slug": "oxi",
       "name": "oxi",
       "fullName": "maziluiosif/oxi",
@@ -4344,12 +4426,12 @@
       "stars": 37,
       "author": "maziluiosif",
       "avatar": "https://avatars.githubusercontent.com/u/294722?u=b65acfdf49ed4e0ce3d999518c96550a5538b94c&v=4",
-      "desc": "Use your Claude Code, Codex, Cursor and Copilot subscriptions in one conversation: switch agents mid-chat and the context comes along. Native Rust desktop app, also runs local models. No Electron.",
+      "desc": "oxi is a native Rust desktop app that unifies Claude Code, Codex, Cursor and Copilot subscriptions into one conversation, allowing mid-chat agent switching while keeping context, and supports local models via llama.cpp.",
       "demo": "https://maziluiosif.github.io/oxi/",
       "repoUrl": "https://github.com/maziluiosif/oxi",
       "long1": "Use your Claude Code, Codex, Cursor and Copilot subscriptions in one conversation: switch agents mid-chat and the context comes along. Native Rust desktop app, also runs local models. No Electron. Maintained by maziluiosif on GitHub, where it has earned 37 stars from the community.",
       "long2": "It's actively developed around acp, ai-assistant, coding-agent, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "",
+      "descriptionMd": "# Introduction\n\noxi is a native Rust desktop application that unifies multiple AI coding assistants—Claude Code, Codex, Cursor, and Copilot—into one conversation window. It lets developers switch agents mid-chat while preserving context, run local or remote models, and edit code with an integrated diff editor and Git panel. Designed for privacy-first workflows, oxi keeps all data on the user’s machine unless a hosted provider is chosen.\n\n# Key Features\n\n- **Single-window chat** – One interface hosts Claude Code, Codex, Cursor, Copilot, or any OpenAI-compatible model; no separate logins or tabs.  \n- **Mid-chat agent switching** – The conversation history follows the new agent automatically, so you never repeat prompts when moving from one subscription to another.  \n- **Local model support** – Install llama.cpp with a single click and run GGUF files from HuggingFace directly on your CPU or GPU; no telemetry is sent unless you opt for a hosted provider.  \n- **Command execution & approval** – Agents can read, edit, and run shell commands in the workspace; each action requests user confirmation before execution.  \n- **Diff editor with Git integration** – Changes appear side-by-side or inline next to the Git panel; stage or discard blocks with one click, then commit and push from within oxi.  \n- **Plan mode** – Type `/plan` to let the agent outline steps without touching files; a live checklist is generated that can be turned into changes in a single click.  \n- **Lightweight performance** – Built as a native binary (~70 MB RAM at idle), frame rendering takes ~1 ms for long conversations and 17 ms to open a 940-line Rust file on Apple Silicon.  \n- **Cross-platform installers** – One-liner scripts install oxi on macOS, Linux, or Windows; Homebrew tap available for macOS users.  \n- **Built-in themes** – Five default themes (Sublime Dark, Light, Midnight, etc.) and JSON support for custom styling of the entire UI.\n\n# Ecosystem and Community\n\noxi integrates with several AI providers through the ACP protocol: Claude Code, Codex, Cursor, Copilot, OpenAI, Azure OpenAI, OpenRouter, Anthropic-compatible endpoints, and local HuggingFace GGUFs via llama.cpp or LM Studio. It also supports remote HF models over SSH and can launch a model on another machine with minimal setup. The application is MIT licensed, has no telemetry, and stores keys in the OS keychain. Documentation is available on the project website, and users can download prebuilt releases for macOS (Apple Silicon), Linux (x86_64), or Windows (x86_64).\n\n# Use Cases\n\n- **Code review automation** – Agents read pull requests, suggest edits, and generate diffs that can be staged directly in oxi.  \n- **Rapid prototyping** – Switch from Claude Code to Codex mid-conversation to compare suggestions without leaving the chat.  \n- **Local model experimentation** – Run a 7B or 14B coding model on an Apple Silicon Mac for free, keeping all prompts and code offline.  \n- **Cross-subscription workflow** – Use existing subscriptions (e.g., Copilot) while also accessing free local models; switch when quota limits are reached.  \n- **Embedded development environment** – Combine a terminal, editor, and AI assistant in one window to reduce context switching during debugging sessions.",
       "stack": [
         "Rust",
         "Acp",
@@ -4379,24 +4461,24 @@
       ],
       "versions": [
         {
-          "name": "v1.53.0",
-          "url": "https://github.com/maziluiosif/oxi/releases/tag/v1.53.0"
+          "url": "https://github.com/maziluiosif/oxi/releases/tag/v1.53.0",
+          "name": "v1.53.0"
         },
         {
-          "name": "v1.52.0",
-          "url": "https://github.com/maziluiosif/oxi/releases/tag/v1.52.0"
+          "url": "https://github.com/maziluiosif/oxi/releases/tag/v1.52.0",
+          "name": "v1.52.0"
         },
         {
-          "name": "v1.51.0",
-          "url": "https://github.com/maziluiosif/oxi/releases/tag/v1.51.0"
+          "url": "https://github.com/maziluiosif/oxi/releases/tag/v1.51.0",
+          "name": "v1.51.0"
         },
         {
-          "name": "v1.50.0",
-          "url": "https://github.com/maziluiosif/oxi/releases/tag/v1.50.0"
+          "url": "https://github.com/maziluiosif/oxi/releases/tag/v1.50.0",
+          "name": "v1.50.0"
         },
         {
-          "name": "v1.49.0",
-          "url": "https://github.com/maziluiosif/oxi/releases/tag/v1.49.0"
+          "url": "https://github.com/maziluiosif/oxi/releases/tag/v1.49.0",
+          "name": "v1.49.0"
         }
       ],
       "topics": [
@@ -4414,88 +4496,6 @@
         "mcp"
       ],
       "addedAt": "2026-12-10T00:01:24.013157+00:00"
-    },
-    {
-      "slug": "signet",
-      "name": "signet",
-      "fullName": "Prismer-AI/signet",
-      "category": "AI & ML",
-      "relation": "built",
-      "stars": 37,
-      "author": "Prismer-AI",
-      "avatar": "https://avatars.githubusercontent.com/u/202446192?v=4",
-      "desc": "Signet provides cryptographic receipts for AI agent actions and proofs for authorizations, enabling verifiable identity, delegation, and policy enforcement independent of any provider.",
-      "demo": "https://signet-auth.vercel.app/",
-      "repoUrl": "https://github.com/Prismer-AI/signet",
-      "long1": "Proof layer for AI agents. Cryptographically verify every action. Maintained by Prismer-AI on GitHub, where it has earned 37 stars from the community.",
-      "long2": "It's actively developed around agent-security, ai-agents, audit-trail, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\n\nSignet is a cryptographic trust layer for AI agents that signs every tool call with an Ed25519 key, chains receipts with SHA-256 hashes, and attaches delegation and policy evidence to each action. It lets developers prove exactly what an agent did—who authorized it, which policy was in force, and the full sequence of calls—without relying on a provider’s logs or network connectivity. Signet is designed for agents running on any infrastructure; the proof remains with the user and can be verified offline by auditors, customers, or incident responders.\n\n# Key Features\n\n- **Signed receipts** – Every tool invocation is signed with the agent’s private key, producing an immutable record that breaks if any field is altered.\n- **Hash-chained audit trail** – Receipts are linked via a SHA-256 chain; deleting or reordering entries invalidates the chain, providing tamper evidence.\n- **Offline verification** – Verification requires only the public key; no API calls, log servers, or network access are needed.\n- **Delegation chains** – Signet embeds scoped delegation proofs that show who granted an agent permission to act and under what constraints.\n- **Policy attestation** – When a YAML policy is satisfied, a signed `PolicyAttestation` is attached, proving compliance with the policy at execution time.\n- **MCP proxy support** – Any MCP server can be wrapped with Signet’s proxy; tool calls are signed automatically without modifying agent or server code, and responses can be co-signed for bilateral audit.\n- **Traceability across workflows** – Receipts include `trace_id` and `parent_receipt_id`, enabling reconstruction of multi-step agent workflows.\n- **Cross-language SDKs** – Rust core (`signet-core`) plus Python (`signet-auth`), TypeScript packages (`@signet-auth/*`), and WebAssembly support allow integration in diverse environments.\n\n# Ecosystem and Community\n\nSignet offers a suite of SDKs and tools across languages:\n\n| Language | Package |\n|----------|---------|\n| Rust | `signet-core` (crates.io) |\n| Python | `signet-auth` (PyPI) |\n| TypeScript/JavaScript | `@signet-auth/core`, `@signet-auth/mcp`, `@signet-auth/mcp-server`, `@signet-auth/mcp-tools`, `@signet-auth/node`, `@signet-auth/vercel-ai` (npm) |\n\nThe project is released under the Apache-2.0 / MIT dual license, encouraging both commercial and open-source use. Documentation is available in Markdown within the repository, covering installation, CLI usage, MCP integration, and team deployment runbooks. A live demo runs at , where users can sign a tool call in the browser and observe verification failures when tampering occurs.\n\nSignet supports major AI agent frameworks that emit MCP requests, including LangChain, CrewAI, Claude Code, Codex, OpenAI Agents, and Vercel AI SDK. By wrapping any MCP server with Signet’s proxy, developers can add cryptographic receipts to existing agents without code changes. The community engages through GitHub issues and pull requests; the repository hosts CI workflows and automated releases on GitHub Actions.\n\n# Use Cases\n\n- **MCP builders** – Wrap an MCP server with Signet’s proxy to sign every `tools/call` automatically, adding tamper-evident receipts without altering agent code.\n- **Security and compliance teams** – Provide auditors with immutable evidence of agent actions that satisfies EU AI Act Art. 12, SOC 2 CC7.2, ISO 27001 A.8.15 requirements.\n- **Enterprise agent platforms** – Prove what an agent did, who authorized it, and which policy governed the action, even when running on customer infrastructure.\n- **Framework users** – Integrate Signet with LangChain, CrewAI, Claude Code, or Vercel AI SDK to add cryptographic receipts to tool calls in existing workflows.\n- **Agent-to-agent deployments** – Use bilateral co-signing so both parties hold keys and can verify each other’s actions independently.\n\nThese scenarios demonstrate how Signet turns ordinary agent logs into verifiable evidence that remains trustworthy regardless of the hosting provider or network state.",
-      "stack": [
-        "Rust",
-        "Agent Security",
-        "Ai Agents",
-        "Audit Trail",
-        "Cryptographic Signing"
-      ],
-      "updated": "6 months ago",
-      "pushedAt": "2026-05-28T10:31:04+00:00",
-      "license": "Apache-2.0",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 66,
-          "size": 0
-        },
-        {
-          "name": "TypeScript",
-          "pct": 18,
-          "size": 0
-        },
-        {
-          "name": "Python",
-          "pct": 16,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/Prismer-AI/signet/releases/tag/v0.10.0",
-          "name": "v0.10.0"
-        },
-        {
-          "url": "https://github.com/Prismer-AI/signet/releases/tag/v0.9.3",
-          "name": "v0.9.3"
-        },
-        {
-          "url": "https://github.com/Prismer-AI/signet/releases/tag/v0.9.2",
-          "name": "v0.9.2"
-        },
-        {
-          "url": "https://github.com/Prismer-AI/signet/releases/tag/v0.9.1",
-          "name": "v0.9.1"
-        },
-        {
-          "url": "https://github.com/Prismer-AI/signet/releases/tag/v0.9.0",
-          "name": "v0.9.0"
-        }
-      ],
-      "topics": [
-        "agent-security",
-        "ai-agents",
-        "audit-trail",
-        "cryptographic-signing",
-        "ed25519",
-        "mcp",
-        "mcp-security",
-        "open-source",
-        "python",
-        "rust",
-        "typescript",
-        "wasm"
-      ],
-      "forks": 1,
-      "watchers": 1,
-      "addedAt": "2026-12-07T18:22:24.107538+00:00"
     },
     {
       "slug": "rubyx",
@@ -4567,6 +4567,86 @@
         "rust"
       ],
       "addedAt": "2026-12-07T18:22:24.107538+00:00"
+    },
+    {
+      "slug": "tidebreak",
+      "name": "tidebreak",
+      "fullName": "brightwave-inc/tidebreak",
+      "category": "AI & ML",
+      "relation": "built",
+      "stars": 33,
+      "author": "brightwave-inc",
+      "avatar": "https://avatars.githubusercontent.com/u/140528833?v=4",
+      "desc": "Tidebreak is a local-first, open-source desktop engine written in Rust that lets engineers run Claude Code, Codex CLI, opencode, and Grok CLI side by side in isolated Git worktrees, producing versioned documents, spreadsheets, decks, or pull requests.",
+      "demo": "https://www.tidebreak.io",
+      "repoUrl": "https://github.com/brightwave-inc/tidebreak",
+      "long1": "Open-source, local-first desktop for AI coding agents and document work. Run Claude Code, Codex CLI, opencode, and Grok CLI in isolated Git worktrees. Maintained by brightwave-inc on GitHub, where it has earned 33 stars from the community.",
+      "long2": "It's actively developed around ai, ai-agent, llm, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nTidebreak is a local-first research engine written in Rust that lets developers and teams generate documents, spreadsheets, decks, or memos from their own files without sending data to the cloud. By granting a folder, selecting a model, and running an agent, users receive a finished output that can be signed with their name. The tool supports multiple LLMs—Claude Code, Codex CLI, opencode, and Grok—each operating in its own isolated worktree.\n\n# Key Features\n- **Model-agnostic execution** – Switch between Anthropic, OpenAI, Google, xAI, local Ollama models, or any OpenRouter endpoint by pointing the engine at the desired model slot.  \n- **Local first with secure credentials** – API keys are stored in the OS credential store; no key is written to a config file that could be committed.  \n- **Per-chat permission granularity** – Grant read, write, run, or network access on a per-chat basis; absolute paths are never exposed.  \n- **Code and research modes share the same engine** – Work mode handles document generation while code mode drives coding agents in isolated worktrees that review every diff before merging.  \n- **Native sandboxing** – macOS uses the system sandbox; Windows/Linux offer Docker, E2B, or Daytona options, keeping credentials out of the sandbox.  \n- **Integrated search providers** – Built-in Exa, Tavily, Brave, Firecrawl, and SearXNG allow agents to look up information without leaving the machine.  \n- **Versioned outputs and previews** – Every generated file is stored with history; users can preview any turn’s diff or restore a previous version.\n\n# Ecosystem and Community\nTidebreak is released under the Apache-2.0 license, encouraging reuse in commercial and open-source projects. Documentation covers installation for macOS, Windows, and Linux, as well as configuration of OAuth sign-ins, API keys, and local Ollama slots. The project integrates with popular LLM providers—Anthropic, OpenAI, Gemini, xAI, Fireworks, Together, and OpenRouter—and supports local models via the Ollama-compatible slot. Community interaction occurs through GitHub issues and pull requests; contributors can submit improvements or new model adapters directly to the repository.",
+      "stack": [
+        "Rust",
+        "Ai",
+        "Ai Agent",
+        "Llm",
+        "Local First"
+      ],
+      "updated": "2 months ago",
+      "pushedAt": "2026-09-25T16:37:28+00:00",
+      "license": "Apache-2.0",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 68,
+          "size": 0
+        },
+        {
+          "name": "TypeScript",
+          "pct": 30,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 2,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/brightwave-inc/tidebreak/releases/tag/v1.0.0",
+          "name": "v1.0.0"
+        },
+        {
+          "url": "https://github.com/brightwave-inc/tidebreak/releases/tag/v0.116.0",
+          "name": "v0.116.0"
+        },
+        {
+          "url": "https://github.com/brightwave-inc/tidebreak/releases/tag/v0.115.0",
+          "name": "v0.115.0"
+        },
+        {
+          "url": "https://github.com/brightwave-inc/tidebreak/releases/tag/v0.114.0",
+          "name": "v0.114.0"
+        },
+        {
+          "url": "https://github.com/brightwave-inc/tidebreak/releases/tag/v0.113.0",
+          "name": "v0.113.0"
+        }
+      ],
+      "topics": [
+        "ai",
+        "ai-agent",
+        "llm",
+        "local-first",
+        "mcp",
+        "rust",
+        "desktop-app",
+        "tauri",
+        "agentic-ai",
+        "ai-agents",
+        "claude-code",
+        "codex"
+      ],
+      "addedAt": "2026-12-10T03:40:49.151326+00:00"
     },
     {
       "slug": "rust-canteen",
@@ -4712,6 +4792,86 @@
       "addedAt": "2026-12-07T18:22:24.107538+00:00"
     },
     {
+      "slug": "praxi-bot",
+      "name": "Praxi-Bot",
+      "fullName": "emreocell/Praxi-Bot",
+      "category": "AI & ML",
+      "relation": "built",
+      "stars": 29,
+      "author": "emreocell",
+      "avatar": "https://avatars.githubusercontent.com/u/73295089?u=756d60c677071db2f9b67c9db42aff999b049e31&v=4",
+      "desc": "Praxi-Bot is an open-source AI agent platform written in Rust and Tauri that runs locally on a user’s machine. It automates desktop tasks, supports multi-agent workflows, and requires explicit user approval for any action that changes data or accesses the system.",
+      "demo": "https://emreocel.com/en/projects/praxi-bot/",
+      "repoUrl": "https://github.com/emreocell/Praxi-Bot",
+      "long1": "Local-first, open-source AI agent platform built with Rust and Tauri. Desktop automation, multi-agent workflows, permission controls, and local or cloud LLMs. Maintained by emreocell on GitHub, where it has earned 29 stars from the community.",
+      "long2": "It's actively developed around agentic-ai, ai-agent, ai-agents, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nPraxi-Bot is an open-source AI agent that runs entirely on the user’s computer. It can read files, execute shell commands, control a browser and interact with the desktop, but every action that changes state requires explicit approval from the user before it is performed. The agent is written in Rust, packaged as a Tauri 2 desktop application, and also available as a command-line daemon.\n\n# Key Features\n- **Local-first execution** – All logic, tool libraries and permission checks run on the host machine; no telemetry or external data transfer occurs.  \n- **Fine-grained approval engine** – Each tool declares an effect (`Read`, `Write` or `Destructive`). The agent evaluates a policy per preset (e.g., *default*, *read-only*, *allow*) and presents an approval card for destructive or money-related actions.  \n- **Model flexibility** – A bot can be paired with any OpenAI-compatible API, local Ollama or LM Studio server, or a coding CLI such as Claude Code. The loop automatically falls back to the next configured model when rate limits are hit.  \n- **Multi-platform support** – The daemon and desktop app compile for Windows, Linux and macOS; the command line interface works on all three operating systems.  \n- **Secure local API** – A bearer-token protected HTTP/SSE endpoint listens only on 127.0.0.1, ensuring that external services cannot trigger actions without authorization.  \n- **Extensible tool set** – The repository contains a Cargo workspace with 54 members; new tools can be added by implementing the `permission-engine` crate’s trait and declaring an effect.  \n\n# Ecosystem and Community\nPraxi-Bot is released under the Apache-2.0 license, allowing free use in commercial or personal projects. Documentation resides on the project website and includes a detailed guide to configuring models, presets and custom tools. The repository hosts a public issue tracker for bug reports and feature requests. A Telegram channel serves as the primary messaging interface for bot interactions at present.\n\n# Use Cases\n- **Automated research** – Summarize web pages or academic papers after user approval.  \n- **Email composition** – Draft messages from prompts, then send only when the user confirms.  \n- **Calendar management** – Read and update events with explicit consent.  \n- **Code review assistance** – Load source files, run static analysis tools and display results for manual inspection before any changes are made.",
+      "stack": [
+        "Rust",
+        "Agentic Ai",
+        "Ai Agent",
+        "Ai Agents",
+        "Browser Use"
+      ],
+      "updated": "1 week ago",
+      "pushedAt": "2026-12-02T15:15:31+00:00",
+      "license": "Apache-2.0",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 79,
+          "size": 0
+        },
+        {
+          "name": "TypeScript",
+          "pct": 19,
+          "size": 0
+        },
+        {
+          "name": "CSS",
+          "pct": 2,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/emreocell/Praxi-Bot/releases/tag/v0.1.0-alpha.10",
+          "name": "v0.1.0-alpha.10"
+        },
+        {
+          "url": "https://github.com/emreocell/Praxi-Bot/releases/tag/v0.1.0-alpha.9",
+          "name": "v0.1.0-alpha.9"
+        },
+        {
+          "url": "https://github.com/emreocell/Praxi-Bot/releases/tag/v0.1.0-alpha.8",
+          "name": "v0.1.0-alpha.8"
+        },
+        {
+          "url": "https://github.com/emreocell/Praxi-Bot/releases/tag/v0.1.0-alpha.7",
+          "name": "v0.1.0-alpha.7"
+        },
+        {
+          "url": "https://github.com/emreocell/Praxi-Bot/releases/tag/v0.1.0-alpha.6",
+          "name": "v0.1.0-alpha.6"
+        }
+      ],
+      "topics": [
+        "agentic-ai",
+        "ai-agent",
+        "ai-agents",
+        "browser-use",
+        "cli",
+        "computer-use",
+        "desktop-automation",
+        "llm",
+        "local-first",
+        "mcp",
+        "multi-agent",
+        "rust"
+      ],
+      "addedAt": "2026-12-10T03:40:49.151326+00:00"
+    },
+    {
       "slug": "p2ptokens",
       "name": "p2ptokens",
       "fullName": "pur4v/p2ptokens",
@@ -4767,51 +4927,6 @@
         "rust",
         "ai-infrastructure",
         "bittorrent"
-      ],
-      "forks": 6,
-      "addedAt": "2026-12-07T18:22:24.107538+00:00"
-    },
-    {
-      "slug": "cinder",
-      "name": "cinder",
-      "fullName": "cosmic-markets/cinder",
-      "category": "Apps",
-      "relation": "built",
-      "stars": 28,
-      "author": "cosmic-markets",
-      "avatar": "https://avatars.githubusercontent.com/u/249510017?v=4",
-      "desc": "Cinder is a Rust terminal UI that lets users trade Phoenix perpetuals on Solana from their local machine, displaying live candles, a merged on-chain spline with optional CLOB order book, market state, positions, and signing transactions locally.",
-      "demo": "https://cinder.trading",
-      "repoUrl": "https://github.com/cosmic-markets/cinder",
-      "long1": "Rust terminal UI for Phoenix perpetuals on Solana: live charts, a merged on-chain spline + optional CLOB order book, market and wallet flows, and signed transactions from the shell. Maintained by cosmic-markets on GitHub, where it has earned 28 stars from the community.",
-      "long2": "It's actively developed around eternal, phoenix, solana, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nCinder is a terminal-based trading client written in Rust that connects directly to the Solana blockchain. It allows users to trade Phoenix perpetuals from the command line, displaying live candles, merged on-chain spline data, optional L3 CLOB order books, and liquidation feeds. The application runs locally, keeping all keys on the user’s machine and avoiding any hosted front-end or custodial service.\n\nCinder targets traders who prefer keyboard navigation over graphical interfaces and who want a lightweight tool that consumes less than 10 MB of RAM. It supports Windows, macOS, Linux, and Docker, making it accessible across common operating systems without requiring a Rust toolchain if pre-built binaries are used.\n\n# Key Features\n- **Local-first architecture** – All keypairs stay on the user’s device; Cinder signs transactions locally with the Solana keypair found in `~/.config/solana/id.json` or specified via environment variables.  \n- **Minimal resource footprint** – A single Rust binary uses under 10 MB of RAM and minimal CPU, outperforming browser-based trading front-ends on older hardware.  \n- **Keyboard-first workflow** – Navigate markets, orders, positions, deposits, and withdrawals entirely from the terminal without leaving the interface.  \n- **Real-time market data** – Render live candles, merged on-chain spline updates, optional L3 CLOB order books, and liquidation events directly in the TUI built with Ratatui.  \n- **Cross-platform support** – Windows, macOS, Linux binaries available; Docker images enable sandboxed runs without installing Rust.  \n- **Open source MIT license** – Source code is on GitHub under an MIT license, allowing audit, modification, or integration into other projects.\n\n# Ecosystem and Community\nCinder is part of the Phoenix ecosystem for Solana perpetuals but does not depend on any Phoenix-specific libraries beyond interacting with the Phoenix program. It integrates with standard Solana tooling: users can generate a keypair with `solana-keygen new` and mount it into Docker containers. The project provides documentation on configuration via environment variables, a JSON config file in `~/.config/phoenix-cinder/config.json`, and instructions for using invite codes (`COSMIC`) to receive a 10 % fee discount when creating a Phoenix account.\n\n# Use Cases\n- **Perpetual futures trading** – Execute market, limit, and stop orders on Phoenix perpetuals directly from the terminal.  \n- **Position monitoring** – View current positions, open orders, and liquidity events in real time without leaving the command line.  \n- **Deposit and withdrawal management** – Manage Solana deposits and withdrawals through the TUI.  \n- **Low-latency trading** – Use a dedicated paid RPC endpoint for reduced latency while still operating locally.  \n\nCinder is suitable for traders who need a non-custodial, low-resource client to interact with Phoenix perpetuals on Solana from any supported platform.",
-      "stack": [
-        "Rust",
-        "Eternal",
-        "Phoenix",
-        "Solana"
-      ],
-      "updated": "5 months ago",
-      "pushedAt": "2026-06-30T19:08:37+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 99.80666691482178,
-          "size": 1313836
-        },
-        {
-          "name": "Dockerfile",
-          "pct": 0.19333308517822728,
-          "size": 2545
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "eternal",
-        "phoenix",
-        "solana"
       ],
       "forks": 6,
       "addedAt": "2026-12-07T18:22:24.107538+00:00"
@@ -4873,6 +4988,51 @@
         "local-first",
         "local-llm"
       ],
+      "addedAt": "2026-12-07T18:22:24.107538+00:00"
+    },
+    {
+      "slug": "cinder",
+      "name": "cinder",
+      "fullName": "cosmic-markets/cinder",
+      "category": "Apps",
+      "relation": "built",
+      "stars": 28,
+      "author": "cosmic-markets",
+      "avatar": "https://avatars.githubusercontent.com/u/249510017?v=4",
+      "desc": "Cinder is a Rust terminal UI that lets users trade Phoenix perpetuals on Solana from their local machine, displaying live candles, a merged on-chain spline with optional CLOB order book, market state, positions, and signing transactions locally.",
+      "demo": "https://cinder.trading",
+      "repoUrl": "https://github.com/cosmic-markets/cinder",
+      "long1": "Rust terminal UI for Phoenix perpetuals on Solana: live charts, a merged on-chain spline + optional CLOB order book, market and wallet flows, and signed transactions from the shell. Maintained by cosmic-markets on GitHub, where it has earned 28 stars from the community.",
+      "long2": "It's actively developed around eternal, phoenix, solana, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nCinder is a terminal-based trading client written in Rust that connects directly to the Solana blockchain. It allows users to trade Phoenix perpetuals from the command line, displaying live candles, merged on-chain spline data, optional L3 CLOB order books, and liquidation feeds. The application runs locally, keeping all keys on the user’s machine and avoiding any hosted front-end or custodial service.\n\nCinder targets traders who prefer keyboard navigation over graphical interfaces and who want a lightweight tool that consumes less than 10 MB of RAM. It supports Windows, macOS, Linux, and Docker, making it accessible across common operating systems without requiring a Rust toolchain if pre-built binaries are used.\n\n# Key Features\n- **Local-first architecture** – All keypairs stay on the user’s device; Cinder signs transactions locally with the Solana keypair found in `~/.config/solana/id.json` or specified via environment variables.  \n- **Minimal resource footprint** – A single Rust binary uses under 10 MB of RAM and minimal CPU, outperforming browser-based trading front-ends on older hardware.  \n- **Keyboard-first workflow** – Navigate markets, orders, positions, deposits, and withdrawals entirely from the terminal without leaving the interface.  \n- **Real-time market data** – Render live candles, merged on-chain spline updates, optional L3 CLOB order books, and liquidation events directly in the TUI built with Ratatui.  \n- **Cross-platform support** – Windows, macOS, Linux binaries available; Docker images enable sandboxed runs without installing Rust.  \n- **Open source MIT license** – Source code is on GitHub under an MIT license, allowing audit, modification, or integration into other projects.\n\n# Ecosystem and Community\nCinder is part of the Phoenix ecosystem for Solana perpetuals but does not depend on any Phoenix-specific libraries beyond interacting with the Phoenix program. It integrates with standard Solana tooling: users can generate a keypair with `solana-keygen new` and mount it into Docker containers. The project provides documentation on configuration via environment variables, a JSON config file in `~/.config/phoenix-cinder/config.json`, and instructions for using invite codes (`COSMIC`) to receive a 10 % fee discount when creating a Phoenix account.\n\n# Use Cases\n- **Perpetual futures trading** – Execute market, limit, and stop orders on Phoenix perpetuals directly from the terminal.  \n- **Position monitoring** – View current positions, open orders, and liquidity events in real time without leaving the command line.  \n- **Deposit and withdrawal management** – Manage Solana deposits and withdrawals through the TUI.  \n- **Low-latency trading** – Use a dedicated paid RPC endpoint for reduced latency while still operating locally.  \n\nCinder is suitable for traders who need a non-custodial, low-resource client to interact with Phoenix perpetuals on Solana from any supported platform.",
+      "stack": [
+        "Rust",
+        "Eternal",
+        "Phoenix",
+        "Solana"
+      ],
+      "updated": "5 months ago",
+      "pushedAt": "2026-06-30T19:08:37+00:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 99.80666691482178,
+          "size": 1313836
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 0.19333308517822728,
+          "size": 2545
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "eternal",
+        "phoenix",
+        "solana"
+      ],
+      "forks": 6,
       "addedAt": "2026-12-07T18:22:24.107538+00:00"
     },
     {
@@ -5017,6 +5177,86 @@
       "addedAt": "2026-12-07T18:22:24.107538+00:00"
     },
     {
+      "slug": "echo-memory",
+      "name": "echo-memory",
+      "fullName": "questionjie-max/echo-memory",
+      "category": "Apps",
+      "relation": "built",
+      "stars": 25,
+      "author": "questionjie-max",
+      "avatar": "https://avatars.githubusercontent.com/u/234888219?u=0d12bd53b1ede100045f8df6c7ba9793d7f002c6&v=4",
+      "desc": "Echo Memory is a local-first personal memory OS for macOS that turns audio recordings, documents and AI conversations into searchable, evidence-based memories that agents can reuse via a read-only MCP server.",
+      "demo": "https://github.com/questionjie-max/echo-memory/releases/latest",
+      "repoUrl": "https://github.com/questionjie-max/echo-memory",
+      "long1": "Local-first Personal Memory OS on macOS: turn recordings, documents, and AI conversations into memory your agents can actually reuse. Maintained by questionjie-max on GitHub, where it has earned 25 stars from the community.",
+      "long2": "It's actively developed around knowledge-base, local-first, macos, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nEcho Memory is a local-first personal memory OS for macOS that turns recordings, documents and AI conversations into searchable, evidence-backed knowledge. It captures audio from the Mac microphone, system audio or imported files, transcribes it locally with Whisper or SenseVoice, extracts decisions and action items, and stores everything in a project-aware knowledge base. The app is built in Rust and uses Tauri for its React UI, keeping all data on the user’s machine and protecting privacy.\n\n# Key Features\n- **Multi-source capture** – Record directly from the Mac microphone or selected app audio, or import MP3/M4A/WAV/AAC files from phones, voice recorders, cameras, AirDrop, iCloud, or messaging apps.  \n- **Local transcription and analysis** – Whisper transcribes multilingual audio; SenseVoice handles Chinese. Analysis can use a local Ollama model or any third-party provider chosen by the user.  \n- **Dual-track recordings** – Microphone and system audio are recorded together in one file, enabling full context for meetings and screen sharing sessions.  \n- **Incremental transcription checkpoints** – Long recordings resume where they left off; only missing chunks are re-decoded after a pause or quit.  \n- **Evidence-backed retrieval** – Full-text search across recordings, documents, and confirmed memories returns citations that link directly to the original transcript or audio timestamp.  \n- **Versioned cognitive evolution** – The app builds snapshots of knowledge over time, showing how views changed and which evidence supports each change.  \n- **MCP read-only server** – Authorized AI tools can access records, action items, confirmed minutes, and memories through a local Machine Context Protocol endpoint.  \n- **Privacy controls** – Third-party transcription or analysis is off by default; credentials are stored in the macOS Keychain and never sent without explicit consent.  \n- **Export and backup** – Records can be exported; original files remain untouched until the user confirms they should enter the memory base.\n\n# Ecosystem and Community\nEcho Memory is released under the Apache-2.0 license, documented on GitHub with a README, release notes, MCP reference guide, Chinese translation, and contributing guidelines. The project uses Rust for core logic, React for the UI, Tauri to bundle them into a macOS app, and Whisper/SenseVoice for transcription.\n\n# Use Cases\n- **Meeting minutes** – Capture conference calls or in-person meetings, automatically extract decisions and action items, and retrieve exact quotes with timestamps.  \n- **Interview recordings** – Store interview audio, transcribe it locally, and link key insights back to the original words.  \n- **AI chat logs** – Import ChatGPT or Claude exports; the app treats them as documents, allowing evidence-backed answers in future sessions.  \n- **Project knowledge base** – Organize recordings by project, view changes over time, and keep a personal profile of evolving understanding.",
+      "stack": [
+        "Rust",
+        "Knowledge Base",
+        "Local First",
+        "Macos",
+        "Mcp"
+      ],
+      "updated": "1 week ago",
+      "pushedAt": "2026-12-02T02:24:28+00:00",
+      "license": "Apache-2.0",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 66,
+          "size": 0
+        },
+        {
+          "name": "TypeScript",
+          "pct": 30,
+          "size": 0
+        },
+        {
+          "name": "CSS",
+          "pct": 4,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/questionjie-max/echo-memory/releases/tag/v1.6.0",
+          "name": "v1.6.0"
+        },
+        {
+          "url": "https://github.com/questionjie-max/echo-memory/releases/tag/v1.3.0",
+          "name": "v1.3.0"
+        },
+        {
+          "url": "https://github.com/questionjie-max/echo-memory/releases/tag/v1.2.0",
+          "name": "v1.2.0"
+        },
+        {
+          "url": "https://github.com/questionjie-max/echo-memory/releases/tag/v1.0.0",
+          "name": "v1.0.0"
+        },
+        {
+          "url": "https://github.com/questionjie-max/echo-memory/releases/tag/v0.9.0",
+          "name": "v0.9.0"
+        }
+      ],
+      "topics": [
+        "knowledge-base",
+        "local-first",
+        "macos",
+        "mcp",
+        "ollama",
+        "privacy",
+        "react",
+        "rust",
+        "tauri",
+        "whisper",
+        "personal-memory",
+        "voice-transcription"
+      ],
+      "addedAt": "2026-12-10T03:40:49.151326+00:00"
+    },
+    {
       "slug": "himalaya-tui",
       "name": "himalaya-tui",
       "fullName": "pimalaya/himalaya-tui",
@@ -5073,6 +5313,85 @@
       "forks": 2,
       "issues": 5,
       "watchers": 1,
+      "addedAt": "2026-12-07T18:22:24.107538+00:00"
+    },
+    {
+      "slug": "logic-mesh",
+      "name": "logic-mesh",
+      "fullName": "rracariu/logic-mesh",
+      "category": "Libraries",
+      "relation": "built",
+      "stars": 22,
+      "author": "rracariu",
+      "avatar": "https://avatars.githubusercontent.com/u/14125806?u=2695fa45af8680d397e4b41ef6492eaabceb7d52&v=4",
+      "desc": "Logic Mesh is a Rust-based dataflow engine that runs natively or as WebAssembly, enabling fully asynchronous, dynamic, and reactive workflows for control systems, HVAC, lighting, and more.",
+      "demo": "https://rracariu.github.io/logic-mesh/",
+      "repoUrl": "https://github.com/rracariu/logic-mesh",
+      "long1": "A dataflow engine, written in Rust, that is fully async, dynamic, and reactive. Maintained by rracariu on GitHub, where it has earned 22 stars from the community.",
+      "long2": "It's actively developed around async, low-code, tokio, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nLogic Mesh is a reactive, asynchronous dataflow engine written in Rust that can run natively on the server or compile to WebAssembly for browser execution. It lets developers wire blocks together and observe values propagate automatically as inputs change. The same Rust crate powers both a native library and a bundled web editor built with SvelteKit, enabling a single codebase to serve desktop, mobile, and embedded environments.\n\n# Key Features\n- **Dual-target runtime** – Compile the engine once for `wasm32` or native targets; the block semantics remain identical across platforms.  \n- **Async scheduler** – Each block implements `Future`; the Tokio runtime (or `wasm-bindgen-futures` in the browser) resumes only blocks whose inputs have changed, ensuring efficient execution.  \n- **Unit-aware numbers** – Inputs accept any compatible unit (`°F`, `Pa`, `s`, etc.) and convert internally via libhaystack, propagating units through outputs so downstream consumers see correct quantities.  \n- **Extensible block catalog** – Define new blocks in Rust with the `#[block]` macro or in JavaScript/TypeScript using `defineBlock(...)` and Zod schemas when running in a browser.  \n- **Connector abstraction** – A generic `Connector` trait bridges the engine to external systems such as MQTT, WebSockets, HTTP, or in-process sources. Concrete protocol implementations live outside the crate and can be written in JavaScript for browser use.  \n- **Rich built-in blocks** – The catalog includes control (PID, Reset, Deadband), timers (OnDelay, OffDelay), time (Now, Schedule, Sun), logic gates, math functions, psychrometrics (Enthalpy, Dewpoint), and external I/O blocks (`ExternalIn`, `ExternalOut`, `Request`).  \n- **Web editor & UI widgets** – A live SvelteKit editor at  lets users drag blocks, wire pins, and watch the engine react. The editor bundles a set of UI widgets (Slider, Gauge, Chart, etc.) that communicate with the engine through a JavaScript-implemented `ui` connector.\n\n# Use Cases\n- **HVAC control** – ASHRAE G36-style supply-air setpoint reset using outdoor temperature and a PID loop.  \n- **Equipment staging** – Sequencer and LeadLag blocks drive fan LEDs with on/off delays and rotation for cooling tower stages.  \n- **Free-cooling monitoring** – Enthalpy comparison between outside and return air triggers a free-cooling LED and displays both values on a multi-chart.  \n- **Compressor lockout** – OnDelay warm-up and OffDelay cool-down blocks prevent short cycling of compressors.  \n- **Outdoor lighting automation** – Sun, Schedule, and boolean logic control streetlights based on sunrise/sunset times.\n\nThese examples demonstrate Logic Mesh’s suitability for process control, building automation, and real-time monitoring applications that benefit from reactive dataflow and unit-aware calculations.",
+      "stack": [
+        "Rust",
+        "Async",
+        "Low Code",
+        "Tokio",
+        "Wasm"
+      ],
+      "updated": "2 weeks ago",
+      "pushedAt": "2026-11-28T08:14:55+00:00",
+      "license": "BSD-3-Clause",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 74,
+          "size": 0
+        },
+        {
+          "name": "TypeScript",
+          "pct": 19,
+          "size": 0
+        },
+        {
+          "name": "Svelte",
+          "pct": 7,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/rracariu/logic-mesh/releases/tag/v2.1.1",
+          "name": "v2.1.1"
+        },
+        {
+          "url": "https://github.com/rracariu/logic-mesh/releases/tag/v2.1.0",
+          "name": "v2.1.0"
+        },
+        {
+          "url": "https://github.com/rracariu/logic-mesh/releases/tag/v2.0.0",
+          "name": "v2.0.0"
+        },
+        {
+          "url": "https://github.com/rracariu/logic-mesh/releases/tag/v1.0.0",
+          "name": "v1.0.0"
+        },
+        {
+          "url": "https://github.com/rracariu/logic-mesh/releases/tag/v0.9.0",
+          "name": "v0.9.0"
+        }
+      ],
+      "topics": [
+        "async",
+        "low-code",
+        "tokio",
+        "wasm",
+        "simulation",
+        "javascript",
+        "rust",
+        "typescript",
+        "dataflow",
+        "sveltekit",
+        "svelte-flow"
+      ],
       "addedAt": "2026-12-07T18:22:24.107538+00:00"
     },
     {
@@ -5228,85 +5547,6 @@
       "addedAt": "2026-12-07T18:22:24.107538+00:00"
     },
     {
-      "slug": "logic-mesh",
-      "name": "logic-mesh",
-      "fullName": "rracariu/logic-mesh",
-      "category": "Libraries",
-      "relation": "built",
-      "stars": 22,
-      "author": "rracariu",
-      "avatar": "https://avatars.githubusercontent.com/u/14125806?u=2695fa45af8680d397e4b41ef6492eaabceb7d52&v=4",
-      "desc": "Logic Mesh is a Rust-based dataflow engine that runs natively or as WebAssembly, enabling fully asynchronous, dynamic, and reactive workflows for control systems, HVAC, lighting, and more.",
-      "demo": "https://rracariu.github.io/logic-mesh/",
-      "repoUrl": "https://github.com/rracariu/logic-mesh",
-      "long1": "A dataflow engine, written in Rust, that is fully async, dynamic, and reactive. Maintained by rracariu on GitHub, where it has earned 22 stars from the community.",
-      "long2": "It's actively developed around async, low-code, tokio, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nLogic Mesh is a reactive, asynchronous dataflow engine written in Rust that can run natively on the server or compile to WebAssembly for browser execution. It lets developers wire blocks together and observe values propagate automatically as inputs change. The same Rust crate powers both a native library and a bundled web editor built with SvelteKit, enabling a single codebase to serve desktop, mobile, and embedded environments.\n\n# Key Features\n- **Dual-target runtime** – Compile the engine once for `wasm32` or native targets; the block semantics remain identical across platforms.  \n- **Async scheduler** – Each block implements `Future`; the Tokio runtime (or `wasm-bindgen-futures` in the browser) resumes only blocks whose inputs have changed, ensuring efficient execution.  \n- **Unit-aware numbers** – Inputs accept any compatible unit (`°F`, `Pa`, `s`, etc.) and convert internally via libhaystack, propagating units through outputs so downstream consumers see correct quantities.  \n- **Extensible block catalog** – Define new blocks in Rust with the `#[block]` macro or in JavaScript/TypeScript using `defineBlock(...)` and Zod schemas when running in a browser.  \n- **Connector abstraction** – A generic `Connector` trait bridges the engine to external systems such as MQTT, WebSockets, HTTP, or in-process sources. Concrete protocol implementations live outside the crate and can be written in JavaScript for browser use.  \n- **Rich built-in blocks** – The catalog includes control (PID, Reset, Deadband), timers (OnDelay, OffDelay), time (Now, Schedule, Sun), logic gates, math functions, psychrometrics (Enthalpy, Dewpoint), and external I/O blocks (`ExternalIn`, `ExternalOut`, `Request`).  \n- **Web editor & UI widgets** – A live SvelteKit editor at  lets users drag blocks, wire pins, and watch the engine react. The editor bundles a set of UI widgets (Slider, Gauge, Chart, etc.) that communicate with the engine through a JavaScript-implemented `ui` connector.\n\n# Use Cases\n- **HVAC control** – ASHRAE G36-style supply-air setpoint reset using outdoor temperature and a PID loop.  \n- **Equipment staging** – Sequencer and LeadLag blocks drive fan LEDs with on/off delays and rotation for cooling tower stages.  \n- **Free-cooling monitoring** – Enthalpy comparison between outside and return air triggers a free-cooling LED and displays both values on a multi-chart.  \n- **Compressor lockout** – OnDelay warm-up and OffDelay cool-down blocks prevent short cycling of compressors.  \n- **Outdoor lighting automation** – Sun, Schedule, and boolean logic control streetlights based on sunrise/sunset times.\n\nThese examples demonstrate Logic Mesh’s suitability for process control, building automation, and real-time monitoring applications that benefit from reactive dataflow and unit-aware calculations.",
-      "stack": [
-        "Rust",
-        "Async",
-        "Low Code",
-        "Tokio",
-        "Wasm"
-      ],
-      "updated": "2 weeks ago",
-      "pushedAt": "2026-11-28T08:14:55+00:00",
-      "license": "BSD-3-Clause",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 74,
-          "size": 0
-        },
-        {
-          "name": "TypeScript",
-          "pct": 19,
-          "size": 0
-        },
-        {
-          "name": "Svelte",
-          "pct": 7,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/rracariu/logic-mesh/releases/tag/v2.1.1",
-          "name": "v2.1.1"
-        },
-        {
-          "url": "https://github.com/rracariu/logic-mesh/releases/tag/v2.1.0",
-          "name": "v2.1.0"
-        },
-        {
-          "url": "https://github.com/rracariu/logic-mesh/releases/tag/v2.0.0",
-          "name": "v2.0.0"
-        },
-        {
-          "url": "https://github.com/rracariu/logic-mesh/releases/tag/v1.0.0",
-          "name": "v1.0.0"
-        },
-        {
-          "url": "https://github.com/rracariu/logic-mesh/releases/tag/v0.9.0",
-          "name": "v0.9.0"
-        }
-      ],
-      "topics": [
-        "async",
-        "low-code",
-        "tokio",
-        "wasm",
-        "simulation",
-        "javascript",
-        "rust",
-        "typescript",
-        "dataflow",
-        "sveltekit",
-        "svelte-flow"
-      ],
-      "addedAt": "2026-12-07T18:22:24.107538+00:00"
-    },
-    {
       "slug": "rustyhand",
       "name": "rustyhand",
       "fullName": "ginkida/rustyhand",
@@ -5389,6 +5629,85 @@
       "addedAt": "2026-12-07T18:22:24.107538+00:00"
     },
     {
+      "slug": "fuigo",
+      "name": "fuigo",
+      "fullName": "FerroxLabs/fuigo",
+      "category": "AI & ML",
+      "relation": "built",
+      "stars": 21,
+      "author": "FerroxLabs",
+      "avatar": "https://avatars.githubusercontent.com/u/282419864?u=91b5a3819f504955ab526e81d921402606863634&v=4",
+      "desc": "Fuigo is an open-source Rust coding agent that runs on macOS, Linux and Windows, supports any LLM via API keys or local models, edits code safely with sandboxing, remembers context, and powers Murage’s AI workforce.",
+      "demo": "https://www.npmjs.com/package/fuigo",
+      "repoUrl": "https://github.com/FerroxLabs/fuigo",
+      "long1": "Open coding agent that matches the best at lower cost: any model, scriptable, embeddable, sandbox built in (Mac and Linux), off by default. Engine of Murage. Maintained by FerroxLabs on GitHub, where it has earned 21 stars from the community.",
+      "long2": "It's actively developed around ai-agent, coding-agent, mcp, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nFuigo is an open-source coding agent written in Rust that works with any LLM model—OpenAI, Anthropic, local Ollama servers, or other OpenAI-compatible gateways. It reads and edits code, runs tests, and asks for permission before making changes, making it suitable for developers who need a safe, scriptable assistant in the terminal, CI pipelines, or editor integrations.\n\n# Key Features\n- **Model agnostic** – Connect any model via API keys or local servers; switch mid-session with `/model`.  \n- **Unified runtime** – The same engine powers a full-screen terminal UI, a headless CLI (`fuigo -p`), and an ACP JSON-RPC server for editor plugins.  \n- **Permission workflow** – Every file edit or command execution triggers a prompt; users can approve once, per session, or set allow/deny rules.  \n- **Built-in sandboxing** – Kernel isolation on macOS/Linux is off by default but can be enabled with `--sandbox `.  \n- **Workspace memory** – Local, workspace-scoped memory stores notes and decisions; sharing across workspaces requires explicit action.  \n- **Extensibility** – Supports subagents, MCP servers, skills, plugins, hooks, and project rules, all exposed through the same Rust binary.\n\n# Ecosystem and Community\nFuigo ships as an npm package (`fuigo`) that installs a native binary for macOS, Linux, and Windows (arm64 and x64). The repository includes documentation on connecting models, headless mode flags, permission handling, and ACP agent usage. It is licensed under Apache-2.0, allowing commercial use without restriction.\n\n# Use Cases\n- **Automated test fixing** – Fuigo can run tests, identify failures, propose code changes, and apply them after approval.  \n- **Code review assistance** – In CI or locally, the headless CLI can analyze staged changes for bugs or security issues and output results in JSON.  \n- **Editor integration** – Running as an ACP agent lets editors like Zed send prompts and receive streamed replies, enabling on-the-fly code suggestions without leaving the IDE.",
+      "stack": [
+        "Ai Agent",
+        "Coding Agent",
+        "Mcp",
+        "Rust"
+      ],
+      "updated": "1 week ago",
+      "pushedAt": "2026-12-02T00:03:29+00:00",
+      "license": "Apache-2.0",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 100,
+          "size": 0
+        },
+        {
+          "name": "Python",
+          "pct": 0,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 0,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/FerroxLabs/fuigo/releases/tag/v1.0.50",
+          "name": "v1.0.50"
+        },
+        {
+          "url": "https://github.com/FerroxLabs/fuigo/releases/tag/v1.0.49",
+          "name": "v1.0.49"
+        },
+        {
+          "url": "https://github.com/FerroxLabs/fuigo/releases/tag/v1.0.48",
+          "name": "v1.0.48"
+        },
+        {
+          "url": "https://github.com/FerroxLabs/fuigo/releases/tag/v1.0.47",
+          "name": "v1.0.47"
+        },
+        {
+          "url": "https://github.com/FerroxLabs/fuigo/releases/tag/v1.0.46",
+          "name": "v1.0.46"
+        }
+      ],
+      "topics": [
+        "ai-agent",
+        "coding-agent",
+        "mcp",
+        "rust",
+        "agent-runtime",
+        "automation",
+        "llm",
+        "multi-agent",
+        "acp",
+        "agent-client-protocol",
+        "ai-coding",
+        "anthropic"
+      ],
+      "addedAt": "2026-12-10T03:40:49.151326+00:00"
+    },
+    {
       "slug": "wombatkv",
       "name": "wombatkv",
       "fullName": "Venkat2811/wombatkv",
@@ -5455,10 +5774,149 @@
       "addedAt": "2026-12-07T18:22:24.107538+00:00"
     },
     {
+      "slug": "open-super-agent",
+      "name": "open-super-agent",
+      "fullName": "kadaliao/open-super-agent",
+      "category": "AI & ML",
+      "relation": "built",
+      "stars": 20,
+      "author": "kadaliao",
+      "avatar": "https://avatars.githubusercontent.com/u/7401626?u=95bfbf5ac59f26f2f7519438f6e7b51af2ce9519&v=4",
+      "desc": "open-super-agent is a self-hosted, always-on AI teammate that runs on your own machine, can browse the web, fill forms, download files, and interact through chat apps. It supports any OpenAI-compatible model and replaces Grok Bot.",
+      "demo": "https://kadaliao.github.io/open-super-agent/",
+      "repoUrl": "https://github.com/kadaliao/open-super-agent",
+      "long1": "Self-hosted, always-on AI teammate with its own computer — an open-source Grok Bot alternative. Bring your own model. Maintained by kadaliao on GitHub, where it has earned 20 stars from the community.",
+      "long2": "It's actively developed around ai-agent, computer-use, deepseek, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nopen-super-agent is a self-hosted AI teammate that runs on your own computer or server. It can browse the web, fill forms, download files and interact with popular Chinese collaboration tools such as Feishu, DingTalk, WeCom, Telegram, Discord, and email clients. The agent works through a desktop app for macOS, a Docker-based server deployment, or an iPhone TestFlight build, letting you control it from any chat platform.\n\n# Key Features\n- **Persistent AI Bot** – Each bot has its own persona, memory, and computer session, allowing continuous task execution across conversations.  \n- **Browser Automation** – The agent can open multiple browser windows, search the web, read pages, and handle CAPTCHAs or logins automatically while you watch the screen in real time.  \n- **Task Management Board** – Tasks appear as cards on a Kanban board (Todo, In-Progress, Awaiting User, Done), with each card linked to the underlying bot action.  \n- **Skill Marketplace** – A library of 42 prebuilt skills (Notion, Gmail, GitHub, Tencent Docs, etc.) can be installed from the marketplace; new skills can be taught by demonstrating a command and the agent will replay it later.  \n- **Event Monitoring** – Set up web-page change alerts or scheduled reminders (“every day at 9 am”) that trigger bot actions automatically.  \n- **Multi-Agent Collaboration** – Bots can hand off completed work to other bots (e.g., Nova writes a draft, Quill summarizes it) and coordinate within the same machine.  \n- **Secure Data Handling** – All tokens are stored in an encrypted vault; data export is available as an encrypted file for offline use.\n\n# Ecosystem and Community\nopen-super-agent supports major platforms: macOS (desktop app), Docker Compose on Linux or VPS, and iPhone via TestFlight QR code. It integrates with Feishu, DingTalk, WeCom, Telegram, Discord, Gmail, Notion, GitHub, Tencent Docs, and any OpenAI-compatible API such as DeepSeek, Kimi, or local Ollama models. Documentation is hosted in the GitHub repository, covering installation, configuration, skill creation, and security guidelines. The project’s source code is available on GitHub under the standard open-source license.",
+      "stack": [
+        "Rust",
+        "Ai Agent",
+        "Computer Use",
+        "Deepseek",
+        "Grok"
+      ],
+      "updated": "5 days ago",
+      "pushedAt": "2026-12-04T16:08:47+00:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 66,
+          "size": 0
+        },
+        {
+          "name": "TypeScript",
+          "pct": 21,
+          "size": 0
+        },
+        {
+          "name": "Python",
+          "pct": 13,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/kadaliao/open-super-agent/releases/tag/v0.30.0",
+          "name": "v0.30.0"
+        },
+        {
+          "url": "https://github.com/kadaliao/open-super-agent/releases/tag/v0.29.5",
+          "name": "v0.29.5"
+        },
+        {
+          "url": "https://github.com/kadaliao/open-super-agent/releases/tag/v0.29.4",
+          "name": "v0.29.4"
+        },
+        {
+          "url": "https://github.com/kadaliao/open-super-agent/releases/tag/v0.29.3",
+          "name": "v0.29.3"
+        },
+        {
+          "url": "https://github.com/kadaliao/open-super-agent/releases/tag/v0.29.2",
+          "name": "v0.29.2"
+        }
+      ],
+      "topics": [
+        "ai-agent",
+        "computer-use",
+        "deepseek",
+        "grok",
+        "llm",
+        "mcp",
+        "self-hosted",
+        "ai-assistant",
+        "browser-automation",
+        "dingtalk",
+        "feishu",
+        "grok-bot-alternative"
+      ],
+      "addedAt": "2026-12-10T03:40:49.151326+00:00"
+    },
+    {
+      "slug": "openvaffel",
+      "name": "openvaffel",
+      "fullName": "openvaffel/openvaffel",
+      "category": "DevTools",
+      "relation": "built",
+      "stars": 20,
+      "author": "openvaffel",
+      "avatar": "https://avatars.githubusercontent.com/u/361573806?v=4",
+      "desc": "OpenVaffel turns any AI model build into a lightweight desktop application on macOS and Windows with a single command, preserving user ownership and privacy while requiring no account.",
+      "demo": "https://OpenVaffel.com",
+      "repoUrl": "https://github.com/openvaffel/openvaffel",
+      "long1": "Turn any build into a lightweight desktop app with one click, on macOS, Windows. Maintained by openvaffel on GitHub, where it has earned 20 stars from the community.",
+      "long2": "It's actively developed around ai, app-builder, llm, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\n\nOpenVaffel is a desktop-app builder that turns any LLM model into a standalone application in seconds. It lets developers package Claude, GPT, Gemini or local models from Ollama or LM Studio without writing code. The tool targets creators who want quick, self-hosted apps for macOS and Windows.\n\n# Key Features\n\n- **Zero-code app creation** – Describe the desired app in plain text; OpenVaffel generates the full Tauri project automatically.  \n- **Model agnostic** – Supports Claude, GPT, Gemini, or any local model via Ollama or LM Studio. No API key is required for local models.  \n- **Desktop-native experience** – Each generated app runs as a real desktop application with menu bar integration, floating windows, and native notifications.  \n- **File system sandboxing** – Apps request explicit access to folders; nothing outside the app can be touched until permission is granted.  \n- **Version control built in** – Every change creates a new version stored locally; users can revert to any previous state.  \n- **Single-file distribution** – The builder packages code, icon, and runtime into one executable that can be shared without exposing data.  \n- **Cross-platform preview** – Works on macOS today and Windows in preview mode.\n\n# Ecosystem and Community\n\nOpenVaffel is released under the MIT license, allowing unrestricted use, modification, and distribution of both the builder and generated apps. The project hosts its source code on GitHub (openvaffel/openvaffel) where documentation covers installation, usage, and troubleshooting. A command-line installer (`install.sh`) compiles the Rust runtime in minutes. Community interaction occurs through GitHub issues and pull requests; all contributors are welcomed to improve the tool or add new features.\n\n# Use Cases\n\n- **Personal productivity tools** – Create a tide-clock app that shows high water times, or a weather widget that fetches local forecasts.  \n- **Educational projects** – Build interactive maps such as a bird migration atlas or a glacier-change visualizer without writing UI code.  \n- **Creative media generators** – Generate risograph posters with spot inks and halftone effects, exportable as PNG files.  \n- **Data-centric dashboards** – Assemble a file-system explorer that only accesses user-approved directories, providing a secure local data view.  \n- **Rapid prototyping** – Spin up a prompt-based chat interface powered by any LLM model to test conversational flows before full development.",
+      "stack": [
+        "Rust",
+        "Ai",
+        "App Builder",
+        "Llm",
+        "Macos"
+      ],
+      "updated": "5 days ago",
+      "pushedAt": "2026-12-04T22:10:09+00:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Rust",
+          "pct": 83,
+          "size": 0
+        },
+        {
+          "name": "HTML",
+          "pct": 15,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 2,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "ai",
+        "app-builder",
+        "llm",
+        "macos",
+        "rust",
+        "tauri",
+        "claude",
+        "cli",
+        "desktop",
+        "desktop-app",
+        "electron-alternative",
+        "lm-studio"
+      ],
+      "addedAt": "2026-12-10T03:40:49.151326+00:00"
+    },
+    {
       "slug": "recipes",
       "name": "recipes",
       "fullName": "spinspire/recipes",
-      "category": "DevTools",
+      "category": "Templates",
       "relation": "built",
       "stars": 16,
       "author": "spinspire",
