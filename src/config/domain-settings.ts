@@ -59,9 +59,15 @@ export function canonicalUrl(theme: Theme, pathname: string, site: string): stri
   if (pageUrl) {
     try {
       const base = new URL(pageUrl);
-      if (pathname === `/${theme.slug}/` || pathname === `/${theme.slug}`) return base.href.replace(/\/+$/, "") + "/";
-      const sub = pathname.replace(new RegExp(`^/${theme.slug}`), "") || "/";
-      return new URL(sub, base).href;
+      const dir = base.href.replace(/[?#].*$/, "").replace(/\/+$/, "") + "/";
+      if (pathname === `/${theme.slug}/` || pathname === `/${theme.slug}`) return dir;
+      // A path inside this gallery (/symfony/page/8/) resolves against the gallery's own address,
+      // relative to it: a leading slash would resolve from the domain root and drop the gallery
+      // (it sent https://madewithwhat.net/page/8/, a page that does not exist; fixed 2026-12-10).
+      const inside = pathname.match(new RegExp(`^/${theme.slug}(?=/|$)(.*)$`));
+      if (inside) return new URL(inside[1].replace(/^\/+/, ""), dir).href;
+      // Anything else (a project's canonical page in another gallery) from the domain root.
+      return new URL(pathname, base).href;
     } catch {
       /* fall through */
     }
