@@ -3,12 +3,12 @@ title: "Next.js vs React: the difference, and when to use each in 2026"
 description: "Next.js vs React: React is the UI library, Next.js the framework built on it. What each adds, and what 4,393 open-source projects in our catalog use."
 excerpt: "React is a library for building interfaces; Next.js is a framework that adds routing, server rendering and a build setup on top of it. We compare the two and count how the projects in our React and Next.js galleries split."
 slug: "nextjs-vs-react"
-date: "2026-12-08"
-updated: "2026-12-08"
+date: "2026-12-09"
+updated: "2026-12-09"
+publishAt: "2026-12-09T18:28-06:00"
 author: "MWW Editorial Team"
 category: "Comparison"
 primaryTechnology: "Next.js"
-draft: true
 secondaryTechnology: "React"
 searchIntent: "informational"
 primaryKeyphrase: "Next.js vs React"
@@ -28,6 +28,7 @@ tags:
   - "Open Source"
 canonical: "https://madewithwhat.net/blog/nextjs-vs-react/"
 ---
+
 Next.js vs React is not a contest between two rivals. React is a library for building user interfaces out of components. Next.js is a framework built on React that adds routing, server rendering, data fetching and a build setup. Every Next.js app is a React app, so the real decision is whether to run React with Next.js or with something else.
 
 MadeWithWhat catalogs open-source projects by what they are built with, so we can answer with counts. This article reads the [Next.js gallery](/next/) and the [React gallery](/react/) side by side. Framework facts were checked against official docs, GitHub and npm on 8 December 2026.
