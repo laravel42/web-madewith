@@ -29,11 +29,13 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import hashlib
 import json
 import re
 import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -720,6 +722,56 @@ def load_repos(conn, full_names: list[str]) -> dict[str, Repo]:
     return out
 
 
+# --------------------------------------------------------------------------- incremental runs
+# A project's galleries only change when what the rules read changes: its GitHub record (name,
+# description, topics, languages, README, owner, fork, archived), its dependency files, its
+# current galleries, the star minimums it clears, or whether it looks like clone spam. Each run
+# stores a fingerprint of those per project, computed in the database (the files by their
+# GitHub sha), so the next run only downloads and re-sorts the projects whose fingerprint
+# changed. A change to the rules themselves, --full, or a week since the last full run
+# re-sorts everything.
+
+STATE_FILE = REPO_ROOT / "workers" / "projects" / ".gallery-state.json"
+FULL_EVERY_DAYS = 7
+RULE_FILES = [Path(__file__), Path(__file__).parent / "tech_spec.py",
+              Path(__file__).parent / "madewith_scraper" / "signals.py",
+              Path(__file__).parent / "madewith_scraper" / "normalize.py",
+              Path(__file__).parent / "madewith_scraper" / "domains.py",
+              REPO_ROOT / "src" / "config" / "domain-catalog.json"]
+
+
+def rules_hash() -> str:
+    h = hashlib.sha1()
+    for f in RULE_FILES:
+        h.update(f.read_bytes() if f.exists() else b"-")
+    h.update(json.dumps({k: sorted(v) for k, v in sorted(GALLERY_TOPICS.items())}).encode())
+    return h.hexdigest()
+
+
+def fingerprint_rows(conn, full_names: list[str]) -> dict[str, dict]:
+    """Per project (full_name lower): id, a hash of what the rules read, description, owner, stars."""
+    with conn.cursor() as cur:
+        cur.execute("""
+            SELECT r.id, lower(r.full_name) AS full, coalesce((m->>'stargazers_count')::int, r.stars, 0) AS stars,
+                   coalesce(m->>'description', '') AS description,
+                   coalesce(m->'owner'->>'login', split_part(r.full_name, '/', 1)) AS owner,
+                   md5(concat_ws('|', m->>'name', m->>'full_name', m->>'description', (m->'topics')::text, m->>'language',
+                                 (m->'_langs')::text, md5(coalesce(m->>'_readme', '')), m->'owner'->>'login',
+                                 m->>'fork', m->>'archived')) AS meta,
+                   (SELECT md5(string_agg(f.path || ':' || coalesce(f.sha, md5(coalesce(f.content, ''))), ',' ORDER BY f.path))
+                      FROM repository_manifests f WHERE f.repository_id = r.id) AS files
+              FROM repositories r CROSS JOIN LATERAL (SELECT r.metadata->'raw' AS m) x
+             WHERE lower(r.full_name) = ANY(%s)""", ([n.lower() for n in full_names],))
+        return {row["full"]: row for row in cur.fetchall()}
+
+
+def load_state() -> dict:
+    try:
+        return json.loads(STATE_FILE.read_text())
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
 # --------------------------------------------------------------------------- CLI
 
 def main() -> int:
@@ -730,6 +782,7 @@ def main() -> int:
     ap.add_argument("--report", action="store_true", help="counts of verdicts per gallery over everything published")
     ap.add_argument("--write", action="store_true", help="store verdicts in repository_technologies")
     ap.add_argument("--llm", action="store_true", help="let LM Studio settle the uncertain pairs")
+    ap.add_argument("--full", action="store_true", help="re-sort every project, not only the ones that changed")
     args = ap.parse_args()
 
     conn = db.connect()
@@ -786,18 +839,40 @@ def main() -> int:
             print(f"{mark} {full} in {slug}: truth={'belongs' if truth else 'NOT'} got {v.status} ({v.score}) — " + "; ".join(v.evidence))
         return 0
 
-    repos = load_repos(conn, list(member))
+    # Which projects changed since the last run (see "incremental runs" above).
+    rows = fingerprint_rows(conn, list(member))
     CLONE_OWNERS.clear()
-    for r in repos.values():
-        CLONE_OWNERS[_clone_key(r)].add(r.owner.lower())
-    plans: list[tuple[Repo, Plan]] = []
-    skipped = 0
+    for row in rows.values():
+        CLONE_OWNERS[re.sub(r"\W+", " ", row["description"].lower()).strip()].add(row["owner"].lower())
+    thresholds = sorted({v for v in MIN_STARS.values() if v > 0})
+    fps: dict[str, str] = {}
     for full, current in member.items():
+        row = rows.get(full)
+        if not row:
+            continue
+        key = re.sub(r"\W+", " ", row["description"].lower()).strip()
+        spam = len(key) >= 30 and len(CLONE_OWNERS.get(key, ())) >= CLONE_MIN_OWNERS
+        band = sum(row["stars"] >= t for t in thresholds)
+        fps[full] = hashlib.sha1(json.dumps([sorted(current), row["meta"], row["files"], band, spam]).encode()).hexdigest()
+    state = load_state()
+    rules = rules_hash()
+    last_full = state.get("fullAt") or ""
+    stale = not last_full or datetime.fromisoformat(last_full) < datetime.now(timezone.utc) - timedelta(days=FULL_EVERY_DAYS)
+    why_full = ("--full" if args.full else "no earlier run" if not state else "the rules changed" if state.get("rules") != rules
+                else f"{FULL_EVERY_DAYS} days since the last full run" if stale else "")
+    known = {} if why_full else state.get("repos", {})
+    todo = [full for full in member if full in fps and known.get(full) != fps[full]]
+    print(f"{len(todo)} of {len(member)} repos to sort " + (f"(full run: {why_full})" if why_full else "(the rest are unchanged since the last run)"))
+
+    repos = load_repos(conn, todo) if todo else {}
+    plans: list[tuple[Repo, Plan]] = []
+    skipped = len(member) - len(fps)
+    for full in todo:
         repo = repos.get(full)
         if not repo or not repo.fetched:   # no manifests yet: leave it as it is
             skipped += 1
             continue
-        plans.append((repo, plan_repo(repo, current, names)))
+        plans.append((repo, plan_repo(repo, member[full], names)))
 
     tot = Counter()
     moved: dict[str, Counter] = defaultdict(Counter)
@@ -815,33 +890,62 @@ def main() -> int:
         for s, c in sorted(moved.items(), key=lambda kv: -(kv[1]["in"] + kv[1]["out"]))[:25]:
             print(f"  {s:14} +{c['in']:4} in   -{c['out']:4} out")
     if args.write:
+        updates, inserts = [], []
         with conn.cursor() as cur:
             cur.execute("SELECT id, slug FROM technologies")
             tech_ids = {r["slug"]: r["id"] for r in cur.fetchall()}
             tid = lambda s: tech_ids.get(technology_slug(s)) or tech_ids.get(s)
+            # Only pairs whose status, confidence or evidence changed are written, in one batch:
+            # the database is remote, and one statement per pair took minutes.
+            cur.execute("""SELECT repository_id, technology_id, status, confidence, evidence FROM repository_technologies
+                            WHERE repository_id = ANY(%s)""", ([repo.id for repo, _ in plans],))
+            stored = {(row["repository_id"], row["technology_id"]): row for row in cur.fetchall()}
+
+            def same(row, v) -> bool:
+                ev = row["evidence"] if isinstance(row["evidence"], list) else json.loads(row["evidence"] or "null")
+                return (row["status"] == v.status and ev == v.evidence
+                        and abs(float(row["confidence"] or 0) - max(0, min(99.99, v.score))) < 0.01)
+
             for repo, plan in plans:
                 for v in [*plan.keep.values(), *plan.remove.values()]:
-                    if tid(v.slug):
-                        cur.execute("""UPDATE repository_technologies SET status = %s, confidence = %s, evidence = %s,
-                                           verified_at = now(), updated_at = now()
-                                       WHERE repository_id = %s AND technology_id = %s""",
-                                    (v.status, max(0, min(99.99, v.score)), json.dumps(v.evidence), repo.id, tid(v.slug)))
+                    t = tid(v.slug)
+                    row = stored.get((repo.id, t))
+                    if t and not (row and same(row, v)):
+                        updates.append((v.status, max(0, min(99.99, v.score)), json.dumps(v.evidence), repo.id, t))
                 for v in plan.add.values():
                     if tid(v.slug):
-                        cur.execute("""INSERT INTO repository_technologies
-                                           (repository_id, technology_id, confidence, status, auto_approved, evidence, verified_at)
-                                       VALUES (%s, %s, %s, 'verified', true, %s, now())
-                                       ON CONFLICT (repository_id, technology_id) DO UPDATE
-                                         SET status = 'verified', confidence = EXCLUDED.confidence, evidence = EXCLUDED.evidence,
-                                             auto_approved = true, verified_at = now(), updated_at = now()""",
-                                    (repo.id, tid(v.slug), max(0, min(99.99, v.score)), json.dumps(v.evidence)))
+                        inserts.append((repo.id, tid(v.slug), max(0, min(99.99, v.score)), json.dumps(v.evidence)))
+            if updates:
+                cur.executemany("""UPDATE repository_technologies SET status = %s, confidence = %s, evidence = %s,
+                                       verified_at = now(), updated_at = now()
+                                   WHERE repository_id = %s AND technology_id = %s""", updates)
+            if inserts:
+                cur.executemany("""INSERT INTO repository_technologies
+                                       (repository_id, technology_id, confidence, status, auto_approved, evidence, verified_at)
+                                   VALUES (%s, %s, %s, 'verified', true, %s, now())
+                                   ON CONFLICT (repository_id, technology_id) DO UPDATE
+                                     SET status = 'verified', confidence = EXCLUDED.confidence, evidence = EXCLUDED.evidence,
+                                         auto_approved = true, verified_at = now(), updated_at = now()""", inserts)
         conn.commit()
+        print(f"wrote {len(updates)} changed pairs and {len(inserts)} new ones")
         # The publish-time cross-gallery scrub reads this, so it never undoes a
-        # verdict or takes a project out of its last gallery.
+        # verdict or takes a project out of its last gallery. Unchanged projects keep their
+        # earlier verdicts; projects no longer in any gallery drop out.
         verdict_file = REPO_ROOT / "workers" / "projects" / ".gallery-verdicts.json"
-        verdict_file.write_text(json.dumps({f"{r.full_name.lower()}|{s}": v.status for r, pl in plans
-                                            for s, v in {**pl.keep, **pl.add}.items()}))
-        print(f"stored verdicts for {len(plans)} repos → {verdict_file.name}")
+        sorted_now = {r.full_name.lower() for r, _ in plans}
+        try:
+            verdicts = {} if why_full else json.loads(verdict_file.read_text())
+        except (OSError, json.JSONDecodeError):
+            verdicts = {}
+        verdicts = {k: v for k, v in verdicts.items() if k.split("|")[0] in member and k.split("|")[0] not in sorted_now}
+        verdicts.update({f"{r.full_name.lower()}|{s}": v.status for r, pl in plans for s, v in {**pl.keep, **pl.add}.items()})
+        verdict_file.write_text(json.dumps(verdicts))
+        print(f"stored verdicts for {len(plans)} repos ({len(verdicts)} pairs in all) → {verdict_file.name}")
+        # Remember what was sorted, so the next run skips what has not changed since.
+        repos_state = {} if why_full else {k: v for k, v in state.get("repos", {}).items() if k in member}
+        repos_state.update({r.full_name.lower(): fps[r.full_name.lower()] for r, _ in plans})
+        STATE_FILE.write_text(json.dumps({"rules": rules, "fullAt": datetime.now(timezone.utc).isoformat() if why_full else last_full,
+                                          "repos": repos_state}))
     return 0
 
 if __name__ == "__main__":
