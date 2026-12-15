@@ -1,10 +1,12 @@
 ---
 title: "Ionic Framework Architecture: Web Components, Adapters, and Scale"
-description: "An evidence-based analysis of Ionic's monorepo structure, Web Components core, framework adapters, and architectural boundaries drawn from repository metadata."
+description: "Explore Ionic Framework architecture through its monorepo structure, Web Components core, and framework adapters, drawn directly from repository evidence."
+seoTitle: "Ionic Framework Architecture: Web Components and Adapters"
+seoDescription: "Explore Ionic Framework architecture through its monorepo structure, Web Components core, and framework adapters, drawn directly from repository evidence."
 excerpt: "Ionic organizes its cross-platform UI toolkit as a TypeScript monorepo centered on Stencil-generated Web Components, with framework-specific adapters for Angular, React, and Vue. This analysis maps the module structure, extension points, and operational scaling boundaries visible in the repository."
 slug: "ionic-framework-architecture-web-components-adapters-scale"
 date: "2026-11-03"
-updated: "2026-11-03"
+updated: "2026-12-15"
 author: "MWW Editorial Team"
 category: "Architecture Analysis"
 primaryTechnology: "Ionic"
@@ -28,17 +30,18 @@ canonical: "https://madewithwhat.net/blog/ionic-framework-architecture-web-compo
 image: "/assets/2026/07/22/architecture-analysis-ionic-1-cover.jpg"
 openGraph:
   title: "Ionic Framework Architecture: Web Components, Adapters, and Scale"
-  description: "An evidence-based analysis of Ionic's monorepo structure, Web Components core, framework adapters, and architectural boundaries drawn from repository metadata."
+  description: "Explore Ionic Framework architecture through its monorepo structure, Web Components core, and framework adapters, drawn directly from repository evidence."
   image: "/assets/2026/07/22/architecture-analysis-ionic-1-cover.jpg"
   type: article
-jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Ionic Framework Architecture: Web Components, Adapters, and Scale\",\"description\":\"An evidence-based analysis of Ionic's monorepo structure, Web Components core, framework adapters, and architectural boundaries drawn from repository metadata.\",\"datePublished\":\"2026-11-03\",\"dateModified\":\"2026-11-03\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/ionic-framework-architecture-web-components-adapters-scale\",\"image\":\"https://madewithwhat.net/assets/2026/07/22/architecture-analysis-ionic-1-cover.jpg\",\"keywords\":[\"Ionic\",\"Frontend\",\"Architecture Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Ionic\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntityOfPage\":\"https://madewithwhat.net/blog/ionic-framework-architecture-web-components-adapters-scale\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What is the core technology behind Ionic's cross-platform UI components?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ionic uses **Stencil**, a Web Components compiler, to generate standards-compliant Custom Elements from TypeScript. These components run natively in the browser without a runtime framework, enabling framework-agnostic reuse across Angular, React, and Vue through thin adapter layers.\"}},{\"@type\":\"Question\",\"name\":\"How does Ionic handle platform-specific styling for iOS and Android?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ionic includes a **mode detection system** that applies platform-specific CSS based on the runtime environment (iOS, Android, or a developer-specified mode). The architecture uses CSS custom properties for themability and likely includes separate stylesheets for Material Design and iOS guidelines, though the exact implementation is inferred from the Material Design topic and cross-platform claims.\"}},{\"@type\":\"Question\",\"name\":\"Can Ionic components be used in server-side rendering (SSR) setups?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ionic's Web Components architecture has **limited SSR support**. While Declarative Shadow DOM enables server rendering of shadow roots, Node.js polyfills and framework-specific hydration logic are often required. Teams using Angular Universal, Next.js, or Nuxt should verify Ionic's SSR compatibility for their specific framework and Ionic version before committing to SSR.\"}},{\"@type\":\"Question\",\"name\":\"What is the relationship between Ionic and Capacitor?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Capacitor is Ionic's **native runtime** for deploying web apps to iOS and Android. It provides JavaScript APIs for accessing native device features (camera, filesystem, geolocation) and serves as the modern replacement for Cordova. The Ionic repository includes the `capacitor` topic, indicating tight integration, but Capacitor is a separate project maintained by the Ionic team.\"}},{\"@type\":\"Question\",\"name\":\"How often does Ionic release breaking changes?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"The repository README includes migration guides for five major versions (v3 through v8) over the project's 13-year history, suggesting **major version updates roughly every 1–2 years**. Breaking changes typically involve component API updates, framework adapter changes, and dropped support for older browsers or Node.js versions. The current v8.x line receives patch releases approximately every 2–4 weeks.\"}},{\"@type\":\"Question\",\"name\":\"What are the scaling limits of Ionic apps?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"The architecture theoretically supports **large-scale apps** with hundreds of routes and thousands of components, thanks to lazy-loading and shadow DOM encapsulation. However, performance at scale depends on developer implementation: route-level code splitting, virtual scrolling for long lists, and state management libraries (NgRx, Redux, Pinia) are necessary for apps with >100 routes or complex state. No public benchmarks confirm maximum scale limits.\"}},{\"@type\":\"Question\",\"name\":\"Is Ionic suitable for teams without TypeScript experience?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ionic is **TypeScript-first**; the entire codebase is written in TypeScript, and type definitions are bundled with each package. JavaScript projects can use Ionic without TypeScript, but they lose autocompletion, type checking, and inline documentation. Teams committed to JavaScript should evaluate whether the loss of type safety is acceptable or budget for TypeScript adoption alongside Ionic.\"}}]}]"
+jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Ionic Framework Architecture: Web Components, Adapters, and Scale\",\"description\":\"Explore Ionic Framework architecture through its monorepo structure, Web Components core, and framework adapters, drawn directly from repository evidence.\",\"datePublished\":\"2026-11-03\",\"dateModified\":\"2026-12-15\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/ionic-framework-architecture-web-components-adapters-scale\",\"image\":\"https://madewithwhat.net/assets/2026/07/22/architecture-analysis-ionic-1-cover.jpg\",\"keywords\":[\"Ionic\",\"Frontend\",\"Architecture Analysis\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Ionic\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntityOfPage\":\"https://madewithwhat.net/blog/ionic-framework-architecture-web-components-adapters-scale\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What is the core technology behind Ionic's cross-platform UI components?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ionic uses **Stencil**, a Web Components compiler, to generate standards-compliant Custom Elements from TypeScript. These components run natively in the browser without a runtime framework, enabling framework-agnostic reuse across Angular, React, and Vue through thin adapter layers.\"}},{\"@type\":\"Question\",\"name\":\"How does Ionic handle platform-specific styling for iOS and Android?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ionic includes a **mode detection system** that applies platform-specific CSS based on the runtime environment (iOS, Android, or a developer-specified mode). The architecture uses CSS custom properties for themability and likely includes separate stylesheets for Material Design and iOS guidelines, though the exact implementation is inferred from the Material Design topic and cross-platform claims.\"}},{\"@type\":\"Question\",\"name\":\"Can Ionic components be used in server-side rendering (SSR) setups?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ionic's Web Components architecture has **limited SSR support**. While Declarative Shadow DOM enables server rendering of shadow roots, Node.js polyfills and framework-specific hydration logic are often required. Teams using Angular Universal, Next.js, or Nuxt should verify Ionic's SSR compatibility for their specific framework and Ionic version before committing to SSR.\"}},{\"@type\":\"Question\",\"name\":\"What is the relationship between Ionic and Capacitor?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Capacitor is Ionic's **native runtime** for deploying web apps to iOS and Android. It provides JavaScript APIs for accessing native device features (camera, filesystem, geolocation) and serves as the modern replacement for Cordova. The Ionic repository includes the `capacitor` topic, indicating tight integration, but Capacitor is a separate project maintained by the Ionic team.\"}},{\"@type\":\"Question\",\"name\":\"How often does Ionic release breaking changes?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"The repository README includes migration guides for five major versions (v3 through v8) over the project's 13-year history, suggesting **major version updates roughly every 1–2 years**. Breaking changes typically involve component API updates, framework adapter changes, and dropped support for older browsers or Node.js versions. The current v8.x line receives patch releases approximately every 2–4 weeks.\"}},{\"@type\":\"Question\",\"name\":\"What are the scaling limits of Ionic apps?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"The architecture theoretically supports **large-scale apps** with hundreds of routes and thousands of components, thanks to lazy-loading and shadow DOM encapsulation. However, performance at scale depends on developer implementation: route-level code splitting, virtual scrolling for long lists, and state management libraries (NgRx, Redux, Pinia) are necessary for apps with >100 routes or complex state. No public benchmarks confirm maximum scale limits.\"}},{\"@type\":\"Question\",\"name\":\"Is Ionic suitable for teams without TypeScript experience?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ionic is **TypeScript-first**; the entire codebase is written in TypeScript, and type definitions are bundled with each package. JavaScript projects can use Ionic without TypeScript, but they lose autocompletion, type checking, and inline documentation. Teams committed to JavaScript should evaluate whether the loss of type safety is acceptable or budget for TypeScript adoption alongside Ionic.\"}}]}]"
 ---
+
 ![Ionic Framework repository structure showing monorepo organization](/assets/2026/07/22/architecture-analysis-ionic-1-cover.jpg)
 
 ## Table of contents
 
 - [Executive answer](#executive-answer)
-- [Monorepo structure and module boundaries](#monorepo-structure-and-module-boundaries)
+- [Monorepo structure and Ionic Framework architecture](#monorepo-structure-and-ionic-framework-architecture)
 - [Web Components foundation and framework adapters](#web-components-foundation-and-framework-adapters)
 - [Extension points and theming system](#extension-points-and-theming-system)
 - [Build and release orchestration](#build-and-release-orchestration)
@@ -53,13 +56,13 @@ jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headl
 
 ## Executive answer
 
-The [Ionic Framework](https://github.com/ionic-team/ionic-framework) repository reveals a monorepo architecture organized around a core Web Components library (`@ionic/core`) and three framework-specific adapter packages for Angular, React, and Vue. The repository has accumulated 52,610 GitHub stars as of July 2026, signaling sustained developer interest over its 13-year history. Written in TypeScript and built on Stencil—a Web Components compiler—the architecture separates platform-agnostic UI logic from framework binding logic, enabling a single component library to serve multiple frontend ecosystems.
+**Ionic Framework architecture** centers on a monorepo organized around a core Web Components library (`@ionic/core`) and three framework-specific adapter packages for Angular, React, and Vue, as revealed by the [Ionic Framework](https://github.com/ionic-team/ionic-framework) repository. The repository has accumulated 52,610 GitHub stars as of July 2026, signaling sustained developer interest over its 13-year history. Written in TypeScript and built on Stencil—a Web Components compiler—the architecture separates platform-agnostic UI logic from framework binding logic, enabling a single component library to serve multiple frontend ecosystems. Projects built with this stack, and related [Angular](/tech/angular), [React](/tech/react), and [Vue](/tech/vue) tooling, are catalogued across MadeWithWhat's technology hubs.
 
-This analysis examines the module boundaries, extension points, and scaling characteristics visible through repository metadata, package structure, and release patterns. The architecture supports cross-platform app development targeting iOS, Android, and Progressive Web Apps from a unified codebase. We identify the operational implications of the monorepo strategy, the tradeoffs inherent in the Web Components foundation, and the boundaries beyond which public metadata cannot confirm behavior—such as runtime performance characteristics, internal build orchestration details, and private deployment patterns.
+This analysis examines the module boundaries, extension points, and scaling characteristics visible through repository metadata, package structure, and release patterns. The architecture supports cross-platform app development targeting iOS, Android, and Progressive Web Apps from a unified codebase. We identify the operational implications of the monorepo strategy, the tradeoffs inherent in the Web Components foundation, and the boundaries beyond which public metadata cannot confirm behavior—such as runtime performance characteristics, internal build orchestration details, and private deployment patterns. Browse the [Ionic Framework gallery page](/projects/ionic-framework) on MadeWithWhat for showcase entries that reference this stack.
 
-## Monorepo structure and module boundaries
+## Monorepo structure and Ionic Framework architecture
 
-The Ionic repository follows a **monorepo pattern** with distinct packages under a shared workspace. The README explicitly lists four core packages:
+The Ionic repository follows a **monorepo pattern** with distinct packages under a shared workspace, a structural choice central to Ionic Framework architecture. The README explicitly lists four core packages:
 
 | Package | NPM Name | Purpose |
 |---------|----------|----------|
@@ -68,16 +71,16 @@ The Ionic repository follows a **monorepo pattern** with distinct packages under
 | React | `@ionic/react` | React hooks and component wrappers |
 | Vue | `@ionic/vue` | Vue 3 composition API integration |
 
-*Inference*: This structure suggests a **shared kernel architecture** where `@ionic/core` contains the platform-agnostic component implementations, while framework packages provide idiomatic bindings. The separation implies that framework adapters translate Web Component events and properties into framework-native patterns (Angular `@Input`/`@Output`, React props and callbacks, Vue slots and emits).
+*Inference*: This structure suggests a **shared kernel architecture** where `@ionic/core` contains the platform-agnostic component implementations, while framework packages provide idiomatic bindings. The separation implies that framework adapters translate Web Component events and properties into framework-native patterns (Angular `@Input`/`@Output`, React props and callbacks, Vue slots and emits). Teams comparing adapter choices can browse MadeWithWhat's [Angular tag hub](/tech/angular), [React tag hub](/tech/react), and [Vue tag hub](/tech/vue) to see how other catalogued projects pair each framework with a component library.
 
-The repository topics include `stencil` and `webcomponents`, confirming that Stencil is the build tool responsible for generating standards-compliant Custom Elements from TypeScript component definitions. Stencil outputs lazy-loaded ES modules, shadow DOM encapsulation, and polyfills for older browsers—architectural choices that reduce bundle size but introduce complexity in server-side rendering scenarios.
+The repository topics include `stencil` and `webcomponents`, confirming that Stencil is the build tool responsible for generating standards-compliant Custom Elements from TypeScript component definitions. Stencil outputs lazy-loaded ES modules, shadow DOM encapsulation, and polyfills for older browsers—architectural choices that reduce bundle size but introduce complexity in server-side rendering scenarios. See the [Stencil tag hub](/tech/stencil) for other projects built on the same compiler.
 
 > [!NOTE]
 > The monorepo contains directories for each package, typically `/core`, `/packages/angular`, `/packages/react`, and `/packages/vue`. This layout centralizes dependency management and enables atomic cross-package changes, but requires tooling (likely Lerna, Nx, or Turborepo) to coordinate versioning and publishing.
 
 ## Web Components foundation and framework adapters
 
-Ionic's choice of Web Components as the foundation has significant architectural implications:
+Ionic's choice of Web Components as the foundation has significant architectural implications for Ionic Framework architecture overall:
 
 1. **Browser-native encapsulation**: Shadow DOM isolates component styles, preventing global CSS conflicts. This is beneficial for design system consistency but complicates theming overrides that rely on CSS cascading.
 2. **Framework agnosticism**: Custom Elements can be consumed by any JavaScript framework or vanilla JavaScript, reducing vendor lock-in.
@@ -91,6 +94,12 @@ The framework adapters address these challenges by:
 - **Vue**: Creating Vue 3 components that delegate to Web Components, using `defineCustomElement` for registration and Composition API hooks for reactive state.
 
 *Inference*: The adapter layer is **thin but critical**. It does not re-implement component logic but reconciles impedance mismatches between Web Standards and framework conventions. This keeps maintenance overhead low but requires deep framework expertise for debugging edge cases.
+
+### Quick summary: adapters at a glance
+
+- `@ionic/angular` — directives, `ControlValueAccessor`, typed property interfaces.
+- `@ionic/react` — function component wrappers, synthetic event translation, ref forwarding.
+- `@ionic/vue` — `defineCustomElement` registration, Composition API hooks.
 
 ## Extension points and theming system
 
@@ -106,7 +115,7 @@ Extension points visible from the repository structure:
 
 - **Custom icons**: The `@ionic/icons` package (not in the core repo but referenced in documentation) allows developers to add custom SVG icons.
 - **Custom animations**: Ionic uses the Web Animations API; developers can replace default transitions by overriding CSS or providing custom animation configurations.
-- **Capacitor plugins**: The `capacitor` topic indicates tight integration with Capacitor, Ionic's native runtime. Plugins extend the framework to access device APIs (camera, geolocation, filesystem).
+- **Capacitor plugins**: The `capacitor` topic indicates tight integration with Capacitor, Ionic's native runtime. Plugins extend the framework to access device APIs (camera, geolocation, filesystem). See the [Capacitor tag hub](/tech/capacitor) for showcase projects using this native bridge.
 
 ```mermaid
 graph TB
@@ -137,7 +146,7 @@ The repository's `default_branch` is `main`, and the latest release (v8.8.17, pu
 4. **End-to-end testing** (issue #31324 references lazy-load retries, suggesting E2E tests for routing edge cases).
 5. **Cross-package version bumping**, since all four packages share a major version (8.x).
 
-The repository has 626 open issues and 13,321 forks. The open-issue count is **not a defect metric** but reflects ongoing feature requests, enhancement discussions, and community triage backlog. The fork count suggests active community contribution, supported by the "PRs welcome" badge in the README.
+The repository has 626 open issues and 13,321 forks. The open-issue count is **not a defect metric** but reflects ongoing feature requests, enhancement discussions, and community triage backlog. The fork count suggests active community contribution, supported by the "PRs welcome" badge in the README. Forked and derivative projects built on this base are part of what MadeWithWhat tracks on its [Ionic Framework gallery page](/projects/ionic-framework).
 
 ## Operational implications and deployment patterns
 
@@ -154,6 +163,11 @@ Ionic's architecture supports several deployment patterns:
 > Server-side rendering with Ionic Web Components is constrained by shadow DOM hydration complexity. While Declarative Shadow DOM (HTML `<template shadowrootmode="open">`) is a W3C standard, Node.js environments often require polyfills or custom Stencil hydration scripts. Teams considering SSR should verify support in their specific framework (e.g., Angular Universal, Next.js) and Ionic version.
 
 The repository's TypeScript codebase (language: TypeScript) means type definitions are first-class, reducing integration friction in TypeScript projects. However, teams using Ionic must ensure their bundler (Webpack, Vite, Rollup) correctly handles `.mjs` modules and dynamic imports, as Stencil components are lazy-loaded by default.
+
+### Quick summary: deployment fit
+
+- PWA and Capacitor native deployment are the strongest architectural fits.
+- SSR and micro-frontend patterns are supported but require extra isolation or hydration work.
 
 ## Scaling boundaries and performance characteristics
 
@@ -201,10 +215,10 @@ The README links to migration guides for v3→v4, v4→v5, v5→v6, v6→v7, and
 
 Before adopting or extending Ionic, evaluate:
 
-- [ ] **Framework lock-in**: Are you committed to Angular, React, or Vue for the next 2+ years? Ionic's adapters are tightly coupled to framework major versions.
+- [ ] **Framework lock-in**: Are you committed to Angular, React, or Vue for the next 2+ years? Ionic's adapters are tightly coupled to framework major versions. Compare options via the [Angular](/tech/angular), [React](/tech/react), and [Vue](/tech/vue) tag hubs.
 - [ ] **SSR requirements**: Do you need server-side rendering for SEO or initial load performance? Ionic's Web Components architecture complicates SSR.
 - [ ] **Design system flexibility**: Do you need deep theming customization beyond iOS/Material Design modes? Verify that CSS custom properties and `::part` selectors meet your needs.
-- [ ] **Capacitor vs. Cordova**: Ionic recommends Capacitor for native app deployment. If you rely on legacy Cordova plugins, confirm compatibility.
+- [ ] **Capacitor vs. Cordova**: Ionic recommends Capacitor for native app deployment. If you rely on legacy Cordova plugins, confirm compatibility with the [Capacitor tag hub](/tech/capacitor).
 - [ ] **TypeScript adoption**: The repository is TypeScript-first. Non-TypeScript projects can use Ionic but lose type safety.
 - [ ] **Browser support matrix**: Verify that your target browsers support Custom Elements v1 and Shadow DOM. Polyfills add ~30 KB to the bundle.
 - [ ] **Community vs. enterprise**: The open-source framework is MIT-licensed. Ionic also offers Appflow (CI/CD) and enterprise support; confirm which model fits your organization.
@@ -242,7 +256,7 @@ Before adopting or extending Ionic, evaluate:
 
 ### What is the core technology behind Ionic's cross-platform UI components?
 
-Ionic uses **Stencil**, a Web Components compiler, to generate standards-compliant Custom Elements from TypeScript. These components run natively in the browser without a runtime framework, enabling framework-agnostic reuse across Angular, React, and Vue through thin adapter layers.
+Ionic uses **Stencil**, a Web Components compiler, to generate standards-compliant Custom Elements from TypeScript. These components run natively in the browser without a runtime framework, enabling framework-agnostic reuse across Angular, React, and Vue through thin adapter layers. See the [Stencil tag hub](/tech/stencil) for related catalogued projects.
 
 ### How does Ionic handle platform-specific styling for iOS and Android?
 
@@ -254,7 +268,7 @@ Ionic's Web Components architecture has **limited SSR support**. While Declarati
 
 ### What is the relationship between Ionic and Capacitor?
 
-Capacitor is Ionic's **native runtime** for deploying web apps to iOS and Android. It provides JavaScript APIs for accessing native device features (camera, filesystem, geolocation) and serves as the modern replacement for Cordova. The Ionic repository includes the `capacitor` topic, indicating tight integration, but Capacitor is a separate project maintained by the Ionic team.
+Capacitor is Ionic's **native runtime** for deploying web apps to iOS and Android. It provides JavaScript APIs for accessing native device features (camera, filesystem, geolocation) and serves as the modern replacement for Cordova. The Ionic repository includes the `capacitor` topic, indicating tight integration, but Capacitor is a separate project maintained by the Ionic team. Browse the [Capacitor tag hub](/tech/capacitor) for examples.
 
 ### How often does Ionic release breaking changes?
 
@@ -267,3 +281,7 @@ The architecture theoretically supports **large-scale apps** with hundreds of ro
 ### Is Ionic suitable for teams without TypeScript experience?
 
 Ionic is **TypeScript-first**; the entire codebase is written in TypeScript, and type definitions are bundled with each package. JavaScript projects can use Ionic without TypeScript, but they lose autocompletion, type checking, and inline documentation. Teams committed to JavaScript should evaluate whether the loss of type safety is acceptable or budget for TypeScript adoption alongside Ionic.
+
+### Where can I see real projects built with this stack?
+
+MadeWithWhat's [Ionic Framework gallery page](/projects/ionic-framework) lists showcase projects that use this architecture, alongside the related [Angular](/tech/angular), [React](/tech/react), [Vue](/tech/vue), [Stencil](/tech/stencil), and [Capacitor](/tech/capacitor) tag hubs for cross-referencing stack choices.

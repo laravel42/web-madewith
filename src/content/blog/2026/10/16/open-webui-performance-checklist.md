@@ -1,10 +1,12 @@
 ---
 title: "Open WebUI Performance Checklist: Engineering Guide"
-description: "Practical performance engineering checklist for Open WebUI: measurement design, representative workloads, profiling, caching, I/O, concurrency, CI checks, and common."
+description: "Practical Open WebUI performance checklist covering measurement design, profiling, caching, vector database selection, concurrency tuning, and CI checks."
+seoTitle: "Open WebUI Performance Checklist for Production Deployments"
+seoDescription: "Practical Open WebUI performance checklist covering measurement design, profiling, caching, vector database selection, concurrency tuning, and CI checks."
 excerpt: "A practical performance checklist for teams running Open WebUI—how to measure, profile, and scale while avoiding common benchmarking traps."
 slug: "open-webui-performance-checklist"
 date: "2026-10-16"
-updated: "2026-10-16"
+updated: "2026-12-15"
 author: "MWW Editorial Team"
 category: "Performance Checklist"
 primaryTechnology: "Open WebUI"
@@ -26,23 +28,26 @@ canonical: "https://madewithwhat.net/blog/open-webui-performance-checklist/"
 image: "/assets/2026/07/11/performance-checklist-openwebui-20-cover.jpg"
 openGraph:
   title: "Open WebUI Performance Checklist: Engineering Guide"
-  description: "Practical performance engineering checklist for Open WebUI: measurement design, representative workloads, profiling, caching, I/O, concurrency, CI checks, and common."
+  description: "Practical Open WebUI performance checklist covering measurement design, profiling, caching, vector database selection, concurrency tuning, and CI checks."
   image: "/assets/2026/07/11/performance-checklist-openwebui-20-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Open WebUI Performance Checklist: Engineering Guide\",\"description\":\"Practical performance engineering checklist for Open WebUI: measurement design, representative workloads, profiling, caching, I/O, concurrency, CI checks, and common.\",\"datePublished\":\"2026-10-16\",\"dateModified\":\"2026-10-16\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/open-webui-performance-checklist\",\"image\":\"https://madewithwhat.net/assets/2026/07/11/performance-checklist-openwebui-20-cover.jpg\",\"keywords\":[\"Open WebUI\",\"AI / LLM\",\"Performance Checklist\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Open WebUI\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Open WebUI Performance Checklist: Engineering Guide\",\"description\":\"Practical Open WebUI performance checklist covering measurement design, profiling, caching, vector database selection, concurrency tuning, and CI checks.\",\"datePublished\":\"2026-10-16\",\"dateModified\":\"2026-12-15\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/open-webui-performance-checklist\",\"image\":\"https://madewithwhat.net/assets/2026/07/11/performance-checklist-openwebui-20-cover.jpg\",\"keywords\":[\"Open WebUI\",\"AI / LLM\",\"Performance Checklist\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Open WebUI\"}]}"
 ---
-Open WebUI is an extensible self-hosted AI interface with local and remote model support, RAG, multiple vector backends, and production deployment options. This checklist focuses on how to measure and engineer performance for Open WebUI deployments, mapping common LLM-webui interactions to measurable goals and practical controls. (Primary sources: the Open WebUI repository and the v0.10.2 release notes.)
+
+Open webui performance depends on how well you measure, profile, and tune the pieces that make up a deployment: the chat interface, RAG pipeline, vector database, session layer, and model providers. Open WebUI is an extensible self-hosted AI interface with local and remote model support, RAG, multiple vector backends, and production deployment options. This checklist focuses on how to measure and engineer open webui performance, mapping common LLM-webui interactions to measurable goals and practical controls. (Primary sources: the Open WebUI repository and the v0.10.2 release notes.)
 
 Performance work begins by designing measurements that reflect real users and infrastructure. Start with clear service-level goals expressed as latency quantiles, throughput capacity, and resource limits; then collect representative workloads, run profiling and tracing to locate bottlenecks, add caching and the right I/O architecture, and lock checks into CI to avoid regressions. This article gives concrete checkpoints, tooling suggestions, and patterns to avoid when benchmarking Open WebUI.
 
 ![Open WebUI performance cover](/assets/2026/07/11/performance-checklist-openwebui-20-cover.jpg)
+
+If you're comparing self-hosted AI interfaces before you even get to performance tuning, browse the [Python AI tools gallery](https://madewithwhat.net/tech/python) and the wider [self-hosted software directory](https://madewithwhat.net/category/self-hosted) on MadeWithWhat for alternatives and adjacent projects.
 
 ---
 
 ## Table of contents
 
 - [Quick orientation and scope](#quick-orientation-and-scope)
-- [Measurement design: what to capture and why](#measurement-design-what-to-capture-and-why)
+- [Measuring Open WebUI Performance: Metrics and Tooling](#measuring-open-webui-performance-metrics-and-tooling)
 - [Representative workloads and how to produce them](#representative-workloads-and-how-to-produce-them)
 - [Profiling, tracing, and hotspot hunting](#profiling-tracing-and-hotspot-hunting)
 - [Caching and state strategies](#caching-and-state-strategies)
@@ -58,14 +63,18 @@ Performance work begins by designing measurements that reflect real users and in
 
 ## Quick orientation and scope
 
-Open WebUI is an open-source, feature-rich self-hosted AI platform that supports local inference runners (e.g., Ollama) and OpenAI-compatible providers, includes RAG workflows, and supports multiple vector databases and storage backends. These capabilities are documented in the project repository and in the v0.10.2 release notes; use those as your canonical reference when mapping features to performance risks [Open WebUI repository](https://github.com/open-webui/open-webui) and [v0.10.2 release notes](https://github.com/open-webui/open-webui/releases/tag/v0.10.2).
+Open WebUI is an open-source, feature-rich self-hosted AI platform that supports local inference runners (e.g., Ollama) and OpenAI-compatible providers, includes RAG workflows, and supports multiple vector databases and storage backends. Each of these subsystems has its own performance profile, so open webui performance work has to treat the chat layer, the RAG pipeline, and the storage layer as separate measurement targets rather than one aggregate number.
 
-Note on inferences: where I describe runtime architecture (workers, Redis session backing, WebSocket concurrency), those are explicit in README claims (for example, Redis-backed session management and OpenTelemetry support are documented). Any higher-level architecture diagrams presented below are inferred from the README and repository structure and are explicitly labelled as such.
+These capabilities are documented in the project repository and in the v0.10.2 release notes; use those as your canonical reference when mapping features to performance risks [Open WebUI repository](https://github.com/open-webui/open-webui) and [v0.10.2 release notes](https://github.com/open-webui/open-webui/releases/tag/v0.10.2). If you're running Open WebUI against a local model runner, see the [Ollama project profile](https://madewithwhat.net/project/ollama) on MadeWithWhat for related tooling.
+
+Note on inferences: where I describe runtime architecture (workers, Redis session backing, WebSocket concurrency), those are explicit in README claims (for example, Redis-backed session management and OpenTelemetry support are documented). Any higher-level architecture diagrams presented below are inferred from the README and repository structure and are explicitly labelled as such. For the session and cache layer, see the [Redis tech gallery](https://madewithwhat.net/tech/redis) for related self-hosted options.
 
 > [!NOTE]
 > This guide uses the project's public repository and release notes as the evidence baseline (data retrieved/generated: 2026-07-13). If you run a fork or vendor distribution, validate configuration differences before applying these recommendations.
 
-## Measurement design: what to capture and why
+## Measuring Open WebUI Performance: Metrics and Tooling
+
+Measuring open webui performance means tying server-side signals to user-facing outcomes before you touch any code. Capture latency quantiles, throughput, error rates, and resource utilization together with model-run specifics, and route them through OpenTelemetry so every chat, upload, and RAG operation is traceable end to end.
 
 Goals:
 
@@ -81,7 +90,7 @@ Minimum metric set (instrumented):
 - Resource metrics: CPU, GPU utilization and memory per process, disk IOPS/latency, and network latency to external model providers.
 - Trace spans for cross-service operations (frontend → backend → model runner → vector DB/storage).
 
-Open WebUI includes OpenTelemetry support in the codebase; use that wiring to emit traces and metrics into your observability stack (this is a documented capability in the project README) — instrument any custom extensions similarly [source: repository README].
+Open WebUI includes OpenTelemetry support in the codebase; use that wiring to emit traces and metrics into your observability stack (this is a documented capability in the project README) — instrument any custom extensions similarly [source: repository README]. For observability backends that pair well with this kind of tracing, see the [observability and monitoring tools gallery](https://madewithwhat.net/tech/observability) on MadeWithWhat.
 
 ### What to log for post-mortem
 
@@ -89,6 +98,8 @@ Open WebUI includes OpenTelemetry support in the codebase; use that wiring to em
 - Log provider-level response codes and structured failure events. The project recently added structured provider failure events in v0.10.2, which you should capture and forward to an error-tracking sink [v0.10.2 release notes].
 
 ## Representative workloads and how to produce them
+
+Representative workloads are the traffic patterns that actually exercise the bottlenecks you care about, not synthetic single-request benchmarks. Build them from real traffic categories: interactive chat, RAG queries, bulk ingestion, image generation, and background automations, each stressing a different resource.
 
 Representative workloads should reflect the different user paths supported by Open WebUI. At minimum, capture these categories:
 
@@ -118,7 +129,11 @@ Table 1: Representative workload mapping
 | Bulk folder ingest | Disk I/O, CPU for extraction/embedding | I/O throughput, document parsing, temporary storage |
 | Image generation | GPU, disk | GPU contention, job queue latency |
 
+For RAG-heavy workloads, it's worth comparing document-processing projects in the [document AI and RAG tools gallery](https://madewithwhat.net/tech/rag) on MadeWithWhat alongside your Open WebUI setup.
+
 ## Profiling, tracing, and hotspot hunting
+
+Profiling open webui performance works best coarse-to-fine: start with distributed traces to find slow spans, then drop into process-level sampling or deterministic profiling to pinpoint the exact function or query responsible. Treat custom plugins as untrusted performance surface area and profile them separately.
 
 Start coarse, then refine:
 
@@ -145,9 +160,11 @@ Profiling tips for Open WebUI-specific extensions:
 - If you add custom plugins (filters, actions, or tools), profile them in isolation and with representative inputs. Plugins run in the main process or worker context depending on your deployment; treat them as untrusted performance surface area.
 - For model calls, instrument the call boundary (time spent in HTTP/gRPC client, retries, and streaming decode). The v0.10.2 release introduced provider failure events; ensure these are captured in traces for root-cause analysis.
 
+Python's profiling ecosystem is broad; see the [Python developer tools gallery](https://madewithwhat.net/tech/python) on MadeWithWhat for related projects used alongside py-spy and cProfile.
+
 ## Caching and state strategies
 
-Caching reduces both latency and provider cost; choose the right granularity and TTL.
+Caching is the fastest lever for both open webui performance and provider cost, as long as you pick the right granularity and TTL for each cache target. Static assets, session state, model responses, and embeddings each need different backends and invalidation rules.
 
 Common caches and trade-offs:
 
@@ -170,7 +187,11 @@ Table 3: Cache strategies overview
 
 Security note: cached responses may contain user data. Apply encryption at rest, tighten access controls, and follow your data retention policies.
 
+Redis is the backend named in the README for session caching; browse the [Redis tech gallery](https://madewithwhat.net/tech/redis) and the [caching tools directory](https://madewithwhat.net/tech/caching) on MadeWithWhat for related self-hosted projects.
+
 ## I/O, storage, and database boundaries
+
+Storage and database choices set a hard ceiling on open webui performance under concurrent load. Keep transactional metadata in SQLite or PostgreSQL depending on node count, put large artifacts on object storage, and isolate vector DB traffic from transactional DB traffic so the two don't contend for the same disk.
 
 Open WebUI supports multiple persistence and vector options; your choice shapes performance trade-offs. Documented options include SQLite and PostgreSQL for metadata and nine supported vector databases (ChromaDB, PGVector, Qdrant, Milvus, Elasticsearch, OpenSearch, Pinecone, S3Vector, Oracle 23ai) [Open WebUI repository].
 
@@ -217,7 +238,11 @@ flowchart LR
   style Observability fill:#f9f,stroke:#333,stroke-width:1px
 ```
 
+For the database and vector store side of this diagram, see the [PostgreSQL tech stack page](https://madewithwhat.net/tech/postgresql), the [ChromaDB project profile](https://madewithwhat.net/project/chromadb), and the [Qdrant project profile](https://madewithwhat.net/project/qdrant) on MadeWithWhat. Object storage alternatives are listed in the [S3-compatible storage gallery](https://madewithwhat.net/tech/object-storage).
+
 ## Concurrency, scaling, and deployment patterns
+
+Concurrency tuning is where open webui performance under real load either holds or breaks down. Separate worker types by workload (streaming vs. short requests vs. GPU jobs), share sessions through Redis across nodes, and scale each component independently rather than scaling the whole deployment as one unit.
 
 Key knobs:
 
@@ -236,7 +261,11 @@ Operational checks:
 - Validate graceful degradation for downstream model provider failures — v0.10.2 added structured provider failure events to help with this.
 - Ensure health checks map to meaningful internal states: worker queue depth, DB connectivity, and model provider reachability.
 
+For load balancer and deployment tooling that fits this pattern, see the [container orchestration gallery](https://madewithwhat.net/tech/containers) and the [load balancing tools directory](https://madewithwhat.net/tech/load-balancing) on MadeWithWhat.
+
 ## CI regression checks and benchmarking patterns to avoid
+
+CI checks catch open webui performance regressions before they reach production, but only if they test end-to-end behavior rather than isolated model inference. Add smoke tests for chat, streaming, RAG ingest, and provider failures, and track p95/p99 latency and memory across builds.
 
 CI checks you should add (examples to implement in your pipeline):
 
@@ -264,7 +293,11 @@ Misleading benchmark patterns to avoid:
 > [!WARNING]
 > Benchmarks that only measure model inference latency are useful but incomplete. For Open WebUI, RAG, upload, vector search, and streaming behavior materially affect user experience — include them in tests.
 
+CI and testing tooling for this kind of pipeline is listed in the [CI/CD tools gallery](https://madewithwhat.net/tech/ci-cd) on MadeWithWhat.
+
 ## Decision checklist
+
+Use this checklist to pin down the open webui performance decisions that are easy to defer but expensive to change later: database choice, vector backend, session strategy, model hosting, GPU placement, and observability retention.
 
 - Deployment DB: SQLite (single-node, low-concurrency) or PostgreSQL (multi-node, HA)?
 - Vector DB: local vs managed vs cloud (which of the 9 supported vector backends fits your latency/scale)?
@@ -273,7 +306,11 @@ Misleading benchmark patterns to avoid:
 - GPU placement: dedicated GPU nodes for model inference or shared GPU with gpus isolation?
 - Observability: OpenTelemetry collectors and span retention policy.
 
+Each of the nine supported vector backends has its own operational profile; compare them in the [vector database tech gallery](https://madewithwhat.net/tech/vector-database) on MadeWithWhat, including the [Milvus project profile](https://madewithwhat.net/project/milvus) and the [Pinecone project profile](https://madewithwhat.net/project/pinecone).
+
 ## Action checklist
+
+This is the sequence to execute, in order: instrument tracing first, then build representative replay traffic, then profile the hotspots that traffic surfaces, then apply caching and storage fixes, and finally lock the gains in with CI.
 
 - Instrument Open WebUI traces and metrics into your observability stack using OpenTelemetry hooks provided by the project.
 - Capture representative traffic samples and construct replay scenarios that include streaming, RAG flows, and heavy ingest.
@@ -283,6 +320,8 @@ Misleading benchmark patterns to avoid:
 - Add CI smoke tests for streaming, RAG, and provider-failure handling; include resource regression checks.
 
 ## Evidence, assumptions, and limitations
+
+Every recommendation above traces back to two sources: the Open WebUI repository and the v0.10.2 release notes. Where the guide infers architecture rather than quoting documentation directly, that inference is labelled explicitly so you can verify it against your own deployment.
 
 Evidence used:
 
@@ -307,6 +346,8 @@ Data retrieval/generation date: 2026-07-13 (the repository and release informati
 - Open WebUI canonical repository: https://github.com/open-webui/open-webui
 - Open WebUI latest GitHub release (v0.10.2): https://github.com/open-webui/open-webui/releases/tag/v0.10.2
 
+Related MadeWithWhat resources: [Ollama project profile](https://madewithwhat.net/project/ollama), [ChromaDB project profile](https://madewithwhat.net/project/chromadb), [Qdrant project profile](https://madewithwhat.net/project/qdrant), [Milvus project profile](https://madewithwhat.net/project/milvus), [Pinecone project profile](https://madewithwhat.net/project/pinecone), [PostgreSQL tech stack](https://madewithwhat.net/tech/postgresql), [Redis tech gallery](https://madewithwhat.net/tech/redis).
+
 ## FAQ
 
 ### Which metrics are most critical for Open WebUI performance?
@@ -315,7 +356,7 @@ Capture end-to-end latency quantiles (p50/p95/p99) for chat completions, through
 
 ### Should I use SQLite or PostgreSQL for production?
 
-Use SQLite for single-node, low-concurrency setups. For multi-node, high-concurrency, or HA deployments prefer PostgreSQL; the repository documents both options.
+Use SQLite for single-node, low-concurrency setups. For multi-node, high-concurrency, or HA deployments prefer PostgreSQL; the repository documents both options. Compare both in the [PostgreSQL tech stack](https://madewithwhat.net/tech/postgresql) gallery on MadeWithWhat.
 
 ### How can I avoid misleading benchmark results?
 
@@ -325,13 +366,13 @@ Test end-to-end scenarios that include streaming, RAG flows, and large-file inge
 
 Yes. Open WebUI documents OpenTelemetry support; route traces into your observability backend to correlate frontend, API, provider, and vector DB spans.
 
-### What vector databases does Open WebUI support?
+### What vector databases does Open WebUI support, and how does that affect open webui performance?
 
-Open WebUI supports ChromaDB, PGVector, Qdrant, Milvus, Elasticsearch, OpenSearch, Pinecone, S3Vector, and Oracle 23ai. Choose based on your latency, scale, and operational needs.
+Open WebUI supports ChromaDB, PGVector, Qdrant, Milvus, Elasticsearch, OpenSearch, Pinecone, S3Vector, and Oracle 23ai. Choose based on your latency, scale, and operational needs; see the [vector database tech gallery](https://madewithwhat.net/tech/vector-database) for comparisons.
 
 ### How should session state be managed across multiple nodes?
 
-Use Redis-backed session storage for multi-worker, multi-node deployments. The project README documents Redis-backed session management to enable horizontal scaling.
+Use Redis-backed session storage for multi-worker, multi-node deployments. The project README documents Redis-backed session management to enable horizontal scaling. See the [Redis tech gallery](https://madewithwhat.net/tech/redis) for related projects.
 
 ### How do I validate provider-failure handling?
 

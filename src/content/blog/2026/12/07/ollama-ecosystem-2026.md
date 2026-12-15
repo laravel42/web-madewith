@@ -1,10 +1,12 @@
 ---
 title: "The Ollama ecosystem in 2026: open-source apps built on local LLMs"
-description: "A map of 1,119 open-source projects built with or for Ollama: chat UIs, coding tools, RAG, agents and libraries, with counts, stars and standouts."
+description: "See how the Ollama ecosystem breaks down across 1,119 open-source projects, with star distributions, counts, and top picks per category."
+seoTitle: "The Ollama Ecosystem: Open-Source Apps in 2026"
+seoDescription: "See how the Ollama ecosystem breaks down across 1,119 open-source projects, with star distributions, counts, and top picks per category."
 excerpt: "We grouped the 1,119 projects in the MadeWithWhat Ollama gallery by what they do, counted them, and picked the standouts in each group. Every highlighted project was checked against its GitHub repository on 7 December 2026."
 slug: "ollama-ecosystem-2026"
 date: "2026-12-07"
-updated: "2026-12-07"
+updated: "2026-12-15"
 author: "MWW Editorial Team"
 category: "Ecosystem Guide"
 primaryTechnology: "Ollama"
@@ -26,13 +28,14 @@ tags:
   - "Open Source"
 canonical: "https://madewithwhat.net/blog/ollama-ecosystem-2026/"
 ---
-If you already run models with Ollama, the next question is what to put in front of them. This guide answers it with data: the [MadeWithWhat Ollama gallery](/ollama/) lists 1,119 open-source projects built with or for Ollama, and we sorted every one of them by what it does. Below are the counts, the star distribution, and two to four projects per group that are worth a look, each linked to its page on this site.
+
+If you already run models with Ollama, navigating the wider Ollama ecosystem is the next step. This guide maps it with data: the [MadeWithWhat Ollama gallery](/ollama/) lists 1,119 open-source projects built with or for Ollama, and we sorted every one of them by what it does. Below are the counts, the star distribution, and two to four projects per group that are worth a look, each linked to its page on this site.
 
 The catalog snapshot is from 7 December 2026. Facts about Ollama and about each highlighted project were checked the same day against Ollama's documentation and the projects' own repositories.
 
 ## Ollama in December 2026: what these projects build on
 
-Three facts about the runtime explain most of the catalog.
+Three facts about the runtime explain most of the catalog: the current stable version, the API shapes a local server exposes, and the platforms it runs on. Together they explain why the Ollama ecosystem looks the way it does.
 
 - **Version.** The latest stable release is v0.40.21, published on 4 December 2026; a v0.40.22 release candidate followed a day later. The repository is MIT-licensed and has about 189.5k GitHub stars.
 - **One local server, three API shapes.** A local install serves `http://localhost:11434`. The native API lives under `/api`, with `/api/chat`, `/api/generate` and `/api/embed`. The same server also answers OpenAI-style requests under `/v1`, including `/v1/chat/completions`, `/v1/embeddings` and `/v1/responses`, and Anthropic-style requests at `/v1/messages`.
@@ -42,7 +45,9 @@ The documentation also covers tool calling, structured outputs, thinking, vision
 
 The OpenAI-compatible endpoint matters most for this guide. Any tool that can change its base URL can talk to a local model, which is why so many projects below support Ollama as one provider among several rather than depending on it.
 
-## The catalog at a glance
+## How the Ollama ecosystem is distributed
+
+Ten functional groups cover the catalog, led by infrastructure and operations at 168 projects and followed closely by agents and chat tools. No single group dominates, and the group with the most stars is not the group with the most projects.
 
 | Group | Projects | Share | Median stars | 1,000+ stars | Most-starred entry |
 | --- | --- | --- | --- | --- | --- |
@@ -61,6 +66,8 @@ No group holds more than 15% of the catalog. Chat UIs are only the fifth-largest
 
 ### Star distribution
 
+The catalog skews small: six in ten projects have fewer than 100 stars, and only a tenth cross the 1,000-star mark. That shape favors a long tail of narrow, Ollama-specific tools over a handful of breakout hits.
+
 | Stars in the catalog | Projects | Share |
 | --- | --- | --- |
 | 20 to 49 | 437 | 39.1% |
@@ -75,7 +82,7 @@ The median project has 68 stars, and 110 projects (9.8%) have 1,000 or more. Pyt
 
 ## Chat UIs and clients: 123 projects
 
-The most visible group, and the one with the most projects above 1,000 stars (22).
+Chat UIs are the most visible part of the Ollama ecosystem and the group with the most projects above 1,000 stars (22), ranging from self-hosted web interfaces to browser extensions and terminal clients that treat a local model as one provider among several.
 
 - [Open WebUI](/ollama/project/open-webui/) (160.5k stars) is a self-hosted web interface designed to run offline. It connects to local models through Ollama and to OpenAI-compatible APIs, and one of its Docker image tags bundles Ollama. If you run it for a team, see our [Open WebUI performance checklist](/blog/open-webui-performance-checklist/).
 - [Chatbox](/ollama/project/chatbox/) (42.7k) is a desktop client for Windows, macOS and Linux whose Community Edition is GPLv3. Ollama is one of its listed providers for local models.
@@ -84,7 +91,7 @@ The most visible group, and the one with the most projects above 1,000 stars (22
 
 ## Coding assistants and terminal tools: 126 projects
 
-Editor plugins, terminal coding agents, commit-message generators and shell helpers.
+This group covers editor plugins, terminal coding agents, commit-message generators and shell helpers, most of which support Ollama alongside hosted providers rather than depending on it exclusively.
 
 - [CodeCompanion.nvim](/ollama/project/codecompanion-nvim/) (7.0k) brings chat, inline edits, agents and MCP support to Neovim, with Ollama among its supported LLM adapters.
 - [ShellGPT](/ollama/project/shell-gpt/) (12.3k) generates shell commands, code snippets and documentation from the command line. It defaults to OpenAI and documents an Ollama setup, but its README warns that it is not tuned for local models.
@@ -93,7 +100,7 @@ Editor plugins, terminal coding agents, commit-message generators and shell help
 
 ## RAG and knowledge tools: 132 projects
 
-Document Q&A, knowledge bases, search engines, deep-research agents and note tools.
+Document Q&A, knowledge bases, search engines, deep-research agents and note tools make up this group, and several of the largest entries are general products that added Ollama as a backend rather than tools built for it first.
 
 - [paperless-ngx](/ollama/project/paperless-ngx/) (49.1k) is a document management system first, but its configuration reference now includes AI settings: `PAPERLESS_AI_LLM_BACKEND` accepts `ollama` or `openai-like`, and `ollama` is also an embedding backend for its RAG features.
 - [WeKnora](/ollama/project/weknora/) (39.1k), from Tencent, combines RAG, an agent and an auto-maintained wiki over the same knowledge bases. Ollama is one of its 31 built-in model vendors.
@@ -102,7 +109,7 @@ Document Q&A, knowledge bases, search engines, deep-research agents and note too
 
 ## Agents and automation: 150 projects
 
-Agent runtimes, workflow builders and a large cluster of Model Context Protocol (MCP) tooling.
+Agent runtimes, workflow builders and a large cluster of Model Context Protocol (MCP) tooling sit in this group, which has the second-most projects above 1,000 stars (18) after chat UIs.
 
 - [Open Multi-Agent](/ollama/project/open-multi-agent/) (7.1k) is a self-hosted TypeScript runtime that coordinates agents, adds human approval gates and keeps run records you can inspect offline. It reaches Ollama, vLLM and llama-server through a base URL setting.
 - [forge](/ollama/project/forge/) (2.3k) is a Python reliability layer for tool calling on self-hosted models, with rescue parsing, retries and response validation. By its own README's numbers it lifts an 8B local model from single digits to 84% on its 26-scenario eval suite.
@@ -111,7 +118,7 @@ Agent runtimes, workflow builders and a large cluster of Model Context Protocol 
 
 ## Developer libraries and SDKs: 79 projects
 
-A small group, and the one with the highest median (112 stars).
+This is the smallest group and the one with the highest median star count (112), reflecting official and community libraries that wrap the Ollama API for a specific language rather than competing on features.
 
 - [ollama-python](/ollama/project/ollama-python/) (10.8k) is the official Python library, for Python 3.10 and newer, installed with `pip install ollama`.
 - [ollama-js](/ollama/project/ollama-js/) (4.4k) is the official JavaScript library, installed with `npm i ollama`.
@@ -122,7 +129,7 @@ The gallery also lists community clients for Java, Swift, C++, PHP, R, Kotlin, D
 
 ## Infrastructure and operations: 168 projects
 
-The largest group: proxies, routers, Kubernetes tooling, Docker stacks, model managers and benchmarks. Its star total is inflated by two general-purpose projects, [Headroom](/ollama/project/headroom/) (81.7k) and [1Panel](/ollama/project/1panel/) (37.6k), whose READMEs do not mention Ollama. The projects below are squarely about operating it.
+This is the largest group in the Ollama ecosystem: proxies, routers, Kubernetes tooling, Docker stacks, model managers and benchmarks. Its star total is inflated by two general-purpose projects, [Headroom](/ollama/project/headroom/) (81.7k) and [1Panel](/ollama/project/1panel/) (37.6k), whose READMEs do not mention Ollama. The projects below are squarely about operating it.
 
 - [gollama](/ollama/project/gollama/) (1.9k) is a terminal UI for macOS and Linux that lists, inspects, deletes, copies and pushes Ollama models.
 - [KubeAI](/ollama/project/kubeai/) (1.3k) is a Kubernetes operator that deploys and scales model servers, including Ollama and vLLM.
@@ -133,13 +140,15 @@ For the API layer in front of Ollama, see our [Ollama and Fastify stack guide](/
 
 ## Voice, media and translation: 91 projects
 
+This group turns audio and video into text and back, using Ollama for the language layer while relying on dedicated speech models for transcription.
+
 - [Meetily](/ollama/project/meetily/) (33.3k) records and transcribes meetings on-device with Whisper or Parakeet on Windows, macOS and Linux. Summaries go to a provider you choose, and its README recommends Ollama.
 - [Open-LLM-VTuber](/ollama/project/open-llm-vtuber/) (15.2k) offers hands-free voice conversation with interruption and a Live2D avatar, with Ollama among its LLM backends. The README says the team is now focused on a v2 rewrite.
 - [SmartSub](/ollama/project/smartsub/) (6.3k) is a desktop app that turns video into subtitles with local Whisper models and translates them. Ollama is one of its translation backends.
 
 ## Bots and platform integrations: 75 projects
 
-Messaging bots plus plugins for Obsidian, Home Assistant, browsers and Paperless-ngx.
+Messaging bots plus plugins for Obsidian, Home Assistant, browsers and Paperless-ngx fill this group, most using Ollama as a swappable local backend behind an existing platform's chat interface.
 
 - [LangBot](/ollama/project/langbot/) (19.9k) is a platform for building bots on Discord, Telegram, Slack, LINE, QQ, WeChat and more, with Ollama listed as a supported local LLM.
 - [Paperless-AI](/ollama/project/paperless-ai/) (6.2k) fills in titles, tags and correspondents for Paperless-ngx documents and answers questions about the archive with cited sources. It can run fully locally on Ollama.
@@ -147,12 +156,14 @@ Messaging bots plus plugins for Obsidian, Home Assistant, browsers and Paperless
 
 ## Tutorials and examples: 71 projects
 
+This group teaches Ollama directly, through runnable courses and example apps rather than production tools.
+
 - [handy-ollama](/ollama/project/handy-ollama/) (2.6k) is Datawhale's Chinese-language hands-on course on deploying models with Ollama on CPU, readable online.
 - [Agentic RAG for Dummies](/ollama/project/agentic-rag-for-dummies/) (4.4k) teaches agent-driven retrieval with LangGraph. The runnable app uses Ollama by default.
 
 ## Other apps: 104 projects
 
-Finished products for one job, from finance to games, that use a local model as a component.
+These are finished products for one job, from finance to games, that use a local model as a component rather than as the point of the product.
 
 - [Dayflow](/ollama/project/dayflow/) (7.6k) is a macOS app that turns screen activity into a timeline of your day. Its README says it can run entirely with local AI, and the repository is tagged for Ollama and LM Studio.
 - [TaxHacker](/ollama/project/taxhacker/) (6.9k) is a self-hosted accounting app that extracts data from receipts and invoices. It accepts a local OpenAI-compatible endpoint and names Ollama, with a warning that results depend on the model's OCR ability.
@@ -170,6 +181,23 @@ If you are still choosing between a runtime and a framework, our [LlamaIndex vs 
 The numbers come from the Ollama gallery's dataset as scraped on 7 December 2026: 1,119 GitHub repositories, none with fewer than 20 stars. The dataset's own category field files 1,056 of them under "AI & ML", so we regrouped by function. We read the catalog description of every project and assigned it to exactly one of the ten groups above; a script then counted projects, medians and star totals per group. A keyword rule on GitHub topics and descriptions agreed with the hand labels for only 64% of projects, so we did not use it for the published counts.
 
 Group boundaries are judgment calls. An agent framework shipped as a library is counted under agents, and a browser extension that is mainly a chat window is counted as a chat UI. Counts and medians use the stars stored in the catalog, which can lag GitHub. The star figures next to highlighted projects are rounded values read from GitHub on 7 December 2026. Projects with their own gallery on this site, such as [Open WebUI](/open-webui/), may have ecosystems that are not counted here.
+
+## FAQ
+
+**How many projects are in the Ollama ecosystem catalog?**
+The MadeWithWhat Ollama gallery lists 1,119 open-source projects built with or for Ollama, snapshotted on 7 December 2026 and none with fewer than 20 stars.
+
+**Which group has the most projects?**
+Infrastructure and operations is the largest group at 168 projects (15.0% of the catalog), covering proxies, routers, Kubernetes tooling, Docker stacks, model managers and benchmarks.
+
+**Which group has the most stars?**
+Chat UIs and clients hold the most stars despite being only the fifth-largest group by count, with 276,907 stars (a quarter of the catalog's total) and Open WebUI alone accounting for 14.5%.
+
+**Do most of these projects depend on Ollama?**
+No. The catalog marks 338 projects (30.2%) as built with Ollama, 94 as working with it, and the remaining 687 as listed without proof of dependency in the repository's own files.
+
+**What is the median star count across the catalog?**
+The median project has 68 stars, and only 110 projects (9.8%) have 1,000 or more, reflecting a long tail of small, narrowly focused tools.
 
 ## Sources
 

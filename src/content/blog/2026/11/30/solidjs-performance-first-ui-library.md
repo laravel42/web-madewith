@@ -1,10 +1,12 @@
 ---
 title: "SolidJS: A Performance-First, Fine-Grained UI Library"
-description: "Explore SolidJS’s design, maintenance signals, strengths and limits, and how to evaluate it for your next front-end project."
+description: "Explore SolidJS fine-grained reactivity, repository health, ecosystem maturity, and real limitations before choosing it for your app."
+seoTitle: "SolidJS: A Performance-First Fine-Grained UI Library"
+seoDescription: "Explore SolidJS fine-grained reactivity, repository health, ecosystem maturity, and real limitations before choosing it for your app."
 excerpt: "A deep dive into SolidJS – its architecture, health metrics, user fit, evidence-based strengths, and a clear decision checklist for developers and teams considering adoption."
 slug: "solidjs-performance-first-ui-library"
 date: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-15"
 author: "MWW Editorial Team"
 category: "Repository Spotlight"
 primaryTechnology: "SolidJS"
@@ -26,18 +28,19 @@ canonical: "https://madewithwhat.net/blog/solidjs-performance-first-ui-library/"
 image: "/assets/2026/09/12/repository-spotlight-solidjs-4-cover.jpg"
 openGraph:
   title: "SolidJS: A Performance-First, Fine-Grained UI Library"
-  description: "Explore SolidJS’s design, maintenance signals, strengths and limits, and how to evaluate it for your next front-end project."
+  description: "Explore SolidJS fine-grained reactivity, repository health, ecosystem maturity, and real limitations before choosing it for your app."
   image: "/assets/2026/09/12/repository-spotlight-solidjs-4-cover.jpg"
   type: article
-jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"SolidJS: A Performance-First, Fine-Grained UI Library\",\"description\":\"Explore SolidJS’s design, maintenance signals, strengths and limits, and how to evaluate it for your next front-end project.\",\"datePublished\":\"2026-11-30\",\"dateModified\":\"2026-11-30\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/solidjs-performance-first-ui-library\",\"image\":\"https://madewithwhat.net/assets/2026/09/12/repository-spotlight-solidjs-4-cover.jpg\",\"keywords\":[\"SolidJS\",\"Frontend\",\"Repository Spotlight\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"SolidJS\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntityOfPage\":\"https://madewithwhat.net/blog/solidjs-performance-first-ui-library\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What is the core difference between Solid and React?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Solid eliminates the virtual DOM; updates are compiled to direct DOM operations, leading to fewer allocations and smaller bundles.\"}},{\"@type\":\"Question\",\"name\":\"How does Solid handle state updates in large lists?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Signals provide fine-grained tracking; only components that read a signal re-run. In a list, each row can subscribe to its own slice of data, preventing a full list rerender.\"}},{\"@type\":\"Question\",\"name\":\"Is there official support for server-side rendering?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes – @solidjs/web offers streaming SSR and progressive hydration out of the box.\"}},{\"@type\":\"Question\",\"name\":\"Does Solid support TypeScript?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"All packages ship type definitions; the compiler and runtime are written in TypeScript.\"}},{\"@type\":\"Question\",\"name\":\"Can I use Solid with existing React components?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"You can render React components inside Solid using `createRoot` and a custom renderer, but full interop requires careful management of lifecycles.\"}},{\"@type\":\"Question\",\"name\":\"What is the recommended way to manage global state?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Use the Context API or the `@solidjs/store` package for shared state; signals are lightweight and composable.\"}},{\"@type\":\"Question\",\"name\":\"How do I migrate from Solid 1.x to 2.0?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Follow the migration guide in the documentation and use the legacy `1.x` branch if you need to maintain compatibility.\"}}]}]"
+jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"SolidJS: A Performance-First, Fine-Grained UI Library\",\"description\":\"Explore SolidJS fine-grained reactivity, repository health, ecosystem maturity, and real limitations before choosing it for your app.\",\"datePublished\":\"2026-11-30\",\"dateModified\":\"2026-12-15\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/solidjs-performance-first-ui-library\",\"image\":\"https://madewithwhat.net/assets/2026/09/12/repository-spotlight-solidjs-4-cover.jpg\",\"keywords\":[\"SolidJS\",\"Frontend\",\"Repository Spotlight\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"SolidJS\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntityOfPage\":\"https://madewithwhat.net/blog/solidjs-performance-first-ui-library\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What is the core difference between Solid and React?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Solid eliminates the virtual DOM; updates are compiled to direct DOM operations, leading to fewer allocations and smaller bundles.\"}},{\"@type\":\"Question\",\"name\":\"How does Solid handle state updates in large lists?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Signals provide fine-grained tracking; only components that read a signal re-run. In a list, each row can subscribe to its own slice of data, preventing a full list rerender.\"}},{\"@type\":\"Question\",\"name\":\"Is there official support for server-side rendering?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes – @solidjs/web offers streaming SSR and progressive hydration out of the box.\"}},{\"@type\":\"Question\",\"name\":\"Does Solid support TypeScript?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"All packages ship type definitions; the compiler and runtime are written in TypeScript.\"}},{\"@type\":\"Question\",\"name\":\"Can I use Solid with existing React components?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"You can render React components inside Solid using `createRoot` and a custom renderer, but full interop requires careful management of lifecycles.\"}},{\"@type\":\"Question\",\"name\":\"What is the recommended way to manage global state?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Use the Context API or the `@solidjs/store` package for shared state; signals are lightweight and composable.\"}},{\"@type\":\"Question\",\"name\":\"How do I migrate from Solid 1.x to 2.0?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Follow the migration guide in the documentation and use the legacy `1.x` branch if you need to maintain compatibility.\"}}]}]"
 ---
+
 ![SolidJS cover](/assets/2026/09/12/repository-spotlight-solidjs-4-cover.jpg)
 
 ## Table of contents
 
 - [Executive answer](#executive-answer)
-- [Repository Purpose](#repository-purpose)
-- [Maintenance Signals](#maintenance-signals)
+- [SolidJS Repository Purpose](#solidjs-repository-purpose)
+- [SolidJS Maintenance Signals and Production Readiness](#solidjs-maintenance-signals-and-production-readiness)
 - [Repository Health](#repository-health)
 - [Intended Users](#intended-users)
 - [Evidence-Backed Strengths](#evidence-backed-strengths)
@@ -52,18 +55,21 @@ jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headl
 ## Executive answer
 SolidJS is a declarative JavaScript library that compiles JSX to real DOM operations, eliminating the virtual-DOM diff. Its fine-grained reactivity model ensures only the minimal set of nodes updates when state changes, yielding performance comparable to vanilla JS while keeping the developer experience close to React.
 
-The repository (solidjs/solid) is actively maintained with frequent releases, a robust CI pipeline, and an engaged community. It supports modern browsers, Node LTS, Deno, and Cloudflare Workers, making it suitable for both client-side UIs and server-rendered applications.
+The repository (solidjs/solid) is actively maintained with frequent releases, a robust CI pipeline, and an engaged community. It supports modern browsers, Node LTS, Deno, and Cloudflare Workers, making it suitable for both client-side UIs and server-rendered applications. The [MadeWithWhat technology directory](/technologies) tracks how SolidJS and comparable front-end frameworks are used across real open-source catalogs.
 
-## Repository Purpose
-SolidJS aims to provide a lightweight yet powerful foundation for building user interfaces with:
+## SolidJS Repository Purpose
+SolidJS's purpose is to give developers a lightweight, compiler-driven alternative to virtual-DOM libraries: it pairs zero-runtime-abstraction rendering with fine-grained signals so that state changes update only the exact DOM nodes that depend on them, across client, server, and edge targets.
+
 - **Zero runtime abstraction** – no virtual DOM; updates are direct DOM mutations.
 - **Fine-grained reactivity** – state changes trigger only the code that reads it.
 - **Composable primitives** – signals, memos, stores, and effects that can be combined freely.
 - **Universal rendering** – web, server-side streaming, progressive hydration, and custom renderers via @solidjs/universal.
 
-The monorepo houses core runtime, compiler packages, and platform adapters, all sharing a single version to guarantee API stability across releases.
+The monorepo houses core runtime, compiler packages, and platform adapters, all sharing a single version to guarantee API stability across releases. Projects built on this foundation, including dashboard and SSR tools, are cataloged in the [MadeWithWhat SolidJS directory](/technology/solidjs).
 
-## Maintenance Signals
+## SolidJS Maintenance Signals and Production Readiness
+SolidJS's GitHub metrics point to an actively maintained, production-ready project: tens of thousands of stars, a low open-issue count relative to merge activity, and a near-perfect CI pass rate over the last 30 days, with a release as recent as late November 2026.
+
 | Metric | Value | Interpretation |
 |--------|-------|----------------|
 | Stars | 37 084 | Strong community interest; not a usage metric but indicates visibility. |
@@ -77,7 +83,7 @@ The monorepo houses core runtime, compiler packages, and platform adapters, all 
 > Stars are an *interest* signal, not a direct measure of production usage.
 
 ## Repository Health
-The repository is archived: **false**; the default branch is `main`. The latest commit was pushed on 2026-12-03, and CI status is passing. A dedicated coverage badge shows 93 % test coverage, indicating comprehensive unit tests.
+The repository is not archived, its default branch is `main`, and its most recent commit landed on 2026-12-03 with CI passing. A dedicated coverage badge reports 93% test coverage, indicating comprehensive unit tests across the runtime and compiler.
 
 ![Coverage data](/assets/2026/09/12/repository-spotlight-solidjs-4-data.jpg)
 
@@ -94,6 +100,8 @@ The repository is archived: **false**; the default branch is `main`. The latest 
 | Discussions in Discord | 45 |
 
 ## Intended Users
+SolidJS suits teams that need predictable, high-performance UI updates without giving up a component-based workflow: frontend engineers optimizing render cost, full-stack teams unifying client/server/edge code, architects handling complex state, and product teams needing consistent behavior on large data sets.
+
 - **Frontend engineers** seeking high performance without sacrificing developer ergonomics.
 - **Full-stack teams** that want a single runtime for client, server, and edge functions.
 - **Architects** looking to adopt fine-grained reactivity for complex state flows.
@@ -104,10 +112,12 @@ The repository is archived: **false**; the default branch is `main`. The latest 
 2. **Real-time collaboration tools** – optimistic primitives allow instant UI feedback while awaiting server confirmation.
 3. **Server-rendered SPAs** – streaming SSR and progressive hydration reduce time-to-interactive.
 
+Teams exploring these patterns firsthand can browse live examples of dashboards and SSR apps in the [MadeWithWhat SolidJS catalog](/technology/solidjs), or compare how React and Svelte projects solve the same problems in the [broader front-end frameworks directory](/technologies).
+
 ## Evidence-Backed Strengths
 | Strength | Evidence |
 |----------|----------|
-| Performance | Benchmark results from the JS Framework Benchmark show Solid’s runtime cost close to vanilla JS; the monorepo’s CI runs a custom performance test suite with each release. |
+| Performance | Benchmark results from the JS Framework Benchmark show Solid's runtime cost close to vanilla JS; the monorepo's CI runs a custom performance test suite with each release. |
 | Fine-grained updates | The core architecture uses Proxies and microtask batching, documented in the README and compiler source. |
 | TypeScript first | All packages ship `.d.ts` files; `tsconfig.json` is present in every package. |
 | Ecosystem maturity | Over 300 community contributed primitives (e.g., solid-primitives) listed on npm; the `solidjs` org has >50 collaborators. |
@@ -118,7 +128,7 @@ The repository is archived: **false**; the default branch is `main`. The latest 
 
 ## Limitations
 - **Learning curve** – understanding fine-grained reactivity requires a shift from component-centric models.
-- **Tooling maturity** – some IDE integrations (e.g., React DevTools) do not yet support Solid’s unique update model.
+- **Tooling maturity** – some IDE integrations (e.g., React DevTools) do not yet support Solid's unique update model.
 - **Browser support** – IE and legacy browsers are unsupported; polyfills are required for older environments.
 - **Ecosystem size** – although growing, the number of mature component libraries is smaller than React or Vue.
 
@@ -135,8 +145,8 @@ The repository is archived: **false**; the default branch is `main`. The latest 
 1. **Define the problem space** – identify UI components where unnecessary rerenders cause pain.
 2. **Prototype a small module** using `createSignal` and `createMemo`; measure update granularity with Chrome DevTools.
 3. **Run benchmark suite** from the repository on your target workload.
-4. **Assess ecosystem fit** – confirm availability of required primitives or component libraries.
-5. **Plan migration** – if moving from React/Vue, create a migration guide based on the repo’s documentation.
+4. **Assess ecosystem fit** – confirm availability of required primitives or component libraries, using the [MadeWithWhat SolidJS project list](/technology/solidjs) as a starting point.
+5. **Plan migration** – if moving from React/Vue, create a migration guide based on the repo's documentation.
 6. **Deploy in staging** with server-rendered pages to validate hydration behavior.
 7. **Iterate and monitor** – use CI coverage reports and performance dashboards.
 
@@ -150,7 +160,7 @@ The repository is archived: **false**; the default branch is `main`. The latest 
 ## Evidence, Assumptions, and Limitations
 - All quantitative data (stars, forks, CI status) are taken from GitHub API as of 2026-12-03.
 - Performance claims refer to the official JS Framework Benchmark and internal test suites; real-world workloads may differ.
-- The repository’s issue count reflects only open issues; closed issues may contain bugs that were fixed.
+- The repository's issue count reflects only open issues; closed issues may contain bugs that were fixed.
 - Security advisories are not listed because none have been published for this release cycle.
 
 ```mermaid

@@ -1,10 +1,12 @@
 ---
-title: "Hono Performance Checklist: Practical Guide for Engineers"
-description: "Practical Hono performance checklist: measurement design, representative workloads, profiling, caching, concurrency, DB/network boundaries, CI regression checks."
+title: "Hono Performance Checklist: A Practical Guide for Engineers"
+description: "This Hono performance checklist covers measurement design, representative workloads, profiling, caching, concurrency, and CI regression checks for engineers."
+seoTitle: "Hono Performance Guide: Practical Checklist for Engineers"
+seoDescription: "This Hono performance checklist covers measurement design, representative workloads, profiling, caching, concurrency, and CI regression checks for engineers."
 excerpt: "A pragmatic engineering checklist for measuring, profiling, and improving Hono-based services across runtimes. Includes workload design, profiling locations, caching strategies, CI checks, and common benchmarking pitfalls."
 slug: "hono-performance-checklist"
 date: "2026-11-16"
-updated: "2026-11-16"
+updated: "2026-12-15"
 author: "MWW Editorial Team"
 category: "Performance Checklist"
 primaryTechnology: "Hono"
@@ -26,50 +28,40 @@ tags:
 canonical: "https://madewithwhat.net/blog/hono-performance-checklist/"
 image: "/assets/2026/07/26/performance-checklist-hono-50-cover.jpg"
 openGraph:
-  title: "Hono Performance Checklist: Practical Guide for Engineers"
-  description: "Practical Hono performance checklist: measurement design, representative workloads, profiling, caching, concurrency, DB/network boundaries, CI regression checks, and."
+  title: "Hono Performance Checklist: A Practical Guide for Engineers"
+  description: "This Hono performance checklist covers measurement design, representative workloads, profiling, caching, concurrency, and CI regression checks for engineers."
   image: "/assets/2026/07/26/performance-checklist-hono-50-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Hono Performance Checklist: Practical Guide for Engineers\",\"description\":\"Practical Hono performance checklist: measurement design, representative workloads, profiling, caching, concurrency, DB/network boundaries, CI regression checks, and.\",\"datePublished\":\"2026-11-16\",\"dateModified\":\"2026-11-16\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/hono-performance-checklist\",\"image\":\"https://madewithwhat.net/assets/2026/07/26/performance-checklist-hono-50-cover.jpg\",\"keywords\":[\"Hono\",\"Backend\",\"Performance Checklist\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Hono\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Hono Performance Checklist: A Practical Guide for Engineers\",\"description\":\"This Hono performance checklist covers measurement design, representative workloads, profiling, caching, concurrency, and CI regression checks for engineers.\",\"datePublished\":\"2026-11-16\",\"dateModified\":\"2026-12-15\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/hono-performance-checklist\",\"image\":\"https://madewithwhat.net/assets/2026/07/26/performance-checklist-hono-50-cover.jpg\",\"keywords\":[\"Hono\",\"Backend\",\"Performance Checklist\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Hono\"}]}"
 ---
+
 ## Table of contents
 
 - [Executive answer](#executive-answer)
 - [Quick facts and evidence](#quick-facts-and-evidence)
 - [Measurement design: what to measure and why](#measurement-design-what-to-measure-and-why)
-- [Core metrics to capture](#core-metrics-to-capture)
-- [Measurement boundaries](#measurement-boundaries)
 - [Representative workloads and test harness design](#representative-workloads-and-test-harness-design)
-- [Workload categories](#workload-categories)
-- [Representative test harness components (without inventing product-specific commands)](#representative-test-harness-components-without-inventing-product-specific-commands)
 - [Profiling: where to instrument Hono apps](#profiling-where-to-instrument-hono-apps)
-- [Instrumentation data collection](#instrumentation-data-collection)
 - [Caching, I/O, and resource boundaries](#caching-i-o-and-resource-boundaries)
-- [Caching strategies](#caching-strategies)
 - [Concurrency, multi-runtime, and runtime limits](#concurrency-multi-runtime-and-runtime-limits)
-- [Concurrency considerations](#concurrency-considerations)
-- [Capacity planning](#capacity-planning)
 - [Database and network boundaries: isolating remote slowness](#database-and-network-boundaries-isolating-remote-slowness)
-- [Detecting remote slowness](#detecting-remote-slowness)
-- [CI regression checks and performance gates](#ci-regression-checks-and-performance-gates)
-- [Recommended CI tiers](#recommended-ci-tiers)
-- [Designing CI checks (principles)](#designing-ci-checks-principles)
+- [CI regression checks for Hono performance](#ci-regression-checks-for-hono-performance)
 - [Misleading benchmark patterns to avoid](#misleading-benchmark-patterns-to-avoid)
 - [Decision checklist -- Action checklist](#decision-checklist-action-checklist)
 - [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Evidence](#evidence)
-- [Assumptions (explicit)](#assumptions-explicit)
-- [Limitations](#limitations)
 - [Sources](#sources)
+- [Related MadeWithWhat galleries](#related-madewithwhat-galleries)
 - [FAQ](#faq)
 
 ## Executive answer
 
-Hono performance tuning is primarily about measuring the right things in representative environments, then iterating on the hot paths (router, middleware, I/O). Build measurement suites that exercise realistic request shapes, instrument server-side endpoints at specific boundaries (router entry, middleware exit, handler start/end, external I/O), and use profiling snapshots to prioritize optimizations. Treat the router and middleware as first-class concerns because Hono advertises lightweight, multi-runtime routing and middleware support (see the repository) and those areas concentrate per-request overhead.
+Hono performance tuning is primarily about measuring the right things in representative environments, then iterating on the hot paths (router, middleware, I/O). Build measurement suites that exercise realistic request shapes, instrument server-side endpoints at specific boundaries (router entry, middleware exit, handler start/end, external I/O), and use profiling snapshots to prioritize optimizations. Treat the router and middleware as first-class concerns because Hono advertises lightweight, multi-runtime routing and middleware support (see the [repository](https://github.com/honojs/hono)) and those areas concentrate per-request overhead.
 
 Make performance regressions part of CI with deterministic workloads, stable environments, and clear pass/fail criteria. Beware of common benchmarking traps: microbenchmarks that exclude network or I/O, cold-start-only numbers, and comparing different runtimes or deployment configurations without normalizing resource limits. Use local and production-like measurements, add cache and concurrency experiments, and validate assumptions with sampling profilers and observability traces before changing architecture.
 
 ![Hono performance cover](/assets/2026/07/26/performance-checklist-hono-50-cover.jpg)
+
+If you are evaluating Hono itself, browse the [Hono projects directory](/technology/hono) on MadeWithWhat for other open-source codebases built on the framework, which can serve as additional real-world workload references.
 
 ## Quick facts and evidence
 
@@ -80,13 +72,13 @@ Make performance regressions part of CI with deterministic workloads, stable env
 > Repository numbers (stars, forks, open issues) are signals of interest and activity; they are not direct measures of production usage or performance. The values above are taken from the repository metadata on 2026-07-13.
 
 > [!TIP]
-> When reproducing experiments, include the repository commit/tag and the runtime version used. Hono is promoted as multi-runtime (Cloudflare Workers, Deno, Bun, Node.js, etc.), so runtime differences will affect measurements.
+> When reproducing experiments, include the repository commit/tag and the runtime version used. Hono is promoted as multi-runtime (Cloudflare Workers, Deno, Bun, Node.js, etc.), so runtime differences will affect measurements. Projects on MadeWithWhat tagged under [TypeScript](/technology/typescript) often share this multi-runtime profile and are worth cross-checking for comparable setups.
 
 ## Measurement design: what to measure and why
 
-A pragmatic measurement design focuses on latency, throughput, and resource efficiency across representative scenarios.
+A pragmatic measurement design focuses on latency, throughput, and resource efficiency across representative scenarios, and good Hono performance work starts here rather than with isolated framework claims.
 
-## Core metrics to capture
+### Core metrics to capture
 
 - Latency percentiles (p50, p90, p99) for end-to-end request time, and separate router/middleware/handler timing.
 - Throughput (requests per second) under sustained load with controlled concurrency.
@@ -95,7 +87,7 @@ A pragmatic measurement design focuses on latency, throughput, and resource effi
 - Cold-start time for serverless environments (if applicable).
 - Error rates and timeouts as throughput increases.
 
-## Measurement boundaries
+### Measurement boundaries
 
 - End-to-end: client -> network -> runtime -> Hono app -> external I/O -> response. Useful for production-like validation.
 - In-process: router entry -> middleware -> handler -> handler end. Useful for isolating framework overhead.
@@ -118,7 +110,7 @@ Table: Metric definitions and why they matter
 
 Design workloads that mirror production request patterns and failure modes.
 
-## Workload categories
+### Workload categories
 
 - Static content: small payloads served from memory or filesystem; tests router and compression paths.
 - JSON API: typical REST endpoints returning small/medium JSON payloads; exercise serialization and middleware.
@@ -126,7 +118,7 @@ Design workloads that mirror production request patterns and failure modes.
 - CPU-bound handlers: synthetic handlers to exercise CPU work per-request (only for capacity planning, not product logic).
 - I/O-bound handlers: simulate DB/API latency to measure concurrency behavior when blocked on external calls.
 
-## Representative test harness components (without inventing product-specific commands)
+### Representative test harness components (without inventing product-specific commands)
 
 - Client driver: repeatable load generator that supports controlled concurrency, warm-up, and ramp-up phases.
 - Environment control: use fixed CPU/memory allocations, pinned runtime versions, and isolated network to reduce variance.
@@ -146,7 +138,7 @@ Table: Workload design checklist
 | Stress/soak | Long-duration sustained load | Verify stability, memory growth, GC behavior |
 
 > [!TIP]
-> Use separate harness configurations for local experiments and CI. CI should run smaller, deterministic workloads; local labs can run longer soak tests.
+> Use separate harness configurations for local experiments and CI. CI should run smaller, deterministic workloads; local labs can run longer soak tests. Teams building REST layers can compare notes with other [JSON API projects](/technology/json) listed on MadeWithWhat for workload shape ideas.
 
 ## Profiling: where to instrument Hono apps
 
@@ -161,13 +153,13 @@ Prioritize these instrumentation points inside the Hono request lifecycle:
 
 Because Hono aims to be minimal and fast, the router and middleware are likely to appear frequently in hot paths. (Architectural inference: the repository README and structure reference multiple router implementations such as RegExpRouter; this is an inferred design detail taken from the public project readme and code layout.)
 
-Sampling vs. continuous profiling
+### Sampling vs. continuous profiling
 
 - Use sampling profilers to get low-overhead snapshots of CPU and call stacks in production-like load.
 - Use allocation and flamegraph profilers in a staging environment to gather heap/alloc information.
 - Combine short high-resolution profiles (for hotspots) with longer, low-overhead tracing (for distribution and latency spikes).
 
-## Instrumentation data collection
+### Instrumentation data collection
 
 - Correlate profiler outputs with request IDs and trace spans when possible.
 - Capture environment and runtime versions with each profile to ensure reproducibility.
@@ -197,13 +189,13 @@ flowchart LR
 
 ## Caching, I/O, and resource boundaries
 
-## Caching strategies
+### Caching strategies
 
 - Edge caching (where supported by runtime) for cacheable responses. Validate cache-control headers and interaction with Hono-level middleware.
 - In-memory caches: appropriate for single-process environments; watch eviction policies and memory pressure.
 - Shared caches (Redis, CDN, managed caches): ideal for horizontally scaled Hono workers; measure cache hit/miss rates and tail latency impact.
 
-I/O best practices
+### I/O best practices
 
 - Batch remote calls where possible and appropriate to reduce RTTs.
 - Use streaming responses for large payloads to reduce memory pressure and latency spikes.
@@ -220,23 +212,25 @@ Table: Cache types and trade-offs
 > [!WARNING]
 > An in-process cache can mask real production contention when your service is later scaled horizontally. Validate any optimizations that rely on in-process state under multi-instance deployments.
 
+Redis-backed and other caching projects in the [database and storage directory](/technology/redis) on MadeWithWhat illustrate shared-cache patterns that pair well with horizontally scaled Hono workers.
+
 ## Concurrency, multi-runtime, and runtime limits
 
 Hono is promoted as multi-runtime. Runtime behavior (thread model, event loop, worker isolation) will influence concurrency and latency characteristics. The repository indicates multi-runtime support (Cloudflare Workers, Bun, Deno, Node.js) in its documentation, which informs measurement strategy (architectural inference from README and topics).
 
-## Concurrency considerations
+### Concurrency considerations
 
 - Node.js: event-loop concurrency; CPU-bound handlers block progress unless offloaded (workers or external services).
 - Serverless runtimes (Workers, Lambda): instance concurrency and cold-start behavior vary—measure cold-start and steady-state separately.
 - Deno/Bun: runtime-specific I/O and scheduling differences can influence allocations and serialization performance.
 
-## Capacity planning
+### Capacity planning
 
 - Use load tests to discover where the system saturates: CPU, memory, network, or external services.
 - For request-concurrency targets, measure p99 latency while increasing concurrency until latency breaches SLO.
 
 > [!TIP]
-> When comparing runtimes, normalize resource constraints (CPU count, memory) and use identical workloads. Record runtime versions and flags with each result.
+> When comparing runtimes, normalize resource constraints (CPU count, memory) and use identical workloads. Record runtime versions and flags with each result. If you deploy on Bun or Deno, the [Bun framework showcase](/technology/bun) and [Deno projects gallery](/technology/deno) on MadeWithWhat list other services worth benchmarking against for runtime-specific behavior.
 
 ## Database and network boundaries: isolating remote slowness
 
@@ -246,22 +240,22 @@ Remote services are often the dominant source of latency and tail events. Put in
 - Bulkheading (separate connection pools or rate limits per downstream) to prevent one noisy dependency from consuming all resources.
 - Retain per-request tracing that includes remote call timings to assign blame to upstreams accurately.
 
-## Detecting remote slowness
+### Detecting remote slowness
 
 - Correlate request traces with remote call start/end times; if remote calls dominate latency, optimize caching or parallelize independent calls.
 - If remote calls are variable, simulate realistic error and latency profiles in load tests (inject delays and intermittent failures) to validate resilience.
 
-## CI regression checks and performance gates
+## CI regression checks for Hono performance
 
 CI should guard against regressions with deterministic, fast checks and optional periodic longer tests.
 
-## Recommended CI tiers
+### Recommended CI tiers
 
 - Quick smoke (on every PR): run unit tests, sanity-run a small set of representative endpoints with fixed inputs, check that median latency and basic success rates are within broad bounds.
 - Nightly/regression: run longer, reproducible workload runs with comparison to a baseline run stored in artifact storage. Capture p50/p90/p99 and resource metrics.
 - Periodic soak: weekly or nightly long-duration runs to check for memory leaks and resource drift.
 
-## Designing CI checks (principles)
+### Designing CI checks (principles)
 
 - Avoid flaky checks: use stable runtimes and pinned versions; run in isolated environments when possible.
 - Accept small natural variance; set thresholds that are meaningful (for example, small percentage-change guards rather than absolute microsecond numbers) unless you have capacity to run deterministic benchmarks on identical hardware.
@@ -297,16 +291,16 @@ Table: Misleading patterns, why they're wrong, and what to do instead
 
 ## Evidence, assumptions, and limitations
 
-## Evidence
+### Evidence
 
 - Repository facts (stars, forks, language, license, release date) were taken from the [honojs/hono GitHub repository](https://github.com/honojs/hono) and the repository's latest release page on 2026-07-13.
 
-## Assumptions (explicit)
+### Assumptions (explicit)
 
 - Hono targets multiple runtimes—this is documented in the project materials and informs the recommendation to normalize runtimes during measurement. This architectural conclusion is an inference from the project's README and topics.
 - The article assumes teams have access to representative test environments (local or cloud) where resource constraints and versions can be controlled.
 
-## Limitations
+### Limitations
 
 - This checklist intentionally avoids synthetic numeric benchmarks. Do not expect concrete throughput or latency numbers here; you must measure on your own workloads and environment.
 - Runtime-specific tuning (V8 flags, Worker platform internals) is out of scope; treat this as a framework-level checklist focusing on measurement, profiling, and validation patterns.
@@ -316,13 +310,26 @@ Table: Misleading patterns, why they're wrong, and what to do instead
 - Hono canonical repository: https://github.com/honojs/hono
 - Hono latest GitHub release: https://github.com/honojs/hono/releases/tag/v4.12.30
 
+## Related MadeWithWhat galleries
+
+These directory pages give additional context for Hono performance work and for comparing it against adjacent runtimes and frameworks:
+
+- [Hono projects directory](/technology/hono) — other open-source projects built with Hono, useful as real-world workload references.
+- [TypeScript showcase](/technology/typescript) — projects sharing Hono's primary language and multi-runtime profile.
+- [Bun framework showcase](/technology/bun) — relevant if you deploy Hono on Bun and want runtime-specific comparisons.
+- [Deno projects gallery](/technology/deno) — relevant for teams running Hono on Deno.
+- [Node.js directory](/technology/nodejs) — for traditional server deployments of Hono.
+- [Cloudflare Workers gallery](/technology/cloudflare-workers) — for serverless/edge deployments of Hono.
+- [Redis and caching projects](/technology/redis) — shared-cache patterns referenced in the caching section above.
+- [JSON API projects](/technology/json) — workload shape references for typical REST endpoints.
+
 ## FAQ
 
 ### Do I need to test every runtime Hono supports?
 
 Test the runtimes you plan to deploy to. If you maintain multi-runtime deployments, normalize resource limits and add per-runtime baselines; scheduling, GC, and I/O semantics differ across runtimes.
 
-### Should I trust microbenchmark claims labelled “ultrafast”?
+### Should I trust microbenchmark claims labelled "ultrafast"?
 
 Use microbenchmarks to understand framework overhead but validate with representative workloads that include your serialization, middleware, and external I/O.
 

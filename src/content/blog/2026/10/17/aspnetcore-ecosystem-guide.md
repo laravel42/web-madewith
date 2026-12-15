@@ -1,10 +1,12 @@
 ---
 title: "ASP.NET Core Ecosystem Guide: Core Repo & Integration"
-description: "A technical ecosystem map for ASP.NET Core (dotnet/aspnetcore): core repo metadata, project categories, integration patterns, evaluation and maintenance signals, licensing."
+description: "This guide examines the ASP.NET Core ecosystem using repository evidence, evaluation criteria, and maintenance signals to help you assess integration fit."
+seoTitle: "ASP.NET Core Ecosystem: Repository Metadata and Integration"
+seoDescription: "This guide examines the ASP.NET Core ecosystem using repository evidence, evaluation criteria, and maintenance signals to help you assess integration fit."
 excerpt: "A concise, evidence-grounded ecosystem guide for ASP.NET Core (dotnet/aspnetcore). Includes repo metadata, integration patterns, evaluation criteria, maintenance signals, licensing notes, and a practical discovery workflow."
 slug: "aspnetcore-ecosystem-guide"
 date: "2026-10-17"
-updated: "2026-10-17"
+updated: "2026-12-15"
 author: "MWW Editorial Team"
 category: "Ecosystem Guide"
 primaryTechnology: "ASP.NET Core"
@@ -27,18 +29,19 @@ canonical: "https://madewithwhat.net/blog/aspnetcore-ecosystem-guide/"
 image: "/assets/2026/07/12/ecosystem-guide-aspnetcore-22-cover.jpg"
 openGraph:
   title: "ASP.NET Core Ecosystem Guide: Core Repo & Integration"
-  description: "A technical ecosystem map for ASP.NET Core (dotnet/aspnetcore): core repo metadata, project categories, integration patterns, evaluation and maintenance signals, licensing."
+  description: "This guide examines the ASP.NET Core ecosystem using repository evidence, evaluation criteria, and maintenance signals to help you assess integration fit."
   image: "/assets/2026/07/12/ecosystem-guide-aspnetcore-22-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"ASP.NET Core Ecosystem Guide: Core Repo & Integration\",\"description\":\"A technical ecosystem map for ASP.NET Core (dotnet/aspnetcore): core repo metadata, project categories, integration patterns, evaluation and maintenance signals, licensing.\",\"datePublished\":\"2026-10-17\",\"dateModified\":\"2026-10-17\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/aspnetcore-ecosystem-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/12/ecosystem-guide-aspnetcore-22-cover.jpg\",\"keywords\":[\"ASP.NET Core\",\"Frameworks\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"ASP.NET Core\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"ASP.NET Core Ecosystem Guide: Core Repo & Integration\",\"description\":\"This guide examines the ASP.NET Core ecosystem using repository evidence, evaluation criteria, and maintenance signals to help you assess integration fit.\",\"datePublished\":\"2026-10-17\",\"dateModified\":\"2026-12-15\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/aspnetcore-ecosystem-guide\",\"image\":\"https://madewithwhat.net/assets/2026/07/12/ecosystem-guide-aspnetcore-22-cover.jpg\",\"keywords\":[\"ASP.NET Core\",\"Frameworks\",\"Ecosystem Guide\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"ASP.NET Core\"}]}"
 ---
+
 ![ASP.NET Core cover image](/assets/2026/07/12/ecosystem-guide-aspnetcore-22-cover.jpg)
 
 ## Table of contents
 
 - [Executive summary](#executive-summary)
 - [Quick reference — repository snapshot](#quick-reference-repository-snapshot)
-- [Ecosystem map and project categories](#ecosystem-map-and-project-categories)
+- [Understanding the ASP.NET Core ecosystem](#understanding-the-asp-net-core-ecosystem)
 - [Core repository metadata (evidence table)](#core-repository-metadata-evidence-table)
 - [Evaluation criteria and maintenance signals](#evaluation-criteria-and-maintenance-signals)
 - [Licensing considerations](#licensing-considerations)
@@ -51,39 +54,41 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 ## Executive summary
 
-ASP.NET Core (repository: dotnet/aspnetcore) is the canonical open-source, cross-platform .NET framework for building modern cloud-based, internet-connected applications. The repository's README describes it as suitable for web apps, IoT apps, and mobile backends and emphasizes modular components and cross-platform operation on Windows, macOS, and Linux; the repo is licensed under MIT and is maintained under the dotnet organization on GitHub ([dotnet/aspnetcore](https://github.com/dotnet/aspnetcore)).
+The ASP.NET Core ecosystem centers on dotnet/aspnetcore, the canonical open-source, cross-platform .NET framework for building modern cloud-based, internet-connected applications. The repository's README describes it as suitable for web apps, IoT apps, and mobile backends and emphasizes modular components and cross-platform operation on Windows, macOS, and Linux; the repo is licensed under MIT and is maintained under the dotnet organization on GitHub ([dotnet/aspnetcore](https://github.com/dotnet/aspnetcore)). Readers comparing frameworks across [MadeWithWhat's C# category](/categories/c-sharp) or the [.NET web frameworks collection](/categories/dotnet-web-frameworks) can use this guide as a reference point for how a mature .NET project organizes its related repositories.
 
-This guide maps the observable ecosystem around that core repository: repository metadata, related projects called out by the maintainers, practical integration patterns that can be inferred from the README and repository structure (explicitly labeled), criteria to evaluate components, signals to watch for maintenance and health, licensing implications, and a step-by-step discovery workflow you can use to explore or onboard ASP.NET Core into a project. Data in this article is current as of the repository metadata snapshot and generated timestamp cited below.
+This guide maps the observable ecosystem around that core repository: repository metadata, related projects called out by the maintainers, practical integration patterns that can be inferred from the README and repository structure (explicitly labeled), criteria to evaluate components, signals to watch for maintenance and health, licensing implications, and a step-by-step discovery workflow you can use to explore or onboard ASP.NET Core into a project. Data in this article is current as of the repository metadata snapshot and generated timestamp cited below. If you are evaluating alternatives, see [other open-source web frameworks on MadeWithWhat](/categories/web-frameworks) for side-by-side context.
 
 ## Quick reference — repository snapshot
 
 > [!NOTE]
 > Repository snapshot (metadata) and release data used in this guide were retrieved from the ASP.NET Core canonical repository on GitHub. Freshness: generated at 2026-07-13T01:53:24.170481+00:00 (UTC). See [Sources](#sources).
 
-## Ecosystem map and project categories
+## Understanding the ASP.NET Core ecosystem
 
-This section synthesizes the ecosystem into categories and connections you can use to plan integrations and evaluate components. Where a conclusion is derived from the repository README or repository structure, it is explicitly labeled as such.
+The ASP.NET Core ecosystem is the core repository plus the related projects its README points to: documentation, Entity Framework Core, the .NET runtime, and Razor. Together they cover web hosting, data access, tooling, and onboarding, and this section groups them into categories and integration patterns you can use when planning adoption.
 
-### Related projects called out by the repo
+### What projects make up the ASP.NET Core ecosystem?
 
-The ASP.NET Core README explicitly lists several related projects; these are primary integration touchpoints referenced by the maintainers:
+The README explicitly lists related projects; these are primary integration touchpoints referenced by the maintainers, each covering a distinct responsibility from docs to data access to compilation.
 
 - Documentation repository: "Documentation" (linked in the README) — authoritive docs for https://learn.microsoft.com/aspnet/core/ ([Docs](https://github.com/aspnet/Docs)).
 - Entity Framework Core: data access technology referenced as [Entity Framework Core](https://github.com/dotnet/efcore).
 - Runtime: the cross-platform .NET runtime repository referenced as [dotnet/runtime](https://github.com/dotnet/runtime).
 - Razor: the Razor compiler and tooling repository referenced as [dotnet/razor](https://github.com/dotnet/razor).
 
-Each of those related repos is explicitly referenced in the README; treat them as canonical components to consult when integrating ASP.NET Core into projects. For example, runtime and runtime-related build/runtime artifacts will live in dotnet/runtime; Razor tooling and compilation behavior is maintained under dotnet/razor; EF Core covers data access patterns.
+Each of those related repos is explicitly referenced in the README; treat them as canonical components to consult when integrating ASP.NET Core into projects. For example, runtime and runtime-related build/runtime artifacts will live in dotnet/runtime; Razor tooling and compilation behavior is maintained under dotnet/razor; EF Core covers data access patterns. Teams exploring other [database and ORM projects](/categories/databases) on MadeWithWhat can compare EF Core's approach against alternatives listed there.
 
-### Inferred integration patterns (labeled)
+### What integration patterns does the README imply?
 
-- Inferred (from README): cross-platform hosting. The README explicitly states ASP.NET Core apps run on Windows, macOS, and Linux; therefore expect integration options for different hosting targets (containers, Linux hosts, Windows hosting bundle).
+Three patterns can be inferred directly from README language: cross-platform hosting, modular component composition, and documentation-driven onboarding. Each is labeled "inferred" because it comes from README prose rather than separate usage telemetry.
+
+- Inferred (from README): cross-platform hosting. The README explicitly states ASP.NET Core apps run on Windows, macOS, and Linux; therefore expect integration options for different hosting targets (containers, Linux hosts, Windows hosting bundle). Projects packaged for containers can be cross-referenced with [MadeWithWhat's containerization tools listing](/categories/containers).
 
 - Inferred (from README): modular component composition. The README describes ASP.NET Core as "modular components with minimal overhead," implying the typical integration pattern where applications reference only the packages and middleware they require rather than monolithic assemblies.
 
 - Inferred (from README links): documentation-driven onboarding. The README points to Getting Started and Learn docs, implying maintainers expect users to use centralized documentation and samples for integration.
 
-These inferences are explicitly labeled because they are drawn from README prose and linked resources rather than separate usage telemetry.
+These inferences are explicitly labeled because they are drawn from README prose and linked resources rather than separate usage telemetry. For broader context on how other frameworks structure modular packages, see [MadeWithWhat's framework architecture roundup](/categories/web-frameworks).
 
 ## Core repository metadata (evidence table)
 
@@ -107,11 +112,11 @@ The table below collects observable fields from the repository and release metad
 | Homepage | https://asp.net | README metadata |
 
 [!NOTE]
-GitHub stars are interest signals; they should not be interpreted as installation counts or market share. Open-issue counts are an instantaneous snapshot and are not direct indicators of code quality.
+GitHub stars are interest signals; they should not be interpreted as installation counts or market share. Open-issue counts are an instantaneous snapshot and are not direct indicators of code quality. For a sense of scale against other C# projects, browse [MadeWithWhat's C# category](/categories/c-sharp).
 
 ## Evaluation criteria and maintenance signals
 
-When assessing whether to adopt or integrate a component from the ASP.NET Core ecosystem, use the following criteria (the table maps each criterion to concrete checks and where to find evidence in the repository or linked projects).
+What should you check before adopting a component from the ASP.NET Core ecosystem? Look at active development signals, release stability, documentation quality, inter-repo dependencies, licensing, security reporting paths, and community process, each mapped below to where the evidence lives.
 
 | Criterion | What to check | Where to find evidence |
 |---|---:|---|
@@ -126,7 +131,9 @@ When assessing whether to adopt or integrate a component from the ASP.NET Core e
 > [!TIP]
 > Use the repo's explicit pointers (Getting Started, BuildFromSource, contributing docs) before relying on third-party tutorials. The README specifies those authoritative paths.
 
-Practical maintenance signals to monitor continuously
+### Which maintenance signals should you monitor continuously?
+
+Three ongoing signals matter most once you've adopted a component: release cadence, push/update activity, and the issue triage process, all drawn directly from repository metadata and linked docs rather than third-party trackers.
 
 - Releases: Use the releases feed and the `latest_release` metadata to observe official release cadence. (Evidence: the repo lists .NET 10.0.9 as latest release, published 2026-06-09.)
 - Repo activity: `pushed_at` and `updated_at` are reliable indicators of active development (snapshot values are in the metadata table above).
@@ -136,7 +143,7 @@ Practical maintenance signals to monitor continuously
 
 - The repository license is MIT (explicit in repository metadata). MIT is a permissive license that permits wide reuse but does not provide warranty; consult your legal counsel for product-specific obligations.
 
-- When integrating related projects referenced by the repo (for example, EF Core, dotnet/runtime, and Razor), review each linked project's license independently; the ASP.NET Core README links those repositories as primary sources for their respective responsibilities.
+- When integrating related projects referenced by the repo (for example, EF Core, dotnet/runtime, and Razor), review each linked project's license independently; the ASP.NET Core README links those repositories as primary sources for their respective responsibilities. Projects listed under [MadeWithWhat's licensing-tagged entries](/tags/mit-license) follow similar permissive terms and are worth comparing.
 
 ## Practical discovery and onboarding workflow
 
@@ -147,7 +154,7 @@ This is a short, practical workflow to investigate and adopt ASP.NET Core for a 
 2. Read the Getting Started and documentation links
    - The README links the official Getting Started guide and documentation at https://learn.microsoft.com/aspnet/core/ — use those for authoritative samples and platform-specific guidance. (Explicit link in README.)
 3. Identify related projects the maintainers reference
-   - Open the linked projects in the README: Documentation, EF Core, Runtime, Razor. These are the maintainers' recommended integration surfaces.
+   - Open the linked projects in the README: Documentation, EF Core, Runtime, Razor. These are the maintainers' recommended integration surfaces. You can also browse [similar data-access projects on MadeWithWhat](/categories/databases) for context on EF Core's role.
 4. Check release information
    - Consult the Releases page; the repo lists the latest release (snapshot: .NET 10.0.9 published 2026-06-09). Use release notes to understand breaking changes and migration guidance.
 5. Inspect contributing & triage docs before filing issues
@@ -155,7 +162,7 @@ This is a short, practical workflow to investigate and adopt ASP.NET Core for a 
 6. Follow security-reporting guidance for sensitive issues
    - The README instructs private security reporting via the Microsoft Security Response Center (MSRC) and references SECURITY.md. Use that path for vulnerabilities.
 7. Validate runtime and build requirements
-   - The README and Nightly Builds table point to SDK/runtime/nightly artifacts and recommend installing the SDK if unsure. Use the linked build pages for dogfooding and nightly builds.
+   - The README and Nightly Builds table point to SDK/runtime/nightly artifacts and recommend installing the SDK if unsure. Use the linked build pages for dogfooding and nightly builds. For related runtime tooling, see [MadeWithWhat's developer tooling category](/categories/developer-tools).
 
 > [!WARNING]
 > Do not assume issue counts equal defects. Open-issue counts are a current snapshot and require context (labels, triage status) to meaningfully interpret.
@@ -202,6 +209,7 @@ Note: the connections above represent references the ASP.NET Core README makes t
 - [ ] Inspect the TriageProcess.md and CONTRIBUTING.md before filing issues or PRs.
 - [ ] Use MSRC reporting path for security issues as instructed in the README/SECURITY.md.
 - [ ] If you need runtime or build artifacts, consult the nightly builds table and SDK guidance linked in the README.
+- [ ] Compare this ecosystem against alternatives in [MadeWithWhat's web frameworks category](/categories/web-frameworks) before committing.
 
 ## Evidence, assumptions, and limitations
 
@@ -217,29 +225,6 @@ Note: the connections above represent references the ASP.NET Core README makes t
 
 - ASP.NET Core canonical repository: https://github.com/dotnet/aspnetcore
 - ASP.NET Core latest GitHub release: https://github.com/dotnet/aspnetcore/releases/tag/v10.0.9
-
-<!-- SEO & Structured Data (canonical, Open Graph, Article schema) -->
-
-Canonical URL: https://madewithwhat.net/aspnetcore-ecosystem-guide
-
-<meta property="og:title" content="ASP.NET Core Ecosystem Guide: Core Repo & Integration" />
-<meta property="og:description" content="A technical ecosystem map for ASP.NET Core (dotnet/aspnetcore): core repo metadata, integration patterns, evaluation criteria, maintenance signals, licensing, and a practical discovery workflow." />
-<meta property="og:url" content="https://madewithwhat.net/aspnetcore-ecosystem-guide" />
-<meta property="og:site_name" content="MadeWithWhat" />
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "ASP.NET Core Ecosystem Guide: Core Repo & Integration",
-  "description": "A technical ecosystem map for ASP.NET Core (dotnet/aspnetcore): core repo metadata, integration patterns, evaluation criteria, maintenance signals, licensing, and a practical discovery workflow.",
-  "url": "https://madewithwhat.net/aspnetcore-ecosystem-guide",
-  "author": { "@type": "Organization", "name": "MadeWithWhat" },
-  "publisher": { "@type": "Organization", "name": "MadeWithWhat", "url": "https://madewithwhat.net" },
-  "datePublished": "2026-10-17",
-  "dateModified": "2026-07-13T01:53:24.170481+00:00"
-}
-</script>
 
 ![Reference data image](/assets/2026/07/12/ecosystem-guide-aspnetcore-22-data.jpg)
 
@@ -268,3 +253,7 @@ The README links to the official documentation at https://learn.microsoft.com/as
 ### How current is the release information used here?
 
 This guide references the repository snapshot generated at 2026-07-13T01:53:24.170481+00:00; the latest release recorded in that snapshot is .NET 10.0.9 published 2026-06-09. Check the repo's releases page for the latest data.
+
+### What else makes up the broader ASP.NET Core ecosystem?
+
+Beyond the core repo, the ecosystem includes the Documentation repo, Entity Framework Core, dotnet/runtime, and dotnet/razor, all explicitly referenced in the README; MadeWithWhat's [C# category](/categories/c-sharp) and [.NET web frameworks collection](/categories/dotnet-web-frameworks) list related projects for comparison.

@@ -1,10 +1,12 @@
 ---
-title: "WordPress release evidence — 2026-07-20 status report"
-description: "Analysis of WordPress repository evidence as of 2026-07-13. No formal release tag found; guidance, upgrade risk, test & rollback plans for engineers and site owners."
+title: "WordPress Release 2026-07-20: Mirror Status & Verification Report"
+description: "WordPress release 2026-07-20 status: no formal tag found in the repository snapshot as of 2026-07-13, with upgrade and rollback guidance."
+seoTitle: "WordPress Release 2026-07-20: Verification And Upgrade Guide"
+seoDescription: "WordPress release 2026-07-20 status: no formal tag found in the repository snapshot as of 2026-07-13, with upgrade and rollback guidance."
 excerpt: "A technical review of the WordPress/WordPress Git mirror as of 2026-07-13, focusing on release evidence related to 2026-07-20. Includes upgrade risk, test plan, rollback plan, and unanswered questions."
 slug: "wordpress-release-status-2026-07-20"
 date: "2026-10-28"
-updated: "2026-10-28"
+updated: "2026-12-15"
 author: "MWW Editorial Team"
 category: "Release News"
 primaryTechnology: "WordPress"
@@ -25,17 +27,21 @@ tags:
 canonical: "https://madewithwhat.net/blog/wordpress-release-status-2026-07-20/"
 image: "/assets/2026/07/20/release-news-wordpress-33-cover.jpg"
 openGraph:
-  title: "WordPress release evidence — 2026-07-20 status report"
-  description: "Analysis of WordPress repository evidence as of 2026-07-13. No formal release tag found; guidance, upgrade risk, test & rollback plans for engineers and site owners."
+  title: "WordPress Release 2026-07-20: Mirror Status & Verification Report"
+  description: "WordPress release 2026-07-20 status: no formal tag found in the repository snapshot as of 2026-07-13, with upgrade and rollback guidance."
   image: "/assets/2026/07/20/release-news-wordpress-33-cover.jpg"
   type: article
-jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"WordPress release evidence — 2026-07-20 status report\",\"description\":\"Analysis of WordPress repository evidence as of 2026-07-13. No formal release tag found; guidance, upgrade risk, test & rollback plans for engineers and site owners.\",\"datePublished\":\"2026-10-28\",\"dateModified\":\"2026-10-28\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/wordpress-release-status-2026-07-20\",\"image\":\"https://madewithwhat.net/assets/2026/07/20/release-news-wordpress-33-cover.jpg\",\"keywords\":[\"WordPress\",\"CMS\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"WordPress\"}]}"
+jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"WordPress Release 2026-07-20: Mirror Status & Verification Report\",\"description\":\"WordPress release 2026-07-20 status: no formal tag found in the repository snapshot as of 2026-07-13, with upgrade and rollback guidance.\",\"datePublished\":\"2026-10-28\",\"dateModified\":\"2026-12-15\",\"author\":{\"@type\":\"Organization\",\"name\":\"MWW Editorial Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"MadeWithWhat\"},\"mainEntityOfPage\":\"https://madewithwhat.net/blog/wordpress-release-status-2026-07-20\",\"image\":\"https://madewithwhat.net/assets/2026/07/20/release-news-wordpress-33-cover.jpg\",\"keywords\":[\"WordPress\",\"CMS\",\"Release News\",\"GitHub\",\"Open Source\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"WordPress\"}]}"
 ---
+
 ![WordPress release cover](/assets/2026/07/20/release-news-wordpress-33-cover.jpg)
+
+The WordPress release 2026-07-20 is the target date this report was built to verify. Based on the supplied repository snapshot for WordPress/WordPress, taken 2026-07-13T02:08:12.960671+00:00 UTC, no formal release tag or release object exists for that date. This report lays out exactly what the snapshot does show — README guidance, repository metadata, and operational signals — and gives engineering teams and site owners a conservative upgrade, test, and rollback plan to use while they wait on canonical release confirmation.
 
 ## Table of contents
 
 - [Executive summary](#executive-summary)
+- [WordPress release 2026-07-20: does it exist in this snapshot?](#wordpress-release-2026-07-20-does-it-exist-in-this-snapshot)
 - [Repository snapshot - what we have](#repository-snapshot-what-we-have)
 - [What changed (evidence summary)](#what-changed-evidence-summary)
 - [Who should care and why](#who-should-care-and-why)
@@ -44,21 +50,25 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 - [Rollback plan (detailed)](#rollback-plan-detailed)
 - [Decision & Action checklist](#decision-action-checklist)
 - [Open questions & unanswered items from release notes](#open-questions-unanswered-items-from-release-notes)
-- [Evidence, assumptions, and limitations](#evidence-assumptions-and-limitations)
-- [Evidence used](#evidence-used)
-- [Assumptions made (explicitly labeled)](#assumptions-made-explicitly-labeled)
-- [Limitations](#limitations)
+- [Evidence, assumptions, and limitations analysis](#evidence-assumptions-and-limitations-analysis)
 - [Visual: Upgrade workflow (mermaid)](#visual-upgrade-workflow-mermaid)
+- [Related reading on MadeWithWhat](#related-reading-on-madewithwhat)
 - [Sources](#sources)
 - [FAQ](#faq)
 
 ## Executive summary
 
-Two quick takeaways for engineering teams and site operators: (1) The canonical GitHub mirror for WordPress (WordPress/WordPress) contains recent commits and a README with system-requirement guidance, but the repository metadata provided for this analysis lists no formal "latest_release" entry — there is no release tag or release object reported in the supplied repository snapshot as of the data-generation timestamp. (2) The README and repository metadata provide actionable upgrade guidance (minimum and recommended PHP/MySQL versions), repository behavior (this repo is a mirror; pull requests are discouraged), and operational signals (default branch, push dates, open-issue count). Use those facts to drive a conservative upgrade plan, with explicit testing and rollback steps before applying updates to production.
+Two quick takeaways for engineering teams and site operators regarding the WordPress release 2026-07-20: (1) The canonical GitHub mirror for WordPress (WordPress/WordPress) contains recent commits and a README with system-requirement guidance, but the repository metadata provided for this analysis lists no formal "latest_release" entry — there is no release tag or release object reported in the supplied repository snapshot as of the data-generation timestamp. (2) The README and repository metadata provide actionable upgrade guidance (minimum and recommended PHP/MySQL versions), repository behavior (this repo is a mirror; pull requests are discouraged), and operational signals (default branch, push dates, open-issue count). Use those facts to drive a conservative upgrade plan, with explicit testing and rollback steps before applying updates to production.
 
 This article synthesizes only the supplied evidence (see Sources). It identifies what changed in the repository metadata and README, who should care, concrete upgrade and rollback plans, a test matrix, plus the open questions left by the absence of a formal release object. Data in this article was generated on 2026-07-13T02:08:12.960671+00:00 UTC; where recency matters the timestamp is noted.
 
+## WordPress release 2026-07-20: does it exist in this snapshot?
+
+No. The supplied repository snapshot for WordPress/WordPress lists `latest_release: null`, so there is no evidence of a tagged release — formal or otherwise — for 2026-07-20 in this data. What the snapshot does confirm: active pushes as of 2026-07-12T23:22:07Z, a README with explicit PHP/MySQL version guidance, and standard mirror metadata (stars, forks, open issues). Anyone checking on the WordPress release 2026-07-20 should treat this mirror as a distribution snapshot, not a release ledger, and confirm release status against wordpress.org or wordpress-develop directly.
+
 ## Repository snapshot - what we have
+
+The repository snapshot shows an active PHP mirror with no release object attached, standard interest metrics (21,252 stars, 12,952 forks), only 3 open issues, and README-specified minimum/recommended PHP and MySQL versions that should anchor any upgrade plan.
 
 This analysis uses the supplied repository snapshot metadata and README contents for the GitHub mirror: [WordPress/WordPress](https://github.com/WordPress/WordPress). Key factual points from the snapshot:
 
@@ -91,7 +101,11 @@ Table: repository metadata (supplied)
 > [!NOTE]
 > The supplied GitHub repository is explicitly a mirror. The authoritative development flow for WordPress core is handled in other repositories (for example, wordpress-develop) and Trac for patches. Treat this mirror as a distribution snapshot rather than the primary source of change-management metadata.
 
+If you're comparing this mirror against other CMS codebases, MadeWithWhat's [PHP open-source software directory](/tech/php) and [CMS-tagged projects](/tags/cms) list comparable repositories with their own release cadences.
+
 ## What changed (evidence summary)
+
+The snapshot shows no new release tag but does show recent pushes, unchanged README-specified PHP/MySQL version guidance, and a small open-issues count — together these point to routine mirror activity rather than a distinct release event.
 
 Because the supplied repository metadata shows latest_release: null, there is no evidence in this snapshot of a formal GitHub release object (tagged release) for the target date 2026-07-20. That is the core finding: the snapshot contains up-to-date pushes (pushed_at in July 2026), README guidance, and repo metadata, but no release tag information was provided.
 
@@ -111,14 +125,22 @@ Table: README-specified system requirements (excerpted facts)
 > [!TIP]
 > If you are preparing an upgrade, align your test environment's PHP and database versions with the README's recommended targets (e.g., PHP 8.3 and MySQL 8.0 / MariaDB 10.11) to exercise the intended modern runtime path.
 
+For context on PHP runtime requirements across other projects, see MadeWithWhat's [PHP version compatibility tag](/tags/php) and the broader [PHP projects directory](/tech/php).
+
 ## Who should care and why
+
+Four groups need this evidence before acting: site owners checking minimum runtimes, hosting providers validating platform defaults, plugin/theme developers testing compatibility targets, and release managers who should not treat this mirror as a release source.
 
 - Site owners and operators: The README's system requirements define the minimum and recommended runtimes. If your hosting environment is below the minimum (PHP < 7.4), you must upgrade the runtime before attempting WordPress core updates.
 - Hosting providers and platform teams: The README explicitly recommends modern runtimes (PHP 8.3, MySQL 8.0 or MariaDB 10.11). Platform automation and CI pipelines should validate compatibility with these versions.
 - Plugin and theme developers: Ensure compatibility with the minimum PHP version declared (7.4) and test on the recommended target (PHP 8.3) to reduce runtime incompatibility risk.
 - Release managers and devops engineers: The absence of a release object in this snapshot means you should not rely on a GitHub "release" artifact from this mirror. Instead, consult upstream canonical sources (wordpress.org, wordpress-develop, Trac) for release assets and changelogs.
 
+Hosting teams managing multiple PHP CMS stacks may also want MadeWithWhat's [hosting and deployment tag](/tags/hosting) and [DevOps tooling directory](/tech/devops) for comparable operational references.
+
 ## Upgrade risk and impact assessment
+
+The dominant risks here are compatibility risks, not code-change risks: the snapshot gives no evidence of new code behavior, only README-declared runtime minimums and recommendations that your environment must meet before any upgrade.
 
 We cannot identify any newly introduced code-level changes or security advisories from the supplied snapshot beyond repository metadata and readme content. The primary risks for upgrading are operational and compatibility-based because the README sets runtime minimums and recommendations.
 
@@ -136,6 +158,8 @@ Table: Upgrade risk matrix
 
 ## Test plan (detailed)
 
+The test plan below validates your environment against README-declared PHP/MySQL targets before any upgrade tied to the WordPress release 2026-07-20 window, covering environment, functional, plugin, performance, security, and backup checks.
+
 Below is a practical staging test plan to validate a WordPress update or to validate your environment against the README guidance. This plan assumes you will not use this mirror's release object (none present in supplied snapshot) and instead obtain a release artifact from the canonical distribution channels.
 
 Table: Test plan matrix
@@ -152,7 +176,11 @@ Table: Test plan matrix
 > [!TIP]
 > Automate the test matrix where possible: containerized PHP images for each target version, DB snapshots, and CI jobs to run functional checks. Use the README's recommended versions as your primary test targets.
 
+Teams building their own staging automation may find comparable CI/testing tools in MadeWithWhat's [testing and CI tag](/tags/testing) and [open-source DevOps directory](/tech/devops).
+
 ## Rollback plan (detailed)
+
+Because no release artifact or changelog exists in this snapshot, rollback readiness — backups, a defined upgrade window, procedural rollback steps, and post-rollback analysis — carries more weight than usual.
 
 A robust rollback plan is essential because this snapshot provides no release artifact or changelog to inspect. Prepare for rollback at these levels:
 
@@ -201,6 +229,8 @@ Table: Rollback time & responsibilities (sample)
 
 ## Open questions & unanswered items from release notes
 
+The snapshot leaves four questions unanswered — whether an official release landed on 2026-07-20, any associated security advisories, plugin-ecosystem compatibility notes, and which artifact counts as authoritative — all requiring canonical sources outside this mirror.
+
 Because the supplied repository snapshot does not include a release object or changelog, the following items remain unanswered by the supplied evidence and must be obtained from canonical project sources (wordpress.org, wordpress-develop, Trac):
 
 - Was there an official WordPress release on 2026-07-20, and if so, what is the release tag and full changelog? (Not present in the supplied snapshot.)
@@ -210,18 +240,20 @@ Because the supplied repository snapshot does not include a release object or ch
 
 Action: Acquire canonical release metadata and changelogs from wordpress.org release pages and the wordpress-develop repository before performing production upgrades.
 
-## Evidence, assumptions, and limitations
+Site owners evaluating alternatives while they wait on canonical confirmation can browse MadeWithWhat's [CMS comparison tags](/tags/cms) and [WordPress-tagged projects](/tags/wordpress) for related open-source options.
 
-## Evidence used
+## Evidence, assumptions, and limitations analysis
 
-- The entire analysis is based only on the supplied repository snapshot metadata and README for WordPress/WordPress and the supplied images. The source used is: [WordPress canonical repository](https://github.com/WordPress/WordPress).
+This section consolidates what the evidence supports, what we inferred architecturally and operationally, and where the snapshot's limits stop this analysis short of a definitive release verdict.
 
-## Assumptions made (explicitly labeled)
+**Evidence used:** The entire analysis is based only on the supplied repository snapshot metadata and README for WordPress/WordPress and the supplied images. The source used is: [WordPress canonical repository](https://github.com/WordPress/WordPress).
+
+**Assumptions made (explicitly labeled):**
 
 - Architectural inference: From the README statement that "this repository is just a mirror" we infer that the primary development workflow for WordPress core lives elsewhere (for example, the wordpress-develop repo and core Trac). This is an architectural inference derived from README instructions and repository structure, not a claim about feature behavior.
 - Operational assumption: The README's recommended runtime versions (PHP 8.3 / MySQL 8.0 or MariaDB 10.11) represent the intended modern runtime path; therefore testing should prioritize these versions.
 
-## Limitations
+**Limitations:**
 
 - No formal release object (latest_release) was included in the supplied snapshot. Therefore, we cannot provide changelog details, release tags, or any release-scoped security advisories from this data alone.
 - The supplied repository is a GitHub mirror. Some project metadata (release tags, changelogs) may be hosted or canonicalized on wordpress.org, the wordpress-develop repository, or Trac; those were not included in the supplied evidence.
@@ -230,6 +262,8 @@ Action: Acquire canonical release metadata and changelogs from wordpress.org rel
 ![Repository data visual](/assets/2026/07/20/release-news-wordpress-33-data.jpg)
 
 ## Visual: Upgrade workflow (mermaid)
+
+This flowchart traces the decision path from confirming a release artifact through staging, testing, production upgrade, and rollback if post-upgrade validation fails.
 
 ```mermaid
 flowchart TD
@@ -248,6 +282,19 @@ flowchart TD
   J -- Fail --> L[Rollback using pre-upgrade backups]
   L --> K
 ```
+
+## Related reading on MadeWithWhat
+
+- [PHP open-source software directory](/tech/php) — other PHP-built projects comparable to WordPress/WordPress.
+- [CMS-tagged projects](/tags/cms) — content management systems indexed by MadeWithWhat.
+- [WordPress-tagged projects](/tags/wordpress) — related WordPress ecosystem tools and plugins.
+- [PHP version compatibility tag](/tags/php) — projects grouped by PHP runtime requirements.
+- [Hosting and deployment tag](/tags/hosting) — hosting-focused open-source tooling.
+- [DevOps tooling directory](/tech/devops) — CI/CD and operations tools used alongside WordPress.
+- [Testing and CI tag](/tags/testing) — testing frameworks referenced in the test plan above.
+- [Database tools directory](/tech/databases) — MySQL/MariaDB-compatible tooling relevant to the DB compatibility table.
+- [Open-source security tag](/tags/security) — projects related to the security and configuration checks above.
+- [Self-hosted software directory](/tech/self-hosted) — self-hosting context for operators running their own WordPress instances.
 
 ## Sources
 
