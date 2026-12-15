@@ -53,7 +53,7 @@ jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headl
 - [FAQ](#faq)
 
 ## Executive answer
-EspoCRM vs Twenty is a choice between two open-source CRM platforms that target similar audiences—small to mid-size businesses, startups, and teams that need a customizable backend. EspoCRM is built in [PHP](https://madewithwhat.net/technology/php) with a REST API and an SPA front end, while Twenty is a modern TypeScript monorepo using [NestJS](https://madewithwhat.net/technology/nestjs), [React](https://madewithwhat.net/technology/react), GraphQL, and Docker for self-hosting.
+EspoCRM vs Twenty is a choice between two open-source CRM platforms that target similar audiences—small to mid-size businesses, startups, and teams that need a customizable backend. EspoCRM is built in [PHP](/php/) with a REST API and an SPA front end, while Twenty is a modern TypeScript monorepo using [NestJS](/nestjs/), [React](/react/), GraphQL, and Docker for self-hosting.
 
 Choosing between them hinges on technology stack preference, migration effort, and the level of custom development required. The following sections provide a data-driven decision matrix, workload fit analysis, and concrete recommendations for four common project profiles.
 
@@ -63,10 +63,10 @@ EspoCRM vs Twenty comes down to two different foundations: a PHP MVC core with a
 
 | Aspect | EspoCRM | Twenty |
 |--------|---------|--------|
-| Core language | [PHP](https://madewithwhat.net/technology/php) 8.x (backend) | TypeScript/Node.js ([NestJS](https://madewithwhat.net/technology/nestjs) backend, [React](https://madewithwhat.net/technology/react) SPA) |
-| Database | MySQL/MariaDB / [PostgreSQL](https://madewithwhat.net/technology/postgresql) | [PostgreSQL](https://madewithwhat.net/technology/postgresql) (primary), Redis for caching |
+| Core language | [PHP](/php/) 8.x (backend) | TypeScript/Node.js ([NestJS](/nestjs/) backend, [React](/react/) SPA) |
+| Database | MySQL/MariaDB / PostgreSQL | PostgreSQL (primary), Redis for caching |
 | API | RESTful JSON | GraphQL + REST for legacy endpoints |
-| Frontend | Custom SPA framework (TypeScript) | [React](https://madewithwhat.net/technology/react) with Jotai and Linaria |
+| Frontend | Custom SPA framework (TypeScript) | [React](/react/) with Jotai and Linaria |
 | Deployment | Docker, Traefik, or manual install | Docker Compose, Nx workspace, self-hostable via Docker |
 | Extensibility | Metadata JSON schema, custom entities, modules | Code-first apps, GraphQL resolvers, plugins |
 
@@ -88,7 +88,7 @@ Feature-wise, EspoCRM favors metadata-driven customization with a built-in UI ed
 | CI/CD | GitHub Actions (example) | Nx workspace with integrated testing |
 
 > [!TIP]
-> If your team already owns a [NestJS](https://madewithwhat.net/technology/nestjs) or [React](https://madewithwhat.net/technology/react) codebase, Twenty offers smoother integration through shared libraries and a consistent TypeScript ecosystem.
+> If your team already owns a [NestJS](/nestjs/) or [React](/react/) codebase, Twenty offers smoother integration through shared libraries and a consistent TypeScript ecosystem.
 
 ## 3. Decision Matrix & Trade-Off Table
 

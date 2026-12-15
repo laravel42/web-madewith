@@ -61,13 +61,13 @@ This ERPNext performance checklist starts with measurement: define representativ
 
 Make small, verifiable changes and guard them with CI-backed regression checks. Use profiling (CPU, SQL, and I/O), exercise realistic concurrency, and validate caching and background-worker behavior under sustained load. Pay attention to MariaDB boundaries (the README references MariaDB as a dependency), storage for attachments, and the Frappe framework characteristics; keep changes incremental and reproducible.
 
-If you are comparing ERPNext against other [open-source ERP projects](https://madewithwhat.net/categories/erp) or evaluating [Python-based business applications](https://madewithwhat.net/categories/python), this checklist gives you a repeatable measurement process rather than a one-off benchmark.
+If you are comparing ERPNext against other open-source ERP projects or evaluating [Python-based business applications](/python/), this checklist gives you a repeatable measurement process rather than a one-off benchmark.
 
 ## Why this checklist matters
 
 Why do ERPNext deployments run into performance trouble, and what does a checklist actually fix? Most issues trace back to unrepresentative testing, hidden database hot paths, or background-job contention rather than the framework itself. A checklist turns those failure modes into concrete, repeatable steps.
 
-ERPNext is a full-stack open-source ERP built on the [Frappe framework](https://madewithwhat.net/tools/frappe); production deployments commonly host many interacting modules (accounts, inventory, manufacturing, HR). Performance issues in enterprise software frequently stem from unrepresentative testing, hidden database hot paths, or background-job contention. This checklist translates those common failure modes into concrete measurement and mitigation steps specific to ERPNext-style deployments so you can produce reliable improvements and guardrails for future changes. Teams comparing ERPNext to other [self-hosted business software](https://madewithwhat.net/categories/business-software) can reuse the same measurement approach.
+ERPNext is a full-stack open-source ERP built on the Frappe framework; production deployments commonly host many interacting modules (accounts, inventory, manufacturing, HR). Performance issues in enterprise software frequently stem from unrepresentative testing, hidden database hot paths, or background-job contention. This checklist translates those common failure modes into concrete measurement and mitigation steps specific to ERPNext-style deployments so you can produce reliable improvements and guardrails for future changes. Teams comparing ERPNext to other self-hosted business software can reuse the same measurement approach.
 
 ## Understand the codebase and environment facts
 
@@ -75,9 +75,9 @@ What repository and release facts matter before tuning performance? You need the
 
 Before you touch the performance knobs, capture a few repository and release facts as they help anchor expectations and compatibility checks:
 
-- Repository: [frappe/erpnext](https://github.com/frappe/erpnext) (source) — use the canonical project repository as the authoritative codebase for tests, listed among [open-source ERP tools](https://madewithwhat.net/categories/erp).
-- Language and license (from repository metadata): Python; GPL-3.0. See other [GPL-licensed projects](https://madewithwhat.net/licenses/gpl-3-0) for comparable licensing terms.
-- The project README and releases reference the [Frappe framework](https://madewithwhat.net/tools/frappe) and note MariaDB as an example packaged dependency for local installs (the README's install flow includes MariaDB).
+- Repository: [frappe/erpnext](https://github.com/frappe/erpnext) (source) — use the canonical project repository as the authoritative codebase for tests, listed among open-source ERP tools.
+- Language and license (from repository metadata): Python; GPL-3.0. See other GPL-licensed projects for comparable licensing terms.
+- The project README and releases reference the Frappe framework and note MariaDB as an example packaged dependency for local installs (the README's install flow includes MariaDB).
 - Latest release metadata (as of repository generation): tag v16.26.2 published 2026-07-03. Repository activity timestamps in the supplied data are current to 2026-07-13.
 
 Caveat: GitHub stars are an interest signal; they do not equal production adoption and should not be used to estimate performance-critical scale. For these repository facts see the canonical repository and latest release entries cited in Sources.
@@ -124,13 +124,13 @@ High-level steps
 
 ### SQL and DB measurement specifics
 
-- Use the database's slow query logging or EXPLAIN plans for long-running queries. MariaDB is the DB example called out in the project README; collect slow query logs when running representative loads. Compare notes with other [MariaDB-backed applications](https://madewithwhat.net/databases/mariadb) if you need baseline expectations.
+- Use the database's slow query logging or EXPLAIN plans for long-running queries. MariaDB is the DB example called out in the project README; collect slow query logs when running representative loads. Compare notes with other MariaDB-backed applications if you need baseline expectations.
 - Track connection counts, lock waits, transaction durations, and temporary table usage.
 - Look for repeated similar SELECTs that could be batched or cached.
 
 ### Application and worker profiling
 
-- Profile python worker processes under representative background load; identify hotspots in business logic and library calls, a pattern shared with other [Python application frameworks](https://madewithwhat.net/categories/python).
+- Profile python worker processes under representative background load; identify hotspots in business logic and library calls, a pattern shared with other [Python application frameworks](/python/).
 - Measure event-loop or async boundaries if parts of the stack are asynchronous.
 - Inspect queue/backlog metrics for delayed jobs.
 
@@ -153,7 +153,7 @@ Caching and I/O are common levers for ERP systems, but they introduce complexity
 Practical guidance
 
 - Cache at the right granularity: per-object, per-query, or template fragments. Avoid very large caches that are costly to invalidate.
-- For attachments and static assets consider object storage or a separate static file server; persistent file I/O and frequent fsyncs can destabilize DB performance on the same disk. Review [object storage tools](https://madewithwhat.net/categories/storage) for this purpose.
+- For attachments and static assets consider object storage or a separate static file server; persistent file I/O and frequent fsyncs can destabilize DB performance on the same disk. Review object storage tools for this purpose.
 - Measure the impact of cache warmup vs a cold cache; an improvement that only helps warm caches may not help first-time users.
 
 Storage and backups
@@ -171,7 +171,7 @@ Isolation strategies
 
 - Separate pools or processes for web requests and background workers to prevent long-running reports from occupying web server capacity.
 - Use admission control at the application or load-balancer level to limit concurrent heavy-reporting requests during business hours.
-- For horizontal scaling, ensure session affinity or statelessness for web layers; evaluate how the [Frappe framework](https://madewithwhat.net/tools/frappe) handles sessions and long-lived connections in your chosen deployment model (inference from README: Frappe is the framework used with ERPNext).
+- For horizontal scaling, ensure session affinity or statelessness for web layers; evaluate how the Frappe framework handles sessions and long-lived connections in your chosen deployment model (inference from README: Frappe is the framework used with ERPNext).
 
 Concurrency knobs to review
 
@@ -227,7 +227,7 @@ What should you actually do, in order, to apply this ERPNext performance checkli
 What evidence backs this guide, what does it assume, and where are its limits? It draws only on the canonical repository and its latest release entry, assumes a typical Frappe/MariaDB deployment, and deliberately omits prescriptive tuning values since those depend on live metrics.
 
 - **Evidence**: Repository and release metadata used in this article are drawn from the canonical ERPNext repository and the latest release entry provided in the editorial data: [frappe/erpnext repository](https://github.com/frappe/erpnext) and [v16.26.2 release notes](https://github.com/frappe/erpnext/releases/tag/v16.26.2).
-- **Assumptions**: The guide assumes a typical ERPNext deployment architecture built on the [Frappe framework](https://madewithwhat.net/tools/frappe) as referenced in the project README. The README also indicates MariaDB as an example packaged dependency in installation flows; the checklist treats MariaDB as the reference persistence layer when discussing DB-specific actions. This article intentionally avoids recommending specific vendor products, CI commands, or exact performance numbers because those details vary widely between deployments.
+- **Assumptions**: The guide assumes a typical ERPNext deployment architecture built on the Frappe framework as referenced in the project README. The README also indicates MariaDB as an example packaged dependency in installation flows; the checklist treats MariaDB as the reference persistence layer when discussing DB-specific actions. This article intentionally avoids recommending specific vendor products, CI commands, or exact performance numbers because those details vary widely between deployments.
 - **Limitations**: The article does not provide prescriptive tuning values (for example, worker counts or DB buffer sizes) because those are environment-specific and would require live metrics and workload characterization. Any inferred architectural conclusions (for example, that ERPNext runs on top of the Frappe framework and that MariaDB is a commonly used dependency in provided install flows) are explicitly derived from the repository README and release metadata and are labeled as such here.
 
 ## Architecture flow (inferred from README and repository structure)

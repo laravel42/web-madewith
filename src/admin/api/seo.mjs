@@ -1046,9 +1046,11 @@ Apply a fix or suggestion only when the article already gives you what it needs;
   // /stacks/symfony, /galleries/headless-cms/): kept only when they name a real gallery, project
   // or article; otherwise the text stays without the link.
   {
-    const before = new Set([...current.body.matchAll(/\]\((\/[^)\s]*)\)/g)].map((m) => m[1]));
+    const site = /(?:https?:\/\/(?:www\.)?madewithwhat\.net)?(\/[^)\s#?]*)/;
+    const before = new Set([...current.body.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1].match(site)?.[1]).filter(Boolean));
     const real = sitePaths(root);
-    body = body.replace(/(?<!!)\[([^\]]+)\]\((\/[^)\s#?]*)([#?][^)\s]*)?\)/g, (all, label, path) =>
+    // Paths and full madewithwhat.net addresses alike.
+    body = body.replace(/(?<!!)\[([^\]]+)\]\((?:https?:\/\/(?:www\.)?madewithwhat\.net)?(\/[^)\s#?]*)([#?][^)\s]*)?\)/g, (all, label, path) =>
       before.has(path) || real.has(path.endsWith("/") ? path : `${path}/`) ? all : label);
   }
   // Table-of-contents links use the site's heading ids (src/lib/blog-markdown.ts slugify:

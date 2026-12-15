@@ -38,7 +38,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 Twenty positions itself as "the open alternative to Salesforce, designed for AI"—a code-first CRM that technical teams define, version, and deploy as part of their application stack. Rather than configuring forms through a web UI, teams scaffold "apps" using a CLI, define objects and fields in TypeScript, and publish versioned packages to cloud or self-hosted workspaces. The [Twenty repository](https://github.com/twentyhq/twenty) has attracted 54,286 stars, 8,349 forks, and 147 open issues, signaling strong developer interest in a programmable alternative to legacy SaaS CRM platforms. This guide maps the Twenty CRM ecosystem end to end, from monorepo layout to deployment and integrations.
 
-This guide maps the Twenty CRM ecosystem: the monorepo layout, app development primitives, extension patterns (objects, views, workflows, agents), deployment architectures (cloud, Docker Compose, local development), and integration considerations. We synthesize evidence from the official README, the v2.27.0 release notes, and repository metadata to help architects, engineering leaders, and technical founders evaluate fit, understand the stack, and navigate contribution or self-hosting workflows. Teams comparing Twenty against other entries in the [open-source CRM directory](https://madewithwhat.net/category/crm) can use this as a reference map of the project's moving parts.
+This guide maps the Twenty CRM ecosystem: the monorepo layout, app development primitives, extension patterns (objects, views, workflows, agents), deployment architectures (cloud, Docker Compose, local development), and integration considerations. We synthesize evidence from the official README, the v2.27.0 release notes, and repository metadata to help architects, engineering leaders, and technical founders evaluate fit, understand the stack, and navigate contribution or self-hosting workflows. Teams comparing Twenty against other entries in the open-source CRM directory can use this as a reference map of the project's moving parts.
 
 ![Twenty CRM ecosystem and architecture overview](/assets/2026/02/04/ecosystem-guide-twenty-1-cover.jpg)
 
@@ -59,7 +59,7 @@ This guide maps the Twenty CRM ecosystem: the monorepo layout, app development p
 
 ## Repository profile and maintenance signals
 
-The [twentyhq/twenty](https://github.com/twentyhq/twenty) repository was created December 1, 2022, and its most recent tracked push and release, v2.27.0, reflect sustained, active maintenance rather than a one-off release. The default branch is `main`, and the project homepage links to [twenty.com](https://twenty.com). GitHub reports the primary language as TypeScript and lists 17 topics including `crm`, `crm-system`, `graphql`, `nestjs`, `postgresql`, `react`, and `monorepo` — the same stack categories covered in MadeWithWhat's [TypeScript](https://madewithwhat.net/stack/typescript), [NestJS](https://madewithwhat.net/stack/nestjs), [React](https://madewithwhat.net/stack/react), and [PostgreSQL](https://madewithwhat.net/stack/postgresql) galleries.
+The [twentyhq/twenty](https://github.com/twentyhq/twenty) repository was created December 1, 2022, and its most recent tracked push and release, v2.27.0, reflect sustained, active maintenance rather than a one-off release. The default branch is `main`, and the project homepage links to [twenty.com](https://twenty.com). GitHub reports the primary language as TypeScript and lists 17 topics including `crm`, `crm-system`, `graphql`, `nestjs`, `postgresql`, `react`, and `monorepo` — the same stack categories covered in MadeWithWhat's [TypeScript](/typescript/), [NestJS](/nestjs/), [React](/react/), and PostgreSQL galleries.
 
 | Metric                | Value         | Interpretation                                                                 |
 |-----------------------|---------------|-------------------------------------------------------------------------------|
@@ -87,11 +87,11 @@ Twenty's monorepo is managed with Nx and organizes frontend, backend, CLI tools,
 
 Inferred from the README stack section and repository topics, the architecture comprises:
 
-- **Frontend**: [React](https://reactjs.org/) (see the MadeWithWhat [React gallery](https://madewithwhat.net/stack/react)) with [Jotai](https://jotai.org/) for state management, [Linaria](https://linaria.dev/) for CSS-in-JS, and [Lingui](https://lingui.dev/) for internationalization
-- **Backend**: [NestJS](https://nestjs.com/) (see the [NestJS gallery](https://madewithwhat.net/stack/nestjs)) orchestrating [PostgreSQL](https://www.postgresql.org/) (primary data store, see the [PostgreSQL gallery](https://madewithwhat.net/stack/postgresql)), [Redis](https://redis.io/) (caching and sessions, see the [Redis gallery](https://madewithwhat.net/stack/redis)), and [BullMQ](https://bullmq.io/) (job queue)
+- **Frontend**: [React](https://reactjs.org/) (see the MadeWithWhat [React gallery](/react/)) with [Jotai](https://jotai.org/) for state management, [Linaria](https://linaria.dev/) for CSS-in-JS, and [Lingui](https://lingui.dev/) for internationalization
+- **Backend**: [NestJS](https://nestjs.com/) (see the [NestJS gallery](/nestjs/)) orchestrating [PostgreSQL](https://www.postgresql.org/) (primary data store, see the PostgreSQL gallery), [Redis](https://redis.io/) (caching and sessions, see the Redis gallery), and [BullMQ](https://bullmq.io/) (job queue)
 - **API layer**: GraphQL endpoint inferred from the `graphql` topic
 - **Build tooling**: Nx for task orchestration, dependency graph management, and incremental builds
-- **Language**: [TypeScript](https://madewithwhat.net/stack/typescript) throughout
+- **Language**: [TypeScript](/typescript/) throughout
 
 ```mermaid
 graph TB
@@ -140,7 +140,7 @@ export default defineObject({
 });
 ```
 
-This declarative schema is compiled into database migrations, GraphQL schema extensions, and UI components at publish time. The [app development guide](https://docs.twenty.com/developers/extend/apps/getting-started) (referenced in the README) details the full lifecycle, including views, agents, and logic functions. Teams benchmarking this workflow against other [TypeScript](https://madewithwhat.net/stack/typescript) projects in the directory will recognize the same define-then-publish pattern used by other code-first platforms.
+This declarative schema is compiled into database migrations, GraphQL schema extensions, and UI components at publish time. The [app development guide](https://docs.twenty.com/developers/extend/apps/getting-started) (referenced in the README) details the full lifecycle, including views, agents, and logic functions. Teams benchmarking this workflow against other [TypeScript](/typescript/) projects in the directory will recognize the same define-then-publish pattern used by other code-first platforms.
 
 ### Version control and diffing
 
@@ -185,7 +185,7 @@ The v2.27.0 feature "variable pickers for Search Records limit, offset and date 
 
 ### Agents
 
-The README and release notes reference AI agents with "role management tools" ([#23613](https://github.com/twentyhq/twenty/pull/23613)) and a "roles standard skill" ([#23636](https://github.com/twentyhq/twenty/pull/23636)). Agents appear to execute workflows, query records, and interact with users via a chat interface. The note "Use the fast model for the onboarding setup chat" ([#23586](https://github.com/twentyhq/twenty/pull/23586)) implies a catalog of LLM backends selectable by speed/cost trade-offs. Readers tracking AI tooling more broadly can browse MadeWithWhat's [AI agent projects](https://madewithwhat.net/category/ai-agents) for comparable patterns.
+The README and release notes reference AI agents with "role management tools" ([#23613](https://github.com/twentyhq/twenty/pull/23613)) and a "roles standard skill" ([#23636](https://github.com/twentyhq/twenty/pull/23636)). Agents appear to execute workflows, query records, and interact with users via a chat interface. The note "Use the fast model for the onboarding setup chat" ([#23586](https://github.com/twentyhq/twenty/pull/23586)) implies a catalog of LLM backends selectable by speed/cost trade-offs. Readers tracking AI tooling more broadly can browse MadeWithWhat's AI agent projects for comparable patterns.
 
 > [!WARNING]
 > AI agent features are under active development. Production deployments should evaluate model accuracy, cost, and rate-limit behavior before exposing agents to end users or external data sources.
@@ -207,7 +207,7 @@ The [Docker Compose guide](https://docs.twenty.com/developers/self-host/capabili
 - Custom infrastructure hooks (observability, backup policies)
 - License or pricing flexibility
 
-Teams comparing self-hosted stacks can also browse MadeWithWhat's [Docker-based project gallery](https://madewithwhat.net/stack/docker) for similar orchestration patterns.
+Teams comparing self-hosted stacks can also browse MadeWithWhat's [Docker-based project gallery](/docker/) for similar orchestration patterns.
 
 ### 3. Local development setup
 
@@ -279,7 +279,7 @@ Twenty acknowledges [Greptile](https://greptile.com) (code review), [Sentry](htt
 | Translations       | [Crowdin project](https://twenty.crowdin.com/twenty)                        | Multilingual community members        |
 | Real-time help      | [Discord](https://discord.gg/cx5n4Jzs57)                                    | Teams troubleshooting or onboarding   |
 
-Teams exploring adjacent projects with similar contribution models can also check MadeWithWhat's broader [open-source CRM directory](https://madewithwhat.net/category/crm) and [GraphQL project gallery](https://madewithwhat.net/stack/graphql).
+Teams exploring adjacent projects with similar contribution models can also check MadeWithWhat's broader open-source CRM directory and GraphQL project gallery.
 
 ## Decision checklist
 

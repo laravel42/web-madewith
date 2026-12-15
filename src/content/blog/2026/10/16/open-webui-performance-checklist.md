@@ -40,7 +40,7 @@ Performance work begins by designing measurements that reflect real users and in
 
 ![Open WebUI performance cover](/assets/2026/07/11/performance-checklist-openwebui-20-cover.jpg)
 
-If you're comparing self-hosted AI interfaces before you even get to performance tuning, browse the [Python AI tools gallery](https://madewithwhat.net/tech/python) and the wider [self-hosted software directory](https://madewithwhat.net/category/self-hosted) on MadeWithWhat for alternatives and adjacent projects.
+If you're comparing self-hosted AI interfaces before you even get to performance tuning, browse the [Python AI tools gallery](/python/) and the wider self-hosted software directory on MadeWithWhat for alternatives and adjacent projects.
 
 ---
 
@@ -65,9 +65,9 @@ If you're comparing self-hosted AI interfaces before you even get to performance
 
 Open WebUI is an open-source, feature-rich self-hosted AI platform that supports local inference runners (e.g., Ollama) and OpenAI-compatible providers, includes RAG workflows, and supports multiple vector databases and storage backends. Each of these subsystems has its own performance profile, so open webui performance work has to treat the chat layer, the RAG pipeline, and the storage layer as separate measurement targets rather than one aggregate number.
 
-These capabilities are documented in the project repository and in the v0.10.2 release notes; use those as your canonical reference when mapping features to performance risks [Open WebUI repository](https://github.com/open-webui/open-webui) and [v0.10.2 release notes](https://github.com/open-webui/open-webui/releases/tag/v0.10.2). If you're running Open WebUI against a local model runner, see the [Ollama project profile](https://madewithwhat.net/project/ollama) on MadeWithWhat for related tooling.
+These capabilities are documented in the project repository and in the v0.10.2 release notes; use those as your canonical reference when mapping features to performance risks [Open WebUI repository](https://github.com/open-webui/open-webui) and [v0.10.2 release notes](https://github.com/open-webui/open-webui/releases/tag/v0.10.2). If you're running Open WebUI against a local model runner, see the [Ollama project profile](/ollama/) on MadeWithWhat for related tooling.
 
-Note on inferences: where I describe runtime architecture (workers, Redis session backing, WebSocket concurrency), those are explicit in README claims (for example, Redis-backed session management and OpenTelemetry support are documented). Any higher-level architecture diagrams presented below are inferred from the README and repository structure and are explicitly labelled as such. For the session and cache layer, see the [Redis tech gallery](https://madewithwhat.net/tech/redis) for related self-hosted options.
+Note on inferences: where I describe runtime architecture (workers, Redis session backing, WebSocket concurrency), those are explicit in README claims (for example, Redis-backed session management and OpenTelemetry support are documented). Any higher-level architecture diagrams presented below are inferred from the README and repository structure and are explicitly labelled as such. For the session and cache layer, see the Redis tech gallery for related self-hosted options.
 
 > [!NOTE]
 > This guide uses the project's public repository and release notes as the evidence baseline (data retrieved/generated: 2026-07-13). If you run a fork or vendor distribution, validate configuration differences before applying these recommendations.
@@ -90,7 +90,7 @@ Minimum metric set (instrumented):
 - Resource metrics: CPU, GPU utilization and memory per process, disk IOPS/latency, and network latency to external model providers.
 - Trace spans for cross-service operations (frontend → backend → model runner → vector DB/storage).
 
-Open WebUI includes OpenTelemetry support in the codebase; use that wiring to emit traces and metrics into your observability stack (this is a documented capability in the project README) — instrument any custom extensions similarly [source: repository README]. For observability backends that pair well with this kind of tracing, see the [observability and monitoring tools gallery](https://madewithwhat.net/tech/observability) on MadeWithWhat.
+Open WebUI includes OpenTelemetry support in the codebase; use that wiring to emit traces and metrics into your observability stack (this is a documented capability in the project README) — instrument any custom extensions similarly [source: repository README]. For observability backends that pair well with this kind of tracing, see the observability and monitoring tools gallery on MadeWithWhat.
 
 ### What to log for post-mortem
 
@@ -129,7 +129,7 @@ Table 1: Representative workload mapping
 | Bulk folder ingest | Disk I/O, CPU for extraction/embedding | I/O throughput, document parsing, temporary storage |
 | Image generation | GPU, disk | GPU contention, job queue latency |
 
-For RAG-heavy workloads, it's worth comparing document-processing projects in the [document AI and RAG tools gallery](https://madewithwhat.net/tech/rag) on MadeWithWhat alongside your Open WebUI setup.
+For RAG-heavy workloads, it's worth comparing document-processing projects in the document AI and RAG tools gallery on MadeWithWhat alongside your Open WebUI setup.
 
 ## Profiling, tracing, and hotspot hunting
 
@@ -160,7 +160,7 @@ Profiling tips for Open WebUI-specific extensions:
 - If you add custom plugins (filters, actions, or tools), profile them in isolation and with representative inputs. Plugins run in the main process or worker context depending on your deployment; treat them as untrusted performance surface area.
 - For model calls, instrument the call boundary (time spent in HTTP/gRPC client, retries, and streaming decode). The v0.10.2 release introduced provider failure events; ensure these are captured in traces for root-cause analysis.
 
-Python's profiling ecosystem is broad; see the [Python developer tools gallery](https://madewithwhat.net/tech/python) on MadeWithWhat for related projects used alongside py-spy and cProfile.
+Python's profiling ecosystem is broad; see the [Python developer tools gallery](/python/) on MadeWithWhat for related projects used alongside py-spy and cProfile.
 
 ## Caching and state strategies
 
@@ -187,7 +187,7 @@ Table 3: Cache strategies overview
 
 Security note: cached responses may contain user data. Apply encryption at rest, tighten access controls, and follow your data retention policies.
 
-Redis is the backend named in the README for session caching; browse the [Redis tech gallery](https://madewithwhat.net/tech/redis) and the [caching tools directory](https://madewithwhat.net/tech/caching) on MadeWithWhat for related self-hosted projects.
+Redis is the backend named in the README for session caching; browse the Redis tech gallery and the caching tools directory on MadeWithWhat for related self-hosted projects.
 
 ## I/O, storage, and database boundaries
 
@@ -238,7 +238,7 @@ flowchart LR
   style Observability fill:#f9f,stroke:#333,stroke-width:1px
 ```
 
-For the database and vector store side of this diagram, see the [PostgreSQL tech stack page](https://madewithwhat.net/tech/postgresql), the [ChromaDB project profile](https://madewithwhat.net/project/chromadb), and the [Qdrant project profile](https://madewithwhat.net/project/qdrant) on MadeWithWhat. Object storage alternatives are listed in the [S3-compatible storage gallery](https://madewithwhat.net/tech/object-storage).
+For the database and vector store side of this diagram, see the PostgreSQL tech stack page, the ChromaDB project profile, and the Qdrant project profile on MadeWithWhat. Object storage alternatives are listed in the S3-compatible storage gallery.
 
 ## Concurrency, scaling, and deployment patterns
 
@@ -261,7 +261,7 @@ Operational checks:
 - Validate graceful degradation for downstream model provider failures — v0.10.2 added structured provider failure events to help with this.
 - Ensure health checks map to meaningful internal states: worker queue depth, DB connectivity, and model provider reachability.
 
-For load balancer and deployment tooling that fits this pattern, see the [container orchestration gallery](https://madewithwhat.net/tech/containers) and the [load balancing tools directory](https://madewithwhat.net/tech/load-balancing) on MadeWithWhat.
+For load balancer and deployment tooling that fits this pattern, see the container orchestration gallery and the load balancing tools directory on MadeWithWhat.
 
 ## CI regression checks and benchmarking patterns to avoid
 
@@ -293,7 +293,7 @@ Misleading benchmark patterns to avoid:
 > [!WARNING]
 > Benchmarks that only measure model inference latency are useful but incomplete. For Open WebUI, RAG, upload, vector search, and streaming behavior materially affect user experience — include them in tests.
 
-CI and testing tooling for this kind of pipeline is listed in the [CI/CD tools gallery](https://madewithwhat.net/tech/ci-cd) on MadeWithWhat.
+CI and testing tooling for this kind of pipeline is listed in the CI/CD tools gallery on MadeWithWhat.
 
 ## Decision checklist
 
@@ -306,7 +306,7 @@ Use this checklist to pin down the open webui performance decisions that are eas
 - GPU placement: dedicated GPU nodes for model inference or shared GPU with gpus isolation?
 - Observability: OpenTelemetry collectors and span retention policy.
 
-Each of the nine supported vector backends has its own operational profile; compare them in the [vector database tech gallery](https://madewithwhat.net/tech/vector-database) on MadeWithWhat, including the [Milvus project profile](https://madewithwhat.net/project/milvus) and the [Pinecone project profile](https://madewithwhat.net/project/pinecone).
+Each of the nine supported vector backends has its own operational profile; compare them in the vector database tech gallery on MadeWithWhat, including the Milvus project profile and the Pinecone project profile.
 
 ## Action checklist
 
@@ -346,7 +346,7 @@ Data retrieval/generation date: 2026-07-13 (the repository and release informati
 - Open WebUI canonical repository: https://github.com/open-webui/open-webui
 - Open WebUI latest GitHub release (v0.10.2): https://github.com/open-webui/open-webui/releases/tag/v0.10.2
 
-Related MadeWithWhat resources: [Ollama project profile](https://madewithwhat.net/project/ollama), [ChromaDB project profile](https://madewithwhat.net/project/chromadb), [Qdrant project profile](https://madewithwhat.net/project/qdrant), [Milvus project profile](https://madewithwhat.net/project/milvus), [Pinecone project profile](https://madewithwhat.net/project/pinecone), [PostgreSQL tech stack](https://madewithwhat.net/tech/postgresql), [Redis tech gallery](https://madewithwhat.net/tech/redis).
+Related MadeWithWhat resources: [Ollama project profile](/ollama/), ChromaDB project profile, Qdrant project profile, Milvus project profile, Pinecone project profile, PostgreSQL tech stack, Redis tech gallery.
 
 ## FAQ
 
@@ -356,7 +356,7 @@ Capture end-to-end latency quantiles (p50/p95/p99) for chat completions, through
 
 ### Should I use SQLite or PostgreSQL for production?
 
-Use SQLite for single-node, low-concurrency setups. For multi-node, high-concurrency, or HA deployments prefer PostgreSQL; the repository documents both options. Compare both in the [PostgreSQL tech stack](https://madewithwhat.net/tech/postgresql) gallery on MadeWithWhat.
+Use SQLite for single-node, low-concurrency setups. For multi-node, high-concurrency, or HA deployments prefer PostgreSQL; the repository documents both options. Compare both in the PostgreSQL tech stack gallery on MadeWithWhat.
 
 ### How can I avoid misleading benchmark results?
 
@@ -368,11 +368,11 @@ Yes. Open WebUI documents OpenTelemetry support; route traces into your observab
 
 ### What vector databases does Open WebUI support, and how does that affect open webui performance?
 
-Open WebUI supports ChromaDB, PGVector, Qdrant, Milvus, Elasticsearch, OpenSearch, Pinecone, S3Vector, and Oracle 23ai. Choose based on your latency, scale, and operational needs; see the [vector database tech gallery](https://madewithwhat.net/tech/vector-database) for comparisons.
+Open WebUI supports ChromaDB, PGVector, Qdrant, Milvus, Elasticsearch, OpenSearch, Pinecone, S3Vector, and Oracle 23ai. Choose based on your latency, scale, and operational needs; see the vector database tech gallery for comparisons.
 
 ### How should session state be managed across multiple nodes?
 
-Use Redis-backed session storage for multi-worker, multi-node deployments. The project README documents Redis-backed session management to enable horizontal scaling. See the [Redis tech gallery](https://madewithwhat.net/tech/redis) for related projects.
+Use Redis-backed session storage for multi-worker, multi-node deployments. The project README documents Redis-backed session management to enable horizontal scaling. See the Redis tech gallery for related projects.
 
 ### How do I validate provider-failure handling?
 

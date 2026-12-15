@@ -59,13 +59,13 @@ jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headl
 
 ## Executive answer: overview of Drupal architecture
 
-Drupal architecture is a layered, modular system where a relatively thin core kernel provides database abstraction, routing, caching, and a hook-based event system that enables thousands of contributed modules to extend functionality without modifying core code. The [drupal/drupal repository](https://github.com/drupal/drupal) serves as a GitHub mirror of the canonical GitLab repository at git.drupal.org, containing 4,281 stars as of August 2026 and representing active development on the main branch. If you track other [PHP-based open-source projects](https://madewithwhat.net/technology/php) in the MadeWithWhat catalog, the repository structure here reveals PHP-based core with discrete subsystems for content entities, configuration management, theme rendering, and plugin discovery.
+Drupal architecture is a layered, modular system where a relatively thin core kernel provides database abstraction, routing, caching, and a hook-based event system that enables thousands of contributed modules to extend functionality without modifying core code. The [drupal/drupal repository](https://github.com/drupal/drupal) serves as a GitHub mirror of the canonical GitLab repository at git.drupal.org, containing 4,281 stars as of August 2026 and representing active development on the main branch. If you track other [PHP-based open-source projects](/php/) in the MadeWithWhat catalog, the repository structure here reveals PHP-based core with discrete subsystems for content entities, configuration management, theme rendering, and plugin discovery.
 
-This Drupal architecture emphasizes extension over modification, using dependency injection, typed data APIs, and a service container introduced in Drupal 8+ to replace procedural patterns from earlier versions. The dependency injection and routing layers are built on [Symfony components](https://madewithwhat.net/technology/symfony), which the catalog also tracks as a standalone framework category. While the public repository metadata shows zero open issues (development occurs on Drupal.org's GitLab instance), the commit activity through August 10, 2026 and the presence of detailed change records indicate continuous architectural evolution. The core system accommodates projects from simple blogs to enterprise multi-site installations, though specific scaling boundaries depend on hosting infrastructure, caching strategy, and module selection—factors not quantifiable from repository structure alone.
+This Drupal architecture emphasizes extension over modification, using dependency injection, typed data APIs, and a service container introduced in Drupal 8+ to replace procedural patterns from earlier versions. The dependency injection and routing layers are built on [Symfony components](/symfony/), which the catalog also tracks as a standalone framework category. While the public repository metadata shows zero open issues (development occurs on Drupal.org's GitLab instance), the commit activity through August 10, 2026 and the presence of detailed change records indicate continuous architectural evolution. The core system accommodates projects from simple blogs to enterprise multi-site installations, though specific scaling boundaries depend on hosting infrastructure, caching strategy, and module selection—factors not quantifiable from repository structure alone.
 
 ## Repository structure and core organization
 
-The drupal/drupal repository organizes code into several top-level directories that define the architectural boundaries between core systems, contributed extensions, and operational components. These boundaries are a defining trait of Drupal architecture compared to simpler [PHP CMS projects](https://madewithwhat.net/technology/cms) in the catalog.
+The drupal/drupal repository organizes code into several top-level directories that define the architectural boundaries between core systems, contributed extensions, and operational components. These boundaries are a defining trait of Drupal architecture compared to simpler PHP CMS projects in the catalog.
 
 | Directory | Architectural Purpose | Inference Basis |
 |-----------|----------------------|----------------|
@@ -87,7 +87,7 @@ The `/core` directory contains the foundational subsystems:
 
 ## Module system and extension architecture
 
-Drupal's module system represents the primary architectural mechanism for extensibility, and it is the part of Drupal architecture most directly comparable to the plugin or extension systems found in other [content management projects](https://madewithwhat.net/technology/cms) listed in the catalog. Each module is a collection of PHP files, configuration YAML, and optional assets that registers functionality through `.info.yml` metadata files.
+Drupal's module system represents the primary architectural mechanism for extensibility, and it is the part of Drupal architecture most directly comparable to the plugin or extension systems found in other content management projects listed in the catalog. Each module is a collection of PHP files, configuration YAML, and optional assets that registers functionality through `.info.yml` metadata files.
 
 ### Hook system mechanics
 
@@ -123,7 +123,7 @@ Plugins use annotations or YAML discovery, enabling dynamic registration without
 
 ## Entity and content architecture
 
-Drupal's entity system provides a unified API for content and configuration objects. Examining core module structure reveals this layered model, a structural layer of Drupal architecture that distinguishes it from flat-schema [database-backed projects](https://madewithwhat.net/technology/database) in the catalog:
+Drupal's entity system provides a unified API for content and configuration objects. Examining core module structure reveals this layered model, a structural layer of Drupal architecture that distinguishes it from flat-schema database-backed projects in the catalog:
 
 | Entity Type | Storage Backend | Bundle Support | Revision Support | Translation Support |
 |-------------|----------------|----------------|------------------|--------------------|
@@ -143,7 +143,7 @@ The Field API allows arbitrary data attachment to entity bundles. Each field con
 3. **Formatter**: Display output transformation
 4. **Validation constraints**: Typed validation using Symfony validators
 
-Fields are themselves plugins, enabling contributed modules to define custom data types. The entity reference field type creates relational connections between entities, supporting complex content models without hardcoded relationships. Teams comparing this to other [Symfony-based projects](https://madewithwhat.net/technology/symfony) in the catalog will recognize the validator layer, since Drupal reuses Symfony's validation component rather than writing its own.
+Fields are themselves plugins, enabling contributed modules to define custom data types. The entity reference field type creates relational connections between entities, supporting complex content models without hardcoded relationships. Teams comparing this to other [Symfony-based projects](/symfony/) in the catalog will recognize the validator layer, since Drupal reuses Symfony's validation component rather than writing its own.
 
 ![Visualization of Drupal's layered architecture from kernel to modules](/assets/2026/07/23/architecture-analysis-drupal-7-data.jpg)
 
@@ -161,7 +161,7 @@ $query = \Drupal::database()->select('users_field_data', 'u')
   ->range(0, 10);
 ```
 
-This fluent interface generates parameterized queries compatible with MySQL, PostgreSQL, and SQLite drivers included in core. The abstraction prevents SQL injection through automatic parameter binding and allows driver-specific optimizations. Catalog visitors comparing [MySQL-based projects](https://madewithwhat.net/technology/mysql) or [PostgreSQL-based projects](https://madewithwhat.net/technology/postgresql) can use this as a reference point: Drupal does not lock into one vendor.
+This fluent interface generates parameterized queries compatible with MySQL, PostgreSQL, and SQLite drivers included in core. The abstraction prevents SQL injection through automatic parameter binding and allows driver-specific optimizations. Catalog visitors comparing MySQL-based projects or PostgreSQL-based projects can use this as a reference point: Drupal does not lock into one vendor.
 
 ### Storage handlers
 
@@ -177,7 +177,7 @@ Entity storage handlers manage CRUD operations and query execution. Content enti
 
 ## Caching architecture and layers
 
-Drupal implements multi-tier caching visible through the service container configuration. This caching layer is one of the more distinctive parts of Drupal architecture relative to other catalog entries under [caching and performance projects](https://madewithwhat.net/technology/caching):
+Drupal implements multi-tier caching visible through the service container configuration. This caching layer is one of the more distinctive parts of Drupal architecture relative to other catalog entries under caching and performance projects:
 
 | Cache Layer | Purpose | Default Backend | Invalidation Strategy |
 |-------------|---------|----------------|----------------------|
@@ -192,7 +192,7 @@ Drupal implements multi-tier caching visible through the service container confi
 
 The architecture uses cache tags (strings like `node:123` or `config:system.site`) to mark cached items. When an entity changes, Drupal invalidates all cache entries bearing relevant tags. This approach (documented in Drupal's caching system) enables surgical cache clearing without flushing entire bins.
 
-Cache backends are swappable through service definitions. Production deployments typically replace database caching with [Redis](https://madewithwhat.net/technology/redis) or [Memcached](https://madewithwhat.net/technology/memcached), but these are external dependencies not visible in the core repository.
+Cache backends are swappable through service definitions. Production deployments typically replace database caching with Redis or Memcached, but these are external dependencies not visible in the core repository.
 
 ## Configuration management system
 
@@ -205,7 +205,7 @@ Two storage layers coexist:
 1. **Active storage**: Database-backed, represents the running site configuration
 2. **Sync storage**: Filesystem YAML files in `/sites/default/files/config_[hash]/sync`
 
-The `drush config:export` command serializes active configuration to sync storage, while `drush config:import` reverses the process. This enables version control of configuration alongside code, a pattern also used by other [infrastructure-as-code projects](https://madewithwhat.net/technology/devops) in the catalog.
+The `drush config:export` command serializes active configuration to sync storage, while `drush config:import` reverses the process. This enables version control of configuration alongside code, a pattern also used by other infrastructure-as-code projects in the catalog.
 
 ### Configuration schema
 
@@ -254,11 +254,11 @@ The render system processes these arrays, invokes preprocess hooks, applies temp
 
 ### Twig templating
 
-Drupal adopted [Twig](https://madewithwhat.net/technology/twig) (replacing PHP templates) to enforce separation between logic and presentation. Twig templates receive preprocessed variables and use restricted syntax preventing direct database queries or service instantiation from templates.
+Drupal adopted Twig (replacing PHP templates) to enforce separation between logic and presentation. Twig templates receive preprocessed variables and use restricted syntax preventing direct database queries or service instantiation from templates.
 
 ## Routing and request handling
 
-The routing architecture (visible in module `*.routing.yml` files) uses Symfony's routing component, another point where Drupal architecture depends directly on the broader [Symfony ecosystem](https://madewithwhat.net/technology/symfony) cataloged separately:
+The routing architecture (visible in module `*.routing.yml` files) uses Symfony's routing component, another point where Drupal architecture depends directly on the broader [Symfony ecosystem](/symfony/) cataloged separately:
 
 ### Route definition structure
 
@@ -297,7 +297,7 @@ The request handling stack (inferred from Symfony HttpKernel patterns used in Dr
 
 ## Service container and dependency injection
 
-Drupal's service container (using [Symfony's DependencyInjection component](https://madewithwhat.net/technology/symfony)) manages object instantiation and dependencies. Services are defined in `*.services.yml` files:
+Drupal's service container (using [Symfony's DependencyInjection component](/symfony/)) manages object instantiation and dependencies. Services are defined in `*.services.yml` files:
 
 ```yaml
 example.manager:
@@ -325,7 +325,7 @@ While the repository structure reveals architectural patterns, operational scali
 
 Drupal supports horizontal scaling with external dependencies:
 
-- **Stateless application servers**: Session storage must move to external backend (database, [Redis](https://madewithwhat.net/technology/redis), Memcached)
+- **Stateless application servers**: Session storage must move to external backend (database, Redis, Memcached)
 - **File system abstraction**: Media files require shared storage or CDN integration through contributed modules
 - **Cache backend**: Distributed cache (Redis cluster, Memcached pool) necessary for cache coherence
 - **Database replication**: Read-heavy workloads benefit from read replicas, configured at database connection level
@@ -347,16 +347,16 @@ The multi-site architecture (evident from `/sites` directory structure) allows:
 - Per-site configuration in `sites/[domain]` directories
 - Separate databases per site or shared database with table prefixes
 
-However, multi-site shares PHP process memory and modules, preventing isolation guarantees. Container-per-site deployments offer better resource isolation at infrastructure cost. Projects cataloged under [containerized PHP applications](https://madewithwhat.net/technology/docker) follow a similar trade-off between shared-runtime density and per-instance isolation.
+However, multi-site shares PHP process memory and modules, preventing isolation guarantees. Container-per-site deployments offer better resource isolation at infrastructure cost. Projects cataloged under [containerized PHP applications](/docker/) follow a similar trade-off between shared-runtime density and per-instance isolation.
 
 ## Drupal architecture versus other catalog stacks
 
 Placed next to other entries in the MadeWithWhat catalog, Drupal architecture stands out for how much of its extensibility is handled through core-level abstractions rather than application code:
 
-- Against other [PHP CMS projects](https://madewithwhat.net/technology/cms), Drupal's entity and field API gives it a more structured content model than platforms that store content in simpler, flatter schemas.
-- Against plain [Symfony applications](https://madewithwhat.net/technology/symfony), Drupal adds the hook system, plugin discovery, and configuration management layer on top of the same HttpKernel, routing, and dependency injection components.
-- Against projects relying solely on [MySQL](https://madewithwhat.net/technology/mysql) or [PostgreSQL](https://madewithwhat.net/technology/postgresql) without an abstraction layer, Drupal's database layer trades some vendor-specific optimization for portability across backends.
-- Against lighter [PHP frameworks](https://madewithwhat.net/technology/php) without a module ecosystem, Drupal's contributed-module count and plugin architecture reduce custom development for common content and workflow needs at the cost of bootstrap overhead.
+- Against other PHP CMS projects, Drupal's entity and field API gives it a more structured content model than platforms that store content in simpler, flatter schemas.
+- Against plain [Symfony applications](/symfony/), Drupal adds the hook system, plugin discovery, and configuration management layer on top of the same HttpKernel, routing, and dependency injection components.
+- Against projects relying solely on MySQL or PostgreSQL without an abstraction layer, Drupal's database layer trades some vendor-specific optimization for portability across backends.
+- Against lighter [PHP frameworks](/php/) without a module ecosystem, Drupal's contributed-module count and plugin architecture reduce custom development for common content and workflow needs at the cost of bootstrap overhead.
 
 ## Decision checklist
 

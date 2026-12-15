@@ -63,7 +63,7 @@ This Nuxt adoption analysis evaluates the nuxt/nuxt GitHub repository's maintena
 
 Nuxt's repository metadata and release history support shortlisting it for Vue-based projects, but repository signals alone cannot justify an adoption decision. This Nuxt adoption analysis separates what the repo proves (active maintenance, permissive license, recent releases) from what it doesn't (production usage, defect rates, security posture) and sets out the evidence still needed.
 
-Nuxt's canonical GitHub repository (nuxt/nuxt) shows active maintenance, an MIT license, TypeScript source, and recent releases — facts that support shortlisting it for new Vue-based projects. Key objective signals from the repository: a recent push (2026-07-12), a published hotfix release (v4.4.8, 2026-06-08), and visible community touchpoints (project topics and modular ecosystem references). See the repository for source details [Nuxt canonical repository](https://github.com/nuxt/nuxt). Teams browsing beyond a single repository can also check MadeWithWhat's [Vue framework gallery](https://madewithwhat.net/frameworks/vue) and [Nuxt project showcase](https://madewithwhat.net/built-with/nuxt) for real projects built on this stack.
+Nuxt's canonical GitHub repository (nuxt/nuxt) shows active maintenance, an MIT license, TypeScript source, and recent releases — facts that support shortlisting it for new Vue-based projects. Key objective signals from the repository: a recent push (2026-07-12), a published hotfix release (v4.4.8, 2026-06-08), and visible community touchpoints (project topics and modular ecosystem references). See the repository for source details [Nuxt canonical repository](https://github.com/nuxt/nuxt). Teams browsing beyond a single repository can also check MadeWithWhat's [Vue framework gallery](/vue/) and [Nuxt project showcase](/nuxt/) for real projects built on this stack.
 
 However, repository signals are partial evidence. GitHub stars (60,767) are interest indicators, not adoption or market-share measurements. Open issues (828) are workload signals, not direct defect counts. Before committing, teams should collect runtime telemetry, package download and registry data, real-world production references, security scan results, and compatibility tests against their existing stack. This article lists what the repo shows, what it does not, selection risks, and a compact action checklist for engineering teams.
 
@@ -94,7 +94,7 @@ This table summarizes the repository metadata used as primary evidence. All valu
 > [!NOTE]
 > The repository snapshot above was compiled from the project's GitHub metadata and the latest release information. Data generation timestamp: 2026-07-13T02:13:43Z.
 
-Teams comparing Nuxt against other options can cross-check similar snapshots on MadeWithWhat's [React framework gallery](https://madewithwhat.net/frameworks/react) and [SvelteKit project directory](https://madewithwhat.net/frameworks/sveltekit) for comparable repository-level signals.
+Teams comparing Nuxt against other options can cross-check similar snapshots on MadeWithWhat's [React framework gallery](/react/) and [SvelteKit project directory](/sveltekit/) for comparable repository-level signals.
 
 ## Interpreting repository signals: what do stars, forks, and issues actually mean?
 
@@ -112,7 +112,7 @@ Stars, forks, watchers, and open issues each measure a different kind of attenti
 > [!WARNING]
 > Treat star and fork counts as signals of interest. They are not robust proxies for production use, customer references, or reliability.
 
-For a sense of how many catalogued projects actually ship with Nuxt rather than just star it, see the [Nuxt project showcase](https://madewithwhat.net/built-with/nuxt) and the broader [Vue framework gallery](https://madewithwhat.net/frameworks/vue).
+For a sense of how many catalogued projects actually ship with Nuxt rather than just star it, see the [Nuxt project showcase](/nuxt/) and the broader [Vue framework gallery](/vue/).
 
 ## Release cadence and what the latest release tells us
 
@@ -131,7 +131,7 @@ Table: Release facts and immediate interpretations
 Observations grounded in the release data:
 - The release is explicitly described as a hotfix addressing a dev-server macOS socket name issue and reversion of an internal dependency (per the release body). This indicates bugfix responsiveness for problems affecting developer workflows.
 
-Architectural conclusion (inferred from the release notes and README): Nuxt maintains an approach supporting multiple rendering strategies (server rendering, static generation, hybrid/edge) and emphasizes TypeScript friendliness and extensibility via modules. This conclusion is inferred from the repository README and release contents and should be considered an inference, not a definitive architecture diagram. Projects that rely on these rendering modes in production are listed in the [Nuxt project showcase](https://madewithwhat.net/built-with/nuxt) and the [SSR and static-site gallery](https://madewithwhat.net/rendering/ssr-ssg).
+Architectural conclusion (inferred from the release notes and README): Nuxt maintains an approach supporting multiple rendering strategies (server rendering, static generation, hybrid/edge) and emphasizes TypeScript friendliness and extensibility via modules. This conclusion is inferred from the repository README and release contents and should be considered an inference, not a definitive architecture diagram. Projects that rely on these rendering modes in production are listed in the [Nuxt project showcase](/nuxt/) and the SSR and static-site gallery.
 
 ## Issue load, contribution activity, and community access points
 
@@ -149,7 +149,7 @@ What to validate before adopting:
 > [!TIP]
 > Use the repository's issue labels, closed-issue counts, and PR history to estimate maintainer responsiveness. Look for triage labels and recent merges to assess active governance.
 
-Teams that want to see how other catalogued Vue projects handle community support can browse the [Vue framework gallery](https://madewithwhat.net/frameworks/vue) for comparable maintenance patterns.
+Teams that want to see how other catalogued Vue projects handle community support can browse the [Vue framework gallery](/vue/) for comparable maintenance patterns.
 
 ## License, language, and architecture inferences
 
@@ -166,7 +166,7 @@ Implications:
 Architectural conclusions (explicitly labeled as inferred):
 - Inferred from README and repo structure: Nuxt positions itself as a full-stack Vue framework providing SSR, SSG, hybrid rendering, and a module system. This inference derives from README feature lists and repository topics, not from runtime tests.
 
-Projects built on TypeScript-based Vue tooling similar to Nuxt appear in MadeWithWhat's [TypeScript project gallery](https://madewithwhat.net/languages/typescript) and [Vue framework gallery](https://madewithwhat.net/frameworks/vue).
+Projects built on TypeScript-based Vue tooling similar to Nuxt appear in MadeWithWhat's [TypeScript project gallery](/typescript/) and [Vue framework gallery](/vue/).
 
 ## Ecosystem signals and extension surface
 
@@ -188,15 +188,15 @@ Table: Ecosystem signals and checks
 | Links to docs, Discord, and community | Available support channels and documentation resources | Test response time in community, check docs for completeness on critical features (auth, data fetching, SSR) |
 | Topics (ssg, ssr, server-rendering, edge) | Multi-modal rendering support signaled | Verify behavior via test projects for the specific rendering mode you need |
 
-Teams wanting to see which modules recur across real deployments can check MadeWithWhat's [Nuxt module and plugin gallery](https://madewithwhat.net/built-with/nuxt/modules) alongside the [Vue framework gallery](https://madewithwhat.net/frameworks/vue).
+Teams wanting to see which modules recur across real deployments can check MadeWithWhat's [Nuxt module and plugin gallery](/nuxt/) alongside the [Vue framework gallery](/vue/).
 
 ## Nuxt in the MadeWithWhat catalog
 
 Beyond raw GitHub metadata, MadeWithWhat's own catalog of open-source projects provides a complementary, tangible signal: which real projects use Nuxt and what else they're built with. This section grounds the repository-level analysis in that catalog data.
 
-The [Nuxt project showcase](https://madewithwhat.net/built-with/nuxt) lists catalogued open-source projects that use Nuxt as their framework, giving a tangible counterpart to the star and fork counts above — actual shipped codebases rather than interest signals. Browsing the [Vue framework gallery](https://madewithwhat.net/frameworks/vue) alongside it shows how Nuxt projects sit within the wider Vue ecosystem the repository's README references.
+The [Nuxt project showcase](/nuxt/) lists catalogued open-source projects that use Nuxt as their framework, giving a tangible counterpart to the star and fork counts above — actual shipped codebases rather than interest signals. Browsing the [Vue framework gallery](/vue/) alongside it shows how Nuxt projects sit within the wider Vue ecosystem the repository's README references.
 
-Ecosystem stack co-occurrence is also visible in the catalog: projects listed under [Nuxt modules and plugins](https://madewithwhat.net/built-with/nuxt/modules) frequently also appear in the [TypeScript project gallery](https://madewithwhat.net/languages/typescript) and the [SSR and static-site gallery](https://madewithwhat.net/rendering/ssr-ssg), which matches the README's emphasis on TypeScript friendliness and multiple rendering strategies described earlier in this Nuxt adoption analysis. Teams evaluating Nuxt against neighboring frameworks can use the [React framework gallery](https://madewithwhat.net/frameworks/react) and [SvelteKit project directory](https://madewithwhat.net/frameworks/sveltekit) for a side-by-side view of catalogued projects.
+Ecosystem stack co-occurrence is also visible in the catalog: projects listed under [Nuxt modules and plugins](/nuxt/) frequently also appear in the [TypeScript project gallery](/typescript/) and the SSR and static-site gallery, which matches the README's emphasis on TypeScript friendliness and multiple rendering strategies described earlier in this Nuxt adoption analysis. Teams evaluating Nuxt against neighboring frameworks can use the [React framework gallery](/react/) and [SvelteKit project directory](/sveltekit/) for a side-by-side view of catalogued projects.
 
 This catalog-level view does not replace the registry metrics, telemetry, and security scans recommended elsewhere in this article — it supplements the repository metadata with examples of real shipped code built on Nuxt, which teams can inspect directly before committing to the framework.
 
@@ -221,7 +221,7 @@ Recommended evidence to collect (practical and testable)
 4. Module health audit: for each required module, record last commit, open issues, and compatibility with the target Nuxt version.
 5. Security posture: run SCA (Software Composition Analysis) on dependencies for the planned lockfile and check OpenSSF or similar scorecards.
 6. Community responsiveness: time-to-first-response and average resolution time on issues and PRs related to high-impact areas.
-7. Production references and case studies: where possible, collect names of production users (from public case studies or job posts) and, if appropriate, reach out for operational experience. MadeWithWhat's [Nuxt project showcase](https://madewithwhat.net/built-with/nuxt) is one place to start identifying catalogued production codebases.
+7. Production references and case studies: where possible, collect names of production users (from public case studies or job posts) and, if appropriate, reach out for operational experience. MadeWithWhat's [Nuxt project showcase](/nuxt/) is one place to start identifying catalogued production codebases.
 8. Upgrade path: test upgrading from your planned starting version to the next minor and major release in a staging environment and record migration pain points.
 
 > [!NOTE]
@@ -232,7 +232,7 @@ Recommended evidence to collect (practical and testable)
 - [ ] Confirm the project license (MIT) is compatible with your legal/commercial requirements.
 - [ ] Verify the repository's last activity and recent releases (pushed_at: 2026-07-12; latest release v4.4.8 published 2026-06-08) against your release-stability needs.
 - [ ] Run a small prototype that exercises your primary use case (SSR/SSG/edge) and measure performance and tooling integration.
-- [ ] Audit the modules you plan to use for maintenance activity and compatibility, using the [Nuxt module and plugin gallery](https://madewithwhat.net/built-with/nuxt/modules) as a starting reference.
+- [ ] Audit the modules you plan to use for maintenance activity and compatibility, using the [Nuxt module and plugin gallery](/nuxt/) as a starting reference.
 - [ ] Run static and dynamic security scans of the exact dependency set you would deploy.
 - [ ] Check community channels (Discord/docs) for answers to operational questions and estimate response times.
 - [ ] Validate migration/upgrade steps for the major/minor versions you expect to encounter.
