@@ -2,9 +2,8 @@
 
     workers/.venv/bin/python workers/posts/gsc_queries.py [--days 90] [--out PATH]
 
-With GSC_SERVICE_ACCOUNT_FILE and GSC_SITE in .env (the same service account
-workers/utils/notify_search.py uses; its e-mail needs access to the Search
-Console property), it downloads the last --days of queries and refreshes
+Signed in to Search Console (the admin's "Connect with Google", or
+GSC_SERVICE_ACCOUNT_FILE and GSC_SITE in .env for a service account), it downloads the last --days of queries and refreshes
 workers/posts/data/gsc-queries.json. Without them it reuses that file (a manual
 export) as long as it is under 45 days old.
 
@@ -46,12 +45,18 @@ SEARCH_OPERATOR = re.compile(r"^[%+\"]|site:|intitle:|github\b|\.com\b|/")
 
 def fetch(days: int) -> dict | None:
     _load_env()
-    key_file, site = os.getenv("GSC_SERVICE_ACCOUNT_FILE", "").strip(), os.getenv("GSC_SITE", "").strip()
-    if not key_file or not site or not Path(key_file).expanduser().is_file():
-        return None
-    from notify_search import _google_token, _post_json  # noqa: PLC0415
+    # The admin's "Connect with Google" sign-in, else the service account (workers/utils/gsc_report.py).
+    from gsc_report import credentials  # noqa: PLC0415
+    from notify_search import _post_json  # noqa: PLC0415
 
-    token = _google_token(Path(key_file).expanduser())
+    try:
+        creds = credentials()
+    except RuntimeError as exc:
+        print(f"Search Console: {exc}", file=sys.stderr)
+        return None
+    if not creds:
+        return None
+    token, site = creds
     end = date.today() - timedelta(days=2)  # the last two days are incomplete
     url = f"https://www.googleapis.com/webmasters/v3/sites/{urllib.parse.quote(site, safe='')}/searchAnalytics/query"
     status, body = _post_json(url, {"startDate": (end - timedelta(days=days)).isoformat(), "endDate": end.isoformat(),

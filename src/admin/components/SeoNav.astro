@@ -1,0 +1,42 @@
+---
+// The SEO section's tab bar (SEO, Search Console, Site audit, Competitors), on top of each of
+// its pages: one place to move between them, with what each holds right now.
+import { sectionStatus, type SeoTab } from "../lib/seo-section";
+
+interface Props { active: SeoTab }
+const { active } = Astro.props;
+const status = sectionStatus(process.cwd());
+const TABS: Array<{ key: SeoTab; label: string; href: string }> = [
+  { key: "seo", label: "Overview", href: "/admin/seo/" },
+  { key: "search-console", label: "Search Console", href: "/admin/search-console/" },
+  { key: "site-audit", label: "Site audit", href: "/admin/site-audit/" },
+  { key: "competitors", label: "Competitors", href: "/admin/competitors/" },
+];
+---
+
+<nav class="seo-nav" aria-label="SEO sections">
+  {TABS.map((t) => (
+    <a href={t.href} aria-current={t.key === active ? "page" : undefined}>
+      <span class="seo-nav-label">{t.label}</span>
+      <span class={`seo-nav-status ${status[t.key].tone ? `is-${status[t.key].tone}` : ""}`}>
+        {["ok", "warn", "bad"].includes(status[t.key].tone) && <span class="seo-nav-dot" aria-hidden="true"></span>}
+        {status[t.key].text}
+      </span>
+    </a>
+  ))}
+</nav>
+
+<style>
+  .seo-nav { display: flex; gap: 4px; margin: -8px 0 20px; padding-bottom: 0; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+  .seo-nav::-webkit-scrollbar { display: none; }
+  .seo-nav a { display: flex; flex-direction: column; gap: 2px; padding: 8px 14px 10px; margin-bottom: -1px; border-bottom: 2px solid transparent; text-decoration: none; color: var(--muted-foreground); white-space: nowrap; border-radius: 6px 6px 0 0; transition: color .15s, background-color .15s; }
+  .seo-nav a:hover { color: var(--foreground); background: color-mix(in oklab, var(--muted) 50%, transparent); }
+  .seo-nav a:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+  .seo-nav a[aria-current="page"] { color: var(--foreground); border-bottom-color: var(--foreground); }
+  .seo-nav-label { font-size: 14px; font-weight: 500; }
+  .seo-nav-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+  .seo-nav-dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+  .seo-nav-status.is-ok { color: var(--success); }
+  .seo-nav-status.is-warn { color: var(--warning-foreground); }
+  .seo-nav-status.is-bad { color: var(--destructive); }
+</style>

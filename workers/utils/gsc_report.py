@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Search Console report for the admin's Search Console page.
 
-Reads Google Search Console (Search Analytics API) for GSC_SITE with the service account in
-GSC_SERVICE_ACCOUNT_FILE (both in .env; the account needs read access to the property) and
-saves workers/logs/seo/gsc/report-<days>.json:
+Reads Google Search Console (Search Analytics API) and saves workers/logs/seo/gsc/report-<days>.json.
+It signs in with "Connect with Google" from the admin's Search Console page when that is set up
+(~/.config/madewith/gsc-oauth.json: OAuth client, refresh token and property), otherwise with the
+service account in GSC_SERVICE_ACCOUNT_FILE for GSC_SITE (both in .env). The report holds:
 
 - totals for the period and the one before it (clicks, impressions, CTR, average position)
 - clicks and impressions by day
@@ -23,7 +24,9 @@ import argparse
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
+import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -42,18 +45,43 @@ def load_env() -> None:
                 os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
-def credentials() -> tuple[Path, str] | None:
+OAUTH_FILE = Path.home() / ".config" / "madewith" / "gsc-oauth.json"
+
+
+def oauth_token(o: dict) -> str:
+    """Access token from the "Connect with Google" refresh token (src/admin/api/gsc-oauth.mjs)."""
+    body = urllib.parse.urlencode({"client_id": o["clientId"], "client_secret": o["clientSecret"],
+                                   "refresh_token": o["refreshToken"], "grant_type": "refresh_token"}).encode()
+    req = urllib.request.Request("https://oauth2.googleapis.com/token", data=body, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.loads(resp.read())["access_token"]
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode(errors="replace")
+        if "invalid_grant" in detail:
+            raise RuntimeError("Google ended the sign-in (expired or revoked): press Connect with Google on the Search Console page again") from exc
+        raise RuntimeError(f"Google sign-in HTTP {exc.code}: {detail[:200]}") from exc
+
+
+def credentials() -> tuple[str, str] | None:
+    """(access token, property): the Google sign-in first, else the service account."""
+    try:
+        o = json.loads(OAUTH_FILE.read_text())
+    except (OSError, ValueError):
+        o = {}
+    if o.get("refreshToken") and o.get("site"):
+        return oauth_token(o), o["site"]
     key = os.getenv("GSC_SERVICE_ACCOUNT_FILE", "").strip()
     site = os.getenv("GSC_SITE", "").strip()
     if not key or not site or not Path(key).expanduser().is_file():
         return None
-    return Path(key).expanduser(), site
+    from notify_search import _google_token  # noqa: PLC0415
+    return _google_token(Path(key).expanduser()), site
 
 
 class Gsc:
-    def __init__(self, key: Path, site: str):
-        from notify_search import _google_token  # noqa: PLC0415
-        self.token = _google_token(key)
+    def __init__(self, token: str, site: str):
+        self.token = token
         self.site = site
         self.url = f"https://www.googleapis.com/webmasters/v3/sites/{urllib.parse.quote(site, safe='')}/searchAnalytics/query"
 
@@ -112,10 +140,14 @@ def main() -> int:
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     load_env()
-    creds = credentials()
+    try:
+        creds = credentials()
+    except RuntimeError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     if not creds:
-        print("Search Console is not connected: set GSC_SERVICE_ACCOUNT_FILE (a service account JSON key with read access "
-              "to the property) and GSC_SITE in .env.", file=sys.stderr)
+        print("Search Console is not connected: press Connect with Google on the admin's Search Console page "
+              "(or set GSC_SERVICE_ACCOUNT_FILE and GSC_SITE in .env for a service account).", file=sys.stderr)
         return 2
     gsc = Gsc(*creds)
     end = date.today() - timedelta(days=LAG_DAYS)

@@ -1,74 +1,148 @@
 ---
 // Dev-only control panel (injected by astro.config.mjs under `astro dev`): the sites that
 // compete with madewithwhat.net in Google, from the same DataForSEO snapshot as the SEO
-// page (src/admin/api/seo.mjs). "Refresh data" fetches a new snapshot for both (paid).
+// page (src/admin/api/seo.mjs). "Refresh rankings" fetches a new snapshot for both (paid).
 import AdminLayout from "../layouts/AdminLayout.astro";
+import SeoNav from "../components/SeoNav.astro";
+import SourceBar from "../components/SourceBar.astro";
+import StatTile from "../components/StatTile.astro";
 import { readSeo } from "../api/seo.mjs";
+import { ago } from "../lib/seo-section";
 import { icon } from "../lib/icons";
 
+type Rival = { domain: string; shared: number; avgPosition: number; keywords: number; traffic: number };
 type Snapshot = {
   fetchedAt: string; market: string; cost: number; balance: number | null;
-  competitors: Array<{ domain: string; shared: number; avgPosition: number; keywords: number; traffic: number }>;
+  competitors: Rival[];
+  keywords: Array<{ position: number | null }>;
 };
 const seo = readSeo(process.cwd()) as Snapshot | null;
 const n = (v: number) => v.toLocaleString("en-US");
-const when = seo ? new Date(seo.fetchedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "";
-const rivals = [...(seo?.competitors ?? [])].sort((a, b) => b.shared - a.shared);
+// Overlap: the share of a site's own rankings that are searches we rank for too. A huge
+// platform (github.com) shares many keywords but almost none of its business with us; a
+// site like ours shares a real slice. Above 0.1% it counts as a close rival.
+const rivals = (seo?.competitors ?? []).map((c) => ({ ...c, overlap: c.keywords ? (100 * c.shared) / c.keywords : 0 }));
+const CLOSE = 0.1;
+const close = rivals.filter((r) => r.overlap >= CLOSE).sort((a, b) => b.overlap - a.overlap);
+const ourAvg = seo?.keywords.length ? seo.keywords.reduce((t, k) => t + (k.position ?? 100), 0) / seo.keywords.length : null;
+const rivalAvg = rivals.length ? rivals.reduce((t, r) => t + r.avgPosition, 0) / rivals.length : null;
+const mostShared = [...rivals].sort((a, b) => b.shared - a.shared)[0];
+const stale = seo ? Date.now() - new Date(seo.fetchedAt).getTime() > 14 * 86_400_000 : false;
 ---
 
-<AdminLayout title="Competitors" eyebrow="Site" description="The sites that rank for the same Google searches as madewithwhat.net, from DataForSEO." active="competitors">
+<AdminLayout title="Competitors" eyebrow="Site" description="The sites that rank for the same Google searches as madewithwhat.net, and how close each one is to us." active="competitors">
   <Fragment slot="actions">
-    <button class="dv-button dv-primary" type="button" id="seo-refresh"><Fragment set:html={icon("refresh-cw")} />Refresh data</button>
+    <button class="dv-button dv-primary" type="button" id="seo-refresh"><Fragment set:html={icon("refresh-cw")} />Refresh rankings</button>
   </Fragment>
 
+  <SeoNav active="competitors" />
+
   {!seo ? (
-    <section class="mw-card p-6"><p class="dv-muted-sm m-0">No data yet. "Refresh data" fetches the first snapshot from DataForSEO (about $0.25).</p></section>
+    <section class="mw-card comp-empty">
+      <h2>No competitor data yet</h2>
+      <p>Competitors come with the rankings snapshot from DataForSEO (about $0.25), shared with the Overview page.</p>
+    </section>
   ) : (
     <>
-      <p class="dv-muted-sm" style="margin:0 0 14px;">
-        Snapshot from {when} · {seo.market}. The same snapshot as the <a href="/admin/seo/">SEO</a> page; refreshing here updates both.
-        Positions and visits are DataForSEO's estimates from its own crawl of Google.
-      </p>
-      <section class="mw-card">
-        <div class="mw-card-head"><h2 class="dv-card-title">Competing sites</h2><span class="dv-muted-sm">{rivals.length} sites, most shared keywords first</span></div>
-        <div class="overflow-x-auto mw-scroll">
-          <table class="mw-table">
-            <thead><tr><th>Site</th><th style="text-align:right;">Shared keywords</th><th style="text-align:right;">Their avg. position</th><th style="text-align:right;">Their ranking keywords</th><th style="text-align:right;">Their est. visits</th></tr></thead>
-            <tbody>
-              {rivals.map((c) => (
-                <tr>
-                  <td><a href={`https://${c.domain}/`} target="_blank" rel="noopener" style="color:var(--foreground);">{c.domain}</a></td>
-                  <td class="mw-num" style="text-align:right;">{n(c.shared)}</td>
-                  <td class="mw-num" style="text-align:right;">{c.avgPosition}</td>
-                  <td class="mw-num" style="text-align:right;">{n(c.keywords)}</td>
-                  <td class="mw-num" style="text-align:right;">{n(c.traffic)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <SourceBar
+        sources={[{ name: "DataForSEO", parts: [ago(seo.fetchedAt), seo.market, "shared with Overview"], stale }]}
+        about="DataForSEO lists the sites that rank for the most searches madewithwhat.net ranks for, with its own estimates of their positions and visits. Refreshing here also refreshes the Overview page."
+      />
+
+      <div class="comp-kpis">
+        <StatTile label="Competing sites" value={n(rivals.length)} hint={`${n(close.length)} close rivals, the rest big platforms`} />
+        <StatTile label="Closest rival" value={close[0]?.domain ?? "—"} hint={close[0] ? `${close[0].overlap.toFixed(2)}% of its rankings are ours too` : "none above 0.1% overlap"} />
+        <StatTile label="Most shared searches" value={mostShared?.domain ?? "—"} hint={mostShared ? `${n(mostShared.shared)} searches in common` : ""} />
+        <StatTile label="Our average position" value={ourAvg !== null ? ourAvg.toFixed(1) : "—"}
+          delta={ourAvg !== null && rivalAvg !== null ? { text: rivalAvg.toFixed(1), good: null, vs: "theirs, on the same searches" } : null} />
+      </div>
+
+      <div id="comp-table"></div>
+      <script type="application/json" id="comp-data" set:html={JSON.stringify({ rivals, close: CLOSE })} />
     </>
   )}
 </AdminLayout>
 
 <script>
-  import { devCall, toast } from "../scripts/dev-actions";
+  import { devCall, esc, toast } from "../scripts/dev-actions";
+  import { createTable } from "../scripts/data-table";
 
-  // Refresh: free balance check first, then the paid fetch after a yes (as on the SEO page).
+  type Row = { domain: string; shared: number; avgPosition: number; keywords: number; traffic: number; overlap: number };
+  const n = (v: number) => v.toLocaleString("en-US");
+  const compact = (v: number) => v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v >= 1e4 ? `${Math.round(v / 1e3)}k` : n(v);
+
+  // Refresh: free balance check first, then the paid fetch after a yes (as on the Overview page).
   document.getElementById("seo-refresh")?.addEventListener("click", async (e) => {
     const btn = e.currentTarget as HTMLButtonElement;
+    const label = btn.innerHTML;
     btn.disabled = true;
     try {
       const { balance } = await devCall("seo-balance", undefined, "GET");
-      if (!confirm(`Fetch fresh data from DataForSEO? It costs about $0.25. Balance: $${Number(balance).toFixed(2)}.`)) return;
-      toast("Fetching from DataForSEO…");
+      if (!confirm(`Fetch fresh rankings from DataForSEO?\n\nIt costs about $0.25 (balance $${Number(balance).toFixed(2)}) and updates this page and the Overview.`)) return;
+      btn.textContent = "Fetching…";
+      toast("Fetching rankings from DataForSEO…");
       await devCall("seo-refresh", {});
       location.reload();
     } catch (err) {
       toast(`Refresh failed: ${(err as Error).message}`);
     } finally {
       btn.disabled = false;
+      btn.innerHTML = label;
     }
   });
+
+  const data = document.getElementById("comp-data");
+  const mount = document.getElementById("comp-table");
+  if (data && mount) {
+    const { rivals, close } = JSON.parse(data.textContent || "{}") as { rivals: Row[]; close: number };
+    const maxShared = Math.max(1, ...rivals.map((r) => r.shared));
+    const maxOverlap = Math.max(0.0001, ...rivals.map((r) => r.overlap));
+    const isClose = (r: Row) => r.overlap >= close;
+    const initial = (d: string) => esc(d.replace(/^www\./, "")[0]?.toUpperCase() || "?");
+    // A number with a thin bar behind it, scaled to the column's largest value.
+    const barCell = (value: string, pct: number, title: string) =>
+      `<span class="comp-bar" title="${esc(title)}"><span class="comp-bar-fill" style="width:${Math.max(2, pct).toFixed(1)}%"></span><span class="comp-bar-val">${value}</span></span>`;
+    createTable<Row>({
+      id: "competitors", mount, rows: rivals, rowKey: (r) => r.domain,
+      tabs: [
+        { key: "close", label: "Close rivals", count: rivals.filter(isClose).length, test: isClose },
+        { key: "all", label: "All sites", count: rivals.length },
+        { key: "platforms", label: "Big platforms", count: rivals.filter((r) => !isClose(r)).length, test: (r) => !isClose(r) },
+      ],
+      initial: { tab: "close", sort: "overlap", dir: "desc" },
+      search: { placeholder: "Search sites", text: (r) => r.domain },
+      columns: [
+        { key: "domain", label: "Site", fixed: true, sort: (r) => r.domain, render: (r) =>
+          `<span class="comp-site"><span class="comp-avatar" aria-hidden="true">${initial(r.domain)}</span><a href="https://${esc(r.domain)}/" target="_blank" rel="noopener" class="dt-strong">${esc(r.domain)}</a></span>` },
+        { key: "overlap", label: "Overlap", sort: (r) => r.overlap, render: (r) =>
+          barCell(`${r.overlap < 0.01 ? "<0.01" : r.overlap.toFixed(2)}%`, (100 * r.overlap) / maxOverlap, `${r.overlap.toFixed(3)}% of ${r.domain}'s rankings are searches madewithwhat.net ranks for too`) },
+        { key: "shared", label: "Shared searches", sort: (r) => r.shared, render: (r) =>
+          barCell(n(r.shared), (100 * r.shared) / maxShared, `${n(r.shared)} searches both sites rank for`) },
+        { key: "avgPosition", label: "Their avg. position", align: "right", sort: (r) => r.avgPosition, render: (r) => `<span class="tabular-nums">${r.avgPosition}</span>` },
+        { key: "keywords", label: "Their rankings", align: "right", sort: (r) => r.keywords, render: (r) => `<span class="tabular-nums" title="${n(r.keywords)}">${compact(r.keywords)}</span>` },
+        { key: "traffic", label: "Their est. visits", align: "right", sort: (r) => r.traffic, render: (r) => `<span class="tabular-nums dt-muted" title="${n(r.traffic)} a month (DataForSEO estimate)">${compact(r.traffic)}</span>` },
+      ],
+      note: (q, total) => q.tab === "close"
+        ? `${n(total)} site${total === 1 ? "" : "s"} where at least ${close}% of their rankings overlap with ours: the ones to study.`
+        : q.tab === "platforms" ? `Huge sites that share searches with us by size, not by subject.` : `${n(total)} sites`,
+      empty: () => "No sites match.",
+    });
+  }
 </script>
+
+<style>
+  .comp-empty { padding: 28px; max-width: 640px; }
+  .comp-empty h2 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+  .comp-empty p { margin: 0; color: var(--muted-foreground); font-size: 14px; }
+  .comp-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .comp-kpis :global(.st-value) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  :global(.comp-site) { display: inline-flex; align-items: center; gap: 10px; }
+  :global(.comp-site a) { color: var(--foreground); text-decoration: none; }
+  :global(.comp-site a:hover) { text-decoration: underline; }
+  :global(.comp-avatar) { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--muted); color: var(--muted-foreground); font-size: 12px; font-weight: 600; flex: none; }
+  :global(.comp-bar) { position: relative; display: block; min-width: 120px; height: 24px; }
+  :global(.comp-bar-fill) { position: absolute; left: 0; top: 4px; bottom: 4px; border-radius: 4px; background: color-mix(in oklab, var(--foreground) 14%, transparent); }
+  :global(.comp-bar-val) { position: relative; display: block; padding: 0 8px; line-height: 24px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 1180px) { .comp-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .comp-kpis { grid-template-columns: minmax(0, 1fr); } }
+</style>

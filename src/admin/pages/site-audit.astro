@@ -4,9 +4,13 @@
 // (offline, about 30 s) and saves each run in workers/logs/seo/audit/; this page shows the
 // latest run and the history. Design: the "Site audit" artboard of the SEO dashboard canvas.
 import AdminLayout from "../layouts/AdminLayout.astro";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { icon } from "../lib/icons";
+import SeoNav from "../components/SeoNav.astro";
+import SourceBar from "../components/SourceBar.astro";
+import StatTile from "../components/StatTile.astro";
+import { ago } from "../lib/seo-section";
 
 type Page = { url: string; detail: string };
 type Issue = { id: string; name: string; why: string; severity: "error" | "warning" | "notice"; count: number; change: number | null; pages: Page[] };
@@ -16,6 +20,9 @@ type Report = Run & { previous: Run | null; issues: Issue[]; duplicateTitles: Ar
 const dir = join(process.cwd(), "workers", "logs", "seo", "audit");
 const runs = existsSync(dir) ? readdirSync(dir).filter((f) => /^\d{4}-.*\.json$/.test(f)).sort() : [];
 const audit = runs.length ? (JSON.parse(readFileSync(join(dir, runs.at(-1)!), "utf8")) as Report) : null;
+// The site was rebuilt after this crawl: the issues may be out of date.
+const builtAt = existsSync(join(process.cwd(), "dist", "index.html")) ? statSync(join(process.cwd(), "dist", "index.html")).mtime : null;
+const stale = !!(audit && builtAt && builtAt.getTime() > new Date(audit.at).getTime() + 60_000);
 const history = (existsSync(join(dir, "index.jsonl")) ? readFileSync(join(dir, "index.jsonl"), "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []).slice(-8) as Run[];
 
 const n = (v: number) => v.toLocaleString("en-US");
@@ -40,51 +47,83 @@ const maxErr = Math.max(1, ...history.map((h) => h.errors));
 const errBars = history.map((h, i) => {
   const W = 560, H = 150, top = 20, bottom = 22, gap = 14, bw = (W - gap * (history.length + 1)) / Math.max(1, history.length);
   const h2 = Math.round(((H - top - bottom) * h.errors) / maxErr);
-  return { x: gap + i * (bw + gap), y: H - bottom - h2, w: bw, h: h2, v: h.errors, label: new Date(h.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" }), W, H };
+  return { x: gap + i * (bw + gap), y: H - bottom - h2, w: bw, h: h2, v: h.errors, label: new Date(h.at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), W, H };
 });
 ---
 
-<AdminLayout title="Site audit" eyebrow="Site" description="Every page of the built site checked for broken links, redirect chains, duplicate titles, thin and orphan pages. Reads the last build (dist/), offline; it cannot measure speed." active="site-audit">
+<AdminLayout title="Site audit" eyebrow="Site" description="What search engines would trip on across the built site: broken links, redirect chains, duplicate titles, thin and orphan pages." active="site-audit">
   <Fragment slot="actions">
     <button class="dv-button dv-primary" type="button" id="audit-run"><Fragment set:html={icon("play")} />Run audit</button>
   </Fragment>
 
+  <SeoNav active="site-audit" />
+
   {!audit ? (
-    <section class="mw-card p-6"><p class="dv-muted-sm m-0">No audit yet. "Run audit" reads every page of the last build (about 30 seconds); run <code>bun run build</code> first if there is none.</p></section>
+    <section class="mw-card audit-empty">
+      <h2>No audit yet</h2>
+      <p>The audit reads every page of the last build, offline, in about 30 seconds. If there is no build yet, run <code>bun run build</code> first.</p>
+      <button class="dv-button dv-primary" type="button" data-audit-run>Run the first audit</button>
+    </section>
   ) : (
     <>
-      <p class="dv-muted-sm" style="margin:0 0 14px;">Last crawl {when(audit.at)} · {n(audit.pages)} pages and {n(audit.redirects)} redirects in {audit.seconds} s{prev && <> · compared with {when(prev.at)}</>}.</p>
+      <SourceBar
+        sources={[{ name: "Last crawl", parts: [ago(audit.at), `${n(audit.pages)} pages`, `${n(audit.redirects)} redirects`, `${audit.seconds} s`], stale }]}
+        about={`The audit reads the built site in dist/ offline, so it sees exactly what a deploy would publish; it cannot measure speed.${prev ? ` Changes are compared with the crawl of ${when(prev.at)}.` : ""}`}
+      />
+      {stale && (
+        <div class="mw-card audit-stale" role="status">
+          <Fragment set:html={icon("triangle-alert", "size-4")} />
+          <span>The site was rebuilt on {when(builtAt!.toISOString())}, after this crawl. Run the audit again to see the current issues.</span>
+        </div>
+      )}
 
       <div class="audit-tiles">
-        <div class="mw-card dv-tile" style="flex-direction:row; align-items:center; gap:14px;">
+        <div class="audit-health">
           <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label={`Site health ${audit.health} out of 100`}>
             <circle cx="32" cy="32" r="27" fill="none" stroke-width="6" style="stroke: var(--border)" />
             <circle cx="32" cy="32" r="27" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray={`${ring!.dash} 170`} transform="rotate(-90 32 32)" style={`stroke: ${ring!.tone}`} />
             <text x="32" y="37" text-anchor="middle" font-size="17" font-weight="700" style="fill: var(--foreground)">{audit.health}</text>
           </svg>
-          <div style="display:flex; flex-direction:column; gap:3px;"><span class="dv-tile-label">Site health</span><span class={`dv-tile-sub ${prev ? (audit.health >= prev.health ? "text-success" : "text-warning-foreground") : ""}`}>{prev ? `${audit.health - prev.health >= 0 ? "+" : "−"}${Math.abs(audit.health - prev.health)} since last crawl` : "first crawl"}</span></div>
+          <div style="display:flex; flex-direction:column; gap:3px;"><span class="audit-health-label">Site health</span><span class={`audit-health-sub ${prev ? (audit.health >= prev.health ? "text-success" : "text-warning-foreground") : ""}`}>{prev ? `${audit.health - prev.health >= 0 ? "+" : "−"}${Math.abs(audit.health - prev.health)} since last crawl` : "first crawl"}</span></div>
         </div>
-        {tiles.map((t) => (
-          <div class="mw-card dv-tile"><span class="dv-tile-label">{t.label}</span><span class={`dv-tile-value ${(t as { color?: string }).color ?? ""}`}>{t.value}</span><span class={`dv-tile-sub ${t.tone}`}>{(t as { text?: string }).text ?? t.sub}</span></div>
-        ))}
+        {tiles.map((t, i) => {
+          // Errors, Warnings and Notices open that tab of the issues table.
+          const tab = ["", "error", "warning", "notice"][i];
+          const d = (t as { text?: string; tone?: string }).text;
+          const good = t.tone === "text-success" ? true : t.tone === "text-warning-foreground" ? false : null;
+          return (
+            <StatTile label={t.label} value={t.value} tone={i === 1 && audit.errors ? "bad" : i === 2 && audit.warnings ? "warn" : ""}
+              delta={d && /^[+−]/.test(d) ? { text: d.replace(/ since last crawl$/, ""), good, vs: "since last crawl" } : null}
+              hint={d && !/^[+−]/.test(d) ? d : (t as { sub?: string }).sub}
+              data={tab ? { "show-tab": tab } : undefined} />
+          );
+        })}
       </div>
 
-      <h2 class="mt-6 mb-3 text-lg font-medium tracking-tight">Issues</h2>
+      <div class="audit-section-head">
+        <h2>Issues</h2>
+        <p>Click an issue to see its pages and how to fix them.</p>
+      </div>
       <div id="audit-issues"></div>
 
-      <section class="mw-card mt-6" id="audit-detail" hidden>
-        <div class="mw-card-head" style="justify-content:space-between;">
-          <div style="display:flex; flex-direction:column; gap:4px;"><h2 class="dv-card-title" id="detail-title"></h2><p class="dv-muted-sm m-0" id="detail-why"></p></div>
+      <section class="mw-card mt-6" id="audit-detail" hidden aria-live="polite">
+        <div class="mw-card-head audit-detail-head">
+          <div style="display:flex; flex-direction:column; gap:4px; min-width:0;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><span id="detail-pill"></span><h2 class="dv-card-title" id="detail-title"></h2></div>
+            <p class="dv-muted-sm m-0" id="detail-why"></p>
+          </div>
+          <div class="audit-detail-actions">
+            <a class="dv-button dv-primary" id="detail-fix" hidden></a>
+            <button class="dv-button" type="button" id="detail-copy">Copy URLs</button>
+            <button class="dv-button" type="button" id="detail-close" aria-label="Close"><Fragment set:html={icon("x")} /></button>
+          </div>
+        </div>
+        <div id="detail-views" class="audit-views" hidden>
+          <button type="button" data-view="groups" aria-selected="true">By title</button>
+          <button type="button" data-view="pages" aria-selected="false">All pages</button>
         </div>
         <div id="audit-pages"></div>
       </section>
-
-      {audit.duplicateTitles.length > 0 && (
-        <>
-          <h2 class="mt-6 mb-3 text-lg font-medium tracking-tight">Duplicate title tags, by title</h2>
-          <div id="audit-dups"></div>
-        </>
-      )}
 
       {errBars.length > 1 && (
         <section class="mw-card mt-6 seo-chart" style="max-width:720px;">
@@ -101,7 +140,7 @@ const errBars = history.map((h, i) => {
           </svg>
         </section>
       )}
-      <script type="application/json" id="audit-data" set:html={JSON.stringify({ issues: audit.issues, dups: audit.duplicateTitles })} />
+      <script type="application/json" id="audit-data" set:html={JSON.stringify({ issues: audit.issues })} />
     </>
   )}
 </AdminLayout>
@@ -112,6 +151,7 @@ const errBars = history.map((h, i) => {
 
   type Page = { url: string; detail: string };
   type Issue = { id: string; name: string; why: string; severity: "error" | "warning" | "notice"; count: number; change: number | null; pages: Page[] };
+  type Group = { key: string; urls: string[] };
   const n = (v: number) => v.toLocaleString("en-US");
   const PILL = { error: "dv-pill dv-pill-bad", warning: "dv-pill dv-pill-warn", notice: "dv-pill dv-pill-info" } as const;
   const LABEL = { error: "Error", warning: "Warning", notice: "Notice" } as const;
@@ -121,13 +161,36 @@ const errBars = history.map((h, i) => {
     "thin-pages": ["/admin/jobs/", "Write descriptions"], "redirect-chains": ["/admin/redirects/", "Redirects"],
     "redirect-broken": ["/admin/redirects/", "Redirects"], "long-titles": ["/admin/jobs/", "Fix SEO with AI"],
   };
+  // The name of each issue's detail column (workers/utils/site-audit.mjs fills it).
+  const DETAIL: Record<string, string> = {
+    "broken-links": "Broken links on the page", "redirect-chains": "Chain", "redirect-broken": "Redirects to",
+    "canonical-redirect": "Canonical URL", "duplicate-titles": "Shared title", "thin-pages": "Words",
+    "meta-description": "Meta description", h1: "H1 headings", "duplicate-descriptions": "Shared description",
+    "long-titles": "Title length", "img-alt": "Images without alt",
+  };
+  // Issues about pages sharing a text: shown grouped by that text first.
+  const GROUPED: Record<string, string> = { "duplicate-titles": "title", "duplicate-descriptions": "description" };
+  // A link to the page's editor, where the admin has one.
+  const editUrl = (url: string) => { const m = url.match(/^\/blog\/([^/]+)\/$/); return m ? `/admin/edit/?type=article&id=${encodeURIComponent(m[1])}` : ""; };
+  const pageCell = (url: string, cls = "dt-strong") => {
+    const edit = editUrl(url);
+    return `<span class="audit-page"><a href="${esc(url)}" target="_blank" rel="noopener" class="${cls}">${esc(url)}</a>${edit ? `<a href="${esc(edit)}" class="dv-link audit-edit">Edit</a>` : ""}</span>`;
+  };
 
+  // Scroll a section to just under the sticky top bar.
+  const scrollTo = (el: HTMLElement) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: "smooth" });
+
+  // Run audit: the button shows the time running until the crawl is saved, then the page reloads.
+  document.querySelector("[data-audit-run]")?.addEventListener("click", () => document.getElementById("audit-run")?.click());
   document.getElementById("audit-run")?.addEventListener("click", async (e) => {
     const btn = e.currentTarget as HTMLButtonElement;
+    const label = btn.innerHTML, started = Date.now();
     btn.disabled = true;
+    const tick = () => { btn.textContent = `Running… ${Math.round((Date.now() - started) / 1000)} s`; };
+    tick();
+    const timer = setInterval(tick, 1000);
     try {
       const r = await devCall("job-start", { job: "site-audit" });
-      toast("Audit started: reading every page of the last build (about 30 seconds).");
       for (let offset = 0; ;) {
         await new Promise((res) => setTimeout(res, 2000));
         const log = await devCall("job-log", undefined, "GET", `?unit=${encodeURIComponent(r.unit)}&offset=${offset}`);
@@ -136,38 +199,110 @@ const errBars = history.map((h, i) => {
       }
       location.reload();
     } catch (err) {
+      clearInterval(timer);
       toast(`Audit failed: ${(err as Error).message}`);
+      btn.innerHTML = label;
       btn.disabled = false;
     }
   });
 
   const data = document.getElementById("audit-data");
   if (data) {
-    const { issues, dups } = JSON.parse(data.textContent || "{}") as { issues: Issue[]; dups: Array<{ title: string; count: number; urls: string[] }> };
+    const { issues } = JSON.parse(data.textContent || "{}") as { issues: Issue[] };
     const found = issues.filter((i) => i.count > 0);
     const bySev = (s: string) => found.filter((i) => i.severity === s);
     const detail = document.getElementById("audit-detail")!;
-    let pagesTable: ReturnType<typeof createTable<Page>> | null = null;
+    const mount = document.getElementById("audit-pages")!;
+    const views = document.getElementById("detail-views")!;
+    const issuesMount = document.getElementById("audit-issues")!;
+    let open: Issue | null = null;
+    let view: "groups" | "pages" = "groups";
 
-    function openIssue(i: Issue) {
-      detail.hidden = false;
-      document.getElementById("detail-title")!.textContent = `${i.name} · ${n(i.count)} page${i.count === 1 ? "" : "s"}`;
-      document.getElementById("detail-why")!.textContent = i.why + (i.count > i.pages.length ? `. Showing the first ${n(i.pages.length)}.` : ".");
-      const mount = document.getElementById("audit-pages")!;
+    const markRow = () => issuesMount.querySelectorAll<HTMLTableRowElement>("tbody tr[data-key]").forEach((tr) => {
+      if (open && tr.dataset.key === open.id) tr.setAttribute("aria-selected", "true"); else tr.removeAttribute("aria-selected");
+    });
+
+    function drawPages(i: Issue) {
       mount.replaceChildren();
-      pagesTable = createTable<Page>({
+      const withDetail = i.pages.some((p) => p.detail);
+      createTable<Page>({
         id: "audit-pages", mount, rows: i.pages, rowKey: (p) => `${p.url}|${p.detail}`,
         search: { placeholder: "Search pages", text: (p) => `${p.url} ${p.detail}` },
         columns: [
-          { key: "url", label: "Page", fixed: true, render: (p) => `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="dt-strong">${esc(p.url)}</a>` },
-          { key: "detail", label: "Detail", render: (p) => `<span class="dt-sub" style="max-width:640px;display:block;">${esc(p.detail || "—")}</span>` },
+          { key: "url", label: "Page", fixed: true, render: (p) => pageCell(p.url) },
+          ...(withDetail ? [{ key: "detail", label: DETAIL[i.id] ?? "Detail", render: (p: Page) => `<span class="dt-sub audit-detail-text" title="${esc(p.detail)}">${esc(p.detail || "—")}</span>` }] : []),
         ],
       });
-      detail.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
+    function drawGroups(i: Issue, what: string) {
+      mount.replaceChildren();
+      const by = new Map<string, string[]>();
+      for (const p of i.pages) by.set(p.detail, [...(by.get(p.detail) ?? []), p.url]);
+      const groups: Group[] = [...by].map(([key, urls]) => ({ key, urls })).sort((a, b) => b.urls.length - a.urls.length);
+      createTable<Group>({
+        id: "audit-groups", mount, rows: groups, rowKey: (g) => g.key,
+        search: { placeholder: `Search ${what}s and pages`, text: (g) => `${g.key} ${g.urls.join(" ")}` },
+        note: (_q, total) => `${n(total)} ${what}s shared by ${n(i.pages.length)} pages`,
+        columns: [
+          { key: "key", label: what[0].toUpperCase() + what.slice(1), fixed: true, render: (g) => `<span class="dt-strong audit-detail-text">${esc(g.key)}</span>` },
+          { key: "count", label: "Pages", align: "right", sort: (g) => g.urls.length, render: (g) => n(g.urls.length) },
+          { key: "urls", label: "Pages sharing it", render: (g) => `<details class="audit-urls"><summary>${g.urls.slice(0, 2).map((u) => esc(u)).join(", ")}${g.urls.length > 2 ? ` <span class="dt-muted">and ${n(g.urls.length - 2)} more</span>` : ""}</summary><div>${g.urls.map((u) => pageCell(u, "dt-sub")).join("")}</div></details>` },
+        ],
+      });
+    }
+
+    function draw() {
+      if (!open) return;
+      const what = GROUPED[open.id];
+      views.hidden = !what;
+      if (what) {
+        const [g, p] = views.querySelectorAll<HTMLButtonElement>("[data-view]");
+        g.textContent = `By ${what}`;
+        g.setAttribute("aria-selected", String(view === "groups"));
+        p.setAttribute("aria-selected", String(view === "pages"));
+      }
+      if (what && view === "groups") drawGroups(open, what); else drawPages(open);
+    }
+
+    function openIssue(i: Issue, scroll: boolean) {
+      open = i;
+      view = "groups";
+      detail.hidden = false;
+      document.getElementById("detail-pill")!.innerHTML = `<span class="${PILL[i.severity]}">${LABEL[i.severity]}</span>`;
+      document.getElementById("detail-title")!.textContent = `${i.name} · ${n(i.count)} page${i.count === 1 ? "" : "s"}`;
+      document.getElementById("detail-why")!.textContent = i.why + (i.count > i.pages.length ? `. Showing the first ${n(i.pages.length)}.` : ".");
+      const fix = document.getElementById("detail-fix") as HTMLAnchorElement;
+      fix.hidden = !FIX[i.id];
+      if (FIX[i.id]) { fix.href = FIX[i.id][0]; fix.textContent = FIX[i.id][1]; }
+      history.replaceState(null, "", `#${i.id}`);
+      markRow();
+      draw();
+      if (scroll) scrollTo(detail);
+    }
+
+    views.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-view]");
+      if (b && open) { view = b.dataset.view as typeof view; draw(); }
+    });
+    document.getElementById("detail-close")!.addEventListener("click", () => {
+      open = null;
+      detail.hidden = true;
+      history.replaceState(null, "", location.pathname);
+      markRow();
+      scrollTo(issuesMount);
+    });
+    document.getElementById("detail-copy")!.addEventListener("click", async () => {
+      if (!open) return;
+      const urls = [...new Set(open.pages.map((p) => new URL(p.url, "https://madewithwhat.net").href))];
+      try {
+        await navigator.clipboard.writeText(urls.join("\n"));
+        toast(`Copied ${n(urls.length)} URL${urls.length === 1 ? "" : "s"}.`);
+      } catch { toast("The browser did not allow copying."); }
+    });
+
     createTable<Issue>({
-      id: "audit-issues", mount: document.getElementById("audit-issues")!, rows: found, rowKey: (i) => i.id,
+      id: "audit-issues", mount: issuesMount, rows: found, rowKey: (i) => i.id,
       tabs: [
         { key: "all", label: "All issues", count: found.length },
         { key: "error", label: "Errors", count: bySev("error").length, test: (i) => i.severity === "error" },
@@ -179,29 +314,55 @@ const errBars = history.map((h, i) => {
         { key: "severity", label: "Severity", sort: (i) => ["error", "warning", "notice"].indexOf(i.severity), render: (i) => `<span class="${PILL[i.severity]}">${LABEL[i.severity]}</span>` },
         { key: "count", label: "Pages", align: "right", sort: (i) => i.count, render: (i) => n(i.count) },
         { key: "change", label: "Since last crawl", align: "right", sort: (i) => i.change ?? 0, render: (i) => i.change === null ? `<span class="dt-muted">—</span>` : i.change === 0 ? `<span class="dt-muted">0</span>` : `<span class="${i.change < 0 ? "text-success" : "text-warning-foreground"}">${i.change > 0 ? "+" : "−"}${n(Math.abs(i.change))}</span>` },
-        { key: "fix", label: "Fix", render: (i) => FIX[i.id] ? `<a href="${FIX[i.id][0]}" class="dv-link">${FIX[i.id][1]}</a>` : `<span class="dt-muted">View pages</span>` },
+        { key: "fix", label: "Fix with", render: (i) => FIX[i.id] ? `<a href="${FIX[i.id][0]}" class="dv-link">${FIX[i.id][1]}</a>` : `<span class="dt-muted">—</span>` },
+        { key: "open", label: "", render: (i) => `<span class="audit-open">View pages ${"\u203a"}</span>` },
       ],
-      onRowClick: (i) => openIssue(i),
+      onRowClick: (i) => openIssue(i, true),
+      after: markRow,
       empty: () => "Nothing to fix.",
     });
-    const first = bySev("error")[0] ?? found[0];
-    if (first && location.hash !== "#none") openIssue(first);
 
-    const dupMount = document.getElementById("audit-dups");
-    if (dupMount) createTable<{ title: string; count: number; urls: string[] }>({
-      id: "audit-dups", mount: dupMount, rows: dups, rowKey: (d) => d.title,
-      search: { placeholder: "Search titles", text: (d) => `${d.title} ${d.urls.join(" ")}` },
-      columns: [
-        { key: "title", label: "Title tag", fixed: true, render: (d) => `<span class="dt-strong">${esc(d.title)}</span>` },
-        { key: "count", label: "Pages", align: "right", sort: (d) => d.count, render: (d) => n(d.count) },
-        { key: "urls", label: "Pages sharing it", render: (d) => `<div style="display:flex;flex-direction:column;gap:2px;">${d.urls.slice(0, 3).map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener" class="dt-sub">${esc(u)}</a>`).join("")}${d.count > 3 ? `<span class="dt-muted">and ${n(d.count - 3)} more</span>` : ""}</div>` },
-      ],
-    });
+    // The tiles open their tab of the table.
+    document.querySelectorAll<HTMLButtonElement>("[data-show-tab]").forEach((b) => b.addEventListener("click", () => {
+      issuesMount.querySelector<HTMLButtonElement>(`[data-tab="${b.dataset.showTab}"]`)?.click();
+      scrollTo(issuesMount);
+    }));
+
+    // Open the issue in the address (#broken-links), else the first error; no scrolling on load.
+    const fromHash = found.find((i) => `#${i.id}` === location.hash);
+    const first = fromHash ?? bySev("error")[0] ?? found[0];
+    if (first && location.hash !== "#none") openIssue(first, !!fromHash);
   }
 </script>
 
 <style>
-  .audit-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 8px; }
+  .audit-health { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: 0 1px 2px rgb(0 0 0 / .04); }
+  .audit-health-label { font-size: 13px; font-weight: 500; color: var(--muted-foreground); }
+  .audit-health-sub { font-size: 12px; font-weight: 600; }
+  .audit-empty { padding: 28px; max-width: 640px; }
+  .audit-empty h2 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+  .audit-empty p { margin: 0 0 16px; color: var(--muted-foreground); font-size: 14px; }
+  .audit-section-head { margin: 28px 0 12px; }
+  .audit-section-head h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+  .audit-section-head p { margin: 4px 0 0; font-size: 13px; color: var(--muted-foreground); }
+  .audit-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 8px; }
+  .audit-tile-link { text-align: left; cursor: pointer; font: inherit; color: inherit; transition: border-color .15s, background-color .15s; }
+  .audit-tile-link:hover { border-color: var(--ring); background: color-mix(in oklab, var(--muted) 40%, transparent); }
+  .audit-tile-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .audit-stale { display: flex; align-items: center; gap: 10px; padding: 10px 14px; margin: 0 0 14px; font-size: 13px; border-color: color-mix(in oklab, var(--warning) 50%, var(--border)); }
+  .audit-stale :global(svg) { color: var(--warning-foreground); flex: none; }
+  .audit-detail-head { justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .audit-detail-actions { display: flex; gap: 8px; flex: none; }
+  .audit-views { display: flex; gap: 4px; padding: 0 16px 8px; }
+  .audit-views button { font-size: 13px; padding: 4px 10px; border-radius: 6px; color: var(--muted-foreground); }
+  .audit-views button[aria-selected="true"] { background: var(--muted); color: var(--foreground); font-weight: 500; }
+  :global(.audit-open) { color: var(--muted-foreground); font-size: 12px; white-space: nowrap; }
+  :global(tr[aria-selected="true"] .audit-open) { color: var(--foreground); font-weight: 500; }
+  :global(.audit-page) { display: inline-flex; align-items: baseline; gap: 10px; }
+  :global(.audit-edit) { font-size: 12px; }
+  :global(.audit-detail-text) { max-width: 560px; display: block; white-space: normal; overflow-wrap: anywhere; }
+  :global(.audit-urls summary) { cursor: pointer; font-size: 12px; color: var(--muted-foreground); }
+  :global(.audit-urls[open] > div) { display: flex; flex-direction: column; gap: 3px; padding-top: 6px; }
   .seo-svg { display: block; width: 100%; height: auto; padding: 4px 16px 12px; }
   .seo-base { stroke: var(--border); stroke-width: 1; }
   .seo-fill { fill: var(--primary); }

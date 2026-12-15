@@ -1,0 +1,66 @@
+---
+// A compact single-series column chart for the SEO section (one measure, one axis): thin
+// columns with rounded tops, a quiet baseline, the latest value labelled, every value on
+// hover or keyboard focus. A period still running ("so far") is drawn lighter.
+interface Item { label: string; value: number; tip: string; partial?: boolean }
+interface Props { title: string; items: Item[]; note?: string; height?: number; format?: (v: number) => string }
+const { title, items, note, height = 132 } = Astro.props;
+const fmt = Astro.props.format ?? ((v: number) => v.toLocaleString("en-US"));
+const max = Math.max(1, ...items.map((i) => i.value));
+// A rounded scale top, so the gridline reads as a number.
+const step = 10 ** Math.floor(Math.log10(max));
+const top = Math.ceil(max / step) * step;
+const last = items.length - 1;
+---
+
+<section class="cc-card">
+  <header class="cc-head">
+    <h2>{title}</h2>
+    {note && <span>{note}</span>}
+  </header>
+  {items.length === 0 ? (
+    <p class="cc-empty">No data yet.</p>
+  ) : (
+    <div class="cc-plot" style={`--h:${height}px`} role="img" aria-label={`${title}: ${items.map((i) => i.tip).join("; ")}`}>
+      <span class="cc-grid" aria-hidden="true"><span>{fmt(top)}</span></span>
+      <span class="cc-grid is-mid" aria-hidden="true"><span>{fmt(top / 2)}</span></span>
+      <div class="cc-cols">
+        {items.map((it, i) => {
+          const pct = Math.max(it.value ? 2 : 0, (it.value / top) * 100);
+          return (
+          <div class="cc-col" tabindex="0" data-tip={it.tip} aria-label={it.tip}>
+            {i === last && <span class="cc-val" style={`bottom:calc(${pct}% + 4px)`}>{fmt(it.value)}</span>}
+            <span class={`cc-bar ${it.partial ? "is-partial" : ""} ${i === last ? "is-last" : ""}`} style={`height:${pct}%`}></span>
+            <span class="cc-label">{it.label}</span>
+          </div>
+          );
+        })}
+      </div>
+    </div>
+  )}
+</section>
+
+<style>
+  .cc-card { min-width: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 16px 18px 12px; box-shadow: 0 1px 2px rgb(0 0 0 / .04); }
+  .cc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .cc-head h2 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+  .cc-head span { font-size: 12px; color: var(--muted-foreground); }
+  .cc-empty { margin: 0; font-size: 13px; color: var(--muted-foreground); }
+  .cc-plot { position: relative; height: calc(var(--h) + 22px); padding-left: 36px; }
+  .cc-grid { position: absolute; left: 0; right: 0; top: 0; border-top: 1px dashed color-mix(in oklab, var(--border) 80%, transparent); }
+  .cc-grid.is-mid { top: calc(var(--h) / 2); }
+  .cc-grid span { position: absolute; left: 0; top: -7px; font-size: 10px; line-height: 1; color: var(--muted-foreground); font-variant-numeric: tabular-nums; background: var(--card); padding-right: 4px; }
+  .cc-cols { position: relative; display: flex; align-items: stretch; gap: 6px; height: 100%; }
+  .cc-col { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: var(--h); border-bottom: 1px solid var(--border); outline: none; }
+  .cc-bar { width: min(100%, 22px); border-radius: 4px 4px 0 0; background: color-mix(in oklab, var(--foreground) 32%, transparent); transition: background-color .15s; }
+  .cc-bar.is-last { background: color-mix(in oklab, var(--foreground) 78%, transparent); }
+  .cc-bar.is-partial { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--foreground) 55%, transparent) 0 3px, color-mix(in oklab, var(--foreground) 22%, transparent) 3px 6px); }
+  .cc-col:hover .cc-bar, .cc-col:focus-visible .cc-bar { background: var(--foreground); }
+  .cc-val { position: absolute; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cc-label { position: absolute; top: calc(100% + 6px); font-size: 11px; color: var(--muted-foreground); white-space: nowrap; }
+  .cc-col::after { content: attr(data-tip); position: absolute; z-index: 10; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 240px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--popover); color: var(--popover-foreground); font-size: 12px; line-height: 1.4; box-shadow: 0 6px 18px rgb(0 0 0 / .18); opacity: 0; pointer-events: none; transition: opacity .12s; white-space: normal; }
+  .cc-col:hover::after, .cc-col:focus-visible::after { opacity: 1; }
+  .cc-col:first-child::after { left: 0; transform: none; }
+  .cc-col:last-child::after { left: auto; right: 0; transform: none; }
+  .cc-col:focus-visible { box-shadow: inset 0 -2px 0 var(--ring); }
+</style>

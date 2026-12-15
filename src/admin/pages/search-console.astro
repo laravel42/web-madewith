@@ -4,11 +4,18 @@
 // account in GSC_SERVICE_ACCOUNT_FILE and saves workers/logs/seo/gsc/report-<days>.json;
 // "Refresh" fetches it again (free). Design: the "Search Console" artboard of the SEO dashboard canvas.
 import AdminLayout from "../layouts/AdminLayout.astro";
+// Rendered per request (dev only, never built), so the ?days= range reaches the page.
+export const prerender = false;
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { envValue } from "../api/seo.mjs";
+import { oauthStatus, redirectUri } from "../api/gsc-oauth.mjs";
 import { icon } from "../lib/icons";
+import SeoNav from "../components/SeoNav.astro";
+import SourceBar from "../components/SourceBar.astro";
+import StatTile from "../components/StatTile.astro";
+import { ago } from "../lib/seo-section";
 
 type Row = { clicks: number; impressions: number; ctr: number; position: number };
 type Totals = { clicks: number; impressions: number; ctr: number; position: number | null };
@@ -26,8 +33,13 @@ const ROOT = process.cwd();
 const RANGES = [7, 28, 90, 365];
 const days = RANGES.includes(Number(Astro.url.searchParams.get("days"))) ? Number(Astro.url.searchParams.get("days")) : 28;
 const keyFile = envValue(ROOT, "GSC_SERVICE_ACCOUNT_FILE").replace(/^~/, homedir());
-const site = envValue(ROOT, "GSC_SITE");
-const connected = !!keyFile && existsSync(keyFile) && !!site;
+// Two ways in: "Connect with Google" (src/admin/api/gsc-oauth.mjs), else a service account in .env.
+const google = oauthStatus();
+const viaGoogle = google.connected && !!google.site;
+const viaKey = !!keyFile && existsSync(keyFile) && !!envValue(ROOT, "GSC_SITE");
+const site = viaGoogle ? google.site : envValue(ROOT, "GSC_SITE");
+const connected = viaGoogle || viaKey;
+const redirect = redirectUri(Astro.url.origin);
 const file = join(ROOT, "workers", "logs", "seo", "gsc", `report-${days}.json`);
 const report = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as Report) : null;
 
@@ -47,6 +59,10 @@ function change(now: number | null, before: number | null, kind: "count" | "ctr"
   return { text: `${pct >= 0 ? "+" : "−"}${Math.abs(pct)}%`, tone: pct >= 0 ? "text-success" : "text-warning-foreground" };
 }
 const t = report?.totals, p = report?.previousTotals;
+// The connect flow's three steps: an OAuth client, the Google sign-in, the property.
+const step = google.connected ? 3 : google.hasClient ? 2 : 1;
+const STEPS = ["Create a Google client", "Sign in with Google", "Pick the property"];
+const rangeLabel = (d: number) => d === 365 ? "12 months" : d === 90 ? "3 months" : `${d} days`;
 const tiles = report && t && p ? [
   { label: "Clicks", value: n(t.clicks), ...change(t.clicks, p.clicks, "count") },
   { label: "Impressions", value: n(t.impressions), ...change(t.impressions, p.impressions, "count") },
@@ -90,42 +106,123 @@ const tableRows = report ? [
 const counts = report ? { queries: report.queries.length, pages: report.pages.length, opportunities: report.opportunities.length, countries: report.countries.length, devices: report.devices.length } : null;
 ---
 
-<AdminLayout title="Search Console" eyebrow="Site" description={`Clicks, impressions and positions straight from Google Search Console${site ? ` for ${site}` : ""}. Google's data lags two to three days.`} active="search-console">
+<AdminLayout title="Search Console" eyebrow="Site" description="Real clicks, impressions and positions from Google, and which pages and searches bring them." active="search-console">
   <Fragment slot="actions">
     {connected && (
       <>
         <nav class="gsc-range" aria-label="Date range">
-          {RANGES.map((d) => <a href={`?days=${d}`} aria-current={d === days ? "page" : undefined}>{d === 365 ? "12 months" : d === 90 ? "3 months" : `${d} days`}</a>)}
+          {RANGES.map((d) => <a href={`?days=${d}`} aria-current={d === days ? "page" : undefined}>{rangeLabel(d)}</a>)}
         </nav>
         <button class="dv-button dv-primary" type="button" id="gsc-refresh" data-days={days}><Fragment set:html={icon("refresh-cw")} />Refresh</button>
       </>
     )}
   </Fragment>
 
-  {!connected ? (
-    <section class="mw-card p-6" style="max-width:760px;">
-      <h2 class="dv-card-title" style="margin:0 0 10px;">Connect Search Console</h2>
-      <p class="dv-muted-sm" style="margin:0 0 14px;">This page reads Google Search Console with a service account, a robot Google account with read access to the property. Set one up once:</p>
-      <ol class="gsc-steps">
-        <li>In the Google Cloud console, create a service account in any project, enable the <strong>Google Search Console API</strong> for that project, and download a <strong>JSON key</strong> for the account.</li>
-        <li>In Search Console, open the property{site && <> <code>{site}</code></>}, go to <strong>Settings → Users and permissions</strong>, and add the service account's email as a user (Restricted is enough).</li>
-        <li>Save the key as <code>~/.config/madewith/gsc-service-account.json</code> and set <code>GSC_SERVICE_ACCOUNT_FILE</code> to that path in <code>.env</code>{site ? <> (<code>GSC_SITE</code> is already set)</> : <>, with <code>GSC_SITE=sc-domain:madewithwhat.net</code></>}.</li>
-        <li>Reload this page and press <strong>Refresh</strong>. The same key also lets deploys resubmit the sitemap to Google.</li>
+  <SeoNav active="search-console" />
+
+  <div class="mw-card gsc-alert" role="alert" id="gsc-error" hidden><Fragment set:html={icon("triangle-alert", "size-4")} /><span></span></div>
+
+  {(!connected || (google.connected && !google.site)) ? (
+    <section class="mw-card gsc-connect">
+      <header class="gsc-connect-head">
+        <h2>Connect Search Console</h2>
+        <p>Google's own numbers for madewithwhat.net: real clicks and impressions, the searches behind them, and whether an edit helped. Setup takes about three minutes, once.</p>
+      </header>
+      <ol class="gsc-stepper" aria-label="Setup steps">
+        {STEPS.map((label, i) => (
+          <li class={i + 1 < step ? "is-done" : i + 1 === step ? "is-current" : ""} aria-current={i + 1 === step ? "step" : undefined}>
+            <span class="gsc-step-dot">{i + 1 < step ? <Fragment set:html={icon("check", "size-3.5")} /> : i + 1}</span>
+            <span>{label}</span>
+          </li>
+        ))}
       </ol>
+
+      <div class="gsc-connect-body">
+        {google.connected ? (
+          <>
+            <p class="gsc-lead">Signed in as <strong>{google.email || "your Google account"}</strong>. Which property should this page read?</p>
+            <div class="gsc-form-row">
+              <select class="dv-input" id="gsc-site-select" aria-label="Search Console property"><option>Loading your properties…</option></select>
+              <button class="dv-button dv-primary" type="button" id="gsc-site-save">Use this property</button>
+            </div>
+          </>
+        ) : google.hasClient ? (
+          <>
+            <p class="gsc-lead">Sign in with the Google account that can see madewithwhat.net in Search Console. Google asks you to allow read-only access.</p>
+            <button class="dv-button dv-primary gsc-google" type="button" id="gsc-connect"><Fragment set:html={icon("globe")} />Connect with Google</button>
+            <p class="gsc-fine">Using client <code>{google.clientId.slice(0, 18)}…</code> · <button type="button" class="dv-link" id="gsc-client-change">Use another client</button></p>
+          </>
+        ) : null}
+
+        <div id="gsc-client" hidden={google.hasClient}>
+          <p class="gsc-lead">Google lets an app read Search Console only through an OAuth client of your own. Make one in the <a class="dv-link" href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud console</a>:</p>
+          <ol class="gsc-steps">
+            <li>Create a project (any name), or pick one you have.</li>
+            <li>In <strong>APIs &amp; Services → Library</strong>, open <strong>Google Search Console API</strong> and press <strong>Enable</strong>.</li>
+            <li>In <strong>Google Auth Platform</strong>, press <strong>Get started</strong>: app name "MadeWith admin", your email. For the audience pick <strong>Internal</strong> if your account is a Google Workspace account; otherwise pick <strong>External</strong>, then under <strong>Audience</strong> press <strong>Publish app</strong> (an app left in Testing is signed out by Google after 7 days).</li>
+            <li>In <strong>Clients</strong>, create a client of type <strong>Web application</strong> and add this under <strong>Authorized redirect URIs</strong>:
+              <div class="gsc-copy"><code id="gsc-redirect">{redirect}</code><button type="button" class="dv-button" id="gsc-redirect-copy">Copy</button></div>
+            </li>
+            <li>Paste the client ID and secret Google shows:</li>
+          </ol>
+          <div class="gsc-fields">
+            <label for="gsc-client-id"><span>Client ID</span><input class="dv-input" id="gsc-client-id" autocomplete="off" spellcheck="false" placeholder="….apps.googleusercontent.com" value={google.clientId} /></label>
+            <label for="gsc-client-secret"><span>Client secret</span><input class="dv-input" id="gsc-client-secret" type="password" autocomplete="off" spellcheck="false" placeholder="GOCSPX-…" /></label>
+            <button class="dv-button dv-primary" type="button" id="gsc-client-save">Save and sign in</button>
+          </div>
+          <p class="gsc-fine">Kept on this computer only, in <code>~/.config/madewith/gsc-oauth.json</code>.</p>
+        </div>
+
+        {!google.connected && (
+          <details class="gsc-alt">
+            <summary>Use a service account instead</summary>
+            <ol class="gsc-steps">
+              <li>In the Google Cloud console, create a service account in any project, enable the <strong>Google Search Console API</strong> for that project, and download a <strong>JSON key</strong> for the account.</li>
+              <li>In Search Console, open the property{site && <> <code>{site}</code></>}, go to <strong>Settings → Users and permissions</strong>, and add the service account's email as a user (Restricted is enough).</li>
+              <li>Save the key as <code>~/.config/madewith/gsc-service-account.json</code> and set <code>GSC_SERVICE_ACCOUNT_FILE</code> to that path in <code>.env</code>{site ? <> (<code>GSC_SITE</code> is already set)</> : <>, with <code>GSC_SITE=sc-domain:madewithwhat.net</code></>}. The same key also lets deploys resubmit the sitemap to Google.</li>
+            </ol>
+          </details>
+        )}
+      </div>
     </section>
-  ) : !report ? (
-    <section class="mw-card p-6"><p class="dv-muted-sm m-0">No report for the last {days} days yet. "Refresh" fetches it from Google (free, about a minute).</p></section>
   ) : (
     <>
-      <p class="dv-muted-sm" style="margin:0 0 14px;">{fmtDay(report.period.start)} to {fmtDay(report.period.end)}, compared with {fmtDay(report.previous.start)} to {fmtDay(report.previous.end)} · fetched {new Date(report.fetchedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}.</p>
-      <div class="dv-tiles">
-        {tiles.map((x) => <div class="mw-card dv-tile"><span class="dv-tile-label">{x.label}</span><span class="dv-tile-value">{x.value}</span><span class={`dv-tile-sub ${x.tone}`}>{x.text}{x.tone && <span class="text-muted-foreground"> vs previous {days} days</span>}</span></div>)}
+      <div class="gsc-meta">
+        <SourceBar
+          sources={[{ name: "Search Console", parts: [site, report ? `fetched ${ago(report.fetchedAt)}` : "no report yet", ...(report ? [`${fmtDay(report.period.start)} – ${fmtDay(report.period.end)}`] : [])],
+            stale: !!report && Date.now() - new Date(report.fetchedAt).getTime() > 7 * 86_400_000 }]}
+          about={`Google's own data, read from the Search Console API${viaGoogle ? ` as ${google.email || "your Google account"}` : " with a service account"}. It lags two to three days, so each period ends three days ago and is compared with the ${days} days before it.`}
+        />
+        {viaGoogle && (
+          <span class="gsc-account">
+            <button type="button" class="dv-linkbtn" id="gsc-change-site">Change property</button>
+            <button type="button" class="dv-linkbtn" id="gsc-disconnect">Disconnect</button>
+          </span>
+        )}
       </div>
 
-      <div class="dv-row">
+      {!report ? (
+        <section class="mw-card gsc-connect">
+          <header class="gsc-connect-head">
+            <h2>No report for the last {rangeLabel(days)} yet</h2>
+            <p>Fetching it from Google is free and takes about a minute.</p>
+          </header>
+          <div class="gsc-connect-body"><button class="dv-button dv-primary" type="button" data-gsc-refresh>Fetch the report</button></div>
+        </section>
+      ) : (
+      <>
+      <div class="gsc-kpis">
+        {tiles.map((x) => (
+          <StatTile label={x.label} value={x.value}
+            delta={x.tone ? { text: x.text, good: x.tone === "text-success", vs: `vs previous ${rangeLabel(days)}` } : null}
+            hint={x.tone ? undefined : x.text} />
+        ))}
+      </div>
+
+      <div class="gsc-charts">
         {[["Clicks by day", clickBars], ["Impressions by day", impBars]].map(([title, list]) => (
-          <section class="mw-card dv-narrow seo-chart" style="flex-basis:420px;">
-            <div class="mw-card-head" style="justify-content:space-between;"><h2 class="dv-card-title">{title as string}</h2><span class="dv-muted-sm"><span class="gsc-key gsc-key-deploy"></span>deploy <span class="gsc-key gsc-key-edit"></span>edits</span></div>
+          <section class="mw-card gsc-chart">
+            <div class="gsc-chart-head"><h2>{title as string}</h2><span><span class="gsc-key gsc-key-deploy"></span>deploy <span class="gsc-key gsc-key-edit"></span>edits</span></div>
             <svg viewBox={`0 0 ${(list as typeof clickBars)[0]?.W ?? 560} ${(list as typeof clickBars)[0]?.H ?? 170}`} role="img" aria-label={`${title}: ${(list as typeof clickBars).map((b) => b.tip).join("; ")}`} class="seo-svg">
               <line x1="0" x2="100%" y1={((list as typeof clickBars)[0]?.H ?? 170) - 22} y2={((list as typeof clickBars)[0]?.H ?? 170) - 22} class="seo-base" />
               {(list as typeof clickBars).map((b) => (
@@ -146,12 +243,16 @@ const counts = report ? { queries: report.queries.length, pages: report.pages.le
 
       {report.edits.length > 0 && (
         <>
-          <h2 class="mt-6 mb-1 text-lg font-medium tracking-tight">Did the edit help?</h2>
-          <p class="dv-muted-sm" style="margin:0 0 12px;">Pages changed in the admin in the last 60 days: clicks and average position over the 14 days before the change and up to 14 days after.</p>
+          <div class="gsc-section-head">
+            <h2>Did the edit help?</h2>
+            <p>Pages changed in the admin in the last 60 days: clicks and average position over the 14 days before the change and up to 14 days after.</p>
+          </div>
           <div id="gsc-edits"></div>
         </>
       )}
       <script type="application/json" id="gsc-data" set:html={JSON.stringify({ rows: tableRows, counts, edits: report.edits })} />
+      </>
+      )}
     </>
   )}
 </AdminLayout>
@@ -165,6 +266,78 @@ const counts = report ? { queries: report.queries.length, pages: report.pages.le
   type Edit = { path: string; url: string; label: string; day: string; before: Totals; after: Totals | null; daysAfter: number };
   const n = (v: number) => v.toLocaleString("en-US");
 
+  // ── Connect with Google (src/admin/api/gsc-oauth.mjs) ──
+  const params = new URLSearchParams(location.search);
+  if (params.get("google") === "connected") toast("Connected to Google.");
+  if (params.get("google_error")) {
+    const box = document.getElementById("gsc-error")!;
+    box.querySelector("span")!.textContent = params.get("google_error");
+    box.hidden = false;
+  }
+  if (params.has("google") || params.has("google_error")) {
+    params.delete("google"); params.delete("google_error");
+    history.replaceState(null, "", location.pathname + (params.size ? `?${params}` : ""));
+  }
+  const busy = async (btn: HTMLButtonElement, work: () => Promise<void>) => {
+    btn.disabled = true;
+    try { await work(); } catch (err) { toast((err as Error).message); btn.disabled = false; }
+  };
+  const goGoogle = async () => { location.assign((await devCall("gsc-oauth-start", {})).url); };
+  document.getElementById("gsc-connect")?.addEventListener("click", (e) => busy(e.currentTarget as HTMLButtonElement, goGoogle));
+  document.getElementById("gsc-client-change")?.addEventListener("click", () => {
+    const box = document.getElementById("gsc-client")!;
+    box.hidden = false;
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  document.getElementById("gsc-redirect-copy")?.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(document.getElementById("gsc-redirect")!.textContent || ""); toast("Copied."); }
+    catch { toast("The browser did not allow copying."); }
+  });
+  document.getElementById("gsc-client-save")?.addEventListener("click", (e) => busy(e.currentTarget as HTMLButtonElement, async () => {
+    const clientId = (document.getElementById("gsc-client-id") as HTMLInputElement).value;
+    const clientSecret = (document.getElementById("gsc-client-secret") as HTMLInputElement).value;
+    await devCall("gsc-oauth-client", { clientId, clientSecret });
+    await goGoogle();
+  }));
+  // The property picker: shown after sign-in, or from "Change property".
+  async function pickSite(select: HTMLSelectElement) {
+    const { sites } = await devCall("gsc-sites", undefined, "GET") as { sites: Array<{ site: string; permission: string }> };
+    if (!sites.length) { select.innerHTML = `<option value="">This account has no Search Console properties</option>`; return; }
+    const best = sites.find((s) => s.site.includes("madewithwhat.net"))?.site ?? sites[0].site;
+    select.innerHTML = sites.map((s) => `<option value="${esc(s.site)}"${s.site === best ? " selected" : ""}>${esc(s.site)} (${esc(s.permission.replace(/^site/, "").toLowerCase())})</option>`).join("");
+  }
+  const siteSelect = document.getElementById("gsc-site-select") as HTMLSelectElement | null;
+  if (siteSelect) pickSite(siteSelect).catch((err) => { siteSelect.innerHTML = `<option value="">${esc((err as Error).message)}</option>`; });
+  document.getElementById("gsc-site-save")?.addEventListener("click", (e) => busy(e.currentTarget as HTMLButtonElement, async () => {
+    if (!siteSelect?.value) throw new Error("Pick a property");
+    await devCall("gsc-site", { site: siteSelect.value });
+    toast("Fetching the first report (about a minute)…");
+    await devCall("gsc-refresh", { days: 28 }).catch((err) => toast(`Search Console: ${(err as Error).message}`));
+    location.reload();
+  }));
+  document.getElementById("gsc-change-site")?.addEventListener("click", async () => {
+    const select = document.createElement("select");
+    select.className = "dv-input";
+    select.innerHTML = "<option>Loading…</option>";
+    const save = document.createElement("button");
+    save.className = "dv-button dv-primary"; save.type = "button"; save.textContent = "Use this property";
+    const row = document.createElement("div");
+    row.className = "gsc-form-row"; row.append(select, save);
+    document.querySelector(".gsc-meta")!.after(row);
+    await pickSite(select).catch((err) => toast((err as Error).message));
+    save.addEventListener("click", () => busy(save, async () => {
+      await devCall("gsc-site", { site: select.value });
+      toast("Fetching the report for the new property…");
+      await devCall("gsc-refresh", { days: Number(new URLSearchParams(location.search).get("days")) || 28 }).catch(() => {});
+      location.reload();
+    }));
+  }, { once: true });
+  document.getElementById("gsc-disconnect")?.addEventListener("click", (e) => {
+    if (!confirm("Disconnect Search Console? Google's access for this admin is revoked; the saved reports stay.")) return;
+    busy(e.currentTarget as HTMLButtonElement, async () => { await devCall("gsc-disconnect", {}); location.reload(); });
+  });
+
+  document.querySelector("[data-gsc-refresh]")?.addEventListener("click", () => document.getElementById("gsc-refresh")?.click());
   document.getElementById("gsc-refresh")?.addEventListener("click", async (e) => {
     const btn = e.currentTarget as HTMLButtonElement;
     btn.disabled = true;
@@ -227,16 +400,61 @@ const counts = report ? { queries: report.queries.length, pages: report.pages.le
 </script>
 
 <style>
+  .gsc-meta { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+  .gsc-meta .gsc-account { display: flex; gap: 14px; margin: 4px 0 0; }
+  .gsc-meta .gsc-account button { height: auto; margin: 0; padding: 0; font-size: 12px; font-weight: 500; color: var(--muted-foreground); }
+  .gsc-meta .gsc-account button:hover { color: var(--foreground); }
+  .gsc-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .gsc-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .gsc-chart { min-width: 0; padding: 14px 4px 4px; }
+  .gsc-chart-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 14px 6px; }
+  .gsc-chart-head h2 { margin: 0; font-size: 14px; font-weight: 600; }
+  .gsc-chart-head span { font-size: 12px; color: var(--muted-foreground); }
+  .gsc-section-head { margin: 28px 0 12px; }
+  .gsc-section-head h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+  .gsc-section-head p { margin: 4px 0 0; font-size: 13px; color: var(--muted-foreground); }
+  .gsc-connect { max-width: 780px; padding: 0; overflow: hidden; }
+  .gsc-connect-head { padding: 22px 24px 0; }
+  .gsc-connect-head h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+  .gsc-connect-head p { margin: 6px 0 0; font-size: 14px; color: var(--muted-foreground); max-width: 620px; }
+  .gsc-stepper { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 18px 0 0; padding: 14px 24px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: color-mix(in oklab, var(--muted) 35%, transparent); font-size: 13px; color: var(--muted-foreground); }
+  .gsc-stepper li { display: inline-flex; align-items: center; gap: 8px; }
+  .gsc-step-dot { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .gsc-stepper li.is-current { color: var(--foreground); font-weight: 500; }
+  .gsc-stepper li.is-current .gsc-step-dot { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
+  .gsc-stepper li.is-done .gsc-step-dot { background: color-mix(in oklab, var(--success) 18%, var(--card)); color: var(--success); border-color: transparent; }
+  .gsc-connect-body { padding: 20px 24px 24px; }
+  .gsc-lead { margin: 0 0 14px; font-size: 14px; }
+  .gsc-fine { margin: 12px 0 0; font-size: 12px; color: var(--muted-foreground); }
+  @media (max-width: 1180px) { .gsc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .gsc-kpis, .gsc-charts { grid-template-columns: minmax(0, 1fr); } }
+  .gsc-alert { display: flex; align-items: center; gap: 10px; padding: 10px 14px; margin: 0 0 14px; font-size: 13px; border-color: color-mix(in oklab, var(--destructive) 50%, var(--border)); max-width: 760px; }
+  .gsc-alert :global(svg) { color: var(--destructive); flex: none; }
+  .gsc-account { margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+  .gsc-account button, .gsc-connect button.dv-link { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+  .gsc-form-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; max-width: 760px; }
+  .gsc-form-row select { flex: 1 1 280px; min-width: 0; }
+  .gsc-fields { display: grid; gap: 10px; max-width: 520px; }
+  .gsc-fields label { display: grid; gap: 4px; font-size: 13px; font-weight: 500; }
+  .gsc-fields button { justify-self: start; }
+  .gsc-copy { display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .gsc-copy code { overflow-wrap: anywhere; }
+  .gsc-alt { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .gsc-alt summary { cursor: pointer; font-size: 13px; color: var(--muted-foreground); }
+  .gsc-alt[open] summary { margin-bottom: 8px; }
   .gsc-range { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 8px; background: var(--muted); }
   .gsc-range a { padding: 5px 11px; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--muted-foreground); text-decoration: none; }
   .gsc-range a[aria-current="page"] { background: var(--background); color: var(--foreground); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); font-weight: 600; }
-  .gsc-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.55; }
+  .gsc-alert[hidden] { display: none; }
+  .gsc-connect .dv-link { display: inline; }
+  .gsc-steps { list-style: decimal; margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.55; }
   .gsc-steps code { font-size: 12.5px; }
   .seo-svg { display: block; width: 100%; height: auto; padding: 4px 16px 12px; }
   .seo-base { stroke: var(--border); stroke-width: 1; }
-  .seo-fill { fill: var(--primary); }
-  .seo-fill-2 { fill: var(--muted-foreground); }
-  .seo-bar:hover .seo-fill, .seo-bar:hover .seo-fill-2, .seo-bar:focus .seo-fill { opacity: 0.8; }
+  .seo-fill, .seo-fill-2 { fill: color-mix(in oklab, var(--foreground) 55%, transparent); transition: fill .12s; }
+  .seo-fill-2 { fill: color-mix(in oklab, var(--foreground) 30%, transparent); }
+  .seo-bar:hover .seo-fill, .seo-bar:hover .seo-fill-2, .seo-bar:focus .seo-fill, .seo-bar:focus .seo-fill-2 { fill: var(--foreground); }
+  .seo-bar:focus { outline: none; }
   .seo-bar:focus { outline: none; }
   .seo-axis { fill: var(--muted-foreground); font-size: 10px; }
   .gsc-mark-deploy { stroke: #2563eb; stroke-width: 1.5; stroke-dasharray: 3 3; }

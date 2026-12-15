@@ -6,6 +6,7 @@ import { join } from "node:path";
 import AdminLayout from "../layouts/AdminLayout.astro";
 import { JOBS, listJobs } from "../api/dev-actions.mjs";
 import { readSeo, readVisits } from "../api/seo.mjs";
+import { oauthStatus } from "../api/gsc-oauth.mjs";
 import { allVideoEntries } from "../../lib/videos";
 import { icon, type IconName } from "../lib/icons";
 import { ROOT, cronState, deploys, envHas, nightlyRunning, nightlyRuns, parseLogDate, siteTotals } from "../lib/dev-data";
@@ -53,8 +54,8 @@ for (const j of latestByJob.values()) {
   if (j.state === "failed" && Date.now() - Date.parse(j.started) < 7 * 864e5)
     attention.push({ tone: "bad", icon: ICON.alert, title: `${j.label} failed`, detail: `Started ${when(new Date(j.started))}, exit code ${j.exit}.`, action: { label: "Open the log", href: `/admin/jobs/?follow=${encodeURIComponent(j.unit)}` } });
 }
-if (!envHas("GSC_SERVICE_ACCOUNT_FILE")) attention.push({ tone: "warn", icon: ICON.key, title: "Search Console key is not set",
-  detail: "The nightly writer picks article topics from search queries. Add GSC_SERVICE_ACCOUNT_FILE (the service-account JSON) to .env." });
+if (!envHas("GSC_SERVICE_ACCOUNT_FILE") && !(oauthStatus().connected && oauthStatus().site)) attention.push({ tone: "warn", icon: ICON.key, title: "Search Console is not connected",
+  detail: "The nightly writer picks article topics from search queries. Press Connect with Google on the Search Console page." });
 if (behind) attention.push({ tone: "info", icon: ICON.upload, title: "The live site is behind",
   detail: `Last content change: ${when(new Date(changed))}. Last deploy: ${when(lastDeploy!)}.`,
   action: { label: "Build and deploy", attrs: { "data-action": "job-start", "data-job": "build-deploy", "data-confirm": JOBS["build-deploy"].confirm! } } });

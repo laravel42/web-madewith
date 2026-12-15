@@ -38,10 +38,10 @@ for (const [id, job] of Object.entries(JOBS)) {
     ))}
   </div>
 
-  <div class="dv-grid" style="margin-top:22px;">
+  <div class="dv-grid jobs-panels" style="margin-top:22px;">
     <section class="mw-card overflow-hidden">
       <div class="mw-card-head"><strong>History</strong></div>
-      <div class="overflow-x-auto mw-scroll" style="max-height:560px;">
+      <div class="overflow-x-auto mw-scroll jobs-scroll">
         <table class="mw-table"><thead><tr><th>Started</th><th>Job</th><th>State</th></tr></thead><tbody id="job-rows"></tbody></table>
       </div>
     </section>
@@ -80,3 +80,13 @@ for (const [id, job] of Object.entries(JOBS)) {
   });
   setInterval(refresh, 10000);
 </script>
+
+<style>
+  /* History and Log fill the screen's height (each scrolls inside), instead of a fixed 560/640 px box. */
+  .jobs-panels { grid-auto-rows: minmax(480px, calc(100svh - 120px)); }
+  .jobs-panels > section { display: flex; flex-direction: column; min-height: 0; }
+  .jobs-panels .jobs-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  .jobs-panels #job-log { flex: 1 1 auto; min-height: 0; max-height: none; }
+  .jobs-panels #action-output { flex: none; max-height: 30%; overflow: auto; }
+  .jobs-panels #action-output:empty { display: none; }
+</style>

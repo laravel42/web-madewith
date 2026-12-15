@@ -1,0 +1,36 @@
+---
+// Dev-only (injected by astro.config.mjs under `astro dev`): where Google sends the browser back
+// after "Connect with Google" on the Search Console page. Admin pages are prerendered, so they
+// cannot read the query string on the server: this page's script hands Google's one-time code
+// and state to the dev API (gsc-oauth-finish → src/admin/api/gsc-oauth.mjs, which checks the
+// state it sent and keeps the refresh token), then returns to the Search Console page.
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Connecting to Google…</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 14px/1.5 system-ui, sans-serif; background: #0a0a0a; color: #e5e5e5; }
+      @media (prefers-color-scheme: light) { body { background: #fff; color: #171717; } }
+    </style>
+  </head>
+  <body>
+    <p id="msg">Connecting to Google…</p>
+    <script>
+      import { devCall } from "../scripts/dev-actions";
+
+      const back = "/admin/search-console/";
+      const q = new URLSearchParams(location.search);
+      const code = q.get("code") || "", state = q.get("state") || "", denied = q.get("error") || "";
+      const fail = (message: string) => location.replace(`${back}?google_error=${encodeURIComponent(message)}`);
+      if (denied) fail(denied === "access_denied" ? "The Google sign-in was cancelled." : `Google said: ${denied}`);
+      else if (!code) fail("Google sent no sign-in code.");
+      else devCall("gsc-oauth-finish", { code, state })
+        .then(() => location.replace(`${back}?google=connected`))
+        .catch((err) => fail((err as Error).message));
+    </script>
+  </body>
+</html>

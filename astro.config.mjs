@@ -218,6 +218,7 @@ function devAdmin() {
           "/admin/seo": "src/admin/pages/seo.astro",
           "/admin/competitors": "src/admin/pages/competitors.astro",
           "/admin/search-console": "src/admin/pages/search-console.astro",
+          "/admin/search-console/callback": "src/admin/pages/gsc-callback.astro",
           "/admin/site-audit": "src/admin/pages/site-audit.astro",
           "/admin/settings": "src/admin/pages/settings.astro",
           "/admin/logs": "src/admin/pages/logs.astro",
@@ -306,7 +307,9 @@ function devAdminApi() {
               return res.end();
             }
             if (!path.startsWith("/admin/dev-api/")) return next();
-            const { handleDevAdmin } = await import("./src/admin/api/dev-actions.mjs");
+            // Through Vite, not import(): Vite reloads dev-actions.mjs and what it imports
+            // (seo.mjs, gsc-oauth.mjs, ...) when they change, so edits need no dev-server restart.
+            const { handleDevAdmin } = await server.ssrLoadModule("/src/admin/api/dev-actions.mjs");
             await handleDevAdmin(req, res, root);
           } catch (err) {
             server.config.logger.error(`dev admin API: ${req.method} ${req.url} failed: ${err}`);

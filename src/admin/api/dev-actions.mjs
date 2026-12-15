@@ -12,6 +12,7 @@ import os from "node:os";
 import { join } from "node:path";
 import { chosenName, leadDescription, leadTitle } from "../../lib/seo-text.ts";
 import { listLlmLog, llmLogDays, readLlmCall } from "./llm-trace.mjs";
+import { authUrl, disconnect as gscDisconnect, finishSignIn, listSites as gscSites, oauthStatus, redirectUri, saveClient as gscSaveClient, saveSite as gscSaveSite } from "./gsc-oauth.mjs";
 import { envValue, findIdeas, fixProject, llmModel, fixTechnology, pageTitleTag, readScore, readSeo, refreshSeo, scoreContent, scoreIndex, scoreKey, scoreOf, seoBalance } from "./seo.mjs";
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,180}$/;
@@ -246,13 +247,26 @@ function saveLlmModel(root, id) {
 
 // ── projects search ─────────────────────────────────────────────────────────
 let projectIndex = null;
+// The Projects page searches as you type, and this runs on the dev server's only thread, so
+// each keystroke must cost almost nothing. What is slow to work out (the 39,000 projects from
+// every gallery file, ~0.7 s; their SEO scores and edit dates, ~0.1 s) is kept and checked for
+// changes at most every FRESH_MS: a bulk job saving a project every few seconds would otherwise
+// rebuild it on nearly every keystroke. A search then only filters and pages the kept rows.
+const FRESH_MS = 30_000;
+let projectChecked = 0, projectJoined = 0, overridesCache = { mtime: 0, data: {} };
 function projects(root, q, gallery, limit, offset = 0, opts = {}) {
   // One row per project, not per gallery entry: a repo listed in several galleries
   // (nrwl/nx is in seven) is one project. Rebuilt when any gallery file changes; the
   // directory's own mtime misses files rewritten in place.
-  const slugs = JSON.parse(fs.readFileSync(join(root, "src", "config", "domain-catalog.json"), "utf8")).map((d) => d.slug);
-  const files = slugs.map((slug) => [slug, join(root, "src", "data", `${slug}.json`)]).filter(([, f]) => fs.existsSync(f));
-  const stamp = files.reduce((m, [, f]) => Math.max(m, fs.statSync(f).mtimeMs), 0) + files.length;
+  const now = Date.now();
+  let stamp = projectIndex?.stamp;
+  let files = projectIndex?.files;
+  if (!projectIndex || now - projectChecked > FRESH_MS) {
+    projectChecked = now;
+    const slugs = JSON.parse(fs.readFileSync(join(root, "src", "config", "domain-catalog.json"), "utf8")).map((d) => d.slug);
+    files = slugs.map((slug) => [slug, join(root, "src", "data", `${slug}.json`)]).filter(([, f]) => fs.existsSync(f));
+    stamp = files.reduce((m, [, f]) => Math.max(m, fs.statSync(f).mtimeMs), 0) + files.length;
+  }
   if (!projectIndex || projectIndex.stamp !== stamp) {
     // When each page last changed for a reader (the sitemap's dates, src/lib/page-lastmod.mjs).
     let lastmod = {};
@@ -280,26 +294,43 @@ function projects(root, q, gallery, limit, offset = 0, opts = {}) {
       // `mixed` lists the other categories when galleries disagree.
       return { ...r, category: ranked[0], ...(ranked.length > 1 ? { mixed: ranked.slice(1) } : {}) };
     });
-    projectIndex = { stamp, rows };
+    // Kept by stars, the default order, so the usual search needs no sort; and the text a search
+    // looks in, lower-cased once here rather than on every keystroke.
+    rows.sort((a, b) => b.stars - a.stars);
+    const hay = rows.map((r) => `${r.repo} ${r.name} ${r.desc}`.toLowerCase());
+    projectIndex = { stamp, files, rows, hay };
+    projectJoined = 0;
   }
-  // SEO scores (workers/logs/seo/scores, from the editor or the bulk job), read fresh each time.
-  const scores = scoreIndex(root);
-  // Hand edits and AI fixes (editedAt in project-overrides.json) count from the moment they are saved,
-  // before a build moves the sitemap's date.
-  let overrides = {};
-  try { overrides = JSON.parse(fs.readFileSync(join(root, "src", "config", "project-overrides.json"), "utf8")); } catch { /* none */ }
-  for (const r of projectIndex.rows) {
-    r.seo = scoreOf(scores, "project", r.repo);
-    const edited = overrides[r.repo.toLowerCase()]?.editedAt;
-    r.updatedAt = edited && (!r.updated || edited > r.updated) ? edited : r.updated || r.addedAt || "";
+  if (now - projectJoined > FRESH_MS) {
+    projectJoined = now;
+    // SEO scores (workers/logs/seo/scores, from the editor or the bulk job).
+    const scores = scoreIndex(root);
+    // Hand edits and AI fixes (editedAt in project-overrides.json) count from the moment they are saved,
+    // before a build moves the sitemap's date. The 7 MB file is parsed again only when it changes.
+    const file = join(root, "src", "config", "project-overrides.json");
+    try {
+      const mtime = fs.statSync(file).mtimeMs;
+      if (mtime !== overridesCache.mtime) overridesCache = { mtime, data: JSON.parse(fs.readFileSync(file, "utf8")) };
+    } catch { /* none */ }
+    const overrides = overridesCache.data;
+    for (const r of projectIndex.rows) {
+      r.seo = scoreOf(scores, "project", r.repo);
+      const edited = overrides[r.repo.toLowerCase()]?.editedAt;
+      r.updatedAt = edited && (!r.updated || edited > r.updated) ? edited : r.updated || r.addedAt || "";
+    }
   }
-  const needle = (q || "").toLowerCase();
+  const needle = (q || "").trim().toLowerCase();
   const category = opts.category || "";
-  const hit = projectIndex.rows.filter((r) => (!gallery || r.galleries.includes(gallery)) && (!category || r.category === category)
-    && (!needle || `${r.repo} ${r.name} ${r.desc}`.toLowerCase().includes(needle)));
+  const { rows, hay } = projectIndex;
+  const hit = [];
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    if ((!gallery || r.galleries.includes(gallery)) && (!category || r.category === category) && (!needle || hay[i].includes(needle))) hit.push(r);
+  }
   const dir = opts.dir === "asc" ? 1 : -1;
   const key = { name: (r) => r.name.toLowerCase(), gallery: (r) => r.gallery, category: (r) => r.category || "", added: (r) => r.addedAt || "", updated: (r) => r.updatedAt || "", stars: (r) => r.stars, seo: (r) => r.seo ?? -1 }[opts.sort] || ((r) => r.stars);
-  hit.sort((a, b) => {
+  // Already in stars order (most first) unless another order is asked for.
+  if (!((opts.sort || "stars") === "stars" && dir === -1)) hit.sort((a, b) => {
     // Unscored projects go last whichever way SEO is sorted.
     if (opts.sort === "seo" && (a.seo == null) !== (b.seo == null)) return a.seo == null ? 1 : -1;
     const x = key(a), y = key(b);
@@ -406,7 +437,7 @@ function setLine(front, key, value, { indent = "", after } = {}) {
   return anchor ? front.slice(0, anchor.index + anchor[0].length) + `\n${line}` + front.slice(anchor.index + anchor[0].length) : `${front}\n${line}`;
 }
 
-function saveArticle(root, slug, input, body) {
+export function saveArticle(root, slug, input, body) {
   const fields = {};
   for (const k of ARTICLE_FIELDS) if (k in input) fields[k] = String(input[k] ?? "").trim();
   if (!fields.title) throw new Error("the title cannot be empty");
@@ -576,7 +607,9 @@ export async function handleDevAdmin(req, res, root) {
           const days = [7, 28, 90, 365].includes(Number(q.get("days"))) ? Number(q.get("days")) : 28;
           const file = join(root, "workers", "logs", "seo", "gsc", `report-${days}.json`);
           const key = envValue(root, "GSC_SERVICE_ACCOUNT_FILE").replace(/^~/, os.homedir());
-          return send(res, 200, { days, connected: !!key && fs.existsSync(key) && !!envValue(root, "GSC_SITE"), site: envValue(root, "GSC_SITE"),
+          const google = oauthStatus();
+          const viaGoogle = google.connected && !!google.site;
+          return send(res, 200, { days, connected: viaGoogle || (!!key && fs.existsSync(key) && !!envValue(root, "GSC_SITE")), site: viaGoogle ? google.site : envValue(root, "GSC_SITE"),
             report: fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null });
         }
         case "llm-log": {
@@ -615,6 +648,9 @@ export async function handleDevAdmin(req, res, root) {
           if (type === "video" && VIDEO_ID.test(id)) return send(res, 200, loadVideo(root, id));
           return send(res, 400, { error: "type must be article, project or video, with a valid id" });
         }
+        // "Connect with Google" for Search Console (src/admin/api/gsc-oauth.mjs).
+        case "gsc-oauth": return send(res, 200, { ...oauthStatus(), redirectUri: redirectUri(`http://${req.headers.host}`) });
+        case "gsc-sites": return send(res, 200, { sites: await gscSites() });
         default: return send(res, 404, { error: "unknown action" });
       }
     }
@@ -740,6 +776,11 @@ export async function handleDevAdmin(req, res, root) {
       }
       case "cron": return send(res, 200, { ok: true, output: await setCron(body.paused !== false) });
       case "settings": return send(res, 200, { ok: true, output: writeSettings(root, body.values || {}) });
+      case "gsc-oauth-client": gscSaveClient(body.clientId, body.clientSecret); return send(res, 200, { ok: true });
+      case "gsc-oauth-start": return send(res, 200, { url: authUrl(`http://${req.headers.host}`) });
+      case "gsc-oauth-finish": await finishSignIn(String(body.code || ""), String(body.state || "")); return send(res, 200, { ok: true });
+      case "gsc-site": gscSaveSite(String(body.site || "")); return send(res, 200, { ok: true });
+      case "gsc-disconnect": await gscDisconnect(); return send(res, 200, { ok: true });
       case "gsc-refresh": {
         // Fetch a fresh Search Console report for a range (free; about a minute, 60 edits compared included).
         const days = [7, 28, 90, 365].includes(Number(body.days)) ? Number(body.days) : 28;

@@ -1,0 +1,58 @@
+---
+// One headline number for the SEO section: label, value, the change and what it is
+// compared with, an optional short trend line and a link or button to act on it.
+interface Props {
+  label: string;
+  value: string;
+  /** The change, already signed ("+12", "−4%"); good/bad sets its colour. */
+  delta?: { text: string; good?: boolean | null; vs?: string } | null;
+  hint?: string;
+  /** Values oldest first, drawn as a small line under the number. */
+  spark?: number[];
+  href?: string;
+  /** data-* attributes for a tile that acts in place (a button). */
+  data?: Record<string, string>;
+  tone?: "" | "bad" | "warn" | "ok";
+}
+const { label, value, delta, hint, spark, href, data, tone = "" } = Astro.props;
+const Tag = href ? "a" : data ? "button" : "div";
+const dataAttrs = Object.fromEntries(Object.entries(data ?? {}).map(([k, v]) => [`data-${k}`, v]));
+const sparkPath = spark && spark.length > 1 ? (() => {
+  const max = Math.max(...spark), min = Math.min(...spark), W = 120, H = 28, span = max - min || 1;
+  return spark.map((v, i) => `${i ? "L" : "M"}${((i * W) / (spark.length - 1)).toFixed(1)},${(H - 2 - ((v - min) / span) * (H - 4)).toFixed(1)}`).join(" ");
+})() : "";
+---
+
+<Tag class={`st-tile ${Tag !== "div" ? "is-action" : ""}`} href={href} type={Tag === "button" ? "button" : undefined} {...dataAttrs}>
+  <span class="st-label">{label}</span>
+  <span class={`st-value ${tone ? `is-${tone}` : ""}`}>{value}</span>
+  {(delta || hint) && (
+    <span class="st-foot">
+      {delta && <span class={`st-delta ${delta.good === true ? "is-good" : delta.good === false ? "is-bad" : ""}`}>{delta.text}</span>}
+      {delta?.vs && <span>{delta.vs}</span>}
+      {!delta && hint && <span>{hint}</span>}
+    </span>
+  )}
+  {delta && hint && <span class="st-hint">{hint}</span>}
+  {sparkPath && (
+    <svg class="st-spark" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"><path d={sparkPath} fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" /></svg>
+  )}
+</Tag>
+
+<style>
+  .st-tile { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 16px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: var(--card-foreground); text-align: left; font: inherit; text-decoration: none; box-shadow: 0 1px 2px rgb(0 0 0 / .04); }
+  .st-tile.is-action { cursor: pointer; transition: border-color .15s, background-color .15s; }
+  .st-tile.is-action:hover { border-color: color-mix(in oklab, var(--foreground) 25%, var(--border)); background: color-mix(in oklab, var(--muted) 35%, var(--card)); }
+  .st-tile.is-action:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .st-label { font-size: 13px; font-weight: 500; color: var(--muted-foreground); }
+  .st-value { font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .st-value.is-bad { color: var(--destructive); }
+  .st-value.is-warn { color: var(--warning-foreground); }
+  .st-value.is-ok { color: var(--success); }
+  .st-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: 12px; color: var(--muted-foreground); }
+  .st-delta { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--foreground); }
+  .st-delta.is-good { color: var(--success); }
+  .st-delta.is-bad { color: var(--destructive); }
+  .st-hint { font-size: 12px; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .st-spark { position: absolute; right: 16px; top: 18px; width: 72px; height: 24px; color: color-mix(in oklab, var(--foreground) 45%, transparent); }
+</style>
