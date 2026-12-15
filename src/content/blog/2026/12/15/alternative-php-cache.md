@@ -5,10 +5,10 @@ excerpt: "Alternative PHP Cache (APC) did two jobs: opcode caching and a user da
 slug: "alternative-php-cache"
 date: "2026-12-15"
 updated: "2026-12-15"
+publishAt: "2026-12-15T16:24-06:00"
 author: "MWW Editorial Team"
 category: "Ecosystem Guide"
 primaryTechnology: "PHP"
-draft: true
 searchIntent: "informational"
 primaryKeyphrase: "alternative php cache"
 secondaryKeyphrases:
