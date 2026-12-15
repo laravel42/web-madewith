@@ -38,9 +38,9 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 ![Ghost CMS adoption signals and repository analysis](/assets/2026/07/30/adoption-analysis-ghost-8-cover.jpg)
 
-Ghost is a Node.js-based content management system designed for independent publishers, with a focus on memberships, subscriptions, and newsletters. The [Ghost repository](https://github.com/TryGhost/Ghost) shows consistent development activity with 54,636 stars and 11,858 forks as of August 2026, indicating sustained interest over its thirteen-year history. Unlike many open-source projects that rely solely on community contributions, Ghost is maintained by the Ghost Foundation, which operates Ghost(Pro), a managed hosting service that funds ongoing development. Understanding Ghost CMS adoption signals matters for teams comparing it against other [Node.js CMS platforms](/galleries/nodejs-cms/) and [open-source publishing tools](/galleries/open-source-publishing/).
+Ghost is a Node.js-based content management system designed for independent publishers, with a focus on memberships, subscriptions, and newsletters. The [Ghost repository](https://github.com/TryGhost/Ghost) shows consistent development activity with 54,636 stars and 11,858 forks as of August 2026, indicating sustained interest over its thirteen-year history. Unlike many open-source projects that rely solely on community contributions, Ghost is maintained by the Ghost Foundation, which operates Ghost(Pro), a managed hosting service that funds ongoing development. Understanding Ghost CMS adoption signals matters for teams comparing it against other Node.js CMS platforms and open-source publishing tools.
 
-For teams evaluating Ghost, the key adoption signals point to a mature, actively maintained platform with a clear commercial model. The repository demonstrates regular releases—version 6.55.0 shipped on July 31, 2026—and a manageable issue count of 129 open items. However, the platform's architecture as a JavaScript monorepo, its specific design philosophy around publishing workflows, and the dual open-source/commercial model introduce selection considerations that differ from traditional CMSs or [headless CMS alternatives](/galleries/headless-cms/). This analysis examines repository health, ecosystem signals, and the evidence engineering teams should gather before committing to Ghost, and it tracks Ghost CMS adoption patterns against comparable [JavaScript-based projects](/galleries/javascript-projects/).
+For teams evaluating Ghost, the key adoption signals point to a mature, actively maintained platform with a clear commercial model. The repository demonstrates regular releases—version 6.55.0 shipped on July 31, 2026—and a manageable issue count of 129 open items. However, the platform's architecture as a JavaScript monorepo, its specific design philosophy around publishing workflows, and the dual open-source/commercial model introduce selection considerations that differ from traditional CMSs or headless CMS alternatives. This analysis examines repository health, ecosystem signals, and the evidence engineering teams should gather before committing to Ghost, and it tracks Ghost CMS adoption patterns against comparable JavaScript-based projects.
 
 ## Table of contents
 
@@ -58,14 +58,14 @@ For teams evaluating Ghost, the key adoption signals point to a mature, actively
 
 ## Repository activity and maintenance patterns
 
-Ghost's repository history shows continuous commits, a thirteen-year age, and a watcher count that together suggest active maintenance rather than a dormant codebase. These signals are the first checkpoint for anyone assessing Ghost CMS adoption risk, alongside comparable activity on [other Node.js projects](/galleries/nodejs-projects/).
+Ghost's repository history shows continuous commits, a thirteen-year age, and a watcher count that together suggest active maintenance rather than a dormant codebase. These signals are the first checkpoint for anyone assessing Ghost CMS adoption risk, alongside comparable activity on other Node.js projects.
 
 The [Ghost repository](https://github.com/TryGhost/Ghost) demonstrates continuous development with the most recent push recorded on August 3, 2026, at 07:19:45 UTC. Created on May 4, 2013, the project has accumulated 1,007 watchers—a metric that reflects developers who actively monitor repository changes, as distinct from the broader 54,636 star count representing general interest.
 
 > [!NOTE]
 > GitHub stars measure interest and visibility, not market share or active installations. The 100M+ downloads badge in the repository README is a self-reported figure that teams should verify independently through npm package download statistics for `ghost` and `ghost-cli`.
 
-The repository structure suggests a monorepo approach, with multiple packages maintained in a single repository. This architectural choice (inferred from common Ghost documentation patterns) centralizes dependency management but can complicate contribution workflows for developers unfamiliar with monorepo tooling, a consideration also relevant when comparing Ghost to other [monorepo-based open-source tools](/galleries/monorepo-tools/). The presence of 11,858 forks indicates that thousands of developers have created their own copies, though fork counts often include abandoned experiments and automated mirrors rather than active development efforts.
+The repository structure suggests a monorepo approach, with multiple packages maintained in a single repository. This architectural choice (inferred from common Ghost documentation patterns) centralizes dependency management but can complicate contribution workflows for developers unfamiliar with monorepo tooling, a consideration also relevant when comparing Ghost to other monorepo-based open-source tools. The presence of 11,858 forks indicates that thousands of developers have created their own copies, though fork counts often include abandoned experiments and automated mirrors rather than active development efforts.
 
 | Metric | Value | Interpretation |
 |--------|-------|----------------|
@@ -181,7 +181,7 @@ The README badge indicating Ghost is a [verified Digital Public Good](https://di
 
 Ghost's topics, installation methods, and integration points describe a publishing- and journalism-focused ecosystem rather than a general-purpose CMS. Teams should map their own requirements against this focus before treating Ghost CMS adoption as a given.
 
-The repository topics (`blogging`, `cms`, `ghost`, `javascript`, `journalism`, `nodejs`, `publishing`, `web-application`) position Ghost explicitly within publishing and journalism contexts, placing it alongside other [blogging and journalism software](/galleries/blogging-platforms/). This specialization means the ecosystem of themes, plugins, and integrations will reflect those use cases rather than general-purpose CMS needs.
+The repository topics (`blogging`, `cms`, `ghost`, `javascript`, `journalism`, `nodejs`, `publishing`, `web-application`) position Ghost explicitly within publishing and journalism contexts, placing it alongside other blogging and journalism software. This specialization means the ecosystem of themes, plugins, and integrations will reflect those use cases rather than general-purpose CMS needs.
 
 **Installation methods:**
 - **ghost-cli**: Command-line tool for production deployments
@@ -189,7 +189,7 @@ The repository topics (`blogging`, `cms`, `ghost`, `javascript`, `journalism`, `
 - **Docker images**: Community-maintained (verify official support status)
 - **Ghost(Pro)**: Managed service with 2-minute setup claim
 
-The presence of a dedicated CLI tool (`ghost-cli`) signals maturity in deployment automation, comparable to CLI tooling found across other [developer tooling projects](/galleries/developer-tools/). The README indicates it handles SSL setup via LetsEncrypt automatically, suggesting the project has invested in reducing operational friction for self-hosted users.
+The presence of a dedicated CLI tool (`ghost-cli`) signals maturity in deployment automation, comparable to CLI tooling found across other developer tooling projects. The README indicates it handles SSL setup via LetsEncrypt automatically, suggesting the project has invested in reducing operational friction for self-hosted users.
 
 **Integration points (inferred from README structure):**
 - **Content API**: Headless CMS usage, decoupling front-end from Ghost
@@ -222,7 +222,7 @@ Based on repository metadata and README structure, Ghost exhibits these architec
 - **Headless capability**: The Content API reference indicates Ghost can serve as a backend for separate front-ends
 - **Theme system**: Custom front-end templates run within Ghost, indicating server-side rendering
 
-These architectural choices introduce technical considerations relevant to teams weighing Ghost against other [full-stack JavaScript frameworks](/galleries/javascript-frameworks/):
+These architectural choices introduce technical considerations relevant to teams weighing Ghost against other full-stack JavaScript frameworks:
 
 1. **Node.js ecosystem dependencies**: Ghost inherits the Node.js security and compatibility landscape. Teams must maintain Node.js versions compatible with Ghost releases.
 
@@ -240,11 +240,11 @@ These architectural choices introduce technical considerations relevant to teams
 
 ## Ghost CMS adoption risks and migration considerations
 
-Ghost CMS adoption carries risk in three areas: fit with publishing-specific design, self-hosted operational overhead, and migration difficulty in or out of the platform. Teams should weigh each against alternatives like [WordPress](/galleries/wordpress-projects/) or [Strapi](/galleries/strapi-projects/) before committing.
+Ghost CMS adoption carries risk in three areas: fit with publishing-specific design, self-hosted operational overhead, and migration difficulty in or out of the platform. Teams should weigh each against alternatives like WordPress or Strapi before committing.
 
 ### Publishing-specific design
 
-Ghost optimizes for independent publishers, membership sites, and newsletters. If your content needs differ—e.g., e-commerce product catalogs, complex taxonomies, multi-site management—Ghost's opinionated design may require workarounds or prove insufficient, a gap often filled by general-purpose [content management systems](/galleries/content-management-systems/).
+Ghost optimizes for independent publishers, membership sites, and newsletters. If your content needs differ—e.g., e-commerce product catalogs, complex taxonomies, multi-site management—Ghost's opinionated design may require workarounds or prove insufficient, a gap often filled by general-purpose content management systems.
 
 **Assessment questions:**
 - Does your content model map to Ghost's post/page/tag structure?

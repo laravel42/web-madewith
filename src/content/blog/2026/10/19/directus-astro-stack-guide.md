@@ -62,7 +62,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 ## Executive summary
 
-Directus acts as a SQL-backed headless CMS that exposes REST and GraphQL APIs and a visual Studio, while Astro is a content-first web framework optimized for fast, content-driven frontends. Combining them yields a clear separation: the CMS owns content, authentication, and API surface; the frontend consumes that API to render static pages, incremental server-side pages, or client-enabled islands. See the canonical repositories for details: [directus/directus](https://github.com/directus/directus) and [withastro/astro](https://github.com/withastro/astro). Browse the broader [headless CMS directory](/categories/headless-cms) and the [Astro project tag](/tags/astro) on MadeWithWhat for related tools.
+Directus acts as a SQL-backed headless CMS that exposes REST and GraphQL APIs and a visual Studio, while Astro is a content-first web framework optimized for fast, content-driven frontends. Combining them yields a clear separation: the CMS owns content, authentication, and API surface; the frontend consumes that API to render static pages, incremental server-side pages, or client-enabled islands. See the canonical repositories for details: [directus/directus](https://github.com/directus/directus) and [withastro/astro](https://github.com/withastro/astro). Browse the broader headless CMS directory and the [Astro project tag](/astro/) on MadeWithWhat for related tools.
 
 This guide explains a practical architecture, request and data flow, integration boundaries, deployment topology, observability and security boundaries, and a staged implementation plan suitable for teams evaluating or implementing this pairing. Data in this article (repository metadata and release notes) is current as of 2026-07-13T01:56:52.787648+00:00 and the sources listed at the end.
 
@@ -72,7 +72,7 @@ This guide explains a practical architecture, request and data flow, integration
 
 The backend provides instant REST and GraphQL APIs on top of a SQL database, a visual management Studio, and policy-based access control; these capabilities are described in the project's repository README and release notes [directus/directus](https://github.com/directus/directus). Astro is positioned as a web framework for content-driven sites that prioritizes lightweight output and integrates with multiple component frameworks and hosting targets [withastro/astro](https://github.com/withastro/astro).
 
-Together, one side is the canonical source of content and data models; the other is the delivery layer for web presentation. This pairing suits projects that want a managed content studio and schema-driven API, plus a modern frontend build pipeline that can render static pages, server-rendered routes, or hybrid pages with client-side islands. Teams comparing options can also check the [Node.js backends category](/categories/nodejs) and [static site generators list](/categories/static-site-generators) for alternative frontend pairings, or the [self-hosted CMS collection](/categories/self-hosted-cms) for other API-first platforms.
+Together, one side is the canonical source of content and data models; the other is the delivery layer for web presentation. This pairing suits projects that want a managed content studio and schema-driven API, plus a modern frontend build pipeline that can render static pages, server-rendered routes, or hybrid pages with client-side islands. Teams comparing options can also check the Node.js backends category and static site generators list for alternative frontend pairings, or the self-hosted CMS collection for other API-first platforms.
 
 ## Architecture overview
 
@@ -97,7 +97,7 @@ Architectural inference labeling
 
 - [INFERENCE] A typical production topology places the CMS near the database (same VPC or private network) and exposes a public API endpoint for the frontend (or for edge functions) because it is a backend service that wraps an SQL database and provides APIs and a management Studio.
 
-For comparable backend choices, see the [headless CMS directory](/categories/headless-cms) and the [API-first platforms list](/categories/api-first) on MadeWithWhat.
+For comparable backend choices, see the headless CMS directory and the API-first platforms list on MadeWithWhat.
 
 ## Request and data flow
 
@@ -145,7 +145,7 @@ API contracts and patterns
 > [!TIP]
 > For speed and reduced backend load, prefer build-time fetches for pages that don't require per-user personalization. Use server/edge calls only where runtime data is essential.
 
-See also the [Vercel-hosted projects](/categories/vercel) and [Cloudflare Workers projects](/categories/cloudflare-workers) categories for examples of edge-function hosting referenced above.
+See also the Vercel-hosted projects and Cloudflare Workers projects categories for examples of edge-function hosting referenced above.
 
 ## Integration boundaries and contracts
 
@@ -164,7 +164,7 @@ Integration contract checklist (examples of concrete artifacts to define):
 > [!WARNING]
 > Do not assume schema changes are backward compatible. Define a migration and preview plan so a schema change does not break Astro builds or published pages.
 
-Projects facing similar contract design questions can be browsed in the [GraphQL API projects category](/categories/graphql) and [REST API tools list](/categories/rest-apis).
+Projects facing similar contract design questions can be browsed in the GraphQL API projects category and REST API tools list.
 
 ## Deployment topology and options
 
@@ -196,7 +196,7 @@ Table B — Astro hosting choices
 | Static + CDN | CDN provider (Netlify, Vercel static, Cloudflare Pages) | Build produces static assets, uploaded to CDN | Astro repo lists many integrations and static hosting targets. |
 | Server/Edge | Vercel, Cloudflare Workers, Netlify Edge | Server-side or edge rendering at request time | Astro repo contains integrations that enable server/edge runtimes. |
 
-Compare hosting patterns across the [Docker-based projects](/categories/docker) and [Kubernetes tools directory](/categories/kubernetes) for self-host options, or the [Netlify-hosted sites](/categories/netlify) and [Cloudflare Pages projects](/categories/cloudflare-pages) for static-plus-CDN examples.
+Compare hosting patterns across the [Docker-based projects](/docker/) and Kubernetes tools directory for self-host options, or the Netlify-hosted sites and Cloudflare Pages projects for static-plus-CDN examples.
 
 ## Observability and operational considerations
 
@@ -217,7 +217,7 @@ Tooling guidance (platform-agnostic, implementation-level advice)
 > [!TIP]
 > If you use a managed cloud offering, check the provider's dashboard for project-level metrics and logs. If you self-host, forward logs to a centralized logging system and capture structured API access logs.
 
-For related tooling, see the [observability and monitoring tools category](/categories/observability) on MadeWithWhat.
+For related tooling, see the observability and monitoring tools category on MadeWithWhat.
 
 ## Security boundaries and access control
 
@@ -237,7 +237,7 @@ Security recommendations (do not overstate backend behavior; these are practical
 > [!WARNING]
 > When self-hosting, do not expose your database directly to the public internet. Keep DB connections private and firewall the backend to only necessary public endpoints.
 
-See the [auth and identity tools directory](/categories/auth) and [API security projects list](/categories/api-security) for related patterns.
+See the auth and identity tools directory and API security projects list for related patterns.
 
 ## Staged implementation plan
 
@@ -278,7 +278,7 @@ Stage 5 — Production cutover
 - Run a smoke test suite for content read flows and Studio authoring flows.
 - Establish backup and restore procedures for the database and project settings.
 
-Teams scoping similar rollouts can reference the [CI/CD tools directory](/categories/ci-cd) and [backup and disaster recovery tools](/categories/backup-tools) on MadeWithWhat.
+Teams scoping similar rollouts can reference the CI/CD tools directory and backup and disaster recovery tools on MadeWithWhat.
 
 ## Decision checklist
 
@@ -301,18 +301,18 @@ Teams scoping similar rollouts can reference the [CI/CD tools directory](/catego
 
 **Direct answer:** This pairing sits at the intersection of headless CMS tools and content-first frontend frameworks. The categories below group comparable backends, frontend frameworks, databases, and hosting targets referenced throughout this guide.
 
-- [Headless CMS directory](/categories/headless-cms) — alternatives and complements to the backend covered here.
-- [Astro project tag](/tags/astro) — other projects built with Astro.
-- [Static site generators](/categories/static-site-generators) — frameworks comparable to Astro's build-first approach.
-- [Self-hosted CMS collection](/categories/self-hosted-cms) — other API-first, self-hostable content platforms.
-- [SQL database tools](/categories/sql-databases) — Postgres, MySQL, MariaDB, MSSQL, and SQLite projects referenced above.
-- [GraphQL API projects](/categories/graphql) and [REST API tools](/categories/rest-apis) — API styles discussed in the integration section.
-- [Docker-based projects](/categories/docker) and [Kubernetes tools](/categories/kubernetes) — self-host deployment targets.
-- [Netlify-hosted sites](/categories/netlify), [Vercel-hosted projects](/categories/vercel), and [Cloudflare Pages projects](/categories/cloudflare-pages) — static/CDN hosting targets for Astro.
-- [Cloudflare Workers projects](/categories/cloudflare-workers) — one edge-function option for runtime API calls.
-- [Observability and monitoring tools](/categories/observability) — tooling referenced in the operational section.
-- [Auth and identity tools](/categories/auth) — related to the preview-token and access-control recommendations.
-- [CI/CD tools directory](/categories/ci-cd) and [backup and disaster recovery tools](/categories/backup-tools) — referenced in the staged implementation plan.
+- Headless CMS directory — alternatives and complements to the backend covered here.
+- [Astro project tag](/astro/) — other projects built with Astro.
+- Static site generators — frameworks comparable to Astro's build-first approach.
+- Self-hosted CMS collection — other API-first, self-hostable content platforms.
+- SQL database tools — Postgres, MySQL, MariaDB, MSSQL, and SQLite projects referenced above.
+- GraphQL API projects and REST API tools — API styles discussed in the integration section.
+- [Docker-based projects](/docker/) and Kubernetes tools — self-host deployment targets.
+- Netlify-hosted sites, Vercel-hosted projects, and Cloudflare Pages projects — static/CDN hosting targets for Astro.
+- Cloudflare Workers projects — one edge-function option for runtime API calls.
+- Observability and monitoring tools — tooling referenced in the operational section.
+- Auth and identity tools — related to the preview-token and access-control recommendations.
+- CI/CD tools directory and backup and disaster recovery tools — referenced in the staged implementation plan.
 
 ## Evidence, assumptions, and limitations
 

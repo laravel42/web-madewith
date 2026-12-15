@@ -38,7 +38,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 Magento 2.4.9 was published to the official GitHub repository on 2026-05-12 and is visible as release "Magento Release 2.4.9" on the project releases page. This article is an evidence-based upgrade guide for Magento 2.4.9: what is known, how to find out more, and how to test, stage, and roll back the release safely. If you run, maintain, or build for Magento Open Source, this guide gives you a practical path from the bare release tag to a validated production upgrade of Magento 2.4.9.
 
-If you're browsing other PHP-based ecommerce platforms alongside Magento 2.4.9, see MadeWithWhat's [PHP projects directory](/technology/php) and [ecommerce engines gallery](/category/ecommerce) for comparable open-source options.
+If you're browsing other PHP-based ecommerce platforms alongside Magento 2.4.9, see MadeWithWhat's [PHP projects directory](/php/) and ecommerce engines gallery for comparable open-source options.
 
 ## Table of contents
 
@@ -59,7 +59,7 @@ If you're browsing other PHP-based ecommerce platforms alongside Magento 2.4.9, 
 
 ## Executive summary
 
-Magento 2.4.9 was published to the official GitHub repository on 2026-05-12 and is visible as release "Magento Release 2.4.9" on the project releases page. The published release entry in the repository is minimal (release body text: "Magento Release 2.4.9") which leaves substantive details—changelog, upgrade notes, and component-level impacts—absent from the public release description as retrieved on 2026-07-13. See the official repo and release page for the authoritative artifact: the tag and its commit history are the primary evidence available now [Magento repository](https://github.com/magento/magento2) and [release 2.4.9](https://github.com/magento/magento2/releases/tag/2.4.9). If you're evaluating Magento 2.4.9 against other platforms, MadeWithWhat's [Magento showcase page](/project/magento) lists related projects built with it.
+Magento 2.4.9 was published to the official GitHub repository on 2026-05-12 and is visible as release "Magento Release 2.4.9" on the project releases page. The published release entry in the repository is minimal (release body text: "Magento Release 2.4.9") which leaves substantive details—changelog, upgrade notes, and component-level impacts—absent from the public release description as retrieved on 2026-07-13. See the official repo and release page for the authoritative artifact: the tag and its commit history are the primary evidence available now [Magento repository](https://github.com/magento/magento2) and [release 2.4.9](https://github.com/magento/magento2/releases/tag/2.4.9). If you're evaluating Magento 2.4.9 against other platforms, MadeWithWhat's [Magento showcase page](/magento/) lists related projects built with it.
 
 Because the public release entry contains little narrative, this article focuses on evidence-based next steps for Magento 2.4.9: how to inspect and validate the tag, who should prioritize review and testing, a conservative test plan and rollback plan suitable for production Magento instances, and the unanswered questions that require follow-up with the maintainers or through commit-level inspection.
 
@@ -99,7 +99,7 @@ This release is relevant to the following groups:
 - Extension and theme maintainers whose work targets Magento versions and must ensure compatibility with new tags, including Magento 2.4.9.
 - DevOps and platform teams that control PHP, MySQL/MariaDB, Elasticsearch/OpenSearch, Redis, and other platform components used with Magento stacks (see "who should test" below for concrete test ownership).
 
-Why you should care: the repository-level release tag represents a canonical code snapshot. Even if the release notes are minimal, the Magento 2.4.9 tag may include bug fixes, maintenance updates, or integrate changes that affect backward compatibility. Until you review the commit-level changes or an external changelog, treat the tag as a code-level event that requires the usual diligence for ecommerce platform upgrades. For context on how other PHP ecommerce tools handle versioned releases, see MadeWithWhat's [ecommerce engines gallery](/category/ecommerce).
+Why you should care: the repository-level release tag represents a canonical code snapshot. Even if the release notes are minimal, the Magento 2.4.9 tag may include bug fixes, maintenance updates, or integrate changes that affect backward compatibility. Until you review the commit-level changes or an external changelog, treat the tag as a code-level event that requires the usual diligence for ecommerce platform upgrades. For context on how other PHP ecommerce tools handle versioned releases, see MadeWithWhat's ecommerce engines gallery.
 
 ## What changed in Magento 2.4.9: how to find the diffs and authoritative details
 
@@ -116,7 +116,7 @@ Steps to extract authoritative details for Magento 2.4.9 (evidence-first):
 4. Search the repository for new or changed di.xml, module.xml, or other configuration files that indicate behavior changes.
 
 [!TIP]
-If you use CI that can run a dry-run composer update against a mirrored packagist, run it against the 2.4.9 tag to produce a dependency diff and surface PHP or library version constraints. Teams comparing CI setups across PHP projects can browse MadeWithWhat's [PHP projects directory](/technology/php) for examples.
+If you use CI that can run a dry-run composer update against a mirrored packagist, run it against the 2.4.9 tag to produce a dependency diff and surface PHP or library version constraints. Teams comparing CI setups across PHP projects can browse MadeWithWhat's [PHP projects directory](/php/) for examples.
 
 ## Magento 2.4.9 upgrade risk assessment (conservative, evidence-based)
 
@@ -214,7 +214,7 @@ The authoritative answers to the above are either in the tag's commit/PR metadat
 
 The following conclusion is inferred from the repository metadata and README; treat these as labeled inferences, not direct claims from the release notes:
 
-- Inferred: Magento Open Source is a PHP-based ecommerce platform with a modular architecture and Composer-managed dependencies. (Inference based on repository language: PHP, composer references in the README, and the project description.) Readers comparing modular PHP architectures can browse MadeWithWhat's [PHP projects directory](/technology/php).
+- Inferred: Magento Open Source is a PHP-based ecommerce platform with a modular architecture and Composer-managed dependencies. (Inference based on repository language: PHP, composer references in the README, and the project description.) Readers comparing modular PHP architectures can browse MadeWithWhat's [PHP projects directory](/php/).
 
 ## Evidence, assumptions, and limitations
 
@@ -268,12 +268,12 @@ flowchart TD
    A: Compare your installed extension API calls and configuration with the files changed in the 2.4.9 tag (module.xml, di.xml, interface/signature changes). Run your integration test suite against staging.
 
 6. Q: Where can I report issues found when testing Magento 2.4.9?
-   A: Use the Magento repository issue tracker and follow the contribution and issue reporting guidelines in the repository: https://github.com/magento/magento2. You can also browse related projects on MadeWithWhat's [Magento showcase page](/project/magento) and the [ecommerce engines gallery](/category/ecommerce).
+   A: Use the Magento repository issue tracker and follow the contribution and issue reporting guidelines in the repository: https://github.com/magento/magento2. You can also browse related projects on MadeWithWhat's [Magento showcase page](/magento/) and the ecommerce engines gallery.
 
 ## Sources
 
 - Magento canonical repository: https://github.com/magento/magento2
 - Magento latest GitHub release: https://github.com/magento/magento2/releases/tag/2.4.9
-- Related: MadeWithWhat [PHP projects directory](/technology/php)
-- Related: MadeWithWhat [ecommerce engines gallery](/category/ecommerce)
-- Related: MadeWithWhat [Magento showcase page](/project/magento)
+- Related: MadeWithWhat [PHP projects directory](/php/)
+- Related: MadeWithWhat ecommerce engines gallery
+- Related: MadeWithWhat [Magento showcase page](/magento/)

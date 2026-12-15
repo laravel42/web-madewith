@@ -58,11 +58,11 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 ## Executive summary
 
-Odoo (GitHub: odoo/odoo) is an actively pushed, large Python codebase that serves as a suite of web-based business applications (CRM, eCommerce, Inventory, Accounting, HR, and more). If you're comparing Odoo against other [Python-based business software](/categories/python) or [open-source ERP projects](/categories/erp) in this directory, this profile gives you the repository-level facts first.
+Odoo (GitHub: odoo/odoo) is an actively pushed, large Python codebase that serves as a suite of web-based business applications (CRM, eCommerce, Inventory, Accounting, HR, and more). If you're comparing Odoo against other [Python-based business software](/python/) or open-source ERP projects in this directory, this profile gives you the repository-level facts first.
 
 The repository shows strong community interest (52,968 stars, 33,090 forks) and frequent activity as of the data retrieval timestamp; however, several repository-level signals require careful review before adopting Odoo in production: the license field on GitHub is listed as "NOASSERTION," the repository has a high open-issues count (10,068), and the default branch is 19.0 with recent pushes documented on 2026-07-13. All numerical facts in this profile come from the canonical GitHub repository snapshot cited in Sources and were collected/generated on 2026-07-13T01:59:15.184850+00:00.
 
-This profile synthesizes repository metadata, README content, and observable maintenance signals to provide a pragmatic evaluation for technical teams considering Odoo. It includes concrete evaluation checklists, an action checklist for safe adoption, an inferred high-level architecture diagram (explicitly labeled as inferred), and an evidence, assumptions, and limitations section to keep conclusions grounded in the supplied repository data. See also our broader list of [open-source CRM projects](/categories/crm) and [self-hosted business applications](/categories/self-hosted) for side-by-side context.
+This profile synthesizes repository metadata, README content, and observable maintenance signals to provide a pragmatic evaluation for technical teams considering Odoo. It includes concrete evaluation checklists, an action checklist for safe adoption, an inferred high-level architecture diagram (explicitly labeled as inferred), and an evidence, assumptions, and limitations section to keep conclusions grounded in the supplied repository data. See also our broader list of open-source CRM projects and self-hosted business applications for side-by-side context.
 
 ## Quick facts
 
@@ -90,11 +90,11 @@ Stars and forks are indicators of interest and forks for contribution or customi
 
 ## What is Odoo and what does the repository cover?
 
-Odoo is a suite of web-based business applications that can be run standalone or combined into a full ERP system, according to the repository's README. This section covers which apps are included, what documentation the project links to, and how that compares with other [ERP and CRM projects](/categories/erp) in this directory.
+Odoo is a suite of web-based business applications that can be run standalone or combined into a full ERP system, according to the repository's README. This section covers which apps are included, what documentation the project links to, and how that compares with other ERP and CRM projects in this directory.
 
 The repository positions Odoo as a collection of web-based business applications that can be used standalone or combined into a fuller ERP solution. The README enumerates main apps such as CRM, Website Builder, eCommerce, Warehouse Management (Inventory), Project Management, Billing & Accounting, Point of Sale, Human Resources, Marketing, and Manufacturing. The README also links to documentation, developer tutorials, nightly builds, and community support pages.
 
-Teams evaluating Odoo's CRM and accounting apps specifically may also want to compare against dedicated [open-source accounting software](/categories/accounting) and [CRM-only projects](/categories/crm), since Odoo bundles functionality that some competitors ship as separate tools.
+Teams evaluating Odoo's CRM and accounting apps specifically may also want to compare against dedicated open-source accounting software and CRM-only projects, since Odoo bundles functionality that some competitors ship as separate tools.
 
 All descriptions above are synthesized from the repository's README and linked documentation references available in the canonical repo snapshot. See the repository README for the list of apps and the starting points for setup and developer guides ([odoo/odoo README](https://github.com/odoo/odoo)).
 
@@ -116,7 +116,7 @@ This section compiles observable, factual signals and pragmatic interpretations 
 Maintenance context (evidence-based observations):
 - The repository README includes badges and links to build/runbot, documentation, help forum, and nightly builds; these are pointers to project infrastructure but do not by themselves guarantee SLAs or enterprise support. (paraphrase from README)
 
-If you're comparing maintenance signals across projects, our [Python project health signals](/categories/python) roundup applies the same approach to other large Python codebases in the catalog.
+If you're comparing maintenance signals across projects, our [Python project health signals](/python/) roundup applies the same approach to other large Python codebases in the catalog.
 
 ## Who is Odoo built for?
 
@@ -132,7 +132,7 @@ Adoption signals strictly grounded in repository data:
 - Presence of documentation links and a developer how-to section in the README suggests the maintainers expect external contributions and integrations.
 
 > [!TIP]
-> If you are choosing Odoo for integration work, start with the "developer howtos" and the project's documentation links in the README to map where to implement custom modules. If you're building a lighter integration layer instead, browse [self-hosted business applications](/categories/self-hosted) for smaller alternatives.
+> If you are choosing Odoo for integration work, start with the "developer howtos" and the project's documentation links in the README to map where to implement custom modules. If you're building a lighter integration layer instead, browse self-hosted business applications for smaller alternatives.
 
 ## How is the Odoo codebase structured?
 
@@ -161,7 +161,7 @@ flowchart TD
 - The project supports both single-install and multi-module use, since the README lists standalone apps and an integrated ERP that results from installing several apps. This is an operational inference from README wording.
 - The README's badges and link to nightly builds (runbot) imply an automated build or CI system for branch builds; this is inferred from links but not confirmed as CI implementation details.
 
-Teams running Odoo's database layer may also want to check our [PostgreSQL application catalog](/categories/postgresql), since Odoo's containerized deployment pattern pairs a database service with the web and worker processes shown above.
+Teams running Odoo's database layer may also want to check our PostgreSQL application catalog, since Odoo's containerized deployment pattern pairs a database service with the web and worker processes shown above.
 
 ## Why consider Odoo? Evidence-backed strengths
 
@@ -174,7 +174,7 @@ All strengths listed below are derived from repository metadata or README conten
 - Community interest: a high star count (52,968) and a very large fork count (33,090) reflect significant attention and third-party forks. These are interest signals, not definitive usage metrics. (metadata)
 - Documentation and onboarding links: README points to setup instructions, developer how-tos, eLearning, and community help pages, which supports self-service evaluation and development. (README)
 
-For breadth comparisons, see how this stacks up against other [all-in-one open-source business suites](/categories/self-hosted) and single-purpose alternatives in [open-source CRM tools](/categories/crm) or [open-source accounting tools](/categories/accounting).
+For breadth comparisons, see how this stacks up against other all-in-one open-source business suites and single-purpose alternatives in open-source CRM tools or open-source accounting tools.
 
 ## What are the risks of adopting Odoo?
 
@@ -264,12 +264,12 @@ Limitations:
 
 If you're weighing Odoo against alternatives, these catalog categories cover adjacent and competing tooling:
 
-- [Python open-source applications](/categories/python) — other large Python projects with comparable repository health signals.
-- [Open-source ERP projects](/categories/erp) — systems that overlap with Odoo's integrated-suite positioning.
-- [Open-source CRM tools](/categories/crm) — single-purpose alternatives to Odoo's CRM app.
-- [Open-source accounting software](/categories/accounting) — alternatives to Odoo's Billing & Accounting app.
-- [Self-hosted business applications](/categories/self-hosted) — smaller-footprint tools for teams that don't need a full suite.
-- [PostgreSQL application catalog](/categories/postgresql) — projects sharing Odoo's typical database dependency.
+- [Python open-source applications](/python/) — other large Python projects with comparable repository health signals.
+- Open-source ERP projects — systems that overlap with Odoo's integrated-suite positioning.
+- Open-source CRM tools — single-purpose alternatives to Odoo's CRM app.
+- Open-source accounting software — alternatives to Odoo's Billing & Accounting app.
+- Self-hosted business applications — smaller-footprint tools for teams that don't need a full suite.
+- PostgreSQL application catalog — projects sharing Odoo's typical database dependency.
 
 ## Sources
 

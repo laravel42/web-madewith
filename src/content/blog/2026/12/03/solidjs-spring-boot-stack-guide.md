@@ -56,7 +56,7 @@ jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headl
 ## Executive answer
 The SolidJS Spring Boot stack pairs a fine-grained, compile-time reactive UI with a mature Java back end. SolidJS compiles JSX directly to real DOM operations, while Spring Boot bootstraps embedded servers, auto-configures data access and provides an opinionated but extensible runtime for microservices.
 
-When combined, SolidJS can serve highly interactive SPAs while Spring Boot exposes REST/GraphQL endpoints, handles persistence, security and observability. The resulting stack is lightweight on the client, strongly typed on the server, and fully deployable to cloud or container platforms. Teams evaluating this pairing can browse other [SolidJS projects](/technology/solidjs) and [Spring Boot projects](/technology/spring-boot) in the catalog to see how the two layers are used in practice.
+When combined, SolidJS can serve highly interactive SPAs while Spring Boot exposes REST/GraphQL endpoints, handles persistence, security and observability. The resulting stack is lightweight on the client, strongly typed on the server, and fully deployable to cloud or container platforms. Teams evaluating this pairing can browse other [SolidJS projects](/solidjs/) and [Spring Boot projects](/spring-boot/) in the catalog to see how the two layers are used in practice.
 
 ## 1. Architectural Overview of the SolidJS Spring Boot Stack
 
@@ -67,7 +67,7 @@ The stack is split into two logical layers:
 | Front-end | UI rendering, state management, routing | SolidJS, Solid Router, Solid Query |
 | Back-end | Business logic, persistence, security | Spring Boot, Spring Data JPA/Hibernate, Spring Security |
 
-The communication channel is HTTP/HTTPS (REST or GraphQL). SolidJS consumes APIs exposed by Spring Boot via fetch or a type-safe client such as `@solid-query`. Projects built on [SolidJS](/technology/solidjs) and on [Spring Boot](/technology/spring-boot) each have their own catalog pages, useful for comparing how other maintainers split these responsibilities.
+The communication channel is HTTP/HTTPS (REST or GraphQL). SolidJS consumes APIs exposed by Spring Boot via fetch or a type-safe client such as `@solid-query`. Projects built on [SolidJS](/solidjs/) and on [Spring Boot](/spring-boot/) each have their own catalog pages, useful for comparing how other maintainers split these responsibilities.
 
 > [!NOTE]
 > The architecture assumes stateless services. Session state can be stored in JWTs issued by Spring Security and decoded on the client.
@@ -261,7 +261,7 @@ Prometheus + Grafana for metrics, Loki for logs, OpenTelemetry for tracing, and 
 No cross-technology incompatibilities exist; the two layers communicate only over HTTP/JSON, so standard versioning applies to each side independently.
 
 ### Where can I find real projects using this stack?
-Browse the [SolidJS technology gallery](/technology/solidjs) and the [Spring Boot technology gallery](/technology/spring-boot) on MadeWithWhat for open-source projects built with each half of the stack.
+Browse the [SolidJS technology gallery](/solidjs/) and the [Spring Boot technology gallery](/spring-boot/) on MadeWithWhat for open-source projects built with each half of the stack.
 
 ## Sources
 
@@ -269,5 +269,5 @@ Browse the [SolidJS technology gallery](/technology/solidjs) and the [Spring Boo
 - [SolidJS latest GitHub release](https://github.com/solidjs/solid/releases/tag/%40solidjs/signals%402.0.4)
 - [Spring Boot canonical repository](https://github.com/spring-projects/spring-boot)
 - [Spring Boot latest GitHub release](https://github.com/spring-projects/spring-boot/releases/tag/v4.2.0)
-- [SolidJS projects on MadeWithWhat](/technology/solidjs)
-- [Spring Boot projects on MadeWithWhat](/technology/spring-boot)
+- [SolidJS projects on MadeWithWhat](/solidjs/)
+- [Spring Boot projects on MadeWithWhat](/spring-boot/)

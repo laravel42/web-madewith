@@ -37,7 +37,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 ![Vue.js adoption analysis cover image](/assets/2026/07/28/adoption-analysis-vue-48-cover.jpg)
 
-Vue is a progressive, incrementally-adoptable JavaScript framework, and this analysis looks at what the vuejs/core repository itself tells you before you commit to Vue for a project. It is grounded only in repository and release metadata: activity, releases, issues, license, and governance pointers. If you are tracking [Vue projects on MadeWithWhat](/technologies/vue), the same signals below apply to any of those catalog entries, since they all depend on the health of the underlying vuejs/core repository.
+Vue is a progressive, incrementally-adoptable JavaScript framework, and this analysis looks at what the vuejs/core repository itself tells you before you commit to Vue for a project. It is grounded only in repository and release metadata: activity, releases, issues, license, and governance pointers. If you are tracking [Vue projects on MadeWithWhat](/vue/), the same signals below apply to any of those catalog entries, since they all depend on the health of the underlying vuejs/core repository.
 
 ## Table of contents
 
@@ -61,7 +61,7 @@ Vue.js (repository: vuejs/core) shows strong surface indicators of an active, ma
 
 For teams evaluating Vue, treat GitHub stars as an interest signal rather than usage or market share. Focus on repository activity and release cadence, maintenance signals (push and release timestamps), issue and pull-request triage patterns, license compatibility (MIT), and ecosystem footprints (packaged distribution and third-party integrations). Below we synthesize the available repository facts, label any architectural inferences that derive from README or repo structure, list selection risks, and provide a practical checklist for the additional evidence your engineering team should collect.
 
-If you want to see Vue applied rather than just measured, browse [open-source Vue projects in the MadeWithWhat gallery](/technologies/vue) alongside this analysis.
+If you want to see Vue applied rather than just measured, browse [open-source Vue projects in the MadeWithWhat gallery](/vue/) alongside this analysis.
 
 ## Quick repository snapshot
 
@@ -87,7 +87,7 @@ This table is a concise data snapshot derived from the primary repository metada
 > [!NOTE]
 > The data above were retrieved from the repository metadata included in the editorial data package. The generation timestamp for this analysis is 2026-07-13T02:27:53.698686+00:00.
 
-Every one of these numbers describes the framework itself, not any individual app. For how that translates into shipped software, see the [Vue project gallery on MadeWithWhat](/technologies/vue), where each entry links back to its own repository.
+Every one of these numbers describes the framework itself, not any individual app. For how that translates into shipped software, see the [Vue project gallery on MadeWithWhat](/vue/), where each entry links back to its own repository.
 
 ## Evaluating Vue repository signals: activity, releases, and governance
 
@@ -116,7 +116,7 @@ Table: Release + activity signals
 > [!TIP]
 > Use the repository's CONTRIBUTING guide and the new-issue helper cited in the README to understand how the project prioritizes bug reports vs. feature requests before opening issues on behalf of your team.
 
-If you are comparing Vue's governance style against other stacks, MadeWithWhat's [technology directory](/technologies) groups projects the same way, by the framework they are built with.
+If you are comparing Vue's governance style against other stacks, MadeWithWhat's technology directory groups projects the same way, by the framework they are built with.
 
 ## Issue load, PRs, and maintenance posture
 
@@ -162,7 +162,7 @@ Facts from the repository metadata:
 - TypeScript as the primary language suggests the codebase is written in and exposes types. For teams that use TypeScript, this can be a productivity and integration advantage. For strictly plain-JavaScript teams, TypeScript presence does not prevent use, but you should confirm the API surface and type export strategy.
 - Ecosystem footprint: forks and social metrics suggest a large community interest and potential for third-party integrations. To confirm ecosystem health, collect package-distribution metrics (npm downloads, package dependents), third-party UI libraries for Vue, and vetted enterprise usage references (not supplied here).
 
-For first-party proof of that ecosystem footprint, the [Vue catalog on MadeWithWhat](/technologies/vue) lists open-source projects that depend on vuejs/core directly, which is a more concrete signal than fork counts alone.
+For first-party proof of that ecosystem footprint, the [Vue catalog on MadeWithWhat](/vue/) lists open-source projects that depend on vuejs/core directly, which is a more concrete signal than fork counts alone.
 
 ## Architectural inferences from README/repo structure
 
@@ -183,7 +183,7 @@ These are inferences about intended usage and project structure and must be vali
 
 ![Vue data image](/assets/2026/07/28/adoption-analysis-vue-48-data.jpg)
 
-Teams that want to see the "incrementally-adoptable" claim in practice can look at how individual [Vue projects in the MadeWithWhat catalog](/technologies/vue) structure their components, rather than relying on the README description alone.
+Teams that want to see the "incrementally-adoptable" claim in practice can look at how individual [Vue projects in the MadeWithWhat catalog](/vue/) structure their components, rather than relying on the README description alone.
 
 ## Is Vue production-ready? Selection risks and mitigations
 
@@ -204,7 +204,7 @@ Table: Selection risks and mitigations
 > [!TIP]
 > When possible, prototype a targeted feature or migration path using the exact Vue release you plan to adopt (e.g., v3.5.39) and measure integration complexity, performance, and developer ergonomics before committing.
 
-Reviewing real, working examples helps ground these risk categories: the [MadeWithWhat Vue gallery](/technologies/vue) shows how other open-source projects have already resolved some of these questions in practice.
+Reviewing real, working examples helps ground these risk categories: the [MadeWithWhat Vue gallery](/vue/) shows how other open-source projects have already resolved some of these questions in practice.
 
 ## Action checklist: what to collect next
 
@@ -236,7 +236,7 @@ This list prioritizes evidence that fills gaps left by the repository snapshot a
 
 ### Real-world usage references
 
-- Public case studies, job-posting trends mentioning Vue, or known company projects (collect directly; do not assume from stars). The [MadeWithWhat Vue catalog](/technologies/vue) is a useful starting point for real, inspectable codebases rather than anecdotal references.
+- Public case studies, job-posting trends mentioning Vue, or known company projects (collect directly; do not assume from stars). The [MadeWithWhat Vue catalog](/vue/) is a useful starting point for real, inspectable codebases rather than anecdotal references.
 
 ### Local testing
 
@@ -296,14 +296,14 @@ flowchart TD
 
 - Vue.js canonical repository: https://github.com/vuejs/core
 - Vue.js latest GitHub release (v3.5.39): https://github.com/vuejs/core/releases/tag/v3.5.39
-- Related: [Vue projects on MadeWithWhat](/technologies/vue)
-- Related: [Browse all technologies on MadeWithWhat](/technologies)
+- Related: [Vue projects on MadeWithWhat](/vue/)
+- Related: Browse all technologies on MadeWithWhat
 
 ## FAQ
 
 ### Do GitHub stars mean Vue is widely used?
 
-No. GitHub stars are interest signals and should not be interpreted as usage or market share. Use package download metrics and dependent-package counts to measure usage, or browse the [MadeWithWhat Vue gallery](/technologies/vue) for concrete, working examples.
+No. GitHub stars are interest signals and should not be interpreted as usage or market share. Use package download metrics and dependent-package counts to measure usage, or browse the [MadeWithWhat Vue gallery](/vue/) for concrete, working examples.
 
 ### Is the Vue project actively maintained?
 
@@ -319,7 +319,7 @@ No. Open issues (918 in the supplied snapshot) are not defect counts. They inclu
 
 ### What additional metrics should I collect before adopting Vue?
 
-Collect npm download statistics for the package version you plan to use, dependency/consumer graphs, change logs for recent releases, security advisories history, and run a representative PoC using the target release. Reviewing existing [Vue projects on MadeWithWhat](/technologies/vue) can also surface practical integration patterns.
+Collect npm download statistics for the package version you plan to use, dependency/consumer graphs, change logs for recent releases, security advisories history, and run a representative PoC using the target release. Reviewing existing [Vue projects on MadeWithWhat](/vue/) can also surface practical integration patterns.
 
 ### Where should I look for security reporting procedures?
 

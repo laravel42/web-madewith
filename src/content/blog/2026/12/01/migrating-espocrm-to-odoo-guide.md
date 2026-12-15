@@ -40,7 +40,7 @@ jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headl
 
 ![](/assets/2026/09/13/migration-guide-espocrm-odoo-5-cover.jpg)
 
-An EspoCRM to Odoo migration moves contacts, leads, opportunities, custom entities and workflow logic from EspoCRM into Odoo. It makes sense when an organization needs deeper ERP integration, unified accounting and inventory, or a larger app ecosystem than [EspoCRM](/projects/espocrm) offers. This guide covers assessing suitability, inventorying customizations, mitigating compatibility risks, and running a phased migration with rollback gates.
+An EspoCRM to Odoo migration moves contacts, leads, opportunities, custom entities and workflow logic from EspoCRM into Odoo. It makes sense when an organization needs deeper ERP integration, unified accounting and inventory, or a larger app ecosystem than [EspoCRM](/espocrm/) offers. This guide covers assessing suitability, inventorying customizations, mitigating compatibility risks, and running a phased migration with rollback gates.
 
 ## Table of contents
 
@@ -60,12 +60,12 @@ An EspoCRM to Odoo migration moves contacts, leads, opportunities, custom entiti
 - [Sources](#sources)
 
 ## Executive answer
-An EspoCRM to Odoo migration is viable when an organization needs deeper ERP integration, unified accounting and inventory modules, or a larger ecosystem of apps than the [EspoCRM](/projects/espocrm) catalog entry provides. The decision hinges on the breadth of custom entities in EspoCRM, the volume of historical data, and whether existing APIs can be replicated in [Odoo](/projects/odoo).
+An EspoCRM to Odoo migration is viable when an organization needs deeper ERP integration, unified accounting and inventory modules, or a larger ecosystem of apps than the [EspoCRM](/espocrm/) catalog entry provides. The decision hinges on the breadth of custom entities in EspoCRM, the volume of historical data, and whether existing APIs can be replicated in [Odoo](/odoo/).
 
-If your use case centers purely on lightweight customer relationship management with minimal financial or supply-chain needs, staying within EspoCRM or a lighter entry from the [CRM category](/crm) may be more cost-effective. The following guide walks through evaluating that decision, inventorying customizations, mitigating compatibility risks, and executing a phased migration with clear rollback gates.
+If your use case centers purely on lightweight customer relationship management with minimal financial or supply-chain needs, staying within EspoCRM or a lighter entry from the CRM category may be more cost-effective. The following guide walks through evaluating that decision, inventorying customizations, mitigating compatibility risks, and executing a phased migration with clear rollback gates.
 
 ## 1. Suitability assessment
-Suitability depends on how far your needs extend beyond CRM. EspoCRM covers leads, contacts and opportunities well; Odoo adds inventory, accounting and manufacturing from the same [ERP category](/erp). Use the table below to match your requirements to the right platform before committing to a migration.
+Suitability depends on how far your needs extend beyond CRM. EspoCRM covers leads, contacts and opportunities well; Odoo adds inventory, accounting and manufacturing from the same ERP category. Use the table below to match your requirements to the right platform before committing to a migration.
 
 | Criterion | EspoCRM strengths | Odoo strengths | Decision cue |
 |---|---|---|---|
@@ -209,13 +209,13 @@ For moderate datasets (<50k records) and straightforward mappings, a pilot can f
 Yes. A short overlap period (2–4 weeks) allows users to transition gradually and catch any missed data or workflow gaps.
 
 ### Are there ready-made Odoo modules for EspoCRM entities?
-No official modules exist, but the community has several data import tools that can be adapted. Browse related tools under the [Python tech tag](/tech/python) and [PHP tech tag](/tech/php) for options built on each platform's stack.
+No official modules exist, but the community has several data import tools that can be adapted. Browse related tools under the [Python tech tag](/python/) and [PHP tech tag](/php/) for options built on each platform's stack.
 
 ### What backup strategy should I use?
 Take a full database dump of EspoCRM and Odoo before starting. Store backups in separate storage and verify restore capability.
 
 ### Where can I compare EspoCRM and Odoo directly?
-Their catalog profiles on MadeWithWhat, [EspoCRM](/projects/espocrm) and [Odoo](/projects/odoo), list each project's tech stack and repository details alongside other entries in the [CRM](/crm) and [ERP](/erp) categories.
+Their catalog profiles on MadeWithWhat, [EspoCRM](/espocrm/) and [Odoo](/odoo/), list each project's tech stack and repository details alongside other entries in the CRM and ERP categories.
 
 ## Sources
 

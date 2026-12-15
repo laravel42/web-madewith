@@ -101,7 +101,7 @@ Table: repository metadata (supplied)
 > [!NOTE]
 > The supplied GitHub repository is explicitly a mirror. The authoritative development flow for WordPress core is handled in other repositories (for example, wordpress-develop) and Trac for patches. Treat this mirror as a distribution snapshot rather than the primary source of change-management metadata.
 
-If you're comparing this mirror against other CMS codebases, MadeWithWhat's [PHP open-source software directory](/tech/php) and [CMS-tagged projects](/tags/cms) list comparable repositories with their own release cadences.
+If you're comparing this mirror against other CMS codebases, MadeWithWhat's [PHP open-source software directory](/php/) and CMS-tagged projects list comparable repositories with their own release cadences.
 
 ## What changed (evidence summary)
 
@@ -125,7 +125,7 @@ Table: README-specified system requirements (excerpted facts)
 > [!TIP]
 > If you are preparing an upgrade, align your test environment's PHP and database versions with the README's recommended targets (e.g., PHP 8.3 and MySQL 8.0 / MariaDB 10.11) to exercise the intended modern runtime path.
 
-For context on PHP runtime requirements across other projects, see MadeWithWhat's [PHP version compatibility tag](/tags/php) and the broader [PHP projects directory](/tech/php).
+For context on PHP runtime requirements across other projects, see MadeWithWhat's [PHP version compatibility tag](/php/) and the broader [PHP projects directory](/php/).
 
 ## Who should care and why
 
@@ -136,7 +136,7 @@ Four groups need this evidence before acting: site owners checking minimum runti
 - Plugin and theme developers: Ensure compatibility with the minimum PHP version declared (7.4) and test on the recommended target (PHP 8.3) to reduce runtime incompatibility risk.
 - Release managers and devops engineers: The absence of a release object in this snapshot means you should not rely on a GitHub "release" artifact from this mirror. Instead, consult upstream canonical sources (wordpress.org, wordpress-develop, Trac) for release assets and changelogs.
 
-Hosting teams managing multiple PHP CMS stacks may also want MadeWithWhat's [hosting and deployment tag](/tags/hosting) and [DevOps tooling directory](/tech/devops) for comparable operational references.
+Hosting teams managing multiple PHP CMS stacks may also want MadeWithWhat's hosting and deployment tag and DevOps tooling directory for comparable operational references.
 
 ## Upgrade risk and impact assessment
 
@@ -176,7 +176,7 @@ Table: Test plan matrix
 > [!TIP]
 > Automate the test matrix where possible: containerized PHP images for each target version, DB snapshots, and CI jobs to run functional checks. Use the README's recommended versions as your primary test targets.
 
-Teams building their own staging automation may find comparable CI/testing tools in MadeWithWhat's [testing and CI tag](/tags/testing) and [open-source DevOps directory](/tech/devops).
+Teams building their own staging automation may find comparable CI/testing tools in MadeWithWhat's testing and CI tag and open-source DevOps directory.
 
 ## Rollback plan (detailed)
 
@@ -240,7 +240,7 @@ Because the supplied repository snapshot does not include a release object or ch
 
 Action: Acquire canonical release metadata and changelogs from wordpress.org release pages and the wordpress-develop repository before performing production upgrades.
 
-Site owners evaluating alternatives while they wait on canonical confirmation can browse MadeWithWhat's [CMS comparison tags](/tags/cms) and [WordPress-tagged projects](/tags/wordpress) for related open-source options.
+Site owners evaluating alternatives while they wait on canonical confirmation can browse MadeWithWhat's CMS comparison tags and [WordPress-tagged projects](/wordpress/) for related open-source options.
 
 ## Evidence, assumptions, and limitations analysis
 
@@ -285,16 +285,16 @@ flowchart TD
 
 ## Related reading on MadeWithWhat
 
-- [PHP open-source software directory](/tech/php) — other PHP-built projects comparable to WordPress/WordPress.
-- [CMS-tagged projects](/tags/cms) — content management systems indexed by MadeWithWhat.
-- [WordPress-tagged projects](/tags/wordpress) — related WordPress ecosystem tools and plugins.
-- [PHP version compatibility tag](/tags/php) — projects grouped by PHP runtime requirements.
-- [Hosting and deployment tag](/tags/hosting) — hosting-focused open-source tooling.
-- [DevOps tooling directory](/tech/devops) — CI/CD and operations tools used alongside WordPress.
-- [Testing and CI tag](/tags/testing) — testing frameworks referenced in the test plan above.
-- [Database tools directory](/tech/databases) — MySQL/MariaDB-compatible tooling relevant to the DB compatibility table.
-- [Open-source security tag](/tags/security) — projects related to the security and configuration checks above.
-- [Self-hosted software directory](/tech/self-hosted) — self-hosting context for operators running their own WordPress instances.
+- [PHP open-source software directory](/php/) — other PHP-built projects comparable to WordPress/WordPress.
+- CMS-tagged projects — content management systems indexed by MadeWithWhat.
+- [WordPress-tagged projects](/wordpress/) — related WordPress ecosystem tools and plugins.
+- [PHP version compatibility tag](/php/) — projects grouped by PHP runtime requirements.
+- Hosting and deployment tag — hosting-focused open-source tooling.
+- DevOps tooling directory — CI/CD and operations tools used alongside WordPress.
+- Testing and CI tag — testing frameworks referenced in the test plan above.
+- Database tools directory — MySQL/MariaDB-compatible tooling relevant to the DB compatibility table.
+- Open-source security tag — projects related to the security and configuration checks above.
+- Self-hosted software directory — self-hosting context for operators running their own WordPress instances.
 
 ## Sources
 

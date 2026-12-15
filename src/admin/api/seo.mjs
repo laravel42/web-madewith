@@ -963,6 +963,25 @@ export function writeScore(root, result) {
  *  The article's own text is its only source: no number, name or date it does not already give,
  *  every image and link kept. Returns the new title, title tag, meta description and body, with
  *  warnings that hold the rewrite back (invented facts, a lost image, a much shorter body). */
+/** Every page path the site builds from its data: galleries, their project pages, articles. */
+let sitePathCache = null;
+function sitePaths(root) {
+  if (sitePathCache) return sitePathCache;
+  const paths = new Set(["/", "/blog/"]);
+  for (const d of JSON.parse(fs.readFileSync(join(root, "src", "config", "domain-catalog.json"), "utf8"))) {
+    paths.add(`/${d.slug}/`);
+    const file = join(root, "src", "data", `${d.slug}.json`);
+    if (!fs.existsSync(file)) continue;
+    for (const p of JSON.parse(fs.readFileSync(file, "utf8")).projects ?? []) paths.add(`/${d.slug}/project/${p.slug}/`);
+  }
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".md") ? [join(dir, e.name)] : []));
+  for (const f of walk(join(root, "src", "content", "blog"))) {
+    const slug = fs.readFileSync(f, "utf8").match(/^slug:\s*"?([^"\n]+)"?/m)?.[1];
+    if (slug) paths.add(`/blog/${slug}/`);
+  }
+  return (sitePathCache = paths);
+}
+
 export async function fixArticle(root, slug, current, score, opts = {}) {
   const keep = score.checks.filter((c) => c.status === "good");
   const fix = score.checks.filter((c) => c.status !== "good");
@@ -975,7 +994,8 @@ score: fix what the review flags WITHOUT losing anything it already rates as goo
 - The current article is your only source. Add no number, date, version, name, project, feature, benchmark, quote or claim
   it does not already contain. Reorganising, clarifying, tightening and adding headings, lists or a short FAQ built from what
   the article already says are all fine.
-- Keep every image line (![...](...)) and every link exactly as they are, in a sensible place.
+- Keep every image line (![...](...)) and every link exactly as they are, in a sensible place. Add no new links:
+  the site's addresses are not yours to guess (there is no /technology/, /tags/ or /stacks/ section).
 - Primary keyphrase: "${current.keyphrase}". Use it in the title, the first 100 words and at least one H2, naturally.
 - Keep the length about the same (now ${words0} words; at least ${Math.round(words0 * 0.85)}). Markdown only: ## and ###
   headings (no # H1: the page prints the title as the H1), short paragraphs, lists where they help.
@@ -1022,6 +1042,15 @@ Apply a fix or suggestion only when the article already gives you what it needs;
   const tidy = (t) => String(t || "").replace(/[\u2010\u2011]/g, "-").replace(/[\u00a0\u202f\u2009]/g, " ").trim();
   const title = tidy(out.title);
   let body = tidy(out.body).replace(/^#\s+[^\n]*\n+/, "");
+  // Links the rewrite added that lead to no page of the site (Sonnet invented /technology/php,
+  // /stacks/symfony, /galleries/headless-cms/): kept only when they name a real gallery, project
+  // or article; otherwise the text stays without the link.
+  {
+    const before = new Set([...current.body.matchAll(/\]\((\/[^)\s]*)\)/g)].map((m) => m[1]));
+    const real = sitePaths(root);
+    body = body.replace(/(?<!!)\[([^\]]+)\]\((\/[^)\s#?]*)([#?][^)\s]*)?\)/g, (all, label, path) =>
+      before.has(path) || real.has(path.endsWith("/") ? path : `${path}/`) ? all : label);
+  }
   // Table-of-contents links use the site's heading ids (src/lib/blog-markdown.ts slugify:
   // "Magento 2.4.9" → magento-2-4-9), not GitHub's (magento-249): each points at its heading.
   {

@@ -59,7 +59,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 vLLM is an open-source inference and serving engine for large language models hosted at the vllm-project/vllm GitHub repository. The repository combines a Python-centric user surface with a Rust frontend, multiple hardware backends, and a focus on high-throughput, flexible model execution. Key repository signals as of data retrieval include 86,079 stars, an Apache-2.0 license, and an active release (v0.25.0) published on 2026-07-11; see the canonical repo and release for details.[^repo][^release]
 
-This guide maps the vLLM ecosystem for engineers and architects evaluating integration, operational, and licensing trade-offs. It synthesizes repository metadata and the project's latest release notes, identifies patterns for integrating vLLM (API, gRPC, HF models, hardware adapters), sets practical evaluation criteria, explains maintenance signals, and concludes with a step-by-step discovery workflow you can follow to validate fit for production. If you are browsing MadeWithWhat's broader [LLM serving tools directory](/technologies/llm-serving) or the [Python inference engines tag](/technologies/python-inference-engines), this guide gives you the detail behind the vLLM entry.
+This guide maps the vLLM ecosystem for engineers and architects evaluating integration, operational, and licensing trade-offs. It synthesizes repository metadata and the project's latest release notes, identifies patterns for integrating vLLM (API, gRPC, HF models, hardware adapters), sets practical evaluation criteria, explains maintenance signals, and concludes with a step-by-step discovery workflow you can follow to validate fit for production. If you are browsing MadeWithWhat's broader LLM serving tools directory or the Python inference engines tag, this guide gives you the detail behind the vLLM entry.
 
 ## Core repository snapshot for vLLM
 
@@ -81,7 +81,7 @@ vLLM's repository metadata shows an actively maintained Apache-2.0 project with 
 > [!NOTE]
 > The counts above (stars, forks, open issues) are snapshot signals captured from the repository metadata used for this article. Stars indicate community interest, not necessarily production usage. Open-issue counts are not defect counts; they mix feature requests, support, and backlog.[^repo]
 
-You can cross-reference this snapshot against other entries in MadeWithWhat's [inference engine catalog](/technologies/inference-engines) or browse the [Apache-2.0 licensed projects tag](/technologies/apache-2-0) to see how vLLM's license posture compares to neighboring tools.
+You can cross-reference this snapshot against other entries in MadeWithWhat's inference engine catalog or browse the Apache-2.0 licensed projects tag to see how vLLM's license posture compares to neighboring tools.
 
 ## Project categories and integration patterns
 
@@ -104,34 +104,34 @@ Integration patterns (practical):
 
 - OpenAI-compatible API server: vLLM provides an API layer that can be used as a drop-in replacement for applications built against OpenAI-compatible endpoints. This reduces client changes where OpenAI semantics are required (described in release notes).[release]
 
-- Hugging Face model import: The project advertises seamless integration with Hugging Face model formats and a supported model list. Expect a workflow where model artifacts are fetched/converted per vLLM documentation (in README/docs) ([repo]). Projects in MadeWithWhat's [Hugging Face ecosystem tag](/technologies/hugging-face) follow a similar model-fetch pattern, which is useful context if you are migrating from one of those tools.
+- Hugging Face model import: The project advertises seamless integration with Hugging Face model formats and a supported model list. Expect a workflow where model artifacts are fetched/converted per vLLM documentation (in README/docs) ([repo]). Projects in MadeWithWhat's Hugging Face ecosystem tag follow a similar model-fetch pattern, which is useful context if you are migrating from one of those tools.
 
 - Hardware-agnostic execution with plugins: The project enumerates multiple hardware targets and custom kernels; the integration pattern is a pluggable backend where vLLM routes model execution to a specific kernel or adapter based on available hardware (inferred from release details and topics). [Inferred from README and release notes.]
 
-- Rust frontend + Python API: The repo mentions a Rust frontend for production serving and a Python surface for users; one common pattern is to use the Rust frontend for heavy I/O/server responsibilities and Python for model configuration and local development (inferred). [Inferred from README and release notes.] See also MadeWithWhat's [Rust web frameworks gallery](/technologies/rust) for comparable server-layer designs.
+- Rust frontend + Python API: The repo mentions a Rust frontend for production serving and a Python surface for users; one common pattern is to use the Rust frontend for heavy I/O/server responsibilities and Python for model configuration and local development (inferred). [Inferred from README and release notes.] See also MadeWithWhat's [Rust web frameworks gallery](/rust/) for comparable server-layer designs.
 
 > [!TIP]
 > If you plan to re-use existing OpenAI-compatible clients, evaluate vLLM's API semantics against the exact OpenAI fields you rely on (response shapes, streaming tokens, error codes). The release notes explicitly cite OpenAI API compatibility work ([release]).
 
 ### What models and backends does vLLM support?
 
-vLLM documents support for a wide set of decoder models, MoEs, hybrid attention and state-space models, and multi-modal models (README). Quantization and custom kernels are a first-class part of the project. When mapping models to backends, treat model precision and kernel availability as primary constraints — a model can only reach optimal throughput when a compatible kernel/quantization path exists. Browse MadeWithWhat's [large language model projects tag](/technologies/large-language-models) to see other tools built around the same model families.
+vLLM documents support for a wide set of decoder models, MoEs, hybrid attention and state-space models, and multi-modal models (README). Quantization and custom kernels are a first-class part of the project. When mapping models to backends, treat model precision and kernel availability as primary constraints — a model can only reach optimal throughput when a compatible kernel/quantization path exists. Browse MadeWithWhat's large language model projects tag to see other tools built around the same model families.
 
 ### What APIs, frontends, and clients does vLLM expose?
 
-The release notes call out an OpenAI-compatible API, an Anthropic Messages API, gRPC support, and a Rust frontend with mTLS/HTTPS. These are explicit project features to consider for secure production deployments and for interop with existing tooling ([release]). If you already track OpenAI-compatible tools, compare this against entries in the [OpenAI API compatible tools gallery](/technologies/openai-api-compatible).
+The release notes call out an OpenAI-compatible API, an Anthropic Messages API, gRPC support, and a Rust frontend with mTLS/HTTPS. These are explicit project features to consider for secure production deployments and for interop with existing tooling ([release]). If you already track OpenAI-compatible tools, compare this against entries in the OpenAI API compatible tools gallery.
 
 ### How does vLLM handle distributed and serving infrastructure?
 
-vLLM's release notes describe multiple distributed-serving features: sequence parallelism, NCCL-related allreduce changes, disaggregated prefill, and a DP supervisor in the Rust frontend. These indicate the project targets both single-node high-throughput serving and larger distributed topologies ([release]). For comparable distributed-serving designs, see the [distributed systems tag](/technologies/distributed-systems) on MadeWithWhat.
+vLLM's release notes describe multiple distributed-serving features: sequence parallelism, NCCL-related allreduce changes, disaggregated prefill, and a DP supervisor in the Rust frontend. These indicate the project targets both single-node high-throughput serving and larger distributed topologies ([release]). For comparable distributed-serving designs, see the distributed systems tag on MadeWithWhat.
 
 ## How does vLLM compare to other serving frameworks on MadeWithWhat?
 
 MadeWithWhat indexes vLLM alongside other open-source LLM serving projects, and the comparison is most useful when you line up the same evaluation dimensions used elsewhere on this guide: license, hardware adapters, API compatibility, and quantization support. This guide does not carry independent benchmark numbers for other frameworks, so treat this section as a pointer to where to look rather than a scored comparison.
 
-- For a Rust-native alternative with a different frontend/runtime split, see the [text-generation-inference entries](/technologies/text-generation-inference) on MadeWithWhat and compare license and API surface against the Apache-2.0, OpenAI-compatible profile documented for vLLM above.
-- For a kernel-and-compiler-first approach to serving on NVIDIA hardware, check the [TensorRT-LLM gallery](/technologies/tensorrt-llm) and compare its CUDA-specific kernel strategy against vLLM's broader CUDA/ROCm/CPU/TPU adapter list in the Core repository snapshot table.
-- For general Python-based inference runtimes outside the LLM-serving niche, browse the [Python inference engines tag](/technologies/python-inference-engines), which lists the broader category vLLM sits within.
+- For a Rust-native alternative with a different frontend/runtime split, see the text-generation-inference entries on MadeWithWhat and compare license and API surface against the Apache-2.0, OpenAI-compatible profile documented for vLLM above.
+- For a kernel-and-compiler-first approach to serving on NVIDIA hardware, check the TensorRT-LLM gallery and compare its CUDA-specific kernel strategy against vLLM's broader CUDA/ROCm/CPU/TPU adapter list in the Core repository snapshot table.
+- For general Python-based inference runtimes outside the LLM-serving niche, browse the Python inference engines tag, which lists the broader category vLLM sits within.
 
 When you do this comparison yourself, use the same seven evaluation dimensions from the next section (feature parity, hardware/kernel support, quantization paths, API compatibility, distributed/scaling model, maintenance signals, licensing) for each candidate so the results line up.
 
@@ -200,7 +200,7 @@ Evaluating vLLM for a project means checking seven practical dimensions: feature
    - Evidence: Apache-2.0 license file in repository metadata (repo).
    - Rationale: determine compatibility with your product licensing and redistribution rules.
 
-Use these criteria to create an acceptance matrix (pass/fail or risk tiers) for your specific deployment. MadeWithWhat's [LLM serving tools directory](/technologies/llm-serving) is a reasonable starting list of candidates to score against this same matrix.
+Use these criteria to create an acceptance matrix (pass/fail or risk tiers) for your specific deployment. MadeWithWhat's LLM serving tools directory is a reasonable starting list of candidates to score against this same matrix.
 
 ## Maintenance signals and what they mean
 
@@ -224,7 +224,7 @@ vLLM is distributed under the Apache-2.0 license (repository metadata). Apache-2
 - Review attribution requirements (NOTICE file) if you redistribute binaries or Docker images that include vLLM.
 - Verify transitive dependencies: some bundled kernels, third-party drivers, or kernel binaries may be covered by other licenses. The release notes list a set of dependencies; consult the repo's dependency manifests for exact licensing on each component ([release]).
 
-If you have strict export-control, patent, or indemnity requirements, involve legal counsel early. The Apache-2.0 license provides broad rights but does not remove the need to audit third-party kernels and platform-provided binaries. For comparison, browse the [Apache-2.0 licensed projects tag](/technologies/apache-2-0) on MadeWithWhat to see how other serving and inference projects license similarly.
+If you have strict export-control, patent, or indemnity requirements, involve legal counsel early. The Apache-2.0 license provides broad rights but does not remove the need to audit third-party kernels and platform-provided binaries. For comparison, browse the Apache-2.0 licensed projects tag on MadeWithWhat to see how other serving and inference projects license similarly.
 
 ## Practical discovery workflow (step-by-step)
 
@@ -315,4 +315,4 @@ Use the documented quantization paths (e.g., FP8, INT8/4, NVFP4, GPTQ/AWQ) and r
 
 ### How does vLLM differ from TGI or TensorRT-LLM?
 
-This guide does not carry verified feature-by-feature benchmark data for TGI or TensorRT-LLM, so no scored comparison is made here. Use the same seven evaluation dimensions from the "How do you evaluate vLLM for adoption?" section against each candidate, and consult MadeWithWhat's [text-generation-inference](/technologies/text-generation-inference) and [TensorRT-LLM](/technologies/tensorrt-llm) galleries for their respective project pages.
+This guide does not carry verified feature-by-feature benchmark data for TGI or TensorRT-LLM, so no scored comparison is made here. Use the same seven evaluation dimensions from the "How do you evaluate vLLM for adoption?" section against each candidate, and consult MadeWithWhat's text-generation-inference and TensorRT-LLM galleries for their respective project pages.

@@ -51,9 +51,9 @@ jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headl
 - [FAQ](#faq)
 
 ## Executive answer
-The Symfony ecosystem remains one of the most mature parts of the PHP world, powering a wide spectrum of software from small websites to large enterprise applications. It is built around a monorepo that houses both the core framework and an extensive collection of reusable bundles and components, and it is browsable in full on [MadeWithWhat's Symfony project directory](/stacks/symfony).
+The Symfony ecosystem remains one of the most mature parts of the PHP world, powering a wide spectrum of software from small websites to large enterprise applications. It is built around a monorepo that houses both the core framework and an extensive collection of reusable bundles and components, and it is browsable in full on [MadeWithWhat's Symfony project directory](/symfony/).
 
-This guide presents a systematic map of the Symfony ecosystem: how projects are categorized, typical integration patterns, what signals indicate healthy maintenance, licensing nuances, and a step-by-step workflow for discovering new Symfony projects safely. For comparison with other PHP-based stacks, see MadeWithWhat's [related framework stacks](/stacks).
+This guide presents a systematic map of the Symfony ecosystem: how projects are categorized, typical integration patterns, what signals indicate healthy maintenance, licensing nuances, and a step-by-step workflow for discovering new Symfony projects safely. For comparison with other PHP-based stacks, see MadeWithWhat's related framework stacks.
 
 ## Core Repository Overview
 
@@ -64,7 +64,7 @@ The canonical source for the Symfony ecosystem is the GitHub repository **symfon
 - Topics: bundle, framework, hacktoberfest, php, symfony-bundle
 - Release cadence: Semantic Versioning with a predictable release train; latest tag `v8.2.0` released 2026-11-28.
 
-The repository contains both the framework core and an ecosystem of **bundles**—self-contained packages that add functionality to Symfony applications. Many of these bundles and the projects built on top of them are catalogued on [MadeWithWhat's Symfony showcase](/stacks/symfony), which tracks community tools built with the framework.
+The repository contains both the framework core and an ecosystem of **bundles**—self-contained packages that add functionality to Symfony applications. Many of these bundles and the projects built on top of them are catalogued on [MadeWithWhat's Symfony showcase](/symfony/), which tracks community tools built with the framework.
 
 > [!NOTE]
 > The monorepo structure means every bundle lives under `src/Bundle/*`. Pull requests for new bundles typically target a dedicated `bundle` branch or are merged into the main branch after review.
@@ -84,7 +84,7 @@ Projects in the Symfony ecosystem fall into three main categories:
 2. **Bundles** – Packages that plug into the framework, usually under `src/Bundle/*`.
 3. **Standalone Components** – Re-usable PHP libraries extracted from Symfony, available via Packagist.
 
-Browse examples of each category, organized by use case, on [MadeWithWhat's Symfony project listings](/stacks/symfony/projects).
+Browse examples of each category, organized by use case, on [MadeWithWhat's Symfony project listings](/symfony/).
 
 ### Bundles vs. Components
 | Aspect | Bundle | Component |
@@ -103,7 +103,7 @@ Typical ways bundles integrate into a Symfony application:
 > [!TIP]
 > When adding a bundle, run `composer require vendor/bundle-name` and let Symfony Flex install the necessary configuration files automatically.
 
-Projects that demonstrate these integration patterns in practice are listed in [MadeWithWhat's catalog of Symfony-based tools](/stacks/symfony/projects), useful for seeing real configurations rather than isolated snippets.
+Projects that demonstrate these integration patterns in practice are listed in [MadeWithWhat's catalog of Symfony-based tools](/symfony/), useful for seeing real configurations rather than isolated snippets.
 
 ## Evaluation Criteria
 When assessing a project in the Symfony ecosystem for inclusion in your stack, consider:
@@ -133,7 +133,7 @@ All core projects in the Symfony ecosystem and most bundles are licensed under *
 ## Practical Discovery Workflow
 1. **Search Packagist** – Filter by keyword `symfony-bundle` and sort by downloads.
 2. **Inspect GitHub Topics** – Look for topics like `symfony`, `bundle`, `php-framework`.
-3. **Browse Curated Directories** – Check [MadeWithWhat's Symfony directory](/stacks/symfony) for projects already vetted by category.
+3. **Browse Curated Directories** – Check [MadeWithWhat's Symfony directory](/symfony/) for projects already vetted by category.
 4. **Check Release Cadence** – Ensure the repo has recent tags.
 5. **Read Documentation** – Verify a `README.md` with installation instructions.
 6. **Review Issues and PRs** – Assess responsiveness.
@@ -176,7 +176,7 @@ graph TD;
 
 ## FAQ
 ### What is the difference between a Symfony bundle and component?
-A bundle is an application-level package that plugs into the Symfony kernel, often adding configuration files and services. A component is a standalone library that can be used in any PHP project without requiring the framework. Both are core building blocks of the Symfony ecosystem, and examples of each are listed on [MadeWithWhat's Symfony directory](/stacks/symfony).
+A bundle is an application-level package that plugs into the Symfony kernel, often adding configuration files and services. A component is a standalone library that can be used in any PHP project without requiring the framework. Both are core building blocks of the Symfony ecosystem, and examples of each are listed on [MadeWithWhat's Symfony directory](/symfony/).
 
 ### How frequently does Symfony release new versions?
 Symfony follows Semantic Versioning with regular minor releases (often every 4–6 weeks) and LTS releases every two years. Patch releases are issued as needed for bug fixes and security updates.

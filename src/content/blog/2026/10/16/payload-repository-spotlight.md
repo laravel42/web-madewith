@@ -37,7 +37,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 ![Payload CMS admin interface cover image](/assets/2026/07/11/repository-spotlight-payload-17-cover.jpg)
 
-Payload CMS is an open-source, TypeScript-first content management framework that positions itself as a Next.js-native headless CMS and application framework. This spotlight reviews the [payloadcms/payload](https://github.com/payloadcms/payload) repository on GitHub, covering what Payload CMS is, how actively it's maintained, and whether it fits your stack alongside other [Next.js](/stacks/nextjs) and [TypeScript](/stacks/typescript) projects.
+Payload CMS is an open-source, TypeScript-first content management framework that positions itself as a Next.js-native headless CMS and application framework. This spotlight reviews the [payloadcms/payload](https://github.com/payloadcms/payload) repository on GitHub, covering what Payload CMS is, how actively it's maintained, and whether it fits your stack alongside other [Next.js](/next/) and [TypeScript](/typescript/) projects.
 
 ## Table of contents
 
@@ -59,13 +59,13 @@ Payload CMS is an open-source, TypeScript-first content management framework tha
 
 ## Executive summary
 
-Payload CMS is an open-source, TypeScript-first content management framework built to run as a Next.js-native headless CMS and application framework. The repository ships a TypeScript backend, a React admin UI, and integration points for running inside a Next.js /app folder, making Payload CMS a developer-first alternative to CMS projects like [Strapi](/projects/strapi) or [Directus](/projects/directus).
+Payload CMS is an open-source, TypeScript-first content management framework built to run as a Next.js-native headless CMS and application framework. The repository ships a TypeScript backend, a React admin UI, and integration points for running inside a Next.js /app folder, making Payload CMS a developer-first alternative to CMS projects like [Strapi](/strapi/) or [Directus](/directus/).
 
 Payload CMS is actively maintained with frequent releases; its GitHub metadata and recent release notes show a rapid cadence of fixes and incremental features. This profile synthesizes repository signals (stars, recent commits, release notes), claims surfaced in the maintained README and release listing, and file-topic metadata to evaluate who Payload CMS is for, what it delivers, and the non-functional considerations engineering teams should weigh when evaluating adoption. All factual statements below are tied to the repository and release metadata cited in Sources.
 
 ## What Is Payload CMS and Who Is It For?
 
-Payload CMS (repository payloadcms/payload) is an open-source, TypeScript-first CMS and application framework usable as a headless CMS or combined front-and-backend app inside a Next.js /app folder. It suits teams that want a developer-first CMS experience with strong TypeScript support and a React-based admin UI, and it sits in the same category as other [headless CMS](/categories/headless-cms) projects in this directory.
+Payload CMS (repository payloadcms/payload) is an open-source, TypeScript-first CMS and application framework usable as a headless CMS or combined front-and-backend app inside a Next.js /app folder. It suits teams that want a developer-first CMS experience with strong TypeScript support and a React-based admin UI, and it sits in the same category as other headless CMS projects in this directory.
 
 The repository contains the core Payload CMS framework, documentation links, templates, and an ecosystem of official and community plugins. Caveat: the description above is synthesized from the repository README and the project's metadata; where architecture or runtime details are inferred from repository structure or README language, those conclusions are explicitly labeled as such later in the article.
 
@@ -77,9 +77,9 @@ The table below summarizes the core GitHub metadata for Payload CMS: language, l
 |---|---:|
 | Repository | [payloadcms/payload](https://github.com/payloadcms/payload) |
 | Description (repo) | Payload is the open-source, fullstack Next.js framework, giving you instant backend superpowers. (paraphrased) |
-| Primary language | [TypeScript](/stacks/typescript) |
+| Primary language | [TypeScript](/typescript/) |
 | License | MIT |
-| Topics (selected) | cms, headless-cms, [nextjs](/stacks/nextjs), typescript, nodejs, react, [mongodb](/stacks/mongodb), [postgres](/stacks/postgresql) |
+| Topics (selected) | cms, headless-cms, [nextjs](/next/), typescript, nodejs, react, mongodb, postgres |
 | Stars | 43,530 (signal) |
 | Forks | 3,908 |
 | Watchers | 156 |
@@ -207,7 +207,7 @@ Before adopting Payload CMS for a production project, verify codebase hygiene, r
   - Verify storage configuration (media uploads) works with your provider.
 
 - Database and migrations
-  - Confirm database support required for your data model (topics include [mongodb](/stacks/mongodb) and [postgres](/stacks/postgresql); test with your chosen DB). Verify migration tools or patterns for schema evolution.
+  - Confirm database support required for your data model (topics include mongodb and postgres; test with your chosen DB). Verify migration tools or patterns for schema evolution.
 
 - Security and authentication
   - Review authentication model: session & cookie behavior, CSRF protections, and RBAC/access control mechanisms (README references HTTP-only cookies and CSRF protection). Run threat modeling against your environment.
@@ -296,7 +296,7 @@ Yes. TypeScript is the repository's primary language in the metadata, and the RE
 
 ### What databases does Payload CMS support?
 
-The repository topics include [mongodb](/stacks/mongodb) and [postgres](/stacks/postgresql), and the README references database configuration; treat this as a compatibility signal and verify the exact adapter support and configuration for your environment. (Source: repository)
+The repository topics include mongodb and postgres, and the README references database configuration; treat this as a compatibility signal and verify the exact adapter support and configuration for your environment. (Source: repository)
 
 ### How active is Payload CMS development?
 

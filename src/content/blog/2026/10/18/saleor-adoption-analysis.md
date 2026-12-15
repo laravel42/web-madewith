@@ -60,7 +60,7 @@ This Saleor adoption analysis looks at Saleor (saleor/saleor), an open-source, G
 
 For teams evaluating Saleor, treat repository signals as directional evidence, not proof of market share or product–fit. This Saleor adoption analysis synthesizes the repository facts, release notes, and repo metadata into a practical adoption checklist: what the repository says, what it doesn't, the selection risks it raises (integration surface, upgrade effort, operational model), and the additional evidence you must collect (performance testing, dependency scan, real-world references, SLA requirements). All repository facts cited are sourced from the Saleor GitHub repository and the 3.23.17 release page.
 
-If you're comparing Saleor against other options, see our [Python e-commerce projects](/gallery/python-ecommerce) hub and the [GraphQL backends](/gallery/graphql-backends) collection for adjacent candidates.
+If you're comparing Saleor against other options, see our Python e-commerce projects hub and the GraphQL backends collection for adjacent candidates.
 
 ![Saleor cover image](/assets/2026/07/12/adoption-analysis-saleor-18-cover.jpg)
 
@@ -97,7 +97,7 @@ Notes:
 - Stars and forks are public GitHub counters and are included as interest signals; see the later interpretation section about what they represent.
 - Open-issue count is a snapshot of the repository metadata and is not a count of defects alone. See interpretation section.
 
-For scale context, browse other entries in our [Python frameworks hub](/gallery/python-frameworks) and the [headless commerce directory](/gallery/headless-commerce).
+For scale context, browse other entries in our Python frameworks hub and the headless commerce directory.
 
 ## Interpreting repository signals (what the data actually means)
 
@@ -107,13 +107,13 @@ Key evidence-grounded interpretations
 
 - Activity and recency: The default branch is main, there are recent pushes (pushed_at: 2026-07-10) and a release published 2026-07-07. These are direct facts indicating ongoing maintenance and releases as of July 2026. They do not guarantee stability for your specific use-case; they only show the project is actively developed.
 
-- License: BSD-3-Clause is permissive; the factual implication is fewer licensing constraints for commercial use compared to copyleft licenses. It does not substitute for legal review in regulated environments. Teams comparing license models may also want to check our [open-source licenses explained](/gallery/open-source-licenses) hub.
+- License: BSD-3-Clause is permissive; the factual implication is fewer licensing constraints for commercial use compared to copyleft licenses. It does not substitute for legal review in regulated environments. Teams comparing license models may also want to check our open-source licenses explained hub.
 
 - Stars and forks: These are interest signals. They suggest attention from the ecosystem but are not usage, revenue, or market-share metrics. Treat them as indicators of visibility rather than adoption volume.
 
 - Open issues (235): Per policy, open-issue counts are not defect counts. Issues include feature requests, discussions, and maintenance tasks. The raw number signals community activity and potential backlog, but needs qualitative sampling.
 
-- Multi-repo ecosystem: The README and repository links reference separate repositories (dashboard, storefront, CLI, platform). Architectural conclusion inferred from README/repo structure: Saleor is designed as a composable, multi-repo platform with separate responsibilities split into API (this repo), a dashboard repo, a storefront repo, and platform/CLI tooling. (Explicitly labeled inference: inferred from README content and repository links.) Compare this pattern against other [composable commerce projects](/gallery/composable-commerce) in our directory.
+- Multi-repo ecosystem: The README and repository links reference separate repositories (dashboard, storefront, CLI, platform). Architectural conclusion inferred from README/repo structure: Saleor is designed as a composable, multi-repo platform with separate responsibilities split into API (this repo), a dashboard repo, a storefront repo, and platform/CLI tooling. (Explicitly labeled inference: inferred from README content and repository links.) Compare this pattern against other composable commerce projects in our directory.
 
 > [!NOTE]
 > Repository metrics should be starting points, not decisions. Confirm operational constraints (hosting, scaling, integrations) before committing.
@@ -132,7 +132,7 @@ Security interpretation guidance:
 - The repository's latest release explicitly reports dependency upgrades and listed CVEs; this is evidence the maintainers track upstream security fixes and incorporate them into releases.
 - For operational security, teams must run dependency scans against the exact component versions they plan to deploy and validate which CVEs apply to their deployment matrix (OS, Python runtime, optional packages).
 
-Since Saleor is built on Django, teams unfamiliar with that stack may want our [Django apps gallery](/gallery/django-apps) for related tooling and patching patterns.
+Since Saleor is built on Django, teams unfamiliar with that stack may want our Django apps gallery for related tooling and patching patterns.
 
 > [!WARNING]
 > Do not assume a release that mentions upstream CVE fixes eliminates all risk for your deployment. You must verify your installed dependency graph and the versions running in your environment.
@@ -145,7 +145,7 @@ Architectural conclusion (inferred from README and repository structure):
 - Saleor uses an API-first approach with GraphQL as the primary protocol; storefront and dashboard are separate repositories intended to consume the API. This implies that production deployments typically involve multiple components (API server, frontend storefront, dashboard) and often additional services (datastore, payment gateways, apps/extensions). This conclusion is based on the README and linked repos, not on runtime inspection.
 
 Ecosystem signals to check (factual starting points you can confirm in the repos):
-- Separate dashboard and storefront repositories (mentioned in README). See links in the canonical repo. For comparable split-repo setups, see our [React storefronts](/gallery/react-storefronts) collection.
+- Separate dashboard and storefront repositories (mentioned in README). See links in the canonical repo. For comparable split-repo setups, see our React storefronts collection.
 - Presence of a CLI project and a saleor-platform repository for local/runtime composition (mentioned in README).
 
 ![Repository metrics visual](/assets/2026/07/12/adoption-analysis-saleor-18-data.jpg)
@@ -153,7 +153,7 @@ Ecosystem signals to check (factual starting points you can confirm in the repos
 > [!TIP]
 > When a project separates UI and API into different repos, expect upgrade, versioning, and compatibility considerations across repos. Document which versions of dashboard/storefront are compatible with a chosen Saleor API release.
 
-Teams weighing API-first platforms generally should also browse our [API-first platforms hub](/gallery/api-first-platforms) for comparable architectures.
+Teams weighing API-first platforms generally should also browse our API-first platforms hub for comparable architectures.
 
 ## Risk matrix and selection checklist (tables and decisions)
 
@@ -179,7 +179,7 @@ Table B — Operational readiness checklist (questions to answer before adoption
 | Extensibility | How will you integrate payments, PIM, analytics? | App/API extension docs and example apps |
 | Support & SLA | Do you need vendor SLA (Saleor Cloud) or community support? | Saleor Cloud offerings and contract terms; community channels |
 
-For similar risk-matrix comparisons across other headless platforms, see our [headless commerce directory](/gallery/headless-commerce).
+For similar risk-matrix comparisons across other headless platforms, see our headless commerce directory.
 
 > [!NOTE]
 > Tables summarize repository facts and suggested verification actions. They do not claim usage numbers or stability guarantees.
@@ -203,7 +203,7 @@ Key selection risks you should evaluate (evidence-led):
 5. Operational support model
    - Fact: README links to Saleor Cloud and commercial contact points. Risk/benefit: a cloud offering can reduce operational burden but may carry vendor lock-in considerations; the repo remains open-source under BSD-3-Clause. Mitigation: define whether you will self-host or use Saleor Cloud, and document SLAs and exit paths.
 
-Projects with similar cloud/self-host tradeoffs are listed in our [self-hosted commerce platforms](/gallery/self-hosted-commerce) collection.
+Projects with similar cloud/self-host tradeoffs are listed in our self-hosted commerce platforms collection.
 
 > [!WARNING]
 > Do not treat open-source availability as an automatic substitute for vendor support or a managed SLA. If your business requires guaranteed uptime, procure explicit support arrangements.
@@ -225,7 +225,7 @@ Collect the following before a production decision. Each item maps to a verifica
   - Pull a representative sample (e.g., 30) of open issues and read maintainers' replies to measure responsiveness and issue classification (bug, feature, docs, question).
 
 - Real-world references and architecture examples
-  - Request references or case-study links from the project or vendors (Saleor Cloud) that match your scale and use-cases. Our [GraphQL backends](/gallery/graphql-backends) hub lists comparable projects you can use as reference points.
+  - Request references or case-study links from the project or vendors (Saleor Cloud) that match your scale and use-cases. Our GraphQL backends hub lists comparable projects you can use as reference points.
 
 - Integration matrix for payments and external systems
   - Confirm supported payment gateways and the complexity of integrating any payment provider you require.
@@ -234,7 +234,7 @@ Collect the following before a production decision. Each item maps to a verifica
   - Confirm recommended backup procedures for the data stores and how to perform restores; document required operational runbooks.
 
 - Licensing and third-party dependencies legal review
-  - Ensure the BSD-3-Clause license and all transitive dependencies are compatible with your legal requirements. See our [open-source licenses explained](/gallery/open-source-licenses) hub for background.
+  - Ensure the BSD-3-Clause license and all transitive dependencies are compatible with your legal requirements. See our open-source licenses explained hub for background.
 
 ## Decision checklist / Action checklist
 
@@ -292,16 +292,16 @@ Evidence used in this article
 
 ## Related reading on MadeWithWhat
 
-- [Python e-commerce projects](/gallery/python-ecommerce)
-- [GraphQL backends](/gallery/graphql-backends)
-- [Python frameworks hub](/gallery/python-frameworks)
-- [Headless commerce directory](/gallery/headless-commerce)
-- [Composable commerce projects](/gallery/composable-commerce)
-- [Django apps gallery](/gallery/django-apps)
-- [React storefronts](/gallery/react-storefronts)
-- [API-first platforms hub](/gallery/api-first-platforms)
-- [Self-hosted commerce platforms](/gallery/self-hosted-commerce)
-- [Open-source licenses explained](/gallery/open-source-licenses)
+- Python e-commerce projects
+- GraphQL backends
+- Python frameworks hub
+- Headless commerce directory
+- Composable commerce projects
+- Django apps gallery
+- React storefronts
+- API-first platforms hub
+- Self-hosted commerce platforms
+- Open-source licenses explained
 
 ## Sources
 

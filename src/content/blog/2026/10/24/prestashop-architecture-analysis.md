@@ -64,9 +64,9 @@ This PrestaShop architecture analysis examines the PrestaShop/PrestaShop GitHub 
 
 Is PrestaShop's architecture built for production e-commerce or just for demos? The repository metadata says it is an actively maintained, CI-tested PHP platform with a Docker development path and defined extension points for modules and themes, though production-scale guarantees are not part of that metadata.
 
-PrestaShop's canonical GitHub repository (PrestaShop/PrestaShop) is a PHP-based open-source e-commerce platform whose public metadata shows an active upstream with CI, a Docker development environment, and clear extension points for modules and themes. Repository indicators include a develop default branch (for 9.1), multiple CI badges, a nightly status endpoint, and a recent release (9.1.4 published 2026-06-04) — all of which signal regular upstream maintenance and a development workflow oriented around releases and automated testing ([PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop)). If you're comparing platforms for a build, see how other carts compare in the [PHP projects gallery](/technology/php) and the [e-commerce platforms gallery](/category/e-commerce).
+PrestaShop's canonical GitHub repository (PrestaShop/PrestaShop) is a PHP-based open-source e-commerce platform whose public metadata shows an active upstream with CI, a Docker development environment, and clear extension points for modules and themes. Repository indicators include a develop default branch (for 9.1), multiple CI badges, a nightly status endpoint, and a recent release (9.1.4 published 2026-06-04) — all of which signal regular upstream maintenance and a development workflow oriented around releases and automated testing ([PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop)). If you're comparing platforms for a build, see how other carts compare in the [PHP projects gallery](/php/) and the e-commerce platforms gallery.
 
-From the README and repository metadata we can establish concrete facts (language, branch, release tag, Docker development support) and draw explicit architectural inferences about PrestaShop architecture. Where those inferences rely on README text or repository structure rather than source-code inspection, they are labeled as such. This report maps repository evidence to architecture concepts (modules, themes, front/back office, database), explains operational implications (runtime requirements, recommended stack), surfaces scaling boundaries that are visible from the project metadata, and lists what cannot be concluded from public metadata alone. Readers evaluating alternatives can also browse [Magento projects](/technology/magento) or [WooCommerce projects](/technology/woocommerce) on MadeWithWhat for a side-by-side sense of how PHP e-commerce architectures differ.
+From the README and repository metadata we can establish concrete facts (language, branch, release tag, Docker development support) and draw explicit architectural inferences about PrestaShop architecture. Where those inferences rely on README text or repository structure rather than source-code inspection, they are labeled as such. This report maps repository evidence to architecture concepts (modules, themes, front/back office, database), explains operational implications (runtime requirements, recommended stack), surfaces scaling boundaries that are visible from the project metadata, and lists what cannot be concluded from public metadata alone. Readers evaluating alternatives can also browse [Magento projects](/magento/) or [WooCommerce projects](/woocommerce/) on MadeWithWhat for a side-by-side sense of how PHP e-commerce architectures differ.
 
 ## Repository snapshot and provenance
 
@@ -75,7 +75,7 @@ The numbers below are what GitHub's public metadata reports for the PrestaShop r
 | Field | Value | Note |
 |---|---:|---|
 | Repository | PrestaShop/PrestaShop | [GitHub source](https://github.com/PrestaShop/PrestaShop) |
-| Primary language | PHP | From repository metadata — see the [PHP technology gallery](/technology/php) for related projects |
+| Primary language | PHP | From repository metadata — see the [PHP technology gallery](/php/) for related projects |
 | Stars | 9,144 | GitHub stars supplied; treated as an interest signal, not usage or market share |
 | Forks | 5,069 | From repository metadata |
 | Watchers | 440 | From repository metadata |
@@ -95,13 +95,13 @@ This section maps what is explicitly stated in repository metadata and README to
 
 | Component | Evidence (from README/metadata) | Architectural conclusion |
 |---|---|---|
-| Platform language/runtime | PHP 8.1+ required (README) | Fact: PrestaShop core runs on PHP (server-side monolith with modular extension points). See the [PHP gallery](/technology/php) for comparable stacks. |
-| Data store | MySQL 5.6+ (README) | Fact: Relational DB is required; typical shop persistence is SQL-based. Related: the [MySQL technology gallery](/technology/mysql). |
+| Platform language/runtime | PHP 8.1+ required (README) | Fact: PrestaShop core runs on PHP (server-side monolith with modular extension points). See the [PHP gallery](/php/) for comparable stacks. |
+| Data store | MySQL 5.6+ (README) | Fact: Relational DB is required; typical shop persistence is SQL-based. Related: the MySQL technology gallery. |
 | Web servers | Apache or Nginx recommended (README) | Fact: Designed to run under typical PHP web servers. |
 | Front office / Back office | README shows front/backoffice screenshots and URLs | Inferred: The codebase separates storefront (customer-facing) and admin back office components. (Inferred from README content.) |
 | Modules & themes | README: "extensible... through modules and themes" | Fact: Modules and themes are official extension mechanisms. |
 | Overrides / customizations | README: "override the default components and behaviors" | Inferred: architecture supports overriding core behavior via runtime overrides or hook system. (Inferred from README.) |
-| Docker dev environment | README provides Docker quick start (make docker-start / docker compose up) | Fact: The repository includes a Docker-based development environment and sample compose configuration. See the [Docker technology gallery](/technology/docker). |
+| Docker dev environment | README provides Docker quick start (make docker-start / docker compose up) | Fact: The repository includes a Docker-based development environment and sample compose configuration. See the [Docker technology gallery](/docker/). |
 | CI and tests | CI badges (php.yml, integration.yml, sanity.yml) and nightly badge | Fact: Automated CI and nightly builds are part of the repo. |
 
 > [!TIP]
@@ -118,7 +118,7 @@ What the repository documentation provides
 - Fact: The README explicitly states PrestaShop is extensible via modules and themes and provides links to developer documentation for modules and themes ([devdocs][devdocs]). See the README for developer guides.
 - Fact: The README mentions the ability to override default components and behaviors.
 
-Projects built on similar extension models are worth comparing: browse [WordPress plugin-based projects](/technology/wordpress) or other [PHP-based platforms](/technology/php) in the MadeWithWhat gallery.
+Projects built on similar extension models are worth comparing: browse [WordPress plugin-based projects](/wordpress/) or other [PHP-based platforms](/php/) in the MadeWithWhat gallery.
 
 ## Inferred architecture of extension points (explicitly labeled)
 
@@ -187,7 +187,7 @@ Scaling implications table
 > [!TIP]
 > Before planning horizontal scale, run a representative load test with production-like data to identify whether the web tier, DB, or asset delivery becomes the first bottleneck—public repo metadata cannot provide that measurement.
 
-Teams weighing PrestaShop against other stacks for a high-traffic build may want to compare notes in the [MySQL gallery](/technology/mysql) and the [PHP gallery](/technology/php), where similarly structured monoliths are indexed.
+Teams weighing PrestaShop against other stacks for a high-traffic build may want to compare notes in the MySQL gallery and the [PHP gallery](/php/), where similarly structured monoliths are indexed.
 
 ## CI, release cadence and quality signals
 
@@ -314,7 +314,7 @@ Data retrieval / generation timestamp
 
 ![Repository data snapshot](/assets/2026/07/17/architecture-analysis-prestashop-26-data.jpg)
 
-For more PHP-based catalog entries, see the [PHP technology gallery](/technology/php), the [MySQL technology gallery](/technology/mysql), and the [e-commerce platforms category](/category/e-commerce) on MadeWithWhat.
+For more PHP-based catalog entries, see the [PHP technology gallery](/php/), the MySQL technology gallery, and the e-commerce platforms category on MadeWithWhat.
 
 ## FAQ
 
@@ -348,4 +348,4 @@ Yes — the README documents a responsible disclosure process and a bug-bounty p
 
 ### How does PrestaShop architecture compare to other PHP e-commerce platforms?
 
-This report does not test other platforms directly, but readers can compare similarly structured PHP, MySQL-backed systems in the [PHP gallery](/technology/php), [MySQL gallery](/technology/mysql), [Magento projects](/technology/magento), and [WooCommerce projects](/technology/woocommerce) on MadeWithWhat.
+This report does not test other platforms directly, but readers can compare similarly structured PHP, MySQL-backed systems in the [PHP gallery](/php/), MySQL gallery, [Magento projects](/magento/), and [WooCommerce projects](/woocommerce/) on MadeWithWhat.

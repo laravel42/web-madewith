@@ -38,7 +38,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 ![Migration cover image](/assets/2026/07/22/migration-guide-springboot-nuxt-39-cover.jpg)
 
-This is a decision and execution guide for a **spring boot to nuxt migration**: when it makes sense, how to scope it, and how to run it in phases without breaking production. A spring boot to nuxt migration is a frontend/API-boundary project, not a 1:1 framework replacement: it helps teams decide when and how to move responsibilities between Spring Boot (a Java backend framework, see MadeWithWhat's [Spring Boot showcase](/stacks/spring-boot)) and Nuxt (a Vue-based full-stack frontend framework, see the [Nuxt gallery](/stacks/nuxt)). Use it when you are replacing server-rendered Java views with a modern SPA/SSR frontend, consolidating lightweight API endpoints into Nuxt's server/ directory, or splitting a monolith into clearer frontend/backend layers. The guide emphasizes discovery, API compatibility, phased rollout, test strategy, and rollback gates.
+This is a decision and execution guide for a **spring boot to nuxt migration**: when it makes sense, how to scope it, and how to run it in phases without breaking production. A spring boot to nuxt migration is a frontend/API-boundary project, not a 1:1 framework replacement: it helps teams decide when and how to move responsibilities between Spring Boot (a Java backend framework, see MadeWithWhat's [Spring Boot showcase](/spring-boot/)) and Nuxt (a Vue-based full-stack frontend framework, see the [Nuxt gallery](/nuxt/)). Use it when you are replacing server-rendered Java views with a modern SPA/SSR frontend, consolidating lightweight API endpoints into Nuxt's server/ directory, or splitting a monolith into clearer frontend/backend layers. The guide emphasizes discovery, API compatibility, phased rollout, test strategy, and rollback gates.
 
 ## Table of contents
 
@@ -63,10 +63,10 @@ This is a decision and execution guide for a **spring boot to nuxt migration**: 
 
 A spring boot to nuxt migration moves UI and lightweight API responsibilities from a Java backend to a Vue-based frontend, while the backend keeps the services that depend on the JVM. It is a boundary-drawing exercise between two frameworks with different jobs, not a swap of one for the other.
 
-Spring Boot describes itself as a framework for creating "Spring-powered, production-grade applications" with embedded servers, security, metrics, health checks, and externalized configuration [Spring Boot repo](https://github.com/spring-projects/spring-boot). MadeWithWhat's directory lists a range of these projects in the [Spring Boot project gallery](/stacks/spring-boot), including services that expose REST APIs consumed by separate frontend apps. Nuxt advertises server-side rendering, static site generation, hybrid rendering and a server/ directory for full-stack Node-based endpoints [Nuxt repo](https://github.com/nuxt/nuxt); the [Nuxt showcase](/stacks/nuxt) includes several projects that pair a Nuxt frontend with an independent REST or GraphQL backend, the same shape this guide describes for a migrated system.
+Spring Boot describes itself as a framework for creating "Spring-powered, production-grade applications" with embedded servers, security, metrics, health checks, and externalized configuration [Spring Boot repo](https://github.com/spring-projects/spring-boot). MadeWithWhat's directory lists a range of these projects in the [Spring Boot project gallery](/spring-boot/), including services that expose REST APIs consumed by separate frontend apps. Nuxt advertises server-side rendering, static site generation, hybrid rendering and a server/ directory for full-stack Node-based endpoints [Nuxt repo](https://github.com/nuxt/nuxt); the [Nuxt showcase](/nuxt/) includes several projects that pair a Nuxt frontend with an independent REST or GraphQL backend, the same shape this guide describes for a migrated system.
 
 > [!NOTE]
-> Repository signals for Spring Boot were collected at generation time and should be re-checked before production decisions. Compare current numbers against the [Spring Boot catalog page](/stacks/spring-boot).
+> Repository signals for Spring Boot were collected at generation time and should be re-checked before production decisions. Compare current numbers against the [Spring Boot catalog page](/spring-boot/).
 
 > [!TIP]
 > Start with a narrow integration spike, then expand scope only after observability and rollback paths are in place.
@@ -99,7 +99,7 @@ Spring Boot and Nuxt serve different layers of the stack, so comparing them mean
 Spring Boot is a server-side Java framework and Nuxt is a Vue-based full-stack framework, so a migration between them is an architecture split rather than a direct substitution. This conclusion follows from each project's README and repository description, and from dual-stack projects in MadeWithWhat's catalog that already combine the two.
 
 [!NOTE]
-For project-level comparisons, see the [Spring Boot catalog](/stacks/spring-boot) and the [Nuxt catalog](/stacks/nuxt).
+For project-level comparisons, see the [Spring Boot catalog](/spring-boot/) and the [Nuxt catalog](/nuxt/).
 
 ## Inventory & discovery checklist
 
@@ -268,8 +268,8 @@ This guide draws on the canonical Spring Boot and Nuxt repositories and READMEs 
 
 Evidence used (canonical sources):
 
-- Spring Boot repository and README for framework responsibilities and feature emphasis: https://github.com/spring-projects/spring-boot (browse dual-stack examples in the [Spring Boot showcase](/stacks/spring-boot))
-- Nuxt repository and README for SSR/SSG, hybrid rendering and server/ directory: https://github.com/nuxt/nuxt (browse dual-stack examples in the [Nuxt gallery](/stacks/nuxt))
+- Spring Boot repository and README for framework responsibilities and feature emphasis: https://github.com/spring-projects/spring-boot (browse dual-stack examples in the [Spring Boot showcase](/spring-boot/))
+- Nuxt repository and README for SSR/SSG, hybrid rendering and server/ directory: https://github.com/nuxt/nuxt (browse dual-stack examples in the [Nuxt gallery](/nuxt/))
 
 ## Assumptions:
 
@@ -289,8 +289,8 @@ Limitations:
 
 - Spring Boot canonical repository: https://github.com/spring-projects/spring-boot
 - Nuxt canonical repository: https://github.com/nuxt/nuxt
-- Related: MadeWithWhat [Spring Boot project gallery](/stacks/spring-boot)
-- Related: MadeWithWhat [Nuxt project gallery](/stacks/nuxt)
+- Related: MadeWithWhat [Spring Boot project gallery](/spring-boot/)
+- Related: MadeWithWhat [Nuxt project gallery](/nuxt/)
 
 ## FAQ
 

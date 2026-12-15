@@ -58,7 +58,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 ## Executive answer
 
-NestJS is a TypeScript-first Node.js server framework whose canonical repository is nestjs/nest on GitHub. The project combines an Angular-inspired architecture with adapters for common Node platforms (Express and Fastify are explicitly referenced in the repository README and recent release notes). The repo is actively maintained; as of data retrieval (2026-07-13) its latest published release tag is v11.1.28 and it carries repository metadata such as 76,242 stars and an MIT license — all facts pulled from the project repository and release notes listed in Sources. Readers who want to see NestJS in production can browse the [NestJS projects directory on MadeWithWhat](/technologies/nestjs) alongside other entries in the [Node.js frameworks category](/categories/nodejs).
+NestJS is a TypeScript-first Node.js server framework whose canonical repository is nestjs/nest on GitHub. The project combines an Angular-inspired architecture with adapters for common Node platforms (Express and Fastify are explicitly referenced in the repository README and recent release notes). The repo is actively maintained; as of data retrieval (2026-07-13) its latest published release tag is v11.1.28 and it carries repository metadata such as 76,242 stars and an MIT license — all facts pulled from the project repository and release notes listed in Sources. Readers who want to see NestJS in production can browse the [NestJS projects directory on MadeWithWhat](/nestjs/) alongside other entries in the Node.js frameworks category.
 
 This guide maps the observable NestJS ecosystem: the core repository structure and maintenance signals, common integration patterns (HTTP platforms, microservices, websockets, GraphQL), objective evaluation criteria for adopting or auditing NestJS in a project, licensing considerations, and a practical discovery workflow you can apply when assessing the framework or related packages. Where an architectural conclusion is inferred from the README or repo layout, that inference is explicitly labeled.
 
@@ -84,11 +84,11 @@ This table summarizes the canonical repository metadata as retrieved from the pr
 > [!NOTE]
 > GitHub stars are an interest signal, not a definitive measure of production usage or market share. Open issue counts are not defect counts; they can include feature requests, discussions, or triaged items. These distinctions are important when weighing adoption or quality metrics.
 
-Inline evidence: repository metadata and release notes are in Sources at the end of this article. See the release entry for v11.1.28 and the repo page for metadata links ([NestJS canonical repository](https://github.com/nestjs/nest), [latest release v11.1.28](https://github.com/nestjs/nest/releases/tag/v11.1.28)). For a broader view of similar frameworks, see the [backend frameworks showcase](/categories/backend-frameworks) and the [open-source project gallery](/projects) on MadeWithWhat.
+Inline evidence: repository metadata and release notes are in Sources at the end of this article. See the release entry for v11.1.28 and the repo page for metadata links ([NestJS canonical repository](https://github.com/nestjs/nest), [latest release v11.1.28](https://github.com/nestjs/nest/releases/tag/v11.1.28)). For a broader view of similar frameworks, see the backend frameworks showcase and the open-source project gallery on MadeWithWhat.
 
 ## What is the NestJS ecosystem?
 
-The NestJS ecosystem is the set of core packages, platform adapters, and community modules that extend the nestjs/nest repository: HTTP adapters for Express and Fastify, built-in microservices and websocket support, and optional GraphQL and third-party integrations. Each category below is synthesized from the repository README and recent release notes, with inferred architecture explicitly labeled. Browse the [NestJS tag on MadeWithWhat](/technologies/nestjs) to see which open-source projects draw on these same pieces.
+The NestJS ecosystem is the set of core packages, platform adapters, and community modules that extend the nestjs/nest repository: HTTP adapters for Express and Fastify, built-in microservices and websocket support, and optional GraphQL and third-party integrations. Each category below is synthesized from the repository README and recent release notes, with inferred architecture explicitly labeled. Browse the [NestJS tag on MadeWithWhat](/nestjs/) to see which open-source projects draw on these same pieces.
 
 Ecosystem categories (high-level)
 
@@ -106,14 +106,14 @@ Ecosystem categories (high-level)
 
 ### Core pieces and inferred architecture
 
-The README and repository structure indicate an architecture influenced by Angular (stated in the README). From those descriptions and the repo layout, we can infer common architectural primitives used by NestJS-based applications. Projects listed in the [Express and Fastify integrations gallery](/technologies/express) often reuse the same primitives.
+The README and repository structure indicate an architecture influenced by Angular (stated in the README). From those descriptions and the repo layout, we can infer common architectural primitives used by NestJS-based applications. Projects listed in the [Express and Fastify integrations gallery](/express/) often reuse the same primitives.
 
 - Modules: a packaging unit for related controllers/providers. [INFERENCE: Module-based composition is inferred from README philosophy and common Nest patterns in docs referenced by the repo.]
 - Controllers: HTTP route handlers mapped to modules. [INFERENCE: Controller concept is indicated by README and typical framework structure.]
 - Providers (services): injectable classes for business logic and shared concerns. [INFERENCE: Dependency injection and providers are described or implied in README.]
 - Platform adapters: the framework delegates HTTP serving to an adapter layer (Express / Fastify). This is explicit in the README and release dependency updates referencing platform-fastify and platform-express.
 
-These items collectively form the runtime integration surface that user applications interact with. See the [TypeScript projects directory](/technologies/typescript) for more examples of this layered approach outside the Nest ecosystem.
+These items collectively form the runtime integration surface that user applications interact with. See the [TypeScript projects directory](/typescript/) for more examples of this layered approach outside the Nest ecosystem.
 
 ### Integration patterns diagram
 
@@ -166,7 +166,7 @@ Evaluating NestJS or any package that claims to integrate with it comes down to 
 > [!NOTE]
 > Use the repository's release notes to corroborate claims about dependency updates and security fixes instead of relying solely on third-party summaries. The nest v11.1.28 release notes explicitly list dependency updates and fixes ([release]).
 
-For side-by-side comparisons against other projects using these same criteria, see the [JavaScript frameworks comparison gallery](/categories/javascript-frameworks) on MadeWithWhat.
+For side-by-side comparisons against other projects using these same criteria, see the JavaScript frameworks comparison gallery on MadeWithWhat.
 
 ## Maintenance signals and release behavior
 
@@ -188,7 +188,7 @@ Considerations when using MIT-licensed frameworks:
 - MIT permits commercial use and modification with minimal copyleft obligations; confirm any third-party adapters or plugins have compatible licenses.
 - Commercial support offerings listed by the project are separate from the open-source license and do not change the repo's license.
 
-Projects with similarly permissive licensing are listed throughout the [open-source license directory](/categories/licenses) on MadeWithWhat.
+Projects with similarly permissive licensing are listed throughout the open-source license directory on MadeWithWhat.
 
 ## Practical discovery and due-diligence workflow
 
@@ -200,7 +200,7 @@ Evaluating NestJS or a related package reliably takes eight reproducible steps: 
 4. Inspect recent release notes: read changelogs for dependency updates and security fixes (the v11.1.28 release lists dependency bumps and fixes) ([release]).
 5. Check CI and test status: examine the repo for CI badges and recent passing builds where available (the README references CircleCI badges; check the CI provider pages directly).
 6. Scan issues and PR activity: read recent issues and merged PRs to gauge response time and triage practices. Remember open-issue counts are not defect counts.
-7. Evaluate official vs community packages: prefer official or repository-maintained packages for core functionality. If a package is community-only, check its repo for maintenance signals using the same criteria above. The [community packages showcase](/categories/community-packages) on MadeWithWhat lists examples across technologies.
+7. Evaluate official vs community packages: prefer official or repository-maintained packages for core functionality. If a package is community-only, check its repo for maintenance signals using the same criteria above. The community packages showcase on MadeWithWhat lists examples across technologies.
 8. Run a controlled proof-of-concept: scaffold a small app, exercise the integration points you need (e.g., Fastify adapter, GraphQL module), and identify upgrade or compatibility friction.
 
 > [!TIP]
@@ -242,12 +242,12 @@ The earlier Mermaid diagram is a high-level map that shows typical integration p
 
 ## Explore more on MadeWithWhat
 
-- [NestJS technology tag page](/technologies/nestjs) — browse open-source projects built with NestJS in the MadeWithWhat catalog.
-- [Node.js frameworks category](/categories/nodejs) — related server-side frameworks in the same runtime ecosystem.
-- [Express technology page](/technologies/express) — projects using the Express adapter referenced throughout this guide.
-- [TypeScript projects directory](/technologies/typescript) — the language NestJS is built with and typed against.
-- [Backend frameworks showcase](/categories/backend-frameworks) — compare NestJS against other server-side frameworks in the catalog.
-- [Open-source project gallery](/projects) — the full MadeWithWhat directory of cataloged repositories.
+- [NestJS technology tag page](/nestjs/) — browse open-source projects built with NestJS in the MadeWithWhat catalog.
+- Node.js frameworks category — related server-side frameworks in the same runtime ecosystem.
+- [Express technology page](/express/) — projects using the Express adapter referenced throughout this guide.
+- [TypeScript projects directory](/typescript/) — the language NestJS is built with and typed against.
+- Backend frameworks showcase — compare NestJS against other server-side frameworks in the catalog.
+- Open-source project gallery — the full MadeWithWhat directory of cataloged repositories.
 
 ## Sources
 

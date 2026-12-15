@@ -54,9 +54,9 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 ## Executive Summary
 
-[LibreChat](https://github.com/danny-avila/LibreChat) is a **LibreChat self-hosted AI platform**: an MIT-licensed, self-hosted AI chat platform that consolidates access to multiple large language model providers—including OpenAI, Anthropic, AWS Bedrock, Google Vertex AI, and custom OpenAI-compatible endpoints—behind a unified web interface. As of February 2026, the project has accumulated 41,596 GitHub stars and 8,569 forks, with active development reflected in commits pushed as recently as August 3, 2026. The platform is implemented primarily in TypeScript (see MadeWithWhat's [TypeScript project gallery](/technology/typescript)) and positions itself as an enhanced, privacy-focused alternative to ChatGPT for teams requiring on-premises or controlled-cloud deployment.
+[LibreChat](https://github.com/danny-avila/LibreChat) is a **LibreChat self-hosted AI platform**: an MIT-licensed, self-hosted AI chat platform that consolidates access to multiple large language model providers—including OpenAI, Anthropic, AWS Bedrock, Google Vertex AI, and custom OpenAI-compatible endpoints—behind a unified web interface. As of February 2026, the project has accumulated 41,596 GitHub stars and 8,569 forks, with active development reflected in commits pushed as recently as August 3, 2026. The platform is implemented primarily in TypeScript (see MadeWithWhat's [TypeScript project gallery](/typescript/)) and positions itself as an enhanced, privacy-focused alternative to ChatGPT for teams requiring on-premises or controlled-cloud deployment.
 
-This analysis examines LibreChat's current feature set, architectural patterns inferred from repository structure, deployment considerations, and upgrade/rollback strategies. With 646 open issues, no tagged releases in the supplied metadata, and continuous main-branch development, engineering teams must balance the platform's extensive feature catalog against operational maturity trade-offs. The following sections provide a structured evaluation for architects and technical decision-makers assessing LibreChat for production workloads, and point to related [self-hosted AI chat interfaces](/technology/ai) and [open-source AI projects](/category/artificial-intelligence) cataloged on MadeWithWhat for side-by-side context.
+This analysis examines LibreChat's current feature set, architectural patterns inferred from repository structure, deployment considerations, and upgrade/rollback strategies. With 646 open issues, no tagged releases in the supplied metadata, and continuous main-branch development, engineering teams must balance the platform's extensive feature catalog against operational maturity trade-offs. The following sections provide a structured evaluation for architects and technical decision-makers assessing LibreChat for production workloads, and point to related self-hosted AI chat interfaces and open-source AI projects cataloged on MadeWithWhat for side-by-side context.
 
 ---
 
@@ -64,7 +64,7 @@ This analysis examines LibreChat's current feature set, architectural patterns i
 
 **Direct answer:** LibreChat qualifies as a self-hosted AI platform because it bundles multi-provider LLM access, agents, code execution, and admin tooling into one MIT-licensed deployment you run on your own infrastructure, rather than a hosted SaaS chat product with a vendor-controlled backend.
 
-Compared with other entries in MadeWithWhat's [self-hosted AI platform](/technology/ai) directory, LibreChat stands out for the breadth of its provider integrations and its admin/RBAC layer, while trailing on release signaling: there are no tagged versions in the supplied metadata, only continuous `main`-branch commits. Teams evaluating LibreChat against other [open-source AI chat interfaces](/category/artificial-intelligence) in the catalog should weigh that feature breadth against the operational maturity gaps detailed below—particularly around release cadence, monitoring, and moderation enforcement specifics.
+Compared with other entries in MadeWithWhat's self-hosted AI platform directory, LibreChat stands out for the breadth of its provider integrations and its admin/RBAC layer, while trailing on release signaling: there are no tagged versions in the supplied metadata, only continuous `main`-branch commits. Teams evaluating LibreChat against other open-source AI chat interfaces in the catalog should weigh that feature breadth against the operational maturity gaps detailed below—particularly around release cadence, monitoring, and moderation enforcement specifics.
 
 ---
 
@@ -94,11 +94,11 @@ The platform provides:
 | **Code Artifacts** | Generative UI for React, HTML, and Mermaid diagrams rendered directly in chat | Requires compatible models |
 | **Image Generation** | Text-to-image and image-to-image with GPT-Image-1, DALL-E 2/3, Stable Diffusion, Flux, or MCP servers | Model-dependent; local or API-based |
 
-Teams comparing Code Artifacts against other [React-based frontends](/technology/react) in the MadeWithWhat catalog will find the generative-UI approach (React, HTML, Mermaid rendered inline) distinct from typical chat-only interfaces.
+Teams comparing Code Artifacts against other [React-based frontends](/react/) in the MadeWithWhat catalog will find the generative-UI approach (React, HTML, Mermaid rendered inline) distinct from typical chat-only interfaces.
 
 ### Model Context Protocol (MCP)
 
-LibreChat is [listed as an official MCP client](https://modelcontextprotocol.io/clients#librechat). MCP support enables integration with standardized tool servers for file systems, databases, APIs, and custom resources. Agents can consume MCP servers as tools, expanding workflow automation without custom code. See MadeWithWhat's [MCP server projects](/technology/mcp) for related tooling that plugs into this same protocol.
+LibreChat is [listed as an official MCP client](https://modelcontextprotocol.io/clients#librechat). MCP support enables integration with standardized tool servers for file systems, databases, APIs, and custom resources. Agents can consume MCP servers as tools, expanding workflow automation without custom code. See MadeWithWhat's MCP server projects for related tooling that plugs into this same protocol.
 
 ![LibreChat deployment architecture and feature integration](/assets/2026/07/28/release-news-librechat-3-data.jpg)
 
@@ -143,9 +143,9 @@ graph TD
 
 **Key architectural characteristics inferred:**
 
-- **Frontend**: Single-page application (SPA) implemented in React with TypeScript. The UI adapts to both technical and non-technical users with customizable dropdowns and interface density. Browse MadeWithWhat's [React project gallery](/technology/react) for comparable frontend implementations.
-- **Backend**: Node.js/TypeScript server handling API orchestration, authentication, conversation state, and provider abstraction. WebSocket support for streaming responses. See the [Node.js server gallery](/technology/nodejs) for similar backend stacks.
-- **Data layer**: Documentation references suggest PostgreSQL or MongoDB for conversation persistence. Redis is used for session management, caching, and resumable stream state in multi-instance deployments. Related entries appear in MadeWithWhat's [PostgreSQL](/technology/postgresql), [MongoDB](/technology/mongodb), and [Redis](/technology/redis) galleries.
+- **Frontend**: Single-page application (SPA) implemented in React with TypeScript. The UI adapts to both technical and non-technical users with customizable dropdowns and interface density. Browse MadeWithWhat's [React project gallery](/react/) for comparable frontend implementations.
+- **Backend**: Node.js/TypeScript server handling API orchestration, authentication, conversation state, and provider abstraction. WebSocket support for streaming responses. See the Node.js server gallery for similar backend stacks.
+- **Data layer**: Documentation references suggest PostgreSQL or MongoDB for conversation persistence. Redis is used for session management, caching, and resumable stream state in multi-instance deployments. Related entries appear in MadeWithWhat's PostgreSQL, MongoDB, and Redis galleries.
 - **External services**: Code Interpreter runs as a separate service (ClickHouse-based). MCP servers operate as standalone processes accessed via HTTP/gRPC. Media storage can leverage S3 with CloudFront for CDN distribution and signed cookies.
 
 > [!WARNING]
@@ -165,7 +165,7 @@ graph TD
 | **Code Execution** | ClickHouse/code-interpreter (separate service) |
 | **License** | MIT |
 
-For teams building or evaluating adjacent tools, MadeWithWhat's [TypeScript gallery](/technology/typescript) and [Docker-based projects](/technology/docker) catalog similar stacks across other self-hosted platforms.
+For teams building or evaluating adjacent tools, MadeWithWhat's [TypeScript gallery](/typescript/) and [Docker-based projects](/docker/) catalog similar stacks across other self-hosted platforms.
 
 ---
 
@@ -182,8 +182,8 @@ The README references deployment buttons and guides for:
 - **Railway**: One-click deployment via [Railway template](https://railway.com/deploy/librechat-official?referralCode=HI9hWz&utm_medium=integration&utm_source=readme&utm_campaign=librechat)
 - **Zeabur**: One-click deployment via [Zeabur template](https://zeabur.com/templates/0X2ZY8)
 - **Sealos**: Cloud-native deployment on [Sealos platform](https://template.cloud.sealos.io/deploy?templateName=librechat)
-- **Docker Compose**: Bundled stacks for local or self-hosted environments ([Docker project gallery](/technology/docker) on MadeWithWhat)
-- **Custom infrastructure**: Reverse proxy, load balancer, and container orchestration (Kubernetes assumed but not explicitly documented; see MadeWithWhat's [Kubernetes gallery](/technology/kubernetes))
+- **Docker Compose**: Bundled stacks for local or self-hosted environments ([Docker project gallery](/docker/) on MadeWithWhat)
+- **Custom infrastructure**: Reverse proxy, load balancer, and container orchestration (Kubernetes assumed but not explicitly documented; see MadeWithWhat's Kubernetes gallery)
 
 ### Infrastructure Considerations
 
@@ -431,7 +431,7 @@ LibreChat is MIT-licensed, permitting commercial use, modification, distribution
 
 ### How does LibreChat compare to other self-hosted AI platforms on MadeWithWhat?
 
-Among the [self-hosted AI platforms](/technology/ai) and [open-source AI chat interfaces](/category/artificial-intelligence) cataloged on MadeWithWhat, LibreChat differentiates on provider breadth (OpenAI, Anthropic, AWS Bedrock, Google Vertex AI, custom endpoints) and admin/RBAC tooling, while carrying the same self-hosting operational burden common to the category: database, cache, storage, and incident response all fall on the adopting team.
+Among the self-hosted AI platforms and open-source AI chat interfaces cataloged on MadeWithWhat, LibreChat differentiates on provider breadth (OpenAI, Anthropic, AWS Bedrock, Google Vertex AI, custom endpoints) and admin/RBAC tooling, while carrying the same self-hosting operational burden common to the category: database, cache, storage, and incident response all fall on the adopting team.
 
 ---
 

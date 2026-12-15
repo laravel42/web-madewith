@@ -42,7 +42,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 Medusa and Magento occupy opposite ends of the commerce platform spectrum. Medusa is a TypeScript-first, headless framework built for developers who need to compose custom commerce experiences without inheriting decades of architectural decisions. Magento (Magento Open Source) is a mature PHP monolith that delivers a complete ecommerce solution out of the box, including an admin interface, storefront themes, and extensive third-party integrations built over 15 years of market presence.
 
-The Medusa vs Magento decision for teams evaluating these platforms in 2026 hinges on architectural preference, customization scope, and operational tolerance. Medusa appeals to JavaScript-native teams building unique buyer experiences—B2B portals, subscription services, marketplace backends—where core commerce logic is just one component of a larger application. Magento suits organizations that need a proven, turnkey system with enterprise features, established hosting ecosystems, and a large pool of PHP developers. Neither is objectively superior; each excels in distinct project contexts. Teams browsing other stacks on MadeWithWhat's [Node.js project gallery](/stacks/nodejs) or [PHP project gallery](/stacks/php) will recognize this trade-off: frameworks versus platforms.
+The Medusa vs Magento decision for teams evaluating these platforms in 2026 hinges on architectural preference, customization scope, and operational tolerance. Medusa appeals to JavaScript-native teams building unique buyer experiences—B2B portals, subscription services, marketplace backends—where core commerce logic is just one component of a larger application. Magento suits organizations that need a proven, turnkey system with enterprise features, established hosting ecosystems, and a large pool of PHP developers. Neither is objectively superior; each excels in distinct project contexts. Teams browsing other stacks on MadeWithWhat's Node.js project gallery or [PHP project gallery](/php/) will recognize this trade-off: frameworks versus platforms.
 
 ---
 
@@ -69,16 +69,16 @@ Medusa is a modular, API-first Node.js/TypeScript framework built from composabl
 
 ### Medusa: Modular, API-First Framework
 
-Medusa is a Node.js/TypeScript framework that positions itself as "building blocks for digital commerce." The [repository](https://github.com/medusajs/medusa) describes an architecture centered on commerce modules—reusable, framework-independent packages for cart, product, order, inventory, and payment primitives. These modules can be composed into custom applications or integrated into existing Node.js services, including those cataloged in MadeWithWhat's [Node.js project gallery](/stacks/nodejs) and [TypeScript project gallery](/stacks/typescript).
+Medusa is a Node.js/TypeScript framework that positions itself as "building blocks for digital commerce." The [repository](https://github.com/medusajs/medusa) describes an architecture centered on commerce modules—reusable, framework-independent packages for cart, product, order, inventory, and payment primitives. These modules can be composed into custom applications or integrated into existing Node.js services, including those cataloged in MadeWithWhat's Node.js project gallery and [TypeScript project gallery](/typescript/).
 
 > [!NOTE]
 > **Inferred from repository structure:** Medusa's monorepo contains separate packages for the core framework, admin dashboard (React), and individual commerce modules. This modular design suggests that developers are expected to pick only the components they need, rather than deploy a full application.
 
-Medusa runs on PostgreSQL for persistence and ships with MikroORM as its default ORM (as of [v2.18.0](https://github.com/medusajs/medusa/releases/tag/v2.18.0), the default query load strategy changed to `BALANCED` for improved performance). The framework exposes RESTful and workflow-based APIs, enabling developers to build decoupled frontends in React, Vue, [Next.js](/stacks/nextjs), or mobile frameworks. Teams researching database choices can browse MadeWithWhat's [PostgreSQL project gallery](/stacks/postgresql) for comparable projects.
+Medusa runs on PostgreSQL for persistence and ships with MikroORM as its default ORM (as of [v2.18.0](https://github.com/medusajs/medusa/releases/tag/v2.18.0), the default query load strategy changed to `BALANCED` for improved performance). The framework exposes RESTful and workflow-based APIs, enabling developers to build decoupled frontends in React, Vue, [Next.js](/next/), or mobile frameworks. Teams researching database choices can browse MadeWithWhat's PostgreSQL project gallery for comparable projects.
 
 ### Magento: Monolithic Full-Stack Platform
 
-Magento 2, released in 2015 and continuously updated (latest stable: [2.4.9](https://github.com/magento/magento2/releases/tag/2.4.9), May 2026), is a PHP application built on the Laminas framework (formerly Zend). It includes a MySQL-backed data layer, a Knockout.js/jQuery admin interface, and LESS/XML-based frontend theming. Magento's architecture follows a modular monolith pattern: functionality is organized into modules, but all code runs within a single application context. Projects built on this stack sit alongside others in MadeWithWhat's [PHP project gallery](/stacks/php) and [MySQL project gallery](/stacks/mysql).
+Magento 2, released in 2015 and continuously updated (latest stable: [2.4.9](https://github.com/magento/magento2/releases/tag/2.4.9), May 2026), is a PHP application built on the Laminas framework (formerly Zend). It includes a MySQL-backed data layer, a Knockout.js/jQuery admin interface, and LESS/XML-based frontend theming. Magento's architecture follows a modular monolith pattern: functionality is organized into modules, but all code runs within a single application context. Projects built on this stack sit alongside others in MadeWithWhat's [PHP project gallery](/php/) and MySQL project gallery.
 
 Magento provides a complete ecommerce stack: catalog management, checkout, CMS, multi-store support, and promotion engines are all included. The platform is designed for deployment as a unified system, though it does offer REST and GraphQL APIs for headless implementations.
 
@@ -95,7 +95,7 @@ Magento provides a complete ecommerce stack: catalog management, checkout, CMS, 
 | **License** | MIT | OSL-3.0 |
 
 > [!TIP]
-> If your team already operates a Node.js infrastructure (e.g., [Next.js](/stacks/nextjs) frontend, Express APIs), Medusa integrates more naturally. If your operations team has PHP/MySQL expertise and you need a complete system with minimal frontend work, Magento reduces upfront development.
+> If your team already operates a Node.js infrastructure (e.g., [Next.js](/next/) frontend, Express APIs), Medusa integrates more naturally. If your operations team has PHP/MySQL expertise and you need a complete system with minimal frontend work, Magento reduces upfront development.
 
 ---
 
@@ -113,7 +113,7 @@ Medusa treats customization as a first-class concern. Developers extend function
 
 The [v2.18.0 release notes](https://github.com/medusajs/medusa/releases/tag/v2.18.0) highlight breaking changes in generated internal services (e.g., `delete` method return types now accommodate composite primary keys), indicating that Medusa's API surface is still stabilizing. Teams should expect to track breaking changes across minor versions.
 
-Medusa's admin dashboard is built with React and supports custom views through an admin extension API. The [v2.18.0 release](https://github.com/medusajs/medusa/releases/tag/v2.18.0) introduced resizable data grid columns, configurable view settings, and dynamic filter resolution, making it easier to tailor the admin interface without forking the codebase. Teams comparing React-based admin tooling can browse MadeWithWhat's [React project gallery](/stacks/react).
+Medusa's admin dashboard is built with React and supports custom views through an admin extension API. The [v2.18.0 release](https://github.com/medusajs/medusa/releases/tag/v2.18.0) introduced resizable data grid columns, configurable view settings, and dynamic filter resolution, making it easier to tailor the admin interface without forking the codebase. Teams comparing React-based admin tooling can browse MadeWithWhat's [React project gallery](/react/).
 
 ### Magento: XML Configuration and Plugin System
 
@@ -145,7 +145,7 @@ graph TD
     J --> K[Deploy to LAMP stack]
 ```
 
-For teams with JavaScript expertise, Medusa's TypeScript-native approach and modern tooling (Vite, ES modules) reduce context-switching. Magento's PHP/XML workflow is well-documented but steeper for developers unfamiliar with Magento conventions. Teams weighing ecosystem depth can compare entries in MadeWithWhat's [JavaScript project gallery](/stacks/javascript) against the [PHP project gallery](/stacks/php).
+For teams with JavaScript expertise, Medusa's TypeScript-native approach and modern tooling (Vite, ES modules) reduce context-switching. Magento's PHP/XML workflow is well-documented but steeper for developers unfamiliar with Magento conventions. Teams weighing ecosystem depth can compare entries in MadeWithWhat's [JavaScript project gallery](/javascript/) against the [PHP project gallery](/php/).
 
 > [!WARNING]
 > **Medusa caveat:** As of February 2026, Medusa's framework is under active development (most recent release: January 23, 2026). The v2.18.0 release introduced two breaking changes affecting internal service return types and default database query strategies. Teams adopting Medusa should budget for upgrade effort and monitor release notes carefully.
@@ -169,8 +169,8 @@ Medusa provides core commerce modules:
 
 Medusa does not ship with:
 
-- A public-facing storefront (developers build their own using [Next.js](/stacks/nextjs), Gatsby, etc.).
-- Built-in CMS (teams integrate headless CMS solutions like Contentful or Strapi, both represented in MadeWithWhat's [headless CMS gallery](/stacks/cms)).
+- A public-facing storefront (developers build their own using [Next.js](/next/), Gatsby, etc.).
+- Built-in CMS (teams integrate headless CMS solutions like Contentful or Strapi, both represented in MadeWithWhat's headless CMS gallery).
 - Multi-store/multi-tenant management (achievable but requires custom implementation).
 - Advanced B2B features (quote management, approval workflows, company accounts require custom modules).
 
@@ -187,7 +187,7 @@ Magento Open Source includes:
 - **Reporting:** Sales, tax, product, and customer reports.
 - **SEO:** URL rewrites, sitemaps, canonical URLs, meta tags.
 
-Magento's Adobe Commerce edition (paid) adds B2B features, advanced search (Elasticsearch/OpenSearch), customer segmentation, and staging/preview workflows. The open-source edition lacks these but remains feature-complete for standard B2C and small-scale B2B use cases, the kind represented across MadeWithWhat's [ecommerce project gallery](/stacks/ecommerce).
+Magento's Adobe Commerce edition (paid) adds B2B features, advanced search (Elasticsearch/OpenSearch), customer segmentation, and staging/preview workflows. The open-source edition lacks these but remains feature-complete for standard B2C and small-scale B2B use cases, the kind represented across MadeWithWhat's ecommerce project gallery.
 
 ![Feature comparison data visualization](/assets/2026/07/29/comparison-medusa-magento-1-data.jpg)
 
@@ -204,7 +204,7 @@ Magento's Adobe Commerce edition (paid) adds B2B features, advanced search (Elas
 | **B2B features** | Custom implementation required | Quote management, company accounts, shared catalogs (Adobe Commerce only) |
 | **Search** | External (Algolia, Meilisearch, etc.) | Built-in MySQL full-text, Elasticsearch (Adobe Commerce) |
 
-Medusa is a framework; Magento is a platform. If your project requires 80% of standard ecommerce features and 20% custom logic, Magento's completeness reduces build time. If you need 40% custom, Medusa's lightweight core avoids the overhead of disabling or working around unused features. This is a recurring theme across MadeWithWhat's [headless commerce gallery](/stacks/headless-commerce): frameworks win on flexibility, platforms win on time-to-launch.
+Medusa is a framework; Magento is a platform. If your project requires 80% of standard ecommerce features and 20% custom logic, Magento's completeness reduces build time. If you need 40% custom, Medusa's lightweight core avoids the overhead of disabling or working around unused features. This is a recurring theme across MadeWithWhat's headless commerce gallery: frameworks win on flexibility, platforms win on time-to-launch.
 
 ---
 
@@ -214,7 +214,7 @@ Medusa's stateless Node.js API and PostgreSQL backend favor horizontal scaling i
 
 ### Medusa: Lightweight Core, Horizontal Scaling
 
-Medusa's Node.js runtime and PostgreSQL backend support horizontal scaling patterns common in cloud-native deployments, the same patterns seen across many projects in MadeWithWhat's [Node.js project gallery](/stacks/nodejs):
+Medusa's Node.js runtime and PostgreSQL backend support horizontal scaling patterns common in cloud-native deployments, the same patterns seen across many projects in MadeWithWhat's Node.js project gallery:
 
 - **Stateless API servers:** Deploy multiple instances behind a load balancer.
 - **Async workflows:** Background jobs for order processing, inventory synchronization, and email dispatch.
@@ -231,7 +231,7 @@ Magento is engineered for scale but requires careful tuning:
 - **Database sharding:** Magento Commerce supports split databases (checkout, order, product data).
 - **Indexers:** Background processes rebuild catalog, price, and search indexes; poorly managed indexers are a common bottleneck.
 
-Magento's PHP/MySQL stack is CPU- and memory-intensive. A typical production deployment requires 4–8 GB RAM per web node, plus dedicated database and cache servers. Vertical scaling (larger instances) is often necessary before horizontal scaling delivers returns. Projects with comparable caching requirements appear throughout MadeWithWhat's [MySQL project gallery](/stacks/mysql) and [Redis project gallery](/stacks/redis).
+Magento's PHP/MySQL stack is CPU- and memory-intensive. A typical production deployment requires 4–8 GB RAM per web node, plus dedicated database and cache servers. Vertical scaling (larger instances) is often necessary before horizontal scaling delivers returns. Projects with comparable caching requirements appear throughout MadeWithWhat's MySQL project gallery and Redis project gallery.
 
 > [!NOTE]
 > **Inference from architectural patterns:** Medusa's stateless API design and use of PostgreSQL (which scales well with read replicas and connection pooling) suggest it is optimized for containerized, auto-scaling environments. Magento's reliance on filesystem-based caching and synchronous indexing processes makes it better suited to traditional VM or bare-metal deployments with persistent storage.
@@ -257,7 +257,7 @@ Operational requirements:
 - S3-compatible storage for media assets.
 - CDN for static assets and API caching.
 
-Medusa's infrastructure footprint is minimal compared to Magento. A small production deployment can run on a single container with 1 GB RAM and a managed PostgreSQL instance. Teams evaluating container-based stacks can browse MadeWithWhat's [Docker project gallery](/stacks/docker) for related examples.
+Medusa's infrastructure footprint is minimal compared to Magento. A small production deployment can run on a single container with 1 GB RAM and a managed PostgreSQL instance. Teams evaluating container-based stacks can browse MadeWithWhat's [Docker project gallery](/docker/) for related examples.
 
 ### Magento: Traditional Hosting, Higher Complexity
 
@@ -282,7 +282,7 @@ Hosting options include:
 - **Self-managed:** AWS EC2, Google Compute Engine, dedicated servers.
 - **Managed hosting:** Adobe Commerce Cloud (paid), Nexcess, Cloudways, or other Magento-specialized hosts.
 
-Magento's operational complexity is higher. Teams need experience with PHP application tuning, MySQL optimization, and Varnish configuration. The platform benefits from dedicated DevOps resources, the kind found supporting many projects in MadeWithWhat's [PHP project gallery](/stacks/php).
+Magento's operational complexity is higher. Teams need experience with PHP application tuning, MySQL optimization, and Varnish configuration. The platform benefits from dedicated DevOps resources, the kind found supporting many projects in MadeWithWhat's [PHP project gallery](/php/).
 
 ### Deployment Comparison
 
@@ -308,7 +308,7 @@ Medusa has a smaller but fast-growing JavaScript-native community (35,549 GitHub
 - **Integrations:** Stripe payment provider, Contentful CMS, Algolia search, Sendgrid email; ecosystem is smaller but growing.
 - **Support:** Community support via Discord and GitHub; Medusa Cloud offers commercial support.
 
-Medusa's community skews toward JavaScript developers, particularly those building headless architectures with [Next.js](/stacks/nextjs), Gatsby, or React Native. Related headless-commerce projects are grouped in MadeWithWhat's [headless commerce gallery](/stacks/headless-commerce).
+Medusa's community skews toward JavaScript developers, particularly those building headless architectures with [Next.js](/next/), Gatsby, or React Native. Related headless-commerce projects are grouped in MadeWithWhat's headless commerce gallery.
 
 ### Magento: Mature, Enterprise-Scale Ecosystem
 
@@ -318,7 +318,7 @@ Medusa's community skews toward JavaScript developers, particularly those buildi
 - **Agency ecosystem:** Hundreds of Magento-specialized agencies and thousands of certified developers worldwide.
 - **Support:** Community support via forums and Slack; Adobe offers paid support tiers for Adobe Commerce.
 
-Magento's ecosystem is one of its strongest assets. Nearly any commerce requirement has an existing extension or a developer experienced in implementing it. Browse comparable established platforms in MadeWithWhat's [PHP project gallery](/stacks/php) and [ecommerce project gallery](/stacks/ecommerce).
+Magento's ecosystem is one of its strongest assets. Nearly any commerce requirement has an existing extension or a developer experienced in implementing it. Browse comparable established platforms in MadeWithWhat's [PHP project gallery](/php/) and ecommerce project gallery.
 
 > [!TIP]
 > If your project depends on integrations with legacy ERP systems, complex shipping providers, or region-specific payment gateways, Magento's extension marketplace likely has pre-built connectors. For Medusa, expect to build custom integrations or use general-purpose Node.js libraries.
@@ -331,7 +331,7 @@ Four representative project profiles—a DTC brand, a mid-market B2C retailer, a
 
 ### Profile 1: Early-Stage DTC Brand with Custom Storefront
 
-**Context:** A direct-to-consumer fashion brand launching in Q2 2026, building a highly designed [Next.js](/stacks/nextjs) storefront with subscription features and loyalty rewards.
+**Context:** A direct-to-consumer fashion brand launching in Q2 2026, building a highly designed [Next.js](/next/) storefront with subscription features and loyalty rewards.
 
 | Criterion | Medusa | Magento |
 |-----------|--------|--------|
@@ -374,7 +374,7 @@ Four representative project profiles—a DTC brand, a mid-market B2C retailer, a
 | **UI customization** | ✅ Full control over React portal | ⚠️ Adapt Magento admin or build separate React app |
 | **Flexibility** | ✅ No legacy constraints | ❌ Magento's architecture may constrain workflow logic |
 
-**Recommendation:** Medusa. The project's emphasis on custom B2B workflows and ERP integration aligns with Medusa's framework flexibility. Magento Open Source lacks native B2B features, and Adobe Commerce B2B licensing adds cost. Medusa allows the team to build exactly the workflows they need without working around platform opinions. Similar custom-portal projects appear in MadeWithWhat's [React project gallery](/stacks/react).
+**Recommendation:** Medusa. The project's emphasis on custom B2B workflows and ERP integration aligns with Medusa's framework flexibility. Magento Open Source lacks native B2B features, and Adobe Commerce B2B licensing adds cost. Medusa allows the team to build exactly the workflows they need without working around platform opinions. Similar custom-portal projects appear in MadeWithWhat's [React project gallery](/react/).
 
 ---
 
@@ -404,11 +404,11 @@ If you're moving from Magento to Medusa, plan for:
 
 1. **Data migration:** Export products, customers, and orders from Magento's MySQL schema. Write ETL scripts to transform into Medusa's PostgreSQL schema. Consider third-party migration tools if available (none identified in provided sources).
 2. **Integration rebuild:** Payment gateways, shipping providers, ERP connectors, and CRM integrations must be reimplemented using Medusa's module system or Node.js libraries.
-3. **Frontend rebuild:** Magento's PHTML/Knockout storefront cannot be reused. Rebuild in [Next.js](/stacks/nextjs), Gatsby, or another JavaScript framework.
+3. **Frontend rebuild:** Magento's PHTML/Knockout storefront cannot be reused. Rebuild in [Next.js](/next/), Gatsby, or another JavaScript framework.
 4. **Workflow mapping:** Translate Magento's promotion rules, checkout steps, and order processing workflows into Medusa's event-driven architecture.
 5. **Team reskilling:** PHP developers need to learn TypeScript, Node.js, and React.
 
-Timeline: 9–18 months depending on catalog size, customization depth, and team capacity. Teams planning this kind of move can review comparable rebuilds in MadeWithWhat's [Node.js project gallery](/stacks/nodejs).
+Timeline: 9–18 months depending on catalog size, customization depth, and team capacity. Teams planning this kind of move can review comparable rebuilds in MadeWithWhat's Node.js project gallery.
 
 ### Migrating from Medusa to Magento
 
@@ -477,7 +477,7 @@ Medusa's stateless API architecture and PostgreSQL backend support horizontal sc
 
 ### Does Magento support headless commerce like Medusa?
 
-Yes. Magento offers REST and GraphQL APIs for headless implementations. You can build a custom [Next.js](/stacks/nextjs) or React storefront that consumes Magento's API while retaining the admin interface and backend features. However, Magento's API was retrofitted onto a monolithic architecture, whereas Medusa was designed API-first. Headless Magento works but requires more configuration and may not expose all features cleanly.
+Yes. Magento offers REST and GraphQL APIs for headless implementations. You can build a custom [Next.js](/next/) or React storefront that consumes Magento's API while retaining the admin interface and backend features. However, Magento's API was retrofitted onto a monolithic architecture, whereas Medusa was designed API-first. Headless Magento works but requires more configuration and may not expose all features cleanly.
 
 ### Which platform has better admin UI?
 

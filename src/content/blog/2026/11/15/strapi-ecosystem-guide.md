@@ -58,7 +58,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 ## Executive summary
 
-Strapi's public monorepo (strapi/strapi) is the canonical starting point for evaluating the Strapi ecosystem. This guide maps the main repository, surrounding project categories (plugins, design-system, example apps), common integration patterns, objective evaluation criteria, maintenance signals you can measure from the source, licensing considerations, and a practical discovery workflow for technical teams. If you are comparing headless CMS options more broadly, see MadeWithWhat's [headless CMS comparisons](/tags/headless-cms) and [Node.js CMS alternatives](/tags/nodejs-cms) for related projects.
+Strapi's public monorepo (strapi/strapi) is the canonical starting point for evaluating the Strapi ecosystem. This guide maps the main repository, surrounding project categories (plugins, design-system, example apps), common integration patterns, objective evaluation criteria, maintenance signals you can measure from the source, licensing considerations, and a practical discovery workflow for technical teams. If you are comparing headless CMS options more broadly, see MadeWithWhat's headless CMS comparisons and Node.js CMS alternatives for related projects.
 
 The evidence in this article is drawn from the project's canonical GitHub repository and the repository's latest release metadata. Where analysis is inferred from repository structure or README content, those conclusions are explicitly labeled as such. Data retrieval/generation date: 2026-07-13T02:18:32.431602+00:00.
 
@@ -66,7 +66,7 @@ The evidence in this article is drawn from the project's canonical GitHub reposi
 
 ## Core repository snapshot
 
-This table summarizes canonical metadata for the Strapi core repository. Numbers are taken directly from the repository metadata and are provided as signals only. For other projects built on the same language, browse MadeWithWhat's [TypeScript stacks](/tags/typescript) and [JavaScript projects](/tags/javascript) directories.
+This table summarizes canonical metadata for the Strapi core repository. Numbers are taken directly from the repository metadata and are provided as signals only. For other projects built on the same language, browse MadeWithWhat's [TypeScript stacks](/typescript/) and [JavaScript projects](/javascript/) directories.
 
 | Field | Value | Note |
 |---|---:|---|
@@ -94,7 +94,7 @@ This table summarizes canonical metadata for the Strapi core repository. Numbers
 
 The Strapi ecosystem splits into core CMS, UI tooling, starter templates, documentation, managed hosting, and community tools. Each category plays a distinct role, from generating APIs and admin screens to packaging quickstart frontends, and understanding this split is the first step in evaluating any project connected to Strapi.
 
-Projects that surround a large open-source CMS like Strapi generally fall into predictable categories. The README and repository list provided by the project explicitly name a few important repositories; others appear commonly in ecosystem landscapes for headless CMS platforms. Teams comparing this layout against other stacks can check MadeWithWhat's [open-source CMS directory](/tags/open-source-cms) and [self-hosted software listings](/tags/self-hosted).
+Projects that surround a large open-source CMS like Strapi generally fall into predictable categories. The README and repository list provided by the project explicitly name a few important repositories; others appear commonly in ecosystem landscapes for headless CMS platforms. Teams comparing this layout against other stacks can check MadeWithWhat's open-source CMS directory and self-hosted software listings.
 
 | Category | Purpose | Example(s) referenced in the repository README or metadata |
 |---|---|---|
@@ -106,7 +106,7 @@ Projects that surround a large open-source CMS like Strapi generally fall into p
 | Community tools | Docker helpers, infra templates, plugin ecosystems — typically community-maintained | Community repos referenced by docs or README (e.g. dockerize tools) |
 
 > [!TIP]
-> When evaluating an ecosystem, separate first-party repositories (listed as official in README) from community projects. First-party projects are the safest starting point for compatibility assumptions. For comparable design-system patterns in other admin tooling, see MadeWithWhat's [admin dashboard projects](/tags/admin-dashboards).
+> When evaluating an ecosystem, separate first-party repositories (listed as official in README) from community projects. First-party projects are the safest starting point for compatibility assumptions. For comparable design-system patterns in other admin tooling, see MadeWithWhat's admin dashboard projects.
 
 ---
 
@@ -114,12 +114,12 @@ Projects that surround a large open-source CMS like Strapi generally fall into p
 
 Strapi connects to the rest of a stack through four recurring patterns: API-first consumption, plugin extension, managed-versus-self-hosted deployment, and pluggable media storage. Each pattern trades simplicity for flexibility differently, and recognizing which one a given integration uses helps predict its maintenance burden.
 
-This section maps integration patterns you will encounter when connecting Strapi to frontends, assets, and platform services. The patterns below are generalized from the project's README descriptions and typical headless-CMS architectures. Developers pairing Strapi with a frontend framework can browse MadeWithWhat's [React projects](/tags/react), [Next.js projects](/tags/nextjs), and [static site generators](/tags/static-site-generators) for compatible frontends.
+This section maps integration patterns you will encounter when connecting Strapi to frontends, assets, and platform services. The patterns below are generalized from the project's README descriptions and typical headless-CMS architectures. Developers pairing Strapi with a frontend framework can browse MadeWithWhat's [React projects](/react/), [Next.js projects](/next/), and static site generators for compatible frontends.
 
-- API-first integration: The CMS exposes REST and/or GraphQL endpoints that any frontend (SPA, static site generator, mobile) consumes. See also MadeWithWhat's [GraphQL tools](/tags/graphql) directory.
+- API-first integration: The CMS exposes REST and/or GraphQL endpoints that any frontend (SPA, static site generator, mobile) consumes. See also MadeWithWhat's GraphQL tools directory.
 - Plugin extension: A plugin system hosted in the core repo or as external packages allows adding capabilities (auth providers, search, media storage adapters). The README references a plugin system and plugin development docs.
-- Managed hosting vs self-hosted: Projects can be deployed to a managed platform (Strapi Cloud referenced in the README) or self-hosted; deployment artifacts and Docker examples are discussed in docs referenced by the README. Compare self-hosting approaches in MadeWithWhat's [Docker-based projects](/tags/docker) listing.
-- Media storage adapters: Media is usually pluggable to switch between local storage, S3-compatible stores, or CDNs. The README mentions a media library feature. Related object storage tools are listed under MadeWithWhat's [storage and CDN projects](/tags/storage).
+- Managed hosting vs self-hosted: Projects can be deployed to a managed platform (Strapi Cloud referenced in the README) or self-hosted; deployment artifacts and Docker examples are discussed in docs referenced by the README. Compare self-hosting approaches in MadeWithWhat's [Docker-based projects](/docker/) listing.
+- Media storage adapters: Media is usually pluggable to switch between local storage, S3-compatible stores, or CDNs. The README mentions a media library feature. Related object storage tools are listed under MadeWithWhat's storage and CDN projects.
 
 Merits and trade-offs are context-specific: APIs-first simplifies multi-channel publishing; plugins enable extensibility but increase maintenance and upgrade surface.
 
@@ -129,7 +129,7 @@ Merits and trade-offs are context-specific: APIs-first simplifies multi-channel 
 
 Eight criteria determine whether a Strapi-adjacent project is safe to adopt: source of truth, recent activity, release cadence, issue management, tests and CI, compatibility notes, licensing, and ownership. Checking these against repository metadata before adoption limits the risk of relying on an unmaintained or ambiguously licensed dependency.
 
-Use this matrix as a checklist to evaluate any project or integration before adoption. The matrix is intentionally practical: measureable signals or repository facts on the left, what to look for on the right. The same checklist applies when vetting projects across MadeWithWhat's [open-source project directory](/tags/open-source).
+Use this matrix as a checklist to evaluate any project or integration before adoption. The matrix is intentionally practical: measureable signals or repository facts on the left, what to look for on the right. The same checklist applies when vetting projects across MadeWithWhat's open-source project directory.
 
 | Criterion | What to check (evidence you can measure) | Why it matters |
 |---|---|---|
@@ -200,13 +200,13 @@ A practical, low-friction workflow for teams evaluating Strapi and projects arou
 2. Confirm license status
    - Inspect the repository for a LICENSE file and cross-check the SPDX license identifier. If repository metadata shows NOASSERTION, require legal confirmation before production adoption.
 3. Quick compatibility test
-   - Try a minimal local evaluation using official docs and first-party starter templates referenced in the README (LaunchPad / demo links). Use a disposable environment (container) and exercise common API paths. MadeWithWhat's [containerized project listings](/tags/docker) cover other projects that ship similar disposable-environment workflows.
+   - Try a minimal local evaluation using official docs and first-party starter templates referenced in the README (LaunchPad / demo links). Use a disposable environment (container) and exercise common API paths. MadeWithWhat's [containerized project listings](/docker/) cover other projects that ship similar disposable-environment workflows.
 4. Integration checklist
-   - Verify how the project integrates with your stack (DB drivers supported, media storage adapters, auth strategies) by inspecting docs referenced in the repo's README. Database compatibility can be cross-checked against MadeWithWhat's [database tooling directory](/tags/databases).
+   - Verify how the project integrates with your stack (DB drivers supported, media storage adapters, auth strategies) by inspecting docs referenced in the repo's README. Database compatibility can be cross-checked against MadeWithWhat's database tooling directory.
 5. Maintenance and upgrade plan
    - Use release notes (e.g., v5.50.1) to understand whether upgrades are minor or breaking; capture migration guides referenced in the docs.
 6. Security and reporting
-   - Follow the project's security disclosure policy (the README points to a Security Policy) to report vulnerabilities or understand response expectations. See also MadeWithWhat's [security-focused open-source tools](/tags/security) for comparable disclosure practices.
+   - Follow the project's security disclosure policy (the README points to a Security Policy) to report vulnerabilities or understand response expectations. See also MadeWithWhat's security-focused open-source tools for comparable disclosure practices.
 
 Table: Minimal automated checks to run
 
@@ -302,4 +302,4 @@ No. GitHub stars are interest signals and should not be used as a direct measure
 
 ### How should teams validate third-party plugins or community tools?
 
-Use the evaluation criteria in this guide: check official references, recent activity, CI/testing presence, license clarity, and run a disposable integration test before production rollout. For comparable plugin ecosystems, see MadeWithWhat's [CMS plugin directories](/tags/cms-plugins).
+Use the evaluation criteria in this guide: check official references, recent activity, CI/testing presence, license clarity, and run a disposable integration test before production rollout. For comparable plugin ecosystems, see MadeWithWhat's CMS plugin directories.

@@ -60,16 +60,16 @@ A Bagisto SuiteCRM integration combines an open-source Laravel eCommerce platfor
 
 This article is evidence-grounded on each project's canonical repositories and releases (see Sources). Where repository structure or README content implies architecture or integration points, those statements are explicitly labeled as inferences. Data retrieval/generation date: 2026-07-13 (see "Evidence, assumptions, and limitations").
 
-If you're evaluating other open-source eCommerce platforms or PHP CRMs before committing to this stack, browse the [eCommerce category](/technologies/ecommerce) and [CRM category](/technologies/crm) on MadeWithWhat, or see the [Laravel projects directory](/technologies/laravel) and [PHP projects directory](/technologies/php) for alternatives in the same language ecosystem.
+If you're evaluating other open-source eCommerce platforms or PHP CRMs before committing to this stack, browse the eCommerce category and CRM category on MadeWithWhat, or see the [Laravel projects directory](/laravel/) and [PHP projects directory](/php/) for alternatives in the same language ecosystem.
 
 ## Why integrate Bagisto and SuiteCRM?
 
 A Bagisto SuiteCRM integration makes sense when you need storefront commerce and CRM-driven sales or support without duplicating business logic between the two systems.
 
-- Bagisto provides a Laravel-based eCommerce platform with storefront, cart, checkout, multichannel, multivendor and headless options. See the Bagisto repository for project facts and release notes: [bagisto/bagisto](https://github.com/bagisto/bagisto) and the latest release details at [v2.4.8 release](https://github.com/bagisto/bagisto/releases/tag/v2.4.8). You can also browse the [Bagisto project page](/projects/bagisto) on MadeWithWhat.
-- SuiteCRM provides an open-source CRM used to manage customers, leads, opportunities, cases and marketing workflows. See the SuiteCRM repository for project facts: [SuiteCRM/SuiteCRM](https://github.com/SuiteCRM/SuiteCRM). See also the [SuiteCRM project page](/projects/suitecrm) on MadeWithWhat.
+- Bagisto provides a Laravel-based eCommerce platform with storefront, cart, checkout, multichannel, multivendor and headless options. See the Bagisto repository for project facts and release notes: [bagisto/bagisto](https://github.com/bagisto/bagisto) and the latest release details at [v2.4.8 release](https://github.com/bagisto/bagisto/releases/tag/v2.4.8). You can also browse the [Bagisto project page](/bagisto/) on MadeWithWhat.
+- SuiteCRM provides an open-source CRM used to manage customers, leads, opportunities, cases and marketing workflows. See the SuiteCRM repository for project facts: [SuiteCRM/SuiteCRM](https://github.com/SuiteCRM/SuiteCRM). See also the [SuiteCRM project page](/suitecrm/) on MadeWithWhat.
 
-Combining them keeps eCommerce concerns (catalog, pricing, checkout) inside Bagisto while SuiteCRM centralizes customer lifecycle management, support cases and sales operations—reducing duplicate business logic and aligning CRM workflows with back-office systems. For teams comparing stack options, the [open-source eCommerce stacks collection](/stacks/ecommerce) and [open-source CRM stacks collection](/stacks/crm) on MadeWithWhat group similar pairings.
+Combining them keeps eCommerce concerns (catalog, pricing, checkout) inside Bagisto while SuiteCRM centralizes customer lifecycle management, support cases and sales operations—reducing duplicate business logic and aligning CRM workflows with back-office systems. For teams comparing stack options, the open-source eCommerce stacks collection and open-source CRM stacks collection on MadeWithWhat group similar pairings.
 
 ## Technology snapshot (quick facts)
 
@@ -92,7 +92,7 @@ Combining them keeps eCommerce concerns (catalog, pricing, checkout) inside Bagi
 
 ![repo data visual](/assets/2026/07/18/stack-guide-bagisto-suitecrm-35-data.jpg)
 
-Both projects also sit within broader MadeWithWhat groupings: Bagisto under [Laravel eCommerce projects](/technologies/laravel-ecommerce) and SuiteCRM under [open-source PHP CRM projects](/technologies/php-crm), useful starting points if you want to see how other teams document similar stacks.
+Both projects also sit within broader MadeWithWhat groupings: Bagisto under Laravel eCommerce projects and SuiteCRM under open-source PHP CRM projects, useful starting points if you want to see how other teams document similar stacks.
 
 ## High-level architecture and integration patterns
 
@@ -106,7 +106,7 @@ This section describes three practical patterns to connect Bagisto and SuiteCRM.
 
 Architectural inference: Bagisto is Laravel-based and provides headless capabilities and a plugin extension model. SuiteCRM follows a PHP/Apache compatible stack and exposes REST-style endpoints and a module system. These are inferred from each project's README and repository structure ([bagisto/bagisto](https://github.com/bagisto/bagisto), [SuiteCRM/SuiteCRM](https://github.com/SuiteCRM/SuiteCRM)).
 
-If you're assembling the surrounding infrastructure, the [message queue and broker directory](/technologies/message-queues) and [API gateway tools directory](/technologies/api-gateways) on MadeWithWhat list open-source options that fit these patterns.
+If you're assembling the surrounding infrastructure, the message queue and broker directory and API gateway tools directory on MadeWithWhat list open-source options that fit these patterns.
 
 ### Mermaid: component diagram
 
@@ -142,7 +142,7 @@ flowchart LR
   Admin --> SuiteCRMApp
 ```
 
-If headless storefronts are part of your plan, see the [headless commerce frontends directory](/technologies/headless-commerce) on MadeWithWhat for frontend options that pair with Bagisto.
+If headless storefronts are part of your plan, see the headless commerce frontends directory on MadeWithWhat for frontend options that pair with Bagisto.
 
 ## Request and data flow (detailed)
 
@@ -201,7 +201,7 @@ The table below maps common objects and recommended integration strategy for a B
 
 Important: label of inference above — the specific endpoint names and auth schemes should be verified in each project's documentation. The statements about available REST endpoints are inferred from README content and common PHP application patterns.
 
-For teams building the integration service itself, the [PHP frameworks directory](/technologies/php-frameworks) and [REST API tools directory](/technologies/api-tools) on MadeWithWhat list related open-source building blocks.
+For teams building the integration service itself, the PHP frameworks directory and REST API tools directory on MadeWithWhat list related open-source building blocks.
 
 ## Deployment topology and runtime considerations
 
@@ -217,7 +217,7 @@ Minimum for medium-traffic sites running a Bagisto SuiteCRM integration:
 - Optional shared cache layer (Redis) for sessions, rate limiting, and short-lived data.
 - Backups for each database, and a disaster recovery plan that includes restoring cross-system integrity (e.g. re-running events to rehydrate CRM).
 
-See the [MySQL and MariaDB directory](/technologies/mysql), [Redis directory](/technologies/redis) and [RabbitMQ and Kafka directory](/technologies/message-queues) on MadeWithWhat for specific component choices.
+See the MySQL and MariaDB directory, Redis directory and RabbitMQ and Kafka directory on MadeWithWhat for specific component choices.
 
 ### Network topology guidance
 
@@ -227,7 +227,7 @@ See the [MySQL and MariaDB directory](/technologies/mysql), [Redis directory](/t
 ### Operational notes
 
 - Keep separate monitoring and alerting for each platform but centralize logs and metrics to a single observability stack for correlation.
-- Automate deployment with IaC (Terraform/CloudFormation) and CI/CD pipelines that test integration endpoints in staging before production deploys. See the [Terraform directory](/technologies/terraform) and [CI/CD tools directory](/technologies/ci-cd) on MadeWithWhat for open-source and vendor options.
+- Automate deployment with IaC (Terraform/CloudFormation) and CI/CD pipelines that test integration endpoints in staging before production deploys. See the Terraform directory and CI/CD tools directory on MadeWithWhat for open-source and vendor options.
 
 ## Observability, security and operational practices
 
@@ -243,7 +243,7 @@ Vendor-agnostic observability guidance for a Bagisto SuiteCRM integration:
 > [!TIP]
 > Add an "event replay" capability to your integration service: store raw incoming events for a configurable retention period so you can reprocess them after fixes.
 
-The [OpenTelemetry directory](/technologies/opentelemetry) and [log management tools directory](/technologies/logging) on MadeWithWhat list related open-source observability projects.
+The OpenTelemetry directory and log management tools directory on MadeWithWhat list related open-source observability projects.
 
 ### Security boundaries and hardening checklist
 
@@ -254,7 +254,7 @@ The [OpenTelemetry directory](/technologies/opentelemetry) and [log management t
 - Data integrity: use idempotency keys on event messages and write operations to prevent duplicates.
 - Backups & secrets: store DB backups encrypted and keep secrets in a secrets manager (Vault, cloud provider secrets). Do not store secrets in code repositories.
 
-Security note (repository facts): Both projects provide security contact guidance in their READMEs. Follow maintainers' advisories for reporting vulnerabilities (see Sources for Bagisto/SuiteCRM repos). See the [secrets management tools directory](/technologies/secrets-management) and [OAuth2 and identity directory](/technologies/identity) on MadeWithWhat for related projects.
+Security note (repository facts): Both projects provide security contact guidance in their READMEs. Follow maintainers' advisories for reporting vulnerabilities (see Sources for Bagisto/SuiteCRM repos). See the secrets management tools directory and OAuth2 and identity directory on MadeWithWhat for related projects.
 
 ## Staged implementation plan (milestones and tests)
 
@@ -266,7 +266,7 @@ Security note (repository facts): Both projects provide security contact guidanc
 
 ### Phase 1 — Prototype (2–4 weeks)
 
-- Deploy Bagisto and SuiteCRM in a dev environment (local docker or cloud dev). Use sample data. See the [Docker directory](/technologies/docker) on MadeWithWhat for containerization options.
+- Deploy Bagisto and SuiteCRM in a dev environment (local docker or cloud dev). Use sample data. See the [Docker directory](/docker/) on MadeWithWhat for containerization options.
 - Implement minimal integration: Bagisto -> SuiteCRM for customer.created and order.created events via a simple webhook receiver in SuiteCRM or a small middleware service.
 - Tests: end-to-end tests for registration -> CRM contact creation; order -> CRM order record.
 

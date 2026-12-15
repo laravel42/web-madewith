@@ -40,7 +40,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 React handles user interfaces; SuiteCRM is a PHP-based CRM. This guide explains how a react suitecrm integration works in practice: how to pair React as the modern frontend with SuiteCRM as the backend CRM, covering architecture, request/data flow, integration boundaries, deployment topology, monitoring, security considerations, and a step-by-step implementation plan.
 
-The facts below come from the projects' own repositories. Conclusions that go beyond what the READMEs state are marked clearly so you know what to validate against your own SuiteCRM instance. See the Sources section at the end for the canonical repositories used, and browse the [MadeWithWhat React showcase](/technology/react) and [MadeWithWhat CRM projects directory](/category/crm) for related stacks.
+The facts below come from the projects' own repositories. Conclusions that go beyond what the READMEs state are marked clearly so you know what to validate against your own SuiteCRM instance. See the Sources section at the end for the canonical repositories used, and browse the [MadeWithWhat React showcase](/react/) and MadeWithWhat CRM projects directory for related stacks.
 
 ## Table of contents
 
@@ -61,9 +61,9 @@ The facts below come from the projects' own repositories. Conclusions that go be
 
 **React gives SuiteCRM a modern, decoupled frontend while SuiteCRM stays the system of record for customer data.** React is a component-driven UI library that works client-side or server-rendered; SuiteCRM is an AGPLv3 CRM built for a LAMP stack. Together they split presentation from business logic cleanly.
 
-React (a JavaScript library for building user interfaces) provides component-driven rendering and can be used for both client-side and server-rendered UIs. The project repository describes React as declarative, component-based, and adaptable to server rendering and native targets [React canonical repository](https://github.com/react/react). Teams exploring alternatives to React can compare options in the [MadeWithWhat JavaScript frameworks directory](/technology/javascript-frameworks).
+React (a JavaScript library for building user interfaces) provides component-driven rendering and can be used for both client-side and server-rendered UIs. The project repository describes React as declarative, component-based, and adaptable to server rendering and native targets [React canonical repository](https://github.com/react/react). Teams exploring alternatives to React can compare options in the MadeWithWhat JavaScript frameworks directory.
 
-SuiteCRM is an open-source, enterprise-ready CRM implemented in PHP and intended to run on a LAMP-style stack (Apache or IIS; PHP 8.1–8.4; MySQL/MariaDB) and distributed under AGPLv3 [SuiteCRM canonical repository](https://github.com/SuiteCRM/SuiteCRM). Combining a modern React UI with SuiteCRM backend services lets teams build a more interactive, decoupled frontend while keeping SuiteCRM as the single source of truth for customer data. Browse the [MadeWithWhat PHP tools directory](/technology/php) and the [open-source CRM projects list](/category/crm) for adjacent options.
+SuiteCRM is an open-source, enterprise-ready CRM implemented in PHP and intended to run on a LAMP-style stack (Apache or IIS; PHP 8.1–8.4; MySQL/MariaDB) and distributed under AGPLv3 [SuiteCRM canonical repository](https://github.com/SuiteCRM/SuiteCRM). Combining a modern React UI with SuiteCRM backend services lets teams build a more interactive, decoupled frontend while keeping SuiteCRM as the single source of truth for customer data. Browse the [MadeWithWhat PHP tools directory](/php/) and the open-source CRM projects list for adjacent options.
 
 ## Technology snapshot (quick facts)
 
@@ -76,7 +76,7 @@ SuiteCRM is an open-source, enterprise-ready CRM implemented in PHP and intended
 | Latest release (as of data) | v19.2.7 (published 2026-06-01) — includes fixes to Server Actions | v7.15.1 (published 2026-03-19) |
 | Notable platform notes | Designed for client and server rendering; documented guides at react.dev | Intended for LAMP stack: Apache/IIS, PHP 8.1–8.4, MySQL/MariaDB; has installation and upgrade docs |
 
-Repository statistics are taken directly from the repositories cited in Sources and reflect their published metadata (stars, branches, release dates). See the [MadeWithWhat React project page](/technology/react) and [SuiteCRM project page](/project/suitecrm) for the catalog entries, and Sources below for direct links.
+Repository statistics are taken directly from the repositories cited in Sources and reflect their published metadata (stars, branches, release dates). See the [MadeWithWhat React project page](/react/) and [SuiteCRM project page](/suitecrm/) for the catalog entries, and Sources below for direct links.
 
 ## How do React and SuiteCRM connect?
 
@@ -127,7 +127,7 @@ The repositories provide clear facts about each project's purpose and runtime re
 
 - **Sync-based integration**: Periodic batch synchronization (e.g., using a background worker that runs ETL between systems) can be used when near-real-time updates are not required.
 
-The SuiteCRM README documents system requirements (Apache/IIS, PHP 8.1–8.4, MySQL/MariaDB). Any integration that requires direct database access instead of documented APIs increases risk and complicates upgrades. Prefer API-based interactions over direct DB writes. Compare alternative backend CRMs in the [MadeWithWhat CRM directory](/category/crm) if direct API access isn't available on your SuiteCRM version.
+The SuiteCRM README documents system requirements (Apache/IIS, PHP 8.1–8.4, MySQL/MariaDB). Any integration that requires direct database access instead of documented APIs increases risk and complicates upgrades. Prefer API-based interactions over direct DB writes. Compare alternative backend CRMs in the MadeWithWhat CRM directory if direct API access isn't available on your SuiteCRM version.
 
 ## Where should each piece be hosted?
 
@@ -151,7 +151,7 @@ Hosting and scaling considerations
 - Scale SuiteCRM application servers behind a load balancer; keep the database as the scaling bottleneck and plan for read-replicas and regular backups.
 - When running SuiteCRM in containers, schedule regular patching and test compatibility with the documented PHP versions.
 
-For hosting providers and static-site platforms that pair well with React, see the [MadeWithWhat deployment and hosting directory](/category/hosting).
+For hosting providers and static-site platforms that pair well with React, see the MadeWithWhat deployment and hosting directory.
 
 ## How do you monitor a React + SuiteCRM stack?
 
@@ -169,7 +169,7 @@ Logging and tracing
 - Use structured logging across middleware and SuiteCRM where feasible. If SuiteCRM logs are file-based, ship them to a central log aggregator.
 - Add distributed tracing in the middleware and instrument API calls from the React UI with correlation IDs so traces can be joined in the backend. Full end-to-end tracing requires instrumentation that SuiteCRM may not provide out of the box, so plan to add it at the middleware layer first.
 
-Start with basic health endpoints and synthetic checks for the login and primary data flows before investing in full tracing. Ensure the front door (CDN/API gateway) has an automated failover policy. Monitoring tool options built with React are listed in the [MadeWithWhat observability tools directory](/category/observability).
+Start with basic health endpoints and synthetic checks for the login and primary data flows before investing in full tracing. Ensure the front door (CDN/API gateway) has an automated failover policy. Monitoring tool options built with React are listed in the MadeWithWhat observability tools directory.
 
 ## How do you secure the boundary between React and SuiteCRM?
 
@@ -195,7 +195,7 @@ Dependency patching
 
 - Keep PHP and web server stacks within the supported ranges documented by SuiteCRM (PHP 8.1–8.4) and apply security patches promptly.
 
-Avoid direct database writes from client-side code or third-party services without transactional safeguards and server-side validation. Direct DB writes bypass SuiteCRM business rules and complicate upgrades. See the [MadeWithWhat security tools directory](/category/security) for related scanning and hardening projects.
+Avoid direct database writes from client-side code or third-party services without transactional safeguards and server-side validation. Direct DB writes bypass SuiteCRM business rules and complicate upgrades. See the MadeWithWhat security tools directory for related scanning and hardening projects.
 
 ## What is a realistic staged implementation plan?
 
@@ -255,7 +255,7 @@ Still needs validation on your instance
 - React latest GitHub release v19.2.7: https://github.com/react/react/releases/tag/v19.2.7
 - SuiteCRM canonical repository: https://github.com/SuiteCRM/SuiteCRM
 
-For more projects built with React, browse the [MadeWithWhat React technology page](/technology/react); for other CRM platforms, see the [MadeWithWhat CRM category](/category/crm) and the [PHP projects directory](/technology/php).
+For more projects built with React, browse the [MadeWithWhat React technology page](/react/); for other CRM platforms, see the MadeWithWhat CRM category and the [PHP projects directory](/php/).
 
 ## FAQ
 
@@ -281,4 +281,4 @@ Not necessarily. If your SuiteCRM instance exposes APIs suitable for your UI, yo
 
 ### Where are the authoritative repositories and release notes?
 
-React: https://github.com/react/react and its releases (e.g., v19.2.7). SuiteCRM: https://github.com/SuiteCRM/SuiteCRM and its releases (e.g., v7.15.1). See the Sources section in this article for direct links, and the [MadeWithWhat React](/technology/react) and [CRM](/category/crm) directories for related projects.
+React: https://github.com/react/react and its releases (e.g., v19.2.7). SuiteCRM: https://github.com/SuiteCRM/SuiteCRM and its releases (e.g., v7.15.1). See the Sources section in this article for direct links, and the [MadeWithWhat React](/react/) and CRM directories for related projects.

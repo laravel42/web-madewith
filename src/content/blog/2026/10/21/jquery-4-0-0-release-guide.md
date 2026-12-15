@@ -37,7 +37,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 ![jQuery 4.0.0 cover image](/assets/2026/07/15/release-news-jquery-23-cover.jpg)
 
-jQuery 4.0.0 is a major release that migrates the module system to ES modules, drops several legacy browsers, and removes or deprecates older APIs. This article is one entry in MadeWithWhat's catalogue of projects grouped by technology; see the [JavaScript libraries gallery](/technology/javascript) and the [jQuery project page](/project/jquery) for related listings. It summarizes what changed, who should care, upgrade risks, a test plan, a rollback plan, and open questions, all sourced from the official changelog and repository README.
+jQuery 4.0.0 is a major release that migrates the module system to ES modules, drops several legacy browsers, and removes or deprecates older APIs. This article is one entry in MadeWithWhat's catalogue of projects grouped by technology; see the [JavaScript libraries gallery](/javascript/) and the [jQuery project page](/jquery/) for related listings. It summarizes what changed, who should care, upgrade risks, a test plan, a rollback plan, and open questions, all sourced from the official changelog and repository README.
 
 ## Table of contents
 
@@ -57,7 +57,7 @@ jQuery 4.0.0 is a major release that migrates the module system to ES modules, d
 
 ## Executive summary
 
-jQuery 4.0.0 was published to the official GitHub releases on 2026-01-18. It introduces a broad set of API changes, removes deprecated functionality, reduces browser support, and migrates module packaging from AMD to ES modules. Teams using jQuery-based projects listed in MadeWithWhat's [jQuery plugins and tools gallery](/technology/jquery) should review the changes below before upgrading.
+jQuery 4.0.0 was published to the official GitHub releases on 2026-01-18. It introduces a broad set of API changes, removes deprecated functionality, reduces browser support, and migrates module packaging from AMD to ES modules. Teams using jQuery-based projects listed in MadeWithWhat's [jQuery plugins and tools gallery](/jquery/) should review the changes below before upgrading.
 
 The release notes and repository README enumerate the API changes, removals of deprecated functionality, browser support reductions, and an explicit migration from AMD to ES modules. The release consolidates modern JavaScript patterns (ESM exports, named exports, factory separation), tightens AJAX/script handling and CSP behavior, removes older browser workarounds, and deprecates or removes legacy APIs. See the official release for the full changelog and links to commits: https://github.com/jquery/jquery/releases/tag/4.0.0.
 
@@ -75,7 +75,7 @@ This release is a major version: the changelog and repository README document a 
 - AJAX changes: better binary/FormData support, changes to script transport behavior (headers for cross-domain script transport, not auto-executing scripts unless dataType is provided), and other fixes to response handling ([release notes](https://github.com/jquery/jquery/releases/tag/4.0.0)).
 - CSS and attribute fixes and behavior changes: attribute removal when .attr(name, false) is used for non-ARIA, trimming rules for CSS custom properties, changes to px addition rules, etc. ([release notes](https://github.com/jquery/jquery/releases/tag/4.0.0)).
 
-These are direct summaries of the official changelog and repository README. The sections below enumerate selected items and map them to impact areas. For comparison, browse other [DOM and UI libraries](/technology/javascript) in the MadeWithWhat catalogue that made similar module-format transitions.
+These are direct summaries of the official changelog and repository README. The sections below enumerate selected items and map them to impact areas. For comparison, browse other [DOM and UI libraries](/javascript/) in the MadeWithWhat catalogue that made similar module-format transitions.
 
 ## Breaking changes in jQuery 4.0.0 (selected)
 
@@ -148,18 +148,18 @@ Notable items:
 - Trimming and whitespace handling for CSS Custom Properties changed; trimming rules for undefined custom property values and whitespace-only values now return undefined in some cases.
 - Inclusion of `show`, `hide`, and `toggle` in the slim build.
 
-Each of these is recorded as a line-item in the release changelog with commit references. Projects in MadeWithWhat's [CSS and styling tools gallery](/technology/css) that wrap jQuery's class/attribute helpers should re-check these behaviors.
+Each of these is recorded as a line-item in the release changelog with commit references. Projects in MadeWithWhat's CSS and styling tools gallery that wrap jQuery's class/attribute helpers should re-check these behaviors.
 
 ![jQuery 4.0.0 data highlights](/assets/2026/07/15/release-news-jquery-23-data.jpg)
 
 ## Who should care and why
 
-Four groups should pay attention to jQuery 4.0.0: teams supporting the dropped legacy browsers, teams using deprecated APIs or AMD bundling, and anyone relying on the old implicit AJAX/JSONP behavior. MadeWithWhat's catalogue lists many [jQuery-based projects](/technology/jquery) and [JavaScript library pairings](/technology/javascript) that fall into these groups.
+Four groups should pay attention to jQuery 4.0.0: teams supporting the dropped legacy browsers, teams using deprecated APIs or AMD bundling, and anyone relying on the old implicit AJAX/JSONP behavior. MadeWithWhat's catalogue lists many [jQuery-based projects](/jquery/) and [JavaScript library pairings](/javascript/) that fall into these groups.
 
 - Application owners and frontend engineers using jQuery in browser environments that include the dropped legacy browsers (IE <11, older iOS/Firefox/Android). The changelog explicitly drops those platforms, which may remove previous polyfills/workarounds.
-- Teams relying on jQuery plugins or code paths that use deprecated APIs (for example, jQuery.trim or deprecated AJAX event aliases). The changelog lists deprecations/removals. Browse MadeWithWhat's [jQuery plugins directory](/technology/jquery) to check whether a listed plugin touches these APIs.
-- Teams that bundle jQuery using AMD-based toolchains. The release migrates from AMD to ES modules, and the repository documents ESM and named exports; bundling configuration may need review. See related [module bundler projects](/technology/webpack) in the catalogue for tooling that may need reconfiguration.
-- Anyone relying on implicit AJAX/JSONP behaviors, script auto-execution, or older script-transport behavior. The AJAX entry items show explicit behavioral differences. Projects stacked with jQuery and a [REST/AJAX framework](/technology/ajax) from the catalogue are common examples.
+- Teams relying on jQuery plugins or code paths that use deprecated APIs (for example, jQuery.trim or deprecated AJAX event aliases). The changelog lists deprecations/removals. Browse MadeWithWhat's [jQuery plugins directory](/jquery/) to check whether a listed plugin touches these APIs.
+- Teams that bundle jQuery using AMD-based toolchains. The release migrates from AMD to ES modules, and the repository documents ESM and named exports; bundling configuration may need review. See related module bundler projects in the catalogue for tooling that may need reconfiguration.
+- Anyone relying on implicit AJAX/JSONP behaviors, script auto-execution, or older script-transport behavior. The AJAX entry items show explicit behavioral differences. Projects stacked with jQuery and a REST/AJAX framework from the catalogue are common examples.
 
 All the above are direct consequences of items in the official changelog and README ([release notes](https://github.com/jquery/jquery/releases/tag/4.0.0), [repository README](https://github.com/jquery/jquery)).
 
@@ -262,7 +262,7 @@ Four practical questions are left unanswered by the published release notes: AMD
 The release notes are comprehensive for code-level changes, but a few practical questions remain that are not fully answered by the published changelog/README content:
 
 1. Migration guidance for large AMD-based codebases: The changelog/README confirms the migration from AMD to ESM, but there is no step-by-step migration guide or compatibility shim described in the release notes for AMD consumers.
-2. Backwards compatibility guarantees: While deprecations and removals are listed, the release notes do not provide a compatibility matrix for commonly used plugins — plugin authors may need to test and update. Many such plugins are indexed in MadeWithWhat's [jQuery plugins gallery](/technology/jquery).
+2. Backwards compatibility guarantees: While deprecations and removals are listed, the release notes do not provide a compatibility matrix for commonly used plugins — plugin authors may need to test and update. Many such plugins are indexed in MadeWithWhat's [jQuery plugins gallery](/jquery/).
 3. Bundle vendor distribution formats: The changelog notes fixes for bundlers and ESM exports, but there is no explicit listing of the published npm package fields (package.json entries are not in the release notes) that indicate how consumers should import (default vs named import). The README does mention named exports and ESM generation, but not exact import patterns consumers should use.
 4. Performance impact measurements: The changelog indicates simplifications after dropping legacy browser support, but no quantitative performance metrics are provided.
 
@@ -303,14 +303,14 @@ flowchart TD
 
 - jQuery canonical repository: https://github.com/jquery/jquery
 - jQuery latest GitHub release (4.0.0): https://github.com/jquery/jquery/releases/tag/4.0.0
-- MadeWithWhat jQuery project listings: [jQuery technology page](/technology/jquery)
-- MadeWithWhat JavaScript library listings: [JavaScript technology page](/technology/javascript)
+- MadeWithWhat jQuery project listings: [jQuery technology page](/jquery/)
+- MadeWithWhat JavaScript library listings: [JavaScript technology page](/javascript/)
 
 ## FAQ
 
 ### Where can I find the official changelog and commit details for jQuery 4.0.0?
 
-The official release is published on GitHub at https://github.com/jquery/jquery/releases/tag/4.0.0 and includes the changelog with commit references. MadeWithWhat's [jQuery project page](/project/jquery) links to related catalogue entries.
+The official release is published on GitHub at https://github.com/jquery/jquery/releases/tag/4.0.0 and includes the changelog with commit references. MadeWithWhat's [jQuery project page](/jquery/) links to related catalogue entries.
 
 ### Does jQuery 4.0.0 still support Internet Explorer 11?
 
@@ -322,7 +322,7 @@ The changelog states jQuery migrated from AMD to ES modules and uses named expor
 
 ### My app uses AMD and RequireJS. Will jQuery 4 break my build?
 
-The release migrates from AMD to ESM. The release notes do not include an AMD compatibility shim; you should test your AMD-based builds and plan for bundler changes or a compatibility approach. See MadeWithWhat's [module bundler listings](/technology/webpack) for related tooling.
+The release migrates from AMD to ESM. The release notes do not include an AMD compatibility shim; you should test your AMD-based builds and plan for bundler changes or a compatibility approach. See MadeWithWhat's module bundler listings for related tooling.
 
 ### Are there AJAX behavior changes I should be aware of?
 

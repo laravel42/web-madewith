@@ -54,7 +54,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 The Laravel framework's core repository (laravel/framework) is the canonical home for the framework's core code. The repository shows active maintenance: a recent release (v13.19.0 published 2026-07-07), recent repository activity (pushed and updated timestamps on 2026-07-12), and a visible CI badge and dependency badges in the README. These facts indicate a project that continues to receive feature work, bug fixes, and CI validation as of the data retrieval date.
 
-This profile summarizes purpose, maintenance signals, observable strengths and limitations, an evaluation checklist for technical teams, and a responsible adoption path for the Laravel framework. All claims below are grounded in the repository metadata and release notes; where an architectural conclusion is inferred from README or repository structure it is explicitly labeled as such. If you're comparing options, browse [MadeWithWhat's PHP project gallery](/technologies/php) and the [framework category pages](/categories/frameworks) for related projects.
+This profile summarizes purpose, maintenance signals, observable strengths and limitations, an evaluation checklist for technical teams, and a responsible adoption path for the Laravel framework. All claims below are grounded in the repository metadata and release notes; where an architectural conclusion is inferred from README or repository structure it is explicitly labeled as such. If you're comparing options, browse [MadeWithWhat's PHP project gallery](/php/) and the framework category pages for related projects.
 
 ![Laravel logo and cover image](/assets/2026/07/27/repository-spotlight-laravel-47-cover.jpg)
 
@@ -78,7 +78,7 @@ This table collects the factual metadata for the repository as pulled from the s
 | Latest release notes | See release details (includes a list of PRs merged into 13.x and 12.x) |
 | Repository homepage | https://laravel.com |
 
-Sources: repository metadata and latest release record cited inline where relevant below (see Sources section). For context on the broader ecosystem this project sits in, see MadeWithWhat's [PHP frameworks directory](/technologies/php/frameworks) and the [projects built with PHP](/technologies/php) listing.
+Sources: repository metadata and latest release record cited inline where relevant below (see Sources section). For context on the broader ecosystem this project sits in, see MadeWithWhat's [PHP frameworks directory](/php/) and the [projects built with PHP](/php/) listing.
 
 > [!NOTE]
 > GitHub stars, forks, and watchers are signals of interest and community activity; they should not be interpreted as product-installation counts or market share.
@@ -89,9 +89,9 @@ The Laravel framework repository holds the reusable core components and runtime 
 
 - The repository contains the core code for the Laravel framework — the reusable components and the runtime API that frameworks and applications rely on. The repository README explicitly states this repo contains the "core code of the Laravel framework" and directs application authors to a separate project for application scaffolding ([laravel/laravel]) — this is a factual note taken from the repository README [source: repository].
 
-- The README lists primary framework capabilities that the repository surfaces, including: routing, dependency injection (container), session and cache back-ends, schema migrations, background job processing (queues), and broadcasting. These features are enumerated in the README and represent the functional surface the Laravel framework claims to provide [source: repository]. Teams comparing this surface against other stacks can check MadeWithWhat's [PHP catalog](/technologies/php) or the [Symfony project page](/projects/symfony) for a point of reference.
+- The README lists primary framework capabilities that the repository surfaces, including: routing, dependency injection (container), session and cache back-ends, schema migrations, background job processing (queues), and broadcasting. These features are enumerated in the README and represent the functional surface the Laravel framework claims to provide [source: repository]. Teams comparing this surface against other stacks can check MadeWithWhat's [PHP catalog](/php/) or the [Symfony project page](/symfony/) for a point of reference.
 
-- The repository is intended for framework consumers (developers building PHP web applications), contributors (people who implement core fixes/features), and integrators who rely on the framework as a dependency. The README includes links to documentation and learning resources for application authors [source: repository]. Browse related entries in the [web frameworks category](/categories/web-frameworks) for adjacent tools these consumers often pair with Laravel.
+- The repository is intended for framework consumers (developers building PHP web applications), contributors (people who implement core fixes/features), and integrators who rely on the framework as a dependency. The README includes links to documentation and learning resources for application authors [source: repository]. Browse related entries in the web frameworks category for adjacent tools these consumers often pair with Laravel.
 
 ## Maintenance signals and health indicators
 
@@ -121,7 +121,7 @@ The Laravel framework repository shows several concrete maintenance signals: a r
 The Laravel framework's main strengths, all drawn directly from README statements, repository metadata, or the latest release notes, are a broad feature surface, an active release cadence, visible CI, strong community interest, and linked documentation. Each is detailed below with its supporting evidence.
 
 1. Feature-rich core surface (README enumerated capabilities)
-   - The README lists a routing engine, dependency injection container, session/cache back-ends, schema migrations, job queues, and broadcasting as core capabilities. These are part of the framework's documented surface and are a factual representation of the repository's intended functionality [source: repository]. See how this compares with other entries in the [PHP frameworks gallery](/technologies/php/frameworks).
+   - The README lists a routing engine, dependency injection container, session/cache back-ends, schema migrations, job queues, and broadcasting as core capabilities. These are part of the framework's documented surface and are a factual representation of the repository's intended functionality [source: repository]. See how this compares with other entries in the [PHP frameworks gallery](/php/).
 
 2. Active maintenance and release cadence (release + push timestamps)
    - The repository has recent commits and a recent release (v13.19.0 published 2026-07-07; pushes 2026-07-12), which shows the project is being maintained and updated as of the data retrieval date [sources: repository, latest release].
@@ -130,7 +130,7 @@ The Laravel framework's main strengths, all drawn directly from README statement
    - The README includes a GitHub Actions tests badge, which is evidence the repository exercises CI workflows as part of its validation pipeline (badge is visible in README) [source: repository].
 
 4. Community interest and contribution surface area
-   - Stars and forks (34,795 and 11,916) indicate sustained community attention and an active forking/extension ecosystem; the release notes show many PRs merged into the 13.x line, which indicates contributions are reviewed and merged into the codebase [sources: repository, latest release]. Related PHP projects with similarly active contributor bases are listed in MadeWithWhat's [open-source PHP directory](/technologies/php).
+   - Stars and forks (34,795 and 11,916) indicate sustained community attention and an active forking/extension ecosystem; the release notes show many PRs merged into the 13.x line, which indicates contributions are reviewed and merged into the codebase [sources: repository, latest release]. Related PHP projects with similarly active contributor bases are listed in MadeWithWhat's [open-source PHP directory](/php/).
 
 5. Documentation and learning resources linked
    - The README directs users to extensive documentation and learning platforms (Laravel docs, Laracasts, Laravel Learn). These references are factual items in the README and indicate an emphasis on developer onboarding [source: repository].
@@ -141,7 +141,7 @@ The main cautions for the Laravel framework are scope confusion (core repo versu
 
 - Core vs application scaffold: The README explicitly states this repository contains the framework core and directs application builders to a separate "main Laravel repository" for application scaffolding. For teams starting a project, this means you should use the designated application template repository rather than building an app directly on this core repo [source: repository].
 
-- Language and runtime constraints: The repository's primary language is PHP. Any platform or hosting decisions must account for PHP runtime compatibility, versions, and hosting considerations (fact: language is PHP; runtime details beyond that are not provided in the supplied sources). Refer to upstream docs for supported PHP versions. Projects built on other PHP stacks are browseable in the [PHP technology catalog](/technologies/php) for comparison.
+- Language and runtime constraints: The repository's primary language is PHP. Any platform or hosting decisions must account for PHP runtime compatibility, versions, and hosting considerations (fact: language is PHP; runtime details beyond that are not provided in the supplied sources). Refer to upstream docs for supported PHP versions. Projects built on other PHP stacks are browseable in the [PHP technology catalog](/php/) for comparison.
 
 - Interpreting issue counts and stars: The repository shows 121 open issues and ~34.8k stars. These are signals (interest, potential backlog), not direct measures of code quality, security posture, or adoption breadth. Triage and historical metrics are required to draw those conclusions.
 
@@ -219,7 +219,7 @@ These six steps take a team from first clone to an informed go/no-go decision on
 3. Inspect composer.json and CI workflow files in the repo to understand PHP version constraints and test coverage (files to inspect are in the repository; not provided here).
 4. Build a small proof-of-concept application using the recommended application repo (README guidance) to validate hosting, runtimes, and extensions.
 5. Run the repository's test suite locally and examine CI logs (README shows CI badge; running tests verifies compatibility in your environment).
-6. Establish a security and dependency update policy aligned with your deployment cadence; subscribe to repository releases or tags for notifications. For similar PHP tooling to pair with this workflow, see MadeWithWhat's [PHP ecosystem directory](/technologies/php).
+6. Establish a security and dependency update policy aligned with your deployment cadence; subscribe to repository releases or tags for notifications. For similar PHP tooling to pair with this workflow, see MadeWithWhat's [PHP ecosystem directory](/php/).
 
 ## Evidence, assumptions, and limitations
 

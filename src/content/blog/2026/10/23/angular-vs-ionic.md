@@ -59,7 +59,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 Angular and Ionic address related but distinct problems. Angular is a full-featured web application platform and framework with TypeScript-first tooling and a command-line workflow; its canonical repository is angular/angular and the project publishes releases (e.g. v22.0.6) with compiler, router, and migration fixes [Angular repo and release][angular-repo]. Ionic is a cross-platform UI toolkit built on Web Components with first-class integrations for frameworks such as Google's framework, React, and Vue; its canonical repository is ionic-team/ionic-framework and it publishes component-focused releases (e.g. v8.8.13) with UI bug fixes [Ionic repo and release][ionic-repo].
 
-For real project decisions: choose the framework when you need a cohesive system (routing, DI, compiler, strong TypeScript patterns and CLI-driven scaffolding). Choose the toolkit when you need native-like UI components and cross-platform presentation that can sit on top of multiple frameworks (including the one from Google). Both can be used together: the toolkit provides UI components and native wrappers while the framework supplies the application architecture. Below you'll find a decision matrix, trade-off tables, workload-fit analysis, migration considerations, and actionable recommendations for four concrete project profiles. If you want to see it in practice first, browse the [Angular project gallery](/tags/angular) and the [Ionic project listings](/tags/ionic) on MadeWithWhat for real open-source examples of each approach.
+For real project decisions: choose the framework when you need a cohesive system (routing, DI, compiler, strong TypeScript patterns and CLI-driven scaffolding). Choose the toolkit when you need native-like UI components and cross-platform presentation that can sit on top of multiple frameworks (including the one from Google). Both can be used together: the toolkit provides UI components and native wrappers while the framework supplies the application architecture. Below you'll find a decision matrix, trade-off tables, workload-fit analysis, migration considerations, and actionable recommendations for four concrete project profiles. If you want to see it in practice first, browse the [Angular project gallery](/angular/) and the [Ionic project listings](/ionic/) on MadeWithWhat for real open-source examples of each approach.
 
 ![comparison cover image](/assets/2026/07/17/comparison-angular-ionic-31-cover.jpg)
 
@@ -74,8 +74,8 @@ This section lists only repository metadata and releases supplied in the editori
 
 Additional repo facts (selected):
 
-- angular/angular: default branch main, updated/pushed in July 2026, includes docs that show CLI commands (e.g. npm install -g @angular/cli; ng new; ng serve) and links to angular.dev [angular-repo]. If you track TypeScript-first projects generally, MadeWithWhat's [TypeScript directory](/tags/typescript) covers this and related repositories.
-- ionic-framework: lists packages such as @ionic/core and adapters for the big three frameworks, explains that Ionic is based on Web Components and provides migration guides and component packages [ionic-repo]. See also the [mobile development category](/categories/mobile-development) for adjacent cross-platform tooling.
+- angular/angular: default branch main, updated/pushed in July 2026, includes docs that show CLI commands (e.g. npm install -g @angular/cli; ng new; ng serve) and links to angular.dev [angular-repo]. If you track TypeScript-first projects generally, MadeWithWhat's [TypeScript directory](/typescript/) covers this and related repositories.
+- ionic-framework: lists packages such as @ionic/core and adapters for the big three frameworks, explains that Ionic is based on Web Components and provides migration guides and component packages [ionic-repo]. See also the mobile development category for adjacent cross-platform tooling.
 
 > [!NOTE]
 > The repository facts above are taken directly from the supplied editorial data. Stars, open issues and release notes are interest and maintenance signals—do not treat stars as market share or open-issue counts as defect counts.
@@ -84,11 +84,11 @@ Additional repo facts (selected):
 
 Short summary:
 
-- The framework: a platform for building web applications using TypeScript, with its own compiler, CLI, DI system, router, and official documentation site (angular.dev). The project has frequent releases that cover compiler, router, forms, and migration tooling [angular-repo], [angular-release]. Projects built this way are listed in MadeWithWhat's [framework showcase](/tags/angular).
+- The framework: a platform for building web applications using TypeScript, with its own compiler, CLI, DI system, router, and official documentation site (angular.dev). The project has frequent releases that cover compiler, router, forms, and migration tooling [angular-repo], [angular-release]. Projects built this way are listed in MadeWithWhat's [framework showcase](/angular/).
 
-- The toolkit: a UI system built with Web Components that targets cross-platform user interfaces and provides packages for three major frameworks; its repository centers on components, themes, and platform integrations, and it publishes component-focused point releases that fix UI behaviors [ionic-repo], [ionic-release]. Related entries sit in the [cross-platform UI tag](/tags/ionic).
+- The toolkit: a UI system built with Web Components that targets cross-platform user interfaces and provides packages for three major frameworks; its repository centers on components, themes, and platform integrations, and it publishes component-focused point releases that fix UI behaviors [ionic-repo], [ionic-release]. Related entries sit in the [cross-platform UI tag](/ionic/).
 
-Both are TypeScript-based projects and can be used together: one can be the application platform, the other the UI layer. Teams weighing this pairing often also browse MadeWithWhat's [frontend tooling directory](/categories/frontend-frameworks) for adjacent options before committing.
+Both are TypeScript-based projects and can be used together: one can be the application platform, the other the UI layer. Teams weighing this pairing often also browse MadeWithWhat's frontend tooling directory for adjacent options before committing.
 
 ![comparison data image](/assets/2026/07/17/comparison-angular-ionic-31-data.jpg)
 
@@ -105,7 +105,7 @@ The table below frames core technical trade-offs you should weigh when choosing 
 | Tooling & CLI | Official CLI (ng) and upgrade/migration guides documented [angular-repo] | Focus on component packages and adapters; docs include migration guides between major versions [ionic-repo] | CLI workflows intersect: use ng CLI with the dedicated adapter package
 
 > [!TIP]
-> If you need scaffolded application architecture (routing, DI, build pipeline) start with the framework. If you need a consistent native-like UI surface for mobile and PWA, evaluate the toolkit's components (they work with multiple frameworks) [ionic-repo]. For inspiration, MadeWithWhat's [Angular tag page](/tags/angular) lists real projects built this way.
+> If you need scaffolded application architecture (routing, DI, build pipeline) start with the framework. If you need a consistent native-like UI surface for mobile and PWA, evaluate the toolkit's components (they work with multiple frameworks) [ionic-repo]. For inspiration, MadeWithWhat's [Angular tag page](/angular/) lists real projects built this way.
 
 ## Workload fit analysis (types of projects)
 
@@ -121,7 +121,7 @@ This table maps common workload types to a recommended stack choice and rational
 > [!WARNING]
 > Choose stacks based on functional fit. Do not assume stars or open-issue counts imply suitability for your organizational constraints—those are signals, not guarantees.
 
-Browse MadeWithWhat's [mobile development category](/categories/mobile-development) for examples that match these workload types before locking in a stack.
+Browse MadeWithWhat's mobile development category for examples that match these workload types before locking in a stack.
 
 ## Migration considerations and compatibility notes
 
@@ -139,7 +139,7 @@ Migration guidance (evidence-grounded, not exhaustive):
 
 Interoperability notes:
 
-- The toolkit provides framework adapters (packages such as @ionic/angular) as visible in its repo package table; this is factual evidence that it supports an Angular integration path [ionic-repo]. See MadeWithWhat's [Ionic listings](/tags/ionic) for projects that use this adapter in practice.
+- The toolkit provides framework adapters (packages such as @ionic/angular) as visible in its repo package table; this is factual evidence that it supports an Angular integration path [ionic-repo]. See MadeWithWhat's [Ionic listings](/ionic/) for projects that use this adapter in practice.
 
 - If you start with a plain application built on the framework and later add toolkit components, you will integrate its component packages (e.g., @ionic/angular). If you start with the toolkit and choose the framework as the adapter, your app will follow its application patterns while rendering the toolkit's Web Components.
 
@@ -151,24 +151,24 @@ Profile A — Enterprise dashboard web app (complex forms, role-based modules)
 
 - Recommendation: the framework (core) with Angular Material or a design system; optionally add the toolkit only if you need mobile-style components or packaged mobile apps.
 - Rationale: the repo documents compiler, forms, and migration tooling, indicating it is positioned for structured, large-scale applications [angular-repo], [angular-release].
-- Migration note: follow the official upgrade guide for major versions; rely on compiler/migration fixes shown in recent releases for safer upgrades [angular-release]. MadeWithWhat's [enterprise-grade project tag](/tags/angular) has comparable dashboard examples.
+- Migration note: follow the official upgrade guide for major versions; rely on compiler/migration fixes shown in recent releases for safer upgrades [angular-release]. MadeWithWhat's [enterprise-grade project tag](/angular/) has comparable dashboard examples.
 
 Profile B — Cross-platform consumer mobile app with native look, offline support
 
 - Recommendation: the toolkit plus the framework (use the @ionic/angular adapter) and Capacitor for native packaging.
 - Rationale: the toolkit's README emphasizes Web Components and adapter packages for three frameworks; combining its components with the framework's architecture gives a single-codebase mobile app [ionic-repo].
-- Migration note: track the toolkit's migration guides (v7→v8 etc.) in the repo; align both projects' major version updates deliberately to avoid adapter incompatibilities [ionic-repo], [angular-repo]. The [mobile development category](/categories/mobile-development) lists comparable Capacitor-based projects.
+- Migration note: track the toolkit's migration guides (v7→v8 etc.) in the repo; align both projects' major version updates deliberately to avoid adapter incompatibilities [ionic-repo], [angular-repo]. The mobile development category lists comparable Capacitor-based projects.
 
 Profile C — Multi-framework design system consumed by Angular and React projects
 
 - Recommendation: build the component library as Web Components (the toolkit's core or similar) and publish packages consumable by both frameworks.
 - Rationale (inferred from the toolkit's README): it is explicitly based on Web Components and lists support for three major frameworks, making it suitable as the cross-framework UI surface [ionic-repo].
-- Migration note: version Web Components semantically and provide adapters/wrapper packages for each framework; use core packages from the toolkit if they match your design needs. Related component libraries appear in MadeWithWhat's [UI component directory](/tags/ionic).
+- Migration note: version Web Components semantically and provide adapters/wrapper packages for each framework; use core packages from the toolkit if they match your design needs. Related component libraries appear in MadeWithWhat's [UI component directory](/ionic/).
 
 Profile D — Small PWA or marketing site that may later expand
 
 - Recommendation: start with the framework if you want application structure and SSR/SSG; add toolkit components only if/when mobile UI parity is required.
-- Rationale: the framework's repo mentions SSR and application tooling; the toolkit is UI-focused and can be added later if native-like UI is needed [angular-repo], [ionic-repo]. For reference builds, see the [PWA and static site examples](/tags/angular) on MadeWithWhat.
+- Rationale: the framework's repo mentions SSR and application tooling; the toolkit is UI-focused and can be added later if native-like UI is needed [angular-repo], [ionic-repo]. For reference builds, see the [PWA and static site examples](/angular/) on MadeWithWhat.
 
 ## Decision matrix (compact actionable view)
 
@@ -196,7 +196,7 @@ Action checklist (step-by-step):
 4. Lock down major versions and follow the respective migration guides in each repo when upgrading [angular-repo], [ionic-repo].
 5. Run integration tests for component behavior across platforms when combining stacks; pay attention to CSS and platform-specific quirks.
 
-Teams that have already made this choice are a good sanity check: MadeWithWhat's [Angular showcase](/tags/angular) and [Ionic showcase](/tags/ionic) both list production repositories you can study for real-world checklist outcomes.
+Teams that have already made this choice are a good sanity check: MadeWithWhat's [Angular showcase](/angular/) and [Ionic showcase](/ionic/) both list production repositories you can study for real-world checklist outcomes.
 
 ## Architecture inference (explicitly labeled)
 
@@ -272,4 +272,4 @@ Both repositories include documentation for migration: one provides an upgrade g
 
 ### Which stack should I pick for a mobile-first app with native features?
 
-Ionic with a framework adapter (such as Ionic plus Angular) is designed for cross-platform mobile UIs and pairs with native packaging tools; combine with Angular if you need structured app architecture. For working examples of this pairing, see MadeWithWhat's [Ionic project listings](/tags/ionic) and [mobile development category](/categories/mobile-development).
+Ionic with a framework adapter (such as Ionic plus Angular) is designed for cross-platform mobile UIs and pairs with native packaging tools; combine with Angular if you need structured app architecture. For working examples of this pairing, see MadeWithWhat's [Ionic project listings](/ionic/) and mobile development category.

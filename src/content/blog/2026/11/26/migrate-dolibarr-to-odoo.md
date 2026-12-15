@@ -40,7 +40,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 ![Dolibarr to Odoo migration overview](/assets/2026/08/02/migration-guide-dolibarr-odoo-19-cover.jpg)
 
-Planning to migrate Dolibarr to Odoo requires navigating a major shift from PHP to Python—from a modular ERP/CRM built in PHP (7,473 GitHub stars, GPL-3.0 license, listed among [PHP projects](/technologies/php)) to a Python-driven integrated suite (53,442 stars, mixed licensing, listed among [Python projects](/technologies/python)). Both are open-source business management platforms in the [ERP category](/categories/erp), but they differ in technical foundation, extensibility models, and operational philosophy. Dolibarr emphasizes lightweight deployment and selective module activation for small-to-medium businesses and freelancers, while Odoo offers a comprehensive, tightly integrated ecosystem with thousands of apps and a SaaS-first enterprise model.
+Planning to migrate Dolibarr to Odoo requires navigating a major shift from PHP to Python—from a modular ERP/CRM built in PHP (7,473 GitHub stars, GPL-3.0 license, listed among [PHP projects](/php/)) to a Python-driven integrated suite (53,442 stars, mixed licensing, listed among [Python projects](/python/)). Both are open-source business management platforms in the ERP category, but they differ in technical foundation, extensibility models, and operational philosophy. Dolibarr emphasizes lightweight deployment and selective module activation for small-to-medium businesses and freelancers, while Odoo offers a comprehensive, tightly integrated ecosystem with thousands of apps and a SaaS-first enterprise model.
 
 This guide provides a structured framework to migrate Dolibarr to Odoo for teams considering the transition. It covers suitability assessment, data inventory and mapping, compatibility risks across database engines (MySQL/PostgreSQL), API divergence between REST/SOAP (Dolibarr) and XML-RPC/JSON-RPC (Odoo), phased execution strategies, test protocols, and rollback gates. Organizations should approach migration as a multi-month technical project requiring stakeholder alignment, custom scripting, and iterative validation—not a simple data export-import operation.
 
@@ -62,32 +62,32 @@ This guide provides a structured framework to migrate Dolibarr to Odoo for teams
 
 ## When Migration Makes Sense (and When It Doesn't)
 
-Migration is justified when an organization needs deep cross-module integration, advanced manufacturing, multi-tenant SaaS hosting, or marketplace breadth that Dolibarr's lightweight architecture doesn't provide. Staying with Dolibarr makes sense for teams invested in PHP infrastructure, full open-source licensing, simple deployment, or tight budgets. Both [Dolibarr](https://github.com/Dolibarr/dolibarr) listings and [Odoo](https://github.com/odoo/odoo) listings are browsable in the [ERP category](/categories/erp) for side-by-side feature review.
+Migration is justified when an organization needs deep cross-module integration, advanced manufacturing, multi-tenant SaaS hosting, or marketplace breadth that Dolibarr's lightweight architecture doesn't provide. Staying with Dolibarr makes sense for teams invested in PHP infrastructure, full open-source licensing, simple deployment, or tight budgets. Both [Dolibarr](https://github.com/Dolibarr/dolibarr) listings and [Odoo](https://github.com/odoo/odoo) listings are browsable in the ERP category for side-by-side feature review.
 
 ### Justified Migration Scenarios
 
 **Scale and Integration Requirements**  
-Organizations outgrowing Dolibarr's modular architecture, found among other [PHP ERP tools](/technologies/php), often migrate when they require deep integration across sales, manufacturing, HR, and accounting without custom glue code. Odoo's tightly coupled modules share a unified ORM (Object-Relational Mapping) layer, eliminating the need for extensive custom triggers or hooks that Dolibarr users must maintain.
+Organizations outgrowing Dolibarr's modular architecture, found among other [PHP ERP tools](/php/), often migrate when they require deep integration across sales, manufacturing, HR, and accounting without custom glue code. Odoo's tightly coupled modules share a unified ORM (Object-Relational Mapping) layer, eliminating the need for extensive custom triggers or hooks that Dolibarr users must maintain.
 
 **Advanced Manufacturing and MRP**  
-While Dolibarr 23.0.3 (released May 2026) includes Bill of Materials (BOM) and Manufacturing Orders (MO), Odoo's manufacturing app, part of the broader [Odoo project listing](/projects/odoo), provides multi-level BOMs, work center scheduling, quality control checkpoints, and maintenance management out-of-the-box. Teams running complex production workflows find Odoo's native capabilities reduce custom development.
+While Dolibarr 23.0.3 (released May 2026) includes Bill of Materials (BOM) and Manufacturing Orders (MO), Odoo's manufacturing app, part of the broader [Odoo project listing](/odoo/), provides multi-level BOMs, work center scheduling, quality control checkpoints, and maintenance management out-of-the-box. Teams running complex production workflows find Odoo's native capabilities reduce custom development.
 
 **SaaS and Multi-Tenancy**  
 Odoo.com's hosted offering and native multi-company support (via third-party modules in Dolibarr) appeal to organizations seeking centralized SaaS management or white-label solutions for clients. Odoo's enterprise edition includes official multi-database management absent in Dolibarr's standard distribution.
 
 **Ecosystem and Marketplace**  
-Odoo's app marketplace hosts thousands of commercial and community modules, compared to Dolibarr's ~1,000 extensions on DoliStore, browsable from the [Dolibarr project listing](/projects/dolibarr). Organizations requiring specialized verticals (e.g., hospitality PMS, healthcare) often find more mature Odoo apps.
+Odoo's app marketplace hosts thousands of commercial and community modules, compared to Dolibarr's ~1,000 extensions on DoliStore, browsable from the [Dolibarr project listing](/dolibarr/). Organizations requiring specialized verticals (e.g., hospitality PMS, healthcare) often find more mature Odoo apps.
 
 ### When to Stay with Dolibarr
 
 **PHP Infrastructure Investment**  
-Teams with deep PHP expertise, existing Laravel/Symfony integrations (also indexed under [PHP projects](/technologies/php)), or hosting environments optimized for PHP 7.2+ should weigh the cost of retraining and infrastructure overhaul. Dolibarr's codebase is designed for maintainability without heavy frameworks, making customization accessible to mid-level PHP developers.
+Teams with deep PHP expertise, existing Laravel/Symfony integrations (also indexed under [PHP projects](/php/)), or hosting environments optimized for PHP 7.2+ should weigh the cost of retraining and infrastructure overhaul. Dolibarr's codebase is designed for maintainability without heavy frameworks, making customization accessible to mid-level PHP developers.
 
 **Licensing and Control**  
 Dolibarr's GPL-3.0 license guarantees full source access and modification rights. Odoo uses a dual-license model: the Community Edition is LGPL-3.0, but the Enterprise Edition (required for features like Studio, rental management, and official support) uses a proprietary license. Organizations requiring fully open-source stacks face limitations.
 
 **Simpler Deployment Models**  
-Dolibarr supports lightweight deployments via DoliWamp (Windows), DoliDeb (Debian/Ubuntu), and Docker images requiring minimal configuration. Odoo's Python dependencies, database initialization, and module activation are more complex for small IT teams without DevOps experience, despite Odoo's standing among other [Python projects](/technologies/python).
+Dolibarr supports lightweight deployments via DoliWamp (Windows), DoliDeb (Debian/Ubuntu), and Docker images requiring minimal configuration. Odoo's Python dependencies, database initialization, and module activation are more complex for small IT teams without DevOps experience, despite Odoo's standing among other [Python projects](/python/).
 
 **Cost Sensitivity**  
 Dolibarr is entirely free for self-hosted deployments. Odoo Community Edition is free, but many production deployments migrate to Enterprise Edition to access studio customization tools, advanced reporting, and support—adding per-user licensing costs.
@@ -165,7 +165,7 @@ Map each enabled module to Odoo equivalents. Example:
 | `MAIN_MODULE_RESOURCE` (HR) | `hr`, `hr_attendance` | Odoo has separate apps; no direct payroll equivalent |
 
 **Third-Party Extensions**  
-Review DoliStore purchases and evaluate Odoo marketplace alternatives, cross-referencing the [Odoo project page](/projects/odoo) for native app coverage. Budget for purchasing Odoo apps or custom development where gaps exist.
+Review DoliStore purchases and evaluate Odoo marketplace alternatives, cross-referencing the [Odoo project page](/odoo/) for native app coverage. Budget for purchasing Odoo apps or custom development where gaps exist.
 
 ![Data inventory and compatibility matrix](/assets/2026/08/02/migration-guide-dolibarr-odoo-19-data.jpg)
 

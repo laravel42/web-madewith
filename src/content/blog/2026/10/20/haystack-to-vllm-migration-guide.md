@@ -63,15 +63,15 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 ## Executive summary
 
-Haystack is an open-source AI orchestration framework focused on building modular, production-ready pipelines and agent workflows; vLLM is a high-throughput, memory-efficient inference and serving engine for LLMs. This guide helps engineering teams decide whether to adopt vLLM as the inference backend for Haystack-based applications and provides a phased, test-driven migration plan covering inventory, compatibility risks, API and data concerns, rollback gates, and cases where migration is not justified. Teams exploring the wider [Python AI frameworks](/stacks/python) landscape or comparing [LLM orchestration tools](/stacks/llm-orchestration) will find the same decision logic applies beyond this one pairing.
+Haystack is an open-source AI orchestration framework focused on building modular, production-ready pipelines and agent workflows; vLLM is a high-throughput, memory-efficient inference and serving engine for LLMs. This guide helps engineering teams decide whether to adopt vLLM as the inference backend for Haystack-based applications and provides a phased, test-driven migration plan covering inventory, compatibility risks, API and data concerns, rollback gates, and cases where migration is not justified. Teams exploring the wider [Python AI frameworks](/python/) landscape or comparing LLM orchestration tools will find the same decision logic applies beyond this one pairing.
 
-Use this guide when you control your model-serving layer (on-prem or cloud VMs/GPUs) and want a dedicated, high-throughput LLM execution engine behind Haystack's retrieval, routing, and generation orchestration. If you rely exclusively on third-party hosted model APIs (OpenAI, Azure OpenAI, etc.) or prefer managed model serving, the migration may not be warranted. Browse the [Haystack project page](/projects/haystack) and the [vLLM project page](/projects/vllm) on MadeWithWhat for the catalog entries behind this guide.
+Use this guide when you control your model-serving layer (on-prem or cloud VMs/GPUs) and want a dedicated, high-throughput LLM execution engine behind Haystack's retrieval, routing, and generation orchestration. If you rely exclusively on third-party hosted model APIs (OpenAI, Azure OpenAI, etc.) or prefer managed model serving, the migration may not be warranted. Browse the [Haystack project page](/haystack/) and the [vLLM project page](/vllm/) on MadeWithWhat for the catalog entries behind this guide.
 
 ## Decision context and target outcome
 
 The goal is to replace or augment the current model execution layer used by Haystack pipelines with vLLM as the dedicated model server/runner, so orchestration and execution become clearly separated. Expected outcomes include clearer separation between orchestration (Haystack) and execution (vLLM), predictable host-level control over GPU/CPU inference, and access to vLLM-specific execution features where applicable.
 
-Constraints and facts used to prepare this guide: Haystack is an open orchestration framework focused on modular pipelines and agent workflows and is available from its canonical repository ([deepset-ai/haystack](https://github.com/deepset-ai/haystack)) and its v2.31.0 release notes describe a move toward modular integrations and deprecations relevant to generator/connector components. vLLM is an inference and serving engine described in its repository ([vllm-project/vllm](https://github.com/vllm-project/vllm)) and in the v0.25.0 release notes that emphasize engine-level performance and model support. Repository metadata used in this article is current as of 2026-07-13 (data generation date: 2026-07-13T02:01:27Z). For the broader ecosystem these two projects sit in, see MadeWithWhat's [retrieval-augmented generation projects](/tags/rag) and [model-serving engines](/tags/model-serving) listings.
+Constraints and facts used to prepare this guide: Haystack is an open orchestration framework focused on modular pipelines and agent workflows and is available from its canonical repository ([deepset-ai/haystack](https://github.com/deepset-ai/haystack)) and its v2.31.0 release notes describe a move toward modular integrations and deprecations relevant to generator/connector components. vLLM is an inference and serving engine described in its repository ([vllm-project/vllm](https://github.com/vllm-project/vllm)) and in the v0.25.0 release notes that emphasize engine-level performance and model support. Repository metadata used in this article is current as of 2026-07-13 (data generation date: 2026-07-13T02:01:27Z). For the broader ecosystem these two projects sit in, see MadeWithWhat's retrieval-augmented generation projects and model-serving engines listings.
 
 ## Suitability assessment
 
@@ -85,7 +85,7 @@ vLLM is a suitable target when you can host inference infrastructure yourself an
 | Integration style | You want Haystack orchestration to call a local/clustered model server (HTTP/gRPC/OpenAI-compatible API) | Your pipelines expect only vendor APIs with closed-source SLAs and cannot be replaced |
 
 > [!NOTE]
-> This suitability summary is drawn from the public project descriptions and release notes of Haystack and vLLM (sources cited in this article). Treat model compatibility as an explicit step in your inventory: vLLM advertises broad Hugging Face model compatibility, but you must verify the specific model, tokenizer, and quantization path you intend to use. See [vLLM repo](https://github.com/vllm-project/vllm) and [Haystack repo](https://github.com/deepset-ai/haystack) for authoritative lists. Related serving engines are catalogued under MadeWithWhat's [GPU inference tools](/tags/gpu-inference) gallery.
+> This suitability summary is drawn from the public project descriptions and release notes of Haystack and vLLM (sources cited in this article). Treat model compatibility as an explicit step in your inventory: vLLM advertises broad Hugging Face model compatibility, but you must verify the specific model, tokenizer, and quantization path you intend to use. See [vLLM repo](https://github.com/vllm-project/vllm) and [Haystack repo](https://github.com/deepset-ai/haystack) for authoritative lists. Related serving engines are catalogued under MadeWithWhat's GPU inference tools gallery.
 
 ## Haystack inventory & compatibility risks
 
@@ -114,7 +114,7 @@ Compatibility risk matrix
 | Dependency & packaging drift | Haystack v2.x is moving heavy components to integration packages; imports may change. | Follow Haystack's deprecation notes and install required integration packages if you use components that moved out of core. ([Haystack v2.31.0 release notes](https://github.com/deepset-ai/haystack/releases/tag/v2.31.0)) |
 
 > [!WARNING]
-> Do not assume drop-in compatibility between your current generator clients and vLLM's API. Haystack's release notes explicitly document generator-to-chat migration patterns; treat this as required work during migration planning. For adjacent orchestration frameworks facing similar generator deprecations, see MadeWithWhat's [agent framework gallery](/stacks/agent-frameworks).
+> Do not assume drop-in compatibility between your current generator clients and vLLM's API. Haystack's release notes explicitly document generator-to-chat migration patterns; treat this as required work during migration planning. For adjacent orchestration frameworks facing similar generator deprecations, see MadeWithWhat's agent framework gallery.
 
 ## Phased migration plan (high level)
 
@@ -170,7 +170,7 @@ Phase 3: Scale & hardening
   - Harden security posture (mTLS/ACLs for internal model endpoints).
   - Archive legacy serving code or keep as fallback depending on rollback needs.
 
-Teams running similar staged rollouts for other serving engines can compare notes in MadeWithWhat's [production ML deployment stack](/stacks/ml-deployment).
+Teams running similar staged rollouts for other serving engines can compare notes in MadeWithWhat's production ML deployment stack.
 
 ## Test strategy and acceptance criteria
 
@@ -305,7 +305,7 @@ Table B — Minimum checklist mapping (technical)
 - Haystack latest GitHub release (v2.31.0): https://github.com/deepset-ai/haystack/releases/tag/v2.31.0
 - vLLM canonical repository: https://github.com/vllm-project/vllm
 
-Browse more projects in the same space on MadeWithWhat's [Haystack stack page](/stacks/haystack) and [vLLM stack page](/stacks/vllm), or explore the full [retrieval-augmented generation gallery](/tags/rag) and [open-source LLM serving gallery](/tags/llm-serving) for comparable tools.
+Browse more projects in the same space on MadeWithWhat's [Haystack stack page](/haystack/) and [vLLM stack page](/vllm/), or explore the full retrieval-augmented generation gallery and open-source LLM serving gallery for comparable tools.
 
 ## FAQ
 

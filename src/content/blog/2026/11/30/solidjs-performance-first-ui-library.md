@@ -55,7 +55,7 @@ jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headl
 ## Executive answer
 SolidJS is a declarative JavaScript library that compiles JSX to real DOM operations, eliminating the virtual-DOM diff. Its fine-grained reactivity model ensures only the minimal set of nodes updates when state changes, yielding performance comparable to vanilla JS while keeping the developer experience close to React.
 
-The repository (solidjs/solid) is actively maintained with frequent releases, a robust CI pipeline, and an engaged community. It supports modern browsers, Node LTS, Deno, and Cloudflare Workers, making it suitable for both client-side UIs and server-rendered applications. The [MadeWithWhat technology directory](/technologies) tracks how SolidJS and comparable front-end frameworks are used across real open-source catalogs.
+The repository (solidjs/solid) is actively maintained with frequent releases, a robust CI pipeline, and an engaged community. It supports modern browsers, Node LTS, Deno, and Cloudflare Workers, making it suitable for both client-side UIs and server-rendered applications. The MadeWithWhat technology directory tracks how SolidJS and comparable front-end frameworks are used across real open-source catalogs.
 
 ## SolidJS Repository Purpose
 SolidJS's purpose is to give developers a lightweight, compiler-driven alternative to virtual-DOM libraries: it pairs zero-runtime-abstraction rendering with fine-grained signals so that state changes update only the exact DOM nodes that depend on them, across client, server, and edge targets.
@@ -65,7 +65,7 @@ SolidJS's purpose is to give developers a lightweight, compiler-driven alternati
 - **Composable primitives** – signals, memos, stores, and effects that can be combined freely.
 - **Universal rendering** – web, server-side streaming, progressive hydration, and custom renderers via @solidjs/universal.
 
-The monorepo houses core runtime, compiler packages, and platform adapters, all sharing a single version to guarantee API stability across releases. Projects built on this foundation, including dashboard and SSR tools, are cataloged in the [MadeWithWhat SolidJS directory](/technology/solidjs).
+The monorepo houses core runtime, compiler packages, and platform adapters, all sharing a single version to guarantee API stability across releases. Projects built on this foundation, including dashboard and SSR tools, are cataloged in the [MadeWithWhat SolidJS directory](/solidjs/).
 
 ## SolidJS Maintenance Signals and Production Readiness
 SolidJS's GitHub metrics point to an actively maintained, production-ready project: tens of thousands of stars, a low open-issue count relative to merge activity, and a near-perfect CI pass rate over the last 30 days, with a release as recent as late November 2026.
@@ -112,7 +112,7 @@ SolidJS suits teams that need predictable, high-performance UI updates without g
 2. **Real-time collaboration tools** – optimistic primitives allow instant UI feedback while awaiting server confirmation.
 3. **Server-rendered SPAs** – streaming SSR and progressive hydration reduce time-to-interactive.
 
-Teams exploring these patterns firsthand can browse live examples of dashboards and SSR apps in the [MadeWithWhat SolidJS catalog](/technology/solidjs), or compare how React and Svelte projects solve the same problems in the [broader front-end frameworks directory](/technologies).
+Teams exploring these patterns firsthand can browse live examples of dashboards and SSR apps in the [MadeWithWhat SolidJS catalog](/solidjs/), or compare how React and Svelte projects solve the same problems in the broader front-end frameworks directory.
 
 ## Evidence-Backed Strengths
 | Strength | Evidence |
@@ -145,7 +145,7 @@ Teams exploring these patterns firsthand can browse live examples of dashboards 
 1. **Define the problem space** – identify UI components where unnecessary rerenders cause pain.
 2. **Prototype a small module** using `createSignal` and `createMemo`; measure update granularity with Chrome DevTools.
 3. **Run benchmark suite** from the repository on your target workload.
-4. **Assess ecosystem fit** – confirm availability of required primitives or component libraries, using the [MadeWithWhat SolidJS project list](/technology/solidjs) as a starting point.
+4. **Assess ecosystem fit** – confirm availability of required primitives or component libraries, using the [MadeWithWhat SolidJS project list](/solidjs/) as a starting point.
 5. **Plan migration** – if moving from React/Vue, create a migration guide based on the repo's documentation.
 6. **Deploy in staging** with server-rendered pages to validate hydration behavior.
 7. **Iterate and monitor** – use CI coverage reports and performance dashboards.

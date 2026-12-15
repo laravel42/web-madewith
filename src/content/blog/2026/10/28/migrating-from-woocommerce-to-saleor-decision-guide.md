@@ -57,7 +57,7 @@ jsonLd: "[{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headl
 
 ## Executive answer
 
-A WooCommerce to Saleor migration moves a [WooCommerce](https://github.com/woocommerce/woocommerce) (PHP/WordPress monolith, 10,455 stars) store to [Saleor](https://github.com/saleor/saleor) (Python/GraphQL headless API, 23,209 stars), representing a fundamental architectural shift from a plugin-based, coupled commerce system to an API-first, technology-agnostic platform. Projects built with [PHP](/technologies/php), [Python](/technologies/python), and [GraphQL](/technologies/graphql) sit at the center of this shift, and the MadeWithWhat galleries for each technology are a useful reference point while you plan. This migration is justified when you need independent frontend deployment, multi-channel commerce with per-channel configuration, technology stack flexibility beyond PHP/[WordPress](/technologies/wordpress), or when plugin conflicts and WordPress coupling limit scalability. It is *not* justified for small catalogs with simple requirements, teams without API/GraphQL expertise, or organizations heavily invested in WordPress-specific plugins with no Saleor app equivalents.
+A WooCommerce to Saleor migration moves a [WooCommerce](https://github.com/woocommerce/woocommerce) (PHP/WordPress monolith, 10,455 stars) store to [Saleor](https://github.com/saleor/saleor) (Python/GraphQL headless API, 23,209 stars), representing a fundamental architectural shift from a plugin-based, coupled commerce system to an API-first, technology-agnostic platform. Projects built with [PHP](/php/), [Python](/python/), and GraphQL sit at the center of this shift, and the MadeWithWhat galleries for each technology are a useful reference point while you plan. This migration is justified when you need independent frontend deployment, multi-channel commerce with per-channel configuration, technology stack flexibility beyond PHP/[WordPress](/wordpress/), or when plugin conflicts and WordPress coupling limit scalability. It is *not* justified for small catalogs with simple requirements, teams without API/GraphQL expertise, or organizations heavily invested in WordPress-specific plugins with no Saleor app equivalents.
 
 The migration requires full data export from WooCommerce (products, customers, orders, media), transformation into Saleor's GraphQL schema, frontend decoupling from WordPress themes, and integration of payment/fulfillment providers via Saleor's webhook-based app architecture. Expect 3–6 months for a phased WooCommerce to Saleor migration with parallel operation, comprehensive API testing, and gradual traffic cutover. Rollback gates must include database snapshots, DNS-level switching capability, and order reconciliation procedures. Data as of August 10, 2026 shows WooCommerce at version 11.0.0 (released August 4, 2026) and Saleor at 3.23.26 (released August 10, 2026).
 
@@ -65,17 +65,17 @@ The migration requires full data export from WooCommerce (products, customers, o
 
 WooCommerce and Saleor represent divergent architectural philosophies that directly impact migration complexity, and understanding them is the first step in any WooCommerce to Saleor migration.
 
-**WooCommerce architecture** (inferred from [repository structure](https://github.com/woocommerce/woocommerce)): A monolithic [PHP](/technologies/php) plugin tightly coupled to [WordPress](/technologies/wordpress), relying on WordPress hooks, database schema extensions, and server-side rendering via PHP templates. The repository is organized as a monorepo ([PNPM](/technologies/pnpm) workspaces) containing plugins, packages (PHP and [JavaScript](/technologies/javascript)), and tools. Extensibility occurs through WordPress plugins that share the same runtime, database, and often the same request lifecycle. As stated in the README, it requires PHP 7.4+, [Composer](/technologies/composer), and Node.js/PNPM for development.
+**WooCommerce architecture** (inferred from [repository structure](https://github.com/woocommerce/woocommerce)): A monolithic [PHP](/php/) plugin tightly coupled to [WordPress](/wordpress/), relying on WordPress hooks, database schema extensions, and server-side rendering via PHP templates. The repository is organized as a monorepo (PNPM workspaces) containing plugins, packages (PHP and [JavaScript](/javascript/)), and tools. Extensibility occurs through WordPress plugins that share the same runtime, database, and often the same request lifecycle. As stated in the README, it requires PHP 7.4+, Composer, and Node.js/PNPM for development.
 
-**Saleor architecture** (inferred from [repository structure](https://github.com/saleor/saleor)): A [Python](/technologies/python)-based, API-only backend exposing [GraphQL](/technologies/graphql) exclusively. According to the README, it is "GraphQL native, API-only platform for scalable composable commerce" with "Headless and API only" design. Extensibility occurs via webhooks, apps (deployed independently), metadata, subscription queries, and API extensions—all decoupled from the core runtime. The frontend is completely separate (e.g., [React Storefront](https://github.com/saleor/storefront), built with [React](/technologies/react)), and the [Dashboard](https://github.com/saleor/saleor-dashboard) is a standalone React application.
+**Saleor architecture** (inferred from [repository structure](https://github.com/saleor/saleor)): A [Python](/python/)-based, API-only backend exposing GraphQL exclusively. According to the README, it is "GraphQL native, API-only platform for scalable composable commerce" with "Headless and API only" design. Extensibility occurs via webhooks, apps (deployed independently), metadata, subscription queries, and API extensions—all decoupled from the core runtime. The frontend is completely separate (e.g., [React Storefront](https://github.com/saleor/storefront), built with [React](/react/)), and the [Dashboard](https://github.com/saleor/saleor-dashboard) is a standalone React application.
 
 ### Key implications for migration
 
 | Dimension | WooCommerce | Saleor | Migration impact |
 |-----------|-------------|--------|------------------|
-| **Language/runtime** | PHP 7.4+, WordPress | Python 3.x, [Django](/technologies/django) | Complete backend rewrite; no code portability |
+| **Language/runtime** | PHP 7.4+, WordPress | Python 3.x, [Django](/django/) | Complete backend rewrite; no code portability |
 | **API paradigm** | REST (WC API), WordPress hooks | GraphQL only | All integrations require GraphQL client rewrites |
-| **Data layer** | WordPress MySQL schema + WC extensions | [PostgreSQL](/technologies/postgresql) with Django ORM | Schema mapping, data transformation, type conversion |
+| **Data layer** | WordPress MySQL schema + WC extensions | PostgreSQL with Django ORM | Schema mapping, data transformation, type conversion |
 | **Frontend coupling** | PHP templates, WordPress themes | Fully decoupled, any frontend framework | Theme replacement with headless storefront |
 | **Extension model** | WordPress plugins (shared runtime) | Apps via webhooks (independent services) | Plugin logic → webhook/app services |
 | **Deployment unit** | Monolith (WordPress + WooCommerce) | Core + independent apps | Infrastructure redesign for service-oriented architecture |
@@ -89,7 +89,7 @@ Whether a WooCommerce to Saleor migration makes sense depends on frontend needs,
 
 ### Migration is justified when
 
-1. **Frontend technology flexibility is critical**: You need [React](/technologies/react), [Vue](/technologies/vue), mobile apps, or multiple storefronts sharing one backend without WordPress theme constraints.
+1. **Frontend technology flexibility is critical**: You need [React](/react/), [Vue](/vue/), mobile apps, or multiple storefronts sharing one backend without WordPress theme constraints.
 2. **Multi-channel complexity exists**: Per-channel pricing, currencies, stock, and catalog variations exceed WooCommerce's capabilities (Saleor offers [native multichannel](https://docs.saleor.io/developer/channels/overview)).
 3. **Plugin conflicts block progress**: WordPress plugin incompatibilities, update breakage, or performance degradation from shared runtime.
 4. **API-first integrations dominate**: Extensive integrations with ERP, PIM, OMS, or marketing automation favor GraphQL's type safety and introspection.
@@ -116,12 +116,12 @@ Before planning migration phases, catalog all dependencies and customizations. A
 - [ ] **Attributes and taxonomies**: Custom product attributes, categories, tags, global attributes
 - [ ] **Customer data**: User accounts, roles, customer meta fields, guest checkout history
 - [ ] **Order history**: Order count, order meta, refunds, partial shipments, custom order statuses
-- [ ] **Media assets**: Product images, galleries, downloadable files, file storage locations (local, [S3](/technologies/amazon-s3), CDN)
+- [ ] **Media assets**: Product images, galleries, downloadable files, file storage locations (local, S3, CDN)
 - [ ] **Installed plugins**: Payment gateways, shipping providers, subscriptions, memberships, custom extensions
 - [ ] **Theme customizations**: Template overrides, custom shortcodes, WordPress widgets used in commerce flows
 - [ ] **Integrations**: CRM, email marketing, analytics, ERP, inventory management, accounting
 - [ ] **Custom code**: Functions.php modifications, custom REST endpoints, AJAX handlers, custom admin pages
-- [ ] **Webhooks and automations**: [Zapier](/technologies/zapier), [Make.com](/technologies/make), or custom webhooks triggered by WooCommerce events
+- [ ] **Webhooks and automations**: Zapier, Make.com, or custom webhooks triggered by WooCommerce events
 
 ### Saleor capability mapping
 
@@ -132,13 +132,13 @@ For each WooCommerce feature, identify the Saleor equivalent:
 | Product variations | Variants with attributes | Direct mapping via GraphQL `productVariantBulkCreate` |
 | Custom product meta | Metadata (key-value on products) | Export meta_data, import via `updateMetadata` mutation |
 | WooCommerce Subscriptions plugin | Build via Saleor app + webhooks | Custom subscription app listening to `ORDER_CREATED` |
-| Payment gateway plugins | Saleor payment apps or [Adyen](/technologies/adyen) integration | Use official Saleor payment apps or build custom via `PAYMENT_AUTHORIZE` webhook |
+| Payment gateway plugins | Saleor payment apps or Adyen integration | Use official Saleor payment apps or build custom via `PAYMENT_AUTHORIZE` webhook |
 | Shipping zones/classes | Saleor shipping methods per channel | Map zones → channels, configure shipping via dashboard or API |
 | Coupons/discounts | Vouchers, sales, promotion rules | Export coupon data, create via `voucherCreate`, `saleCreate` mutations |
 | WordPress users/roles | Saleor customers + permission groups | Migrate users via `customerBulkCreate`, map roles to Saleor permission groups |
 
 > [!NOTE]
-> Saleor's [app framework](https://docs.saleor.io/developer/extending/apps/overview) supports webhook-based extensions and dashboard iframes. Complex WooCommerce plugin logic (e.g., subscriptions, booking systems) typically requires a custom Saleor app deployed as an independent service, often built with [Node.js](/technologies/nodejs), Python, or [Go](/technologies/go).
+> Saleor's [app framework](https://docs.saleor.io/developer/extending/apps/overview) supports webhook-based extensions and dashboard iframes. Complex WooCommerce plugin logic (e.g., subscriptions, booking systems) typically requires a custom Saleor app deployed as an independent service, often built with Node.js, Python, or [Go](/go/).
 
 ## Compatibility risks and breaking changes
 
@@ -147,12 +147,12 @@ For each WooCommerce feature, identify the Saleor equivalent:
 1. **Hierarchical categories**: WooCommerce supports unlimited category nesting; Saleor uses a flat category structure with collections for merchandising. Deep category trees must be flattened or reorganized.
 2. **Order line-item meta**: WooCommerce stores arbitrary meta on order items; Saleor uses structured product variants and metadata. Custom order item data requires schema design in Saleor.
 3. **Guest checkout**: WooCommerce permits true guest checkout with no account; Saleor creates temporary customer records. Post-migration, guest order lookup requires email-based search.
-4. **Tax calculation**: WooCommerce uses WordPress-based tax classes and rates; Saleor integrates with [TaxJar](/technologies/taxjar), [Avalara](/technologies/avalara), or custom tax apps. Tax logic may require reconfiguration.
+4. **Tax calculation**: WooCommerce uses WordPress-based tax classes and rates; Saleor integrates with TaxJar, Avalara, or custom tax apps. Tax logic may require reconfiguration.
 5. **Downloadable products**: WooCommerce manages file downloads and access control; Saleor requires a custom app or integration with digital asset delivery services.
 
 ### API incompatibilities
 
-WooCommerce exposes a [REST API](https://woocommerce.github.io/woocommerce-rest-api-docs/); Saleor exposes only [GraphQL](/technologies/graphql). All client applications, mobile apps, and third-party integrations must migrate from REST to GraphQL queries/mutations, which is one of the more disruptive parts of any WooCommerce to Saleor migration.
+WooCommerce exposes a [REST API](https://woocommerce.github.io/woocommerce-rest-api-docs/); Saleor exposes only GraphQL. All client applications, mobile apps, and third-party integrations must migrate from REST to GraphQL queries/mutations, which is one of the more disruptive parts of any WooCommerce to Saleor migration.
 
 **Example: Fetch product list**
 
@@ -178,10 +178,10 @@ query {
 
 ### Infrastructure incompatibilities
 
-- **Database**: [MySQL](/technologies/mysql)/[MariaDB](/technologies/mariadb) (WooCommerce) → [PostgreSQL](/technologies/postgresql) (Saleor). Full database export, transformation, and import required.
-- **File storage**: WordPress media library → configurable storage (local, [S3](/technologies/amazon-s3), [GCS](/technologies/google-cloud-storage)). Media URLs change unless custom CDN mapping is implemented.
-- **Caching**: WordPress object cache, transients → [Redis](/technologies/redis)/[Memcached](/technologies/memcached) at application level. Caching strategies differ.
-- **Search**: WooCommerce search via WordPress query → Saleor integrates with [Elasticsearch](/technologies/elasticsearch) or [Algolia](/technologies/algolia). Search index must be rebuilt.
+- **Database**: MySQL/MariaDB (WooCommerce) → PostgreSQL (Saleor). Full database export, transformation, and import required.
+- **File storage**: WordPress media library → configurable storage (local, S3, GCS). Media URLs change unless custom CDN mapping is implemented.
+- **Caching**: WordPress object cache, transients → Redis/Memcached at application level. Caching strategies differ.
+- **Search**: WooCommerce search via WordPress query → Saleor integrates with Elasticsearch or Algolia. Search index must be rebuilt.
 
 > [!TIP]
 > Run Saleor and WooCommerce in parallel during migration. Use feature flags or DNS routing to test Saleor with a subset of traffic while keeping WooCommerce as the fallback.
@@ -195,11 +195,11 @@ This phased WooCommerce to Saleor migration plan sequences environment setup, fr
 **Objective**: Deploy Saleor, import product catalog in read-only mode, test data integrity.
 
 1. **Deploy Saleor infrastructure**:
-   - [PostgreSQL](/technologies/postgresql) database
-   - [Redis](/technologies/redis) for caching and [Celery](/technologies/celery) (background tasks)
-   - [S3](/technologies/amazon-s3) or equivalent for media storage
-   - Saleor Core ([Python](/technologies/python)/[Django](/technologies/django))
-   - Saleor Dashboard ([React](/technologies/react) app)
+   - PostgreSQL database
+   - Redis for caching and Celery (background tasks)
+   - S3 or equivalent for media storage
+   - Saleor Core ([Python](/python/)/[Django](/django/))
+   - Saleor Dashboard ([React](/react/) app)
    - Optional: Storefront (e.g., [React Storefront](https://github.com/saleor/storefront))
 
 2. **Export WooCommerce data**:
@@ -227,7 +227,7 @@ This phased WooCommerce to Saleor migration plan sequences environment setup, fr
 
 1. **Storefront selection**:
    - Use Saleor's [React Storefront](https://github.com/saleor/storefront) as a starting point, or
-   - Build custom frontend with [Next.js](/technologies/nextjs), [Gatsby](/technologies/gatsby), or [Vue](/technologies/vue) using Saleor GraphQL API
+   - Build custom frontend with [Next.js](/next/), Gatsby, or [Vue](/vue/) using Saleor GraphQL API
 
 2. **Implement core commerce flows**:
    - Product listing and detail pages
@@ -236,7 +236,7 @@ This phased WooCommerce to Saleor migration plan sequences environment setup, fr
    - Checkout and payment
 
 3. **Payment gateway integration**:
-   - Install Saleor payment apps (e.g., [Stripe](/technologies/stripe), Adyen) or build custom via `PAYMENT_AUTHORIZE` webhook
+   - Install Saleor payment apps (e.g., Stripe, Adyen) or build custom via `PAYMENT_AUTHORIZE` webhook
    - Test authorization, capture, refund flows
 
 4. **Shipping integration**:
@@ -261,12 +261,12 @@ This phased WooCommerce to Saleor migration plan sequences environment setup, fr
 
 2. **Build Saleor apps**:
    - Use Saleor App Template or build from scratch
-   - Deploy as independent services ([Node.js](/technologies/nodejs), Python, [Go](/technologies/go), etc.)
+   - Deploy as independent services (Node.js, Python, [Go](/go/), etc.)
    - Register webhooks via Saleor Dashboard or `webhookCreate` mutation
    - Test webhook delivery, retries, and idempotency
 
 3. **CRM/marketing integrations**:
-   - Migrate email marketing integrations ([Mailchimp](/technologies/mailchimp), [Klaviyo](/technologies/klaviyo)) to use Saleor webhooks (`CUSTOMER_CREATED`, `ORDER_CREATED`)
+   - Migrate email marketing integrations (Mailchimp, Klaviyo) to use Saleor webhooks (`CUSTOMER_CREATED`, `ORDER_CREATED`)
    - Update analytics tracking (Google Analytics, Facebook Pixel) in headless storefront
 
 **Rollback gate**: All critical integrations (payment, shipping, inventory sync) must pass end-to-end testing.
@@ -351,7 +351,7 @@ gantt
 
 ### Performance testing
 
-- **Load testing**: Simulate peak traffic (e.g., Black Friday levels) using tools like [k6](/technologies/k6) or [Locust](/technologies/locust)
+- **Load testing**: Simulate peak traffic (e.g., Black Friday levels) using tools like k6 or Locust
 - **GraphQL query performance**: Measure response times for product listing, search, checkout mutations
 - **Database query optimization**: Use Django Debug Toolbar or `EXPLAIN ANALYZE` to identify slow queries
 
@@ -396,7 +396,7 @@ A WooCommerce to Saleor migration should never be a one-way door until the final
 Use this checklist to determine migration readiness.
 
 - [ ] **Strategic alignment**: Headless architecture aligns with 3-year technology roadmap
-- [ ] **Team capability**: In-house or contracted expertise in [Python](/technologies/python), [GraphQL](/technologies/graphql), [React](/technologies/react), and API integration
+- [ ] **Team capability**: In-house or contracted expertise in [Python](/python/), GraphQL, [React](/react/), and API integration
 - [ ] **Budget**: 3–6 developer-months allocated, plus infrastructure costs (PostgreSQL, Redis, increased hosting)
 - [ ] **Timeline**: At least 4 months before critical sales periods (Black Friday, product launches)
 - [ ] **Catalog complexity**: Product count, variation count, and attribute complexity assessed and deemed manageable
@@ -452,11 +452,11 @@ Reimplement the functionality as a Saleor app using webhooks and the GraphQL API
 
 ### What happens to my WordPress content (blog, pages)?
 
-Saleor replaces only the commerce backend; it does not include CMS functionality. Keep [WordPress](/technologies/wordpress) running for blog/content, or migrate content to a headless CMS ([Contentful](/technologies/contentful), [Strapi](/technologies/strapi), [Sanity](/technologies/sanity)). Many teams run WordPress for content and Saleor for commerce, integrating via the headless storefront.
+Saleor replaces only the commerce backend; it does not include CMS functionality. Keep [WordPress](/wordpress/) running for blog/content, or migrate content to a headless CMS (Contentful, [Strapi](/strapi/), Sanity). Many teams run WordPress for content and Saleor for commerce, integrating via the headless storefront.
 
 ### Do I need to rewrite my mobile app?
 
-Yes, if it uses the WooCommerce REST API. Migrate to Saleor's GraphQL API. GraphQL clients ([Apollo](/technologies/apollo), [Relay](/technologies/relay), [URQL](/technologies/urql)) provide type safety and code generation, which can simplify mobile development long-term. Budget 4–8 weeks for mobile app API migration and testing.
+Yes, if it uses the WooCommerce REST API. Migrate to Saleor's GraphQL API. GraphQL clients (Apollo, Relay, URQL) provide type safety and code generation, which can simplify mobile development long-term. Budget 4–8 weeks for mobile app API migration and testing.
 
 ### How do I maintain SEO rankings during migration?
 
@@ -468,7 +468,7 @@ Yes, if you maintain WooCommerce in read-only mode and have DNS revert capabilit
 
 ### What are the ongoing infrastructure costs compared to WooCommerce?
 
-Saleor requires [PostgreSQL](/technologies/postgresql), [Redis](/technologies/redis), Python/Django hosting, and optionally [Elasticsearch](/technologies/elasticsearch). If you currently use shared WordPress hosting, costs will increase (estimate $200–$1,000/month for small-to-medium traffic). However, if you already use dedicated WooCommerce hosting or WP Engine, costs may be comparable or lower, especially with containerized Saleor deployment ([Docker](/technologies/docker), [Kubernetes](/technologies/kubernetes)). Saleor Cloud offers managed hosting as an alternative to self-hosting.
+Saleor requires PostgreSQL, Redis, Python/Django hosting, and optionally Elasticsearch. If you currently use shared WordPress hosting, costs will increase (estimate $200–$1,000/month for small-to-medium traffic). However, if you already use dedicated WooCommerce hosting or WP Engine, costs may be comparable or lower, especially with containerized Saleor deployment ([Docker](/docker/), Kubernetes). Saleor Cloud offers managed hosting as an alternative to self-hosting.
 
 ### How long does a typical WooCommerce to Saleor migration take?
 

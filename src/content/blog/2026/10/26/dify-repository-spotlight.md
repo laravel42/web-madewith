@@ -57,7 +57,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 Dify (langgenius/dify) is a production-oriented platform for building agentic LLM workflows, with first-class support for RAG pipelines, model management, agent tooling, and observability. The repository provides both a cloud offering and a self-hosted Community Edition; the README documents a Docker Compose quickstart and links to extensive docs and cloud pricing information. All assertions below are drawn from the repository and its 1.15.0 release notes ([langgenius/dify on GitHub](https://github.com/langgenius/dify)) as of 2026-07-13 (data retrieval date: 2026-07-13T02:12:35Z).
 
-Dify shows strong activity signals (recent pushes and a 1.15.0 release published 2026-06-25), a large star count, and a broad feature list in the README (model provider integrations, workflow visual editor, RAG ingestion, agents, CLI client difyctl, and integrations for observability). This profile synthesizes repository metadata, release notes, and documentation links; where architectural relationships are inferred from the README or repository structure, those inferences are explicitly labeled. Readers comparing Dify against other [LLM frameworks](/technologies/llm) or [TypeScript projects](/technologies/typescript) in the directory can use the tables below as a reference checklist.
+Dify shows strong activity signals (recent pushes and a 1.15.0 release published 2026-06-25), a large star count, and a broad feature list in the README (model provider integrations, workflow visual editor, RAG ingestion, agents, CLI client difyctl, and integrations for observability). This profile synthesizes repository metadata, release notes, and documentation links; where architectural relationships are inferred from the README or repository structure, those inferences are explicitly labeled. Readers comparing Dify against other LLM frameworks or [TypeScript projects](/typescript/) in the directory can use the tables below as a reference checklist.
 
 ## Repository at-a-glance
 
@@ -83,7 +83,7 @@ Notes:
 
 ## Purpose and intended users
 
-Dify is positioned as a platform to build, test, and run LLM-powered applications and agentic workflows, combining a visual editor, RAG pipeline, agent tooling, and observability in one project. Teams evaluating it alongside other [Python](/technologies/python) backend projects or dedicated [RAG and retrieval tools](/technologies/rag) in the directory will find the feature categories below drawn directly from the README.
+Dify is positioned as a platform to build, test, and run LLM-powered applications and agentic workflows, combining a visual editor, RAG pipeline, agent tooling, and observability in one project. Teams evaluating it alongside other [Python](/python/) backend projects or dedicated RAG and retrieval tools in the directory will find the feature categories below drawn directly from the README.
 
 - Visual workflow editor and Chat Flow for constructing LLM workflows and conversational apps.
 - Broad model provider support (OpenAI-compatible, Llama3, Mistral, and other proprietary/open-source models according to the documentation links cited in the README).
@@ -94,7 +94,7 @@ Dify is positioned as a platform to build, test, and run LLM-powered application
 
 Intended users (as stated or implied by the documentation):
 - Developers and engineering teams building LLM apps who want a combined UI/infra platform.
-- Engineering leaders and architects evaluating self-hosted or cloud-managed LLM application platforms, including those browsing [self-hosted software](/technologies/self-hosted) listings for comparable options.
+- Engineering leaders and architects evaluating self-hosted or cloud-managed LLM application platforms, including those browsing self-hosted software listings for comparable options.
 - Technical users who require RAG, agent tooling, and observability for production LLM services.
 
 Caveat: the above list is synthesized from the repository README and release notes; it reflects features and positioning the maintainers published, not independent usage telemetry.
@@ -160,10 +160,10 @@ flowchart LR
   ModelProviders -->|inference| API
 ```
 
-*The diagram above is labeled as inferred because it reconstructs component relationships from README descriptions, release notes, and documented features rather than from explicit architecture diagrams in the repo. Inferred items are based on the README features and release notes (examples: difyctl, plugin daemon, vector store support, and explicit references to Milvus environment variables in release notes). Treat the diagram as a developer-facing summary for planning, and confirm with actual deployment manifests and source-code topology before making production architecture decisions. Teams comparing vector store options can also check the directory's [vector database tools](/technologies/vector-database) gallery.*
+*The diagram above is labeled as inferred because it reconstructs component relationships from README descriptions, release notes, and documented features rather than from explicit architecture diagrams in the repo. Inferred items are based on the README features and release notes (examples: difyctl, plugin daemon, vector store support, and explicit references to Milvus environment variables in release notes). Treat the diagram as a developer-facing summary for planning, and confirm with actual deployment manifests and source-code topology before making production architecture decisions. Teams comparing vector store options can also check the directory's vector database tools gallery.*
 
 > [!TIP]
-> The README includes a Docker Compose quickstart and references community Helm charts and cloud/Terraform examples. Use those artifacts as starting points when mapping runtime components to your infrastructure. Related [Infrastructure-as-Code projects](/technologies/terraform) in the directory follow a similar community-chart pattern.
+> The README includes a Docker Compose quickstart and references community Helm charts and cloud/Terraform examples. Use those artifacts as starting points when mapping runtime components to your infrastructure. Related Infrastructure-as-Code projects in the directory follow a similar community-chart pattern.
 
 ## Evidence-backed strengths
 
@@ -171,7 +171,7 @@ Dify's strengths, as documented in the README and 1.15.0 release notes, span fea
 
 ### Feature breadth (documented)
 
-README enumerates a broad feature set: workflow editor, prompt IDE, RAG pipeline (document ingestion and retrieval), agent tooling (50+ built-in tools referenced), model provider integrations, LLMOps observability integrations, and backend APIs. These are explicit in the README and release notes ([langgenius/dify](https://github.com/langgenius/dify)). Similar breadth can be compared against other [agent tooling projects](/technologies/ai-agents) in the directory.
+README enumerates a broad feature set: workflow editor, prompt IDE, RAG pipeline (document ingestion and retrieval), agent tooling (50+ built-in tools referenced), model provider integrations, LLMOps observability integrations, and backend APIs. These are explicit in the README and release notes ([langgenius/dify](https://github.com/langgenius/dify)). Similar breadth can be compared against other agent tooling projects in the directory.
 
 ### Deployment options and ecosystem contributions (documented)
 

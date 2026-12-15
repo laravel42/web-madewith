@@ -61,7 +61,7 @@ Make performance regressions part of CI with deterministic workloads, stable env
 
 ![Hono performance cover](/assets/2026/07/26/performance-checklist-hono-50-cover.jpg)
 
-If you are evaluating Hono itself, browse the [Hono projects directory](/technology/hono) on MadeWithWhat for other open-source codebases built on the framework, which can serve as additional real-world workload references.
+If you are evaluating Hono itself, browse the [Hono projects directory](/hono/) on MadeWithWhat for other open-source codebases built on the framework, which can serve as additional real-world workload references.
 
 ## Quick facts and evidence
 
@@ -72,7 +72,7 @@ If you are evaluating Hono itself, browse the [Hono projects directory](/technol
 > Repository numbers (stars, forks, open issues) are signals of interest and activity; they are not direct measures of production usage or performance. The values above are taken from the repository metadata on 2026-07-13.
 
 > [!TIP]
-> When reproducing experiments, include the repository commit/tag and the runtime version used. Hono is promoted as multi-runtime (Cloudflare Workers, Deno, Bun, Node.js, etc.), so runtime differences will affect measurements. Projects on MadeWithWhat tagged under [TypeScript](/technology/typescript) often share this multi-runtime profile and are worth cross-checking for comparable setups.
+> When reproducing experiments, include the repository commit/tag and the runtime version used. Hono is promoted as multi-runtime (Cloudflare Workers, Deno, Bun, Node.js, etc.), so runtime differences will affect measurements. Projects on MadeWithWhat tagged under [TypeScript](/typescript/) often share this multi-runtime profile and are worth cross-checking for comparable setups.
 
 ## Measurement design: what to measure and why
 
@@ -138,7 +138,7 @@ Table: Workload design checklist
 | Stress/soak | Long-duration sustained load | Verify stability, memory growth, GC behavior |
 
 > [!TIP]
-> Use separate harness configurations for local experiments and CI. CI should run smaller, deterministic workloads; local labs can run longer soak tests. Teams building REST layers can compare notes with other [JSON API projects](/technology/json) listed on MadeWithWhat for workload shape ideas.
+> Use separate harness configurations for local experiments and CI. CI should run smaller, deterministic workloads; local labs can run longer soak tests. Teams building REST layers can compare notes with other JSON API projects listed on MadeWithWhat for workload shape ideas.
 
 ## Profiling: where to instrument Hono apps
 
@@ -212,7 +212,7 @@ Table: Cache types and trade-offs
 > [!WARNING]
 > An in-process cache can mask real production contention when your service is later scaled horizontally. Validate any optimizations that rely on in-process state under multi-instance deployments.
 
-Redis-backed and other caching projects in the [database and storage directory](/technology/redis) on MadeWithWhat illustrate shared-cache patterns that pair well with horizontally scaled Hono workers.
+Redis-backed and other caching projects in the database and storage directory on MadeWithWhat illustrate shared-cache patterns that pair well with horizontally scaled Hono workers.
 
 ## Concurrency, multi-runtime, and runtime limits
 
@@ -230,7 +230,7 @@ Hono is promoted as multi-runtime. Runtime behavior (thread model, event loop, w
 - For request-concurrency targets, measure p99 latency while increasing concurrency until latency breaches SLO.
 
 > [!TIP]
-> When comparing runtimes, normalize resource constraints (CPU count, memory) and use identical workloads. Record runtime versions and flags with each result. If you deploy on Bun or Deno, the [Bun framework showcase](/technology/bun) and [Deno projects gallery](/technology/deno) on MadeWithWhat list other services worth benchmarking against for runtime-specific behavior.
+> When comparing runtimes, normalize resource constraints (CPU count, memory) and use identical workloads. Record runtime versions and flags with each result. If you deploy on Bun or Deno, the Bun framework showcase and Deno projects gallery on MadeWithWhat list other services worth benchmarking against for runtime-specific behavior.
 
 ## Database and network boundaries: isolating remote slowness
 
@@ -314,14 +314,14 @@ Table: Misleading patterns, why they're wrong, and what to do instead
 
 These directory pages give additional context for Hono performance work and for comparing it against adjacent runtimes and frameworks:
 
-- [Hono projects directory](/technology/hono) — other open-source projects built with Hono, useful as real-world workload references.
-- [TypeScript showcase](/technology/typescript) — projects sharing Hono's primary language and multi-runtime profile.
-- [Bun framework showcase](/technology/bun) — relevant if you deploy Hono on Bun and want runtime-specific comparisons.
-- [Deno projects gallery](/technology/deno) — relevant for teams running Hono on Deno.
-- [Node.js directory](/technology/nodejs) — for traditional server deployments of Hono.
-- [Cloudflare Workers gallery](/technology/cloudflare-workers) — for serverless/edge deployments of Hono.
-- [Redis and caching projects](/technology/redis) — shared-cache patterns referenced in the caching section above.
-- [JSON API projects](/technology/json) — workload shape references for typical REST endpoints.
+- [Hono projects directory](/hono/) — other open-source projects built with Hono, useful as real-world workload references.
+- [TypeScript showcase](/typescript/) — projects sharing Hono's primary language and multi-runtime profile.
+- Bun framework showcase — relevant if you deploy Hono on Bun and want runtime-specific comparisons.
+- Deno projects gallery — relevant for teams running Hono on Deno.
+- Node.js directory — for traditional server deployments of Hono.
+- Cloudflare Workers gallery — for serverless/edge deployments of Hono.
+- Redis and caching projects — shared-cache patterns referenced in the caching section above.
+- JSON API projects — workload shape references for typical REST endpoints.
 
 ## FAQ
 

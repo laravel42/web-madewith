@@ -55,7 +55,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 ## Executive summary
 
-AnythingLLM architecture centers on a large, multi-component monorepo that packages a React frontend, a Node.js server, a document collector, and optional submodules for embedding and browser integration. The repository and the project's release notes indicate an architectural goal: make an extensible, local-first AI assistant that can connect to many LLM providers, manage document ingestion, run agent workflows, and persist embeddings to multiple vector databases ([AnythingLLM canonical repository](https://github.com/Mintplex-Labs/anything-llm)). Readers comparing it against other stacks in the [Node.js projects directory](/technology/nodejs) or the [React projects directory](/technology/react) on MadeWithWhat can use this breakdown as a reference point.
+AnythingLLM architecture centers on a large, multi-component monorepo that packages a React frontend, a Node.js server, a document collector, and optional submodules for embedding and browser integration. The repository and the project's release notes indicate an architectural goal: make an extensible, local-first AI assistant that can connect to many LLM providers, manage document ingestion, run agent workflows, and persist embeddings to multiple vector databases ([AnythingLLM canonical repository](https://github.com/Mintplex-Labs/anything-llm)). Readers comparing it against other stacks in the Node.js projects directory or the [React projects directory](/react/) on MadeWithWhat can use this breakdown as a reference point.
 
 Operationally, the project targets both single-host desktop deployments and cloud/Docker production deployments. The repo provides multiple deployment templates and lists supported LLMs and vector DBs; from that we can infer extension points and likely scaling boundaries. Where the repo or README does not disclose runtime telemetry, internal performance characteristics, or production SLAs, this analysis flags those as unknowns and identifies what additional evidence you'd need.
 
@@ -88,7 +88,7 @@ This table summarizes the metadata that frames the rest of the AnythingLLM archi
 | Default branch | master |
 | Monorepo sections (README) | frontend, server, collector, docker, embed, browser-extension |
 
-The star count in the metadata is an interest signal, not a proxy for production usage, adoption, or quality. See repository links in Sources. For comparison against other MIT-licensed AI stacks, see the [open-source AI projects directory](/technology/ai) on MadeWithWhat.
+The star count in the metadata is an interest signal, not a proxy for production usage, adoption, or quality. See repository links in Sources. For comparison against other MIT-licensed AI stacks, see the open-source AI projects directory on MadeWithWhat.
 
 ---
 
@@ -98,12 +98,12 @@ AnythingLLM's high-level architecture splits work across four runtime surfaces: 
 
 The repository-level README explicitly describes the project as a monorepo composed of a Vite/React frontend, a Node.js Express server, a collector service for parsing documents, and several optional submodules (embed widget, browser extension, and desktop apps). Those clearly separated responsibilities form the primary runtime surfaces:
 
-- Client/UI layer: React-based frontend. See the [React tech stack page](/technology/react) for related projects.
-- API / orchestration: Node.js Express server that handles requests, coordinates vector DBs and LLM calls, and exposes developer APIs. Related: [Node.js tech stack page](/technology/nodejs) and [Express.js projects](/technology/express).
+- Client/UI layer: React-based frontend. See the [React tech stack page](/react/) for related projects.
+- API / orchestration: Node.js Express server that handles requests, coordinates vector DBs and LLM calls, and exposes developer APIs. Related: Node.js tech stack page and [Express.js projects](/express/).
 - Document ingestion: a collector service that parses and transforms documents into chunks/embeddings.
 - Integration/adapters: submodules and configuration for embedding the product into other contexts (embed widget, extension).
 
-This separation (UI / server / collector / adapters) is typical for agents and RAG platforms because it isolates heavy processing (ingestion, model calls) from the UI and lets teams scale services independently. Compare this pattern against other entries in the [RAG and agent frameworks directory](/technology/ai-agents) on MadeWithWhat.
+This separation (UI / server / collector / adapters) is typical for agents and RAG platforms because it isolates heavy processing (ingestion, model calls) from the UI and lets teams scale services independently. Compare this pattern against other entries in the RAG and agent frameworks directory on MadeWithWhat.
 
 ### Simplified runtime component diagram
 
@@ -136,10 +136,10 @@ Each top-level directory in the AnythingLLM repo maps to one runtime responsibil
 
 | Module / directory | Purpose (evidence) | Operational implication |
 |---|---|---|
-| frontend | ViteJS + React frontend for chat UI and workspace management (README) | Stateful UI; deploy as static site or host via Node server; supports drag-and-drop uploads and multi-user UI features. Must be secured behind auth in multi-user installs. See the [React projects directory](/technology/react). |
-| server | NodeJS Express server that manages LLM interactions, vector DB access, APIs, permissions, persistent storage (README) | Central orchestration component. Primary scaling and availability concerns live here. Handles credentials to LLM providers and DB connectors. Related: [Node.js projects directory](/technology/nodejs). |
+| frontend | ViteJS + React frontend for chat UI and workspace management (README) | Stateful UI; deploy as static site or host via Node server; supports drag-and-drop uploads and multi-user UI features. Must be secured behind auth in multi-user installs. See the [React projects directory](/react/). |
+| server | NodeJS Express server that manages LLM interactions, vector DB access, APIs, permissions, persistent storage (README) | Central orchestration component. Primary scaling and availability concerns live here. Handles credentials to LLM providers and DB connectors. Related: Node.js projects directory. |
 | collector | Document parsing/processing service (NodeJS Express) (README) | Offloads heavy file processing. Can be colocated with server or run separately for throughput isolation. |
-| docker | Docker build instructions and production deployment templates (README) | Official containerization path; preferred for cloud deployments. See the [Docker projects directory](/technology/docker) for related tooling. |
+| docker | Docker build instructions and production deployment templates (README) | Official containerization path; preferred for cloud deployments. See the [Docker projects directory](/docker/) for related tooling. |
 | embed (submodule) | Web embed widget project | Lightweight integration for third-party sites. Typically stateless client plus API calls to server. |
 | browser-extension (submodule) | Browser extension to surface AnythingLLM functions in-browser | Local extension communicates with either desktop app or hosted API. Requires careful origin & auth handling. |
 
@@ -155,12 +155,12 @@ Key runtime flows (evidence-backed):
 
 - Document ingestion: UI uploads go to the collector which parses, chunks, and stores content; embeddings are generated and saved to a chosen vector DB ([README sections referenced](https://github.com/Mintplex-Labs/anything-llm)).
 - Query handling: the frontend sends chat queries to the server, which routes to appropriate LLM provider/model and to the vector DB for retrieval-augmented generation (RAG). The README mentions a Model Router feature and Dynamic Model Routing.
-- Agent execution: server contains agent orchestration (agents, scheduled jobs, tool selection) and can run repeated or scheduled workflows. Release notes and README list agent features and Intelligent Tool Selection. See the [AI agent frameworks directory](/technology/ai-agents) for comparable projects.
+- Agent execution: server contains agent orchestration (agents, scheduled jobs, tool selection) and can run repeated or scheduled workflows. Release notes and README list agent features and Intelligent Tool Selection. See the AI agent frameworks directory for comparable projects.
 
 ### Extension points (inferred from README lists and module layout)
 
 - Provider adapters: configuration-driven adapters for LLMs and embedding services (inferred from the supported LLM list, which indicates a pluggable adapter pattern).
-- Vector DB connectors: listed DBs imply an abstraction layer with provider-specific connectors. See the [vector databases directory](/technology/vector-database) for related projects.
+- Vector DB connectors: listed DBs imply an abstraction layer with provider-specific connectors. See the vector databases directory for related projects.
 - Skills/agents: the ability to add custom agent skills and no-code agent flows implies a pluginable skill registry in server-side code (inferred: agent skills are extensible).
 
 Repository evidence shows explicit adapter support for multiple LLMs and vector DBs. Where code is structured as provider lists in README, it usually maps to modular connector code under server/storage or server/adapters (review the repo for exact file paths).
@@ -171,7 +171,7 @@ Repository evidence shows explicit adapter support for multiple LLMs and vector 
 
 AnythingLLM persists documents, chunks, and embeddings to one of several pluggable vector database backends, with LanceDB as the default. The choice of embedder and vector DB directly affects latency, recall, and data locality.
 
-The README enumerates supported vector databases (LanceDB default, PGVector, Pinecone, Chroma, Weaviate, Qdrant, Milvus, etc.). This indicates that the server persists embeddings and retrieval metadata to pluggable backends. Explore more options for retrieval infrastructure in the [vector databases directory](/technology/vector-database) and the [PostgreSQL projects directory](/technology/postgresql) (relevant for PGVector deployments).
+The README enumerates supported vector databases (LanceDB default, PGVector, Pinecone, Chroma, Weaviate, Qdrant, Milvus, etc.). This indicates that the server persists embeddings and retrieval metadata to pluggable backends. Explore more options for retrieval infrastructure in the vector databases directory and the PostgreSQL projects directory (relevant for PGVector deployments).
 
 | Data surface | Located in repo (evidence) | Notes and operational controls |
 |---|---|---|
@@ -179,7 +179,7 @@ The README enumerates supported vector databases (LanceDB default, PGVector, Pin
 | Vector DBs | Multiple adapters listed in README | Choose provider based on scale, cost, and features (e.g., persistence, filtering). AnythingLLM exposes the DB choice in deployment guides. |
 | Embedding models | Native embedder + provider adapters (README) | Embeddings can come from local or cloud models. Embedding provider choice affects latency and egress. |
 
-If you run AnythingLLM on-premises and want full data locality, select a local embedder (LocalAI / llama.cpp compatible) and a self-hosted vector DB (PGVector, LanceDB, or Qdrant) as shown in the README. See the [LocalAI projects directory](/technology/localai) and [llama.cpp projects directory](/technology/llamacpp) for related local-inference tools.
+If you run AnythingLLM on-premises and want full data locality, select a local embedder (LocalAI / llama.cpp compatible) and a self-hosted vector DB (PGVector, LanceDB, or Qdrant) as shown in the README. See the LocalAI projects directory and llama.cpp projects directory for related local-inference tools.
 
 ---
 
@@ -189,7 +189,7 @@ AnythingLLM ships Docker templates, cloud deployment guides, a bare-metal path, 
 
 Operational configuration surfaced in README:
 
-- Telemetry: optional PostHog telemetry with an opt-out via DISABLE_TELEMETRY (README). That means runtime includes an outbound telemetry client unless disabled. See the [PostHog projects directory](/technology/posthog) for related analytics tooling.
+- Telemetry: optional PostHog telemetry with an opt-out via DISABLE_TELEMETRY (README). That means runtime includes an outbound telemetry client unless disabled. See the PostHog projects directory for related analytics tooling.
 - Multi-user mode: README notes multi-user support is specific to Docker deployments. That implies the desktop builds run single-user by default, while the Docker/cloud path supports multi-tenant setups.
 - Pro / paid features: release notes mention a Pro tier for desktop features; README and release show feature flags for daily limits and Pro gating (e.g., Magic features in v1.15.0 release). Note: the repo is MIT licensed; billing/hosted offerings are separate products or services (inferred from release links and README hosting options).
 
@@ -212,7 +212,7 @@ What the repo shows that affects scaling:
 
 ### Inferred scaling boundaries
 
-- The server is the primary horizontal-scaling candidate; run multiple server replicas behind a load balancer and share state via a centralized DB or Redis (inference based on typical Node.js API server patterns and the monorepo structure). See the [Redis projects directory](/technology/redis) for related caching and state-sharing tools.
+- The server is the primary horizontal-scaling candidate; run multiple server replicas behind a load balancer and share state via a centralized DB or Redis (inference based on typical Node.js API server patterns and the monorepo structure). See the Redis projects directory for related caching and state-sharing tools.
 - Vector DB choice becomes a vertical/horizontal scaling tradeoff: some vector DBs scale better for high-concurrency retrieval (e.g., managed Pinecone / Milvus), while self-hosted options (PGVector, LanceDB) may require sharding or larger nodes.
 - Agent-heavy workloads (scheduled jobs, long-running tool invocations) will require worker tiers or task queues to avoid blocking the API threads; the repo's scheduled jobs mention indicates such patterns but does not show a specific queue implementation in README.
 
@@ -255,7 +255,7 @@ This analysis does not replace a code-level audit. To validate operational or se
 
 - AnythingLLM canonical repository: [https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm)
 - AnythingLLM latest GitHub release v1.15.0: [https://github.com/Mintplex-Labs/anything-llm/releases/tag/v1.15.0](https://github.com/Mintplex-Labs/anything-llm/releases/tag/v1.15.0)
-- Related MadeWithWhat directories: [Node.js projects](/technology/nodejs), [React projects](/technology/react), [vector databases](/technology/vector-database), [AI agent frameworks](/technology/ai-agents), [open-source AI projects](/technology/ai)
+- Related MadeWithWhat directories: Node.js projects, [React projects](/react/), vector databases, AI agent frameworks, open-source AI projects
 
 ---
 
@@ -271,7 +271,7 @@ Start by instrumenting and measuring the server API latencies and model call dur
 
 ### Does AnythingLLM lock me to a specific vector database?
 
-No. The project lists multiple supported vector databases in its README and identifies LanceDB as the default. That list indicates pluggable adapters for different DB backends ([repository README](https://github.com/Mintplex-Labs/anything-llm)). See the [vector databases directory](/technology/vector-database) for alternatives.
+No. The project lists multiple supported vector databases in its README and identifies LanceDB as the default. That list indicates pluggable adapters for different DB backends ([repository README](https://github.com/Mintplex-Labs/anything-llm)). See the vector databases directory for alternatives.
 
 ### Is telemetry mandatory?
 

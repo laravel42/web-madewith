@@ -60,17 +60,17 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 An ollama fastify stack pairs Ollama's local model runtime, which exposes a REST API (example endpoint shown in its docs at http://localhost:11434/api/chat), with Fastify, a high-performance Node.js web framework intended for low overhead API layers. Together they form a coherent on-prem inference stack: Fastify acts as the application API and request orchestrator while Ollama runs models and serves inference over its REST API (or a local socket where applicable).
 
-This guide shows a pragmatic ollama fastify architecture, the request/data flow, integration boundaries, deployment topologies using containers or single-host installs, observability options, security boundaries, and a four-stage implementation plan you can apply to move from proof-of-concept to production. Evidence used in this guide is drawn from the official repositories and release metadata linked in the Sources section; inferred architecture or integration patterns are explicitly labeled. If you are browsing MadeWithWhat's [Node.js framework directory](/tech/node-js) or the [self-hosted AI tools gallery](/tech/self-hosted-ai), this stack is a concrete reference point for what an on-prem LLM API looks like in practice.
+This guide shows a pragmatic ollama fastify architecture, the request/data flow, integration boundaries, deployment topologies using containers or single-host installs, observability options, security boundaries, and a four-stage implementation plan you can apply to move from proof-of-concept to production. Evidence used in this guide is drawn from the official repositories and release metadata linked in the Sources section; inferred architecture or integration patterns are explicitly labeled. If you are browsing MadeWithWhat's Node.js framework directory or the self-hosted AI tools gallery, this stack is a concrete reference point for what an on-prem LLM API looks like in practice.
 
 ## Why combine Ollama Fastify for local inference
 
-Combining Ollama and Fastify keeps inference and model lifecycle confined to Ollama while Fastify handles everything service-facing: authentication, request shaping, caching, telemetry, and routing. This split lets each project stay focused on what it documents well, and it is the main reason the two show up together across the [Fastify projects tag](/tech/fastify) and the [Ollama projects tag](/tech/ollama) on MadeWithWhat.
+Combining Ollama and Fastify keeps inference and model lifecycle confined to Ollama while Fastify handles everything service-facing: authentication, request shaping, caching, telemetry, and routing. This split lets each project stay focused on what it documents well, and it is the main reason the two show up together across the [Fastify projects tag](/fastify/) and the [Ollama projects tag](/ollama/) on MadeWithWhat.
 
-- Ollama is distributed from its canonical repository which documents a local REST API for running chat/inference requests (example: POST to http://localhost:11434/api/chat) and publishes an official Docker image. See the Ollama repo for the REST API example and Docker mention [Ollama canonical repository](https://github.com/ollama/ollama) and the release notes [Ollama latest GitHub release](https://github.com/ollama/ollama/releases/tag/v0.31.2). Browse more local-inference runtimes in MadeWithWhat's [LLM runtime directory](/tech/llm-runtime) if you want alternatives to compare against Ollama.
+- Ollama is distributed from its canonical repository which documents a local REST API for running chat/inference requests (example: POST to http://localhost:11434/api/chat) and publishes an official Docker image. See the Ollama repo for the REST API example and Docker mention [Ollama canonical repository](https://github.com/ollama/ollama) and the release notes [Ollama latest GitHub release](https://github.com/ollama/ollama/releases/tag/v0.31.2). Browse more local-inference runtimes in MadeWithWhat's LLM runtime directory if you want alternatives to compare against Ollama.
 
-- Fastify is a Node.js web framework focused on low overhead routing, plugins, and high throughput. The Fastify repository includes clear examples for creating routes and starting a server; its README also contains a synthetic benchmark table for framework overhead. See [Fastify canonical repository](https://github.com/fastify/fastify). For other Node.js API frameworks used in similar stacks, see MadeWithWhat's [Node.js API frameworks gallery](/tech/nodejs-api-frameworks).
+- Fastify is a Node.js web framework focused on low overhead routing, plugins, and high throughput. The Fastify repository includes clear examples for creating routes and starting a server; its README also contains a synthetic benchmark table for framework overhead. See [Fastify canonical repository](https://github.com/fastify/fastify). For other Node.js API frameworks used in similar stacks, see MadeWithWhat's Node.js API frameworks gallery.
 
-Combining them: keep inference and model lifecycle confined to Ollama (model management, local storage, runtime) and use Fastify as the service-facing API that performs application logic, authentication/authorization, request shaping, caching, telemetry, and routing to Ollama. Projects that use this same division of labor are indexed on MadeWithWhat's [AI/LLM tools tag](/tech/ai-llm-tools).
+Combining them: keep inference and model lifecycle confined to Ollama (model management, local storage, runtime) and use Fastify as the service-facing API that performs application logic, authentication/authorization, request shaping, caching, telemetry, and routing to Ollama. Projects that use this same division of labor are indexed on MadeWithWhat's AI/LLM tools tag.
 
 > [!NOTE]
 > The Ollama repository includes an example curl call that targets a REST endpoint on port 11434; that concrete example is used throughout this guide as the canonical integration point. See the Ollama README for the example call: https://github.com/ollama/ollama
@@ -79,10 +79,10 @@ Combining them: keep inference and model lifecycle confined to Ollama (model man
 
 At a high level, the ollama fastify stack separates responsibilities:
 
-- Ollama: model hosting, inference runtime, and model management (importing, running models). The repository documents both client libraries and a REST API and provides an official Docker image. Related model runtimes and loaders are catalogued in MadeWithWhat's [model serving directory](/tech/model-serving).
-- Fastify: HTTP API layer that exposes application endpoints, enforces validation and auth, performs request/response shaping, and forwards inference requests to Ollama. See more API gateway patterns in the [API gateway tag](/tech/api-gateway).
+- Ollama: model hosting, inference runtime, and model management (importing, running models). The repository documents both client libraries and a REST API and provides an official Docker image. Related model runtimes and loaders are catalogued in MadeWithWhat's model serving directory.
+- Fastify: HTTP API layer that exposes application endpoints, enforces validation and auth, performs request/response shaping, and forwards inference requests to Ollama. See more API gateway patterns in the API gateway tag.
 
-Architectural conclusion (INFERRED): the recommended integration is to run Ollama as a co-located service (container or system service) that Fastify calls via HTTP on the host loopback interface. This inference is drawn from the Ollama README's REST API example and the presence of a Docker image in its documentation. Docker-packaged projects of this kind are listed in MadeWithWhat's [Docker tools directory](/tech/docker).
+Architectural conclusion (INFERRED): the recommended integration is to run Ollama as a co-located service (container or system service) that Fastify calls via HTTP on the host loopback interface. This inference is drawn from the Ollama README's REST API example and the presence of a Docker image in its documentation. Docker-packaged projects of this kind are listed in MadeWithWhat's [Docker tools directory](/docker/).
 
 ### Mermaid request flow
 
@@ -125,7 +125,7 @@ Table: example endpoints and what they do (integration-level)
 | POST /v1/embed | Return embeddings or vector data (app-level) | Could forward to Ollama if using a model that produces embeddings (Ollama supports models via its runtime) |
 | POST /admin/models/import | Trigger model import (controlled admin endpoint) | Call Ollama model import APIs or run CLI operations (Ollama docs show import workflows) |
 
-Architectural conclusion (INFERRED): the Fastify layer should be the only externally exposed service; Ollama should be reachable only from Fastify or from trusted hosts. This is inferred from Ollama's localhost REST example which suggests local/host-bound deployment as the common pattern. Comparable gateway-first designs are browsable in MadeWithWhat's [backend-for-frontend directory](/tech/backend-for-frontend).
+Architectural conclusion (INFERRED): the Fastify layer should be the only externally exposed service; Ollama should be reachable only from Fastify or from trusted hosts. This is inferred from Ollama's localhost REST example which suggests local/host-bound deployment as the common pattern. Comparable gateway-first designs are browsable in MadeWithWhat's backend-for-frontend directory.
 
 ![operation data and observability image](/assets/2026/07/24/stack-guide-ollama-fastify-45-data.jpg)
 
@@ -135,7 +135,7 @@ Key integration points (evidence from READMEs):
 
 - Ollama REST API: README includes a working curl POST to http://localhost:11434/api/chat. Use that endpoint as the canonical downstream for inference requests from Fastify. Source: [Ollama canonical repository](https://github.com/ollama/ollama).
 
-- Fastify server: Fastify README contains examples for creating routes and starting the server (listen). Use Fastify's route schema validation and plugin system to implement authentication, input validation, response serialization, and request logging. Source: [Fastify canonical repository](https://github.com/fastify/fastify). Fastify plugins built by the community are indexed in MadeWithWhat's [Fastify plugins tag](/tech/fastify-plugins).
+- Fastify server: Fastify README contains examples for creating routes and starting the server (listen). Use Fastify's route schema validation and plugin system to implement authentication, input validation, response serialization, and request logging. Source: [Fastify canonical repository](https://github.com/fastify/fastify). Fastify plugins built by the community are indexed in MadeWithWhat's Fastify plugins tag.
 
 Integration boundary recommendations (explicit):
 
@@ -145,7 +145,7 @@ Integration boundary recommendations (explicit):
 > [!WARNING]
 > Do not expose the Ollama REST API directly to the public internet. The Ollama README example targets a localhost endpoint; exposing the runtime increases your attack surface unless you implement strong network controls and authentication.
 
-JSON Schema validation, auth hooks, and plugin composition are the three Fastify features that do the most work in this boundary; see how other projects compose Fastify plugins in the [Fastify plugins tag](/tech/fastify-plugins) and how they front local runtimes in the [reverse proxy and API gateway directory](/tech/api-gateway).
+JSON Schema validation, auth hooks, and plugin composition are the three Fastify features that do the most work in this boundary; see how other projects compose Fastify plugins in the Fastify plugins tag and how they front local runtimes in the reverse proxy and API gateway directory.
 
 ## Deployment topology and options
 
@@ -159,23 +159,23 @@ Table: deployment topologies
 | Containerized (separate containers) | Fastify in one container, Ollama in another; containers on same host or same private network; model storage mounted as a volume | Standardized deployments, easier upgrades, container orchestrators like Docker Compose or Kubernetes |
 | Multi-host / scaled inference | Fastify horizontally scales; Ollama instances run per host or as dedicated inference nodes behind network controls; Fastify routes traffic to local Ollama or to a dedicated inference tier | High-throughput deployments or when inference must be isolated on specialized hardware (GPU/accelerators)
 
-Important evidence: Ollama provides an official Docker image (mentioned in the repository README) and a REST example using port 11434; Fastify demonstrates how to listen and bind to interfaces in its README. See sources: [Ollama canonical repository](https://github.com/ollama/ollama), [Fastify canonical repository](https://github.com/fastify/fastify). Orchestration tools commonly paired with this topology are listed in MadeWithWhat's [Kubernetes tools directory](/tech/kubernetes) and [Docker Compose projects tag](/tech/docker-compose).
+Important evidence: Ollama provides an official Docker image (mentioned in the repository README) and a REST example using port 11434; Fastify demonstrates how to listen and bind to interfaces in its README. See sources: [Ollama canonical repository](https://github.com/ollama/ollama), [Fastify canonical repository](https://github.com/fastify/fastify). Orchestration tools commonly paired with this topology are listed in MadeWithWhat's Kubernetes tools directory and Docker Compose projects tag.
 
 Deployment notes (INFERRED):
 
 - Use host networking or loopback binding for low-latency communication between Fastify and Ollama when on the same host.
-- When using containers, prefer mounting model storage volumes into the Ollama container so models persist across restarts; this pattern is implied by the presence of model import and Docker in the Ollama docs. Volume and storage drivers used in similar setups are indexed in the [container storage directory](/tech/container-storage).
+- When using containers, prefer mounting model storage volumes into the Ollama container so models persist across restarts; this pattern is implied by the presence of model import and Docker in the Ollama docs. Volume and storage drivers used in similar setups are indexed in the container storage directory.
 
-For high-throughput topologies, GPU-backed hosts are often required; see MadeWithWhat's [GPU computing tag](/tech/gpu-computing) for projects built around accelerated inference hardware.
+For high-throughput topologies, GPU-backed hosts are often required; see MadeWithWhat's GPU computing tag for projects built around accelerated inference hardware.
 
 ## Observability and monitoring
 
-The Ollama README lists several observability integrations and projects (Opik, OpenLIT, Lunary, Langfuse, HoneyHive, MLflow tracing) as ecosystem tooling. Fastify ships with structured logging via Pino in its examples and recommends telemetry via plugins. Each of these is also worth exploring directly: see MadeWithWhat's entries for [Opik](/tech/opik), [OpenLIT](/tech/openlit), [Lunary](/tech/lunary), [Langfuse](/tech/langfuse), and [MLflow](/tech/mlflow).
+The Ollama README lists several observability integrations and projects (Opik, OpenLIT, Lunary, Langfuse, HoneyHive, MLflow tracing) as ecosystem tooling. Fastify ships with structured logging via Pino in its examples and recommends telemetry via plugins. Each of these is also worth exploring directly: see MadeWithWhat's entries for Opik, OpenLIT, Lunary, Langfuse, and MLflow.
 
 Practical observability points:
 
-- Log shape: Fastify promotes JSON structured logs (Pino). Use a consistent log format for request id, route, user id (where allowed), and inference latency. Pino-based logging projects are browsable in the [structured logging directory](/tech/structured-logging).
-- Tracing: Export traces from Fastify and annotate the span that contains the call to Ollama. This will let you see end-to-end latency. OpenTelemetry-compatible projects are listed in the [OpenTelemetry tag](/tech/opentelemetry).
+- Log shape: Fastify promotes JSON structured logs (Pino). Use a consistent log format for request id, route, user id (where allowed), and inference latency. Pino-based logging projects are browsable in the structured logging directory.
+- Tracing: Export traces from Fastify and annotate the span that contains the call to Ollama. This will let you see end-to-end latency. OpenTelemetry-compatible projects are listed in the OpenTelemetry tag.
 - LLM metrics: Capture model, prompt size, token counts or model response time where Ollama exposes this (instrumentation approach depends on Ollama runtime metrics; the Ollama repo lists observability projects as integrations).
 
 Table: observability tooling referenced in Ollama README
@@ -198,10 +198,10 @@ Only make the Fastify API publicly reachable. Keep Ollama reachable only from Fa
 
 Security recommendations (general best practice; not prescriptive to any specific version):
 
-- Network controls: bind Ollama to localhost or an internal network interface; configure firewall rules or container network policies so only trusted hosts can reach Ollama. Firewall and network policy projects are indexed in MadeWithWhat's [network security directory](/tech/network-security).
-- API gateway: use Fastify plugins or a fronting API gateway to enforce authentication, rate limiting, and IP allowlists. See the [API gateway directory](/tech/api-gateway) for comparable projects.
-- Authentication: implement token-based auth or mTLS between Fastify and any external callers. Fastify supports plugins and hooks to centralize auth logic. Auth plugins and libraries are catalogued in the [authentication tools tag](/tech/authentication).
-- Secrets and models: keep model binaries and any secret artifacts under restricted filesystem permissions and mounted volumes. Secrets management tooling is listed in the [secrets management directory](/tech/secrets-management).
+- Network controls: bind Ollama to localhost or an internal network interface; configure firewall rules or container network policies so only trusted hosts can reach Ollama. Firewall and network policy projects are indexed in MadeWithWhat's network security directory.
+- API gateway: use Fastify plugins or a fronting API gateway to enforce authentication, rate limiting, and IP allowlists. See the API gateway directory for comparable projects.
+- Authentication: implement token-based auth or mTLS between Fastify and any external callers. Fastify supports plugins and hooks to centralize auth logic. Auth plugins and libraries are catalogued in the authentication tools tag.
+- Secrets and models: keep model binaries and any secret artifacts under restricted filesystem permissions and mounted volumes. Secrets management tooling is listed in the secrets management directory.
 
 > [!WARNING]
 > This guide synthesizes patterns from the public READMEs. For any security decision affecting production, perform an explicit threat model for your deployment and consult vendor or project documentation about authentication, encryption, and supported network bindings.
@@ -213,7 +213,7 @@ This plan assumes you already have a Node.js environment for Fastify and an envi
 Stage 0 — Preparation
 
 - Read the Ollama REST API example in the Ollama repository and confirm you can run Ollama locally or pull the official Docker image. Reference: [Ollama canonical repository](https://github.com/ollama/ollama).
-- Create a Fastify skeleton using the Fastify README examples to confirm the app can start and respond. Reference: [Fastify canonical repository](https://github.com/fastify/fastify). Starter templates and boilerplates are indexed in MadeWithWhat's [Node.js starter kits directory](/tech/nodejs-starter-kits).
+- Create a Fastify skeleton using the Fastify README examples to confirm the app can start and respond. Reference: [Fastify canonical repository](https://github.com/fastify/fastify). Starter templates and boilerplates are indexed in MadeWithWhat's Node.js starter kits directory.
 
 Stage 1 — Proof of concept (single host)
 
@@ -236,7 +236,7 @@ Stage 3 — Containerized deployment and model lifecycle
 Stage 4 — Scale and separation
 
 - If load increases, evaluate separating inference nodes (dedicated Ollama hosts) from Fastify compute nodes. Route requests so Fastify prefers a local Ollama instance when available, or round-robins to dedicated inference nodes.
-- Add load testing and capacity planning. Fastify README includes discussion on benchmarking the framework overhead. Load testing tools used for API benchmarking are listed in the [load testing directory](/tech/load-testing).
+- Add load testing and capacity planning. Fastify README includes discussion on benchmarking the framework overhead. Load testing tools used for API benchmarking are listed in the load testing directory.
 
 ## Decision -- Action checklist
 

@@ -59,7 +59,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 ## Executive answer
 
-Gin vs NestJS comes down to language and architecture: Gin is a minimal, high-performance Go HTTP framework focused on fast routing and low allocations (the project README highlights performance and httprouter use), while NestJS is a TypeScript-first framework that provides a higher-level architecture (inspired by Angular) and first-class integration with Express and Fastify, intended for large, maintainable, enterprise-grade server applications. See the [Gin repository](https://github.com/gin-gonic/gin) and [NestJS repository](https://github.com/nestjs/nest), and browse more [Go web frameworks](/tags/go) and [TypeScript backends](/tags/typescript) in the MadeWithWhat catalog.
+Gin vs NestJS comes down to language and architecture: Gin is a minimal, high-performance Go HTTP framework focused on fast routing and low allocations (the project README highlights performance and httprouter use), while NestJS is a TypeScript-first framework that provides a higher-level architecture (inspired by Angular) and first-class integration with Express and Fastify, intended for large, maintainable, enterprise-grade server applications. See the [Gin repository](https://github.com/gin-gonic/gin) and [NestJS repository](https://github.com/nestjs/nest), and browse more [Go web frameworks](/go/) and [TypeScript backends](/typescript/) in the MadeWithWhat catalog.
 
 For production decisions, use the tables and decision matrix below to map team skills, latency/throughput needs, language preferences, and operational constraints to a recommendation. The workload-fit notes that follow draw on README content and repository structure, and are kept separate from the raw metadata in the facts table.
 
@@ -79,7 +79,7 @@ Gin and NestJS differ most visibly in repository signals and release cadence: Gi
 | Latest release (tag) | v1.12.0 (published 2026-02-28) | v11.1.28 (published 2026-07-08) |
 | Homepage | https://gin-gonic.com/ | https://nestjs.com |
 
-Sources: project metadata and release entries on the canonical repositories. (Data retrieved/generated 2026-07-13.) For more Go projects and TypeScript projects indexed by stack, see the [Gin framework page](/frameworks/gin) and the [NestJS framework page](/frameworks/nestjs) on MadeWithWhat.
+Sources: project metadata and release entries on the canonical repositories. (Data retrieved/generated 2026-07-13.) For more Go projects and TypeScript projects indexed by stack, see the [Gin framework page](/gin/) and the [NestJS framework page](/nestjs/) on MadeWithWhat.
 
 > [!NOTE]
 > GitHub stars and forks are signals of interest and community activity from the supplied repository metadata. They are not usage or market-share measurements. See Sources.
@@ -100,7 +100,7 @@ This decision matrix compares the two projects across concrete criteria. Rows li
 | Release cadence & maintenance | Both repositories show active recent releases and pushes (metadata shows recent push/published dates). | Both projects were actively maintained as of 2026-07-13 (see repo data). |
 
 > [!TIP]
-> Use this matrix as a starting point: weigh the "Team familiarity" and "Performance orientation" rows higher when time-to-market or latency are the primary constraints. Related catalog pages: [Go web frameworks](/tags/go), [TypeScript backends](/tags/typescript).
+> Use this matrix as a starting point: weigh the "Team familiarity" and "Performance orientation" rows higher when time-to-market or latency are the primary constraints. Related catalog pages: [Go web frameworks](/go/), [TypeScript backends](/typescript/).
 
 ## Trade-offs and workload fit analysis
 
@@ -117,7 +117,7 @@ Below we unpack the meaningful trade-offs and the kinds of workloads each framew
 
 #### Trade-offs in practice
 
-- For microservices and APIs where C10k-style concurrency, low GC overhead, and predictable latency are primary constraints, Go + Gin is typically chosen because Go produces standalone, compiled binaries with lower runtime overhead compared with a V8/Node runtime. This follows from the Gin README's emphasis on performance and from Go as the implementation language. Browse related [Go microservices projects](/tags/go) in the catalog for examples of this pattern.
+- For microservices and APIs where C10k-style concurrency, low GC overhead, and predictable latency are primary constraints, Go + Gin is typically chosen because Go produces standalone, compiled binaries with lower runtime overhead compared with a V8/Node runtime. This follows from the Gin README's emphasis on performance and from Go as the implementation language. Browse related [Go microservices projects](/go/) in the catalog for examples of this pattern.
 - If you need fast developer iteration, hot-reloadable TypeScript tooling, and access to the npm ecosystem (rich middleware, client libraries), NestJS is often a better match; using Fastify through NestJS can also improve Node-level performance and reduce overhead when configured.
 
 ### Team, ecosystem, and tooling
@@ -129,8 +129,8 @@ Below we unpack the meaningful trade-offs and the kinds of workloads each framew
 
 #### Guidance
 
-- For teams with existing TypeScript expertise (shared front-end/back-end developers), NestJS reduces cognitive context switching and can speed development through familiar idioms, decorators, and dependency injection. See more [NestJS-based projects](/frameworks/nestjs) in the MadeWithWhat catalog.
-- For teams invested in Go (SREs, DevOps, or performance-focused backend teams), Gin fits into existing toolchains (single binary deployments, container images with small base layers) and leverages Go's static type system and compile-time checks. Related: [Gin-based projects](/frameworks/gin).
+- For teams with existing TypeScript expertise (shared front-end/back-end developers), NestJS reduces cognitive context switching and can speed development through familiar idioms, decorators, and dependency injection. See more [NestJS-based projects](/nestjs/) in the MadeWithWhat catalog.
+- For teams invested in Go (SREs, DevOps, or performance-focused backend teams), Gin fits into existing toolchains (single binary deployments, container images with small base layers) and leverages Go's static type system and compile-time checks. Related: [Gin-based projects](/gin/).
 
 ### Architecture and long-term maintenance
 
@@ -189,22 +189,22 @@ These recommendations synthesize the repo facts (language, README claims) with t
 1) High-throughput public API for telemetry ingestion (low-latency, high-concurrency)
 
 - Evidence: Gin is implemented in Go, README emphasizes performance and zero-allocation routing. NestJS can leverage Fastify but runs on the Node runtime.
-- Recommendation: Favor Gin when your primary requirement is predictable low-latency at scale and you can staff Go expertise. Use the Go toolchain for static builds and minimal runtime overhead. See similar [Go-based API projects](/tags/go) in the catalog.
+- Recommendation: Favor Gin when your primary requirement is predictable low-latency at scale and you can staff Go expertise. Use the Go toolchain for static builds and minimal runtime overhead. See similar [Go-based API projects](/go/) in the catalog.
 
 2) Enterprise internal platform with many teams and strict architecture needs
 
 - Evidence: NestJS README explicitly advertises an opinionated architecture and testability; NestJS is TypeScript-first.
-- Recommendation: Favor NestJS to standardize architecture across teams, benefit from DI, modules and TypeScript type-safety that aligns with enterprise development patterns and shared libraries. See [NestJS projects](/frameworks/nestjs) built on this pattern.
+- Recommendation: Favor NestJS to standardize architecture across teams, benefit from DI, modules and TypeScript type-safety that aligns with enterprise development patterns and shared libraries. See [NestJS projects](/nestjs/) built on this pattern.
 
 3) Full-stack JavaScript/TypeScript team (shared DTOs and rapid frontend-backend iteration)
 
 - Evidence: NestJS preserves compatibility with JavaScript and is TypeScript-first; it supports Angular-like patterns.
-- Recommendation: Favor NestJS to maximize code reuse, shared types, and faster onboarding for JS/TS developers. Related: [TypeScript backends](/tags/typescript) in the MadeWithWhat directory.
+- Recommendation: Favor NestJS to maximize code reuse, shared types, and faster onboarding for JS/TS developers. Related: [TypeScript backends](/typescript/) in the MadeWithWhat directory.
 
 4) Small microservice or CLI-backed service with strict binary deployment needs (DevOps-heavy)
 
 - Evidence: Gin is Go-based and produces compiled binaries (language is Go). README shows compact examples and minimal setup.
-- Recommendation: Favor Gin for a small microservice that benefits from single-binary deployment, small runtime surface, and straightforward containerization. Browse [Gin framework projects](/frameworks/gin) for comparable setups.
+- Recommendation: Favor Gin for a small microservice that benefits from single-binary deployment, small runtime surface, and straightforward containerization. Browse [Gin framework projects](/gin/) for comparable setups.
 
 > [!TIP]
 > When your constraints span both camps (for example, performance + TypeScript), consider polyglot architecture: implement hot paths in Go/Gin services and keep higher-level business orchestration in NestJS services. This is an operational pattern, not a product claim from either README.
@@ -242,10 +242,10 @@ This Gin vs NestJS comparison is bounded by what the supplied repository metadat
 
 If you're comparing backend frameworks beyond Gin and NestJS, these catalog sections cover related stacks and projects:
 
-- [Go web frameworks](/tags/go) — browse open-source projects built with Go, including Gin-based services.
-- [TypeScript backends](/tags/typescript) — browse open-source projects built with TypeScript, including NestJS-based services.
-- [Gin framework page](/frameworks/gin) — projects, metadata, and related tooling built around Gin.
-- [NestJS framework page](/frameworks/nestjs) — projects, metadata, and related tooling built around NestJS.
+- [Go web frameworks](/go/) — browse open-source projects built with Go, including Gin-based services.
+- [TypeScript backends](/typescript/) — browse open-source projects built with TypeScript, including NestJS-based services.
+- [Gin framework page](/gin/) — projects, metadata, and related tooling built around Gin.
+- [NestJS framework page](/nestjs/) — projects, metadata, and related tooling built around NestJS.
 
 ## Visual data (project metadata)
 

@@ -57,9 +57,9 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 ## Executive summary
 
-This EspoCRM architecture analysis examines espocrm/espocrm as an open-source CRM platform implemented as a PHP-based REST API backend paired with a single-page application (SPA) frontend. If you're comparing self-hosted PHP CRM options in our [PHP projects directory](/stacks/php) or browsing [open-source CRM listings](/categories/crm), this breakdown of the EspoCRM architecture gives you the evidence-backed detail to decide whether it fits your stack. The public repository identifies a metadata-driven architecture, dependency injection in the backend, a custom frontend framework partially written in TypeScript, and support for MySQL/MariaDB and PostgreSQL. Repository metadata (stars, branches, license) and the README provide concrete facts about supported runtimes, project orientation, and recent releases; this analysis relies only on that public evidence and labeled inferences where the repository structure suggests design decisions.
+This EspoCRM architecture analysis examines espocrm/espocrm as an open-source CRM platform implemented as a PHP-based REST API backend paired with a single-page application (SPA) frontend. If you're comparing self-hosted PHP CRM options in our [PHP projects directory](/php/) or browsing open-source CRM listings, this breakdown of the EspoCRM architecture gives you the evidence-backed detail to decide whether it fits your stack. The public repository identifies a metadata-driven architecture, dependency injection in the backend, a custom frontend framework partially written in TypeScript, and support for MySQL/MariaDB and PostgreSQL. Repository metadata (stars, branches, license) and the README provide concrete facts about supported runtimes, project orientation, and recent releases; this analysis relies only on that public evidence and labeled inferences where the repository structure suggests design decisions.
 
-Operationally, the EspoCRM architecture appears designed for on-premise or self-hosted deployments with extensibility via metadata, custom entities, and a plugin/extension approach. If you're evaluating this alongside other [self-hosted business applications](/categories/business-applications), the architecture supports separation of concerns: a PHP REST API, a metadata layer driving entities and forms, and an SPA frontend. Scalability implications and operational boundaries (connection pooling, horizontal scaling behavior, caching, and performance characteristics) are inferred where the public repo structure hints at them, and limitations are explicitly identified where public metadata does not allow firm conclusions. See also our broader [MySQL-based open-source projects directory](/stacks/mysql) and [PostgreSQL project catalog](/stacks/postgresql) for comparable data layers.
+Operationally, the EspoCRM architecture appears designed for on-premise or self-hosted deployments with extensibility via metadata, custom entities, and a plugin/extension approach. If you're evaluating this alongside other self-hosted business applications, the architecture supports separation of concerns: a PHP REST API, a metadata layer driving entities and forms, and an SPA frontend. Scalability implications and operational boundaries (connection pooling, horizontal scaling behavior, caching, and performance characteristics) are inferred where the public repo structure hints at them, and limitations are explicitly identified where public metadata does not allow firm conclusions. See also our broader MySQL-based open-source projects directory and PostgreSQL project catalog for comparable data layers.
 
 ## Key repository facts (evidence)
 
@@ -80,14 +80,14 @@ EspoCRM's public GitHub repository and latest release provide verifiable facts o
 | Backend model (README) | REST API in PHP; metadata-driven; DI and SOLID principles | README |
 
 > [!NOTE]
-> These are direct facts pulled from the repository metadata and README. GitHub stars and open issues are interest signals, not measures of production usage or code quality. For other PHP-based repositories with similar metadata profiles, see the [PHP stack directory](/stacks/php).
+> These are direct facts pulled from the repository metadata and README. GitHub stars and open issues are interest signals, not measures of production usage or code quality. For other PHP-based repositories with similar metadata profiles, see the [PHP stack directory](/php/).
 
 ## High-level EspoCRM architecture and data flow
 
 The EspoCRM architecture follows a PHP REST API backend paired with an SPA frontend, connected through a metadata layer that drives both entity behavior and UI rendering. The README states this pattern explicitly, letting us synthesize a canonical request flow below.
 
 - Browser (SPA) issues HTTP requests to backend REST API endpoints.
-- Backend authenticates, validates, executes business logic, and persists to relational database (MySQL/MariaDB/PostgreSQL supported — compare options in our [database project directory](/stacks/database)).
+- Backend authenticates, validates, executes business logic, and persists to relational database (MySQL/MariaDB/PostgreSQL supported — compare options in our database project directory).
 - A metadata layer describes entities, fields, relationships, and UI layout; that metadata informs both backend behavior and frontend forms/views.
 
 Mermaid diagram (inferred interactions labeled where appropriate):
@@ -109,7 +109,7 @@ flowchart LR
 ```
 
 > [!TIP]
-> The README indicates the metadata is expressed as JSON Schema; this enables IDE autocompletion and is a strong signal the platform treats metadata as first-class configuration for entities and forms. This metadata-first pattern is common among [PHP frameworks in our catalog](/stacks/php) that favor configuration over code generation.
+> The README indicates the metadata is expressed as JSON Schema; this enables IDE autocompletion and is a strong signal the platform treats metadata as first-class configuration for entities and forms. This metadata-first pattern is common among [PHP frameworks in our catalog](/php/) that favor configuration over code generation.
 
 ## Module and directory mapping (evidence + inferences)
 
@@ -127,7 +127,7 @@ EspoCRM's README and project description point to four high-level modules in the
 > Explicit inference examples:
 > - Inference: directory names (backend/, frontend/) are not quoted in README; they are inferred because the README describes the backend and frontend responsibilities but does not list paths. This is an explicit inference.
 
-If you're browsing other modular PHP systems, our [PHP CRM and business tools gallery](/categories/crm) lists comparable projects with similar module splits.
+If you're browsing other modular PHP systems, our PHP CRM and business tools gallery lists comparable projects with similar module splits.
 
 ## Extension points and customization model
 
@@ -152,7 +152,7 @@ Practical extension operations (inferred):
 - Add new entity: likely involves adding JSON metadata, optional PHP backend model/service, and optional frontend field/view definitions.
 - Add new field type: likely requires frontend view/renderer and backend storage/validation hooks.
 
-Developers comparing extension models across projects can check our [PHP frameworks and platforms stack page](/stacks/php) and [dependency-injection-based project listings](/categories/backend-frameworks) for similar patterns.
+Developers comparing extension models across projects can check our [PHP frameworks and platforms stack page](/php/) and dependency-injection-based project listings for similar patterns.
 
 ## Operational implications and scaling boundaries
 
@@ -160,8 +160,8 @@ The EspoCRM architecture's scaling characteristics are partly evidenced (support
 
 What the repository and README tell us (evidence):
 
-- Supported databases: MySQL 8.0+, MariaDB 10.3+, PostgreSQL 15+ — see comparable options in the [MySQL projects directory](/stacks/mysql) and [PostgreSQL projects directory](/stacks/postgresql).
-- PHP runtime: 8.3–8.5, consistent with other entries in our [PHP stack listing](/stacks/php).
+- Supported databases: MySQL 8.0+, MariaDB 10.3+, PostgreSQL 15+ — see comparable options in the MySQL projects directory and PostgreSQL projects directory.
+- PHP runtime: 8.3–8.5, consistent with other entries in our [PHP stack listing](/php/).
 - The application is an SPA talking to a PHP REST API (stateless request/response pattern implied but not explicitly stated).
 
 Inference-labeled operational implications:
@@ -172,7 +172,7 @@ Inference-labeled operational implications:
 
 - Inference: Metadata-driven runtime suggests configuration and UI changes can be deployed without code recompilation for the frontend if the frontend can load metadata at runtime. The README does not confirm whether the SPA fetches metadata dynamically or if metadata is compiled into frontend bundles.
 
-- Inference: The README's mention of Docker and Traefik examples indicates official or community-supported container-based deployment patterns exist; this suggests ease of containerization but does not provide performance characteristics or recommended resource allocations. See other containerized projects in our [Docker-ready project directory](/stacks/docker).
+- Inference: The README's mention of Docker and Traefik examples indicates official or community-supported container-based deployment patterns exist; this suggests ease of containerization but does not provide performance characteristics or recommended resource allocations. See other containerized projects in our [Docker-ready project directory](/docker/).
 
 Limitations (evidence-backed):
 
@@ -207,7 +207,7 @@ Use this checklist when planning to evaluate or adopt EspoCRM for production use
 - [ ] Evaluate upgrade/migration approach by testing upgrades from a staging instance using the repo's releases. (evidence: releases exist)
 - [ ] Check licensing (AGPL-3.0) for compliance with intended deployment and distribution model. (evidence: README and license)
 
-For a side-by-side look at how other PHP platforms handle the same checklist items, browse the [PHP CRM gallery](/categories/crm) and [self-hosted software directory](/categories/self-hosted).
+For a side-by-side look at how other PHP platforms handle the same checklist items, browse the PHP CRM gallery and self-hosted software directory.
 
 ## Evidence, assumptions, and limitations
 
@@ -247,7 +247,7 @@ The chart below summarizes the same repository facts used throughout this EspoCR
 | Latest tag | 10.0.2 (published 2026-07-10) |
 | README language | English |
 
-For comparable metadata on other projects, see the [open-source project directory](/) and [PHP stack page](/stacks/php).
+For comparable metadata on other projects, see the [open-source project directory](/) and [PHP stack page](/php/).
 
 ## Architectural claims and provenance
 
@@ -274,7 +274,7 @@ These notes translate the EspoCRM architecture's documented patterns — metadat
 
 - License implications: AGPL-3.0 may impose obligations for network-distributed modifications; consult legal counsel if you plan to redistribute a modified instance. (evidence: LICENSE in repo)
 
-Teams weighing EspoCRM against other licensing models can compare entries in our [AGPL and open-source licensing directory](/categories/licensing) and [PHP business application gallery](/categories/business-applications).
+Teams weighing EspoCRM against other licensing models can compare entries in our AGPL and open-source licensing directory and PHP business application gallery.
 
 ## Sources
 
@@ -289,7 +289,7 @@ Yes. The project's README explicitly states the backend is a REST API written in
 
 ### What runtimes and databases are supported?
 
-The README lists PHP 8.3–8.5 and relational databases: MySQL 8.0+, MariaDB 10.3+, and PostgreSQL 15+. See our [PHP](/stacks/php), [MySQL](/stacks/mysql), and [PostgreSQL](/stacks/postgresql) directories for related projects. (Source: repository README)
+The README lists PHP 8.3–8.5 and relational databases: MySQL 8.0+, MariaDB 10.3+, and PostgreSQL 15+. See our [PHP](/php/), MySQL, and PostgreSQL directories for related projects. (Source: repository README)
 
 ### Can I extend EspoCRM with custom entities and fields?
 
@@ -297,7 +297,7 @@ Yes. The README specifies that custom entities, fields, relationships, and butto
 
 ### Is there an official Docker deployment path?
 
-The README references installation with Docker and Traefik, indicating containerized deployment examples are documented; consult the project docs for details. Compare with other entries in the [Docker-ready project directory](/stacks/docker). (Source: repository README)
+The README references installation with Docker and Traefik, indicating containerized deployment examples are documented; consult the project docs for details. Compare with other entries in the [Docker-ready project directory](/docker/). (Source: repository README)
 
 ### What license governs EspoCRM?
 
@@ -309,4 +309,4 @@ The README recommends the Dependency Injection article and directs developers to
 
 ### How does the EspoCRM architecture compare to other PHP CRM platforms?
 
-The public repository evidence shows a PHP REST API plus SPA frontend and metadata-driven entities, a pattern also used by other projects in our [PHP CRM gallery](/categories/crm); exact scaling and extension mechanics differ by project and aren't fully documented for EspoCRM in its README.
+The public repository evidence shows a PHP REST API plus SPA frontend and metadata-driven entities, a pattern also used by other projects in our PHP CRM gallery; exact scaling and extension mechanics differ by project and aren't fully documented for EspoCRM in its README.

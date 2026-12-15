@@ -37,7 +37,7 @@ jsonLd: "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headli
 
 ![LangChain adoption analysis cover image](/assets/2026/07/16/adoption-analysis-langchain-28-cover.jpg)
 
-This LangChain adoption analysis examines repository metadata, release activity, ecosystem signals, and governance data for [langchain-ai/langchain](https://github.com/langchain-ai/langchain) to help engineering teams separate interest signals from production-readiness evidence. If you are comparing orchestration frameworks, see MadeWithWhat's [Python AI libraries directory](/categories/python-ai-libraries), [LLM orchestration tools](/categories/llm-orchestration), and [agent frameworks gallery](/categories/agent-frameworks) for alternatives alongside this report.
+This LangChain adoption analysis examines repository metadata, release activity, ecosystem signals, and governance data for [langchain-ai/langchain](https://github.com/langchain-ai/langchain) to help engineering teams separate interest signals from production-readiness evidence. If you are comparing orchestration frameworks, see MadeWithWhat's Python AI libraries directory, LLM orchestration tools, and agent frameworks gallery for alternatives alongside this report.
 
 ## Table of contents
 
@@ -60,9 +60,9 @@ This LangChain adoption analysis examines repository metadata, release activity,
 
 ## Executive answer
 
-LangChain (repo: langchain-ai/langchain) shows clear signals of active maintenance and a broad ecosystem: the repository is public, licensed MIT, uses Python as its primary language, and had a non-prerelease release published on 2026-07-08 with a push as recently as 2026-07-12. These repository-level facts indicate a maintained open-source project with a documented ecosystem of integrations; however, GitHub stars are interest signals and do not equate to production usage or market share. Teams comparing frameworks can browse MadeWithWhat's [Python-based project catalog](/languages/python) alongside this analysis.
+LangChain (repo: langchain-ai/langchain) shows clear signals of active maintenance and a broad ecosystem: the repository is public, licensed MIT, uses Python as its primary language, and had a non-prerelease release published on 2026-07-08 with a push as recently as 2026-07-12. These repository-level facts indicate a maintained open-source project with a documented ecosystem of integrations; however, GitHub stars are interest signals and do not equate to production usage or market share. Teams comparing frameworks can browse MadeWithWhat's [Python-based project catalog](/python/) alongside this analysis.
 
-For teams evaluating LangChain for production use, the practical next steps are: (1) validate compatibility and stability with your stack via integration smoke tests, (2) collect objective usage and release metrics (PyPI download trends, package CVE data, dependency graph), (3) review operational requirements (observability, rate limits for model providers, required third-party services), and (4) perform a short security and supply-chain review. The rest of this report breaks down repository signals, what they mean, selection risks, recommended evidence-collection, and a decision checklist. Related entries, including [LangGraph on MadeWithWhat](/projects/langgraph) and [LangSmith on MadeWithWhat](/projects/langsmith), cover companion tools referenced throughout this analysis.
+For teams evaluating LangChain for production use, the practical next steps are: (1) validate compatibility and stability with your stack via integration smoke tests, (2) collect objective usage and release metrics (PyPI download trends, package CVE data, dependency graph), (3) review operational requirements (observability, rate limits for model providers, required third-party services), and (4) perform a short security and supply-chain review. The rest of this report breaks down repository signals, what they mean, selection risks, recommended evidence-collection, and a decision checklist. Related entries, including LangGraph on MadeWithWhat and LangSmith on MadeWithWhat, cover companion tools referenced throughout this analysis.
 
 ## LangChain adoption analysis: repository and release signals
 
@@ -109,7 +109,7 @@ Actionable follow-ups
 
 The repository README and linked docs list several companion projects and integration categories that extend LangChain's core framework into agents, graphs, JavaScript runtimes, and observability tooling. This matters for adoption decisions because the breadth of the ecosystem affects how much glue code a team must write.
 
-The repository README (and the docs referenced there) lists multiple ecosystem components and companion projects: Deep Agents, LangGraph, LangChain.js, LangSmith, and provider/integration libraries. The repository also advertises integrations for embeddings, models, retrievers, and vector stores. Teams exploring the broader space can also browse MadeWithWhat's [vector database directory](/categories/vector-databases) and [embedding model tools](/categories/embeddings) for components that pair with these integrations.
+The repository README (and the docs referenced there) lists multiple ecosystem components and companion projects: Deep Agents, LangGraph, LangChain.js, LangSmith, and provider/integration libraries. The repository also advertises integrations for embeddings, models, retrievers, and vector stores. Teams exploring the broader space can also browse MadeWithWhat's vector database directory and embedding model tools for components that pair with these integrations.
 
 Table: Ecosystem items listed in repo documentation (paraphrased)
 
@@ -124,7 +124,7 @@ Table: Ecosystem items listed in repo documentation (paraphrased)
 
 Architectural conclusions inferred from README or repository structure
 
-- The repository describes itself as a framework for building agents and LLM-powered applications and lists component types (models, embeddings, retrievers, vector stores). From this structure it is reasonable to infer that LangChain implements modular abstractions (models, chains, retrievers). This is an architectural inference based on README structure and topic tags, not a full code audit. For a view of related frameworks, see MadeWithWhat's [agent frameworks gallery](/categories/agent-frameworks) and [LangChain.js entry](/projects/langchainjs).
+- The repository describes itself as a framework for building agents and LLM-powered applications and lists component types (models, embeddings, retrievers, vector stores). From this structure it is reasonable to infer that LangChain implements modular abstractions (models, chains, retrievers). This is an architectural inference based on README structure and topic tags, not a full code audit. For a view of related frameworks, see MadeWithWhat's agent frameworks gallery and [LangChain.js entry](/langchain/).
 
 ## License, governance, and contributor signals
 
@@ -136,7 +136,7 @@ This section covers what the MIT license and the project's contribution process 
 
 What this means for selection
 
-- MIT is a permissive license that simplifies commercial adoption from a licensing standpoint. However, permissive licensing does not eliminate other risks (API dependencies, third-party provider costs, or operational lock-in). Review corporate policies on third-party open-source usage even with permissive licenses. Compare licensing terms against other entries in MadeWithWhat's [open-source licenses reference](/resources/licenses) when evaluating alternatives.
+- MIT is a permissive license that simplifies commercial adoption from a licensing standpoint. However, permissive licensing does not eliminate other risks (API dependencies, third-party provider costs, or operational lock-in). Review corporate policies on third-party open-source usage even with permissive licenses. Compare licensing terms against other entries in MadeWithWhat's open-source licenses reference when evaluating alternatives.
 
 Table: Governance signals and immediate implications
 
@@ -164,7 +164,7 @@ Below are selection risks surfaced by repository signals and practical mitigatio
 3) Operational and cost coupling to model providers
 
 - Risk: LangChain is a framework that orchestrates LLM providers; production costs and rate limits come from the model providers rather than LangChain itself.
-- Mitigation: Perform cost modeling and rate-limit tests against the provider mix you intend to use. Validate behavior under throttling and error conditions. MadeWithWhat's [LLM provider directory](/categories/llm-providers) lists provider options teams can model costs against.
+- Mitigation: Perform cost modeling and rate-limit tests against the provider mix you intend to use. Validate behavior under throttling and error conditions. MadeWithWhat's LLM provider directory lists provider options teams can model costs against.
 
 4) Community and maintainer bandwidth
 
@@ -174,7 +174,7 @@ Below are selection risks surfaced by repository signals and practical mitigatio
 5) Integration and feature coverage
 
 - Risk: Your required connectors or integrations may rely on external packages or separate repositories (LangChain.js, LangGraph) and not be guaranteed to remain API-compatible.
-- Mitigation: Map required integration points and run end-to-end tests with the exact versions of all companion libraries. See MadeWithWhat's [LangGraph entry](/projects/langgraph) for the companion orchestration project referenced in this risk.
+- Mitigation: Map required integration points and run end-to-end tests with the exact versions of all companion libraries. See MadeWithWhat's LangGraph entry for the companion orchestration project referenced in this risk.
 
 > [!WARNING]
 > Open issue counts are an activity signal and not a defect tally. The presence of open issues (421 in this snapshot) does not equate to '421 defects' — they can be feature requests, discussion threads, or triage items.
@@ -233,7 +233,7 @@ This checklist turns the analysis above into a sequence a team can run directly:
 - [ ] Simulate expected model-provider traffic and run cost/rate-limit experiments.
 - [ ] Review the project's issue and PR activity for modules you depend on (sample 10–20 items).
 - [ ] Confirm legal/OSS policy compatibility with MIT and any transitive licenses.
-- [ ] Identify a fallback plan (alternative libraries or vendor support) in case of breaking changes or loss of maintainership. Browse MadeWithWhat's [agent frameworks gallery](/categories/agent-frameworks) for fallback candidates.
+- [ ] Identify a fallback plan (alternative libraries or vendor support) in case of breaking changes or loss of maintainership. Browse MadeWithWhat's agent frameworks gallery for fallback candidates.
 
 > [!TIP]
 > In your sandbox environment, create a tiny end-to-end example that uses the same provider credentials, datasets, and workflows you will use in production. This quickly reveals hidden integration and throttling issues.
@@ -282,7 +282,7 @@ Evidence used in this article
 
 - LangChain canonical repository: [https://github.com/langchain-ai/langchain](https://github.com/langchain-ai/langchain)
 - LangChain latest GitHub release (langchain-core==1.4.9): [https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.4.9](https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.4.9)
-- Related MadeWithWhat entries: [LangGraph](/projects/langgraph), [LangSmith](/projects/langsmith), [LangChain.js](/projects/langchainjs)
+- Related MadeWithWhat entries: LangGraph, LangSmith, [LangChain.js](/langchain/)
 
 ## FAQ
 

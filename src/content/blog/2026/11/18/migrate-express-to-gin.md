@@ -61,7 +61,7 @@ This guide explains how to migrate from Express to Gin, built around a decision 
 
 ## Executive summary
 
-Express and Gin are both minimal web frameworks focused on building HTTP services, but they target different language runtimes: Express is a JavaScript framework running on Node.js, while Gin is a Go framework. The canonical repositories used for this guide are the Express repo [expressjs/express](https://github.com/expressjs/express) and the Gin repo [gin-gonic/gin](https://github.com/gin-gonic/gin). This guide uses those repositories and their published release notes as the evidence base (data retrieved/generated: 2026-07-13T02:29:03Z). If you're browsing frameworks rather than deciding on a migration, see MadeWithWhat's [Express tech hub](/tech/express) and [Gin tech hub](/tech/gin) for open-source projects built with each.
+Express and Gin are both minimal web frameworks focused on building HTTP services, but they target different language runtimes: Express is a JavaScript framework running on Node.js, while Gin is a Go framework. The canonical repositories used for this guide are the Express repo [expressjs/express](https://github.com/expressjs/express) and the Gin repo [gin-gonic/gin](https://github.com/gin-gonic/gin). This guide uses those repositories and their published release notes as the evidence base (data retrieved/generated: 2026-07-13T02:29:03Z). If you're browsing frameworks rather than deciding on a migration, see MadeWithWhat's [Express tech hub](/express/) and [Gin tech hub](/gin/) for open-source projects built with each.
 
 If your primary goals are to reduce per-request CPU/memory overhead, adopt a compiled language, or consolidate services around Go tooling, migration can be justified. If instead your app relies heavily on the Node.js ecosystem (npm modules, dynamic JavaScript middleware) or your team lacks Go expertise and hiring runway, a migration will introduce substantial porting and maintenance cost. The rest of this document gives a decision checklist, a phased execution plan, compatibility risks, test strategy, data/API considerations, rollback gates, and cases where migration is not justified.
 
@@ -78,8 +78,8 @@ If your primary goals are to reduce per-request CPU/memory overhead, adopt a com
 
 Migrating from Express to Gin makes sense when your workload needs lower per-request overhead, a compiled runtime, or consolidation around Go tooling, and your team can absorb the porting cost. It does not make sense as a drop-in swap: Express and Gin differ in language and runtime, so every route, middleware, and dependency needs to be re-evaluated rather than copied across.
 
-- Evidence: The Express repository identifies itself as a "Fast, unopinionated, minimalist web framework for Node.js" and documents Node.js 18+ as required for new installs; the README includes install/run patterns and generator tools used in Node projects ([Express repo](https://github.com/expressjs/express)). You can browse live examples of Express-based services in MadeWithWhat's [Express project gallery](/tech/express).
-- Evidence: The Gin repository describes Gin as a "high-performance HTTP web framework written in Go" with a focus on low allocations and speed; Gin's README also documents Go module usage and shows a simple `go run` example ([Gin repo](https://github.com/gin-gonic/gin)). See comparable Go services in MadeWithWhat's [Gin project gallery](/tech/gin).
+- Evidence: The Express repository identifies itself as a "Fast, unopinionated, minimalist web framework for Node.js" and documents Node.js 18+ as required for new installs; the README includes install/run patterns and generator tools used in Node projects ([Express repo](https://github.com/expressjs/express)). You can browse live examples of Express-based services in MadeWithWhat's [Express project gallery](/express/).
+- Evidence: The Gin repository describes Gin as a "high-performance HTTP web framework written in Go" with a focus on low allocations and speed; Gin's README also documents Go module usage and shows a simple `go run` example ([Gin repo](https://github.com/gin-gonic/gin)). See comparable Go services in MadeWithWhat's [Gin project gallery](/gin/).
 
 Inference (labeled): Because the two frameworks target different runtimes (JavaScript/Node vs Go), migrating will not be a drop-in switch — it is a language-and-runtime migration that requires porting code and re-evaluating libraries.
 
@@ -88,7 +88,7 @@ This guide treats repository metadata and release notes from the canonical repos
 
 ## Suitability assessment (quick matrix)
 
-This table summarizes where Express and Gin differ in a way that matters for a migration decision. Entries are based on the provided repository metadata and README material. For a broader sense of how each framework is used in practice, browse the [Express catalog](/tech/express) and [Gin catalog](/tech/gin) on MadeWithWhat.
+This table summarizes where Express and Gin differ in a way that matters for a migration decision. Entries are based on the provided repository metadata and README material. For a broader sense of how each framework is used in practice, browse the [Express catalog](/express/) and [Gin catalog](/gin/) on MadeWithWhat.
 
 | Dimension | Express (evidence) | Gin (evidence) | Migration implication (inference) |
 |---|---:|---:|---|
@@ -100,7 +100,7 @@ This table summarizes where Express and Gin differ in a way that matters for a m
 
 ## Express vs Gin: compatibility risks and inventory
 
-Before committing to an Express to Gin migration, produce an inventory of the elements to port, since the biggest risks come from middleware and ecosystem gaps rather than the HTTP layer itself. Use a tool-assisted scan for package.json and imports, then map to Gin/Go equivalents. Reviewing real Express and Gin codebases in MadeWithWhat's [Express directory](/tech/express) and [Gin directory](/tech/gin) can help you see how other projects structure equivalent middleware.
+Before committing to an Express to Gin migration, produce an inventory of the elements to port, since the biggest risks come from middleware and ecosystem gaps rather than the HTTP layer itself. Use a tool-assisted scan for package.json and imports, then map to Gin/Go equivalents. Reviewing real Express and Gin codebases in MadeWithWhat's [Express directory](/express/) and [Gin directory](/gin/) can help you see how other projects structure equivalent middleware.
 
 Inventory categories (minimum):
 
@@ -129,7 +129,7 @@ During discovery, tag code that relies on dynamic `require` or runtime evaluatio
 
 ### Middleware and ecosystem
 
-- Evidence: Express supports many template engines and HTTP helpers in its README; Gin lists `gin-contrib` and an ecosystem of middleware in its README. Several middleware-heavy Express apps and Gin services in MadeWithWhat's [Express listings](/tech/express) and [Gin listings](/tech/gin) illustrate how teams structure logging, auth, and validation layers in each ecosystem.
+- Evidence: Express supports many template engines and HTTP helpers in its README; Gin lists `gin-contrib` and an ecosystem of middleware in its README. Several middleware-heavy Express apps and Gin services in MadeWithWhat's [Express listings](/express/) and [Gin listings](/gin/) illustrate how teams structure logging, auth, and validation layers in each ecosystem.
 
 Inference (labeled): You will likely replace middleware with Go-native libraries (for example, logging with zap or logrus + gin middleware) or use gin-contrib equivalents. Some npm packages (session stores, validation libraries) will have different feature sets in Go.
 
@@ -340,8 +340,8 @@ Table: Common migration risks and mitigations
 - Express canonical repository: https://github.com/expressjs/express
 - Express latest GitHub release: https://github.com/expressjs/express/releases/tag/v5.2.1
 - Gin canonical repository: https://github.com/gin-gonic/gin
-- MadeWithWhat Express tech hub: [/tech/express](/tech/express)
-- MadeWithWhat Gin tech hub: [/tech/gin](/tech/gin)
+- MadeWithWhat Express tech hub: [/tech/express](/express/)
+- MadeWithWhat Gin tech hub: [/tech/gin](/gin/)
 
 ## FAQ
 
@@ -371,4 +371,4 @@ Yes. The strangler approach supports a hybrid state during migration and beyond.
 
 ### Where can I see real Express or Gin projects before I migrate?
 
-MadeWithWhat's [Express tech hub](/tech/express) and [Gin tech hub](/tech/gin) list open-source projects built with each framework, which is useful context when evaluating ecosystem and middleware gaps described in this guide.
+MadeWithWhat's [Express tech hub](/express/) and [Gin tech hub](/gin/) list open-source projects built with each framework, which is useful context when evaluating ecosystem and middleware gaps described in this guide.
