@@ -46,5 +46,13 @@ export function removedContentRedirects(ledger, current) {
     const to = (m && liveVideoById.get(m[1])) || fallback;
     if (to && to !== path) redirects.set(path, to);
   }
+  // A fallback that was itself removed later (an old slug → an article since deleted → its
+  // gallery) would make a redirect chain: send each straight to where the chain ends.
+  for (const [path, to] of redirects) {
+    let end = to;
+    const seen = new Set([path]);
+    while (redirects.has(end) && !seen.has(end)) { seen.add(end); end = redirects.get(end); }
+    if (end !== to && end !== path) redirects.set(path, end);
+  }
   return redirects;
 }
