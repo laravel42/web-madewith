@@ -1,6 +1,6 @@
 {
   "slug": "vllm",
-  "scrapedAt": "2026-12-10T03:40:47.697713+00:00",
+  "scrapedAt": "2026-12-10T06:57:57.674765+00:00",
   "source": "scrapy-github",
   "totalRepos": 527,
   "projects": [
@@ -1068,12 +1068,12 @@
       "stars": 8625,
       "author": "ai-dynamo",
       "avatar": "https://avatars.githubusercontent.com/u/201626793?v=4",
-      "desc": "Dynamo is an open-source inference framework that scales generative AI models across NVIDIA and AMD GPUs, Intel XPUs, Kubernetes, Slurm, or local deployments, supporting vLLM, SGLang, and TensorRT-LLM engines.",
+      "desc": "Dynamo is an open-source inference framework for developers and operators who deploy large language models at scale, built with Rust and designed for disaggregated serving, Kubernetes, and LLM inference routing.",
       "demo": "https://docs.nvidia.com/dynamo/latest",
       "repoUrl": "https://github.com/ai-dynamo/dynamo",
       "long1": "A Datacenter Scale Distributed Inference Serving Framework. Maintained by ai-dynamo on GitHub, where it has earned 8,625 stars from the community.",
       "long2": "It's actively developed around diffusion, disaggregated-serving, kubernetes, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nDynamo is an open-source inference framework designed to serve generative AI models at scale. The project focuses on delivering low latency, high throughput inference for large language models by coordinating a modular stack that includes a frontend, router, planner, KV cache manager, and worker layer. Dynamo targets developers and operators who need to deploy models across diverse hardware—NVIDIA GPUs, AMD GPUs, and Intel XPUs—and run workloads locally, on Kubernetes clusters, or through Slurm schedulers.\n\n# Key Features\n- **Disaggregated serving** – separates the inference pipeline into independent components that can be scaled independently.  \n- **KV-aware routing** – routes requests to workers based on key-value cache availability, improving cache reuse and reducing token latency.  \n- **Prefill-aware planner** – schedules prefill operations efficiently across available resources.  \n- **Cache management** – manages a shared KV cache that can be reused across requests, lowering memory usage per request.  \n- **Engine interoperability** – supports multiple inference engines such as vLLM, SGLang, and TensorRT-LLM; users specify the backend with `dynamo serve --backend `.  \n- **Multi-platform deployment** – runs on NVIDIA GPUs, AMD GPUs, Intel XPUs, Kubernetes, Slurm, or locally.  \n- **Autoscaling** – monitors request throughput and token latency to scale workers dynamically.  \n- **Modular adoption** – operators can start with a single component (e.g., the frontend) and add others as demand grows.\n\n# Ecosystem and Community\nDynamo integrates directly with popular inference engines: vLLM, SGLang, and TensorRT-LLM. The project provides comprehensive documentation hosted at `https://docs.nvidia.com/dynamo/latest/llms.txt`, including guides for Kubernetes, local deployment, and developer setup. Community engagement occurs through scheduled engineering syncs, SIG meetings (Frontend, Router, Engines, RL), and a public Google Calendar that lists events such as biweekly syncs and engineering discussions. The documentation also offers a recipe section with example deployments, such as a Qwen3-235B inference demo running on Kubernetes. Dynamo’s modular architecture encourages contributions to individual components like the KV router or planner, while the core framework remains open source under NVIDIA’s licensing terms.",
+      "descriptionMd": "# Introduction\nDynamo is an open-source inference framework designed to serve generative AI models at scale, built with Rust for performance-critical routing and scheduling. It targets developers and operators who need to deploy models across diverse hardware—NVIDIA GPUs, AMD GPUs, and Intel XPUs—running workloads locally, on Kubernetes clusters, or through Slurm schedulers. Dynamo coordinates a modular stack that includes a frontend, router, planner, KV cache manager, and worker layer, with disaggregated serving separating these components so each can scale independently based on demand.\n\n# Key Features\n- **Disaggregated serving** – separates the inference pipeline into independent components that can be scaled independently.\n- **KV-aware routing** – routes requests to workers based on key-value cache availability, improving cache reuse and reducing token latency.\n- **Prefill-aware planner** – schedules prefill operations efficiently across available resources.\n- **Cache management** – manages a shared KV cache that can be reused across requests, lowering memory usage per request.\n- **Engine interoperability** – supports multiple inference engines so users can specify a backend with `dynamo serve --backend <engine>`.\n- **Multi-platform deployment** – runs on NVIDIA GPUs, AMD GPUs, Intel XPUs, Kubernetes, Slurm, or locally, letting operators pick the environment that fits their infrastructure.\n- **Autoscaling** – monitors request throughput and token latency to scale workers dynamically, keeping latency stable as load changes.\n- **Modular adoption** – operators can start with a single component, such as the frontend, and add others as demand grows, avoiding an all-or-nothing rollout.\n\n## Engine integration comparison\n| Engine | Role in Dynamo | Notes |\n|---|---|---|\n| vLLM | Primary supported backend; Dynamo is listed in the vLLM gallery | Selected via `dynamo serve --backend vllm` |\n| SGLang | Supported backend for engine interoperability | Selected via `dynamo serve --backend sglang` |\n| TensorRT-LLM | Supported backend for engine interoperability | Selected via `dynamo serve --backend trtllm` |\n\n# Ecosystem and Community\nDynamo is maintained by ai-dynamo and integrates directly with the vLLM, SGLang, and TensorRT-LLM inference engines; it is listed in the vLLM gallery alongside related inference routers. The project has more than 8,000 GitHub stars as of December 2026 and was updated within the last week, reflecting active maintenance. Comprehensive documentation is hosted at docs.nvidia.com/dynamo/latest, including guides for Kubernetes, local deployment, and developer setup, plus a recipe section with example deployments such as a Qwen3-235B inference demo running on Kubernetes. Community engagement happens through scheduled engineering syncs, SIG meetings (Frontend, Router, Engines, RL), and a public Google Calendar listing biweekly syncs and engineering discussions. Contributions are welcomed on individual components like the KV router or planner, and the core framework remains open source.\n\n# Use Cases\n- Serving large language models in production with disaggregated frontend, router, planner, and worker components.\n- Running Qwen3-235B and similar large models on Kubernetes using Dynamo's documented recipes.\n- Building multi-engine deployments that switch between vLLM, SGLang, and TensorRT-LLM backends without changing the surrounding stack.\n- Operating GPU fleets across NVIDIA, AMD, and Intel XPU hardware from a single modular control plane.\n- Scaling inference workers automatically in response to changing request throughput and token latency.",
       "stack": [
         "Rust",
         "Diffusion",
@@ -1193,7 +1193,9 @@
       "forks": 1948,
       "issues": 2093,
       "watchers": 79,
-      "addedAt": "2026-07-15T22:28:33.202738+00:00"
+      "addedAt": "2026-07-15T22:28:33.202738+00:00",
+      "seoTitle": "dynamo: Inference Framework Built with vLLM",
+      "seoDescription": "Dynamo is an open-source inference framework that scales generative AI models across NVIDIA and AMD GPUs efficiently."
     },
     {
       "slug": "mooncake",
@@ -1515,13 +1517,13 @@
       "fullName": "OpenBMB/UltraRAG",
       "category": "AI & ML",
       "relation": "built",
-      "stars": 5763,
+      "stars": 5766,
       "author": "OpenBMB",
       "avatar": "https://avatars.githubusercontent.com/u/89920203?v=4",
       "desc": "UltraRAG is a low-code RAG framework built with Python, vLLM, and FastAPI that lets teams design pipelines via YAML, control flow, and a visual UI, enabling rapid deployment of AI applications.",
       "demo": "https://ultrarag.github.io/",
       "repoUrl": "https://github.com/OpenBMB/UltraRAG",
-      "long1": "A Low-Code MCP Framework for Building Complex and Innovative RAG Pipelines. Maintained by OpenBMB on GitHub, where it has earned 5,763 stars from the community.",
+      "long1": "A Low-Code MCP Framework for Building Complex and Innovative RAG Pipelines. Maintained by OpenBMB on GitHub, where it has earned 5,766 stars from the community.",
       "long2": "It's actively developed around embedding, llm, rag, and is a solid reference for anyone building with these tools.",
       "descriptionMd": "# Introduction\nUltraRAG is a low-code Retrieval Augmented Generation (RAG) framework that guides developers from data governance to full-scale system demonstration. It is built on Python, FastAPI, and vLLM, allowing teams to design complex RAG pipelines using only YAML configuration files. The platform supports serial, loop, and conditional branch control structures, enabling sophisticated iterative logic with minimal code.\n\n# Key Features\n- **Low-Code Pipeline Orchestration** – Create complete RAG workflows in dozens of lines of YAML instead of custom scripts, speeding up development cycles.\n- **Native Control Structures** – Serial execution, loops, and conditional branches are built into the pipeline engine for expressive workflow logic.\n- **Visual Interactive Interface** – Manage knowledge bases, construct RAG workflows, and launch system demos through a web UI that can be started with `uv run ultrarag show ui`.\n- **Extensible Model Support** – Integrates seamlessly with OpenAI, Qwen, DeepSeek, Hugging Face Transformers, and vLLM backends for flexible LLM usage.\n- **Easy Installation & Execution** – Install via pip (`pip install uv`), clone the repo, sync dependencies (`uv sync`), build pipelines (`uv run ultrarag build …`), and run them (`uv run ultrarag run …`).\n- **Demo-Ready Experiments** – Sample YAML experiments like `sayhello.yaml` illustrate how to set up a basic RAG task in a few steps.\n\n# Ecosystem and Community\nUltraRAG is maintained by OpenBMB, an active open-source community that regularly releases updates; the repository was last updated four weeks ago. The project is licensed under Apache-2.0, encouraging both commercial and academic use. Contributors can submit pull requests or issues on GitHub, and the documentation includes guidelines for extending the framework with new models or data sources. Related projects mentioned in the repository include Sentence-Transformers for embeddings and vLLM for efficient LLM inference.\n\n# Use Cases\n- **AI-Powered Knowledge Bases** – Teams build searchable knowledge bases that feed into RAG pipelines, enabling domain-specific question answering.\n- **Chatbot Development** – Developers create conversational agents that retrieve relevant documents on demand, improving response accuracy and relevance.\n- **Data-Driven Decision Support** – Organizations deploy dashboards where the UI visualizes pipeline status and allows non-technical users to trigger or modify workflows.\n- **Rapid Prototyping of AI Services** – Start a new AI service by cloning the repo, editing a single YAML file, and launching the demo with `uv run ultrarag show ui`.\n\n# Comparison Table\n| Feature | UltraRAG | Traditional Scripting (Python) |\n|---------|----------|--------------------------------|\n| Pipeline Definition | YAML + UI | Code-heavy Python scripts |\n| Control Flow | Built-in serial, loop, conditional | Manual implementation with loops/ifs |\n| Model Integration | OpenAI, Qwen, DeepSeek, vLLM, HF | Manual API calls per model |\n| Deployment Speed | Quick `uv run` commands | Requires custom Docker or server setup |\n| Community Support | Active GitHub repo, Apache-2.0 license | Varies by individual projects |\n\nThis table highlights UltraRAG’s low-code advantage and built-in features that reduce the effort needed to build production-ready RAG systems.",
       "stack": [
@@ -1682,12 +1684,12 @@
       "stars": 5236,
       "author": "katanaml",
       "avatar": "https://avatars.githubusercontent.com/u/49202856?v=4",
-      "desc": "Sparrow is an open-source tool that extracts structured data from PDFs and images into JSON using local Vision LLMs, supports schema validation, table-only extraction, and agentic workflows without cloud dependencies.",
+      "desc": "Sparrow is an open-source document data extraction tool built with Python, Hugging Face Transformers, and vLLM that turns PDFs and images into typed JSON for privacy-first workflows.",
       "demo": "https://sparrow.katanaml.io",
       "repoUrl": "https://github.com/katanaml/sparrow",
       "long1": "Structured data extraction, instruction calling and agentic workflows with ML, LLM and Vision LLM. Maintained by katanaml on GitHub, where it has earned 5,236 stars from the community.",
       "long2": "It's actively developed around machinelearning, huggingface-transformers, computer-vision, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction  \nSparrow is a document data extraction tool that turns PDFs and images into structured JSON. It lets developers upload a file, define an extraction schema, and receive typed output without storing the document after inference. Sparrow targets teams that need quick, privacy-first conversion of invoices, receipts, bank statements, or lab results into machine-readable formats.\n\n# Key Features  \n- **Schema-driven extraction** – provide a JSON array with field names and types; Sparrow returns matching data.  \n- **Table-only mode** – focus on tabular content for dense tables in financial reports or lab results.  \n- **Schema validation** – extracted values are checked against the defined types before delivery.  \n- **Vision LLM models** – choose between a standard model for most documents or an advanced model that offers higher accuracy at slower speed.  \n- **Privacy by design** – uploaded files are removed immediately after inference; no storage of documents.  \n- **Limited free tier** – 30 calls per six hours and up to three pages without an API key, with the option to obtain a key for larger usage.\n\n# Ecosystem and Community  \nSparrow is hosted on GitHub under katanaml/sparrow and integrates with Hugging Face Transformers for model loading. The project supports common file formats such as PDF, PNG, JPG, and TIFF up to 5 MB in size. It can be deployed locally, allowing teams to run the extraction pipeline on their own infrastructure without cloud dependencies.\n\n# Use Cases  \n- **Invoice processing** – extract line items, totals, and vendor information into JSON for accounting systems.  \n- **Bank statement ingestion** – pull transaction details from multi-page PDFs for personal finance apps.  \n- **Lab result analysis** – capture test names, values, and units from medical reports for health data platforms.  \n- **Form classification** – identify document type before extraction to route data correctly in workflows.  \n- **Real-time monitoring** – combine vision LLM extraction with text LLM reasoning for error handling and visual checks.",
+      "descriptionMd": "# Introduction\nSparrow is a privacy-centric document data extraction engine written in Python and powered by Hugging Face Transformers and the vLLM inference framework. It converts PDFs and images into structured JSON, enabling teams to ingest invoices, receipts, bank statements, or lab results without storing documents after inference.\n\nDevelopers upload a file through Sparrow’s API, supply an optional extraction schema, and receive typed output instantly. The tool runs locally, so all processing stays on the user’s infrastructure, eliminating cloud dependencies while maintaining high accuracy with vision-LLMs.\n\n# Key Features\n- **Schema-driven extraction** – Define a JSON array of field names and types; Sparrow returns matching data in the same structure.\n- **Table-only mode** – Focus exclusively on tabular content for dense tables found in financial reports or lab results, improving speed and precision.\n- **Schema validation** – Extracted values are automatically checked against the defined types before delivery, ensuring data quality.\n- **Vision LLM models** – Choose between a standard model that balances speed and accuracy or an advanced model offering higher accuracy at slower inference time.\n- **Privacy by design** – Uploaded files are deleted immediately after inference; no documents are stored on disk or in memory beyond the request lifecycle.\n- **Limited free tier** – 30 calls per six hours and up to three pages without an API key, with the option to obtain a key for larger usage.\n\n# Ecosystem and Community\nSparrow is maintained by katanaml under the open-source GPL-3.0 license and has more than 5,200 GitHub stars as of December 2026. The project lives on GitHub (katanaml/sparrow) and integrates seamlessly with Hugging Face Transformers for model loading. Contributions are welcome through pull requests; issues and feature requests can be filed in the repository’s issue tracker. Related projects include vLLM for efficient LLM inference, which Sparrow leverages for local vision-LLM execution.\n\n# What people build with sparrow\n- **Invoice processing pipelines** – Extract line items, totals, and vendor details into JSON for accounting systems or ERP integrations.\n- **Bank statement ingestion services** – Pull transaction data from multi-page PDFs to feed personal finance applications.\n- **Medical lab result parsers** – Capture test names, values, and units from clinical reports for health data platforms.\n- **Form classification workflows** – Identify document type before extraction to route data correctly in automated pipelines.\n- **Real-time monitoring tools** – Combine vision-LLM extraction with text-LLM reasoning for error handling and visual checks in live dashboards.",
       "stack": [
         "Python",
         "Machinelearning",
@@ -1748,6 +1750,8 @@
       ],
       "forks": 518,
       "watchers": 58,
+      "seoTitle": "sparrow: Open-Source Document Data Extraction with vLLM",
+      "seoDescription": "Sparrow is an open-source tool that turns PDFs and images into typed JSON locally, enabling privacy-first extraction of invoices, receipts, and lab results.",
       "addedAt": "2026-07-15T22:28:33.202738+00:00"
     },
     {
@@ -3349,7 +3353,7 @@
         "Openai Api",
         "Autoscaler"
       ],
-      "updated": "2 weeks ago",
+      "updated": "3 weeks ago",
       "pushedAt": "2026-11-22T18:08:37+00:00",
       "license": "Apache-2.0",
       "langs": [
@@ -3419,12 +3423,12 @@
       "stars": 1218,
       "author": "eagle-hq",
       "avatar": "https://avatars.githubusercontent.com/u/283747567?v=4",
-      "desc": "EAGLE-4 is an open-source inference engine that delivers state-of-the-art speculative decoding for large language models and mixture-of-expert architectures, achieving up to 5.6× faster throughput than vanilla decoding without accuracy loss.",
+      "desc": "EAGLE-4 is an open-source speculative decoding engine for large language models, built for developers optimizing LLM inference, using Python, CUDA, and C++, and integrated with vLLM and SGLang.",
       "demo": "https://eagle.ai",
       "repoUrl": "https://github.com/eagle-hq/EAGLE-4",
       "long1": "Official Inference Code of EAGLE-4. Maintained by eagle-hq on GitHub, where it has earned 1,218 stars from the community.",
       "long2": "It's actively developed around eagle, gpu, llm-inference, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nEAGLE-4 is a high-performance inference engine that delivers the fastest speculative decoding for large language models. Designed for developers who need sub-millisecond latency, it supports a wide range of LLMs and Mixture-of-Expert architectures without sacrificing accuracy. EAGLE-4 builds on four generations of the EAGLE platform, each adding new optimizations such as dynamic draft trees, multi-token prediction, and expanded model coverage.\n\n# Key Features\n- **Unmatched Speed** – 5.6× faster than vanilla decoding, achieving up to 1,000 tokens per second per user on NVIDIA Blackwell GPUs.\n- **Speculative Decoding Engine** – The most efficient speculative decoding implementation available, enabling real-time inference for interactive applications.\n- **Broad Model Coverage** – Supports nearly all major AI models, including Llama, GPT-style, and Mixture-of-Expert systems.\n- **Zero Accuracy Loss** – Maintains the same output quality as standard decoding while accelerating throughput.\n- **Hardware Acceleration Ready** – Optimized for NVIDIA’s upcoming EAGLE Chip, a companion chip that can be integrated into existing GPUs for additional speed gains.\n\n# Ecosystem and Community\nEAGLE-4 is adopted by leading AI organizations through strategic partnerships:\n- **NVIDIA** – Uses EAGLE-4 on Blackwell chips to break the 1,000 TPS/user barrier and in Jetson Thor for physical AI.\n- **Perplexity** – Accelerates Sonar with speculative decoding powered by EAGLE-4.\n- **Meta** – Achieves fastest batch-size performance at production scale using EAGLE-4 for efficient speculative decoding on Llama 4 Maverick.\n- **Deepseek** – Employs EAGLE-4 to set industry-leading speed benchmarks for LLM inference, introducing Multi-Token Prediction.\n\nDocumentation is available through the project’s website, detailing release notes for each EAGLE iteration (EAGLE 1 in January 2024, EAGLE 2 in June 2024, EAGLE 3 in March 2025, and the upcoming EAGLE 4 pre-print). Community engagement occurs via the waitlist for the EAGLE Chip and through news updates on collaborations with NVIDIA, Perplexity, Meta, and Deepseek.",
+      "descriptionMd": "# Introduction\nEAGLE-4 is an open-source inference engine for speculative decoding of large language models and mixture-of-expert architectures, built for developers optimizing inference speed. It is built with Python, CUDA, and C++, and integrates with vLLM and SGLang for serving. EAGLE-4 generates draft tokens ahead of the main model and verifies them in a single pass, cutting decoding latency without changing output quality. It is the fourth generation of the EAGLE platform, following EAGLE 1 (January 2024), EAGLE 2 (June 2024), and EAGLE 3 (March 2025), with each release adding optimizations such as dynamic draft trees and multi-token prediction.\n\n# Key Features\n- **Speculative Decoding** – Drafts multiple candidate tokens ahead of the base model and verifies them together, so users get faster responses without a separate smaller model to maintain.\n- **Mixture-of-Expert Support** – Works with Mixture-of-Expert architectures as well as standard dense LLMs, so teams don't need a separate inference path per model type.\n- **Zero Accuracy Loss** – Produces the same output distribution as standard decoding, so throughput gains don't trade off against output quality.\n- **vLLM and SGLang Integration** – Runs as part of the vLLM and SGLang serving stacks, so teams can adopt it inside tooling they already run.\n- **Multi-Generation Optimizations** – Carries forward techniques introduced across EAGLE 1-3, including dynamic draft trees and multi-token prediction, into a single engine.\n\n| Version | Released | Key Addition |\n|---|---|---|\n| EAGLE 1 | January 2024 | Initial speculative decoding draft model |\n| EAGLE 2 | June 2024 | Dynamic draft trees |\n| EAGLE 3 | March 2025 | Multi-token prediction |\n| EAGLE 4 | Pre-print (date tbc) | Expanded model coverage |\n\n# Ecosystem and Community\nEAGLE-4 is maintained by eagle-hq and has more than 1,200 GitHub stars as of December 2026, with the repository last updated in November 2026. The project's license is not specified in the repository; check the repository directly before adopting it in a license-sensitive setting. The codebase is primarily Python with CUDA and C++ components for performance-critical paths, alongside Dockerfile and Shell tooling for builds and deployment. Contributors can engage through the GitHub repository's issues and pull requests. EAGLE-4 is listed on MadeWithWhat under the vLLM gallery, reflecting its integration with the vLLM serving engine; it also integrates with SGLang. Project news and documentation, including release notes for each EAGLE generation, are published on the project website.\n\n# Use Cases\n- Serving large language models through vLLM or SGLang with lower per-token latency for interactive applications such as chat and coding assistants.\n- Running mixture-of-expert models in production inference stacks without a separate speculative-decoding setup per model family.\n- Building GPU-accelerated inference pipelines in Python that call into CUDA and C++ components for the decoding-critical path.\n- Containerized deployment of inference services using the project's Dockerfile and Shell build scripts.\n\n# Sources\n- GitHub repository eagle-hq/EAGLE-4: star count (1,218) and last-updated date (November 2026), as of December 2026.\n- Project website (eagle.ai): release notes for EAGLE 1 (January 2024), EAGLE 2 (June 2024), and EAGLE 3 (March 2025).",
       "stack": [
         "Python",
         "Eagle",
@@ -3496,7 +3500,9 @@
       "forks": 45,
       "issues": 6,
       "watchers": 32,
-      "addedAt": "2026-12-04T05:21:30.494178+00:00"
+      "addedAt": "2026-12-04T05:21:30.494178+00:00",
+      "seoTitle": "EAGLE-4: Speculative Decoding Engine for LLMs and vLLM",
+      "seoDescription": "EAGLE-4 speeds up large language model inference using speculative decoding, built with Python and vLLM integration."
     },
     {
       "slug": "tiny-vllm",
@@ -3520,7 +3526,7 @@
         "Llm",
         "Llm Inference"
       ],
-      "updated": "3 weeks ago",
+      "updated": "4 weeks ago",
       "pushedAt": "2026-11-15T17:17:12+00:00",
       "license": "Apache-2.0",
       "langs": [
@@ -5215,13 +5221,13 @@
       "fullName": "Yzw202011/OmniSpace",
       "category": "Apps",
       "relation": "listed",
-      "stars": 538,
+      "stars": 539,
       "author": "Yzw202011",
       "avatar": "https://avatars.githubusercontent.com/u/295047876?v=4",
       "desc": "OmniSpace is a local-first full-stack AI creation workstation that integrates chat, manga, drama production, writing, and knowledge learning modules, using vLLM, llama.cpp, and Transformers for multi-engine inference with intelligent GPU memory scheduling and self-healing isolation.",
       "demo": null,
       "repoUrl": "https://github.com/Yzw202011/OmniSpace",
-      "long1": "本地优先的全栈 AI 创作工作站：AI对话 · AI漫画 · 漫剧创作 · 写作台 · 知识学习五大模块；vLLM / llama.cpp / Transformers 多引擎本地推理，显存智能调度、舱壁隔离自愈、仅供学习使用，欢迎交流指正。（v2.5.1：漫剧 H3 视频线、绘画模型矩阵、自愈底座等 09-21→11-13 进度已同步入库）. Maintained by Yzw202011 on GitHub, where it has earned 538 stars from the community.",
+      "long1": "本地优先的全栈 AI 创作工作站：AI对话 · AI漫画 · 漫剧创作 · 写作台 · 知识学习五大模块；vLLM / llama.cpp / Transformers 多引擎本地推理，显存智能调度、舱壁隔离自愈、仅供学习使用，欢迎交流指正。（v2.5.1：漫剧 H3 视频线、绘画模型矩阵、自愈底座等 09-21→11-13 进度已同步入库）. Maintained by Yzw202011 on GitHub, where it has earned 539 stars from the community.",
       "long2": "It's actively developed around fastapi, local-first, pytorch, and is a solid reference for anyone building with these tools.",
       "descriptionMd": "# Introduction\nOmniSpace is a local-first full-stack AI creation workstation that unifies dialogue, comic generation, manga production, novel writing, and knowledge learning into a single application. It runs all inference on the user’s GPU by default, with optional cloud API keys for higher-capacity models. Designed for creators who need end-to-end control over text, image, video, and audio pipelines without sending data off-premises.\n\n# Key Features\n- **Multi-modal pipeline** – Text, image, video, voice, and knowledge graph generation in one interface.  \n- **Local inference engine** – Supports vLLM, llama.cpp (GGUF), and Transformers backends with automatic GPU-aware routing.  \n- **Comprehensive media tools** – AI comic layout, manga storyboard editor, FLUX.2 image generation, MiniMax H3 video synthesis, ESRGAN/DLSS-NR/RBVSR/SeedVR2 super-resolution, and Whisper/TTS audio support.  \n- **Asset management** – Role, scene, prop libraries with SAM-based cutout, versioned asset borrowing across projects, and automatic “expired” marking when descriptors change.  \n- **Health & safety system** – Cage isolation for each major module, self-healing stages, 10-point health check, 27-point deep diagnostics, backup encryption, and daily auto-backup.  \n- **Testing & quality assurance** – 1,577 pytest cases, 110 vitest cases, API endpoint validation, and a multi-layer E2E test suite.  \n- **Plugin architecture** – CuteMamen packages with three trust levels (factory, data-only, source code) loaded in isolated subprocesses or the main process after static AST checks.  \n\n# Ecosystem and Community\nOmniSpace integrates with popular open-source tools: ComfyUI for local video inference, Whisper for speech recognition, and SAPI5 for Windows TTS. It exposes a FastAPI backend (v0.141.1) that can be consumed by external clients or custom scripts. The project provides full documentation covering architecture diagrams, API references, deployment guides, and troubleshooting manuals. Community interaction occurs through the repository’s issue tracker and a dedicated Discord channel where users share workflows and troubleshoot model loading issues.\n\n# Use Cases\n- **Comic artists**: Generate consistent character visuals across panels, create multi-view shots, and export full comic pages in PNG or PDF formats.  \n- **Manga producers**: Build storyboards, edit keyframes, synthesize video chapters with audio tracks, apply super-resolution, and manage asset reuse between series.  \n- **Novel writers**: Plan chapter counts and word targets, generate outlines and prose with adjustable style tones, run automated quality checks, and export finished manuscripts.  \n- **Knowledge workers**: Ingest documents or images into a vector store, perform RAG queries, visualize knowledge graphs, and track learning analytics.",
       "stack": [
@@ -5784,13 +5790,13 @@
       "fullName": "neosun100/DeepSeek-OCR-WebUI",
       "category": "Apps",
       "relation": "built",
-      "stars": 451,
+      "stars": 455,
       "author": "neosun100",
       "avatar": "https://avatars.githubusercontent.com/u/13846998?u=dd7552af9b4e2fd74eb6aa96198e862f1ee9b3e4&v=4",
       "desc": "DeepSeek-OCR-WebUI is a self-hosted web interface and API for DeepSeek-OCR-2 that runs on NVIDIA GPUs, Apple Silicon, or CPU using vLLM or transformers, offering per-page quality checks, PDF streaming, and multi-core processing.",
       "demo": "https://github.com/neosun100/DeepSeek-OCR-WebUI",
       "repoUrl": "https://github.com/neosun100/DeepSeek-OCR-WebUI",
-      "long1": "Self-hosted DeepSeek-OCR-2 WebUI & API — vLLM / transformers on NVIDIA, Apple Silicon & CPU, per-page quality checks, PDF streaming, MCP. Maintained by neosun100 on GitHub, where it has earned 451 stars from the community.",
+      "long1": "Self-hosted DeepSeek-OCR-2 WebUI & API — vLLM / transformers on NVIDIA, Apple Silicon & CPU, per-page quality checks, PDF streaming, MCP. Maintained by neosun100 on GitHub, where it has earned 455 stars from the community.",
       "long2": "It's actively developed around batch-processing, computer-vision, deepseek, and is a solid reference for anyone building with these tools.",
       "descriptionMd": "# Introduction\n\nDeepSeek-OCR-WebUI is a self-hosted web interface and API for the DeepSeek-OCR-2 model. It lets developers run OCR on documents and images locally or in containers, supporting NVIDIA GPUs, Apple Silicon, and CPU backends. The UI streams PDFs page by page, provides per-page quality checks, and exposes a RESTful endpoint that returns Markdown with layout boxes, tables, and figures. Users can launch the service via Docker or directly from source using uv and Node.js.\n\n# Key Features\n\n- **Device-agnostic inference** – runs on CUDA GPUs, Apple MPS, or CPU without code changes.\n- **vLLM and transformer engines** – choose continuous batching (vLLM) for high throughput or single-page transformers for smaller setups.\n- **Per-page quality reporting** – each page returns an `ok` flag plus warnings for repetition, truncation, coordinate loops, or emptiness.\n- **PDF streaming and worker parsing** – large PDFs are parsed once in a WebWorker; the browser stores results in IndexedDB up to 500 MB upload limit.\n- **Batch queue UI** – visual queue shows queued jobs, current engine status, device, and precision.\n- **Secure defaults** – binds `127.0.0.1` by default, CORS allow-list, DOMPurify sanitization, and health checks that return 503 until the model is ready.\n- **Environment-driven configuration** – all settings use `DSOCR_` prefixed variables; supports external vLLM URLs for multi-GPU or multi-host deployments.\n- **Extensive testing** – backend, frontend, end-to-end, and mutation tests with badges in the repository.\n\n# Ecosystem and Community\n\nDeepSeek-OCR-WebUI integrates with Hugging Face for model weights (`deepseek-ai/DeepSeek-OCR-2`) and supports Docker images published to GitHub Container Registry. It works with uv for Python dependency management and npm for the Vue 3 frontend. The project includes a Swagger UI at `/docs` for API exploration, and it can be run behind reverse proxies or SSH tunnels for remote access.\n\n# Use Cases\n\n- Converting scanned PDFs into Markdown while preserving tables and headings.\n- Extracting text lines with bounding boxes from single images.\n- Performing server-side block search in documents via the `find` mode.\n- Generating natural-language descriptions of figures or entire pages.\n- Batch processing large document collections with continuous GPU batching.",
       "stack": [
@@ -6937,7 +6943,7 @@
         "Gpu",
         "Inference"
       ],
-      "updated": "yesterday",
+      "updated": "2 days ago",
       "pushedAt": "2026-12-08T16:25:55+00:00",
       "license": "Apache-2.0",
       "langs": [
@@ -8890,7 +8896,7 @@
         "Ocr",
         "Vllm"
       ],
-      "updated": "5 months ago",
+      "updated": "6 months ago",
       "pushedAt": "2026-06-25T17:33:28+00:00",
       "license": "Apache-2.0",
       "langs": [
@@ -11010,7 +11016,7 @@
         "Vllm",
         "Vlm"
       ],
-      "updated": "6 weeks ago",
+      "updated": "7 weeks ago",
       "pushedAt": "2026-10-25T15:49:06+00:00",
       "license": "Apache-2.0",
       "langs": [
@@ -11367,7 +11373,7 @@
         "Autogen",
         "Docker"
       ],
-      "updated": "today",
+      "updated": "yesterday",
       "pushedAt": "2026-12-09T16:42:04+00:00",
       "license": "MIT",
       "langs": [
@@ -11760,7 +11766,7 @@
         "Ai Agents",
         "Ai Workbench"
       ],
-      "updated": "today",
+      "updated": "yesterday",
       "pushedAt": "2026-12-09T16:44:24+00:00",
       "license": "—",
       "langs": [
@@ -14508,7 +14514,7 @@
         "Fp8",
         "Long Context"
       ],
-      "updated": "1 week ago",
+      "updated": "2 weeks ago",
       "pushedAt": "2026-11-29T17:16:28+00:00",
       "license": "Apache-2.0",
       "langs": [
@@ -14948,7 +14954,7 @@
         "Dgx Spark",
         "Docker"
       ],
-      "updated": "2 weeks ago",
+      "updated": "3 weeks ago",
       "pushedAt": "2026-11-22T16:08:00+00:00",
       "license": "Apache-2.0",
       "langs": [
@@ -17209,57 +17215,6 @@
       "addedAt": "2026-07-15T22:28:33.202738+00:00"
     },
     {
-      "slug": "synthvision",
-      "name": "synthvision",
-      "fullName": "openmed-labs/synthvision",
-      "category": "AI & ML",
-      "relation": "built",
-      "stars": 43,
-      "author": "openmed-labs",
-      "avatar": "https://avatars.githubusercontent.com/u/263203210?v=4",
-      "desc": "SynthVision is a synthetic medical VQA pipeline that creates 119 k images annotated by frontier VLMs, cross-validates at 93 % agreement, and fine-tunes three 2–3 B-parameter model families.",
-      "demo": "https://openmed.life/",
-      "repoUrl": "https://github.com/openmed-labs/synthvision",
-      "long1": "Synthetic medical VQA pipeline: 119K images annotated by frontier VLMs, cross-validated at 93% agreement, fine-tuned on 3 model families (2-3B params). Maintained by openmed-labs on GitHub, where it has earned 43 stars from the community.",
-      "long2": "It's actively developed around cross-validation, dataset-generation, fine-tuning, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nOpenMed is an on-device clinical AI toolkit that removes 50 PII entity types from medical text without sending data to the cloud. It runs locally on laptops, phones, and servers, ensuring patient information never leaves the hardware you control. The library offers a single-call API for de-identification and structured extraction, supporting over 35 model-backed languages and more than 42 PII codes.\n\n# Key Features\n- **Local inference** – All models execute on the device; no network traffic is required.\n- **Broad language support** – 35 PII-backed languages (e.g., en, es, zh) and 42 supported PII codes.\n- **High throughput** – Up to 3.3× faster on CPU and 2.2× on MLX compared with standard runtimes.\n- **Multiple runtimes** – Works with PyTorch, ONNX Runtime Mobile (iOS/Android), MLX (Apple Silicon), and Transformers.js/WebGPU for browsers.\n- **Audit-ready output** – Each run produces signed reports detailing found entities, applied policies, and risk scores.\n- **Zero telemetry** – The library can be air-gapped; it never contacts external services unless explicitly configured to do so.\n- **Flexible redaction** – Supports masking with labels, full redact, hashing, date shifting, or Faker-based surrogates that preserve local ID formats.\n- **Model catalog** – Includes specialized models for chemicals, diseases, genes, proteins, and oncology, ranging from 33 M to 568 M parameters.\n\n# Ecosystem and Community\nOpenMed is distributed under the Apache-2.0 license and available on PyPI (`pip install openmed[hf]`). Documentation covers installation, API usage, runtime selection, and export guides for ONNX and Transformers.js. The project hosts a public GitHub repository with release notes, model downloads, and example scripts. Community interaction occurs through GitHub issues and the OpenMed Discord channel, where users discuss deployment on mobile devices, server-side inference, and compliance workflows. The toolkit integrates natively with existing Python data pipelines and can be wrapped in REST or gRPC services for internal VPC deployments.",
-      "stack": [
-        "Python",
-        "Cross Validation",
-        "Dataset Generation",
-        "Fine Tuning",
-        "Knowledge Distillation"
-      ],
-      "updated": "9 months ago",
-      "pushedAt": "2026-03-23T14:42:06+00:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "cross-validation",
-        "dataset-generation",
-        "fine-tuning",
-        "knowledge-distillation",
-        "lora",
-        "medical-imaging",
-        "medical-vqa",
-        "mistral",
-        "pathology",
-        "qwen",
-        "radiology",
-        "synthetic-data"
-      ],
-      "forks": 5,
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:33.202738+00:00"
-    },
-    {
       "slug": "elasticmm-hpdss-group",
       "name": "ElasticMM",
       "fullName": "hpdss-group/ElasticMM",
@@ -17313,6 +17268,137 @@
         "llm",
         "mllm",
         "serving",
+        "vllm"
+      ],
+      "addedAt": "2026-12-04T05:21:30.494178+00:00"
+    },
+    {
+      "slug": "synthvision",
+      "name": "synthvision",
+      "fullName": "openmed-labs/synthvision",
+      "category": "AI & ML",
+      "relation": "built",
+      "stars": 43,
+      "author": "openmed-labs",
+      "avatar": "https://avatars.githubusercontent.com/u/263203210?v=4",
+      "desc": "SynthVision is a synthetic medical VQA pipeline that creates 119 k images annotated by frontier VLMs, cross-validates at 93 % agreement, and fine-tunes three 2–3 B-parameter model families.",
+      "demo": "https://openmed.life/",
+      "repoUrl": "https://github.com/openmed-labs/synthvision",
+      "long1": "Synthetic medical VQA pipeline: 119K images annotated by frontier VLMs, cross-validated at 93% agreement, fine-tuned on 3 model families (2-3B params). Maintained by openmed-labs on GitHub, where it has earned 43 stars from the community.",
+      "long2": "It's actively developed around cross-validation, dataset-generation, fine-tuning, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nOpenMed is an on-device clinical AI toolkit that removes 50 PII entity types from medical text without sending data to the cloud. It runs locally on laptops, phones, and servers, ensuring patient information never leaves the hardware you control. The library offers a single-call API for de-identification and structured extraction, supporting over 35 model-backed languages and more than 42 PII codes.\n\n# Key Features\n- **Local inference** – All models execute on the device; no network traffic is required.\n- **Broad language support** – 35 PII-backed languages (e.g., en, es, zh) and 42 supported PII codes.\n- **High throughput** – Up to 3.3× faster on CPU and 2.2× on MLX compared with standard runtimes.\n- **Multiple runtimes** – Works with PyTorch, ONNX Runtime Mobile (iOS/Android), MLX (Apple Silicon), and Transformers.js/WebGPU for browsers.\n- **Audit-ready output** – Each run produces signed reports detailing found entities, applied policies, and risk scores.\n- **Zero telemetry** – The library can be air-gapped; it never contacts external services unless explicitly configured to do so.\n- **Flexible redaction** – Supports masking with labels, full redact, hashing, date shifting, or Faker-based surrogates that preserve local ID formats.\n- **Model catalog** – Includes specialized models for chemicals, diseases, genes, proteins, and oncology, ranging from 33 M to 568 M parameters.\n\n# Ecosystem and Community\nOpenMed is distributed under the Apache-2.0 license and available on PyPI (`pip install openmed[hf]`). Documentation covers installation, API usage, runtime selection, and export guides for ONNX and Transformers.js. The project hosts a public GitHub repository with release notes, model downloads, and example scripts. Community interaction occurs through GitHub issues and the OpenMed Discord channel, where users discuss deployment on mobile devices, server-side inference, and compliance workflows. The toolkit integrates natively with existing Python data pipelines and can be wrapped in REST or gRPC services for internal VPC deployments.",
+      "stack": [
+        "Python",
+        "Cross Validation",
+        "Dataset Generation",
+        "Fine Tuning",
+        "Knowledge Distillation"
+      ],
+      "updated": "9 months ago",
+      "pushedAt": "2026-03-23T14:42:06+00:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "Python",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "cross-validation",
+        "dataset-generation",
+        "fine-tuning",
+        "knowledge-distillation",
+        "lora",
+        "medical-imaging",
+        "medical-vqa",
+        "mistral",
+        "pathology",
+        "qwen",
+        "radiology",
+        "synthetic-data"
+      ],
+      "forks": 5,
+      "watchers": 1,
+      "addedAt": "2026-07-15T22:28:33.202738+00:00"
+    },
+    {
+      "slug": "local-ai-harness",
+      "name": "local-ai-harness",
+      "fullName": "aic0d3r/local-ai-harness",
+      "category": "AI & ML",
+      "relation": "listed",
+      "stars": 43,
+      "author": "aic0d3r",
+      "avatar": "https://avatars.githubusercontent.com/u/168572732?u=21a5e159953a3250e80312c7507887e9c9e3f958&v=4",
+      "desc": "Local AI Harness installs the fastest local LLM engine for a user’s GPU and configures a coding agent to match its speed, context size, and capabilities, supporting NVIDIA, AMD, Intel Arc, Apple Silicon, and Strata engines without requiring an API key.",
+      "demo": "https://aic0d3r.github.io/local-ai-harness/",
+      "repoUrl": "https://github.com/aic0d3r/local-ai-harness",
+      "long1": "Installs the fastest local LLM engine for your GPU and sets your coding agent up for it. Inkling 2 Mini at 95.6 t/s, 1M context on Strix Halo (Ryzen AI Max+ 395); NVIDIA and AMD via Strata; connects to Ollama, LM Studio, vLLM, llama.cpp. Maintained by aic0d3r on GitHub, where it has earned 43 stars from the community.",
+      "long2": "It's actively developed around coding-agent, llama-cpp, local-llm, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nLocal AI Harness is a command-line tool that installs the fastest local LLM engine for your GPU and configures a coding agent (pi) to match the chosen model’s capabilities. It supports NVIDIA, AMD Radeon RX 7000/9000, Intel Arc, Apple Silicon, and Windows (beta). The harness automatically detects your hardware, asks which model you want, installs the appropriate engine, and starts the agent with optimal context size, output limits, and vision settings—all without requiring an API key.\n\n# Key Features\n- **Hardware-aware engine selection** – One interactive command discovers your GPU and chooses the best inference engine (e.g., Qwen3.8 Flash-Next 125B on Strix Halo, Inkling 2 Mini on AMD or Intel Arc).  \n- **Automatic model sizing** – The agent’s context window, output limit, and other parameters are tuned to fit the installed model, ensuring efficient use of VRAM.  \n- **Self-updating engines** – Engines test themselves after upgrades; a rollback occurs if performance drops more than 5 %.  \n- **Risk mitigation** – A taint-gate prompts before executing potentially unsafe commands when content is read from outside sources.  \n- **Fast cold starts** – Cold turns are up to 44 % faster, with no waiting on compaction and reduced token usage for function calls.  \n- **Multi-platform support** – Works on Linux (default), Windows (beta), macOS via Apple Silicon, and can launch the agent from desktop, phone, or web clients such as Paseo.  \n- **Engine flexibility** – Switch between ten local engines or cloud models with `./harness use `. Supported engines include Ollama, LM Studio, vLLM, llama.cpp, and others that you may already run.\n\n# Ecosystem and Community\nLocal AI Harness integrates with a variety of existing LLM backends. It can launch agents on:\n- **Ollama** – runs models in its own engine.\n- **LM Studio** – provides a local GUI for model management.\n- **vLLM** – serves as an alternative inference backend.\n- **llama.cpp** – allows swapping models on a server.\n\nThe project is documented in the README, which explains installation (`./harness setup`), usage (`./start.sh ~/my-project`), and platform-specific notes. The harness can be installed on Linux with `git clone https://github.com/aic0d3r/local-ai-harness && cd local-ai-harness && ./harness setup`. Windows users should refer to the beta setup guide.",
+      "stack": [
+        "Python",
+        "Coding Agent",
+        "Llama Cpp",
+        "Local Llm",
+        "Pi Agent"
+      ],
+      "updated": "today",
+      "pushedAt": "2026-12-09T23:24:13+00:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "Python",
+          "pct": 56,
+          "size": 0
+        },
+        {
+          "name": "Shell",
+          "pct": 24,
+          "size": 0
+        },
+        {
+          "name": "TypeScript",
+          "pct": 20,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/aic0d3r/local-ai-harness/releases/tag/v2.10.0",
+          "name": "v2.10.0"
+        },
+        {
+          "url": "https://github.com/aic0d3r/local-ai-harness/releases/tag/v2.9.0",
+          "name": "v2.9.0"
+        },
+        {
+          "url": "https://github.com/aic0d3r/local-ai-harness/releases/tag/v2.8.0",
+          "name": "v2.8.0"
+        },
+        {
+          "url": "https://github.com/aic0d3r/local-ai-harness/releases/tag/v2.7.0",
+          "name": "v2.7.0"
+        },
+        {
+          "url": "https://github.com/aic0d3r/local-ai-harness/releases/tag/v2.6.0",
+          "name": "v2.6.0"
+        }
+      ],
+      "topics": [
+        "coding-agent",
+        "llama-cpp",
+        "local-llm",
+        "pi-agent",
+        "qwen3",
+        "ryzen-ai-max",
+        "strix-halo",
+        "self-hosted",
+        "openai-compatible",
+        "lm-studio",
+        "ollama",
         "vllm"
       ],
       "addedAt": "2026-12-04T05:21:30.494178+00:00"
@@ -17394,86 +17480,6 @@
         "oci",
         "scale-to-zero",
         "serverless"
-      ],
-      "addedAt": "2026-12-04T05:21:30.494178+00:00"
-    },
-    {
-      "slug": "local-ai-harness",
-      "name": "local-ai-harness",
-      "fullName": "aic0d3r/local-ai-harness",
-      "category": "AI & ML",
-      "relation": "listed",
-      "stars": 42,
-      "author": "aic0d3r",
-      "avatar": "https://avatars.githubusercontent.com/u/168572732?u=21a5e159953a3250e80312c7507887e9c9e3f958&v=4",
-      "desc": "Local AI Harness installs the fastest local LLM engine for a user’s GPU and configures a coding agent to match its speed, context size, and capabilities, supporting NVIDIA, AMD, Intel Arc, Apple Silicon, and Strata engines without requiring an API key.",
-      "demo": "https://aic0d3r.github.io/local-ai-harness/",
-      "repoUrl": "https://github.com/aic0d3r/local-ai-harness",
-      "long1": "Installs the fastest local LLM engine for your GPU and sets your coding agent up for it. Inkling 2 Mini at 95.6 t/s, 1M context on Strix Halo (Ryzen AI Max+ 395); NVIDIA and AMD via Strata; connects to Ollama, LM Studio, vLLM, llama.cpp. Maintained by aic0d3r on GitHub, where it has earned 42 stars from the community.",
-      "long2": "It's actively developed around coding-agent, llama-cpp, local-llm, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nLocal AI Harness is a command-line tool that installs the fastest local LLM engine for your GPU and configures a coding agent (pi) to match the chosen model’s capabilities. It supports NVIDIA, AMD Radeon RX 7000/9000, Intel Arc, Apple Silicon, and Windows (beta). The harness automatically detects your hardware, asks which model you want, installs the appropriate engine, and starts the agent with optimal context size, output limits, and vision settings—all without requiring an API key.\n\n# Key Features\n- **Hardware-aware engine selection** – One interactive command discovers your GPU and chooses the best inference engine (e.g., Qwen3.8 Flash-Next 125B on Strix Halo, Inkling 2 Mini on AMD or Intel Arc).  \n- **Automatic model sizing** – The agent’s context window, output limit, and other parameters are tuned to fit the installed model, ensuring efficient use of VRAM.  \n- **Self-updating engines** – Engines test themselves after upgrades; a rollback occurs if performance drops more than 5 %.  \n- **Risk mitigation** – A taint-gate prompts before executing potentially unsafe commands when content is read from outside sources.  \n- **Fast cold starts** – Cold turns are up to 44 % faster, with no waiting on compaction and reduced token usage for function calls.  \n- **Multi-platform support** – Works on Linux (default), Windows (beta), macOS via Apple Silicon, and can launch the agent from desktop, phone, or web clients such as Paseo.  \n- **Engine flexibility** – Switch between ten local engines or cloud models with `./harness use `. Supported engines include Ollama, LM Studio, vLLM, llama.cpp, and others that you may already run.\n\n# Ecosystem and Community\nLocal AI Harness integrates with a variety of existing LLM backends. It can launch agents on:\n- **Ollama** – runs models in its own engine.\n- **LM Studio** – provides a local GUI for model management.\n- **vLLM** – serves as an alternative inference backend.\n- **llama.cpp** – allows swapping models on a server.\n\nThe project is documented in the README, which explains installation (`./harness setup`), usage (`./start.sh ~/my-project`), and platform-specific notes. The harness can be installed on Linux with `git clone https://github.com/aic0d3r/local-ai-harness && cd local-ai-harness && ./harness setup`. Windows users should refer to the beta setup guide.",
-      "stack": [
-        "Python",
-        "Coding Agent",
-        "Llama Cpp",
-        "Local Llm",
-        "Pi Agent"
-      ],
-      "updated": "2 days ago",
-      "pushedAt": "2026-12-08T15:30:28+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 56,
-          "size": 0
-        },
-        {
-          "name": "Shell",
-          "pct": 24,
-          "size": 0
-        },
-        {
-          "name": "TypeScript",
-          "pct": 20,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/aic0d3r/local-ai-harness/releases/tag/v2.10.0",
-          "name": "v2.10.0"
-        },
-        {
-          "url": "https://github.com/aic0d3r/local-ai-harness/releases/tag/v2.9.0",
-          "name": "v2.9.0"
-        },
-        {
-          "url": "https://github.com/aic0d3r/local-ai-harness/releases/tag/v2.8.0",
-          "name": "v2.8.0"
-        },
-        {
-          "url": "https://github.com/aic0d3r/local-ai-harness/releases/tag/v2.7.0",
-          "name": "v2.7.0"
-        },
-        {
-          "url": "https://github.com/aic0d3r/local-ai-harness/releases/tag/v2.6.0",
-          "name": "v2.6.0"
-        }
-      ],
-      "topics": [
-        "coding-agent",
-        "llama-cpp",
-        "local-llm",
-        "pi-agent",
-        "qwen3",
-        "ryzen-ai-max",
-        "strix-halo",
-        "self-hosted",
-        "openai-compatible",
-        "lm-studio",
-        "ollama",
-        "vllm"
       ],
       "addedAt": "2026-12-04T05:21:30.494178+00:00"
     },
@@ -18172,7 +18178,7 @@
       "author": "kristopolous",
       "avatar": "https://avatars.githubusercontent.com/u/231761?u=fcaf3ea07efe2fed4f7f11ff4821e378a5dc3e96&v=4",
       "desc": "Dyva is a lightweight Python AI router that dynamically routes requests to various LLM servers such as Ollama, OpenAI, Anthropic, and local models, providing unified text generation, embeddings, vision, tool calling, and media creation with sub-second latency.",
-      "demo": null,
+      "demo": "https://9ol.es/11434",
       "repoUrl": "https://github.com/kristopolous/dyva",
       "long1": "Free AI Tokens. Maintained by kristopolous on GitHub, where it has earned 36 stars from the community.",
       "long2": "It's actively developed around ollama, comfyui, llama-cpp, and is a solid reference for anyone building with these tools.",
@@ -18184,8 +18190,8 @@
         "Llama Cpp",
         "Localai"
       ],
-      "updated": "yesterday",
-      "pushedAt": "2026-12-09T12:13:48+00:00",
+      "updated": "today",
+      "pushedAt": "2026-12-10T03:09:42+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -19376,8 +19382,8 @@
         "Llama Cpp",
         "Llm"
       ],
-      "updated": "yesterday",
-      "pushedAt": "2026-12-09T06:23:26+00:00",
+      "updated": "today",
+      "pushedAt": "2026-12-10T04:21:18+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -19398,6 +19404,14 @@
       ],
       "versions": [
         {
+          "url": "https://github.com/matthewdcage/llm-swarm-router/releases/tag/v0.5.3.1",
+          "name": "v0.5.3.1"
+        },
+        {
+          "url": "https://github.com/matthewdcage/llm-swarm-router/releases/tag/v0.5.3.0",
+          "name": "v0.5.3.0"
+        },
+        {
           "url": "https://github.com/matthewdcage/llm-swarm-router/releases/tag/v0.5.2.0",
           "name": "v0.5.2.0"
         },
@@ -19408,14 +19422,6 @@
         {
           "url": "https://github.com/matthewdcage/llm-swarm-router/releases/tag/v0.5.0.1",
           "name": "v0.5.0.1"
-        },
-        {
-          "url": "https://github.com/matthewdcage/llm-swarm-router/releases/tag/v0.5.0.0",
-          "name": "v0.5.0.0"
-        },
-        {
-          "url": "https://github.com/matthewdcage/llm-swarm-router/releases/tag/v0.4.5.1",
-          "name": "v0.4.5.1"
         }
       ],
       "topics": [
@@ -25263,7 +25269,7 @@
         "Gb10",
         "Gx10"
       ],
-      "updated": "1 week ago",
+      "updated": "2 weeks ago",
       "pushedAt": "2026-11-29T17:44:19+00:00",
       "license": "Apache-2.0",
       "langs": [
@@ -26696,7 +26702,7 @@
         "Mcp",
         "Qwen38 27B"
       ],
-      "updated": "6 days ago",
+      "updated": "1 week ago",
       "pushedAt": "2026-12-03T17:49:03+00:00",
       "license": "AGPL-3.0",
       "langs": [
@@ -27514,7 +27520,7 @@
         "Dgx Spark",
         "Openai Api"
       ],
-      "updated": "10 months ago",
+      "updated": "11 months ago",
       "pushedAt": "2026-01-24T18:53:45+00:00",
       "license": "Apache-2.0",
       "langs": [
@@ -29773,7 +29779,7 @@
         "Roleplay",
         "Roleplaying Game"
       ],
-      "updated": "6 days ago",
+      "updated": "1 week ago",
       "pushedAt": "2026-12-03T16:48:01+00:00",
       "license": "AGPL-3.0",
       "langs": [
@@ -30593,7 +30599,7 @@
         "Lora",
         "Synthetic Data"
       ],
-      "updated": "6 days ago",
+      "updated": "1 week ago",
       "pushedAt": "2026-12-03T15:58:35+00:00",
       "license": "Apache-2.0",
       "langs": [
@@ -33010,7 +33016,7 @@
         "Fastapi",
         "Inference Engine"
       ],
-      "updated": "1 week ago",
+      "updated": "2 weeks ago",
       "pushedAt": "2026-11-29T17:23:01+00:00",
       "license": "—",
       "langs": [

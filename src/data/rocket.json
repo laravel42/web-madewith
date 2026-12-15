@@ -1,6 +1,6 @@
 {
   "slug": "rocket",
-  "scrapedAt": "2026-12-10T03:40:37.054634+00:00",
+  "scrapedAt": "2026-12-10T06:57:42.277016+00:00",
   "source": "scrapy-github",
   "totalRepos": 82,
   "projects": [
@@ -212,12 +212,12 @@
       "stars": 875,
       "author": "dginev",
       "avatar": "https://avatars.githubusercontent.com/u/348975?u=deca0d453f7c1c986b3013dfd3a9fe90b19c9185&v=4",
-      "desc": "ar5iv provides responsive HTML5 versions of arXiv.org articles converted from TeX using LaTeXML. It hosts a single revision per paper up to October 2026 and is not a live preview service.",
+      "desc": "ar5iv provides responsive HTML5 versions of arXiv.org articles converted from TeX using LaTeXML, for researchers and readers who want browser-friendly papers, built with Rust and Rocket.",
       "demo": "https://ar5iv.org",
       "repoUrl": "https://github.com/dginev/ar5iv",
       "long1": "A web service offering HTML5 articles from arXiv.org as converted with latexml. Maintained by dginev on GitHub, where it has earned 875 stars from the community.",
       "long2": "It's actively developed around arxiv, html5, latexml, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction  \nar5iv is a tool that turns arXiv.org research papers into responsive HTML 5 web documents. It converts TeX source files with LaTeXML to clean, mobile-friendly pages. The project serves researchers and readers who prefer browsing articles in a browser without downloading PDFs.\n\n# Key Features  \n- **HTML5 conversion**: TeX → LaTeXML → responsive web page.  \n- **Single-version display**: For papers with multiple revisions only one version is rendered.  \n- **URL mapping**: Replace the “x” in an arXiv URL with a “5” to access the converted page (e.g., `https://ar5iv.org/abs/1910.06709`).  \n- **Up-to-date sources**: Includes all papers available up to the end of October 2026.  \n\n# Use Cases  \n- Browsing arXiv articles on mobile devices or tablets without PDF viewers.  \n- Embedding research papers in web portals that require HTML content.  \n- Quick preview of LaTeX-based scientific documents directly in a browser.",
+      "descriptionMd": "# Introduction\nar5iv is a tool that turns arXiv.org research papers into responsive HTML5 web documents, for researchers and readers who prefer browsing articles in a browser without downloading PDFs. It is built with Rust and the Rocket web framework, with CSS for styling. ar5iv converts TeX source files with LaTeXML to clean, mobile-friendly pages, serving the converted output through a Rocket-based web service. The conversion pipeline takes the original LaTeX sources arXiv authors upload, runs them through LaTeXML to produce structured HTML, and then applies ar5iv's own styling and layout so equations, figures, and references render consistently across screen sizes.\n\n# Key Features\n- **HTML5 conversion**: ar5iv converts TeX source files to responsive, mobile-friendly HTML5 through a LaTeXML pipeline, so readers get a clean web page instead of a static PDF.\n- **Single-version display**: For papers with multiple revisions, ar5iv renders one version, giving readers a single stable link per paper rather than a list of revisions to choose from.\n- **URL mapping**: Replacing the “x” in an arXiv URL with a “5” (e.g. `https://ar5iv.org/abs/1910.06709`) takes a reader straight to the converted HTML5 page, so no manual search or lookup is needed.\n- **Rust and Rocket stack**: The service itself runs on Rust with the Rocket web framework, giving it the performance and type safety of a compiled language for serving converted papers at scale.\n- **No install required**: Because conversion happens server-side, readers get the HTML5 version directly in a browser without installing a PDF viewer or any local tooling.\n\n# Ecosystem and Community\nar5iv is maintained by dginev and distributed under the MIT license, so the source is free to use, inspect, and adapt. The project is open source on GitHub under dginev/ar5iv, with more than 850 GitHub stars as of December 2026, and the repository was last updated about a week before that date, indicating active upkeep. Contribution happens through the usual GitHub workflow: opening issues for conversion bugs or missing papers, and submitting pull requests against the Rust codebase or the LaTeXML-based conversion logic. ar5iv sits in the Rocket gallery on MadeWithWhat, alongside other projects built with the Rocket web framework, reflecting its role as a Rust/Rocket example of a content-conversion service rather than a general blog or CMS. Its core conversion work depends on LaTeXML, the TeX-to-XML/HTML toolchain originally built for arXiv-scale processing, which remains the engine behind every page ar5iv serves.\n\n# Use Cases\n- Reading arXiv papers on a phone or tablet as a responsive web page instead of a PDF.\n- Linking to a specific paper's HTML5 version from a blog post, wiki, or course page by swapping the \"x\" for a \"5\" in its arXiv URL.\n- Embedding or quoting sections of a converted paper, such as a single equation or figure, into a web portal that only accepts HTML content.\n- Skimming a LaTeX-based scientific paper directly in a browser tab during research, without downloading or opening a separate PDF viewer.",
       "stack": [
         "CSS",
         "Arxiv",
@@ -263,7 +263,9 @@
         "scientific-publications",
         "rocket-rs"
       ],
-      "addedAt": "2026-08-05T04:38:15.813733+00:00"
+      "addedAt": "2026-08-05T04:38:15.813733+00:00",
+      "seoTitle": "ar5iv: arXiv Papers as HTML5, Built with Rocket",
+      "seoDescription": "ar5iv turns arXiv.org TeX papers into clean HTML5 web pages so developers can read research without PDFs."
     },
     {
       "slug": "opentogethertube",

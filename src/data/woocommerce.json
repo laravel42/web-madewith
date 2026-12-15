@@ -1,6 +1,6 @@
 {
   "slug": "woocommerce",
-  "scrapedAt": "2026-12-10T03:40:41.222810+00:00",
+  "scrapedAt": "2026-12-10T06:57:48.232712+00:00",
   "source": "scrapy-github",
   "totalRepos": 337,
   "projects": [
@@ -10,13 +10,13 @@
       "fullName": "itswadesh/svelte-commerce",
       "category": "E-commerce",
       "relation": "works",
-      "stars": 1832,
+      "stars": 1833,
       "author": "itswadesh",
       "avatar": "https://avatars.githubusercontent.com/u/1191896?u=5818ff20ca54880a5b8e8fe6b3070f38ff542026&v=4",
       "desc": "Svelte Commerce is a production-ready headless storefront built with SvelteKit and TypeScript that connects to 26 ecommerce backends—including Medusa, Shopify, Saleor, Vendure, WooCommerce, Litekart—and an early GoCommerce connector via API adapters.",
       "demo": null,
       "repoUrl": "https://github.com/itswadesh/svelte-commerce",
-      "long1": "Open-source headless SvelteKit storefront for 26 commerce backends — Medusa, Shopify, Saleor, Vendure, WooCommerce, Litekart and more — plus GoCommerce via an early connector. Maintained by itswadesh on GitHub, where it has earned 1,832 stars from the community.",
+      "long1": "Open-source headless SvelteKit storefront for 26 commerce backends — Medusa, Shopify, Saleor, Vendure, WooCommerce, Litekart and more — plus GoCommerce via an early connector. Maintained by itswadesh on GitHub, where it has earned 1,833 stars from the community.",
       "long2": "It's actively developed around ecommerce, cart, filters, and is a solid reference for anyone building with these tools.",
       "descriptionMd": "# Introduction\nSvelte Commerce is an open-source headless storefront that connects to more than twenty-six commerce backends, including Medusa, Shopify, Saleor, Vendure, WooCommerce and Litekart. It provides a production-ready, SEO-friendly front end built with Svelte and TypeScript, allowing developers to create fast e-commerce sites without being tied to a single backend. The project exposes a unified 43-service API surface—product, cart, checkout, order, auth, address, and more—while each connector maps the specific platform’s API onto this common interface.\n\n# Key Features\n- **Multi-backend support** – Switch between connectors by installing the desired `@misiki/*-connector` package and setting the corresponding `PUBLIC__API_URL` environment variable. No code changes are required beyond the connector install.\n- **Unified service layer** – All backends share a 43-service contract, making it easy to swap or add new platforms without rewriting storefront logic.\n- **Connector coverage metrics** – Each connector’s implementation is documented with a coverage table that shows which services are wired, which throw `NotSupportedError`, and where help is needed. For example, the Shopify connector implements 16 of 27 services, while the Medusa connector covers 31 of 43.\n- **Extensible architecture** – The active connector is resolved through `$connector` in Vite’s configuration, allowing custom connectors or overrides via `PUBLIC_CONNECTOR`.\n- **TypeScript support** – The entire codebase is written in TypeScript, providing type safety across the storefront and connector layers.\n\n# Ecosystem and Community\nSvelte Commerce integrates with a wide range of e-commerce platforms through dedicated connectors:\n- **Shopify** (`@misiki/shopify-connector`)\n- **WooCommerce** (`@misiki/woocommerce-connector`)\n- **Vendure** (`@misiki/vendure-connector`)\n- **Medusa** (`@misiki/medusa-connector`)\n- **Saleor** (`@misiki/saleor-connector`)\n- **Litekart** (`@misiki/litekart-connector`) and many others listed in the coverage table.\n\nDocumentation is available under `docs/README.md`, detailing how to install connectors, configure environment variables, and run the storefront. The project encourages community contributions by providing a clear help-wanted list for each connector, outlining missing services such as authentication or search that platform maintainers can address.",
       "stack": [
@@ -357,13 +357,13 @@
       "fullName": "woocommerce/action-scheduler",
       "category": "Libraries",
       "relation": "built",
-      "stars": 720,
+      "stars": 727,
       "author": "woocommerce",
       "avatar": "https://avatars.githubusercontent.com/u/473596?v=4",
       "desc": "Action Scheduler is a scalable, traceable job queue library for WordPress that lets plugins schedule hooks to run later or repeatedly, providing background processing without server access and built-in logging and admin tools.",
       "demo": "https://actionscheduler.org",
       "repoUrl": "https://github.com/woocommerce/action-scheduler",
-      "long1": "A scalable, traceable job queue for background processing large queues of tasks in WordPress. Specifically designed for distribution in WordPress plugins (and themes) - no server access required. Maintained by woocommerce on GitHub, where it has earned 720 stars from the community.",
+      "long1": "A scalable, traceable job queue for background processing large queues of tasks in WordPress. Specifically designed for distribution in WordPress plugins (and themes) - no server access required. Maintained by woocommerce on GitHub, where it has earned 727 stars from the community.",
       "long2": "It's actively developed around action-scheduler, wordpress, wordpress-development, and is a solid reference for anyone building with these tools.",
       "descriptionMd": "# Introduction\nAction Scheduler is a background processing job queue designed for WordPress plugins and themes that need to run tasks asynchronously or on a schedule. It extends the standard `do_action()` hook by adding delay, repeat, and unique data handling, turning hooks into a scalable job queue without requiring server access.\n\nThe library stores each action’s hook name, arguments, and scheduled time in the database. A cron-driven loop checks for due actions every minute, then processes them in batches of 25 until memory or time limits are reached. If more work remains, an asynchronous loopback request continues processing in a new PHP request. This design allows thousands of jobs to run concurrently while keeping normal site operations unaffected.\n\nAction Scheduler is battle-tested on live sites that process millions of payments for WooCommerce Subscriptions, webhooks, and email events each month. It has handled queues exceeding 50 000 actions and maintained rates over 10 000 actions per hour across multiple concurrent queues.\n\n# Key Features\n- **Scalable job queue** – Handles large volumes of tasks with batch processing and automatic loopback requests.\n- **Delay and repeat scheduling** – Schedule a hook to run once, repeatedly, or at a specific future time.\n- **Unique action data** – Pass custom arguments to callbacks, enabling context-aware execution.\n- **Automatic claim system** – Claims batches of 25 actions, preventing duplicate processing across concurrent workers.\n- **Timeout and failure handling** – Marks actions that exceed five minutes as failed; retries succeed if later callbacks complete.\n- **Housekeeping** – Cleans up claims older than five minutes and deletes completed or canceled actions after a month.\n- **Traceability** – Logs creation, start, completion, and failures in the `actionscheduler_logs` table, viewable via an admin interface.\n- **Admin UI** – Provides a dashboard to monitor queued, running, failed, and completed actions.\n- **WP-CLI integration** – Allows command-line scheduling and management of actions.\n- **No server access required** – Operates entirely within WordPress, making it suitable for shared hosting environments.\n\n# Ecosystem and Community\nAction Scheduler is widely used by WooCommerce to process subscription payments, webhook deliveries, and email notifications. It integrates with WP-CLI for command-line control and offers an administrative interface for monitoring job status. The project is maintained by Automattic, with early development contributed by Flightless. Documentation and support are available through the official website and community forums.\n\n# Use Cases\n- **E-commerce payment processing** – Queue and execute subscription payments without blocking user requests.\n- **Webhook handling** – Schedule outbound webhook calls to external services, ensuring reliable delivery even under high load.\n- **Email dispatch** – Batch send marketing or transactional emails while keeping site performance stable.\n- **Data synchronization** – Run background tasks that sync data with third-party APIs on a regular schedule.\n- **Maintenance scripts** – Execute cleanup or migration jobs asynchronously during low-traffic periods.",
       "stack": [
@@ -372,8 +372,8 @@
         "Wordpress",
         "Wordpress Development"
       ],
-      "updated": "4 months ago",
-      "pushedAt": "2026-08-06T00:16:13+00:00",
+      "updated": "today",
+      "pushedAt": "2026-12-09T19:55:12+00:00",
       "license": "GPL-3.0",
       "langs": [
         {
@@ -389,6 +389,10 @@
       ],
       "versions": [
         {
+          "url": "https://github.com/woocommerce/action-scheduler/releases/tag/4.2.0",
+          "name": "4.2.0"
+        },
+        {
           "url": "https://github.com/woocommerce/action-scheduler/releases/tag/4.1.0",
           "name": "4.1.0"
         },
@@ -403,10 +407,6 @@
         {
           "url": "https://github.com/woocommerce/action-scheduler/releases/tag/3.9.2",
           "name": "3.9.2"
-        },
-        {
-          "url": "https://github.com/woocommerce/action-scheduler/releases/tag/3.9.1",
-          "name": "3.9.1"
         }
       ],
       "topics": [
@@ -417,6 +417,89 @@
       "forks": 135,
       "issues": 77,
       "watchers": 98,
+      "addedAt": "2026-07-15T22:28:32.964967+00:00"
+    },
+    {
+      "slug": "classifai",
+      "name": "classifai",
+      "fullName": "10up/classifai",
+      "category": "AI & ML",
+      "relation": "built",
+      "stars": 714,
+      "author": "10up",
+      "avatar": "https://avatars.githubusercontent.com/u/3358927?v=4",
+      "desc": "ClassifAI is an open-source WordPress plugin that adds modular AI features—writing assistance, image generation, smart recommendations, and media management—letting site owners choose providers, control usage, and extend functionality for enterprise workflows.",
+      "demo": "https://classifaiplugin.com",
+      "repoUrl": "https://github.com/10up/classifai",
+      "long1": "Supercharge WordPress Content Workflows and Engagement with Artificial Intelligence. Maintained by 10up on GitHub, where it has earned 714 stars from the community.",
+      "long2": "It's actively developed around wordpress, wordpress-plugin, ai, and is a solid reference for anyone building with these tools.",
+      "descriptionMd": "# Introduction\nClassifAI is an open-source AI plugin that adds enterprise-ready artificial intelligence features to content management workflows. It lets site owners generate and edit text, create media assets, recommend related content, and manage AI usage through a single dashboard. Designed for editors, marketers, and developers who need scalable AI tools without leaving their publishing platform, ClassifAI supports multiple cloud providers such as OpenAI, Azure, Google Gemini, IBM Watson, and local models via Ollama.\n\n# Key Features\n- **Writing assistance** – Generate title suggestions, excerpts, key-takeaway blocks, or full drafts in the editor. Users can choose from OpenAI, Azure, Gemini, x.AI Grok, or run a local model with Ollama.  \n- **Imagery and media management** – Create featured images directly in the editor using DALL·E, Imagen, Together AI, or self-hosted models. The plugin automatically adds alt text, smart-crops thumbnails, tags media in the library, transcribes audio, and converts speech to text with ElevenLabs or Amazon Polly.  \n- **Audience recommendations** – Deliver smart reading paths based on page content or 404 URLs to keep visitors engaged. Classification and discovery features surface relevant posts or products.  \n- **Enterprise controls** – Choose AI providers per feature, roll out by role, user, or site, tune prompts, track usage and spend, and extend functionality with custom code. All settings are available in a single admin page.  \n- **Security hardening and bot protection** – Block AI scraping bots, filter credentials, and enforce OpenAI usage limits and thresholds.  \n\n# Ecosystem and Community\nClassifAI integrates with major AI services: OpenAI, Azure AI, Google Gemini, x.AI Grok, IBM Watson, Amazon Polly, ElevenLabs, Together AI, Stable Diffusion, and local Ollama installations. The plugin is released under the GPL license and includes comprehensive documentation on configuration, prompt tuning, and usage monitoring. A dedicated support channel exists for enterprise deployments, and the project maintains an active issue tracker for feature requests and bug reports.\n\n# Use Cases\n- **Content creation teams** can draft articles faster by generating full page outlines or refining paragraphs in real time.  \n- **Marketing departments** can produce consistent brand voice across posts while automatically generating SEO-friendly titles and excerpts.  \n- **Media managers** can generate high-quality images, add descriptive alt text, and organize media assets without leaving the editor.  \n- **E-commerce sites** benefit from on-page recommendation engines that surface related products or blog posts based on current content or broken links.  \n- **Accessibility specialists** use automated transcription and text-to-speech features to make audio content available for all users.",
+      "stack": [
+        "PHP",
+        "Wordpress",
+        "Wordpress Plugin",
+        "Ai",
+        "Machine Learning"
+      ],
+      "updated": "yesterday",
+      "pushedAt": "2026-12-08T23:39:53+00:00",
+      "license": "GPL-2.0",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 65,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 19,
+          "size": 0
+        },
+        {
+          "name": "TypeScript",
+          "pct": 16,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/10up/classifai/releases/tag/3.9.1",
+          "name": "3.9.1"
+        },
+        {
+          "url": "https://github.com/10up/classifai/releases/tag/3.9.0",
+          "name": "3.9.0"
+        },
+        {
+          "url": "https://github.com/10up/classifai/releases/tag/ci-artifacts",
+          "name": "ci-artifacts"
+        },
+        {
+          "url": "https://github.com/10up/classifai/releases/tag/3.8.0",
+          "name": "3.8.0"
+        },
+        {
+          "url": "https://github.com/10up/classifai/releases/tag/3.7.1",
+          "name": "3.7.1"
+        }
+      ],
+      "topics": [
+        "wordpress",
+        "wordpress-plugin",
+        "ai",
+        "machine-learning",
+        "ibm-watson",
+        "microsoft-azure",
+        "ml",
+        "artificial-intelligence",
+        "content-tagging",
+        "classification",
+        "language-processing",
+        "computer-vision"
+      ],
+      "forks": 64,
+      "issues": 116,
+      "watchers": 73,
       "addedAt": "2026-07-15T22:28:32.964967+00:00"
     },
     {
@@ -506,13 +589,13 @@
       "fullName": "woosignal/flutter-woocommerce-app",
       "category": "Templates",
       "relation": "listed",
-      "stars": 712,
+      "stars": 710,
       "author": "woosignal",
       "avatar": "https://avatars.githubusercontent.com/u/40471622?v=4",
       "desc": "Woosignal/flutter-woocommerce-app is a Flutter template that connects to WooCommerce stores, enabling rapid creation of iOS and Android apps without coding.",
       "demo": "https://woosignal.com",
       "repoUrl": "https://github.com/woosignal/flutter-woocommerce-app",
-      "long1": "WooCommerce App template that uses Flutter. Integrated to work with WooCommerce stores, connect and create an IOS and Android app from Flutter for IOS and Android. Maintained by woosignal on GitHub, where it has earned 712 stars from the community.",
+      "long1": "WooCommerce App template that uses Flutter. Integrated to work with WooCommerce stores, connect and create an IOS and Android app from Flutter for IOS and Android. Maintained by woosignal on GitHub, where it has earned 710 stars from the community.",
       "long2": "It's actively developed around flutter, woocommerce, app, and is a solid reference for anyone building with these tools.",
       "descriptionMd": "# Introduction\nflutter-woocommerce-app is a ready-made Flutter template that lets you create native iOS and Android shopping apps for e-commerce stores. The template connects to WooSignal’s backend services, providing a full storefront experience without writing code. It targets store owners and developers who want a quick launch on the App Store or Google Play with features such as push notifications, multi-currency support, and one-page checkout.\n\n# Key Features\n- **Cross-platform UI** – Responsive layouts that look consistent on iPhone, iPad, Android phones, and tablets.  \n- **Push Notifications** – Built-in support for order updates, new product alerts, and marketing messages.  \n- **Multi-currency & Language** – Configure currencies and languages directly from the app settings; supports all major options.  \n- **Fast Checkout** – One-page checkout flow with integrated payment gateways: Stripe, PayPal, Cash on Delivery, RazorPay, and custom gateways.  \n- **Wishlist** – Users can save products for later, increasing engagement and repeat purchases.  \n- **Team Collaboration** – Invite team members to manage app settings, notifications, and content without code changes.  \n- **Secure Data Handling** – Implements current security practices to protect customer information.  \n- **Documentation & Support** – Comprehensive guides and responsive technical support from the WooSignal team.\n\n# Ecosystem and Community\nThe template integrates with WooSignal’s plugin ecosystem, including:\n- **WooGym** – Fitness-center app template.\n- **ShopLot** – Marketplace template for multiple vendors.\n- **WP Json Api** – API layer that exposes store data to the Flutter front end.\nDocumentation is available online, covering setup, customization, and publishing workflows. The WooSignal team offers technical assistance and can publish apps within two weeks on request.\n\n# Use Cases\n- **E-commerce Store Owners** – Quickly launch a mobile app for an existing online shop without hiring developers.  \n- **Developers & Agencies** – Deploy branded iOS/Android storefronts using the template as a starting point, then extend with custom features.  \n- **Multi-vendor Platforms** – Use the ShopLot template to create a marketplace app where vendors manage their own listings.  \n- **Fitness Businesses** – Apply the WooGym template to provide class schedules, booking, and member management on mobile devices.",
       "stack": [
@@ -582,101 +665,18 @@
       "addedAt": "2026-07-15T22:28:32.964967+00:00"
     },
     {
-      "slug": "classifai",
-      "name": "classifai",
-      "fullName": "10up/classifai",
-      "category": "AI & ML",
-      "relation": "built",
-      "stars": 711,
-      "author": "10up",
-      "avatar": "https://avatars.githubusercontent.com/u/3358927?v=4",
-      "desc": "ClassifAI is an open-source WordPress plugin that adds modular AI features—writing assistance, image generation, smart recommendations, and media management—letting site owners choose providers, control usage, and extend functionality for enterprise workflows.",
-      "demo": "https://classifaiplugin.com",
-      "repoUrl": "https://github.com/10up/classifai",
-      "long1": "Supercharge WordPress Content Workflows and Engagement with Artificial Intelligence. Maintained by 10up on GitHub, where it has earned 711 stars from the community.",
-      "long2": "It's actively developed around wordpress, wordpress-plugin, ai, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction\nClassifAI is an open-source AI plugin that adds enterprise-ready artificial intelligence features to content management workflows. It lets site owners generate and edit text, create media assets, recommend related content, and manage AI usage through a single dashboard. Designed for editors, marketers, and developers who need scalable AI tools without leaving their publishing platform, ClassifAI supports multiple cloud providers such as OpenAI, Azure, Google Gemini, IBM Watson, and local models via Ollama.\n\n# Key Features\n- **Writing assistance** – Generate title suggestions, excerpts, key-takeaway blocks, or full drafts in the editor. Users can choose from OpenAI, Azure, Gemini, x.AI Grok, or run a local model with Ollama.  \n- **Imagery and media management** – Create featured images directly in the editor using DALL·E, Imagen, Together AI, or self-hosted models. The plugin automatically adds alt text, smart-crops thumbnails, tags media in the library, transcribes audio, and converts speech to text with ElevenLabs or Amazon Polly.  \n- **Audience recommendations** – Deliver smart reading paths based on page content or 404 URLs to keep visitors engaged. Classification and discovery features surface relevant posts or products.  \n- **Enterprise controls** – Choose AI providers per feature, roll out by role, user, or site, tune prompts, track usage and spend, and extend functionality with custom code. All settings are available in a single admin page.  \n- **Security hardening and bot protection** – Block AI scraping bots, filter credentials, and enforce OpenAI usage limits and thresholds.  \n\n# Ecosystem and Community\nClassifAI integrates with major AI services: OpenAI, Azure AI, Google Gemini, x.AI Grok, IBM Watson, Amazon Polly, ElevenLabs, Together AI, Stable Diffusion, and local Ollama installations. The plugin is released under the GPL license and includes comprehensive documentation on configuration, prompt tuning, and usage monitoring. A dedicated support channel exists for enterprise deployments, and the project maintains an active issue tracker for feature requests and bug reports.\n\n# Use Cases\n- **Content creation teams** can draft articles faster by generating full page outlines or refining paragraphs in real time.  \n- **Marketing departments** can produce consistent brand voice across posts while automatically generating SEO-friendly titles and excerpts.  \n- **Media managers** can generate high-quality images, add descriptive alt text, and organize media assets without leaving the editor.  \n- **E-commerce sites** benefit from on-page recommendation engines that surface related products or blog posts based on current content or broken links.  \n- **Accessibility specialists** use automated transcription and text-to-speech features to make audio content available for all users.",
-      "stack": [
-        "PHP",
-        "Wordpress",
-        "Wordpress Plugin",
-        "Ai",
-        "Machine Learning"
-      ],
-      "updated": "4 months ago",
-      "pushedAt": "2026-08-06T16:21:14+00:00",
-      "license": "GPL-2.0",
-      "langs": [
-        {
-          "name": "PHP",
-          "pct": 65,
-          "size": 0
-        },
-        {
-          "name": "JavaScript",
-          "pct": 19,
-          "size": 0
-        },
-        {
-          "name": "TypeScript",
-          "pct": 16,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/10up/classifai/releases/tag/3.9.0",
-          "name": "3.9.0"
-        },
-        {
-          "url": "https://github.com/10up/classifai/releases/tag/ci-artifacts",
-          "name": "ci-artifacts"
-        },
-        {
-          "url": "https://github.com/10up/classifai/releases/tag/3.8.0",
-          "name": "3.8.0"
-        },
-        {
-          "url": "https://github.com/10up/classifai/releases/tag/3.7.1",
-          "name": "3.7.1"
-        },
-        {
-          "url": "https://github.com/10up/classifai/releases/tag/3.7.0",
-          "name": "3.7.0"
-        }
-      ],
-      "topics": [
-        "wordpress",
-        "wordpress-plugin",
-        "ai",
-        "machine-learning",
-        "ibm-watson",
-        "microsoft-azure",
-        "ml",
-        "artificial-intelligence",
-        "content-tagging",
-        "classification",
-        "language-processing",
-        "computer-vision"
-      ],
-      "forks": 64,
-      "issues": 116,
-      "watchers": 73,
-      "addedAt": "2026-07-15T22:28:32.964967+00:00"
-    },
-    {
       "slug": "intervention",
       "name": "intervention",
       "fullName": "darrenjacoby/intervention",
       "category": "Libraries",
       "relation": "works",
-      "stars": 640,
+      "stars": 639,
       "author": "darrenjacoby",
       "avatar": "https://avatars.githubusercontent.com/u/15921694?u=62b14fcb2d053e3d0e8d82d83c4d7faf90700c58&v=4",
       "desc": "Intervention is a WordPress plugin that lets developers configure wp-admin and application settings from a single PHP config file, enabling role-based UI customization and streamlined site configuration.",
       "demo": null,
       "repoUrl": "https://github.com/darrenjacoby/intervention",
-      "long1": "WordPress plugin to configure wp-admin and application state using a single config file. Maintained by darrenjacoby on GitHub, where it has earned 640 stars from the community.",
+      "long1": "WordPress plugin to configure wp-admin and application state using a single config file. Maintained by darrenjacoby on GitHub, where it has earned 639 stars from the community.",
       "long2": "It's actively developed around wordpress, wordpress-admin, wordpress-plugin, and is a solid reference for anyone building with these tools.",
       "descriptionMd": "# Introduction\nIntervention is a PHP-based configuration tool that lets you manage both the WordPress admin interface and core application settings from a single file. Designed for developers who prefer code-first workflows, it replaces manual changes in the dashboard with declarative arrays that can be version controlled. The plugin works on any site running PHP ≥ 7.4 and integrates smoothly with Composer or WP-CLI installations.\n\n# Key Features\n- **Single-file configuration** – Place `config/intervention.php` (or `intervention.php` in a theme root) to return an array that defines both admin tweaks and application options.\n- **Admin component removal** – Specify which dashboard elements should disappear for particular roles or users using dot notation (`wp-admin.$role|$username`). Supported role shortcuts include `all`, `administrator`, `editor`, etc.\n- **Role-based customization** – Combine multiple roles with a pipe operator, e.g., `editor|author`, to target several groups at once.\n- **Application option control** – Define WordPress settings such as site title, tagline, permalink structure, and more under an `application` key. Changes become read-only in the admin UI, preventing accidental edits.\n- **Export helper** – A Tools→Intervention menu item lets you generate a configuration file from the current database state, simplifying migration or backup workflows.\n- **WooCommerce support** – The plugin’s topic list includes WooCommerce, allowing developers to manage e-commerce related settings through the same config system.\n- **Composer and WP-CLI ready** – Install with `composer require wpackagist-plugin/intervention` or `wp plugin install intervention --activate`, making it easy to add to automated deployment pipelines.\n\n# Ecosystem and Community\nIntervention is distributed as a WordPress plugin, but its architecture is independent of the core platform. It relies on standard PHP and the WordPress API for applying settings, and can be combined with other plugins that expose configuration options through the same array structure. Documentation is organized into Markdown files covering each admin component (e.g., `common.adminbar.md`, `posts.categories.all.md`) and application area (`application/theme.md`, `application/posts.md`). The plugin’s GitHub repository hosts a comprehensive README, a logo SVG, and a `.github` folder with configuration examples and quick-reference guides. Community interaction occurs through the WordPress.org plugin page, where users can report issues or request enhancements.",
       "stack": [
@@ -739,12 +739,12 @@
       "stars": 616,
       "author": "imranhsayed",
       "avatar": "https://avatars.githubusercontent.com/u/11497423?v=4",
-      "desc": "The Gatsby WooCommerce Theme provides a ready-made Gatsby theme that integrates with WooCommerce to build e-commerce sites powered by WordPress and.",
+      "desc": "gatsby-woocommerce-themes is a Gatsby theme for developers who want a WordPress/WooCommerce storefront, built with JavaScript, Gatsby Theme and WP-GraphQL.",
       "demo": "https://gatsby-woocommerce-theme.netlify.app/",
       "repoUrl": "https://github.com/imranhsayed/gatsby-woocommerce-themes",
       "long1": "⚡ A Gatsby Theme for WooCommerce E-commerce site Gatsby WooCommerce WordPress. Maintained by imranhsayed on GitHub, where it has earned 616 stars from the community.",
       "long2": "It's actively developed around gatsby-woocommerce-theme, gatsby-theme, gatsby-themes, and is a solid reference for anyone building with these tools.",
-      "descriptionMd": "# Introduction  \ngatsby-woocommerce-themes is a Gatsby theme that connects a headless e-commerce storefront to WooCommerce data via GraphQL. It lets developers build fast, static sites that display products, categories, and checkout flows while keeping the backend in WordPress/WooCommerce. The theme targets React developers who want a modern JAMstack experience for online stores.\n\n# Key Features  \n- **GraphQL integration**: Pull product, category, and order data from WooCommerce using WP-GraphQL queries.  \n- **Static site generation**: Gatsby builds pages at build time, delivering low-latency storefronts.  \n- **React component architecture**: Customizable components for product listings, cart, and checkout that can be extended or replaced.  \n- **SEO support**: Built-in Yoast SEO integration ensures meta tags and structured data are generated automatically.  \n- **Theme customization**: Theme configuration options allow styling changes without editing code, enabling quick brand adaptation.",
+      "descriptionMd": "# Introduction\ngatsby-woocommerce-themes is a Gatsby theme that connects a headless e-commerce storefront to WooCommerce data via GraphQL. It is built for React developers who want a WordPress/WooCommerce backend behind a fast JAMstack frontend, using the Gatsby Theme and WP-GraphQL stack. It works by querying WooCommerce product, category, and order data through WP-GraphQL at build time, then using Gatsby to generate static pages for the storefront, while checkout flows and content stay manageable from the WordPress admin.\n\n# Key Features\n- **GraphQL integration**: Pulls product, category, and order data from WooCommerce using WP-GraphQL queries, so the frontend stays in sync with the WordPress backend.\n- **Static site generation**: Gatsby builds pages at build time, giving storefronts low-latency page loads instead of client-side data fetching.\n- **React component architecture**: Ships customizable components for product listings, cart, and checkout that developers can extend or replace to match their brand.\n- **SEO support**: Includes Yoast SEO integration in the repository, intended to carry meta tags and structured data from WordPress into the generated pages.\n- **Theme customization**: Exposes theme configuration options for styling changes without editing code, for quicker brand adaptation.\n\n# Ecosystem and Community\ngatsby-woocommerce-themes is maintained by imranhsayed and released under the MIT license, which permits free use, modification, and redistribution. It was last updated in September 2026 and has more than 600 GitHub stars as of December 2026, putting it among the more established Gatsby WooCommerce themes. The project is tagged under topics including gatsby-woocommerce-theme, gatsby-theme, wp-graphql, woocommerce, yoast-seo, wordpress, reactjs, apollo, graphql, and hacktoberfest, reflecting its position at the intersection of the Gatsby and WordPress/WooCommerce ecosystems. It is listed in the WordPress gallery on MadeWithWhat alongside other E-commerce category projects, and contributors can get involved through its hacktoberfest participation. The live demo is available at gatsby-woocommerce-theme.netlify.app for anyone evaluating the theme before adopting it.\n\n# Use Cases\nDevelopers use gatsby-woocommerce-themes to build headless storefronts that keep product and order management in WooCommerce while serving a statically generated Gatsby frontend to shoppers. Teams migrating a WordPress/WooCommerce store to JAMstack use it as a starting theme, customizing the React components for product listings, cart, and checkout rather than building that layer from scratch. Because it integrates WP-GraphQL and Apollo, it is also used as a reference implementation for querying WordPress content with GraphQL in a React app. The Yoast SEO integration in the repository makes it a candidate for stores where search visibility from the existing WordPress SEO setup needs to carry over to the new frontend. Its theme configuration options also support quick restyling for agencies building several similar storefronts off the same base.",
       "stack": [
         "JavaScript",
         "Gatsby Woocommerce Theme",
@@ -803,7 +803,9 @@
       "forks": 286,
       "issues": 56,
       "watchers": 17,
-      "addedAt": "2026-07-15T22:28:32.964967+00:00"
+      "addedAt": "2026-07-15T22:28:32.964967+00:00",
+      "seoTitle": "gatsby-woocommerce-themes: WordPress E-commerce Theme",
+      "seoDescription": "gatsby-woocommerce-themes lets developers build fast static WooCommerce storefronts on WordPress using Gatsby and GraphQL."
     },
     {
       "slug": "nextjs-woocommerce",
@@ -894,13 +896,13 @@
       "fullName": "Automattic/sensei",
       "category": "Apps",
       "relation": "built",
-      "stars": 591,
+      "stars": 601,
       "author": "Automattic",
       "avatar": "https://avatars.githubusercontent.com/u/887802?v=4",
       "desc": "Sensei LMS is a WordPress plugin that lets users create, manage, and sell online courses, lessons, and quizzes with interactive content such as videos, flashcards, and AI-powered chats.",
       "demo": "https://senseilms.com",
       "repoUrl": "https://github.com/Automattic/sensei",
-      "long1": "Sensei LMS - Online Courses, Quizzes, & Learning. Maintained by Automattic on GitHub, where it has earned 591 stars from the community.",
+      "long1": "Sensei LMS - Online Courses, Quizzes, & Learning. Maintained by Automattic on GitHub, where it has earned 601 stars from the community.",
       "long2": "It's actively developed around sensei, php, wordpress, and is a solid reference for anyone building with these tools.",
       "descriptionMd": "# Introduction\nSensei LMS is a WordPress plugin that turns any WordPress site into an online learning platform. It lets educators, coaches, and businesses create courses, lessons, and quizzes without writing code. The plugin focuses on interactive content such as videos, flashcards, image hotspots, and automated quiz feedback to keep students engaged.\n\n# Key Features\n- **Course creation**: Build courses with a familiar WordPress editor and drag-and-drop lesson blocks.\n- **Interactive lessons**: Add videos, flashcards, quizzes, and image hotspots directly into lessons.\n- **Quizzes & assessments**: Create multiple-choice, true/false, or open-ended quizzes with instant feedback.\n- **Groups & cohorts**: Organize students into groups for cohort-based learning or private classes.\n- **WooCommerce integration**: Sell courses through one-time payments, subscriptions, or memberships using WooCommerce.\n- **Course templates and themes**: Use prebuilt layouts or fully customize the look with WordPress themes.\n- **AI enhancements (Sensei Pro)**: Real-time chat assistants, AI-generated content suggestions, and cohort management tools.\n\n# Ecosystem and Community\nSensei LMS is developed by Automattic, the team behind WordPress.com, WooCommerce, and Jetpack. It integrates natively with WooCommerce for e-commerce features and supports full site editing through WordPress themes. Documentation is available on the Sensei website under a dedicated Docs section, covering installation, course creation, and advanced settings. The plugin’s community includes forums and support channels where users share tutorials and best practices.\n\n# Use Cases\n- **Online academies**: Educators can launch certification programs or skill-based courses with interactive videos and quizzes.\n- **Corporate training**: Companies use Sensei to deliver internal training modules, track employee progress, and generate reports.\n- **Coaching services**: Coaches create structured lesson plans, sell access via subscriptions, and manage client cohorts.\n- **Creative workshops**: Artists and designers publish art courses with flashcards and image hotspots to illustrate techniques.",
       "stack": [
@@ -909,18 +911,18 @@
         "Wordpress",
         "Lms"
       ],
-      "updated": "4 months ago",
-      "pushedAt": "2026-08-11T16:43:10+00:00",
+      "updated": "yesterday",
+      "pushedAt": "2026-12-09T10:10:32+00:00",
       "license": "GPL-2.0",
       "langs": [
         {
           "name": "PHP",
-          "pct": 84,
+          "pct": 85,
           "size": 0
         },
         {
           "name": "JavaScript",
-          "pct": 13,
+          "pct": 12,
           "size": 0
         },
         {
@@ -931,24 +933,24 @@
       ],
       "versions": [
         {
-          "url": "https://github.com/Automattic/sensei/releases/tag/version/4.26.2",
-          "name": "version/4.26.2"
+          "url": "https://github.com/Automattic/sensei/releases/tag/version/4.29.0",
+          "name": "version/4.29.0"
         },
         {
-          "url": "https://github.com/Automattic/sensei/releases/tag/version/4.26.1",
-          "name": "version/4.26.1"
+          "url": "https://github.com/Automattic/sensei/releases/tag/version/4.28.0",
+          "name": "version/4.28.0"
         },
         {
-          "url": "https://github.com/Automattic/sensei/releases/tag/version/4.26.0",
-          "name": "version/4.26.0"
+          "url": "https://github.com/Automattic/sensei/releases/tag/version/4.27.0",
+          "name": "version/4.27.0"
         },
         {
-          "url": "https://github.com/Automattic/sensei/releases/tag/ci-playground-artifacts",
-          "name": "ci-playground-artifacts"
+          "url": "https://github.com/Automattic/sensei/releases/tag/version/4.26.4",
+          "name": "version/4.26.4"
         },
         {
-          "url": "https://github.com/Automattic/sensei/releases/tag/version/4.25.2",
-          "name": "version/4.25.2"
+          "url": "https://github.com/Automattic/sensei/releases/tag/version/4.26.3",
+          "name": "version/4.26.3"
         }
       ],
       "topics": [
