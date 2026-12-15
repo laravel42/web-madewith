@@ -1,92 +1,447 @@
 ---
-// Dev-only control panel (injected by astro.config.mjs under `astro dev`).
+// Dev-only control panel (injected by astro.config.mjs under `astro dev`): the background jobs
+// (src/admin/api/dev-actions.mjs JOBS), grouped by what they do, with what each run costs or
+// touches, its last run and the ones running now with their progress. Every run's log is on
+// the Logs section's Jobs tab (/admin/logs/jobs/, job-runs.astro).
+// Design: the "Jobs" canvas (claude.ai/artifact/L4GJbnuAiUrmY8qUUVm4bV).
 import AdminLayout from "../layouts/AdminLayout.astro";
 import { JOBS } from "../api/dev-actions.mjs";
+import { BADGES, JOB_NAMES, JOB_SECTIONS } from "../lib/jobs-view";
+import { icon } from "../lib/icons";
 
-const groups = new Map<string, Array<[string, (typeof JOBS)[keyof typeof JOBS]]>>();
-for (const [id, job] of Object.entries(JOBS)) {
-  if (!groups.has(job.group)) groups.set(job.group, []);
-  groups.get(job.group)!.push([id, job]);
-}
+const count = (id: string) => JOB_SECTIONS.find((s) => s.id === id)!.subs.reduce((n, sub) => n + sub.rows.length, 0);
+const total = JOB_SECTIONS.reduce((n, s) => n + count(s.id), 0);
+// Each row's confirmation text, from the catalog (paid runs say what they cost).
+const confirmOf = (ids: string[]) => (JOBS as Record<string, { confirm?: string }>)[ids[0]]?.confirm ?? "";
 ---
 
-<AdminLayout title="Jobs" eyebrow="Automation" active="jobs">
-  <p style="margin:0 0 18px; color:var(--muted-foreground); font-size:14px; max-width:780px;">
-    Each job runs in the background as its own systemd user service, so it keeps going if the dev server
-    restarts. Its output streams below and stays in workers/logs/jobs/.
-  </p>
+<AdminLayout title="Jobs" eyebrow="Automation" description="Background tasks for the catalog, SEO and publishing. Each runs as its own service, so it keeps going if the dev server restarts." active="jobs">
+  <Fragment slot="actions">
+    <a class="dv-button" href="/admin/logs/jobs/">Run history and logs</a>
+  </Fragment>
+  <section id="running" class="jb-running" aria-labelledby="running-title" hidden>
+    <div class="jb-running-head">
+      <h2 id="running-title"><span class="jb-dot" aria-hidden="true"></span><span id="running-count">Running now</span></h2>
+      <span class="jb-muted">Updates every 3 seconds</span>
+    </div>
+    <div id="running-list"></div>
+  </section>
 
-  <div class="dv-jobs">
-    {[...groups].map(([group, jobs]) => (
-      <section class="mw-card dv-job-group">
-        <div class="dv-stat-label" style="margin-bottom:10px;">{group}</div>
-        {jobs.map(([id, job]) => (
-          <div class="dv-job" id={`job-${id}`}>
-            <span>{job.label}</span>
-            {job.param === "video" ? (
-              <button class="dv-btn" data-action="job-start" data-job={id} data-prompt="YouTube video id (11 characters)" data-prompt-into="param">Run…</button>
-            ) : job.param === "brief" ? (
-              <a class="dv-btn" href="/admin/blog/?write=1">Write…</a>
-            ) : job.param === "count" ? (
-              <button class="dv-btn" data-action="job-start" data-job={id} data-prompt="How many articles (1-10)?" data-prompt-default="3" data-prompt-into="param">Run…</button>
-            ) : (
-              <button class={`dv-btn ${job.confirm ? "dv-stop" : ""}`} data-action="job-start" data-job={id} data-confirm={job.confirm}>Run</button>
-            )}
-          </div>
-        ))}
-      </section>
-    ))}
+  <div class="jb-toolbar">
+    <nav class="jb-tabs" aria-label="Job groups">
+      <button type="button" data-tab="all" aria-pressed="true">All <span>{total}</span></button>
+      {JOB_SECTIONS.map((s) => <button type="button" data-tab={s.id} aria-pressed="false">{s.title} <span>{count(s.id)}</span></button>)}
+    </nav>
+    <label class="jb-search">
+      <Fragment set:html={icon("search", "size-4")} />
+      <span class="sr-only">Find a job</span>
+      <input type="search" id="job-search" placeholder="Find a job" autocomplete="off" />
+    </label>
   </div>
 
-  <div class="dv-grid jobs-panels" style="margin-top:22px;">
-    <section class="mw-card overflow-hidden">
-      <div class="mw-card-head"><strong>History</strong></div>
-      <div class="overflow-x-auto mw-scroll jobs-scroll">
-        <table class="mw-table"><thead><tr><th>Started</th><th>Job</th><th>State</th></tr></thead><tbody id="job-rows"></tbody></table>
+  {JOB_SECTIONS.map((section) => (
+    <section class="jb-card jb-section" id={section.id} data-section={section.id}>
+      <header class="jb-card-head">
+        <h2>{section.title}</h2>
+        <span class="jb-muted">{section.note}</span>
+      </header>
+      {section.subs.map((sub) => (
+        <div class="jb-sub">
+          {sub.label && <div class="jb-sub-label">{sub.label}</div>}
+          {sub.rows.map((row) => (
+            <div class="jb-row" data-ids={row.ids.join(" ")} data-search={`${row.name} ${row.detail} ${row.badges.map((b) => BADGES[b].text).join(" ")}`.toLowerCase()}>
+              <div class="jb-name">
+                <span class="jb-title">{row.name}</span>
+                <span class="jb-detail">{row.detail}</span>
+              </div>
+              <div class="jb-badges">
+                {row.badges.map((b) => <span class={`jb-badge is-${BADGES[b].tone}`}>{BADGES[b].text}</span>)}
+              </div>
+              <div class="jb-last" data-last>
+                <span class="jb-last-state">—</span>
+                <span class="jb-last-when"></span>
+              </div>
+              <div class="jb-act">
+                {row.kind === "brief" ? (
+                  <a class="jb-btn" href="/admin/blog/?write=1">Write…</a>
+                ) : (
+                  <button type="button" class={`jb-btn ${row.kind === "deploy" ? "is-deploy" : ""}`} data-run={row.ids[0]} data-kind={row.kind ?? ""}
+                    data-name={row.name} data-confirm={confirmOf(row.ids)}>
+                    {row.kind === "deploy" ? "Deploy…" : row.kind === "nightly" || row.kind === "video" ? "Run…" : "Run"}
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      ))}
+    </section>
+  ))}
+  <p id="no-jobs" class="jb-muted jb-empty" hidden>No job matches your search.</p>
+
+  <dialog id="job-dialog" class="jb-dialog" aria-labelledby="dlg-title">
+    <form method="dialog" class="jb-dialog-box">
+      <div class="jb-dialog-body">
+        <span id="dlg-badge" class="jb-badge is-deploy" hidden>Deploys to madewithwhat.net</span>
+        <h2 id="dlg-title"></h2>
+        <p id="dlg-text"></p>
+        <dl id="dlg-facts" class="jb-facts" hidden></dl>
+        <div id="dlg-warn" class="jb-warn" hidden>
+          <Fragment set:html={icon("triangle-alert", "size-4")} />
+          <span id="dlg-warn-text"></span>
+        </div>
+        <label id="dlg-check" class="jb-check" hidden>
+          <input type="checkbox" id="dlg-check-box" />
+          <span><span id="dlg-check-label"></span><span id="dlg-check-note" class="jb-muted"></span></span>
+        </label>
+        <label id="dlg-input" class="jb-field" hidden>
+          <span id="dlg-input-label"></span>
+          <input type="text" id="dlg-input-box" autocomplete="off" spellcheck="false" />
+        </label>
       </div>
-    </section>
-    <section class="mw-card overflow-hidden">
-      <div class="mw-card-head"><strong>Log</strong><span id="job-log-title" style="font-size:12px; color:var(--muted-foreground);">pick a job</span></div>
-      <pre id="job-log" class="dv-log"></pre>
-      <pre id="action-output" class="dv-out"></pre>
-    </section>
-  </div>
+      <div class="jb-dialog-foot">
+        <button type="submit" value="cancel" class="jb-btn" id="dlg-cancel">Cancel</button>
+        <button type="submit" value="ok" class="jb-btn is-primary" id="dlg-ok">Run</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="application/json" id="job-names" set:html={JSON.stringify(JOB_NAMES)} />
 </AdminLayout>
 
 <script>
-  import { devCall, esc, followJob, wireActionButtons } from "../scripts/dev-actions";
+  import { devCall, esc, toast } from "../scripts/dev-actions";
 
-  const stateClass: Record<string, string> = { ok: "dv-pill-ok", failed: "dv-pill-bad", running: "dv-pill-warn", stopped: "dv-pill-info" };
-  async function refresh() {
-    const { jobs } = await devCall("jobs", undefined, "GET");
-    document.getElementById("job-rows")!.innerHTML = jobs.length
-      ? jobs
-          .map((j: { unit: string; label: string; started: string; state: string; exit: number | null }) =>
-            `<tr><td class="mw-num" style="white-space:nowrap;">${esc(j.started.replace("T", " ").slice(0, 19))}</td><td><a href="#" data-follow="${esc(j.unit)}" data-label="${esc(j.label)}" style="color:var(--foreground); font-weight:600;">${esc(j.label)}</a></td><td><span class="dv-pill ${stateClass[j.state] ?? ""}">${esc(j.state)}${j.exit ? ` (${j.exit})` : ""}</span></td></tr>`)
-          .join("")
-      : `<tr><td colspan="3" style="color:var(--muted-foreground);">No jobs yet.</td></tr>`;
+  type Progress = { done?: number; total?: number; saved?: number; held?: number; notBetter?: number; failed?: number; minutesLeft?: number; credits?: number; lastLine?: string };
+  type Job = { unit: string; job: string; label: string; started: string; state: "ok" | "failed" | "running" | "stopped"; exit: number | null; ended: number | null; progress?: Progress };
+  const NAMES = JSON.parse(document.getElementById("job-names")!.textContent || "{}") as Record<string, string>;
+  const nameOf = (j: Job) => NAMES[j.job] ?? j.label;
+  const n = (v: number) => v.toLocaleString("en-US");
+  const STATE = { ok: ["Done", "is-ok"], failed: ["Failed", "is-bad"], running: ["Running", "is-run"], stopped: ["Stopped", "is-off"] } as const;
+
+  function when(iso: string | number) {
+    const d = new Date(iso), now = new Date();
+    const time = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    const days = Math.round((new Date(now.toDateString()).getTime() - new Date(d.toDateString()).getTime()) / 864e5);
+    return days === 0 ? `today ${time}` : days === 1 ? `yesterday ${time}` : `${d.toLocaleDateString("en-GB", { day: "numeric", month: "short" })} ${time}`;
   }
-  document.getElementById("job-rows")!.addEventListener("click", (e) => {
-    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-follow]");
-    if (!a) return;
-    e.preventDefault();
-    followJob(a.dataset.follow!, a.dataset.label);
+  function took(ms: number) {
+    const m = Math.round(ms / 60000);
+    if (ms < 60000) return `${Math.max(1, Math.round(ms / 1000))} s`;
+    return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
+  }
+
+  // ── running now, last runs and history: one poll for all three ──
+  let jobs: Job[] = [];
+  async function refresh() {
+    try { jobs = (await devCall("jobs", undefined, "GET", "?limit=1000")).jobs; } catch { return; }
+    drawRunning();
+    drawLastRuns();
+  }
+
+  function drawRunning() {
+    const running = jobs.filter((j) => j.state === "running");
+    const box = document.getElementById("running")!;
+    box.hidden = !running.length;
+    document.getElementById("running-count")!.textContent = `Running now · ${running.length}`;
+    document.getElementById("running-list")!.innerHTML = running.map((j) => {
+      const p = j.progress ?? {};
+      const pct = p.total ? Math.min(100, (100 * (p.done ?? 0)) / p.total) : null;
+      const counts = [
+        p.saved != null ? `<span><strong class="jb-good">${n(p.saved)}</strong> saved</span>` : "",
+        p.held ? `<span>${n(p.held)} held back</span>` : "",
+        p.notBetter ? `<span>${n(p.notBetter)} not better</span>` : "",
+        p.failed ? `<span>${n(p.failed)} failed</span>` : "",
+        p.credits != null ? `<span class="jb-muted">${p.credits.toFixed(1)} Kiro credits</span>` : "",
+      ].filter(Boolean).join("");
+      return `<div class="jb-run">
+        <div class="jb-run-main">
+          <div class="jb-run-title"><strong>${esc(nameOf(j))}</strong><span class="jb-muted">${esc(j.label)} · started ${esc(when(j.started))}, running ${esc(took(Date.now() - Date.parse(j.started)))}</span></div>
+          ${pct !== null ? `<div class="jb-progress"><div class="jb-bar" role="progressbar" aria-label="Progress" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct.toFixed(1)}%"></span></div>
+            <span class="jb-num">${n(p.done ?? 0)} / ${n(p.total!)}</span>${p.minutesLeft != null ? `<span class="jb-muted">about ${p.minutesLeft} min left</span>` : ""}</div>` : ""}
+          ${counts ? `<div class="jb-counts">${counts}</div>` : ""}
+          ${p.lastLine ? `<code class="jb-lastline">${esc(p.lastLine)}</code>` : ""}
+        </div>
+        <div class="jb-run-act">
+          <a class="jb-btn is-primary" href="${esc(logUrl(j.unit))}">Open log</a>
+          <button type="button" class="jb-btn" data-stop="${esc(j.unit)}" data-stop-name="${esc(nameOf(j))}">Stop</button>
+        </div>
+      </div>`;
+    }).join("");
+    const nav = document.querySelector('a[href="/admin/jobs/"] .mw-nav-badge, a[href="/admin/jobs/"] [data-count]');
+    if (nav) nav.textContent = running.length ? `${running.length} running` : "";
+  }
+
+  function drawLastRuns() {
+    document.querySelectorAll<HTMLElement>(".jb-row").forEach((row) => {
+      const ids = (row.dataset.ids || "").split(" ");
+      const j = jobs.find((x) => ids.includes(x.job));
+      const state = row.querySelector<HTMLElement>(".jb-last-state")!, at = row.querySelector<HTMLElement>(".jb-last-when")!;
+      const btn = row.querySelector<HTMLButtonElement>("button[data-run]");
+      if (!j) { state.textContent = "Never run"; state.className = "jb-last-state is-never"; at.textContent = ""; }
+      else {
+        const [text, cls] = STATE[j.state];
+        state.textContent = j.state === "failed" && j.exit ? `${text} (${j.exit})` : text;
+        state.className = `jb-last-state ${cls}`;
+        at.textContent = j.state === "running" && j.progress?.total ? `${Math.round((100 * (j.progress.done ?? 0)) / j.progress.total)}%${j.progress.minutesLeft != null ? ` · ${j.progress.minutesLeft} min left` : ""}` : when(j.started);
+      }
+      // A running job's button opens its log instead of starting a second copy.
+      if (btn) {
+        const live = j?.state === "running";
+        btn.dataset.liveUnit = live ? j!.unit : "";
+        btn.classList.toggle("is-busy", live);
+        btn.textContent = live ? "Open log" : btn.dataset.kind === "deploy" ? "Deploy…" : btn.dataset.kind === "nightly" || btn.dataset.kind === "video" ? "Run…" : "Run";
+      }
+    });
+  }
+
+  // A run's log is on the Logs section's Jobs tab.
+  const logUrl = (unit: string) => `/admin/logs/jobs/?follow=${encodeURIComponent(unit)}`;
+  const openLog = (unit: string) => { location.href = logUrl(unit); };
+
+  // ── the dialog: confirmations, deploys, the nightly choice and a video id ──
+  const dlg = document.getElementById("job-dialog") as HTMLDialogElement;
+  const $ = (id: string) => document.getElementById(id)!;
+  type Ask = { title: string; text: string; ok: string; deploy?: boolean; facts?: Array<[string, string, boolean?]>; warn?: string;
+    check?: { label: string; note: string; checked: boolean }; input?: { label: string; placeholder: string } };
+  function ask(a: Ask): Promise<{ checked: boolean; value: string } | null> {
+    $("dlg-title").textContent = a.title;
+    $("dlg-text").textContent = a.text;
+    $("dlg-badge").hidden = !a.deploy;
+    $("dlg-ok").textContent = a.ok;
+    $("dlg-ok").classList.toggle("is-deploy-solid", !!a.deploy);
+    const facts = $("dlg-facts");
+    facts.hidden = !a.facts?.length;
+    facts.innerHTML = (a.facts ?? []).map(([k, v, warn]) => `<dt>${esc(k)}</dt><dd class="${warn ? "jb-amber" : ""}">${esc(v)}</dd>`).join("");
+    $("dlg-warn").hidden = !a.warn;
+    $("dlg-warn-text").textContent = a.warn ?? "";
+    $("dlg-check").hidden = !a.check;
+    $("dlg-check-label").textContent = a.check?.label ?? "";
+    $("dlg-check-note").textContent = a.check?.note ?? "";
+    ($("dlg-check-box") as HTMLInputElement).checked = !!a.check?.checked;
+    $("dlg-input").hidden = !a.input;
+    $("dlg-input-label").textContent = a.input?.label ?? "";
+    const input = $("dlg-input-box") as HTMLInputElement;
+    input.value = "";
+    input.placeholder = a.input?.placeholder ?? "";
+    dlg.showModal();
+    if (a.input) input.focus();
+    return new Promise((resolve) => {
+      dlg.addEventListener("close", () => resolve(dlg.returnValue === "ok"
+        ? { checked: ($("dlg-check-box") as HTMLInputElement).checked, value: input.value.trim() } : null), { once: true });
+    });
+  }
+
+  async function start(job: string, name: string, param?: string) {
+    try {
+      const r = await devCall("job-start", { job, ...(param ? { param } : {}) });
+      toast(`Started: ${name}. Its progress shows under Running now.`);
+      await refresh();
+      document.getElementById("running")!.scrollIntoView({ behavior: "smooth", block: "start" });
+      void r;
+    } catch (err) {
+      toast(`Could not start ${name}: ${(err as Error).message}`);
+    }
+  }
+
+  async function runRow(btn: HTMLButtonElement) {
+    const { run, kind, name, confirm: confirmText, liveUnit } = btn.dataset as Record<string, string>;
+    if (liveUnit) return openLog(liveUnit);
+    if (kind === "deploy") {
+      let info: { builtAt: string | null; commitsSince: number | null; uncommitted: number; lastDeploy: { started: string } | null } | null = null;
+      try { info = await devCall("deploy-info", undefined, "GET"); } catch { /* shown without facts */ }
+      const age = info?.builtAt ? Math.round((Date.now() - Date.parse(info.builtAt)) / 864e5) : null;
+      const behind = !!info && ((info.commitsSince ?? 0) > 0 || info.uncommitted > 0);
+      const res = await ask({
+        title: "Deploy to madewithwhat.net?", ok: "Deploy", deploy: true,
+        text: "This uploads dist/ to the live site and deletes files the build no longer has. Visitors see it within a few minutes.",
+        facts: info ? [
+          ["Build", info.builtAt ? `${when(info.builtAt)}${age ? ` · ${age} day${age === 1 ? "" : "s"} old` : ""}` : "none yet: build first"],
+          ["Not in this build", behind ? `${info.commitsSince ? `${n(info.commitsSince)} commit${info.commitsSince === 1 ? "" : "s"} since` : ""}${info.commitsSince && info.uncommitted ? ", and " : ""}${info.uncommitted ? `${n(info.uncommitted)} uncommitted change${info.uncommitted === 1 ? "" : "s"}` : ""}` : "nothing: the build is up to date", behind],
+          ["Last deploy", info.lastDeploy ? when(info.lastDeploy.started) : "not from this admin"],
+        ] : undefined,
+        warn: behind ? "The build is older than the code, so the latest changes would not go live. Build first to include them." : undefined,
+        check: { label: "Build first", note: " About 20 minutes, then the deploy starts by itself.", checked: behind || !info?.builtAt },
+      });
+      if (!res) return;
+      return start(res.checked ? "build-deploy" : "deploy", res.checked ? "Build, then deploy" : "Deploy");
+    }
+    if (kind === "nightly") {
+      const res = await ask({
+        title: "Start a full nightly run?", ok: "Start", text: "New projects, videos and articles, then a production build. It takes a while; the log shows each step.",
+        check: { label: "Deploy at the end", note: " Puts the result live on madewithwhat.net.", checked: false },
+      });
+      if (!res) return;
+      return start(res.checked ? "nightly-deploy" : "nightly", res.checked ? "Nightly run, then deploy" : "Nightly run");
+    }
+    if (kind === "video") {
+      const res = await ask({ title: name, ok: "Run", text: "Which video? Paste its YouTube id, the 11 characters after watch?v=.",
+        input: { label: "YouTube video id", placeholder: "dQw4w9WgXcQ" } });
+      if (!res) return;
+      if (!/^[A-Za-z0-9_-]{11}$/.test(res.value)) return toast("A YouTube id is 11 letters, digits, - or _.");
+      return start(run, name, res.value);
+    }
+    if (confirmText) {
+      const res = await ask({ title: `${name}?`, text: confirmText, ok: "Run" });
+      if (!res) return;
+    }
+    return start(run, name);
+  }
+  document.addEventListener("click", async (e) => {
+    const t = e.target as HTMLElement;
+    const runBtn = t.closest<HTMLButtonElement>("button[data-run]");
+    if (runBtn) { runBtn.disabled = true; try { await runRow(runBtn); } finally { runBtn.disabled = false; } return; }
+    const stopBtn = t.closest<HTMLButtonElement>("button[data-stop]");
+    if (stopBtn) {
+      const res = await ask({ title: `Stop ${stopBtn.dataset.stopName}?`, ok: "Stop",
+        text: "It finishes the work already in progress, then exits; what it saved stays saved. Jobs that cannot pause stop at once." });
+      if (!res) return;
+      try { toast((await devCall("job-stop", { unit: stopBtn.dataset.stop })).output); } catch (err) { toast(`Could not stop it: ${(err as Error).message}`); }
+      refresh();
+    }
   });
-  document.addEventListener("job-finished", () => refresh());
-  wireActionButtons();
-  refresh().then(() => {
-    const unit = new URLSearchParams(location.search).get("follow");
-    if (unit) followJob(unit);
-  });
-  setInterval(refresh, 10000);
+
+  // ── tabs and search ──
+  let tab = "all";
+  function filter() {
+    const q = ($("job-search") as HTMLInputElement).value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll<HTMLElement>(".jb-section").forEach((sec) => {
+      let inSection = 0;
+      sec.querySelectorAll<HTMLElement>(".jb-sub").forEach((sub) => {
+        let inSub = 0;
+        sub.querySelectorAll<HTMLElement>(".jb-row").forEach((row) => {
+          const ok = !q || (row.dataset.search || "").includes(q);
+          row.hidden = !ok;
+          if (ok) inSub++;
+        });
+        sub.hidden = !inSub;
+        inSection += inSub;
+      });
+      sec.hidden = !inSection || (tab !== "all" && sec.dataset.section !== tab);
+      if (!sec.hidden) shown += inSection;
+    });
+    $("no-jobs").hidden = shown > 0;
+  }
+  document.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((b) => b.addEventListener("click", () => {
+    tab = b.dataset.tab!;
+    document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    filter();
+  }));
+  $("job-search").addEventListener("input", filter);
+
+  // An old link to a run's log (/admin/jobs/?follow=unit) goes to the run history.
+  const old = new URLSearchParams(location.search).get("follow");
+  if (old) location.replace(logUrl(old));
+  refresh();
+  setInterval(refresh, 3000);
 </script>
 
 <style>
-  /* History and Log fill the screen's height (each scrolls inside), instead of a fixed 560/640 px box. */
-  .jobs-panels { grid-auto-rows: minmax(480px, calc(100svh - 120px)); }
-  .jobs-panels > section { display: flex; flex-direction: column; min-height: 0; }
-  .jobs-panels .jobs-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
-  .jobs-panels #job-log { flex: 1 1 auto; min-height: 0; max-height: none; }
-  .jobs-panels #action-output { flex: none; max-height: 30%; overflow: auto; }
-  .jobs-panels #action-output:empty { display: none; }
+  .jb-muted { color: var(--muted-foreground); font-size: 13px; }
+  .jb-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .jb-good { color: var(--success); font-weight: 600; }
+  .jb-amber { color: var(--warning-foreground); }
+  .jb-card { border: 1px solid var(--border); background: var(--card); border-radius: 14px; overflow: hidden; }
+  .jb-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; padding: 16px 20px 12px; border-bottom: 1px solid var(--border); }
+  .jb-card-head h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+
+  /* running now */
+  .jb-running { border: 1px solid color-mix(in oklab, var(--warning) 35%, var(--border)); background: color-mix(in oklab, var(--warning) 6%, var(--card)); border-radius: 14px; padding: 16px 20px; margin-bottom: 24px; }
+  .jb-running-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .jb-running-head h2 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--warning-foreground); letter-spacing: 0.02em; }
+  .jb-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--warning); box-shadow: 0 0 0 4px color-mix(in oklab, var(--warning) 22%, transparent); }
+  :global(.jb-run) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; }
+  :global(.jb-run + .jb-run) { margin-top: 16px; padding-top: 16px; border-top: 1px solid color-mix(in oklab, var(--warning) 20%, var(--border)); }
+  :global(.jb-run-main) { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  :global(.jb-run-title) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+  :global(.jb-run-title strong) { font-size: 16px; font-weight: 600; }
+  :global(.jb-progress) { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+  :global(.jb-bar) { flex: 1 1 auto; height: 8px; border-radius: 999px; background: color-mix(in oklab, var(--warning) 15%, var(--muted)); overflow: hidden; }
+  :global(.jb-bar span) { display: block; height: 100%; border-radius: 999px; background: var(--warning); transition: width .4s; }
+  :global(.jb-counts) { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  :global(.jb-lastline) { display: block; padding: 7px 10px; border-radius: 8px; background: color-mix(in oklab, var(--background) 70%, transparent); color: var(--muted-foreground); font: 12px/1.5 "Geist Mono", ui-monospace, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  :global(.jb-run-act) { display: flex; flex-direction: column; gap: 8px; }
+
+  /* toolbar */
+  .jb-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
+  .jb-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); }
+  .jb-tabs button { border: 0; background: transparent; padding: 6px 12px; border-radius: 7px; font: inherit; font-size: 13px; color: var(--muted-foreground); cursor: pointer; }
+  .jb-tabs button span { margin-left: 2px; opacity: .8; }
+  .jb-tabs button[aria-pressed="true"] { background: var(--muted); color: var(--foreground); font-weight: 500; }
+  .jb-tabs button:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+  .jb-search { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); width: 280px; max-width: 100%; box-sizing: border-box; color: var(--muted-foreground); }
+  .jb-search input { flex: 1 1 auto; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--foreground); font: inherit; font-size: 13px; }
+  .jb-search:focus-within { border-color: var(--ring); }
+
+  /* job sections */
+  .jb-section { margin-bottom: 18px; }
+  .jb-sub-label { padding: 12px 20px 2px; font-size: 12px; font-weight: 500; color: var(--muted-foreground); letter-spacing: 0.02em; }
+  .jb-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 240px) 150px 128px; align-items: center; gap: 16px; padding: 12px 20px; border-top: 1px solid color-mix(in oklab, var(--border) 70%, transparent); }
+  .jb-card-head + .jb-sub > .jb-row:first-child { border-top: 0; }
+  .jb-name { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .jb-title { font-size: 14px; font-weight: 500; }
+  .jb-detail { font-size: 13px; line-height: 1.45; color: var(--muted-foreground); }
+  .jb-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .jb-badge { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; background: var(--muted); color: var(--muted-foreground); }
+  .jb-badge.is-kiro { background: color-mix(in oklab, oklch(0.7 0.14 250) 16%, transparent); color: oklch(0.72 0.12 250); }
+  .jb-badge.is-neon { background: color-mix(in oklab, oklch(0.7 0.14 295) 16%, transparent); color: oklch(0.74 0.12 295); }
+  .jb-badge.is-plan { background: var(--muted); color: var(--foreground); }
+  .jb-badge.is-input { background: transparent; border: 1px dashed var(--border); color: var(--foreground); }
+  .jb-badge.is-deploy { background: color-mix(in oklab, var(--warning) 16%, transparent); color: var(--warning-foreground); }
+  .jb-last { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+  .jb-last-state { font-weight: 500; }
+  .jb-last-state.is-ok { color: var(--success); }
+  .jb-last-state.is-bad { color: var(--destructive); }
+  .jb-last-state.is-run { color: var(--warning-foreground); }
+  .jb-last-state.is-never { color: var(--muted-foreground); font-weight: 400; }
+  .jb-last-when { font-size: 12px; color: var(--muted-foreground); }
+  .jb-act { display: flex; justify-content: flex-end; }
+  .jb-empty { padding: 20px 4px; }
+
+  /* buttons */
+  .jb-btn, :global(.jb-btn) { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; text-decoration: none; transition: background-color .15s, border-color .15s; }
+  .jb-btn:hover, :global(.jb-btn:hover) { background: var(--muted); }
+  .jb-btn:focus-visible, :global(.jb-btn:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .jb-btn:disabled { opacity: .6; cursor: default; }
+  :global(.jb-btn.is-primary) { background: var(--foreground); color: var(--background); border-color: transparent; }
+  :global(.jb-btn.is-primary:hover) { background: color-mix(in oklab, var(--foreground) 88%, transparent); }
+  .jb-btn.is-deploy { border-color: color-mix(in oklab, var(--warning) 70%, var(--border)); color: var(--warning-foreground); background: transparent; }
+  .jb-btn.is-deploy:hover { background: color-mix(in oklab, var(--warning) 12%, transparent); }
+  .jb-btn.is-busy { border-color: color-mix(in oklab, var(--warning) 40%, var(--border)); color: var(--warning-foreground); }
+  .jb-btn.is-small { height: 30px; padding: 0 10px; font-size: 12px; font-weight: 400; }
+  .jb-btn[aria-pressed="true"] { background: var(--muted); }
+  :global(.jb-btn.is-deploy-solid) { background: var(--warning); color: oklch(0.2 0.03 80); }
+
+  /* dialog */
+  .jb-dialog { margin: auto; inset: 0; padding: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--card); color: var(--card-foreground); width: min(540px, calc(100vw - 32px)); box-shadow: 0 24px 64px rgb(0 0 0 / .45); }
+  .jb-dialog::backdrop { background: rgb(0 0 0 / .6); }
+  .jb-dialog-box { margin: 0; }
+  .jb-dialog-body { display: flex; flex-direction: column; gap: 12px; padding: 24px 26px 18px; }
+  .jb-dialog-body > .jb-badge { align-self: flex-start; }
+  .jb-dialog h2 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+  .jb-dialog p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted-foreground); }
+  .jb-facts { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 8px 14px; margin: 4px 0 0; font-size: 13px; }
+  :global(.jb-facts dt) { color: var(--muted-foreground); }
+  :global(.jb-facts dd) { margin: 0; }
+  .jb-warn { display: flex; gap: 10px; padding: 11px 13px; border-radius: 10px; font-size: 13px; line-height: 1.5; background: color-mix(in oklab, var(--warning) 10%, var(--card)); border: 1px solid color-mix(in oklab, var(--warning) 35%, var(--border)); }
+  .jb-warn :global(svg) { flex: none; margin-top: 2px; color: var(--warning-foreground); }
+  .jb-check { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; font-weight: 500; cursor: pointer; }
+  .jb-check input { width: 16px; height: 16px; margin: 3px 0 0; accent-color: var(--warning); }
+  .jb-check .jb-muted { font-weight: 400; }
+  .jb-field { display: grid; gap: 6px; font-size: 13px; font-weight: 500; }
+  .jb-field input { height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); font: 14px "Geist Mono", ui-monospace, monospace; }
+  .jb-dialog-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 26px; border-top: 1px solid var(--border); background: color-mix(in oklab, var(--muted) 30%, var(--card)); }
+
+  [hidden] { display: none !important; }
+  @media (max-width: 1080px) {
+    .jb-row { grid-template-columns: minmax(0, 1fr) 140px 120px; }
+    .jb-badges { grid-column: 1 / -1; grid-row: 2; }
+  }
+  @media (max-width: 640px) {
+    .jb-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .jb-last { grid-column: 1; grid-row: 3; }
+    .jb-act { grid-column: 2; grid-row: 1; }
+    :global(.jb-run) { grid-template-columns: minmax(0, 1fr); }
+    :global(.jb-run-act) { flex-direction: row; }
+  }
 </style>

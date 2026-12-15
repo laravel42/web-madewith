@@ -1,0 +1,213 @@
+---
+// Dev-only control panel (injected by astro.config.mjs under `astro dev`): every job run
+// (workers/logs/jobs/index.jsonl) with its result, and the log of the one you pick, followed live
+// while it runs. The Logs section's "Jobs" tab; the Jobs page (/admin/jobs/) starts the runs.
+import AdminLayout from "../layouts/AdminLayout.astro";
+import LogsNav from "../components/LogsNav.astro";
+import { JOB_NAMES } from "../lib/jobs-view";
+---
+
+<AdminLayout title="Job runs" eyebrow="Logs" description="Every run of a background job, newest first, with its output. A running job's log follows live." active="logs">
+  <Fragment slot="actions">
+    <a class="dv-button" href="/admin/jobs/">Start a job</a>
+  </Fragment>
+
+  <LogsNav active="jobs" />
+
+  <div class="jr-panels">
+    <section class="jr-card jr-panel" aria-labelledby="history-title">
+      <header class="jr-head">
+        <h2 id="history-title">Runs</h2>
+        <nav class="jr-tabs" aria-label="Filter runs">
+          <button type="button" data-filter="all" aria-pressed="true">All <span id="count-all"></span></button>
+          <button type="button" data-filter="running" aria-pressed="false">Running <span id="count-running"></span></button>
+          <button type="button" data-filter="failed" aria-pressed="false">Failed <span id="count-failed"></span></button>
+          <button type="button" data-filter="stopped" aria-pressed="false">Stopped <span id="count-stopped"></span></button>
+        </nav>
+      </header>
+      <label class="jr-search">
+        <span class="sr-only">Find a run</span>
+        <input type="search" id="run-search" placeholder="Find a run by job or label" autocomplete="off" />
+      </label>
+      <div class="jr-scroll">
+        <table class="jr-table">
+          <thead><tr><th scope="col" style="width:22%">Started</th><th scope="col">Job</th><th scope="col" style="width:16%">Took</th><th scope="col" style="width:17%">Result</th></tr></thead>
+          <tbody id="job-rows"><tr><td colspan="4" class="jr-muted">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="jr-card jr-panel" aria-labelledby="job-log-title">
+      <header class="jr-head jr-log-head">
+        <div class="jr-log-title">
+          <h2 id="job-log-title">Log</h2>
+          <span class="jr-muted" id="job-log-sub">Pick a run.</span>
+        </div>
+        <div class="jr-tools">
+          <button type="button" class="jr-btn" id="log-results" aria-pressed="false">Only results</button>
+          <button type="button" class="jr-btn" id="log-copy">Copy</button>
+        </div>
+      </header>
+      <p class="jr-label" id="job-log-label" hidden></p>
+      <pre id="job-log" class="jr-log"></pre>
+    </section>
+  </div>
+  <script type="application/json" id="job-names" set:html={JSON.stringify(JOB_NAMES)} />
+</AdminLayout>
+
+<script>
+  import { devCall, esc, toast } from "../scripts/dev-actions";
+
+  type Job = { unit: string; job: string; label: string; started: string; state: "ok" | "failed" | "running" | "stopped"; exit: number | null; ended: number | null };
+  const NAMES = JSON.parse(document.getElementById("job-names")!.textContent || "{}") as Record<string, string>;
+  const nameOf = (j: Job) => NAMES[j.job] ?? j.label;
+  const STATE = { ok: ["Done", "is-ok"], failed: ["Failed", "is-bad"], running: ["Running", "is-run"], stopped: ["Stopped", "is-off"] } as const;
+  const $ = (id: string) => document.getElementById(id)!;
+
+  function when(iso: string) {
+    const d = new Date(iso), now = new Date();
+    const time = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    const days = Math.round((new Date(now.toDateString()).getTime() - new Date(d.toDateString()).getTime()) / 864e5);
+    return days === 0 ? `today ${time}` : days === 1 ? `yesterday ${time}` : `${d.toLocaleDateString("en-GB", { day: "numeric", month: "short" })} ${time}`;
+  }
+  function took(ms: number) {
+    if (ms < 60000) return `${Math.max(1, Math.round(ms / 1000))} s`;
+    const m = Math.round(ms / 60000);
+    return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
+  }
+
+  // ── the runs ──
+  let jobs: Job[] = [], filter = "all", following = "";
+  async function refresh() {
+    try { jobs = (await devCall("jobs", undefined, "GET", "?limit=1000")).jobs; } catch { return; }
+    drawRuns();
+  }
+  function drawRuns() {
+    for (const k of ["all", "running", "failed", "stopped"]) $(`count-${k}`).textContent = String(k === "all" ? jobs.length : jobs.filter((j) => j.state === k).length);
+    const q = ($("run-search") as HTMLInputElement).value.trim().toLowerCase();
+    const rows = jobs.filter((j) => (filter === "all" || j.state === filter) && (!q || `${nameOf(j)} ${j.label} ${j.unit}`.toLowerCase().includes(q)));
+    $("job-rows").innerHTML = rows.length ? rows.map((j) => {
+      const [text, cls] = STATE[j.state];
+      const dur = j.state === "running" ? Date.now() - Date.parse(j.started) : j.ended ? j.ended - Date.parse(j.started) : null;
+      return `<tr data-follow="${esc(j.unit)}" tabindex="0" class="${j.unit === following ? "is-current" : ""}">
+        <td class="jr-muted jr-num">${esc(when(j.started))}</td>
+        <th scope="row"><span class="jr-name">${esc(nameOf(j))}</span><span class="jr-sub">${esc(j.label)}</span></th>
+        <td class="jr-muted jr-num">${dur != null && dur > 0 ? took(dur) : "—"}</td>
+        <td><span class="jr-pill ${cls}">${text}${j.state === "failed" && j.exit ? ` (${j.exit})` : ""}</span></td></tr>`;
+    }).join("") : `<tr><td colspan="4" class="jr-muted">No runs match.</td></tr>`;
+  }
+  document.querySelectorAll<HTMLButtonElement>("[data-filter]").forEach((b) => b.addEventListener("click", () => {
+    filter = b.dataset.filter!;
+    document.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    drawRuns();
+  }));
+  $("run-search").addEventListener("input", drawRuns);
+  $("job-rows").addEventListener("click", (e) => {
+    const tr = (e.target as HTMLElement).closest<HTMLElement>("tr[data-follow]");
+    if (tr) follow(tr.dataset.follow!);
+  });
+  $("job-rows").addEventListener("keydown", (e) => {
+    const tr = (e.target as HTMLElement).closest<HTMLElement>("tr[data-follow]");
+    if (tr && e.key === "Enter") follow(tr.dataset.follow!);
+  });
+
+  // ── the log: follows one run, the newest output at the bottom ──
+  let token = 0, logText = "", onlyResults = false;
+  const RESULT = /✓|✗|■|Done|Stopping|failed|error|\[job finished/i;
+  function drawLog() {
+    const box = $("job-log");
+    const atEnd = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
+    box.textContent = onlyResults ? logText.split("\n").filter((l) => RESULT.test(l)).join("\n") : logText;
+    if (atEnd) box.scrollTop = box.scrollHeight;
+  }
+  async function follow(unit: string) {
+    const mine = ++token;
+    following = unit;
+    const j = jobs.find((x) => x.unit === unit);
+    $("job-log-title").textContent = j ? nameOf(j) : "Log";
+    $("job-log-label").hidden = !j;
+    $("job-log-label").textContent = j ? `${j.label} · started ${when(j.started)}` : "";
+    const sub = $("job-log-sub");
+    sub.textContent = unit;
+    logText = "";
+    drawLog();
+    drawRuns();
+    history.replaceState(null, "", `?follow=${encodeURIComponent(unit)}`);
+    let offset = 0;
+    for (;;) {
+      try {
+        const r = await devCall("job-log", undefined, "GET", `?unit=${encodeURIComponent(unit)}&offset=${offset}`);
+        if (mine !== token) return;
+        if (r.text) { logText += r.text; drawLog(); }
+        offset = r.offset;
+        sub.textContent = `${r.done ? "finished" : "following live"} · ${unit}`;
+        if (r.done) { refresh(); return; }
+      } catch (e) {
+        if (mine === token) sub.textContent = `could not read the log: ${(e as Error).message}`;
+        return;
+      }
+      await new Promise((res) => setTimeout(res, 1500));
+    }
+  }
+  $("log-results").addEventListener("click", (e) => {
+    onlyResults = !onlyResults;
+    (e.currentTarget as HTMLElement).setAttribute("aria-pressed", String(onlyResults));
+    drawLog();
+  });
+  $("log-copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("job-log").textContent || ""); toast("Copied."); }
+    catch { toast("The browser did not allow copying."); }
+  });
+
+  // Open the run in the address (?follow=unit), else the running one, else the newest.
+  refresh().then(() => {
+    const unit = new URLSearchParams(location.search).get("follow") || jobs.find((j) => j.state === "running")?.unit || jobs[0]?.unit;
+    if (unit) follow(unit);
+  });
+  setInterval(refresh, 5000);
+</script>
+
+<style>
+  .jr-muted { color: var(--muted-foreground); font-size: 13px; }
+  :global(.jr-num) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .jr-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: minmax(520px, calc(100svh - 200px)); gap: 18px; }
+  .jr-card { border: 1px solid var(--border); background: var(--card); border-radius: 14px; overflow: hidden; }
+  .jr-panel { display: flex; flex-direction: column; min-height: 0; }
+  .jr-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 18px 12px; border-bottom: 1px solid var(--border); }
+  .jr-head h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .jr-tabs { display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 9px; background: var(--muted); }
+  .jr-tabs button { border: 0; background: transparent; padding: 4px 10px; border-radius: 6px; font: inherit; font-size: 12px; color: var(--muted-foreground); cursor: pointer; }
+  .jr-tabs button span { margin-left: 2px; opacity: .8; font-variant-numeric: tabular-nums; }
+  .jr-tabs button[aria-pressed="true"] { background: var(--card); color: var(--foreground); font-weight: 500; }
+  .jr-tabs button:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+  .jr-search { display: block; padding: 10px 18px; border-bottom: 1px solid var(--border); }
+  .jr-search input { width: 100%; box-sizing: border-box; height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); font: inherit; font-size: 13px; }
+  .jr-search input:focus { outline: none; border-color: var(--ring); }
+  .jr-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; }
+  .jr-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+  .jr-table thead th { position: sticky; top: 0; z-index: 1; background: var(--card); color: var(--muted-foreground); font-weight: 500; font-size: 12px; }
+  /* The body rows are drawn by the script, so their rules are global (scoped ones miss them). */
+  :global(.jr-table th), :global(.jr-table td) { padding: 10px 12px; overflow: hidden; text-overflow: ellipsis; text-align: left; vertical-align: middle; border-bottom: 1px solid color-mix(in oklab, var(--border) 70%, transparent); }
+  :global(.jr-table tbody th) { font-weight: 500; }
+  :global(.jr-table .jr-name) { display: block; }
+  :global(.jr-table .jr-sub) { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 280px; }
+  :global(.jr-table td.jr-muted) { color: var(--muted-foreground); font-size: 13px; }
+  :global(.jr-table tbody tr) { cursor: pointer; }
+  :global(.jr-table tbody tr:hover) { background: color-mix(in oklab, var(--muted) 45%, transparent); }
+  :global(.jr-table tbody tr.is-current) { background: var(--muted); }
+  :global(.jr-table tbody tr:focus-visible) { outline: 2px solid var(--ring); outline-offset: -2px; }
+  :global(.jr-pill) { display: inline-flex; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: var(--muted); color: var(--foreground); white-space: nowrap; }
+  :global(.jr-pill.is-ok) { background: color-mix(in oklab, var(--success) 14%, transparent); color: var(--success); }
+  :global(.jr-pill.is-bad) { background: color-mix(in oklab, var(--destructive) 14%, transparent); color: var(--destructive); }
+  :global(.jr-pill.is-run) { background: color-mix(in oklab, var(--warning) 16%, transparent); color: var(--warning-foreground); }
+  .jr-log-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .jr-log-title .jr-muted { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .jr-tools { display: flex; gap: 6px; }
+  .jr-btn { height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); font: inherit; font-size: 12px; cursor: pointer; }
+  .jr-btn:hover, .jr-btn[aria-pressed="true"] { background: var(--muted); }
+  .jr-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .jr-label { margin: 0; padding: 8px 18px; font-size: 12px; color: var(--muted-foreground); border-bottom: 1px solid var(--border); }
+  .jr-log { flex: 1 1 auto; min-height: 0; margin: 0; padding: 14px 18px; overflow: auto; background: color-mix(in oklab, var(--background) 60%, var(--card)); color: var(--foreground); font: 12px/1.65 "Geist Mono", ui-monospace, monospace; white-space: pre-wrap; word-break: break-word; }
+  [hidden] { display: none !important; }
+  @media (max-width: 1080px) { .jr-panels { grid-template-columns: minmax(0, 1fr); } }
+</style>

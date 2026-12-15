@@ -31,8 +31,13 @@ export const JOBS = {
   "score-pages": { label: "Score SEO of articles and projects with 500+ stars", group: "Site", cmd: "bun workers/utils/score-pages.mjs --min-stars 500", confirm: "Score about 7,900 pages with Gemini on the Neon AI Gateway? About $65 in Neon AI credits and two hours. Pages already scored and unchanged are skipped." },
   // workers/utils/fix-pages.mjs: resumable (projects tried before are skipped), lowest score first;
   // a rewrite is saved only when Gemini grades it higher than the page's current score.
-  "fix-seo": { label: "Fix SEO with AI: projects with 500+ stars scoring below 80", group: "Site", cmd: "bun workers/utils/fix-pages.mjs --min-stars 500 --below 80 --workers 2",
-    confirm: "Rewrite the summary, About text, title tag and meta description of every project with 500+ stars whose saved SEO score is below 80, with Claude Opus 5.5 (Claude plan) and Gemini 3.8 Flash grading (Cursor plan)? About a minute per project, two at a time. A rewrite is saved only when it scores higher." },
+  "fix-seo": { label: "Rewrite project SEO: 500+ star projects below 70", group: "Site",
+    cmd: "bun workers/utils/fix-pages.mjs --writer kiro --model claude-sonnet-5 --below 70 --grader neon --no-regrade --retry-held --order score --max-credits 7000 --workers 8",
+    confirm: "Rewrite every project with 500+ stars scoring below 70 with Sonnet 5 on the Kiro CLI, graded by Gemini on the Neon AI Gateway? About 0.3 Kiro credits a project; stops at 7,000 credits. A rewrite is saved only when it scores higher." },
+  // workers/utils/fix-articles.mjs: blog articles below 80, from their SEO review; resumable.
+  "fix-articles": { label: "Rewrite article SEO: blog articles below 80", group: "Site",
+    cmd: "bun workers/utils/fix-articles.mjs --below 80 --workers 3 --max-credits 500",
+    confirm: "Rewrite every blog article scoring below 80 with Sonnet 5 on the Kiro CLI, graded on Neon? About 1.3 Kiro credits an article. A rewrite is saved only when it scores higher and keeps every image, link and fact." },
   // workers/utils/site-audit.mjs: reads every page of dist/ (offline, ~30 s); the Site audit page shows the latest run.
   "site-audit": { label: "Site audit: check every page of the built site", group: "Site", cmd: "bun workers/utils/site-audit.mjs" },
   "fix-seo-local": { label: "Fix SEO with LM Studio: every scored project below 80", group: "Site", cmd: "bun workers/utils/fix-pages.mjs --writer lmstudio --min-stars 0 --rescore --below 80 --workers 2",
@@ -126,20 +131,85 @@ function unitsRunning(units) {
   return running;
 }
 
+/** What a running job's log says about its progress: the last "■ N/M ..." line the SEO and
+ *  scoring jobs print, with its counts, and the last line of output. */
+function jobProgress(tail) {
+  const lines = tail.split("\n").map((l) => l.trim()).filter(Boolean);
+  const last = lines.at(-1) || "";
+  const mark = [...lines].reverse().find((l) => /■ \d+\/\d+/.test(l) || /… \d+\/\d+ scored/.test(l));
+  if (!mark) return { lastLine: last.slice(0, 240) };
+  const [, done, total] = mark.match(/(\d+)\/(\d+)/);
+  const num = (re) => Number(mark.match(re)?.[1] ?? NaN);
+  const out = { done: Number(done), total: Number(total), lastLine: last.slice(0, 240) };
+  for (const [k, re] of [["saved", /(\d+) saved/], ["held", /(\d+) held back/], ["notBetter", /(\d+) not better/], ["failed", /(\d+) failed/], ["minutesLeft", /~?(\d+) min left|ETA (\d+) min/]]) {
+    const v = k === "minutesLeft" ? Number(mark.match(re)?.[1] ?? mark.match(re)?.[2] ?? NaN) : num(re);
+    if (!Number.isNaN(v)) out[k] = v;
+  }
+  const credits = mark.match(/([\d.]+) Kiro credits/);
+  if (credits) out.credits = Number(credits[1]);
+  return out;
+}
+
 export function listJobs(root, limit = 30) {
   const index = join(jobsDir(root), "index.jsonl");
   if (!fs.existsSync(index)) return [];
   const jobs = fs.readFileSync(index, "utf8").split("\n").filter(Boolean).slice(-limit).reverse().map((line) => {
     const j = JSON.parse(line);
     const log = join(jobsDir(root), `${j.unit}.log`);
-    const tail = fs.existsSync(log) ? fs.readFileSync(log, "utf8").slice(-400) : "";
+    const exists = fs.existsSync(log);
+    const tail = exists ? fs.readFileSync(log, "utf8").slice(-400) : "";
     const m = tail.match(/\[job finished: exit (\d+)\]\s*$/);
-    return { ...j, state: m ? (m[1] === "0" ? "ok" : "failed") : "running", exit: m ? Number(m[1]) : null };
+    // When the log last changed: the end of a finished run, so how long it took.
+    const ended = exists ? fs.statSync(log).mtimeMs : null;
+    return { ...j, state: m ? (m[1] === "0" ? "ok" : "failed") : "running", exit: m ? Number(m[1]) : null, ended };
   });
   // No "finished" line: running only if systemd says so; otherwise it was stopped or killed.
   const running = unitsRunning(jobs.filter((j) => j.state === "running").map((j) => j.unit));
-  for (const j of jobs) if (j.state === "running" && !running.has(j.unit)) j.state = "stopped";
+  for (const j of jobs) {
+    if (j.state === "running" && !running.has(j.unit)) j.state = "stopped";
+    if (j.state === "running") {
+      // Progress for the Jobs page's "Running now" card, from the end of the log.
+      const log = join(jobsDir(root), `${j.unit}.log`);
+      const size = fs.statSync(log).size;
+      const fd = fs.openSync(log, "r");
+      const buf = Buffer.alloc(Math.min(size, 6000));
+      fs.readSync(fd, buf, 0, buf.length, size - buf.length);
+      fs.closeSync(fd);
+      j.progress = jobProgress(buf.toString("utf8"));
+    }
+  }
   return jobs;
+}
+
+/** Stop a job gently: SIGTERM to the job's own worker processes (bun, node, python), not to the
+ *  model CLIs they run, so a job that handles it (the SEO jobs) finishes the pages in flight and
+ *  exits normally; anything still running after 20 minutes is stopped by systemd. */
+function stopJob(unit) {
+  if (!/^madewith-job-[a-z-]+-\d+$/.test(unit)) throw new Error("bad job");
+  if (!unitsRunning([unit]).has(unit)) throw new Error("that job is not running");
+  const cg = execFileSync("systemctl", ["--user", "show", "-p", "ControlGroup", "--value", `${unit}.service`], { encoding: "utf8" }).trim();
+  const procs = cg ? fs.readFileSync(`/sys/fs/cgroup${cg}/cgroup.procs`, "utf8").split("\n").filter(Boolean).map(Number) : [];
+  const workers = procs.filter((pid) => {
+    try { return /^(bun|node|python3?|python3\.\d+)$/.test(fs.readFileSync(`/proc/${pid}/comm`, "utf8").trim()); } catch { return false; }
+  });
+  if (!workers.length) {
+    execFileSync("systemctl", ["--user", "stop", `${unit}.service`]);
+    return "stopped";
+  }
+  for (const pid of workers) { try { process.kill(pid, "SIGTERM"); } catch { /* gone */ } }
+  execFile("systemd-run", ["--user", "--on-active=20min", "systemctl", "--user", "stop", `${unit}.service`], () => {});
+  return "stopping after the work in flight";
+}
+
+/** What a deploy would publish: when dist/ was built and what has changed since. */
+async function deployInfo(root) {
+  const index = join(root, "dist", "index.html");
+  const builtAt = fs.existsSync(index) ? fs.statSync(index).mtime.toISOString() : null;
+  const git = (args) => new Promise((resolve) => execFile("git", args, { cwd: root }, (err, out) => resolve(err ? "" : out)));
+  const commitsSince = builtAt ? Number((await git(["rev-list", "--count", `--since=${builtAt}`, "HEAD"])).trim() || 0) : null;
+  const uncommitted = (await git(["status", "--porcelain"])).split("\n").filter(Boolean).length;
+  const lastDeploy = listJobs(root, 200).find((j) => ["deploy", "build-deploy", "nightly-deploy"].includes(j.job) && j.state === "ok") ?? null;
+  return { builtAt, commitsSince, uncommitted, lastDeploy: lastDeploy && { started: lastDeploy.started, label: lastDeploy.label } };
 }
 
 function jobLog(root, unit, offset) {
@@ -618,7 +688,8 @@ export async function handleDevAdmin(req, res, root) {
           return send(res, 200, JSON.parse(output.split("\n").filter((l) => l.startsWith("{")).at(-1) || "{}"));
         }
         case "services": return send(res, 200, { services: await services() });
-        case "jobs": return send(res, 200, { jobs: listJobs(root), catalog: JOBS });
+        case "jobs": return send(res, 200, { jobs: listJobs(root, Math.min(1000, Math.max(1, Number(q.get("limit")) || 30))), catalog: JOBS });
+        case "deploy-info": return send(res, 200, await deployInfo(root));
         case "job-log": return send(res, 200, jobLog(root, q.get("unit") || "", Number(q.get("offset") || 0)));
         case "settings": return send(res, 200, { values: readSettings(root), schema: SETTINGS });
         case "site-audit": {
@@ -792,6 +863,7 @@ export async function handleDevAdmin(req, res, root) {
         const r = await run(root, py, [join(posts, "review.py"), ...(body.rulesOnly ? ["--rules-only"] : []), slug]);
         return send(res, r.code === 0 ? 200 : 500, { ok: r.code === 0, output: r.output });
       }
+      case "job-stop": return send(res, 200, { ok: true, output: stopJob(String(body.unit || "")) });
       case "job-start": {
         const started = startJob(root, String(body.job || ""), body.param);
         return send(res, 200, { ok: true, ...started, output: `started: ${started.label}` });

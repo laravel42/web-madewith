@@ -1,0 +1,21 @@
+---
+// The Logs section's tabs: LLM calls (/admin/logs/) and job runs (/admin/logs/jobs/).
+interface Props { active: "llm" | "jobs" }
+const { active } = Astro.props;
+const TABS = [
+  { key: "llm", label: "LLM calls", href: "/admin/logs/" },
+  { key: "jobs", label: "Jobs", href: "/admin/logs/jobs/" },
+] as const;
+---
+
+<nav class="logs-nav" aria-label="Logs">
+  {TABS.map((t) => <a href={t.href} aria-current={t.key === active ? "page" : undefined}>{t.label}</a>)}
+</nav>
+
+<style>
+  .logs-nav { display: flex; gap: 4px; margin: -8px 0 20px; border-bottom: 1px solid var(--border); }
+  .logs-nav a { padding: 8px 14px 10px; margin-bottom: -1px; border-bottom: 2px solid transparent; font-size: 14px; font-weight: 500; color: var(--muted-foreground); text-decoration: none; border-radius: 6px 6px 0 0; }
+  .logs-nav a:hover { color: var(--foreground); background: color-mix(in oklab, var(--muted) 50%, transparent); }
+  .logs-nav a:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+  .logs-nav a[aria-current="page"] { color: var(--foreground); border-bottom-color: var(--foreground); }
+</style>

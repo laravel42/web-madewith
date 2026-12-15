@@ -3,6 +3,7 @@
 // admin, the jobs and the API server make, with the full prompt and reply. Written by
 // src/admin/api/llm-trace.mjs and workers/utils/llm_trace.py to workers/logs/llm/<day>.jsonl.
 import AdminLayout from "../layouts/AdminLayout.astro";
+import LogsNav from "../components/LogsNav.astro";
 ---
 
 <AdminLayout title="Logs" eyebrow="Automation" description="Every LLM call made by the admin, the jobs and the API server, with its full prompt and reply. Click a row to read it." active="logs">
@@ -10,6 +11,8 @@ import AdminLayout from "../layouts/AdminLayout.astro";
     <label class="dt-select" style="min-width:150px;"><span class="sr-only">Day</span><select id="log-day" class="dv-input"><option>Loading…</option></select></label>
     <button class="dv-button" type="button" id="log-refresh">Refresh</button>
   </Fragment>
+
+  <LogsNav active="llm" />
 
   <div id="llm-log"></div>
 

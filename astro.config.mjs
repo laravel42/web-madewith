@@ -222,6 +222,7 @@ function devAdmin() {
           "/admin/site-audit": "src/admin/pages/site-audit.astro",
           "/admin/settings": "src/admin/pages/settings.astro",
           "/admin/logs": "src/admin/pages/logs.astro",
+          "/admin/logs/jobs": "src/admin/pages/job-runs.astro",
           "/admin/edit": "src/admin/pages/edit.astro",
           "/admin/login": "src/admin/pages/login.astro",
           // Older pages that talk to the local API server (server/, :8787).

@@ -85,7 +85,7 @@ export async function followJob(unit: string, label = "") {
   const box = document.getElementById("job-log");
   const title = document.getElementById("job-log-title");
   if (!box) {
-    location.href = `/admin/jobs/?follow=${encodeURIComponent(unit)}`;
+    location.href = `/admin/logs/jobs/?follow=${encodeURIComponent(unit)}`;
     return;
   }
   if (title) title.textContent = label || unit;
