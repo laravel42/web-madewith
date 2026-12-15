@@ -36,10 +36,17 @@ MODELS = {
     "claude-opus-5-5": "Opus 5.5",
     "claude-sonnet-5-5": "Sonnet 5.5",
 }
+# The writer's own working folder (gitignored) for notes, helper scripts and cloned repositories:
+# outside it, it may only write the article itself. /tmp is not allowed (the CLI would refuse).
+SCRATCH = ROOT / "workers" / "logs" / "posts" / "scratch"
 TOOLS = ",".join([
     "Read", "Glob", "Grep", "WebSearch", "WebFetch", "Skill",
     "Write(src/content/blog/**)", "Edit(src/content/blog/**)",
-    "Bash(python3:*)", "Bash(gh api:*)", "Bash(jq:*)", "Bash(ls:*)",
+    "Write(workers/logs/posts/scratch/**)", "Edit(workers/logs/posts/scratch/**)",
+    "Bash(python3:*)", "Bash(node:*)", "Bash(bun:*)", "Bash(gh api:*)", "Bash(gh repo view:*)", "Bash(jq:*)",
+    "Bash(ls:*)", "Bash(cat:*)", "Bash(head:*)", "Bash(tail:*)", "Bash(wc:*)", "Bash(grep:*)",
+    "Bash(sort:*)", "Bash(uniq:*)", "Bash(mkdir:*)", "Bash(du:*)", "Bash(df:*)",
+    "Bash(git clone:*)", "Bash(tar:*)",
 ])
 CATEGORIES = ["Comparison", "Ecosystem Guide", "Stack Guide", "Architecture Analysis", "Migration Guide",
               "Performance Checklist", "Adoption Analysis", "Repository Spotlight"]
@@ -81,6 +88,10 @@ the titles already on the blog, so pick a phrasing people search for and do not 
    bullets, pipe tables, inline links, bold and inline code: keep every paragraph on one line, never
    start a line or bullet with "[" (such lines are dropped), and never put a "|" inside a table cell.
 Create only that one file and change nothing else.
+
+Working files: write any notes, helper scripts and cloned repositories under {scratch}/ (create a folder for this
+article there); never under /tmp. Save a script there and run it (python3 {scratch}/x.py) rather than pasting long
+heredocs into one command, and run one command at a time rather than chaining them with && or ;.
 
 Finish with one JSON object: {{"file": ..., "title": ..., "slug": ..., "primaryKeyphrase": ...}}."""
 
@@ -194,8 +205,10 @@ def main() -> int:
         print("The brief is too short: say what the article should be about.")
         return 2
     today = date.today()
+    SCRATCH.mkdir(parents=True, exist_ok=True)
     prompt = PROMPT.format(root=ROOT, today=today.isoformat(), brief=brief, ideas=IDEAS.relative_to(ROOT),
-                           day_path=today.strftime("%Y/%m/%d"), categories=", ".join(CATEGORIES))
+                           day_path=today.strftime("%Y/%m/%d"), categories=", ".join(CATEGORIES),
+                           scratch=SCRATCH.relative_to(ROOT))
     # The site's SEO skills (.claude/skills, chosen on the admin's Skills page).
     skills = skill_names("articles")
     if skills:
