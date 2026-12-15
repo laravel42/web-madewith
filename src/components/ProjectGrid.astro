@@ -153,8 +153,11 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
             new DOMParser().parseFromString(html, "text/html").querySelectorAll<HTMLElement>('[data-role="card"]'),
           );
           if (fresh.length <= cards.length) return;
+          // The full set stays in memory, out of the page: apply() puts only the current page's
+          // cards into the grid (thousands of hidden cards would make every redraw slow).
           for (const c of cards) c.remove();
-          for (const c of fresh) grid!.insertBefore(document.adoptNode(c), empty);
+          shown = new Set();
+          for (const c of fresh) { document.adoptNode(c); c.hidden = true; }
           cards = fresh;
         })
         .catch(() => { loading = null; }); // keep the slice; a later interaction retries
@@ -210,8 +213,16 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
     // "Last updated" = most recent commit on the default branch (`pushedAt`).
     const pushed = (el: HTMLElement) => Number(el.dataset.pushed || "0");
     const name = (el: HTMLElement) => el.dataset.name || "";
-    const hayOf = (c: HTMLElement) =>
-      `${c.dataset.name} ${c.dataset.desc} ${c.dataset.author} ${c.dataset.category} ${c.dataset.stack} ${c.dataset.langs} ${c.dataset.license}`.toLowerCase();
+    // Each card's search text, built once (a gallery can hold 4,000+ cards and search runs as you type).
+    const hayCache = new WeakMap<HTMLElement, string>();
+    const hayOf = (c: HTMLElement) => {
+      let h = hayCache.get(c);
+      if (h === undefined) {
+        h = `${c.dataset.name} ${c.dataset.desc} ${c.dataset.author} ${c.dataset.category} ${c.dataset.stack} ${c.dataset.langs} ${c.dataset.license}`.toLowerCase();
+        hayCache.set(c, h);
+      }
+      return h;
+    };
 
     function sortLabelText(mode: typeof sort) {
       if (!sortLabel) return "";
@@ -269,11 +280,18 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
       destroyMarquee = syncCatalogMarquee(grid!, marqueeHost, cards, destroyMarquee);
     }
 
+    // The cards in the chosen order, worked out again only when the sort or the set of cards
+    // changes, never on a keystroke. Only the current page's cards (24) are in the grid; the
+    // rest wait in memory, so a search redraws a handful of cards, not thousands.
+    let ordered: HTMLElement[] = [];
+    let orderedFor = "";
+    let shown = new Set<HTMLElement>(cards);
     function apply() {
-      // sort the DOM so pages read in the chosen order
-      const ordered = [...cards].sort(compareCards);
-      ordered.forEach((c) => grid!.appendChild(c));
-      if (empty) grid!.appendChild(empty);
+      const key = `${sort}:${cards.length}:${cards[0]?.dataset.name ?? ""}`;
+      if (key !== orderedFor) {
+        orderedFor = key;
+        ordered = [...cards].sort(compareCards);
+      }
 
       // filter → the full matching set (across all pages), in sorted order
       const matched = ordered.filter((c) => matchActive(c) && (!query || hayOf(c).includes(query)));
@@ -282,10 +300,15 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
       const pages = Math.max(1, Math.ceil(total / PER_PAGE));
       page = Math.min(Math.max(1, page), pages);
 
-      // reveal only the current page's window (hidden cards don't load their images)
+      // Put the current page's window in the grid, in order; take out the cards it no longer shows.
       const start = (page - 1) * PER_PAGE;
-      const win = new Set(matched.slice(start, start + PER_PAGE));
-      for (const c of cards) c.hidden = !win.has(c);
+      const winList = matched.slice(start, start + PER_PAGE);
+      const win = new Set(winList);
+      for (const c of shown) if (!win.has(c)) { c.hidden = true; c.remove(); }
+      const frag = document.createDocumentFragment();
+      for (const c of winList) { c.hidden = false; frag.appendChild(c); }
+      grid!.insertBefore(frag, empty && empty.parentNode === grid ? empty : null);
+      shown = win;
       if (empty) empty.hidden = total !== 0;
 
       // count label reflects the full filtered total, not just this page
@@ -323,8 +346,21 @@ const gridPadTop = theme.editorial ? "4px" : theme.variant === "terminal" ? "16p
       syncMarquee();
     }
 
-    search?.addEventListener("input", () => { query = search.value.trim().toLowerCase(); page = 1; applyAll(); });
-    search?.addEventListener("focus", () => { ensureAll(); }, { once: true });
+    // Search as you type, a beat after the last key, so a fast typist does not trigger one pass per letter.
+    let typing = 0;
+    search?.addEventListener("input", () => {
+      clearTimeout(typing);
+      typing = window.setTimeout(() => {
+        const next = search.value.trim().toLowerCase();
+        if (next === query) return;
+        query = next;
+        page = 1;
+        applyAll();
+      }, 120);
+    });
+    // Fetch the rest of the gallery when the search box is first focused, and show the current
+    // page again once it arrives (the full set replaces the server-rendered slice).
+    search?.addEventListener("focus", () => { ensureAll().then(apply); }, { once: true });
 
     sortBtn?.addEventListener("click", () => {
       const i = SORT_CYCLE.indexOf(sort);
