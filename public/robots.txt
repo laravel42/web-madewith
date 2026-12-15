@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
+# Gallery filters (?tag=, ?lang=, ?license=, ?author=) are the gallery page with a filter applied
+# in the browser; each canonicalises to the gallery, so crawling them only spends crawl budget.
+Disallow: /*?tag=
+Disallow: /*?lang=
+Disallow: /*?license=
+Disallow: /*?author=
 
 Sitemap: https://madewithwhat.net/sitemap.xml
