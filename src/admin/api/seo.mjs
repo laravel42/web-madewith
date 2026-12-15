@@ -817,15 +817,26 @@ function projectRecord(root, repo) {
 // of it) is a fair rounding down, not an invented figure.
 const roundedDown = (n, k) => n <= k && n >= k / 2 && n >= 10 && n % (n >= 1000 ? 100 : 10) === 0;
 
-function inventedFacts(out, source, known) {
+// A project text may name only the repository's own license: the old text or a README can name
+// another (a dependency's, or one the project has since left), so a license found there does not count.
+const LICENSE_NAMES = ["AGPL", "LGPL", "GPL", "MIT", "Apache", "BSD", "MPL", "ISC", "Unlicense", "CC0"];
+const LICENSE_CLAIM = /licen[cs]|released under|distributed under|available under|open[- ]source under|under the terms/i;
+const licenseFamily = (spdx) => LICENSE_NAMES.find((l) => String(spdx || "").toUpperCase().startsWith(l.toUpperCase())) || null;
+
+function inventedFacts(out, source, known, license) {
   const src = source.toLowerCase().replace(/(\d),(\d)/g, "$1$2");
   // Link targets and URLs are not claims: a table of contents links "#magento-249-upgrade-…" for
   // the heading "Magento 2.4.9 upgrade…", whose anchor drops the dots.
   const text = out.replace(/\]\([^)]*\)/g, "]").replace(/https?:\/\/\S+/g, "");
   const nums = [...new Set((text.match(/\b\d[\d.,]*\d\b/g) || []).map((n) => n.replace(/,/g, "")))]
     .filter((n) => !src.includes(n) && !known.some((k) => k > 0 && (Math.abs(Number(n) - k) / k <= 0.1 || roundedDown(Number(n), k))));
-  const licenses = ["MIT", "Apache", "GPL", "AGPL", "LGPL", "BSD", "MPL", "Unlicense"]
-    .filter((l) => new RegExp(`\\b${l}\\b`).test(out) && !new RegExp(`\\b${l}\\b`, "i").test(source));
+  const own = license === undefined ? undefined : licenseFamily(license);
+  // With the repository's license known, only sentences that state a license count ("integrates
+  // with Apache Kafka" is not a license claim).
+  const claims = own === undefined ? out : out.split(/(?<=[.!?])\s+|\n/).filter((s) => LICENSE_CLAIM.test(s)).join("\n");
+  const licenses = LICENSE_NAMES
+    .filter((l) => new RegExp(`\\b${l}\\b`).test(claims))
+    .filter((l) => (own === undefined ? !new RegExp(`\\b${l}\\b`, "i").test(source) : l !== own));
   return [...nums, ...licenses];
 }
 
@@ -844,7 +855,9 @@ export async function fixProject(root, repo, current, score, opts = {}) {
   if (!rec) throw new Error(`no project ${repo} in the galleries`);
   const { p, tech } = rec;
   const facts = {
-    name: current.name || p.name, repository: p.fullName, author: p.author, stars: p.stars, license: p.license,
+    name: current.name || p.name, repository: p.fullName, author: p.author, stars: p.stars,
+    // The license GitHub detects in the repository, the only one the text may name.
+    license: p.license && !/^(—|-|NOASSERTION|Other)$/.test(p.license) ? p.license : "none detected: do not name a license",
     languages: (p.langs || []).map((l) => l.name), topics: p.topics || [], homepage: p.demo || null,
     // The month of the last push, not the site's relative "6 days ago": a relative date in the text
     // would be wrong a week later (and the date check below holds such a rewrite back).
@@ -943,7 +956,7 @@ Keep every accurate sentence of the current text that already does its section's
   if (missing.length) warnings.push(`Missing sections: ${missing.join(", ")}`);
   if (words < 250 || words > 700) warnings.push(`About text is ${words} words (aim for about 450)`);
   if (summary.length < 120 || summary.length > 320) warnings.push(`Summary is ${summary.length} characters (aim for 140-300)`);
-  const invented = inventedFacts(`${summary}\n${about}\n${title}\n${metaDescription}`, `${current.desc}\n${current.descriptionMd}\n${JSON.stringify(facts)}`, [Number(p.stars) || 0]);
+  const invented = inventedFacts(`${summary}\n${about}\n${title}\n${metaDescription}`, `${current.desc}\n${current.descriptionMd}\n${JSON.stringify(facts)}`, [Number(p.stars) || 0], p.license || "");
   if (invented.length) warnings.push(`Not in the page's facts, check before saving: ${invented.join(", ")}`);
   if (title.length < 45 || title.length > 60) warnings.push(`Title tag is ${title.length} characters (aim for 50-60; the site cuts it at 60)`);
   if (metaDescription.length < 140 || metaDescription.length > 160) warnings.push(`Meta description is ${metaDescription.length} characters (aim for 150-160; the site cuts it at 160)`);
