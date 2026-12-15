@@ -6,6 +6,11 @@
 // sitemap. Plain ESM so astro.config.mjs (sitemap) and the site (canonical
 // links) share one rule.
 
+// Google's own choice of canonical copy, where Search Console shows it clearly
+// (workers/utils/canonical-overrides.mjs writes it): fullName → gallery slug. Following it
+// keeps Google from ignoring our canonical and splitting signals between copies.
+import OVERRIDES from "../config/canonical-gallery.json" with { type: "json" };
+
 /** @param {string} s */
 const norm = (s) => (s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
 
@@ -43,6 +48,22 @@ function affinity(project, tokens) {
 }
 
 /**
+ * Where in its topics a project names this technology: the earlier, the more central
+ * ("react, vue" lists React first). Infinity when it does not name it there.
+ * @param {{ topics?: string[] }} project
+ * @param {Set<string>} tokens
+ */
+function topicRank(project, tokens) {
+  const i = (project.topics || []).map(norm).findIndex((t) => tokens.has(t));
+  return i < 0 ? Infinity : i;
+}
+
+// TypeScript and JavaScript count as one family: whether a gallery's projects lean TS or JS
+// says nothing about where a TypeScript project belongs (Storybook went to Angular that way).
+/** @param {string} lang */
+const family = (lang) => (lang === "TypeScript" || lang === "JavaScript" ? "JS" : lang);
+
+/**
  * @typedef {{ slug: string, techName: string, projects: Array<{ slug: string, fullName: string, topics?: string[], name?: string, desc?: string, langs?: Array<{ name: string }> }> }} Gallery
  * @typedef {{ primary: string, galleries: string[] }} RepoGalleries
  */
@@ -51,9 +72,10 @@ function affinity(project, tokens) {
  * fullName (lowercased) → primary gallery slug + every gallery listing it.
  * Only repos listed in two or more galleries are included.
  * @param {Gallery[]} galleries
+ * @param {{ overrides?: Record<string, string> }} [options] Google's choices (default: src/config/canonical-gallery.json)
  * @returns {Map<string, RepoGalleries>}
  */
-export function multiGalleryRepos(galleries) {
+export function multiGalleryRepos(galleries, { overrides = OVERRIDES } = {}) {
   /** @type {Map<string, Array<{ gallery: Gallery, project: Gallery["projects"][number] }>>} */
   const byRepo = new Map();
   for (const gallery of galleries) {
@@ -72,14 +94,14 @@ export function multiGalleryRepos(galleries) {
       /** @type {Map<string, number>} */
       const counts = new Map();
       for (const p of g.projects) {
-        const lang = p.langs?.[0]?.name;
+        const lang = family(p.langs?.[0]?.name ?? "");
         if (lang) counts.set(lang, (counts.get(lang) ?? 0) + 1);
       }
       return [g.slug, [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? ""];
     }),
   );
   /** @param {{ gallery: Gallery, project: Gallery["projects"][number] }} l */
-  const langMatch = (l) => (l.project.langs?.[0]?.name && l.project.langs[0].name === mainLang.get(l.gallery.slug) ? 1 : 0);
+  const langMatch = (l) => (l.project.langs?.[0]?.name && family(l.project.langs[0].name) === mainLang.get(l.gallery.slug) ? 1 : 0);
   /** @type {Map<string, RepoGalleries>} */
   const out = new Map();
   for (const [key, listings] of byRepo) {
@@ -91,6 +113,9 @@ export function multiGalleryRepos(galleries) {
         langMatch(b) - langMatch(a) ||
         affinity(b.project, /** @type {Set<string>} */ (tokens.get(b.gallery.slug))) -
           affinity(a.project, /** @type {Set<string>} */ (tokens.get(a.gallery.slug))) ||
+        // Both named in its topics: the one it lists first.
+        topicRank(a.project, /** @type {Set<string>} */ (tokens.get(a.gallery.slug))) -
+          topicRank(b.project, /** @type {Set<string>} */ (tokens.get(b.gallery.slug))) ||
         // Size breaks the tie. When the repo names these stacks, the more
         // specific one (smaller gallery) wins: Nuxt over Vue. When it names
         // none, the more common one does: Laravel over Symfony.
@@ -99,7 +124,9 @@ export function multiGalleryRepos(galleries) {
           : b.gallery.projects.length - a.gallery.projects.length) ||
         a.gallery.slug.localeCompare(b.gallery.slug),
     );
-    out.set(key, { primary: ranked[0].gallery.slug, galleries: listings.map((l) => l.gallery.slug) });
+    const chosen = /** @type {Record<string, string>} */ (overrides)[key];
+    const primary = chosen && listings.some((l) => l.gallery.slug === chosen) ? chosen : ranked[0].gallery.slug;
+    out.set(key, { primary, galleries: listings.map((l) => l.gallery.slug) });
   }
   return out;
 }
