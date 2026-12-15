@@ -41,7 +41,8 @@ function siteCard(slug: string) {
 }
 
 const galleries = NETWORK_DOMAINS.map((d) => siteCard(d.slug));
-const totalProjects = galleries.reduce((sum, g) => sum + g.count, 0);
+// Distinct projects: a repository listed in several galleries (Nx is in seven) counts once.
+const totalProjects = new Set(NETWORK_DOMAINS.flatMap((d) => getCatalog(d.slug).projects.map((p) => (p.fullName || p.slug).toLowerCase()))).size;
 const fmt = (n: number) => n.toLocaleString("en-US");
 const largest = [...galleries].sort((a, b) => b.count - a.count).slice(0, 8);
 const alphabetical = [...galleries].sort((a, b) => a.techName.localeCompare(b.techName, "en", { sensitivity: "base" }));

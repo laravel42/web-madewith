@@ -7,7 +7,8 @@ import NetworkLlmInfo from "../components/NetworkLlmInfo.astro";
 
 const site = Astro.site ?? new URL("https://madewithwhat.net");
 const llmsTxt = buildNetworkLlmsTxt(site);
-const projectCount = NETWORK_DOMAINS.reduce((sum, d) => sum + getCatalog(d.slug).projects.length, 0);
+// Distinct projects: a repository listed in several galleries counts once.
+const projectCount = new Set(NETWORK_DOMAINS.flatMap((d) => getCatalog(d.slug).projects.map((p) => (p.fullName || p.slug).toLowerCase()))).size;
 const title = "LLM context";
 const description = "Structured catalog metadata for AI agents: MadeWithWhat network galleries, top projects, and refresh info. Also available as llms.txt.";
 ---
