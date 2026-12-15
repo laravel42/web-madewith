@@ -5,7 +5,7 @@
 // Every call must come from the dev server's own pages: the host must be
 // localhost and the request must carry the x-admin-dev header (a cross-site page
 // cannot add a custom header without a CORS preflight, which this never answers).
-import { execFile, spawn } from "node:child_process";
+import { execFile, execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
 import net from "node:net";
 import os from "node:os";
@@ -105,16 +105,41 @@ function startJob(root, id, param) {
   return { unit, label: job.label };
 }
 
+/** Which of these systemd user units are still running. A job's log ends with "[job finished:
+ *  exit N]" only when its shell gets to write it: a job stopped (systemctl stop), killed or cut
+ *  short by a reboot never does, so the log alone would show it as running forever. One
+ *  systemctl call for all of them. */
+function unitsRunning(units) {
+  const running = new Set();
+  if (!units.length) return running;
+  try {
+    const out = execFileSync("systemctl", ["--user", "show", "-p", "Id", "-p", "ActiveState", ...units.map((u) => `${u}.service`)], { encoding: "utf8", timeout: 5000 });
+    for (const block of out.split("\n\n")) {
+      const id = block.match(/^Id=(.+?)\.service$/m)?.[1];
+      const state = block.match(/^ActiveState=(.+)$/m)?.[1];
+      if (id && ["active", "activating", "deactivating", "reloading"].includes(state)) running.add(id);
+    }
+  } catch {
+    // systemd unreachable: trust the logs, as before.
+    for (const u of units) running.add(u);
+  }
+  return running;
+}
+
 export function listJobs(root, limit = 30) {
   const index = join(jobsDir(root), "index.jsonl");
   if (!fs.existsSync(index)) return [];
-  return fs.readFileSync(index, "utf8").split("\n").filter(Boolean).slice(-limit).reverse().map((line) => {
+  const jobs = fs.readFileSync(index, "utf8").split("\n").filter(Boolean).slice(-limit).reverse().map((line) => {
     const j = JSON.parse(line);
     const log = join(jobsDir(root), `${j.unit}.log`);
     const tail = fs.existsSync(log) ? fs.readFileSync(log, "utf8").slice(-400) : "";
     const m = tail.match(/\[job finished: exit (\d+)\]\s*$/);
     return { ...j, state: m ? (m[1] === "0" ? "ok" : "failed") : "running", exit: m ? Number(m[1]) : null };
   });
+  // No "finished" line: running only if systemd says so; otherwise it was stopped or killed.
+  const running = unitsRunning(jobs.filter((j) => j.state === "running").map((j) => j.unit));
+  for (const j of jobs) if (j.state === "running" && !running.has(j.unit)) j.state = "stopped";
+  return jobs;
 }
 
 function jobLog(root, unit, offset) {
@@ -124,7 +149,9 @@ function jobLog(root, unit, offset) {
   const buf = fs.readFileSync(log);
   const start = Math.max(0, Math.min(offset || 0, buf.length));
   const text = buf.subarray(start).toString("utf8");
-  return { text, offset: buf.length, done: /\[job finished: exit \d+\]\s*$/.test(buf.toString("utf8").slice(-200)) };
+  const finished = /\[job finished: exit \d+\]\s*$/.test(buf.toString("utf8").slice(-200));
+  // A stopped or killed job never writes its "finished" line: done once systemd has let it go.
+  return { text, offset: buf.length, done: finished || !unitsRunning([unit]).has(unit) };
 }
 
 // ── cron ────────────────────────────────────────────────────────────────────

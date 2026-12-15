@@ -63,7 +63,7 @@ if (behind) attention.push({ tone: "info", icon: ICON.upload, title: "The live s
 // ── one timeline: jobs, nightly runs, deploys ──
 type Event = { at: Date; kind: string; label: string; state: string; tone: string; href?: string };
 const events: Event[] = [
-  ...jobs.map((j) => ({ at: new Date(j.started), kind: "Job", label: j.label, state: j.state === "ok" ? "Done" : j.state === "failed" ? `Failed (${j.exit})` : "Running", tone: j.state === "ok" ? "ok" : j.state === "failed" ? "bad" : "warn", href: `/admin/jobs/?follow=${encodeURIComponent(j.unit)}` })),
+  ...jobs.map((j) => ({ at: new Date(j.started), kind: "Job", label: j.label, state: j.state === "ok" ? "Done" : j.state === "failed" ? `Failed (${j.exit})` : j.state === "stopped" ? "Stopped" : "Running", tone: j.state === "ok" ? "ok" : j.state === "failed" ? "bad" : j.state === "stopped" ? "info" : "warn", href: `/admin/jobs/?follow=${encodeURIComponent(j.unit)}` })),
   ...runs.slice(0, 10).flatMap((r) => {
     const at = new Date(r.started ? r.started.replace(" ", "T") : `${r.date}T03:00:00`);
     return [{ at, kind: "Nightly", label: `Nightly run: ${r.steps.length} steps`, state: r.outcome === "ok" ? "All steps OK" : r.outcome === "problems" ? "Problems" : "Unfinished", tone: r.outcome === "ok" ? "ok" : r.outcome === "problems" ? "bad" : "warn", href: `/admin/nightly/?run=${r.date}` }];
