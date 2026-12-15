@@ -8,6 +8,8 @@
 //   bun workers/utils/score-pages.mjs --min-stars 1000     # a different star cutoff
 //   bun workers/utils/score-pages.mjs --limit 20 --dry-run
 //   ... --no-articles | --no-projects | --workers 8 | --rescore | --missing (never-scored pages only)
+//   ... --model amazon-ergo-1-0      # another model on the Neon AI Gateway (free in its catalog)
+//   ... --kiro claude-opus-4.8       # a model on the Kiro CLI, in Kiro credits (kiro-cli chat --list-models)
 //
 // Pages are graded on what they really send: a project's title tag and meta description are
 // built with the page's own functions and its layout's trims (src/lib/preview-text.ts,
@@ -22,7 +24,7 @@ import { join } from "node:path";
 import { prepareAboutMarkdown } from "../../src/lib/about-markdown.ts";
 import { chosenName, projectHead, projectMetaDescription, projectPageTitle, projectTitleName } from "../../src/lib/preview-text.ts";
 import { fitDescription, shortenTitle } from "../../src/lib/seo-text.ts";
-import { SCORE_RULES, readScore, scoreContent, scoreKey, scoreProvider } from "../../src/admin/api/seo.mjs";
+import { SCORE_RULES, envValue, readScore, scoreContent, scoreKey, scoreProvider } from "../../src/admin/api/seo.mjs";
 
 const ROOT = new URL("../..", import.meta.url).pathname.replace(/\/$/, "");
 const args = process.argv.slice(2);
@@ -31,7 +33,21 @@ const flag = (name) => args.includes(name);
 const MIN_STARS = Number(opt("--min-stars", 500));
 const LIMIT = Number(opt("--limit", 0));
 const WORKERS = Math.max(1, Number(opt("--workers", 8)));
-const PROVIDER = scoreProvider(new URL("../..", import.meta.url).pathname.replace(/\/$/, ""));
+// --model <id>: grade with another model on the Neon AI Gateway (e.g. amazon-ergo-1-0, free in its
+// catalog), instead of the default Gemini scorer; its scores are saved under that model's name.
+const MODEL = opt("--model", "");
+// --kiro <model>: grade through the Kiro CLI on the Kiro plan it is signed in with (credits, not dollars).
+const KIRO = opt("--kiro", "");
+const NEON = (() => {
+  const root = new URL("../..", import.meta.url).pathname.replace(/\/$/, "");
+  const base = envValue(root, "NEON_AI_GATEWAY_BASE_URL"), token = envValue(root, "NEON_AI_GATEWAY_TOKEN");
+  return base && token ? { endpoint: `${base.replace(/\/$/, "")}/v1`, token } : null;
+})();
+const PROVIDER = KIRO
+  ? { name: "kiro", label: `Kiro CLI (${KIRO})`, model: KIRO, priceIn: 0, priceOut: 0 }
+  : MODEL
+  ? (NEON ? { name: "neon", label: `Neon AI Gateway (${MODEL})`, model: MODEL, ...NEON, priceIn: Number(opt("--price-in", 0)), priceOut: Number(opt("--price-out", 0)) } : null)
+  : scoreProvider(new URL("../..", import.meta.url).pathname.replace(/\/$/, ""));
 const PRICE_IN = PROVIDER?.priceIn ?? 1.5, PRICE_OUT = PROVIDER?.priceOut ?? 7.5; // $ per million tokens
 const DEV = process.env.DEV_SITE_URL || "http://localhost:4321";
 
@@ -115,7 +131,8 @@ if (flag("--dry-run")) {
 }
 
 // ── score them ──
-let done = 0, failed = 0, tokensIn = 0, tokensOut = 0, scoreSum = 0;
+let done = 0, failed = 0, tokensIn = 0, tokensOut = 0, scoreSum = 0, credits = 0;
+const spent = () => (KIRO ? `${credits.toFixed(1)} Kiro credits` : `$${((tokensIn * PRICE_IN + tokensOut * PRICE_OUT) / 1e6).toFixed(2)}`);
 const started = Date.now();
 let stopping = false;
 process.on("SIGTERM", () => { stopping = true; console.log("Stopping after the scores in flight (each score is already saved)."); });
@@ -131,15 +148,16 @@ async function worker() {
     }
     for (let attempt = 1; attempt <= 6; attempt++) {
       try {
-        const r = await scoreContent(ROOT, pg.kind, scoreKey(pg.kind, pg.id), pg.input);
+        const r = await scoreContent(ROOT, pg.kind, scoreKey(pg.kind, pg.id), pg.input,
+          KIRO ? { kiro: KIRO } : MODEL ? { endpoint: PROVIDER.endpoint, token: PROVIDER.token, model: MODEL, timeoutMs: 240_000 } : {});
         done++;
         scoreSum += r.score;
         tokensIn += r.tokens?.in || 0;
         tokensOut += r.tokens?.out || 0;
+        credits += r.credits || 0;
         if (done % 25 === 0 || done === queue.length) {
-          const cost = (tokensIn * PRICE_IN + tokensOut * PRICE_OUT) / 1e6;
           const rate = (Date.now() - started) / 1000 / done;
-          console.log(`  … ${done}/${queue.length} scored, average ${(scoreSum / done).toFixed(1)}, $${cost.toFixed(2)} so far, ~${Math.round(((queue.length - done) * rate) / 60)} min left`);
+          console.log(`  … ${done}/${queue.length} scored, average ${(scoreSum / done).toFixed(1)}, ${spent()} so far, ~${Math.round(((queue.length - done) * rate) / 60)} min left`);
         }
         break;
       } catch (err) {
@@ -157,7 +175,6 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: WORKERS }, worker));
-const cost = (tokensIn * PRICE_IN + tokensOut * PRICE_OUT) / 1e6;
 console.log(`\n${done} scored, ${failed} failed${stopping ? ", stopped early" : ""}. Average score ${done ? (scoreSum / done).toFixed(1) : "—"}. `
-  + `${(tokensIn / 1e6).toFixed(2)}M tokens in, ${(tokensOut / 1e6).toFixed(2)}M out: about $${cost.toFixed(2)} on ${PROVIDER?.label ?? "the scorer"}.`);
+  + `${(tokensIn / 1e6).toFixed(2)}M tokens in, ${(tokensOut / 1e6).toFixed(2)}M out: about ${spent()} on ${PROVIDER?.label ?? "the scorer"}.`);
 process.exit(failed && !done ? 1 : 0);

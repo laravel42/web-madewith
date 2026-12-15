@@ -110,9 +110,24 @@ export async function refreshSeo(root) {
       const s = it.ranked_serp_element?.serp_item ?? {};
       const ch = s.rank_changes ?? {};
       const url = s.url || "";
+      const info = k.keyword_info ?? {};
+      // The last 12 months of searches, oldest first (for the trend line).
+      const months = (info.monthly_searches || [])
+        .map((m) => ({ at: m.year * 12 + m.month, v: m.search_volume ?? 0 }))
+        .sort((a, b) => a.at - b.at).slice(-12).map((m) => m.v);
       return {
         keyword: k.keyword || "",
-        volume: k.keyword_info?.search_volume ?? 0,
+        volume: info.search_volume ?? 0,
+        // Enrichment: in the same ranked_keywords response, so no extra cost.
+        difficulty: k.keyword_properties?.keyword_difficulty ?? null,
+        cpc: info.cpc != null ? Math.round(info.cpc * 100) / 100 : null,
+        competition: info.competition_level || "",
+        trend: info.search_volume_trend?.yearly ?? null,
+        months,
+        features: (k.serp_info?.serp_item_types || []).filter((t) => t !== "organic"),
+        results: Number(k.serp_info?.se_results_count) || null, // documented as a string, sent as a number
+        title: s.title || "",
+        snippet: !!s.is_featured_snippet,
         intent: k.search_intent_info?.main_intent || "",
         position: s.rank_group ?? null,
         previous: ch.previous_rank_absolute ?? null,
@@ -436,11 +451,84 @@ async function cursorJson(root, prompt, schema, model, timeoutMs = 300_000, call
     text = String(outer.result || "");
     usage = outer.usage ? { prompt_tokens: outer.usage.inputTokens || 0, completion_tokens: outer.usage.outputTokens || 0 } : null;
     if (outer.is_error) throw new Error(`cursor-agent: ${text.slice(0, 200)}`);
-    const out = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+    const out = parseLooseJson(text);
     traceLlm({ ...trace, response: text, usage, ms: Date.now() - t0 });
     return { out, usage };
   } catch (err) {
     traceLlm({ ...trace, response: text, usage, ms: Date.now() - t0, error: err.message });
+    throw err;
+  }
+}
+
+/** One prompt through the Kiro CLI (kiro-cli chat, on the Kiro plan it is signed in with), with no
+ *  tools trusted, from an empty folder; answered as one JSON object. The prompt goes in on stdin
+ *  (a command-line argument is capped at 128 KB on Linux) and the reply comes back as JSON lines,
+ *  whose last metadata event says how many Kiro credits the turn used. */
+/** The JSON object in a model's reply: from the first "{" to the last "}". Models writing long
+ *  Markdown inside JSON strings sometimes leave raw line breaks or tabs in them, which JSON does
+ *  not allow; those are escaped and the parse tried again. */
+export function parseLooseJson(text) {
+  const body = String(text).slice(String(text).indexOf("{"), String(text).lastIndexOf("}") + 1);
+  try {
+    return JSON.parse(body);
+  } catch (err) {
+    let out = "", inString = false, escaped = false;
+    for (const ch of body) {
+      if (inString) {
+        if (escaped) escaped = false;
+        else if (ch === "\\") escaped = true;
+        else if (ch === '"') inString = false;
+        else if (ch === "\n") { out += "\\n"; continue; }
+        else if (ch === "\r") { out += "\\r"; continue; }
+        else if (ch === "\t") { out += "\\t"; continue; }
+      } else if (ch === '"') inString = true;
+      out += ch;
+    }
+    try { return JSON.parse(out); } catch { throw err; }
+  }
+}
+
+// Kiro credits used by this process so far (the bulk jobs report them per page and in total).
+let kiroCreditsUsed = 0;
+export const kiroCredits = () => kiroCreditsUsed;
+
+async function kiroJson(root, prompt, schema, model, timeoutMs = 300_000, caller = "") {
+  const { spawn } = await import("node:child_process");
+  const cwd = join(dir(root), "kiro-grader");
+  fs.mkdirSync(cwd, { recursive: true });
+  // schema null: the reply is returned as text, for a format the prompt sets itself (fixArticle).
+  const ask = schema === null ? `${prompt}\n\nDo not use any tool or read any file.`
+    : `${prompt}\n\nDo not use any tool or read any file. Reply with only one JSON object, no prose and no code fence, matching this JSON schema: ${JSON.stringify(schema)}`;
+  const args = ["chat", "--no-interactive", "--model", model, "--trust-tools=", "--output-format", "stream-json"];
+  const t0 = Date.now();
+  const trace = { caller, provider: "kiro-cli", endpoint: "kiro-cli", model, prompt: ask };
+  let text = "", credits = 0;
+  try {
+    const stdout = await new Promise((resolve, reject) => {
+      const child = spawn("kiro-cli", args, { cwd, stdio: ["pipe", "pipe", "pipe"] });
+      let so = "", se = "";
+      const timer = setTimeout(() => { child.kill("SIGTERM"); reject(new Error(`kiro-cli: no answer in ${timeoutMs / 1000} s`)); }, timeoutMs);
+      child.stdout.on("data", (d) => { so += d; });
+      child.stderr.on("data", (d) => { se += d; });
+      child.on("error", (err) => { clearTimeout(timer); reject(err); });
+      child.on("close", (code) => { clearTimeout(timer); code ? reject(new Error(`kiro-cli ${code}: ${String(se || so).trim().slice(-200)}`)) : resolve(so); });
+      child.stdin.end(ask);
+    });
+    for (const line of stdout.split("\n")) {
+      if (!line.startsWith("{")) continue;
+      const ev = JSON.parse(line);
+      for (const m of ev.data?.meteringUsage ?? []) if (m.unit === "credit") credits += Number(m.value) || 0;
+      if (ev.type === "runFinished") {
+        if (ev.data?.status !== "success") throw new Error(`kiro-cli: run ${ev.data?.status}: ${String(ev.data?.finalText || "").slice(0, 200)}`);
+        text = String(ev.data.finalText || "");
+      }
+    }
+    kiroCreditsUsed += credits;
+    const out = schema === null ? text : parseLooseJson(text);
+    traceLlm({ ...trace, response: text, ms: Date.now() - t0 });
+    return { out, credits };
+  } catch (err) {
+    traceLlm({ ...trace, response: text, ms: Date.now() - t0, error: err.message });
     throw err;
   }
 }
@@ -468,7 +556,7 @@ async function claudeJson(root, prompt, schema, model, timeoutMs = 600_000, call
       text = String(outer.result || "");
       usage = outer.usage ? { prompt_tokens: (outer.usage.input_tokens || 0) + (outer.usage.cache_read_input_tokens || 0), completion_tokens: outer.usage.output_tokens || 0 } : null;
       if (outer.is_error) throw new Error(`claude: ${text.slice(0, 200)}`);
-      const out = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+      const out = parseLooseJson(text);
       traceLlm({ ...trace, response: text, usage, ms: Date.now() - t0 });
       return { out };
     } catch (err) {
@@ -478,11 +566,12 @@ async function claudeJson(root, prompt, schema, model, timeoutMs = 600_000, call
   }
 }
 
-/** The SEO fix's writer: with { claude: model } the Claude Code CLI (the bulk fix scripts);
+/** The SEO fix's writer: with { claude: model } the Claude Code CLI, with { kiro: model } the Kiro CLI (the bulk fix scripts);
  *  otherwise, for the editors' "Fix SEO with AI" button and the local fix job, the LM Studio model
  *  chosen in Settings (llmModel; LLM_BASE_URL). Returns the parsed JSON and the model that wrote it. */
 async function fixJson(root, prompt, schema, { maxTokens = 8000, temperature = 0.3, timeoutMs = 300_000, writer, caller = "seo-fix" } = {}) {
   if (writer?.claude) return { out: (await claudeJson(root, prompt, schema, writer.claude, Math.max(timeoutMs, 600_000), caller)).out, model: `claude/${writer.claude}` };
+  if (writer?.kiro) return { out: (await kiroJson(root, prompt, schema, writer.kiro, Math.max(timeoutMs, 600_000), caller)).out, model: `kiro/${writer.kiro}` };
   const endpoint = (envValue(root, "LLM_BASE_URL") || "http://localhost:1234/v1").replace(/\/$/, "");
   const model = process.env.SEO_FIX_MODEL || llmModel(root);
   const messages = [{ role: "user", content: prompt }];
@@ -513,9 +602,9 @@ async function fixJson(root, prompt, schema, { maxTokens = 8000, temperature = 0
 export async function scoreContent(root, kind, key, input, opts = {}) {
   const k = KINDS[kind];
   if (!k) throw new Error(`unknown kind ${kind}`);
-  const provider = opts.endpoint || opts.cli || opts.cursor ? null : scoreProvider(root);
-  if (!opts.endpoint && !opts.cli && !opts.cursor && !provider) throw new Error("No scorer: set GEMINI_API_KEY, or NEON_AI_GATEWAY_BASE_URL / NEON_AI_GATEWAY_TOKEN, in .env");
-  const model = opts.cursor ? `cursor/${opts.cursor}` : opts.cli ?? opts.model ?? provider.model;
+  const provider = opts.endpoint || opts.cli || opts.cursor || opts.kiro ? null : scoreProvider(root);
+  if (!opts.endpoint && !opts.cli && !opts.cursor && !opts.kiro && !provider) throw new Error("No scorer: set GEMINI_API_KEY, or NEON_AI_GATEWAY_BASE_URL / NEON_AI_GATEWAY_TOKEN, in .env");
+  const model = opts.kiro ? `kiro/${opts.kiro}` : opts.cursor ? `cursor/${opts.cursor}` : opts.cli ?? opts.model ?? provider.model;
   const endpoint = opts.endpoint ?? provider?.endpoint;
   const token = opts.token ?? provider?.token;
   const facts = articleFacts(input);
@@ -552,8 +641,15 @@ ${String(input.body).slice(0, 60000)}`;
     additionalProperties: false,
   };
   const started = Date.now();
-  let data, out;
-  if (opts.cursor) {
+  let data, out, credits;
+  if (opts.kiro) {
+    // Kiro CLI (opts.kiro = a model from `kiro-cli chat --list-models`, e.g. claude-opus-4.8),
+    // billed in Kiro credits on the plan it is signed in with; it reports no token counts.
+    const r = await kiroJson(root, prompt, schema, opts.kiro, opts.timeoutMs ?? 300_000, `seo-score ${key}`);
+    out = r.out;
+    credits = r.credits;
+    data = {};
+  } else if (opts.cursor) {
     const r = await cursorJson(root, prompt, schema, opts.cursor, opts.timeoutMs ?? 300_000, `seo-score ${key}`);
     out = r.out;
     data = { usage: r.usage };
@@ -610,6 +706,7 @@ ${String(input.body).slice(0, 60000)}`;
     // What the editor compares to mark a score outdated (its own field lengths, before the title tag).
     contentKey: input.contentKey ?? `${input.title.length}:${input.description.length}:${String(input.body).length}`,
     tokens: data.usage ? { in: data.usage.prompt_tokens, out: data.usage.completion_tokens } : null,
+    ...(credits !== undefined ? { credits: Math.round(credits * 1000) / 1000 } : {}),
   };
   if (opts.save !== false) {
     fs.mkdirSync(join(dir(root), "scores"), { recursive: true });
@@ -716,14 +813,31 @@ function projectRecord(root, repo) {
 
 /** Numbers and license names in `out` found in none of the sources (star counts may be
  *  reformatted or rounded: "55,983" or "over 55,000" for 55983 are not invented). */
+// "More than 3,000 stars" for 3,450: a round number at or below a known one (and at least half
+// of it) is a fair rounding down, not an invented figure.
+const roundedDown = (n, k) => n <= k && n >= k / 2 && n >= 10 && n % (n >= 1000 ? 100 : 10) === 0;
+
 function inventedFacts(out, source, known) {
   const src = source.toLowerCase().replace(/(\d),(\d)/g, "$1$2");
-  const nums = [...new Set((out.match(/\b\d[\d.,]*\d\b/g) || []).map((n) => n.replace(/,/g, "")))]
-    .filter((n) => !src.includes(n) && !known.some((k) => k > 0 && Math.abs(Number(n) - k) / k <= 0.1));
+  // Link targets and URLs are not claims: a table of contents links "#magento-249-upgrade-…" for
+  // the heading "Magento 2.4.9 upgrade…", whose anchor drops the dots.
+  const text = out.replace(/\]\([^)]*\)/g, "]").replace(/https?:\/\/\S+/g, "");
+  const nums = [...new Set((text.match(/\b\d[\d.,]*\d\b/g) || []).map((n) => n.replace(/,/g, "")))]
+    .filter((n) => !src.includes(n) && !known.some((k) => k > 0 && (Math.abs(Number(n) - k) / k <= 0.1 || roundedDown(Number(n), k))));
   const licenses = ["MIT", "Apache", "GPL", "AGPL", "LGPL", "BSD", "MPL", "Unlicense"]
     .filter((l) => new RegExp(`\\b${l}\\b`).test(out) && !new RegExp(`\\b${l}\\b`, "i").test(source));
   return [...nums, ...licenses];
 }
+
+// A star count rounded down to two significant figures, for "more than N GitHub stars": 459,312 →
+// 450,000; 3,456 → 3,400; 812 → 810. Given to the writer as the exact figure to use (an example
+// figure in the prompt was copied into pages whatever their real count).
+const starsDown = (n) => {
+  const v = Number(n) || 0;
+  if (v < 100) return v.toLocaleString("en-US");
+  const step = 10 ** (Math.floor(Math.log10(v)) - 1);
+  return (Math.floor(v / step) * step).toLocaleString("en-US");
+};
 
 export async function fixProject(root, repo, current, score, opts = {}) {
   const rec = projectRecord(root, repo);
@@ -732,7 +846,10 @@ export async function fixProject(root, repo, current, score, opts = {}) {
   const facts = {
     name: current.name || p.name, repository: p.fullName, author: p.author, stars: p.stars, license: p.license,
     languages: (p.langs || []).map((l) => l.name), topics: p.topics || [], homepage: p.demo || null,
-    category: current.category || p.category, gallery: tech, stack: p.stack || [], lastUpdated: p.updated,
+    // The month of the last push, not the site's relative "6 days ago": a relative date in the text
+    // would be wrong a week later (and the date check below holds such a rewrite back).
+    category: current.category || p.category, gallery: tech, stack: p.stack || [],
+    lastUpdated: p.pushedAt ? new Date(p.pushedAt).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }) : null,
     // The month these facts are from: the one date the text may give its numbers.
     asOf: new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" }),
   };
@@ -757,9 +874,9 @@ ${JSON.stringify(facts, null, 1)}
 - "${tech}" is the technology this gallery lists ${name} under; "stack" is what it is built with. "languages" are the file
   types in the repository (CSS, HTML, Shell, Dockerfile, HCL and the like are often only build or config files): do not call
   the project "built with" a language unless it is also in "stack" or is clearly the main language.
-- Numbers: only those in the facts. Star counts change daily: write "more than N GitHub stars as of ${facts.asOf}" with N
-  rounded down (e.g. 459,312 → "more than 450,000"). "${facts.asOf}" is the only date you may write; never another date
-  or a relative one ("5 days ago").
+- Numbers: only those in the facts. Star counts change daily: if you give one, write exactly "more than
+  ${starsDown(facts.stars)} GitHub stars as of ${facts.asOf}" (the facts' count, rounded down). "${facts.asOf}" and the month in "lastUpdated" ("last updated in
+  ${facts.lastUpdated ?? "…"}") are the only dates you may write; never another date or a relative one ("5 days ago").
 
 ## Current page
 Title tag: ${current.seoTitle || "(none yet: the site generates one)"}
@@ -794,7 +911,20 @@ ${FIX_SECTIONS.map((h, i) => `  ${h}  →  shown as "${shown[i]}": ${SECTION_JOB
   no "Conclusion". Use ${name} by name in the first sentence and in a few places after, naturally, never stuffed.
 Keep every accurate sentence of the current text that already does its section's job; reword only what a fix needs.`;
   const started = Date.now();
-  const { out, model } = await fixJson(root, prompt, { type: "object", properties: { summary: { type: "string" }, about: { type: "string" }, titles: optionsSchema(), metaDescriptions: optionsSchema() }, required: ["summary", "about", "titles", "metaDescriptions"], additionalProperties: false }, { writer: opts.writer, caller: `seo-fix project ${repo}` });
+  let out, model;
+  if (opts.writer?.kiro) {
+    // The About text is long Markdown, which breaks a JSON string on one stray quote or line
+    // break; on Kiro the short fields come as one JSON line and the About text after it, plain.
+    const ask = `${prompt}\n\nReply in exactly this format, nothing before or after:\nline 1: one JSON object on a single line: {"summary": "...", "titles": ["...","...","..."], "metaDescriptions": ["...","...","..."]}\nline 2: ===ABOUT===\nthen the whole about text in Markdown (no code fence around it).`;
+    const r = await kiroJson(root, ask, null, opts.writer.kiro, 600_000, `seo-fix project ${repo}`);
+    const text = String(r.out);
+    const cut = text.indexOf("===ABOUT===");
+    if (cut < 0) throw new Error("the reply has no ===ABOUT=== line");
+    out = { ...parseLooseJson(text.slice(0, cut)), about: text.slice(cut + "===ABOUT===".length).replace(/^\s*```(?:markdown|md)?\n|\n```\s*$/g, "") };
+    model = `kiro/${opts.writer.kiro}`;
+  } else {
+    ({ out, model } = await fixJson(root, prompt, { type: "object", properties: { summary: { type: "string" }, about: { type: "string" }, titles: optionsSchema(), metaDescriptions: optionsSchema() }, required: ["summary", "about", "titles", "metaDescriptions"], additionalProperties: false }, { writer: opts.writer, caller: `seo-fix project ${repo}` }));
+  }
   // gpt-oss writes thousands as "55 000" (narrow no-break space) and non-breaking hyphens
   // ("open‑source"); the description writer cleans the same (discovery_worker clean_typography).
   const tidy = (t) => {
@@ -826,6 +956,99 @@ Keep every accurate sentence of the current text that already does its section's
 export function writeScore(root, result) {
   fs.mkdirSync(join(dir(root), "scores"), { recursive: true });
   fs.writeFileSync(join(dir(root), "scores", `${scoreFile(result.key)}.json`), JSON.stringify(result));
+}
+
+/** Rewrite one blog article to raise its SEO score, from the review's checks (as fixProject does
+ *  for a project page). current: { title, seoTitle, description, seoDescription, keyphrase, body }.
+ *  The article's own text is its only source: no number, name or date it does not already give,
+ *  every image and link kept. Returns the new title, title tag, meta description and body, with
+ *  warnings that hold the rewrite back (invented facts, a lost image, a much shorter body). */
+export async function fixArticle(root, slug, current, score, opts = {}) {
+  const keep = score.checks.filter((c) => c.status === "good");
+  const fix = score.checks.filter((c) => c.status !== "good");
+  const words0 = current.body.split(/\s+/).filter(Boolean).length;
+  const prompt = `You are editing one article on the MadeWithWhat blog (madewithwhat.net), a directory of open-source projects
+grouped by the technology they are built with. An SEO review graded the article ${score.score}/100. Your job is to raise that
+score: fix what the review flags WITHOUT losing anything it already rates as good. Edit the current article; do not start over.
+
+## Rules
+- The current article is your only source. Add no number, date, version, name, project, feature, benchmark, quote or claim
+  it does not already contain. Reorganising, clarifying, tightening and adding headings, lists or a short FAQ built from what
+  the article already says are all fine.
+- Keep every image line (![...](...)) and every link exactly as they are, in a sensible place.
+- Primary keyphrase: "${current.keyphrase}". Use it in the title, the first 100 words and at least one H2, naturally.
+- Keep the length about the same (now ${words0} words; at least ${Math.round(words0 * 0.85)}). Markdown only: ## and ###
+  headings (no # H1: the page prints the title as the H1), short paragraphs, lists where they help.
+- No "Conclusion" boilerplate, no filler, no marketing tone. Plain, accurate, specific.
+
+## Current article
+Title: ${current.title}
+Title tag: ${current.seoTitle || "(none: the title is used)"}
+Meta description: ${current.seoDescription || current.description}
+Body (Markdown):
+${current.body}
+
+## What the review says
+${score.summary}
+Keep (rated good; your version must still pass these):
+${keep.map((c) => `- ${c.name}: ${c.detail}`).join("\n") || "- (none)"}
+Fix:
+${fix.map((c) => `- [${c.status}] ${c.name}: ${c.detail}`).join("\n") || "- (none)"}
+Suggestions, most valuable first:
+${(score.suggestions || []).map((x) => `- ${x}`).join("\n") || "- (none)"}
+Apply a fix or suggestion only when the article already gives you what it needs; skip the rest.
+
+## What to return
+- title: the article title (the H1), clear and specific, with the keyphrase.
+- titles: three options for the title tag, ${lengthAsk("title")}, with the keyphrase early. No site name.
+- metaDescriptions: three options for the meta description, ${lengthAsk("meta")}, each one complete plain sentence ending
+  with a full stop, with the keyphrase early. No ellipsis, no quotes.
+- body: the whole rewritten article in Markdown.`;
+  const started = Date.now();
+  let out, model;
+  if (opts.writer?.kiro) {
+    // A long Markdown body inside a JSON string breaks on one stray quote or line break, so on Kiro
+    // the short fields come as one JSON line and the body after it as plain Markdown.
+    const ask = `${prompt}\n\nReply in exactly this format, nothing before or after:\nline 1: one JSON object on a single line: {"title": "...", "titles": ["...","...","..."], "metaDescriptions": ["...","...","..."]}\nline 2: ===BODY===\nthen the whole article body in Markdown (no code fence around it).`;
+    const r = await kiroJson(root, ask, null, opts.writer.kiro, 900_000, `seo-fix article ${slug}`);
+    const text = String(r.out);
+    const cut = text.indexOf("===BODY===");
+    if (cut < 0) throw new Error("the reply has no ===BODY=== line");
+    out = { ...parseLooseJson(text.slice(0, cut)), body: text.slice(cut + "===BODY===".length).replace(/^\s*```(?:markdown|md)?\n|\n```\s*$/g, "") };
+    model = `kiro/${opts.writer.kiro}`;
+  } else {
+    ({ out, model } = await fixJson(root, prompt, { type: "object", properties: { title: { type: "string" }, titles: optionsSchema(), metaDescriptions: optionsSchema(), body: { type: "string" } }, required: ["title", "titles", "metaDescriptions", "body"], additionalProperties: false }, { writer: opts.writer, caller: `seo-fix article ${slug}` }));
+  }
+  const tidy = (t) => String(t || "").replace(/[\u2010\u2011]/g, "-").replace(/[\u00a0\u202f\u2009]/g, " ").trim();
+  const title = tidy(out.title);
+  let body = tidy(out.body).replace(/^#\s+[^\n]*\n+/, "");
+  // Table-of-contents links use the site's heading ids (src/lib/blog-markdown.ts slugify:
+  // "Magento 2.4.9" → magento-2-4-9), not GitHub's (magento-249): each points at its heading.
+  {
+    const slugify = (v) => v.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const plain = (v) => v.replace(/[*_`]/g, "").trim();
+    const headings = [...body.matchAll(/^#{2,3} (.+)$/gm)].map((m) => plain(m[1]));
+    const ids = new Set([...headings.map(slugify), "faq"]);
+    body = body.replace(/\[([^\]]+)\]\(#([^)]+)\)/g, (all, label, anchor) => {
+      if (ids.has(anchor)) return all;
+      const target = headings.find((h) => slugify(h) === slugify(plain(label)))
+        ?? headings.find((h) => slugify(h).replace(/-/g, "").startsWith(anchor.replace(/-/g, "").slice(0, 24)));
+      return target ? `[${label}](#${slugify(target)})` : all;
+    });
+  }
+  const seoTitle = tidy(await fitOption(root, (out.titles ?? []).map(tidy), "title", "page title tag", { writer: opts.writer, caller: `seo-fix shorten title ${slug}` }));
+  const metaDescription = tidy(await fitOption(root, (out.metaDescriptions ?? []).map(tidy), "meta", "meta description", { writer: opts.writer, caller: `seo-fix shorten meta description ${slug}` }));
+  if (!title || !body) throw new Error("the model returned an empty rewrite; try again");
+  const warnings = [];
+  const source = `${current.title}\n${current.description}\n${current.seoTitle || ""}\n${current.seoDescription || ""}\n${current.body}`;
+  const invented = inventedFacts(`${title}\n${seoTitle}\n${metaDescription}\n${body}`, source, []);
+  if (invented.length) warnings.push(`Not in the article, check before saving: ${invented.join(", ")}`);
+  const images = (t) => [...t.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)].map((m) => m[1]);
+  const lost = images(current.body).filter((src) => !body.includes(src));
+  if (lost.length) warnings.push(`Lost image: ${lost.join(", ")}`);
+  const words = body.split(/\s+/).filter(Boolean).length;
+  if (words < words0 * 0.8) warnings.push(`Body is ${words} words, down from ${words0}`);
+  return { title, seoTitle, metaDescription, body, words, model, warnings, seconds: Math.round((Date.now() - started) / 1000) };
 }
 
 // ── Apply a score's fixes to a technology gallery page (its editor's "Fix SEO with AI") ──
