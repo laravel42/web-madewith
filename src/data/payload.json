@@ -745,7 +745,7 @@
       ],
       "updated": "2 weeks ago",
       "pushedAt": "2026-11-27T17:21:29+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "TypeScript",
@@ -1543,7 +1543,7 @@
       "repoUrl": "https://github.com/WilsonLe/payload-oauth2",
       "long1": "Plugin for PayloadCMS to integrate OAuth2. Maintained by WilsonLe on GitHub, where it has earned 199 stars from the community.",
       "long2": "Its topics on GitHub: github-authentication, google-authentication, oauth.",
-      "descriptionMd": "# Introduction\n\nPayload OAuth2 Plugin is a TypeScript library that adds OAuth 2.0 authentication to web applications. It supports any generic OAuth 2.0 provider, allowing developers to configure login flows for services such as Google and Zitadel with minimal effort. The plugin is designed to work with Payload CMS v3, providing a straightforward way to integrate single-sign-on into existing Payload projects.\n\n# Key Features\n\n- **Payload v3 compatibility** – Works out of the box with the latest major version of Payload CMS.\n- **Provider agnostic** – Configure OAuth 2.0 for any provider that follows the standard protocol; examples include Google and Zitadel.\n- **Zero dependencies** – The plugin contains no external runtime libraries, keeping bundle size small and avoiding version conflicts.\n- **Highly customizable** – Expose configuration options to tailor redirect URLs, scopes, and token handling to specific application needs.\n- **Simple integration flow** – Start the OAuth process by navigating to `/api/users/oauth/` from a client-side link; the plugin handles redirects and token exchange automatically.\n\n# Ecosystem and Community\n\nThe project includes example configurations for two widely used providers:\n\n| Provider | Status | Example |\n|----------|--------|---------|\n| Google   | Tested – see GitHub Actions badge for `test-google-oauth` | [`examples/google.ts`](./examples/google.ts) |\n| Zitadel  | Tested – see GitHub Actions badge for `test-zitadel-oauth` | [`examples/zitadel.ts`](./examples/zitadel.ts) |\n\nApple integration is listed as a future example, with an example configuration file (`examples/apple.ts`) but without automated tests. The plugin’s license is MIT, encouraging open-source reuse and modification.\n\nThe repository includes continuous integration workflows that validate the Google and Zitadel OAuth flows on every push, ensuring reliability for these providers. Documentation is provided in the README and through inline comments in the source code, guiding developers through installation, configuration, and usage steps.",
+      "descriptionMd": "# Introduction\n\nPayload OAuth2 Plugin is a TypeScript library that adds OAuth 2.0 authentication to web applications. It supports any generic OAuth 2.0 provider, allowing developers to configure login flows for services such as Google and Zitadel with minimal effort. The plugin is designed to work with Payload CMS v3, providing a straightforward way to integrate single-sign-on into existing Payload projects.\n\n# Key Features\n\n- **Payload v3 compatibility** – Works out of the box with the latest major version of Payload CMS.\n- **Provider agnostic** – Configure OAuth 2.0 for any provider that follows the standard protocol; examples include Google and Zitadel.\n- **Zero dependencies** – The plugin contains no external runtime libraries, keeping bundle size small and avoiding version conflicts.\n- **Highly customizable** – Expose configuration options to tailor redirect URLs, scopes, and token handling to specific application needs.\n- **Simple integration flow** – Start the OAuth process by navigating to `/api/users/oauth/` from a client-side link; the plugin handles redirects and token exchange automatically.\n\n# Ecosystem and Community\n\nThe project includes example configurations for two widely used providers:\n\n| Provider | Status | Example |\n|----------|--------|---------|\n| Google   | Tested – see GitHub Actions badge for `test-google-oauth` | [`examples/google.ts`](https://github.com/WilsonLe/payload-oauth2/blob/HEAD/examples/google.ts) |\n| Zitadel  | Tested – see GitHub Actions badge for `test-zitadel-oauth` | [`examples/zitadel.ts`](https://github.com/WilsonLe/payload-oauth2/blob/HEAD/examples/zitadel.ts) |\n\nApple integration is listed as a future example, with an example configuration file (`examples/apple.ts`) but without automated tests. The plugin’s license is MIT, encouraging open-source reuse and modification.\n\nThe repository includes continuous integration workflows that validate the Google and Zitadel OAuth flows on every push, ensuring reliability for these providers. Documentation is provided in the README and through inline comments in the source code, guiding developers through installation, configuration, and usage steps.",
       "stack": [
         "TypeScript",
         "Github Authentication",
@@ -1987,61 +1987,6 @@
       "addedAt": "2026-07-15T22:28:32.889520+00:00"
     },
     {
-      "slug": "rudyjs",
-      "name": "rudyjs",
-      "fullName": "sahilchaddha/rudyjs",
-      "category": "DevTools",
-      "relation": "listed",
-      "stars": 151,
-      "author": "sahilchaddha",
-      "avatar": "https://avatars.githubusercontent.com/u/15357444?v=4",
-      "desc": "rudyjs is a TypeScript tool that implements the R-U-D-Y low-and-slow denial-of-service attack, sending one-byte packets at randomized intervals through Tor proxies to keep target web servers busy and deny legitimate users.",
-      "demo": null,
-      "repoUrl": "https://github.com/sahilchaddha/rudyjs",
-      "long1": "PenTest Education: R-U-DEAD-YET ? DOS Attack Implementation in Node.JS. Maintained by sahilchaddha on GitHub, where it has earned 151 stars from the community.",
-      "long2": "Its topics on GitHub: ddos, ddos-attacks, denial.",
-      "descriptionMd": "# Introduction  \nrudyjs is a Node.js implementation of the R-U-DEAD-YET (RUDY) denial-of-service technique. It sends form data to a target web server in tiny packets, one byte at a time, with randomized delays of around ten seconds between each packet. The slow traffic keeps connections open indefinitely, exhausting the server’s available sockets and denying legitimate users access. rudyjs is aimed at security researchers, penetration testers, and defenders who need a lightweight tool to simulate low-and-slow DDoS attacks for testing mitigation strategies.\n\n# Key Features  \n- **Low-and-Slow Attack Engine** – Breaks payload into 1-byte packets and transmits them with configurable delays, mimicking a user on a slow connection.  \n- **Tor Proxy Support** – Optionally route traffic through a Tor exit node (`--useTor`, `--torUrl`, `--torPort`) to anonymize the source of requests.  \n- **Docker & Swarm Ready** – A pre-built Docker image allows scaling thousands of concurrent connections; Docker Swarm commands enable rapid deployment and monitoring of multiple instances.  \n- **Command-Line Interface** – Simple flags (`-t`, `-n`, `-d`, `-m`, etc.) let users set target URL, number of connections, delay, HTTP method, and verbosity.  \n- **Payload Generation Utility** – `rudy generatePayload ` creates a dummy payload of specified length, keeping the connection open for longer periods.  \n- **Cross-Platform Compatibility** – Tested on macOS and Ubuntu; works wherever Node.js runs.\n\n# Use Cases  \n- **Penetration Testing** – Simulate RUDY attacks to evaluate how well web servers handle slow connections and to test timeout configurations.  \n- **Security Training** – Demonstrate the impact of low-and-slow DDoS on a controlled environment, helping teams understand mitigation tactics such as stricter timeouts or reverse-proxy filtering.  \n- **Dockerized Stress Testing** – Deploy multiple rudyjs containers in Docker Swarm to generate distributed low-and-slow traffic against a target service, assessing its scalability under sustained load.",
-      "stack": [
-        "TypeScript",
-        "Ddos",
-        "Ddos Attacks",
-        "Denial",
-        "Docker Image"
-      ],
-      "updated": "9 years ago",
-      "pushedAt": "2018-05-19T10:49:20+00:00",
-      "license": "Apache-2.0",
-      "langs": [
-        {
-          "name": "TypeScript",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "ddos",
-        "ddos-attacks",
-        "denial",
-        "docker-image",
-        "docker-swarm",
-        "low-and-slow",
-        "nodejs",
-        "packets",
-        "payload",
-        "rudy",
-        "rudy-attack",
-        "rudyjs",
-        "service-attack",
-        "tor",
-        "typescript"
-      ],
-      "forks": 43,
-      "issues": 5,
-      "watchers": 5,
-      "addedAt": "2026-07-15T22:28:32.889520+00:00"
-    },
-    {
       "slug": "remix-server",
       "name": "remix-server",
       "fullName": "payloadcms/remix-server",
@@ -2167,7 +2112,7 @@
       ],
       "updated": "2 months ago",
       "pushedAt": "2026-10-08T04:21:15+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "TypeScript",
@@ -6076,66 +6021,6 @@
       "addedAt": "2026-07-15T22:28:32.889520+00:00"
     },
     {
-      "slug": "rubber-ducky-reverse-shell",
-      "name": "Rubber-Ducky-Reverse-Shell",
-      "fullName": "FreeLesio/Rubber-Ducky-Reverse-Shell",
-      "category": "Other",
-      "relation": "listed",
-      "stars": 37,
-      "author": "FreeLesio",
-      "avatar": "https://avatars.githubusercontent.com/u/85078069?v=4",
-      "desc": "FreeLesio/Rubber-Ducky-Reverse-Shell provides a concise, stealthy payload script that can be encoded onto a Rubber Ducky micro-SD to inject a reverse shell into an unlocked Windows 10 machine within seconds.",
-      "demo": null,
-      "repoUrl": "https://github.com/FreeLesio/Rubber-Ducky-Reverse-Shell",
-      "long1": "Fast & Silent Script For Rubber Ducky To Inject Reverse Shell. Maintained by FreeLesio on GitHub, where it has earned 37 stars from the community.",
-      "long2": "Its topics on GitHub: av-evasion, badusb, bypass-antivirus.",
-      "descriptionMd": "# Introduction\nRubber-Ducky-Reverse-Shell is a fast and silent script designed for the Hak5 Rubber Ducky USB device. It injects a reverse shell payload into a target Windows 10 machine by simulating keystrokes from a pre-encoded binary file. The project targets security researchers, penetration testers, and red team operators who need a quick method to establish remote control over an unlocked system without triggering antivirus alerts.\n\n# Key Features\n- **Keystroke injection** – Uses the Rubber Ducky’s HID interface to type commands that launch PowerShell with a reverse shell.\n- **Fast execution** – The payload runs within seconds, minimizing detection time on the victim machine.\n- **AV evasion** – Encodes the binary file with `gb.json` (or `fr.json` for French) via the Hak5 encoder, reducing signature visibility.\n- **UAC bypass** – Operates on an unlocked Windows 10 device, avoiding User Account Control prompts.\n- **Customizable delay** – Adjusts the `DELAY` value in the script to match victim interaction speed.\n- **Dropper capability** – The encoded binary can be dropped onto the target system as part of the keystroke sequence.\n\n# Use Cases\n- Deploying a reverse shell during a physical penetration test where USB insertion is possible.\n- Demonstrating how BadUSB attacks can bypass Windows Defender and antivirus solutions on an unlocked machine.\n- Teaching security professionals about HID-based payload delivery and quick remote access techniques.",
-      "stack": [
-        "JavaScript",
-        "Av Evasion",
-        "Badusb",
-        "Bypass Antivirus",
-        "Disable Windows Defender"
-      ],
-      "updated": "5 years ago",
-      "pushedAt": "2021-10-08T07:51:58+00:00",
-      "license": "GPL-3.0",
-      "langs": [
-        {
-          "name": "JavaScript",
-          "pct": 71.42857142857143,
-          "size": 20
-        },
-        {
-          "name": "Other",
-          "pct": 28.57142857142857,
-          "size": 8
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "av-evasion",
-        "badusb",
-        "bypass-antivirus",
-        "disable-windows-defender",
-        "dropper",
-        "ducky-payloads",
-        "fud",
-        "hotplug",
-        "keyboard",
-        "keystroke-injection",
-        "malware",
-        "payload",
-        "rubber-ducky",
-        "uac-bypass",
-        "usb-hid"
-      ],
-      "forks": 4,
-      "issues": 1,
-      "watchers": 3,
-      "addedAt": "2026-07-15T22:28:32.889520+00:00"
-    },
-    {
       "slug": "atomic-payload",
       "name": "atomic-payload",
       "fullName": "pro-laico/atomic-payload",
@@ -6891,7 +6776,7 @@
       ],
       "updated": "3 years ago",
       "pushedAt": "2023-06-20T04:59:57+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "TypeScript",
@@ -8425,52 +8310,6 @@
       "addedAt": "2026-08-10T12:07:32.013683+00:00"
     },
     {
-      "slug": "dransomware",
-      "name": "dransomware",
-      "fullName": "drapl0n/dransomware",
-      "category": "Examples",
-      "relation": "listed",
-      "stars": 20,
-      "author": "drapl0n",
-      "avatar": "https://avatars.githubusercontent.com/u/87269662?v=4",
-      "desc": "Dransomware is a USB Rubber Ducky script that encrypts user data on GNU/Linux systems without requiring root privileges, then offers to decrypt it for a ransom.",
-      "demo": null,
-      "repoUrl": "https://github.com/drapl0n/dransomware",
-      "long1": "USB Rubber Ducky Script, Dransomware is  ransomware which will encrypt data without root privileges. Maintained by drapl0n on GitHub, where it has earned 20 stars from the community.",
-      "long2": "Its topics on GitHub: hak5-ducky, payload, ransomware.",
-      "descriptionMd": "# Introduction  \nDransomware is a USB Rubber Ducky payload that encrypts user data on GNU/Linux systems without requiring root privileges. Designed for educational purposes, it demonstrates how an HID attack can deploy ransomware quickly—typically within thirty seconds of the device being plugged in. The script targets Kali Linux and Parrot OS but can be adapted to other distributions by modifying paths or key settings.\n\n# Key Features  \n- **Zero-privilege encryption** – Dransomware runs as a normal user, avoiding the need for elevated permissions while still encrypting files across the system.  \n- **USB Rubber Ducky compatibility** – The payload is written in the DuckyScript language, allowing it to be executed automatically when the device is connected to a target machine.  \n- **GPG key integration** – The script imports a public GPG key (which can be fetched via `wget` or `curl`) and uses it to encrypt files, ensuring that only the holder of the corresponding private key can decrypt them.  \n- **Systemd service creation** – Dransomware creates a non-root systemd service to maintain persistence after reboot, enabling the ransomware to continue running without user interaction.  \n- **Terminal autostart** – The service is configured to launch automatically when a terminal session (bash or zsh) starts, ensuring that the ransomware remains active even if the user logs out of graphical sessions.  \n- **Customizable ransom message** – Users can edit the script’s message section to display contact details and instructions for acquiring the decryption key, allowing the payload to be tailored for specific educational scenarios.  \n- **Minimal footprint** – The entire attack chain is contained within a single USB Rubber Ducky script, making it easy to distribute and execute without additional software installations.  \n\nThese features combine to provide a concise demonstration of how HID-based attacks can deliver ransomware on Linux platforms without elevated privileges, highlighting both the threat model and potential defensive considerations.",
-      "stack": [
-        "JavaScript",
-        "Hak5 Ducky",
-        "Payload",
-        "Ransomware"
-      ],
-      "updated": "5 years ago",
-      "pushedAt": "2022-04-14T15:08:58+00:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "JavaScript",
-          "pct": 71.42857142857143,
-          "size": 20
-        },
-        {
-          "name": "Other",
-          "pct": 28.57142857142857,
-          "size": 8
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "hak5-ducky",
-        "payload",
-        "ransomware"
-      ],
-      "forks": 5,
-      "watchers": 2,
-      "addedAt": "2026-07-15T22:28:32.889520+00:00"
-    },
-    {
       "slug": "payload-clerk-example",
       "name": "payload-clerk-example",
       "fullName": "DanailMinchev/payload-clerk-example",
@@ -9906,54 +9745,6 @@
       "addedAt": "2026-08-10T12:07:32.013683+00:00"
     },
     {
-      "slug": "dedsec-clickfix",
-      "name": "DEDSEC_CLICKFIX",
-      "fullName": "0xbitx/DEDSEC_CLICKFIX",
-      "category": "Other",
-      "relation": "listed",
-      "stars": 15,
-      "author": "0xbitx",
-      "avatar": "https://avatars.githubusercontent.com/u/74537225?v=4",
-      "desc": "CLICKFIX is a Linux-based social engineering tool that creates deceptive CAPTCHA pages to covertly copy malicious payloads to a victim’s clipboard and instructs execution via the Windows Run dialog, enabling remote code delivery.",
-      "demo": null,
-      "repoUrl": "https://github.com/0xbitx/DEDSEC_CLICKFIX",
-      "long1": "CLICKFIX is a Linux-based social engineering tool that delivers payloads using a ClickFix. Maintained by 0xbitx on GitHub, where it has earned 15 stars from the community.",
-      "long2": "Its topics on GitHub: clickfix, engineering, malware.",
-      "descriptionMd": "# Introduction\nDEDSEC_CLICKFIX is a Linux-based social engineering tool that delivers malware through the ClickFix attack technique. It creates a fake CAPTCHA verification page to trick victims into interacting with a hidden payload, which is automatically copied to their clipboard. The victim is then prompted to press Win + R and paste the content, triggering execution of malicious code on a Windows system. This method targets users who trust familiar web interfaces, making it useful for security researchers studying phishing tactics or penetration testers simulating advanced social-engineering scenarios.\n\n# Key Features\n- **Custom Link Builder** – Generate personalized malicious URLs that appear legitimate by selecting from pre-made templates such as popular websites or file-sharing services.\n- **Link Masking** – Apply DEDSEC-style cloaking to hide the real destination behind a convincing front page, increasing click-through rates.\n- **Clipboard Payload Injection** – Automatically copies the exploit command to the victim’s clipboard when they interact with the fake CAPTCHA, eliminating the need for manual copy steps.\n- **Run Dialog Exploit** – Crafts payloads specifically designed to be executed via the Windows Run dialog (Win + R), reducing detection by security tools that monitor typical execution paths.\n- **Cloudflare Tunnel Integration** – Exposes a local web page to the internet instantly using built-in Cloudflare tunneling, simplifying remote access for testing or demonstration purposes.\n- **Cross-Distribution Compatibility** – Tested and operational on Kali Linux, Parrot OS, and Ubuntu, ensuring broad usability across common penetration-testing environments.",
-      "stack": [
-        "JavaScript",
-        "Clickfix",
-        "Engineering",
-        "Malware",
-        "Payload"
-      ],
-      "updated": "1 year ago",
-      "pushedAt": "2025-10-21T13:32:24+00:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "JavaScript",
-          "pct": 71.42857142857143,
-          "size": 20
-        },
-        {
-          "name": "Other",
-          "pct": 28.57142857142857,
-          "size": 8
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "clickfix",
-        "engineering",
-        "malware",
-        "payload",
-        "social"
-      ],
-      "forks": 1,
-      "addedAt": "2026-07-15T22:28:32.889520+00:00"
-    },
-    {
       "slug": "studio-cms-platform",
       "name": "studio-cms-platform",
       "fullName": "divyamdotfoo/studio-cms-platform",
@@ -10841,54 +10632,6 @@
       "addedAt": "2026-07-15T22:28:32.889520+00:00"
     },
     {
-      "slug": "n3h4v1ru5",
-      "name": "N3h4V1ru5",
-      "fullName": "BlesslinJerishR/N3h4V1ru5",
-      "category": "Other",
-      "relation": "listed",
-      "stars": 13,
-      "author": "BlesslinJerishR",
-      "avatar": "https://avatars.githubusercontent.com/u/86709307?v=4",
-      "desc": "N3h4V1ru5 is a lightweight backdoor that delivers a Rick-Roll payload while leaving behind a maliciously crafted love letter file, and it is distributed as a single executable.",
-      "demo": null,
-      "repoUrl": "https://github.com/BlesslinJerishR/N3h4V1ru5",
-      "long1": "Just a Rick Roll with a left over poisoned love letter . Maintained by BlesslinJerishR on GitHub, where it has earned 13 stars from the community.",
-      "long2": "Its topics on GitHub: backdoor, notepad, payload.",
-      "descriptionMd": "# Introduction  \nN3h4V1ru5 is a lightweight backdoor payload that presents itself as a simple notepad application. It delivers a classic Rick-Roll experience while embedding a hidden, poisoned love letter within the interface. Designed for developers and security researchers, N3h4V1ru5 demonstrates how seemingly benign tools can carry covert messages or commands.\n\n# Key Features  \n- **Backdoor Payload** – The core executable acts as a shell that can be triggered remotely to execute arbitrary commands.  \n- **Notepad Interface** – Users interact with the program through a familiar text editor UI, masking its true purpose.  \n- **Rick-Roll Delivery** – Upon execution, the payload plays the iconic Rick-Astley track, providing an unexpected distraction.  \n- **Embedded Poisoned Love Letter** – A hidden message is stored within the application’s data files and can be extracted or displayed when needed.  \n- **Cross-Platform Compatibility** – The source code does not specify a particular runtime, allowing adaptation to various operating systems with minimal changes.",
-      "stack": [
-        "JavaScript",
-        "Backdoor",
-        "Notepad",
-        "Payload",
-        "Server"
-      ],
-      "updated": "5 years ago",
-      "pushedAt": "2021-09-29T14:53:25+00:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "JavaScript",
-          "pct": 71.42857142857143,
-          "size": 20
-        },
-        {
-          "name": "Other",
-          "pct": 28.57142857142857,
-          "size": 8
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "backdoor",
-        "notepad",
-        "payload",
-        "server",
-        "shell"
-      ],
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.889520+00:00"
-    },
-    {
       "slug": "payloadcms-website-template-mohmdev",
       "name": "payloadcms-website-template",
       "fullName": "Mohmdev/payloadcms-website-template",
@@ -11397,58 +11140,6 @@
       "addedAt": "2026-07-15T22:28:32.889520+00:00"
     },
     {
-      "slug": "dedsec-m2pdf",
-      "name": "DEDSEC_M2PDF",
-      "fullName": "0xbitx/DEDSEC_M2PDF",
-      "category": "Other",
-      "relation": "listed",
-      "stars": 12,
-      "author": "0xbitx",
-      "avatar": "https://avatars.githubusercontent.com/u/74537225?v=4",
-      "desc": "DEDSEC_M2PDF is a tool that embeds binary or ELF malware into PDF files while keeping the document intact and fully functional; it also generates a Python extractor script for retrieving the hidden payload.",
-      "demo": null,
-      "repoUrl": "https://github.com/0xbitx/DEDSEC_M2PDF",
-      "long1": "embed binary or ELF malware into PDF files without corrupting the original document. Maintained by 0xbitx on GitHub, where it has earned 12 stars from the community.",
-      "long2": "Its topics on GitHub: cryptography, dropper, elf.",
-      "descriptionMd": "# Introduction\nDEDSEC_M2PDF is a lightweight tool that embeds binary or ELF malware into PDF files without corrupting the original document. It allows researchers and security professionals to study how malicious code can be hidden inside seemingly innocuous PDFs while keeping the file fully functional and visually identical to the source. The project generates a Python extraction script (extract.py) that demonstrates how the payload is retrieved from the injected PDF, making it useful for educational demonstrations of dropper techniques and payload delivery mechanisms.\n\n# Key Features\n- **Stealthy Injection** – DEDSEC_M2PDF writes malicious binaries into a PDF’s data stream in a way that does not alter the document’s appearance or normal rendering behavior.  \n- **Payload Extraction Script** – After injection, the tool creates `extract.py`, a ready-to-run Python script that pulls the hidden payload from the PDF and saves it to disk for further analysis or execution.  \n- **Cross-Platform Compatibility** – The injector runs on Windows, Linux, and macOS environments, allowing users to test PDFs across major operating systems without modification.  \n- **Preserves Original Functionality** – The injected PDF remains fully viewable in any standard PDF reader; opening the file does not trigger the embedded code unless explicitly extracted or executed by a dropper.  \n- **Simple Installation** – Clone the repository, make the binary executable, and run it directly (`./dedsec-m2pdf`). An optional Debian package is also available for quick installation on Debian-based systems (`sudo apt install ./dedsec-m2pdf.deb`).  \n- **Open Source Licensing** – The project is distributed under an open source license that permits modification and redistribution for research purposes.  \n\nDEDSEC_M2PDF focuses on demonstrating how malware can be concealed within legitimate file formats, providing a practical example of dropper design and payload extraction techniques for security researchers.",
-      "stack": [
-        "JavaScript",
-        "Cryptography",
-        "Dropper",
-        "Elf",
-        "Inject"
-      ],
-      "updated": "2 years ago",
-      "pushedAt": "2025-05-20T02:28:45+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "JavaScript",
-          "pct": 71.42857142857143,
-          "size": 20
-        },
-        {
-          "name": "Other",
-          "pct": 28.57142857142857,
-          "size": 8
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "cryptography",
-        "dropper",
-        "elf",
-        "inject",
-        "malware",
-        "obfuscation",
-        "payload",
-        "pdf"
-      ],
-      "forks": 4,
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.889520+00:00"
-    },
-    {
       "slug": "rssnotify",
       "name": "rssnotify",
       "fullName": "transformable-app/rssnotify",
@@ -11912,54 +11603,6 @@
         "trpc"
       ],
       "addedAt": "2026-12-04T07:36:31.892324+00:00"
-    },
-    {
-      "slug": "persistentreverseducky",
-      "name": "persistentReverseDucky",
-      "fullName": "drapl0n/persistentReverseDucky",
-      "category": "Other",
-      "relation": "listed",
-      "stars": 10,
-      "author": "drapl0n",
-      "avatar": "https://avatars.githubusercontent.com/u/87269662?v=4",
-      "desc": "persistentReverseDucky creates a non-root systemd service on Unix-like systems that launches a reverse shell to a specified IP and port within ten seconds, enabling persistent remote or local access while clearing history.",
-      "demo": null,
-      "repoUrl": "https://github.com/drapl0n/persistentReverseDucky",
-      "long1": "persistentReverseDucky: provides you persistent reverse shell remotely/locally by creating non-root systemd service within 10 secs. Maintained by drapl0n on GitHub, where it has earned 10 stars from the community.",
-      "long2": "Its topics on GitHub: hak5-rubber-ducky, payload, persistent.",
-      "descriptionMd": "# Introduction  \npersistentReverseDucky is a lightweight payload that delivers a persistent reverse shell on Unix-like systems with systemd. It creates a non-root systemd service within ten seconds, enabling remote or local access without leaving obvious traces. The tool is designed for penetration testers and security researchers who need a quick way to maintain backdoor access during an engagement. By disabling command history and hiding its files in a concealed directory, persistentReverseDucky reduces the likelihood of detection while ensuring the shell remains active across reboots and terminal sessions.\n\n# Key Features  \n- **Rapid deployment** – The payload sets up a systemd unit in under ten seconds, minimizing the window for discovery.  \n- **Non-root service creation** – It installs the reverse shell as a user-level service, avoiding the need for elevated privileges while still persisting across reboots.  \n- **Internet connectivity check** – Before initiating the connection, the script verifies that the target system has network access, preventing failed attempts on isolated machines.  \n- **Hidden storage** – Payload files are placed in a concealed directory, and command history is cleared to keep traces minimal.  \n- **Automatic start on terminal launch** – The service is configured to trigger when a terminal emulator or shell starts, ensuring the reverse shell remains active whenever the user logs in.  \n- **Customizable connection parameters** – Users can modify the IP address (default `0.0.0.0`) and port number (`4444`) to point to their own listener, allowing flexibility for different testing scenarios.  \n\npersistentReverseDucky focuses on simplicity and stealth, making it a practical choice for security professionals who require reliable persistence without complex setup or root access.",
-      "stack": [
-        "JavaScript",
-        "Hak5 Rubber Ducky",
-        "Payload",
-        "Persistent",
-        "Reverse Shell"
-      ],
-      "updated": "5 years ago",
-      "pushedAt": "2022-04-14T15:13:15+00:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "JavaScript",
-          "pct": 71.42857142857143,
-          "size": 20
-        },
-        {
-          "name": "Other",
-          "pct": 28.57142857142857,
-          "size": 8
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "hak5-rubber-ducky",
-        "payload",
-        "persistent",
-        "reverse-shell"
-      ],
-      "forks": 2,
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.889520+00:00"
     },
     {
       "slug": "payload-nav-studio",

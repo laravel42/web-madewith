@@ -273,7 +273,7 @@
       ],
       "updated": "1 week ago",
       "pushedAt": "2026-12-03T14:19:47+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Dockerfile",
@@ -1678,7 +1678,7 @@
       "repoUrl": "https://github.com/akretion/factur-x",
       "long1": "Python lib for Factur-X, the e-invoicing standard for France and Germany. Maintained by akretion on GitHub, where it has earned 318 stars from the community.",
       "long2": "It is actively developed, with work around e-invoice, odoo.",
-      "descriptionMd": "# Introduction\n\nFactur-X is a Python library that creates Factur-X/Order-X e-invoices from ordinary PDF files and compliant XML documents. The library embeds a Cross Industry Invoice (CII) XML file inside the PDF, producing a single file that satisfies the European EN 16931 standard used in France and Germany. It also supports UBL 2.1 invoices and purchase orders, allowing users to generate or validate any of these formats from simple Python dictionaries.\n\nThe library is designed for developers who need automated e-invoice generation or validation in their applications. By exposing command-line tools and a Flask web service, Factur-X can be integrated into batch workflows, ERP systems, or cloud services that require compliant electronic invoices.\n\n# Key Features\n\n- **PDF to Factur-X conversion** – `facturx-pdfgen` takes an existing PDF and an XML file (Factur-X, Order-X, or UBL) and writes a new PDF with the XML embedded. The original PDF can be overwritten or written to a separate output file.\n- **XML extraction** – `facturx-pdfextractxml` reads a Factur-X or Order-X PDF and returns the embedded CII or Order-X XML, enabling downstream processing or archival.\n- **Schema validation** – `facturx-xmlcheck` verifies that an XML document conforms to the official XSD and schematron rules for Factur-X, Order-X, or UBL. This ensures compliance before embedding in a PDF.\n- **Dictionary-to-XML generation** – The library can build CII or UBL XML from a Python dictionary whose keys are EN 16931 tags (BT-1, BT-2, BG-25, etc.). This simplifies programmatic invoice creation without writing raw XML.\n- **XMP support** – New methods `generate_xmp_object()` and `generate_xmp_bytes()` create XMP metadata for PDFs, improving interoperability with document management systems.\n- **Web service** – A lightweight Flask application exposes a `/generate_facturx` endpoint that accepts multipart/form-data uploads of PDF, XML, and optional attachments. The service returns the generated Factur-X PDF, making it easy to deploy in cloud or on-premise environments.\n\n# Ecosystem and Community\n\nDocumentation is available through docstrings in the source code and a detailed README that covers installation, command-line usage, and web service deployment. The project ships with a set of command-line utilities (`facturx-pdfgen`, `facturx-pdfextractxml`, `facturx-xmlcheck`) located in the `bin` directory, which can be invoked directly or wrapped in scripts.\n\nThe library is implemented in Python and uses only standard libraries plus pypdf for PDF manipulation. It runs on any platform that supports Python 3, including Linux, macOS, and Windows. The Flask web service can be deployed behind a WSGI server such as Gunicorn and reverse-proxied with Nginx or Apache, following common deployment patterns.\n\n# Use Cases\n\n- **Automated invoice generation** – A billing system can feed PDF templates and XML data into `facturx-pdfgen` to produce Factur-X compliant invoices for downstream accounting.\n- **Compliance validation** – Before sending invoices to clients, a service can run `facturx-xmlcheck` to ensure the XML meets EN 16931 requirements.\n- **Document archival** – Systems that store PDFs can use `facturx-pdfextractxml` to retrieve embedded invoice data for indexing or reporting.\n- **Web-based e-invoice portal** – The Flask web service allows users to upload a PDF and XML through a browser or API call, receiving a ready-to-send Factur-X PDF without manual processing.\n\nThese scenarios demonstrate how Factur-X supports end-to-end workflows for electronic invoicing in regulated markets.",
+      "descriptionMd": "# Introduction\n\nFactur-X is a Python library that creates Factur-X/Order-X e-invoices from ordinary PDF files and compliant XML documents. The library embeds a Cross Industry Invoice (CII) XML file inside the PDF, producing a single file that satisfies the European EN 16931 standard used in France and Germany. It also supports UBL 2.1 invoices and purchase orders, allowing users to generate or validate any of these formats from simple Python dictionaries.\n\nThe library is designed for developers who need automated e-invoice generation or validation in their applications. By exposing command-line tools and a Flask web service, Factur-X can be integrated into batch workflows, ERP systems, or cloud services that require compliant electronic invoices.\n\n# Key Features\n\n- **PDF to Factur-X conversion** – `facturx-pdfgen` takes an existing PDF and an XML file (Factur-X, Order-X, or UBL) and writes a new PDF with the XML embedded. The original PDF can be overwritten or written to a separate output file.\n- **XML extraction** – `facturx-pdfextractxml` reads a Factur-X or Order-X PDF and returns the embedded CII or Order-X XML, enabling downstream processing or archival.\n- **Schema validation** – `facturx-xmlcheck` verifies that an XML document conforms to the official XSD and schematron rules for Factur-X, Order-X, or UBL. This ensures compliance before embedding in a PDF.\n- **Dictionary-to-XML generation** – The library can build CII or UBL XML from a Python dictionary whose keys are EN 16931 tags (BT-1, BT-2, BG-25, etc.). This simplifies programmatic invoice creation without writing raw XML.\n- **XMP support** – New methods `generate_xmp_object()` and `generate_xmp_bytes()` create XMP metadata for PDFs, improving interoperability with document management systems.\n- **Web service** – A lightweight Flask application exposes a `/generate_facturx` endpoint that accepts multipart/form-data uploads of PDF, XML, and optional attachments. The service returns the generated Factur-X PDF, making it easy to deploy in cloud or on-premise environments.\n\n# Ecosystem and Community\n\nFactur-X is distributed under the BSD licence, matching its dependency pypdf. Documentation is available through docstrings in the source code and a detailed README that covers installation, command-line usage, and web service deployment. The project ships with a set of command-line utilities (`facturx-pdfgen`, `facturx-pdfextractxml`, `facturx-xmlcheck`) located in the `bin` directory, which can be invoked directly or wrapped in scripts.\n\nThe library is implemented in Python and uses only standard libraries plus pypdf for PDF manipulation. It runs on any platform that supports Python 3, including Linux, macOS, and Windows. The Flask web service can be deployed behind a WSGI server such as Gunicorn and reverse-proxied with Nginx or Apache, following common deployment patterns.\n\n# Use Cases\n\n- **Automated invoice generation** – A billing system can feed PDF templates and XML data into `facturx-pdfgen` to produce Factur-X compliant invoices for downstream accounting.\n- **Compliance validation** – Before sending invoices to clients, a service can run `facturx-xmlcheck` to ensure the XML meets EN 16931 requirements.\n- **Document archival** – Systems that store PDFs can use `facturx-pdfextractxml` to retrieve embedded invoice data for indexing or reporting.\n- **Web-based e-invoice portal** – The Flask web service allows users to upload a PDF and XML through a browser or API call, receiving a ready-to-send Factur-X PDF without manual processing.\n\nThese scenarios demonstrate how Factur-X supports end-to-end workflows for electronic invoicing in regulated markets.",
       "stack": [
         "XSLT",
         "E Invoice",
@@ -1686,7 +1686,7 @@
       ],
       "updated": "3 weeks ago",
       "pushedAt": "2026-11-19T16:39:52+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "XSLT",
@@ -1754,7 +1754,7 @@
       ],
       "updated": "4 months ago",
       "pushedAt": "2026-07-28T08:46:11+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "JavaScript",
@@ -5307,7 +5307,7 @@
       ],
       "updated": "7 years ago",
       "pushedAt": "2020-03-31T07:13:20+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "CSS",
@@ -5909,7 +5909,7 @@
       ],
       "updated": "1 week ago",
       "pushedAt": "2026-12-02T13:31:25+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Python",
@@ -6411,7 +6411,7 @@
       ],
       "updated": "1 week ago",
       "pushedAt": "2026-12-03T14:25:12+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "HTML",
@@ -6468,7 +6468,7 @@
       ],
       "updated": "6 years ago",
       "pushedAt": "2020-10-10T20:33:34+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "JavaScript",
@@ -8116,7 +8116,7 @@
       ],
       "updated": "3 months ago",
       "pushedAt": "2026-09-20T00:01:00+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Rust",
@@ -8564,7 +8564,7 @@
       ],
       "updated": "3 weeks ago",
       "pushedAt": "2026-11-21T15:38:26+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "JavaScript",
@@ -9276,7 +9276,7 @@
       ],
       "updated": "2 years ago",
       "pushedAt": "2024-10-03T07:57:52+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Python",
@@ -10329,7 +10329,7 @@
       ],
       "updated": "2 years ago",
       "pushedAt": "2024-12-09T09:46:39+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Python",
@@ -10555,7 +10555,7 @@
       ],
       "updated": "1 week ago",
       "pushedAt": "2026-12-03T14:56:31+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Python",
@@ -10665,7 +10665,7 @@
       ],
       "updated": "2 years ago",
       "pushedAt": "2025-02-22T09:34:58+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Python",
@@ -11447,7 +11447,7 @@
       "repoUrl": "https://github.com/hieutran-12/TTDN-16-02-N9",
       "long1": "Bài tập lớn học phần Thực tập doanh nghiệp - Nhóm 9 - Lớp CNTT 16-02 - Khoa Công nghệ thông tin - Đại học Đại Nam. Maintained by hieutran-12 on GitHub, where it has earned 30 stars from the community.",
       "long2": "Its topics on GitHub: erp, dainam-university, dnu.",
-      "descriptionMd": "# Introduction\nTTDN-16-02-N9 is a Vietnamese ERP solution designed for small-to-medium enterprises. The project focuses on fixed-asset management and accounting, providing automated depreciation calculations, double-entry bookkeeping, and financial reporting that follows Vietnamese standards (TT200/133). It targets businesses in Vietnam, software engineers learning the Odoo framework, accountants needing digital tools, and asset managers who require automatic amortization.\n\nThe repository contains a set of Python modules that implement core ERP functions such as employee management, asset lifecycle tracking, invoice processing, and tax handling. The code is structured around three main modules: `nhan_su` (human resources), `quan_ly_tai_san` (asset management), and `tai_chinh_ke_toan` (accounting & finance). Each module exposes models for employees, departments, assets, depreciation schedules, invoices, journals, ledgers, and tax calculations.\n\n# Key Features\n- **Automated Depreciation** – Monthly straight-line or non-linear depreciation is calculated automatically. The system records each depreciation entry in the accounting journal.\n- **Double-Entry Accounting** – When an invoice or a depreciation event occurs, the software generates corresponding debit and credit entries that comply with Vietnamese accounting rules.\n- **Asset Lifecycle Management** – Create assets, assign them to employees, track usage history, handle borrowing/returning, and perform periodic inventory checks. The system supports asset disposal and liquidation processes.\n- **Financial Reporting** – Generate balance sheets, profit-and-loss statements, and custom reports that can be exported or viewed online. Reports are configurable to match local regulatory requirements.\n- **Supplier Payables Automation** – Manage accounts payable with automatic invoice creation and payment scheduling.\n- **Web & Mobile Access** – The ERP runs on Odoo’s web interface, allowing users to log in from any device via the standard Odoo portal.\n- **Docker-Ready Deployment** – A `docker-compose.yml` file is provided for quick setup of PostgreSQL and the application server. Instructions cover both Docker and manual installation.\n\n# Ecosystem and Community\nDocumentation is written in Markdown and hosted in the `doc` folder; key files include installation instructions (`README.md`), a Docker guide (`DOCKER_GUIDE.md`), and a summary of bug fixes (`FK_FIXES_SUMMARY.md`). The repository also contains a `requirements.txt` file listing Python dependencies such as `python3.8+`, `psycopg2`, and other Odoo-related packages.\n\nSupported platforms are Ubuntu 22.04 LTS, PostgreSQL 13+, and Python 3.8+. Docker images can be built from the provided configuration for environments that prefer containerized deployment. The community interacts through GitHub issues and pull requests; contributors are encouraged to follow the `CONTRIBUTING.md` guidelines.\n\n# Use Cases\n- **Small-to-Medium Vietnamese Enterprises** – Implement a full ERP stack without licensing costs, covering asset depreciation, invoicing, and statutory reporting.\n- **Software Engineers Learning Odoo** – Study module structure, model relationships, and business logic in a real-world ERP context.\n- **Accountants Seeking Digital Tools** – Replace manual bookkeeping with automated journal entries that adhere to local accounting standards.\n- **Asset Managers** – Track asset usage, perform inventory checks, and manage disposal workflows within a single system.",
+      "descriptionMd": "# Introduction\nTTDN-16-02-N9 is a Vietnamese ERP solution designed for small-to-medium enterprises. The project focuses on fixed-asset management and accounting, providing automated depreciation calculations, double-entry bookkeeping, and financial reporting that follows Vietnamese standards (TT200/133). It targets businesses in Vietnam, software engineers learning the Odoo framework, accountants needing digital tools, and asset managers who require automatic amortization.\n\nThe repository contains a set of Python modules that implement core ERP functions such as employee management, asset lifecycle tracking, invoice processing, and tax handling. The code is structured around three main modules: `nhan_su` (human resources), `quan_ly_tai_san` (asset management), and `tai_chinh_ke_toan` (accounting & finance). Each module exposes models for employees, departments, assets, depreciation schedules, invoices, journals, ledgers, and tax calculations.\n\n# Key Features\n- **Automated Depreciation** – Monthly straight-line or non-linear depreciation is calculated automatically. The system records each depreciation entry in the accounting journal.\n- **Double-Entry Accounting** – When an invoice or a depreciation event occurs, the software generates corresponding debit and credit entries that comply with Vietnamese accounting rules.\n- **Asset Lifecycle Management** – Create assets, assign them to employees, track usage history, handle borrowing/returning, and perform periodic inventory checks. The system supports asset disposal and liquidation processes.\n- **Financial Reporting** – Generate balance sheets, profit-and-loss statements, and custom reports that can be exported or viewed online. Reports are configurable to match local regulatory requirements.\n- **Supplier Payables Automation** – Manage accounts payable with automatic invoice creation and payment scheduling.\n- **Web & Mobile Access** – The ERP runs on Odoo’s web interface, allowing users to log in from any device via the standard Odoo portal.\n- **Docker-Ready Deployment** – A `docker-compose.yml` file is provided for quick setup of PostgreSQL and the application server. Instructions cover both Docker and manual installation.\n- **Comprehensive Documentation** – The repository includes user guides (`HDSD_HE_THONG_KE_TOAN.md`, `HUONG_DAN_DEMO.md`) and architectural diagrams (`DU_AN_SO_DO.md`). A license file declares LGPL-3.0 compliance.\n\n# Ecosystem and Community\nThe project is distributed under the LGPL-3.0 license, ensuring that users can modify and redistribute the software while keeping derivative works open source. Documentation is written in Markdown and hosted in the `doc` folder; key files include installation instructions (`README.md`), a Docker guide (`DOCKER_GUIDE.md`), and a summary of bug fixes (`FK_FIXES_SUMMARY.md`). The repository also contains a `requirements.txt` file listing Python dependencies such as `python3.8+`, `psycopg2`, and other Odoo-related packages.\n\nSupported platforms are Ubuntu 22.04 LTS, PostgreSQL 13+, and Python 3.8+. Docker images can be built from the provided configuration for environments that prefer containerized deployment. The community interacts through GitHub issues and pull requests; contributors are encouraged to follow the `CONTRIBUTING.md` guidelines.\n\n# Use Cases\n- **Small-to-Medium Vietnamese Enterprises** – Implement a full ERP stack without licensing costs, covering asset depreciation, invoicing, and statutory reporting.\n- **Software Engineers Learning Odoo** – Study module structure, model relationships, and business logic in a real-world ERP context.\n- **Accountants Seeking Digital Tools** – Replace manual bookkeeping with automated journal entries that adhere to local accounting standards.\n- **Asset Managers** – Track asset usage, perform inventory checks, and manage disposal workflows within a single system.",
       "stack": [
         "JavaScript",
         "Erp",
@@ -11457,7 +11457,7 @@
       ],
       "updated": "10 months ago",
       "pushedAt": "2026-02-03T18:07:52+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "JavaScript",
@@ -11558,7 +11558,7 @@
       ],
       "updated": "10 months ago",
       "pushedAt": "2026-02-03T07:21:26+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "JavaScript",
@@ -11756,7 +11756,7 @@
       ],
       "updated": "10 months ago",
       "pushedAt": "2026-01-29T01:52:45+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "JavaScript",
@@ -11928,7 +11928,7 @@
       "repoUrl": "https://github.com/arunrajiah/odoopilot",
       "long1": "Your team uses Odoo — without logging in to Odoo. Free, self-hosted AI assistant on Telegram & WhatsApp: employees apply for leave, approve requests, update CRM, validate stock — by chat, in 15 languages. For your internal team. LGPL-3. Maintained by arunrajiah on GitHub, where it has earned 27 stars from the community.",
       "long2": "It is actively developed, with work around ai-agent, anthropic, erp.",
-      "descriptionMd": "# Introduction\nOdoopilot is a self-hosted Odoo Community addon that lets employees interact with their ERP through Telegram or WhatsApp without logging into the Odoo UI. The module provides an AI assistant that can submit leave requests, approve approvals, log timesheets, update CRM pipelines, and validate stock movements by typing or speaking in up to 15 languages. It works on Odoo 17 and 18 Community editions.\n\n# Key Features\n- **Chat-based ERP access** – Employees send commands via Telegram or WhatsApp; the assistant reads and writes directly to Odoo records.\n- **Real ORM integration** – The bot performs true read/write operations against live database tables, not a simulated chat interface.\n- **Permission safety** – Each chat user maps to an existing Odoo user. Record rules, access rights, and audit logs remain intact; no data is exposed beyond what the user can normally see.\n- **Write confirmation workflow** – Write actions are staged with a nonce and require explicit “Yes” from the user before committing changes.\n- **Audit trail** – Every tool call (read or write) is logged in a dedicated table, filterable by user, tool, channel, and outcome.\n- **Multi-model support** – 19 tools cover core Odoo apps such as Sales, CRM, Invoicing, Inventory, HR, Expenses, Timesheets, and more.\n- **Model flexibility** – Supports Anthropic Claude, OpenAI GPT-4o, Groq, Ollama, and OpenRouter; users can choose any provider with a single key.\n- **Zero external services** – The addon runs entirely inside the Odoo instance; no sidecar containers or third-party vendor accounts are required.\n\n# Ecosystem and Community\nDocumentation covers installation, configuration, and a list of all 19 tools. Security policy, release notes, and upgrade steps are provided in the repository. The addon requires a self-hosted Odoo 17 or 18 Community instance reachable over HTTPS, a Telegram bot token or Meta WhatsApp Cloud API account, and an LLM API key (Groq and Ollama keys are free). Optional additional modules such as HR, Expenses, Timesheets, Calendar, and Stock unlock further tools.\n\n# Use Cases\n- **Field staff** can confirm stock pickings or submit purchase orders from a mobile device without opening the Odoo UI.\n- **HR teams** use the bot to apply for leave, check balances, or approve requests while on the move.\n- **Sales representatives** update CRM stages and view quotation status through simple chat commands.\n- **Finance users** review overdue invoices, payment statuses, and balance summaries via messaging apps.\n- **Time-tracking** is handled by logging hours directly from a phone conversation with the assistant.",
+      "descriptionMd": "# Introduction\nOdoopilot is a self-hosted Odoo Community addon that lets employees interact with their ERP through Telegram or WhatsApp without logging into the Odoo UI. The module provides an AI assistant that can submit leave requests, approve approvals, log timesheets, update CRM pipelines, and validate stock movements by typing or speaking in up to 15 languages. It works on Odoo 17 and 18 Community editions.\n\n# Key Features\n- **Chat-based ERP access** – Employees send commands via Telegram or WhatsApp; the assistant reads and writes directly to Odoo records.\n- **Real ORM integration** – The bot performs true read/write operations against live database tables, not a simulated chat interface.\n- **Permission safety** – Each chat user maps to an existing Odoo user. Record rules, access rights, and audit logs remain intact; no data is exposed beyond what the user can normally see.\n- **Write confirmation workflow** – Write actions are staged with a nonce and require explicit “Yes” from the user before committing changes.\n- **Audit trail** – Every tool call (read or write) is logged in a dedicated table, filterable by user, tool, channel, and outcome.\n- **Multi-model support** – 19 tools cover core Odoo apps such as Sales, CRM, Invoicing, Inventory, HR, Expenses, Timesheets, and more.\n- **Model flexibility** – Supports Anthropic Claude, OpenAI GPT-4o, Groq, Ollama, and OpenRouter; users can choose any provider with a single key.\n- **Zero external services** – The addon runs entirely inside the Odoo instance; no sidecar containers or third-party vendor accounts are required.\n\n# Ecosystem and Community\nThe module is released under LGPL-3, available on GitHub at https://github.com/arunrajiah/odoopilot. Documentation covers installation, configuration, and a list of all 19 tools. Security policy, release notes, and upgrade steps are provided in the repository. The addon requires a self-hosted Odoo 17 or 18 Community instance reachable over HTTPS, a Telegram bot token or Meta WhatsApp Cloud API account, and an LLM API key (Groq and Ollama keys are free). Optional additional modules such as HR, Expenses, Timesheets, Calendar, and Stock unlock further tools.\n\n# Use Cases\n- **Field staff** can confirm stock pickings or submit purchase orders from a mobile device without opening the Odoo UI.\n- **HR teams** use the bot to apply for leave, check balances, or approve requests while on the move.\n- **Sales representatives** update CRM stages and view quotation status through simple chat commands.\n- **Finance users** review overdue invoices, payment statuses, and balance summaries via messaging apps.\n- **Time-tracking** is handled by logging hours directly from a phone conversation with the assistant.",
       "stack": [
         "Python",
         "Ai Agent",
@@ -11938,7 +11938,7 @@
       ],
       "updated": "3 weeks ago",
       "pushedAt": "2026-11-22T10:54:00+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Python",
@@ -12110,7 +12110,7 @@
       ],
       "updated": "11 months ago",
       "pushedAt": "2026-01-22T10:21:00+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "JavaScript",
@@ -12242,7 +12242,7 @@
       ],
       "updated": "10 years ago",
       "pushedAt": "2016-12-12T12:35:18+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Python",
@@ -12673,7 +12673,7 @@
       ],
       "updated": "10 months ago",
       "pushedAt": "2026-02-02T16:55:39+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "JavaScript",
@@ -12906,7 +12906,7 @@
       ],
       "updated": "5 years ago",
       "pushedAt": "2021-09-12T20:16:18+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "JavaScript",
@@ -12958,7 +12958,7 @@
       ],
       "updated": "10 months ago",
       "pushedAt": "2026-02-02T15:35:21+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "JavaScript",
@@ -13060,7 +13060,7 @@
       ],
       "updated": "8 years ago",
       "pushedAt": "2018-09-02T16:54:52+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Python",
@@ -13458,7 +13458,7 @@
       ],
       "updated": "10 months ago",
       "pushedAt": "2026-01-29T01:32:35+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "JavaScript",

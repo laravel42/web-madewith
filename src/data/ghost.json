@@ -1824,7 +1824,7 @@
       "repoUrl": "https://github.com/colinmeinke/ghost-storage-adapter-s3",
       "long1": "An AWS S3 storage adapter for Ghost. Maintained by colinmeinke on GitHub, where it has earned 197 stars from the community.",
       "long2": "Its topics on GitHub: ghost, s3, storage.",
-      "descriptionMd": "# Introduction\nGhost storage adapter S3 is an AWS S3 storage adapter for Ghost 1.x that lets you store and serve your blog’s media files directly from an Amazon S3 bucket. The adapter integrates with Ghost’s content pipeline, replacing the local file system with a scalable cloud storage backend. It supports configuration through both JSON settings in `config.production.json` and environment variables, making it easy to deploy on any platform that can run Node.js applications.\n\nThe adapter requires only the standard AWS credentials (access key ID, secret access key) and bucket information. Optional parameters such as `assetHost`, `pathPrefix`, `endpoint`, `serverSideEncryption`, `forcePathStyle`, and `acl` give you fine-grained control over how files are stored and served. The documentation explains how to set up an S3 bucket, create a minimal IAM policy that grants the necessary permissions, and optionally attach a CloudFront distribution for CDN acceleration.\n\n# Key Features\n- **Direct S3 integration** – Store Ghost media files in an Amazon S3 bucket instead of the local file system.\n- **Environment-variable configuration** – Set credentials and options via `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, and prefixed variables such as `GHOST_STORAGE_ADAPTER_S3_PATH_BUCKET`.\n- **Customizable storage options** – Configure `assetHost` for CDN URLs, `pathPrefix` for bucket subdirectories, `endpoint` for third-party S3 providers, and `serverSideEncryption` for SSE.\n- **ACL and path style control** – Set object ACLs (`public-read`, etc.) and enable `forcePathStyle` when required by the provider.\n- **Minimal IAM policy guidance** – The README includes a JSON policy template that grants only the permissions needed to list, put, get, delete, and set ACLs on objects in the bucket.\n- **CloudFront support** – Step-by-step instructions for creating a CloudFront distribution, configuring alternate domain names, SSL certificates, and DNS records to serve assets from a CDN.\n\n# Ecosystem and Community\nThe adapter is distributed as an NPM package (`ghost-storage-adapter-s3`) and can be installed with `npm install ghost-storage-adapter-s3`. After installation, you copy the module into Ghost’s adapters directory:\n\n```bash\nmkdir -p ./content/adapters/storage\ncp -r ./node_modules/ghost-storage-adapter-s3 ./content/adapters/storage/s3\n```\n\nThe repository contains comprehensive documentation in its README, a license file, and release notes. It is maintained on GitHub under the `colinmeinke` account, with an active issue tracker for bugs and feature requests. The project’s source code is written in JavaScript and follows standard Node.js conventions.",
+      "descriptionMd": "# Introduction\nGhost storage adapter S3 is an AWS S3 storage adapter for Ghost 1.x that lets you store and serve your blog’s media files directly from an Amazon S3 bucket. The adapter integrates with Ghost’s content pipeline, replacing the local file system with a scalable cloud storage backend. It supports configuration through both JSON settings in `config.production.json` and environment variables, making it easy to deploy on any platform that can run Node.js applications.\n\nThe adapter requires only the standard AWS credentials (access key ID, secret access key) and bucket information. Optional parameters such as `assetHost`, `pathPrefix`, `endpoint`, `serverSideEncryption`, `forcePathStyle`, and `acl` give you fine-grained control over how files are stored and served. The documentation explains how to set up an S3 bucket, create a minimal IAM policy that grants the necessary permissions, and optionally attach a CloudFront distribution for CDN acceleration.\n\n# Key Features\n- **Direct S3 integration** – Store Ghost media files in an Amazon S3 bucket instead of the local file system.\n- **Environment-variable configuration** – Set credentials and options via `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, and prefixed variables such as `GHOST_STORAGE_ADAPTER_S3_PATH_BUCKET`.\n- **Customizable storage options** – Configure `assetHost` for CDN URLs, `pathPrefix` for bucket subdirectories, `endpoint` for third-party S3 providers, and `serverSideEncryption` for SSE.\n- **ACL and path style control** – Set object ACLs (`public-read`, etc.) and enable `forcePathStyle` when required by the provider.\n- **Minimal IAM policy guidance** – The README includes a JSON policy template that grants only the permissions needed to list, put, get, delete, and set ACLs on objects in the bucket.\n- **CloudFront support** – Step-by-step instructions for creating a CloudFront distribution, configuring alternate domain names, SSL certificates, and DNS records to serve assets from a CDN.\n- **ISC license** – The project is released under the ISC license, allowing unrestricted use and modification.\n\n# Ecosystem and Community\nThe adapter is distributed as an NPM package (`ghost-storage-adapter-s3`) and can be installed with `npm install ghost-storage-adapter-s3`. After installation, you copy the module into Ghost’s adapters directory:\n\n```bash\nmkdir -p ./content/adapters/storage\ncp -r ./node_modules/ghost-storage-adapter-s3 ./content/adapters/storage/s3\n```\n\nThe repository contains comprehensive documentation in its README, a license file, and release notes. It is maintained on GitHub under the `colinmeinke` account, with an active issue tracker for bugs and feature requests. The project’s source code is written in JavaScript and follows standard Node.js conventions.",
       "stack": [
         "JavaScript",
         "Ghost",
@@ -1834,7 +1834,7 @@
       ],
       "updated": "8 years ago",
       "pushedAt": "2019-01-27T17:18:20+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "JavaScript",
@@ -3656,7 +3656,7 @@
       "repoUrl": "https://github.com/oscarmorrison/oscar-ghost",
       "long1": "👻Simplistic, Clean, Content Focus Single Author Ghost Theme. Maintained by oscarmorrison on GitHub, where it has earned 73 stars from the community.",
       "long2": "Its topics on GitHub: ghost, oscar, theme.",
-      "descriptionMd": "# Introduction\nOscar for Ghost is a minimalist, single-author theme designed to keep content front and center. The theme delivers a clean layout with automatic internal and external linking, featured images on posts, and a custom tag home page. It supports code syntax highlighting via Prism.js and includes a gallery viewer powered by Photoswipe when posts are tagged “gallery”. Oscar is built for Ghost blogs that prioritize readability and simple navigation.\n\n# Key Features\n- **Clean, content-focused design** with Lato font (weights 100,300,300italic) and minimal styling.  \n- **Automatic internal/external linking** to improve navigation without manual effort.  \n- **Featured image support** on posts for visual emphasis.  \n- **Custom tag home page** and tag styling that highlights tags with or without posts based on configuration.  \n- **Prism.js code highlighting** for markup, bash, swift, js, c, go, python, and more.  \n- **Photoswipe gallery viewer** activated by tagging a post “gallery”; images open in full-screen mode when clicked.  \n- **Configurable features** via `oscar.js` (animated navigation, tag menu visibility, custom tag key, requirement of posts).  \n- **Custom navigation menu** with 32 icon classes (e.g., `icon-twitter`) that can be added through the Ghost admin interface.  \n- **Next/previous post links** and external links opening in new tabs for better user flow.\n\n# Ecosystem and Community\nDocumentation is provided within the repository README and includes installation steps: download the ZIP release, upload to Ghost’s theme folder, restart Ghost, and activate through the settings panel. The project integrates with Ghost’s public API for tag menus and relies on standard web technologies (CSS, JavaScript) without additional dependencies beyond Prism.js and Photoswipe, both of which are included in the theme package.\n\n# Use Cases\n- **Single-author blogs** that need a distraction-free reading experience while still offering navigation and tagging.  \n- **Technical writers or developers** who embed code snippets and want syntax highlighting without extra plugins.  \n- **Photographers or visual storytellers** who tag posts “gallery” to trigger the Photoswipe viewer for an immersive image display.  \n- **Bloggers using Ghost 3.x** who require compatibility with the latest Ghost version, as indicated by the v3.0.0 update in the release history.",
+      "descriptionMd": "# Introduction\nOscar for Ghost is a minimalist, single-author theme designed to keep content front and center. The theme delivers a clean layout with automatic internal and external linking, featured images on posts, and a custom tag home page. It supports code syntax highlighting via Prism.js and includes a gallery viewer powered by Photoswipe when posts are tagged “gallery”. Oscar is built for Ghost blogs that prioritize readability and simple navigation.\n\n# Key Features\n- **Clean, content-focused design** with Lato font (weights 100,300,300italic) and minimal styling.  \n- **Automatic internal/external linking** to improve navigation without manual effort.  \n- **Featured image support** on posts for visual emphasis.  \n- **Custom tag home page** and tag styling that highlights tags with or without posts based on configuration.  \n- **Prism.js code highlighting** for markup, bash, swift, js, c, go, python, and more.  \n- **Photoswipe gallery viewer** activated by tagging a post “gallery”; images open in full-screen mode when clicked.  \n- **Configurable features** via `oscar.js` (animated navigation, tag menu visibility, custom tag key, requirement of posts).  \n- **Custom navigation menu** with 32 icon classes (e.g., `icon-twitter`) that can be added through the Ghost admin interface.  \n- **Next/previous post links** and external links opening in new tabs for better user flow.\n\n# Ecosystem and Community\nOscar is released under the MIT license, allowing free use and modification. Documentation is provided within the repository README and includes installation steps: download the ZIP release, upload to Ghost’s theme folder, restart Ghost, and activate through the settings panel. The project integrates with Ghost’s public API for tag menus and relies on standard web technologies (CSS, JavaScript) without additional dependencies beyond Prism.js and Photoswipe, both of which are included in the theme package.\n\n# Use Cases\n- **Single-author blogs** that need a distraction-free reading experience while still offering navigation and tagging.  \n- **Technical writers or developers** who embed code snippets and want syntax highlighting without extra plugins.  \n- **Photographers or visual storytellers** who tag posts “gallery” to trigger the Photoswipe viewer for an immersive image display.  \n- **Bloggers using Ghost 3.x** who require compatibility with the latest Ghost version, as indicated by the v3.0.0 update in the release history.",
       "stack": [
         "CSS",
         "Ghost",
@@ -3666,7 +3666,7 @@
       ],
       "updated": "7 years ago",
       "pushedAt": "2020-05-03T13:31:17+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "CSS",
@@ -4083,7 +4083,7 @@
       "repoUrl": "https://github.com/imgarylai/text",
       "long1": "👻 An elegant ghost blogging theme. Mandarin optimization support. Maintained by imgarylai on GitHub, where it has earned 65 stars from the community.",
       "long2": "Its topics on GitHub: ghost, theme, ghost-theme.",
-      "descriptionMd": "# Introduction\nText is a Ghost blogging theme that prioritizes readability for the reader. It delivers a responsive layout with minimal CSS, no extra fonts or image icons, and supports Ghost versions greater than 1.0.0. The theme includes built-in code highlighting via Highlight.js, optional line numbers, Google Analytics, and Disqus integration. A demo is available on blog.gary-lai.com.\n\n# Key Features\n- **Responsive design** that adapts to mobile, tablet, and desktop screens with a lightweight CSS structure.\n- **Clear readability**: typography and spacing are optimized for long-form content.\n- **Error pages** (404, 500) styled consistently with the rest of the theme.\n- **Author, tag, and page support** for organizing posts within Ghost.\n- **Navigation menu** that displays site links and post categories.\n- **Code highlighting** using Highlight.js, including optional line-number support via a small script injection.\n- **Optional analytics**: Google Analytics can be enabled by adding the tracking ID in the header injection section.\n- **Optional comments**: Disqus can be activated with a shortname in the header injection area.\n- **Optional subscription** feature for readers to receive updates.\n\n# Ecosystem and Community\nText integrates directly with Ghost’s theming system, requiring only placement of the `text` folder under `ghost/content/themes/`. It works with Highlight.js for syntax highlighting and supports optional Google Analytics and Disqus scripts that can be added through Ghost’s code injection settings. Documentation for installation and configuration is provided in the README, and community support can be accessed via the GitHub issues page.",
+      "descriptionMd": "# Introduction\nText is a Ghost blogging theme that prioritizes readability for the reader. It delivers a responsive layout with minimal CSS, no extra fonts or image icons, and supports Ghost versions greater than 1.0.0. The theme includes built-in code highlighting via Highlight.js, optional line numbers, Google Analytics, and Disqus integration. A demo is available on blog.gary-lai.com.\n\n# Key Features\n- **Responsive design** that adapts to mobile, tablet, and desktop screens with a lightweight CSS structure.\n- **Clear readability**: typography and spacing are optimized for long-form content.\n- **Error pages** (404, 500) styled consistently with the rest of the theme.\n- **Author, tag, and page support** for organizing posts within Ghost.\n- **Navigation menu** that displays site links and post categories.\n- **Code highlighting** using Highlight.js, including optional line-number support via a small script injection.\n- **Optional analytics**: Google Analytics can be enabled by adding the tracking ID in the header injection section.\n- **Optional comments**: Disqus can be activated with a shortname in the header injection area.\n- **Optional subscription** feature for readers to receive updates.\n\n# Ecosystem and Community\nText integrates directly with Ghost’s theming system, requiring only placement of the `text` folder under `ghost/content/themes/`. It works with Highlight.js for syntax highlighting and supports optional Google Analytics and Disqus scripts that can be added through Ghost’s code injection settings. The theme is distributed under the MIT license, allowing free use and modification in personal or commercial projects. Documentation for installation and configuration is provided in the README, and community support can be accessed via the GitHub issues page.",
       "stack": [
         "CSS",
         "Ghost",
@@ -4093,7 +4093,7 @@
       ],
       "updated": "8 years ago",
       "pushedAt": "2018-09-11T16:18:33+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "CSS",
@@ -4737,7 +4737,7 @@
       ],
       "updated": "1 year ago",
       "pushedAt": "2025-09-08T15:54:15+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "TypeScript",
@@ -5947,61 +5947,6 @@
       "addedAt": "2026-07-15T22:28:32.842190+00:00"
     },
     {
-      "slug": "ghoststatus-desktop-2026-resocket",
-      "name": "Ghoststatus-Desktop-2026-resocket",
-      "fullName": "Heartfred84723/Ghoststatus-Desktop-2026-resocket",
-      "category": "Apps",
-      "relation": "listed",
-      "stars": 35,
-      "author": "Heartfred84723",
-      "avatar": "https://avatars.githubusercontent.com/u/357471252?u=d7eaf308010376bfb0a586425dba0b950831ef7f&v=4",
-      "desc": "Ghoststatus is a desktop application for CS2 that provides an aimbot, ESP wallhack, triggerbot, no recoil, glow skin changer, macro trainer and script hub, bundled as the latest 2026 build for PC Steam",
-      "demo": null,
-      "repoUrl": "https://github.com/Heartfred84723/Ghoststatus-Desktop-2026-resocket",
-      "long1": "⭐️ Ghoststatus Aimbot | CS2 ESP Wallhack Triggerbot | NoRecoil Glow Skin Changer | Legit RageHack Macro Trainer | Script Hub | Latest Build 2026 | PC Steam ⭐️. Maintained by Heartfred84723 on GitHub, where it has earned 35 stars from the community.",
-      "long2": "It is actively developed, with work around cs2-0-ping, friend-list, geforcenow.",
-      "descriptionMd": "# Introduction  \nGhoststatus-Desktop-2026-resocket is a desktop client that provides real-time CS2 game data and advanced cheat utilities for PC Steam users. The application offers an aimbot, ESP wallhack, triggerbot, recoil control, glow skin changer, and macro trainer—all bundled in a single build released in 2026. Designed for competitive Counter-Strike: Global Offensive players who want instant visual and mechanical advantages, the tool connects to game servers via a custom resocket protocol.\n\n# Key Features  \n- **Aimbot & Triggerbot** – automated aiming and firing with configurable sensitivity and hitbox selection.  \n- **ESP Wallhack** – displays enemy positions through walls for situational awareness.  \n- **NoRecoil Glow Skin Changer** – removes recoil while applying a glow effect to weapon skins.  \n- **Macro Trainer** – records and plays back complex input sequences for repetitive actions.  \n- **Friend-List Integration** – tracks teammates and enemies with real-time status updates.  \n- **CS2 0-Ping Optimization** – minimizes latency by routing data through the resocket layer.  \n\nThese features combine to deliver a comprehensive cheat suite that enhances gameplay visibility, precision, and automation for CS2 enthusiasts.",
-      "stack": [
-        "Cs2 0 Ping",
-        "Friend List",
-        "Geforcenow",
-        "Ghost"
-      ],
-      "updated": "2 weeks ago",
-      "pushedAt": "2026-11-23T09:17:09+00:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "JavaScript",
-          "pct": 72
-        },
-        {
-          "name": "JavaScript",
-          "pct": 20
-        },
-        {
-          "name": "Other",
-          "pct": 8
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "cs2-0-ping",
-        "friend-list",
-        "geforcenow",
-        "ghost",
-        "ghost-ai",
-        "ghost-api",
-        "ghost-behavior",
-        "ghost-blog",
-        "ghost-cms",
-        "ghost-driver",
-        "ghost-mayoker",
-        "ghost-prompt"
-      ],
-      "addedAt": "2026-12-04T05:21:29.792816+00:00"
-    },
-    {
       "slug": "zen-ghost-tabs",
       "name": "zen-ghost-tabs",
       "fullName": "Seismix/zen-ghost-tabs",
@@ -6227,7 +6172,7 @@
       ],
       "updated": "9 years ago",
       "pushedAt": "2018-03-19T16:02:31+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "JavaScript",

@@ -611,7 +611,7 @@
       ],
       "updated": "6 months ago",
       "pushedAt": "2026-06-21T16:47:00+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Elixir",
@@ -1439,7 +1439,7 @@
       "repoUrl": "https://github.com/mojotech/torch",
       "long1": "A rapid admin generator for Elixir & Phoenix. Maintained by mojotech on GitHub, where it has earned 1,177 stars from the community.",
       "long2": "Its topics on GitHub: admin, phoenix.",
-      "descriptionMd": "# Introduction\n\nTorch is a rapid admin generator written in Elixir that targets Phoenix applications. It creates custom templates and relies on the Phoenix HTML generator to scaffold CRUD interfaces for your data models. Developers who need an out-of-the-box admin panel can add Torch to their mix project, run a single command, and obtain fully functional controllers, views, and routes.\n\n# Key Features\n\n- **Generator wrapper** – Torch wraps `mix phx.gen.html`, injecting its own templates before invoking the standard Phoenix generator. After generation it restores the original template set so normal generators remain unaffected.\n- **Custom admin layout** – An admin layout file (`torch.html.heex`) is installed into your project’s `templates/layout` directory, ready for navigation links and styling.\n- **Plug.Static integration** – The README shows how to add a `Plug.Static` plug in `endpoint.ex` to serve Torch’s static assets under `/torch`.\n- **Pagination support** – Generated contexts include a call to `use Torch.Pagination`, which configures Scrivener pagination for the model. Customization is documented in the `Torch.Pagination` module.\n- **Styling themes** – Two CSS files, `base.css` and `theme.css`, are provided. Switching between them only requires changing the stylesheet link in the admin layout.\n- **Internationalization** – Torch ships with `.po` files for several locales; contributors can add more translations via pull requests.\n\n# Ecosystem and Community\n\nTorch is distributed as an Elixir package on Hex.pm (`torch`). It depends on Phoenix 1.7+ and requires Elixir 1.15+ with OTP 25+. Documentation is available through the generated `mix help` commands and the source files such as `UPGRADING.md`. Community interaction occurs via GitHub issues and pull requests; contributors can submit translations or feature improvements directly to the repository.\n\n# Use Cases\n\nDevelopers can generate a full admin interface for any Ecto schema with a single command. For example, creating a blog post resource:\n\n```bash\nmix torch.gen.html Blog Post posts title:string body:text published_at:datetime published:boolean views:integer\n```\n\nThe generator produces controller actions, templates, and tests, then adds the necessary route to `router.ex`. If an application already contains the schema and controller, Torch can add only the admin parts:\n\n```bash\nmix torch.gen.html Blog Post posts --no-schema --no-context --web Admin title:string body:text published_at:datetime published:boolean views:integer\n```\n\nTorch also supports pagination customization. After generation, a context module includes:\n\n```elixir\nuse Torch.Pagination,\n  repo: MyApp.Repo,\n  model: MyApp.Blog.Post,\n  name: :posts\n```\n\nDevelopers can adjust the pagination options or replace the `paginate_*/2` functions with their own logic.\n\nAssociation filtering is not supported out of the box, but the README provides a detailed example of how to extend the generated code to filter users by an associated credential’s email address. The example shows modifications to both the context module and the index view template.",
+      "descriptionMd": "# Introduction\n\nTorch is a rapid admin generator written in Elixir that targets Phoenix applications. It creates custom templates and relies on the Phoenix HTML generator to scaffold CRUD interfaces for your data models. Developers who need an out-of-the-box admin panel can add Torch to their mix project, run a single command, and obtain fully functional controllers, views, and routes.\n\n# Key Features\n\n- **Generator wrapper** – Torch wraps `mix phx.gen.html`, injecting its own templates before invoking the standard Phoenix generator. After generation it restores the original template set so normal generators remain unaffected.\n- **Custom admin layout** – An admin layout file (`torch.html.heex`) is installed into your project’s `templates/layout` directory, ready for navigation links and styling.\n- **Plug.Static integration** – The README shows how to add a `Plug.Static` plug in `endpoint.ex` to serve Torch’s static assets under `/torch`.\n- **Pagination support** – Generated contexts include a call to `use Torch.Pagination`, which configures Scrivener pagination for the model. Customization is documented in the `Torch.Pagination` module.\n- **Styling themes** – Two CSS files, `base.css` and `theme.css`, are provided. Switching between them only requires changing the stylesheet link in the admin layout.\n- **Internationalization** – Torch ships with `.po` files for several locales; contributors can add more translations via pull requests.\n\n# Ecosystem and Community\n\nTorch is distributed as an Elixir package on Hex.pm (`torch`). It depends on Phoenix 1.7+ and requires Elixir 1.15+ with OTP 25+. The project’s license is the MIT License, as indicated by the badge in the README. Documentation is available through the generated `mix help` commands and the source files such as `UPGRADING.md`. Community interaction occurs via GitHub issues and pull requests; contributors can submit translations or feature improvements directly to the repository.\n\n# Use Cases\n\nDevelopers can generate a full admin interface for any Ecto schema with a single command. For example, creating a blog post resource:\n\n```bash\nmix torch.gen.html Blog Post posts title:string body:text published_at:datetime published:boolean views:integer\n```\n\nThe generator produces controller actions, templates, and tests, then adds the necessary route to `router.ex`. If an application already contains the schema and controller, Torch can add only the admin parts:\n\n```bash\nmix torch.gen.html Blog Post posts --no-schema --no-context --web Admin title:string body:text published_at:datetime published:boolean views:integer\n```\n\nTorch also supports pagination customization. After generation, a context module includes:\n\n```elixir\nuse Torch.Pagination,\n  repo: MyApp.Repo,\n  model: MyApp.Blog.Post,\n  name: :posts\n```\n\nDevelopers can adjust the pagination options or replace the `paginate_*/2` functions with their own logic.\n\nAssociation filtering is not supported out of the box, but the README provides a detailed example of how to extend the generated code to filter users by an associated credential’s email address. The example shows modifications to both the context module and the index view template.",
       "stack": [
         "Elixir",
         "Admin",
@@ -1447,7 +1447,7 @@
       ],
       "updated": "8 months ago",
       "pushedAt": "2026-04-13T16:20:33+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Elixir",
@@ -3278,7 +3278,7 @@
       ],
       "updated": "4 years ago",
       "pushedAt": "2023-03-30T14:01:42+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Elixir",
@@ -4321,7 +4321,7 @@
       "repoUrl": "https://github.com/CargoSense/briefly",
       "long1": "Simple, robust temporary file support for Elixir. Maintained by CargoSense on GitHub, where it has earned 304 stars from the community.",
       "long2": "Its topics on GitHub: elixir, phoenix, public.",
-      "descriptionMd": "# Introduction\n\nBriefly is an Elixir library that provides simple, reliable temporary file and directory support for applications. It creates files with optional prefix and extension options, removes them automatically when the owning process exits, and uses Plug.Upload’s retry logic to avoid race conditions during creation. The library is designed for developers who need short-lived storage in Elixir projects, especially those running under Mix or using `Mix.install/2`. Briefly can be added as a dependency in a Mix project or started manually in scripts, making it suitable for both long-running applications and one-off tasks.\n\n# Key Features\n\n- **Process-scoped cleanup** – Files and directories created with `Briefly.create/1` are automatically deleted when the calling process terminates, preventing orphaned temporary data.\n- **Customizable naming** – Pass `prefix:` and `extname:` options to control the file name pattern; defaults are `\"briefly\"` for the prefix and an empty string for the extension.\n- **Directory selection logic** – The library checks a prioritized list of system environment variables (`TMPDIR`, `TMP`, `TEMP`) before falling back to `/tmp`. This order is configurable via Mix config under the `:briefly, :directory` key.\n- **Permission control** – Directory mode can be set with `:directory_mode`; the default is octal `0o755`.\n- **Directory creation support** – Use `type: :directory` in `Briefly.create/1` to create a temporary directory that will also be cleaned up automatically.\n- **Plug.Upload compatibility** – Briefly’s file-creation algorithm mirrors Plug.Upload’s retry mechanism, reducing the likelihood of collisions or partial writes.\n\n# Ecosystem and Community\n\nDocumentation is hosted on hexdocs.pm and includes detailed examples for Mix integration, manual start, and directory creation. The source code is maintained on GitHub, where contributors can view issues, pull requests, and the repository’s commit history. No additional plugins or external integrations are required; Briefly operates independently within an Elixir application environment.\n\n# Use Cases\n\n- **File uploads in web applications** – Temporary storage of uploaded files before processing or moving them to permanent locations.\n- **Testing utilities** – Generating temporary files or directories during test runs that need to be cleaned up automatically.\n- **Scripted data processing** – One-off scripts that create intermediate files and rely on automatic cleanup when the script exits.",
+      "descriptionMd": "# Introduction\n\nBriefly is an Elixir library that provides simple, reliable temporary file and directory support for applications. It creates files with optional prefix and extension options, removes them automatically when the owning process exits, and uses Plug.Upload’s retry logic to avoid race conditions during creation. The library is designed for developers who need short-lived storage in Elixir projects, especially those running under Mix or using `Mix.install/2`. Briefly can be added as a dependency in a Mix project or started manually in scripts, making it suitable for both long-running applications and one-off tasks.\n\n# Key Features\n\n- **Process-scoped cleanup** – Files and directories created with `Briefly.create/1` are automatically deleted when the calling process terminates, preventing orphaned temporary data.\n- **Customizable naming** – Pass `prefix:` and `extname:` options to control the file name pattern; defaults are `\"briefly\"` for the prefix and an empty string for the extension.\n- **Directory selection logic** – The library checks a prioritized list of system environment variables (`TMPDIR`, `TMP`, `TEMP`) before falling back to `/tmp`. This order is configurable via Mix config under the `:briefly, :directory` key.\n- **Permission control** – Directory mode can be set with `:directory_mode`; the default is octal `0o755`.\n- **Directory creation support** – Use `type: :directory` in `Briefly.create/1` to create a temporary directory that will also be cleaned up automatically.\n- **Plug.Upload compatibility** – Briefly’s file-creation algorithm mirrors Plug.Upload’s retry mechanism, reducing the likelihood of collisions or partial writes.\n\n# Ecosystem and Community\n\nThe project is distributed through Hex.pm under an Apache 2.0 license, allowing unrestricted use in both open-source and commercial projects. Documentation is hosted on hexdocs.pm and includes detailed examples for Mix integration, manual start, and directory creation. The source code is maintained on GitHub, where contributors can view issues, pull requests, and the repository’s commit history. No additional plugins or external integrations are required; Briefly operates independently within an Elixir application environment.\n\n# Use Cases\n\n- **File uploads in web applications** – Temporary storage of uploaded files before processing or moving them to permanent locations.\n- **Testing utilities** – Generating temporary files or directories during test runs that need to be cleaned up automatically.\n- **Scripted data processing** – One-off scripts that create intermediate files and rely on automatic cleanup when the script exits.",
       "stack": [
         "Elixir",
         "Phoenix",
@@ -4329,7 +4329,7 @@
       ],
       "updated": "3 years ago",
       "pushedAt": "2024-01-19T19:40:20+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Elixir",
@@ -5880,7 +5880,7 @@
       "repoUrl": "https://github.com/pedromtavares/moba",
       "long1": "A turn-based browser RPG built with Phoenix LiveView. Maintained by pedromtavares on GitHub, where it has earned 197 stars from the community.",
       "long2": "Its topics on GitHub: liveview, phoenix, rpg.",
-      "descriptionMd": "# Introduction\nMOBA is a turn-based browser RPG that lets players build and battle heroes in real time. The game runs on Elixir 1.16, Phoenix 1.8, and LiveView 1.1 with a PostgreSQL backend. Designed for competitive play, MOBA offers 24 avatars, each with 24 normal skills, 24 ultimates, and 30 items that can be combined into custom heroes. Players progress through seven league tiers in PvE training or compete in 5v5 team battles and 1v1 duels.\n\n# Key Features\n- **Hero Customization** – Choose from 24 avatars, 24 normal skills, 24 ultimates, and 30 items to craft a unique hero build.  \n- **PvE Training Mode** – Battle through seven leagues and a boss fight to achieve the fastest completion time.  \n- **Account Progression** – Earn experience, unlock skins (48 total), and climb season leaderboards.  \n- **Competitive PvP** – Engage in 5v5 team matches with skill brackets or real-time 1v1 duels.  \n- **Composable Battle Engine** – Skills are defined as pure effect functions chained via pattern matching, allowing new abilities to be added by writing additional function clauses.  \n- **Domain-Driven Architecture** – `Game` orchestrates gameplay modules while `Engine` handles battle logic, both exposing clean APIs through `defdelegate`.  \n- **Live Dashboard & Admin Interface** – Access user data, avatars, skills, items, skins, and real-time monitoring via the built-in LiveDashboard.  \n\n# Ecosystem and Community\nMOBA’s documentation is organized into product and design guides: [PRODUCT.md](docs/PRODUCT.md) explains game systems, while [DESIGN.md](docs/DESIGN.md) details architectural choices. The project includes a Discord channel for community discussion ([link](https://discord.gg/QNwEdPS)). Development relies on standard Elixir tooling (`asdf`, `mix`) and Node.js 22.23.4 for asset compilation. The repository contains scripts for database setup, seeding, and testing, ensuring that contributors can run the game locally with minimal effort. All code is released under an open-source license, and the project encourages collaboration through its clear contribution workflow.",
+      "descriptionMd": "# Introduction\nMOBA is a turn-based browser RPG that lets players build and battle heroes in real time. The game runs on Elixir 1.16, Phoenix 1.8, and LiveView 1.1 with a PostgreSQL backend. Designed for competitive play, MOBA offers 24 avatars, each with 24 normal skills, 24 ultimates, and 30 items that can be combined into custom heroes. Players progress through seven league tiers in PvE training or compete in 5v5 team battles and 1v1 duels.\n\n# Key Features\n- **Hero Customization** – Choose from 24 avatars, 24 normal skills, 24 ultimates, and 30 items to craft a unique hero build.  \n- **PvE Training Mode** – Battle through seven leagues and a boss fight to achieve the fastest completion time.  \n- **Account Progression** – Earn experience, unlock skins (48 total), and climb season leaderboards.  \n- **Competitive PvP** – Engage in 5v5 team matches with skill brackets or real-time 1v1 duels.  \n- **Composable Battle Engine** – Skills are defined as pure effect functions chained via pattern matching, allowing new abilities to be added by writing additional function clauses.  \n- **Domain-Driven Architecture** – `Game` orchestrates gameplay modules while `Engine` handles battle logic, both exposing clean APIs through `defdelegate`.  \n- **Live Dashboard & Admin Interface** – Access user data, avatars, skills, items, skins, and real-time monitoring via the built-in LiveDashboard.  \n\n# Ecosystem and Community\nMOBA’s documentation is organized into product and design guides: [PRODUCT.md](https://github.com/pedromtavares/moba/blob/HEAD/docs/PRODUCT.md) explains game systems, while [DESIGN.md](https://github.com/pedromtavares/moba/blob/HEAD/docs/DESIGN.md) details architectural choices. The project includes a Discord channel for community discussion ([link](https://discord.gg/QNwEdPS)). Development relies on standard Elixir tooling (`asdf`, `mix`) and Node.js 22.23.4 for asset compilation. The repository contains scripts for database setup, seeding, and testing, ensuring that contributors can run the game locally with minimal effort. All code is released under an open-source license, and the project encourages collaboration through its clear contribution workflow.",
       "stack": [
         "Elixir",
         "Liveview",
@@ -6991,7 +6991,7 @@
       ],
       "updated": "8 months ago",
       "pushedAt": "2026-04-04T22:48:21+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Elixir",
@@ -7909,7 +7909,7 @@
       ],
       "updated": "8 months ago",
       "pushedAt": "2026-04-25T18:38:15+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Elixir",
@@ -7959,7 +7959,7 @@
       ],
       "updated": "7 years ago",
       "pushedAt": "2020-01-24T12:46:42+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Elixir",
@@ -9794,7 +9794,7 @@
       ],
       "updated": "2 years ago",
       "pushedAt": "2024-06-30T21:46:46+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Elixir",
@@ -11369,7 +11369,7 @@
       "repoUrl": "https://github.com/corex-ui/corex",
       "long1": "Corex is an accessible and unstyled UI components library written in Elixir and TypeScript that integrates Zag.js state machines into the Phoenix Framework. Maintained by corex-ui on GitHub, where it has earned 68 stars from the community.",
       "long2": "It is actively developed, with work around elixir, phoenix, phoenix-framework.",
-      "descriptionMd": "# Introduction\nCorex is an unstyled UI component library for Elixir developers that focuses on accessibility and flexibility. It provides a collection of components such as accordions, forms, sliders, and data tables, all built with HEEx templates and powered by Zag.js state machines. Corex exposes a full server-and-client API, allowing LiveView or plain JavaScript to drive component state while keeping the markup minimal.\n\n# Key Features\n- **Full API & Events** – Components expose 100 + events that can be listened to from either server or client code, enabling fine-grained interaction handling.\n- **Zag.js Powered State Machines** – Accessibility features such as keyboard navigation, focus management, and ARIA attributes are wired in automatically through Zag.js state machines.\n- **Flexible Anatomy** – Components support HEEx slots, compound mode, manual slots, and custom slot definitions, allowing developers to shape markup exactly as needed.\n- **LiveView-Native Updates** – Props can be updated at runtime without resetting component state, making LiveView integration straightforward.\n- **Theming & Design Tokens** – Optional Neo, Uno, Duo, or Leo themes are available; developers may also bring their own Tailwind CSS styles or other frameworks.\n- **Accessibility by Default** – Keyboard focus, ARIA roles, and contrast settings are built in, with options for high-contrast, reduced motion, and larger text.\n\n# Ecosystem and Community\nDocumentation is hosted on Hexdocs, providing interactive previews and API references. The project includes a Zag.js playground that demonstrates component anatomy, events, and styling options. Corex can be used with any Elixir web stack that supports HEEx templates; it integrates naturally with Phoenix LiveView but does not require Phoenix to function.\n\n# Use Cases\n- **Accessible UI Development** – Build screen-reader friendly interfaces without writing ARIA attributes manually.\n- **LiveView Applications** – Create dynamic, stateful components that respond to server events and client interactions.\n- **Custom Theming Projects** – Apply Tailwind CSS or other styling systems while keeping component logic separate.\n- **Component Libraries** – Assemble reusable UI building blocks for internal tools or public libraries.",
+      "descriptionMd": "# Introduction\nCorex is an unstyled UI component library for Elixir developers that focuses on accessibility and flexibility. It provides a collection of components such as accordions, forms, sliders, and data tables, all built with HEEx templates and powered by Zag.js state machines. Corex exposes a full server-and-client API, allowing LiveView or plain JavaScript to drive component state while keeping the markup minimal. The library is released under the MIT license and encourages developers to supply their own CSS or use optional design tokens for theming.\n\n# Key Features\n- **Full API & Events** – Components expose 100 + events that can be listened to from either server or client code, enabling fine-grained interaction handling.\n- **Zag.js Powered State Machines** – Accessibility features such as keyboard navigation, focus management, and ARIA attributes are wired in automatically through Zag.js state machines.\n- **Flexible Anatomy** – Components support HEEx slots, compound mode, manual slots, and custom slot definitions, allowing developers to shape markup exactly as needed.\n- **LiveView-Native Updates** – Props can be updated at runtime without resetting component state, making LiveView integration straightforward.\n- **Theming & Design Tokens** – Optional Neo, Uno, Duo, or Leo themes are available; developers may also bring their own Tailwind CSS styles or other frameworks.\n- **Accessibility by Default** – Keyboard focus, ARIA roles, and contrast settings are built in, with options for high-contrast, reduced motion, and larger text.\n\n# Ecosystem and Community\nCorex is distributed as an open-source Elixir package under the MIT license. Documentation is hosted on Hexdocs, providing interactive previews and API references. The project includes a Zag.js playground that demonstrates component anatomy, events, and styling options. Corex can be used with any Elixir web stack that supports HEEx templates; it integrates naturally with Phoenix LiveView but does not require Phoenix to function.\n\n# Use Cases\n- **Accessible UI Development** – Build screen-reader friendly interfaces without writing ARIA attributes manually.\n- **LiveView Applications** – Create dynamic, stateful components that respond to server events and client interactions.\n- **Custom Theming Projects** – Apply Tailwind CSS or other styling systems while keeping component logic separate.\n- **Component Libraries** – Assemble reusable UI building blocks for internal tools or public libraries.",
       "stack": [
         "Elixir",
         "Phoenix",
@@ -11378,7 +11378,7 @@
       ],
       "updated": "2 months ago",
       "pushedAt": "2026-10-07T11:27:26+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Elixir",
@@ -12227,7 +12227,7 @@
       ],
       "updated": "9 years ago",
       "pushedAt": "2017-11-09T12:15:01+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "JavaScript",
@@ -13146,7 +13146,7 @@
       ],
       "updated": "7 years ago",
       "pushedAt": "2020-01-27T05:33:54+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Elixir",
@@ -14062,7 +14062,7 @@
       "repoUrl": "https://github.com/san650/phoenix_components",
       "long1": "This library helps you write encapsulated bits of HTML into a single unit called components to use in your server rendered Phoenix application. Similar to how react/ember/web components do. Maintained by san650 on GitHub, where it has earned 46 stars from the community.",
       "long2": "Its topics on GitHub: components, elixir, phoenix.",
-      "descriptionMd": "# Introduction\n\nphoenix_components is an Elixir library that lets you encapsulate reusable HTML fragments into components for server-rendered web applications. It provides a generator to create component view and template files, and helper functions to import and render those components directly in EEx templates. The library targets developers building Phoenix-style applications who want a lightweight way to modularize UI markup without leaving the Elixir ecosystem.\n\n# Key Features\n\n- **Component generation** – Run `mix phoenix.gen.component button` to scaffold a view (`web/components/button/view.ex`) and template (`web/components/button/template.html.eex`) in one step.  \n- **View helpers** – Each component view can define functions such as `class_for_type/1` or `classes/0`, which are called from the template to produce dynamic attributes.  \n- **Template rendering** – Use `<%= button type: :primary do %>…<% end %>` in any EEx file; the block content becomes the `@content` variable inside the component’s template.  \n- **Attribute passing** – Arbitrary keyword arguments supplied when calling a component are available as an `@attrs` map within the template, enabling flexible HTML attributes like `type`, `id`, or custom data attributes.  \n- **Import convenience** – Call `import_components [:button]` in a view module to expose component helpers directly, so templates can use `<%= button … %>` instead of the generic `component/2` helper.  \n- **Configurable paths** – Set `config :phoenix_components, path: \"lib/foo/bar\"` to change where the library looks for component files; by default it searches under the `web` directory.  \n\n# Ecosystem and Community\n\nDocumentation is included with examples of generator usage, view integration, and attribute handling. The repository hosts a test suite that verifies component rendering and helper functions.\n\n# Use Cases\n\n- **Reusable UI elements** – Create buttons, alerts, or form controls once and reuse them across multiple templates without duplicating markup.  \n- **Dynamic class generation** – Define logic in the component view to compute CSS classes based on attributes, keeping templates clean.  \n- **Content slots** – Pass arbitrary HTML into a component via the block syntax, enabling flexible content injection while maintaining a consistent wrapper structure.  \n- **Attribute forwarding** – When building form components, forward `name`, `value`, or validation attributes from the caller to the underlying input element through the `@attrs` map.",
+      "descriptionMd": "# Introduction\n\nphoenix_components is an Elixir library that lets you encapsulate reusable HTML fragments into components for server-rendered web applications. It provides a generator to create component view and template files, and helper functions to import and render those components directly in EEx templates. The library targets developers building Phoenix-style applications who want a lightweight way to modularize UI markup without leaving the Elixir ecosystem.\n\n# Key Features\n\n- **Component generation** – Run `mix phoenix.gen.component button` to scaffold a view (`web/components/button/view.ex`) and template (`web/components/button/template.html.eex`) in one step.  \n- **View helpers** – Each component view can define functions such as `class_for_type/1` or `classes/0`, which are called from the template to produce dynamic attributes.  \n- **Template rendering** – Use `<%= button type: :primary do %>…<% end %>` in any EEx file; the block content becomes the `@content` variable inside the component’s template.  \n- **Attribute passing** – Arbitrary keyword arguments supplied when calling a component are available as an `@attrs` map within the template, enabling flexible HTML attributes like `type`, `id`, or custom data attributes.  \n- **Import convenience** – Call `import_components [:button]` in a view module to expose component helpers directly, so templates can use `<%= button … %>` instead of the generic `component/2` helper.  \n- **Configurable paths** – Set `config :phoenix_components, path: \"lib/foo/bar\"` to change where the library looks for component files; by default it searches under the `web` directory.  \n\n# Ecosystem and Community\n\nThe project is released under the MIT license, allowing free use in commercial or open-source projects. Documentation is included with examples of generator usage, view integration, and attribute handling. The repository hosts a test suite that verifies component rendering and helper functions.\n\n# Use Cases\n\n- **Reusable UI elements** – Create buttons, alerts, or form controls once and reuse them across multiple templates without duplicating markup.  \n- **Dynamic class generation** – Define logic in the component view to compute CSS classes based on attributes, keeping templates clean.  \n- **Content slots** – Pass arbitrary HTML into a component via the block syntax, enabling flexible content injection while maintaining a consistent wrapper structure.  \n- **Attribute forwarding** – When building form components, forward `name`, `value`, or validation attributes from the caller to the underlying input element through the `@attrs` map.",
       "stack": [
         "Components",
         "Elixir",
@@ -14070,7 +14070,7 @@
       ],
       "updated": "5 years ago",
       "pushedAt": "2021-07-16T12:31:47+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Elixir",
@@ -14567,7 +14567,7 @@
       ],
       "updated": "9 years ago",
       "pushedAt": "2017-10-11T14:49:46+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Elixir",
@@ -16191,7 +16191,7 @@
       ],
       "updated": "9 years ago",
       "pushedAt": "2018-01-31T14:45:35+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Elixir",
@@ -18116,7 +18116,7 @@
       "repoUrl": "https://github.com/san650/one_plus_n_detector",
       "long1": "Elixir library to help you detect 1+n queries in applications using Ecto. Maintained by san650 on GitHub, where it has earned 29 stars from the community.",
       "long2": "Its topics on GitHub: ecto, elixir, phoenix.",
-      "descriptionMd": "# Introduction\nOnePlusNDetector is an Elixir library designed to detect 1 + n SQL query patterns in applications that use Ecto. It helps developers spot inefficient parent-child loading strategies, such as executing a separate query for each record returned by a `has_many`, `has_one`, or `belongs_to` association. By adding OnePlusNDetector as an extra logger to an Ecto repo, the library emits warnings in the query log whenever a 1 + n situation is detected, allowing teams to refactor code before performance issues arise.\n\n# Key Features\n- **Query-log analysis** – Intercepts Ecto queries and evaluates whether they trigger additional SQL statements for each parent record.\n- **Development-only integration** – Intended for use in the `:dev` environment; it can be added via the repo’s `loggers` configuration without affecting production performance.\n- **Zero runtime overhead in production** – The library is excluded from releases, ensuring no impact on deployed applications.\n- **Simple configuration** – Add a single line to your repo config:\n  ```elixir\n  config :my_app, MyApp.Repo,\n    loggers: [\n      {OnePlusNDetector, :analyze, []},\n      {Ecto.LogEntry, :log, []}\n    ]\n  ```\n\n# Use Cases\nDevelopers working with Ecto who want to avoid the classic N+1 query pitfall can use OnePlusNDetector during development. For example:\n```elixir\nUser\n|> Repo.all\n|> Enum.map(& %{&1 | details: Repo.get(&1.details_id)})\n```\nThis pattern triggers one query for users and an additional query per user, producing a 1 + n warning. Rewriting with `preload`:\n```elixir\nUser\n|> preload(:details)\n|> Repo.all\n```\nreduces the total queries to two and eliminates the warning.\n\nThe library is especially useful in projects that rely heavily on associations and eager loading, helping teams maintain efficient database access patterns without manual code reviews.",
+      "descriptionMd": "# Introduction\nOnePlusNDetector is an Elixir library designed to detect 1 + n SQL query patterns in applications that use Ecto. It helps developers spot inefficient parent-child loading strategies, such as executing a separate query for each record returned by a `has_many`, `has_one`, or `belongs_to` association. By adding OnePlusNDetector as an extra logger to an Ecto repo, the library emits warnings in the query log whenever a 1 + n situation is detected, allowing teams to refactor code before performance issues arise.\n\n# Key Features\n- **Query-log analysis** – Intercepts Ecto queries and evaluates whether they trigger additional SQL statements for each parent record.\n- **Development-only integration** – Intended for use in the `:dev` environment; it can be added via the repo’s `loggers` configuration without affecting production performance.\n- **Zero runtime overhead in production** – The library is excluded from releases, ensuring no impact on deployed applications.\n- **Simple configuration** – Add a single line to your repo config:\n  ```elixir\n  config :my_app, MyApp.Repo,\n    loggers: [\n      {OnePlusNDetector, :analyze, []},\n      {Ecto.LogEntry, :log, []}\n    ]\n  ```\n- **MIT license** – Open-source and permissive for commercial use.\n\n# Use Cases\nDevelopers working with Ecto who want to avoid the classic N+1 query pitfall can use OnePlusNDetector during development. For example:\n```elixir\nUser\n|> Repo.all\n|> Enum.map(& %{&1 | details: Repo.get(&1.details_id)})\n```\nThis pattern triggers one query for users and an additional query per user, producing a 1 + n warning. Rewriting with `preload`:\n```elixir\nUser\n|> preload(:details)\n|> Repo.all\n```\nreduces the total queries to two and eliminates the warning.\n\nThe library is especially useful in projects that rely heavily on associations and eager loading, helping teams maintain efficient database access patterns without manual code reviews.",
       "stack": [
         "Ecto",
         "Elixir",
@@ -18125,7 +18125,7 @@
       ],
       "updated": "4 years ago",
       "pushedAt": "2022-12-09T09:18:29+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Elixir",
@@ -18259,7 +18259,7 @@
       ],
       "updated": "7 years ago",
       "pushedAt": "2019-10-24T20:38:15+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Elixir",
@@ -19293,7 +19293,7 @@
       "repoUrl": "https://github.com/danschultzer/coherence_assent",
       "long1": "UNMAINTAINED - Add multi provider login to your Coherence Phoenix website. Maintained by danschultzer on GitHub, where it has earned 26 stars from the community.",
       "long2": "Its topics on GitHub: basecamp, coherence, facebook.",
-      "descriptionMd": "# Introduction\nCoherenceAssent is an Elixir library that adds multi-provider login to a Coherence-based web application. It enables users to authenticate through popular OAuth providers such as Google, GitHub, Twitter, Facebook, Basecamp, and VK, or any custom strategy you implement. The library integrates directly with the Coherence authentication system, extending its session handling without requiring additional dependencies beyond those already used by a typical Phoenix project.\n\n# Key Features\n- **Multiple provider support** – Register several OAuth providers in one configuration file and let users choose which to use for sign-in or account linking.\n- **Automatic template updates** – Running `mix coherence_assent.install` patches Coherence’s user model, view helpers, and registration templates so that the new authentication flows work out of the box.\n- **Provider-specific strategies** – Built-in strategies exist for Google, GitHub, Twitter, Facebook, Basecamp, and VK. Each strategy handles the provider’s OAuth flow and normalizes the returned user data.\n- **Custom strategy integration** – Implement a module that follows the `CoherenceAssent.Strategy` behaviour to add any OAuth2 or other authentication protocol. The README includes an example of a generic OAuth2 strategy.\n- **Secure session handling** – Sessions created through CoherenceAssent are temporary and do not use the rememberable feature of Coherence, encouraging secure practices such as re-authentication for sensitive actions.\n- **Provider removal validation** – When a user removes an authentication provider, the library checks that the account still has another method (password or another provider) before allowing the unlinking to prevent accidental lockout.\n\n# Ecosystem and Community\nThe project’s documentation includes detailed instructions for setting up each supported provider, running migrations with `mix ecto.setup`, and configuring routes via `use CoherenceAssent.Router`. It also references PowAssent as an alternative when moving away from Coherence due to known security concerns.\n\n# Use Cases\n- **Social sign-in for web apps** – Add “Sign in with Google” or “Sign in with GitHub” buttons to a registration page without rewriting the authentication flow.\n- **Account linking** – Allow users who registered with an email/password to link additional OAuth accounts, enabling flexible login options.\n- **Custom OAuth providers** – Extend the library with a bespoke strategy for internal enterprise SSO systems that use OAuth2 or another protocol.\n- **Rapid prototype development** – Quickly bootstrap a Phoenix application with multi-provider authentication by installing Coherence and then running `mix coherence_assent.install` to patch templates and routes.",
+      "descriptionMd": "# Introduction\nCoherenceAssent is an Elixir library that adds multi-provider login to a Coherence-based web application. It enables users to authenticate through popular OAuth providers such as Google, GitHub, Twitter, Facebook, Basecamp, and VK, or any custom strategy you implement. The library integrates directly with the Coherence authentication system, extending its session handling without requiring additional dependencies beyond those already used by a typical Phoenix project.\n\n# Key Features\n- **Multiple provider support** – Register several OAuth providers in one configuration file and let users choose which to use for sign-in or account linking.\n- **Automatic template updates** – Running `mix coherence_assent.install` patches Coherence’s user model, view helpers, and registration templates so that the new authentication flows work out of the box.\n- **Provider-specific strategies** – Built-in strategies exist for Google, GitHub, Twitter, Facebook, Basecamp, and VK. Each strategy handles the provider’s OAuth flow and normalizes the returned user data.\n- **Custom strategy integration** – Implement a module that follows the `CoherenceAssent.Strategy` behaviour to add any OAuth2 or other authentication protocol. The README includes an example of a generic OAuth2 strategy.\n- **Secure session handling** – Sessions created through CoherenceAssent are temporary and do not use the rememberable feature of Coherence, encouraging secure practices such as re-authentication for sensitive actions.\n- **Provider removal validation** – When a user removes an authentication provider, the library checks that the account still has another method (password or another provider) before allowing the unlinking to prevent accidental lockout.\n\n# Ecosystem and Community\nCoherenceAssent is released under the MIT License, giving developers freedom to use it in commercial or open-source projects without restriction. The project’s documentation includes detailed instructions for setting up each supported provider, running migrations with `mix ecto.setup`, and configuring routes via `use CoherenceAssent.Router`. It also references PowAssent as an alternative when moving away from Coherence due to known security concerns.\n\n# Use Cases\n- **Social sign-in for web apps** – Add “Sign in with Google” or “Sign in with GitHub” buttons to a registration page without rewriting the authentication flow.\n- **Account linking** – Allow users who registered with an email/password to link additional OAuth accounts, enabling flexible login options.\n- **Custom OAuth providers** – Extend the library with a bespoke strategy for internal enterprise SSO systems that use OAuth2 or another protocol.\n- **Rapid prototype development** – Quickly bootstrap a Phoenix application with multi-provider authentication by installing Coherence and then running `mix coherence_assent.install` to patch templates and routes.",
       "stack": [
         "Elixir",
         "Basecamp",
@@ -19303,7 +19303,7 @@
       ],
       "updated": "8 years ago",
       "pushedAt": "2019-03-07T02:00:16+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Elixir",

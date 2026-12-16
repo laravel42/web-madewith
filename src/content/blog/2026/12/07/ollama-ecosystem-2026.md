@@ -122,7 +122,7 @@ This is the smallest group and the one with the highest median star count (112),
 
 - [ollama-python](/ollama/project/ollama-python/) (10.8k) is the official Python library, for Python 3.10 and newer, installed with `pip install ollama`.
 - [ollama-js](/ollama/project/ollama-js/) (4.4k) is the official JavaScript library, installed with `npm i ollama`.
-- [LangChain4j](/ollama/project/langchain4j/) (13.5k) is a Java library with one API over more than 20 LLM providers and 40 embedding stores. Ollama is one of the providers, and it integrates with Quarkus and Spring Boot.
+- [LangChain4j](/langchain/project/langchain4j/) (13.5k) is a Java library with one API over more than 20 LLM providers and 40 embedding stores. Ollama is one of the providers, and it integrates with Quarkus and Spring Boot.
 - [OllamaSharp](/ollama/project/ollamasharp/) (1.4k) provides .NET bindings that, according to its README, cover every Ollama API endpoint.
 
 The gallery also lists community clients for Java, Swift, C++, PHP, R, Kotlin, Dart and Zig.

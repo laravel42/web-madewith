@@ -122,7 +122,7 @@
       ],
       "updated": "6 days ago",
       "pushedAt": "2026-12-04T03:29:59+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -236,7 +236,7 @@
       ],
       "updated": "7 weeks ago",
       "pushedAt": "2026-10-23T09:08:28+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -1088,7 +1088,7 @@
       ],
       "updated": "1 week ago",
       "pushedAt": "2026-12-02T19:57:51+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -1281,7 +1281,7 @@
       ],
       "updated": "3 weeks ago",
       "pushedAt": "2026-11-20T18:53:05+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -1371,7 +1371,7 @@
       ],
       "updated": "1 week ago",
       "pushedAt": "2026-12-01T04:49:05+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "CSS",
@@ -1484,7 +1484,7 @@
       ],
       "updated": "4 weeks ago",
       "pushedAt": "2026-11-10T03:47:50+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -2454,7 +2454,7 @@
       ],
       "updated": "3 days ago",
       "pushedAt": "2026-12-07T06:08:39+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -2683,7 +2683,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-13T22:58:24+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -2891,7 +2891,7 @@
       ],
       "updated": "2 years ago",
       "pushedAt": "2024-08-05T23:45:54+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -3056,7 +3056,7 @@
       ],
       "updated": "2 years ago",
       "pushedAt": "2024-08-01T23:49:40+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -3595,7 +3595,7 @@
       ],
       "updated": "3 years ago",
       "pushedAt": "2024-03-18T09:14:01+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -3935,7 +3935,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-06-30T17:20:11+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "TypeScript",
@@ -4527,7 +4527,7 @@
       ],
       "updated": "6 months ago",
       "pushedAt": "2026-06-18T12:12:23+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -5008,7 +5008,7 @@
       ],
       "updated": "3 years ago",
       "pushedAt": "2023-08-15T16:11:30+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "JavaScript",
@@ -5292,7 +5292,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-13T11:54:15+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -5340,7 +5340,7 @@
       ],
       "updated": "yesterday",
       "pushedAt": "2026-12-09T14:27:57+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -5589,7 +5589,7 @@
       "repoUrl": "https://github.com/rubyconfig/config",
       "long1": "Easiest way to add multi-environment yaml settings to Rails, Sinatra, Padrino and other Ruby projects. Maintained by rubyconfig on GitHub, where it has earned 2,172 stars from the community.",
       "long2": "It is actively developed, with work around rails, ruby, sinatra.",
-      "descriptionMd": "# Introduction\n\nConfig is a Ruby gem that simplifies the management of environment-specific settings for web applications and other Ruby projects. By loading YAML files, evaluating embedded ERB, and exposing the resulting data through an object-oriented interface, Config lets developers keep configuration separate from code while still accessing it with familiar dot notation.\n\nThe gem supports Rails, Padrino, Sinatra, and any plain Ruby application that can load a Gemfile. It is designed for Ruby 2.6 and newer, JRuby 9.2+, and TruffleRuby 19.3+. With a small API surface, Config integrates into an existing codebase without adding complexity.\n\n# Key Features\n\n- **YAML-based configuration** – Store settings in human-readable YAML files that can be versioned.\n- **Environment inheritance** – Load a base `settings.yml` and override with environment-specific files such as `development.yml`, `production.yml`, or `test.yml`. Local overrides (`settings.local.yml`) are ignored in test environments to keep tests deterministic.\n- **ERB support** – Embedded Ruby is evaluated when the file loads, allowing dynamic values derived from environment variables or other runtime data.\n- **Object member access** – Settings become a global `Settings` object. Nested keys can be accessed with dot notation: `Settings.database.host` or via hash syntax: `Settings[:database][:host]`.\n- **Runtime reloading** – Call `Settings.reload!` to refresh the configuration after changes, or `Settings.reload_from_files(...)` to load from a new set of files.\n- **Dynamic sources** – Add YAML files or hashes at runtime with `Settings.add_source!` or prepend them with `prepend_source!`. This is useful for loading secrets from environment variables or a database.\n- **Custom source objects** – Supply an object that responds to `load` in the `extra_sources` configuration to inject configuration data from arbitrary origins.\n\n# Ecosystem and Community\n\nConfig works out of the box with major Ruby web frameworks:\n\n- **Rails** – Add `gem 'config'` to your Gemfile, run `rails g config:install`, and edit the generated `config/settings.yml` files. The initializer sets the environment automatically to `Rails.env`.\n- **Padrino** – Register the module in your application file with `register Config`. No additional setup is required beyond adding the gem.\n- **Sinatra** – Set the root path (`set :root, File.dirname(__FILE__)`) and register `Config` to load configuration files relative to that root.\n\nThe project’s documentation is included in its README and test suite. It provides step-by-step instructions for installation, configuration file structure, and advanced usage such as adding sources at runtime or overriding settings with hashes.\n\nDevelopers can explore the source on GitHub, where continuous integration tests run against multiple Ruby interpreters and framework versions. The repository includes examples of configuration files, ERB usage, and test cases that demonstrate how local overrides are handled differently in test environments.",
+      "descriptionMd": "# Introduction\n\nConfig is a Ruby gem that simplifies the management of environment-specific settings for web applications and other Ruby projects. By loading YAML files, evaluating embedded ERB, and exposing the resulting data through an object-oriented interface, Config lets developers keep configuration separate from code while still accessing it with familiar dot notation.\n\nThe gem supports Rails, Padrino, Sinatra, and any plain Ruby application that can load a Gemfile. It is designed for Ruby 2.6 and newer, JRuby 9.2+, and TruffleRuby 19.3+. With a small API surface, Config integrates into an existing codebase without adding complexity.\n\n# Key Features\n\n- **YAML-based configuration** – Store settings in human-readable YAML files that can be versioned.\n- **Environment inheritance** – Load a base `settings.yml` and override with environment-specific files such as `development.yml`, `production.yml`, or `test.yml`. Local overrides (`settings.local.yml`) are ignored in test environments to keep tests deterministic.\n- **ERB support** – Embedded Ruby is evaluated when the file loads, allowing dynamic values derived from environment variables or other runtime data.\n- **Object member access** – Settings become a global `Settings` object. Nested keys can be accessed with dot notation: `Settings.database.host` or via hash syntax: `Settings[:database][:host]`.\n- **Runtime reloading** – Call `Settings.reload!` to refresh the configuration after changes, or `Settings.reload_from_files(...)` to load from a new set of files.\n- **Dynamic sources** – Add YAML files or hashes at runtime with `Settings.add_source!` or prepend them with `prepend_source!`. This is useful for loading secrets from environment variables or a database.\n- **Custom source objects** – Supply an object that responds to `load` in the `extra_sources` configuration to inject configuration data from arbitrary origins.\n\n# Ecosystem and Community\n\nConfig works out of the box with major Ruby web frameworks:\n\n- **Rails** – Add `gem 'config'` to your Gemfile, run `rails g config:install`, and edit the generated `config/settings.yml` files. The initializer sets the environment automatically to `Rails.env`.\n- **Padrino** – Register the module in your application file with `register Config`. No additional setup is required beyond adding the gem.\n- **Sinatra** – Set the root path (`set :root, File.dirname(__FILE__)`) and register `Config` to load configuration files relative to that root.\n\nThe project’s documentation is included in its README and test suite. It provides step-by-step instructions for installation, configuration file structure, and advanced usage such as adding sources at runtime or overriding settings with hashes. The gem is distributed under the MIT license, encouraging adoption in both open-source and commercial projects.\n\nDevelopers can explore the source on GitHub, where continuous integration tests run against multiple Ruby interpreters and framework versions. The repository includes examples of configuration files, ERB usage, and test cases that demonstrate how local overrides are handled differently in test environments.",
       "stack": [
         "Rails",
         "Ruby",
@@ -5598,7 +5598,7 @@
       ],
       "updated": "yesterday",
       "pushedAt": "2026-12-09T06:40:26+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -6558,7 +6558,7 @@
       ],
       "updated": "yesterday",
       "pushedAt": "2026-12-09T09:23:56+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -7011,7 +7011,7 @@
       ],
       "updated": "yesterday",
       "pushedAt": "2026-12-09T17:18:30+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Gherkin",
@@ -7220,7 +7220,7 @@
       ],
       "updated": "2 years ago",
       "pushedAt": "2024-06-27T03:33:34+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -9726,7 +9726,7 @@
       ],
       "updated": "2 years ago",
       "pushedAt": "2024-12-10T05:54:27+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -10508,7 +10508,7 @@
       ],
       "updated": "2 years ago",
       "pushedAt": "2024-11-18T06:26:30+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -10798,7 +10798,7 @@
       ],
       "updated": "8 months ago",
       "pushedAt": "2026-04-16T16:06:38+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -11277,7 +11277,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-07T23:35:37+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -11386,7 +11386,7 @@
       "repoUrl": "https://github.com/ASoftCo/leaky-gems",
       "long1": "A list of Ruby gems that have known memory leaks (and issues). Maintained by ASoftCo on GitHub, where it has earned 889 stars from the community.",
       "long2": "Its topics on GitHub: ruby, ruby-on-rails, rails.",
-      "descriptionMd": "# Introduction\nLeaky-Gems is a curated reference that lists Ruby gems known to contain memory leaks or significant memory issues. The project compiles links to GitHub issues, pull requests, and security advisories for affected gems, allowing developers to quickly identify problematic dependencies in their `Gemfile.lock`. By providing an alphabetical catalog of vulnerable versions—such as celluloid 0.16.0-0.17.2, csspool < 4.0.3, and sidekiq < 3.5.1—Leaky-Gems helps teams avoid subtle performance regressions that can grow into production outages.\n\nThe repository also documents gems with memory problems that do not qualify as leaks, including activeadmin, axlsx, and delayed_job ≥ 4.06. Each entry links directly to the source discussion or security report, enabling developers to assess risk before upgrading or patching. A dedicated gem, `bundler-leak`, was later released to automate checking of a Gemfile.lock against this list.\n\n# Key Features\n- **Comprehensive leak database** – Alphabetical listings of gems with confirmed memory leaks, complete with version ranges and reference URLs.\n- **Memory issue catalog** – Separate section for gems that exhibit high memory consumption without true leaks, such as newrelic_rpm 3.9.4-3.9.7 and sequel ≥ 2.12.0.\n- **Direct links to evidence** – Every entry points to the original GitHub issue, pull request, or security advisory, ensuring traceability.\n- **Automated validation tool** – The `bundler-leak` gem scans a Gemfile.lock for known leaky gems and reports findings in a readable format.\n- **Community-driven updates** – Maintained by contributors who submit new leak discoveries following the prescribed PR template: `[gem name and affected versions](link)`.\n- **Open source licensing** – The project is released under an MIT license, allowing unrestricted use and modification.\n\nThese features give Ruby developers a single source of truth for memory-related gem vulnerabilities, reducing debugging time and improving application stability.",
+      "descriptionMd": "# Introduction\nLeaky-Gems is a curated reference that lists Ruby gems known to contain memory leaks or significant memory issues. The project compiles links to GitHub issues, pull requests, and security advisories for affected gems, allowing developers to quickly identify problematic dependencies in their `Gemfile.lock`. By providing an alphabetical catalog of vulnerable versions—such as celluloid 0.16.0-0.17.2, csspool < 4.0.3, and sidekiq < 3.5.1—Leaky-Gems helps teams avoid subtle performance regressions that can grow into production outages.\n\nThe repository also documents gems with memory problems that do not qualify as leaks, including activeadmin, axlsx, and delayed_job ≥ 4.06. Each entry links directly to the source discussion or security report, enabling developers to assess risk before upgrading or patching. A dedicated gem, `bundler-leak`, was later released to automate checking of a Gemfile.lock against this list.\n\n# Key Features\n- **Comprehensive leak database** – Alphabetical listings of gems with confirmed memory leaks, complete with version ranges and reference URLs.\n- **Memory issue catalog** – Separate section for gems that exhibit high memory consumption without true leaks, such as newrelic_rpm 3.9.4-3.9.7 and sequel ≥ 2.12.0.\n- **Direct links to evidence** – Every entry points to the original GitHub issue, pull request, or security advisory, ensuring traceability.\n- **Automated validation tool** – The `bundler-leak` gem scans a Gemfile.lock for known leaky gems and reports findings in a readable format.\n- **Community-driven updates** – Maintained by contributors who submit new leak discoveries following the prescribed PR template: `[gem name and affected versions](https://github.com/ASoftCo/leaky-gems/blob/HEAD/link)`.\n- **Open source licensing** – The project is released under an MIT license, allowing unrestricted use and modification.\n\nThese features give Ruby developers a single source of truth for memory-related gem vulnerabilities, reducing debugging time and improving application stability.",
       "stack": [
         "Ruby",
         "Ruby On Rails",
@@ -11550,7 +11550,7 @@
       ],
       "updated": "7 years ago",
       "pushedAt": "2019-10-24T16:57:44+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -12058,7 +12058,7 @@
       ],
       "updated": "4 years ago",
       "pushedAt": "2022-07-22T02:50:16+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -12092,7 +12092,7 @@
       "repoUrl": "https://github.com/spohlenz/tinymce-rails",
       "long1": "Integration of TinyMCE with the Rails asset pipeline. Maintained by spohlenz on GitHub, where it has earned 823 stars from the community.",
       "long2": "It is actively developed, with work around rails, ruby, tinymce.",
-      "descriptionMd": "# Introduction\n`tinymce-rails` is a gem that integrates the TinyMCE rich-text editor into web projects using the Rails asset pipeline. It bundles TinyMCE 8 files and provides helpers to load assets, configure global settings via `config/tinymce.yml`, and initialize editors on form text areas. The gem targets Rails 5.1 and newer, supporting both Sprockets and Propshaft for asset management. By declaring the gem in a Gemfile, developers can add TinyMCE with minimal setup: include the assets, create a configuration file, and call the `tinymce` helper to activate the editor on any textarea.\n\n# Key Features\n- **Asset Pipeline Integration** – TinyMCE files are packaged as Rails assets; use `//= require tinymce` in `application.js` or `<%= tinymce_assets %>` for automatic script inclusion.\n- **Configurable via YAML** – Global options and multiple named configurations live in `config/tinymce.yml`. The file is hot-reloaded in development, so changes take effect without restarting the server.\n- **License Key Support** – TinyMCE 8 requires a license key; the gem defaults to `gpl` and allows custom keys per configuration set.\n- **Helper Methods** – `tinymce`, `tinymce_assets`, and `tinymce_preinit` helpers simplify editor initialization and asset loading in views.\n- **Asset Precompilation Options** – Set `config.tinymce.install = :compile` or `:copy` to control how TinyMCE files are made available after precompilation, ensuring non-digested filenames work correctly.\n- **Custom Plugins & Skins** – Place custom plugin or skin files under `app/assets/javascripts/tinymce/plugins/` or `/skins/`; the gem will serve them automatically.\n\n# Ecosystem and Community\nThe gem links to the separate `tinymce-rails-langs` repository for additional language packs. Documentation is available through TinyMCE’s official site, covering configuration options, license key details, and editor features. The project is maintained on GitHub under the `spohlenz/tinymce-rails` account, with continuous integration via GitHub Actions running RSpec tests. No external Ruby on Rails dependencies are required beyond the asset pipeline; the gem itself is a standalone wrapper that relies only on standard Rails helpers and configuration files.",
+      "descriptionMd": "# Introduction\n`tinymce-rails` is a gem that integrates the TinyMCE rich-text editor into web projects using the Rails asset pipeline. It bundles TinyMCE 8 files and provides helpers to load assets, configure global settings via `config/tinymce.yml`, and initialize editors on form text areas. The gem targets Rails 5.1 and newer, supporting both Sprockets and Propshaft for asset management. By declaring the gem in a Gemfile, developers can add TinyMCE with minimal setup: include the assets, create a configuration file, and call the `tinymce` helper to activate the editor on any textarea.\n\n# Key Features\n- **Asset Pipeline Integration** – TinyMCE files are packaged as Rails assets; use `//= require tinymce` in `application.js` or `<%= tinymce_assets %>` for automatic script inclusion.\n- **Configurable via YAML** – Global options and multiple named configurations live in `config/tinymce.yml`. The file is hot-reloaded in development, so changes take effect without restarting the server.\n- **License Key Support** – TinyMCE 8 requires a license key; the gem defaults to `gpl` and allows custom keys per configuration set.\n- **Helper Methods** – `tinymce`, `tinymce_assets`, and `tinymce_preinit` helpers simplify editor initialization and asset loading in views.\n- **Asset Precompilation Options** – Set `config.tinymce.install = :compile` or `:copy` to control how TinyMCE files are made available after precompilation, ensuring non-digested filenames work correctly.\n- **Custom Plugins & Skins** – Place custom plugin or skin files under `app/assets/javascripts/tinymce/plugins/` or `/skins/`; the gem will serve them automatically.\n- **GPL Licensing** – From version 7 onward, TinyMCE and the gem are licensed under GPL, reflected in the project’s metadata.\n\n# Ecosystem and Community\nThe gem links to the separate `tinymce-rails-langs` repository for additional language packs. Documentation is available through TinyMCE’s official site, covering configuration options, license key details, and editor features. The project is maintained on GitHub under the `spohlenz/tinymce-rails` account, with continuous integration via GitHub Actions running RSpec tests. No external Ruby on Rails dependencies are required beyond the asset pipeline; the gem itself is a standalone wrapper that relies only on standard Rails helpers and configuration files.",
       "stack": [
         "JavaScript",
         "Rails",
@@ -12101,7 +12101,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-02T02:14:26+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "JavaScript",
@@ -13957,7 +13957,7 @@
       ],
       "updated": "6 months ago",
       "pushedAt": "2026-06-23T13:33:52+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -14562,7 +14562,7 @@
       ],
       "updated": "6 months ago",
       "pushedAt": "2026-06-08T20:52:25+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "HTML",
@@ -14767,7 +14767,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-14T00:59:50+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -15163,7 +15163,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-13T22:38:47+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -15805,7 +15805,7 @@
       "repoUrl": "https://github.com/seuros/capistrano-sidekiq",
       "long1": "Sidekiq integration for Capistrano. Maintained by seuros on GitHub, where it has earned 561 stars from the community.",
       "long2": "Its topics on GitHub: automation, background-jobs, capistrano.",
-      "descriptionMd": "# Introduction\nCapistrano::Sidekiq is a Capistrano plugin that integrates Sidekiq background job processing into deployment workflows. It provides systemd service management and deployment coordination for Sidekiq 7+ on Linux servers. The gem is intended for developers who use Capistrano to deploy Ruby applications and want automated control over Sidekiq processes during releases.\n\n# Key Features\n- **Systemd Service Creation** – Generates a dedicated systemd unit file for each Sidekiq configuration, enabling `cap sidekiq:start`, `stop`, and `restart` commands that map directly to systemctl actions.  \n- **Multiple Config Support** – Accepts an array of `sidekiq_config_files`; each file results in its own service, allowing high-priority or batch workers to run separately from the default queue set.  \n- **Per-Server Customization** – Server definitions can override settings such as `sidekiq_user`, `sidekiq_systemctl_user`, and environment variables, giving fine-grained control over who runs each worker process.  \n- **Shared Service Settings** – Common options like `:service_unit_user`, `:systemctl_bin`, and `:service_unit_env_files` are shared across Capistrano service gems (e.g., capistrano-puma), reducing duplication in deployment scripts.  \n- **Environment Integration** – Supports login shells for rbenv or RVM, ensuring the correct Ruby version is used when the unit starts. The bundle command can be customized to read a release’s `.ruby-version`.  \n- **Sidekiq Enterprise Support** – Optional `sidekiqswarm` command and swarm-specific environment variables (`SIDEKIQ_COUNT`, `SIDEKIQ_MAXMEM_MB`, `SIDEKIQ_PRELOAD_APP`) are available for enterprise deployments.  \n- **Deployment Hooks** – With `:sidekiq_default_hooks` set to true, the gem automatically adds hooks that stop workers before a deploy and start them afterward, keeping job queues in sync with code changes.\n\n# Ecosystem and Community\nCapistrano::Sidekiq integrates tightly with other Capistrano service gems such as capistrano-puma. It shares configuration keys (`:service_unit_user`, `:systemctl_bin`, etc.) so that a single deployment script can manage multiple services consistently.\n\n# Use Cases\n- **Deploying a Rails Application** – A Rails project can add `gem 'capistrano-sidekiq'` to its Gemfile, require the plugin in the Capfile, and configure Sidekiq roles and environment. During deployment, workers are stopped before code changes and restarted afterward, preventing stale jobs from running on outdated code.  \n- **Running Multiple Worker Pools** – By listing several `sidekiq_config_files`, a single host can run separate Sidekiq instances for critical, high-priority, or batch jobs, each with its own concurrency and queue settings.  \n- **User vs System Services** – On shared hosting environments, the gem allows workers to run as user services (`:user`) or system services (`:system`), depending on server permissions.  \n- **Enterprise Swarm Deployments** – For Sidekiq Enterprise users, the plugin can launch a swarm of workers with memory limits and preloading enabled, all managed through standard Capistrano tasks.",
+      "descriptionMd": "# Introduction\nCapistrano::Sidekiq is a Capistrano plugin that integrates Sidekiq background job processing into deployment workflows. It provides systemd service management and deployment coordination for Sidekiq 7+ on Linux servers. The gem is intended for developers who use Capistrano to deploy Ruby applications and want automated control over Sidekiq processes during releases.\n\n# Key Features\n- **Systemd Service Creation** – Generates a dedicated systemd unit file for each Sidekiq configuration, enabling `cap sidekiq:start`, `stop`, and `restart` commands that map directly to systemctl actions.  \n- **Multiple Config Support** – Accepts an array of `sidekiq_config_files`; each file results in its own service, allowing high-priority or batch workers to run separately from the default queue set.  \n- **Per-Server Customization** – Server definitions can override settings such as `sidekiq_user`, `sidekiq_systemctl_user`, and environment variables, giving fine-grained control over who runs each worker process.  \n- **Shared Service Settings** – Common options like `:service_unit_user`, `:systemctl_bin`, and `:service_unit_env_files` are shared across Capistrano service gems (e.g., capistrano-puma), reducing duplication in deployment scripts.  \n- **Environment Integration** – Supports login shells for rbenv or RVM, ensuring the correct Ruby version is used when the unit starts. The bundle command can be customized to read a release’s `.ruby-version`.  \n- **Sidekiq Enterprise Support** – Optional `sidekiqswarm` command and swarm-specific environment variables (`SIDEKIQ_COUNT`, `SIDEKIQ_MAXMEM_MB`, `SIDEKIQ_PRELOAD_APP`) are available for enterprise deployments.  \n- **Deployment Hooks** – With `:sidekiq_default_hooks` set to true, the gem automatically adds hooks that stop workers before a deploy and start them afterward, keeping job queues in sync with code changes.\n\n# Ecosystem and Community\nCapistrano::Sidekiq integrates tightly with other Capistrano service gems such as capistrano-puma. It shares configuration keys (`:service_unit_user`, `:systemctl_bin`, etc.) so that a single deployment script can manage multiple services consistently. The gem is released under the MIT license and includes comprehensive documentation, including a migration guide for upgrades from v2.x and an example application demonstrating Rails 8.0 deployments with Capistrano, Sidekiq 7.0, Redis 7+, systemd service management, and rbenv integration.\n\n# Use Cases\n- **Deploying a Rails Application** – A Rails project can add `gem 'capistrano-sidekiq'` to its Gemfile, require the plugin in the Capfile, and configure Sidekiq roles and environment. During deployment, workers are stopped before code changes and restarted afterward, preventing stale jobs from running on outdated code.  \n- **Running Multiple Worker Pools** – By listing several `sidekiq_config_files`, a single host can run separate Sidekiq instances for critical, high-priority, or batch jobs, each with its own concurrency and queue settings.  \n- **User vs System Services** – On shared hosting environments, the gem allows workers to run as user services (`:user`) or system services (`:system`), depending on server permissions.  \n- **Enterprise Swarm Deployments** – For Sidekiq Enterprise users, the plugin can launch a swarm of workers with memory limits and preloading enabled, all managed through standard Capistrano tasks.",
       "stack": [
         "Ruby",
         "Automation",
@@ -15815,7 +15815,7 @@
       ],
       "updated": "1 year ago",
       "pushedAt": "2025-09-02T08:16:41+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -16259,7 +16259,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-13T23:01:57+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -17012,7 +17012,7 @@
       ],
       "updated": "5 years ago",
       "pushedAt": "2022-03-23T13:22:21+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -17713,7 +17713,7 @@
       ],
       "updated": "3 years ago",
       "pushedAt": "2023-09-14T12:15:17+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -18043,7 +18043,7 @@
       ],
       "updated": "7 years ago",
       "pushedAt": "2019-12-02T20:12:31+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -18917,7 +18917,7 @@
       "repoUrl": "https://github.com/pythonicrubyist/creek",
       "long1": "Ruby library for parsing large Excel files. Maintained by pythonicrubyist on GitHub, where it has earned 404 stars from the community.",
       "long2": "Its topics on GitHub: excel, excelparser, excelreader.",
-      "descriptionMd": "# Introduction\nCreek is a Ruby gem that streams and parses large Excel files (xlsx and xlsm) quickly and efficiently. It targets developers who need to process spreadsheets without loading entire files into memory. The gem supports Ruby 2.0.0 or newer, making it compatible with most modern Ruby projects.\n\n# Key Features\n- **Streaming parsing** – reads rows sequentially, keeping memory usage low even for gigabyte-sized workbooks.\n- **Full Excel support** – handles both .xlsx and .xlsm formats, including formulas, styles, and shared strings.\n- **Event-driven API** – callbacks fire as sheets, rows, or cells are read, allowing custom processing pipelines.\n- **Lightweight dependency tree** – the gem contains only its own source code, with no external C extensions or heavy libraries.\n- **Active maintenance** – recent releases (e.g., 2.6.3) show ongoing updates and bug fixes.\n\n# Ecosystem and Community\nDocumentation and a wiki are available on its homepage, providing installation instructions, API references, and usage examples. The project’s source code is hosted on RubyGems.org, where users can download the gem or view its changelog.",
+      "descriptionMd": "# Introduction\nCreek is a Ruby gem that streams and parses large Excel files (xlsx and xlsm) quickly and efficiently. It targets developers who need to process spreadsheets without loading entire files into memory. The gem supports Ruby 2.0.0 or newer, making it compatible with most modern Ruby projects.\n\n# Key Features\n- **Streaming parsing** – reads rows sequentially, keeping memory usage low even for gigabyte-sized workbooks.\n- **Full Excel support** – handles both .xlsx and .xlsm formats, including formulas, styles, and shared strings.\n- **Event-driven API** – callbacks fire as sheets, rows, or cells are read, allowing custom processing pipelines.\n- **Lightweight dependency tree** – the gem contains only its own source code, with no external C extensions or heavy libraries.\n- **Active maintenance** – recent releases (e.g., 2.6.3) show ongoing updates and bug fixes.\n\n# Ecosystem and Community\nCreek is distributed under the MIT license, ensuring permissive reuse. Documentation and a wiki are available on its homepage, providing installation instructions, API references, and usage examples. The project’s source code is hosted on RubyGems.org, where users can download the gem or view its changelog.",
       "stack": [
         "Ruby",
         "Excel",
@@ -18927,7 +18927,7 @@
       ],
       "updated": "12 months ago",
       "pushedAt": "2025-12-24T03:25:13+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -19419,7 +19419,7 @@
       ],
       "updated": "2 years ago",
       "pushedAt": "2025-04-28T08:03:24+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -19749,7 +19749,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-12T01:34:44+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -20218,7 +20218,7 @@
       ],
       "updated": "yesterday",
       "pushedAt": "2026-12-09T00:04:22+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -20913,7 +20913,7 @@
       ],
       "updated": "2 days ago",
       "pushedAt": "2026-12-08T01:14:24+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -21188,7 +21188,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-06-26T07:28:03+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -21546,7 +21546,7 @@
       "repoUrl": "https://github.com/flexirest/flexirest",
       "long1": "Flexirest - The really flexible REST API client for Ruby. Maintained by flexirest on GitHub, where it has earned 336 stars from the community.",
       "long2": "It is actively developed, with work around api, gem, json.",
-      "descriptionMd": "# Introduction\n\nFlexirest is a Ruby gem that provides a flexible REST API client for developers who need to interact with external services from their applications. It lets you define API models in an ActiveRecord-style syntax, similar to ActiveResource, but it works even when resource names do not follow Rails conventions. Flexirest focuses on simplicity and flexibility, offering built-in caching, custom HTTP verbs, and support for a wide range of request bodies.\n\n# Key Features\n\n- **ActiveRecord-style API definitions** – Declare endpoints with `get`, `post`, `put`, and `delete` class methods inside a subclass of `Flexirest::Base`.  \n- **Flexible URL handling** – Set a `base_url` once and use path parameters (`:id`) or dynamic segments in the endpoint paths.  \n- **Built-in caching** – Cache responses automatically to reduce network traffic for repeated requests.  \n- **Custom request bodies** – Support JSON, XML, form data, and raw body types with easy configuration.  \n- **Faraday integration** – Configure Faraday adapters, middleware, and timeouts on a per-request basis.  \n- **Associations and lazy loading** – Define relationships between API resources and load them only when accessed.  \n- **Parallel requests** – Execute multiple API calls concurrently to improve performance.  \n- **Authentication helpers** – Add basic auth, OAuth tokens, or custom headers with minimal code.  \n- **Logging and error handling** – Capture HTTP errors, parse responses, and log request details for debugging.\n\n# Ecosystem and Community\n\nFlexirest ships with comprehensive documentation covering topics such as Ruby on Rails integration, caching strategies, authentication methods, and XML response parsing. A dedicated issue tracker on GitHub encourages community contributions, while continuous integration tests run on Travis CI to maintain code quality.\n\n# Use Cases\n\n- **Consuming third-party APIs** – Create lightweight models that map directly to external endpoints, enabling CRUD operations without writing raw HTTP requests.  \n- **Integrating with Rails applications** – The `ruby-on-rails-integration` guide shows how to use Flexirest models alongside ActiveRecord objects, keeping API logic separate yet accessible from controllers and views.  \n- **Building microservices** – Define service clients that communicate with other services using REST, benefiting from caching and parallel request support to reduce latency.  \n- **Testing API interactions** – The `faking-calls` documentation demonstrates how to stub external calls during test runs, ensuring deterministic behavior without network dependency.",
+      "descriptionMd": "# Introduction\n\nFlexirest is a Ruby gem that provides a flexible REST API client for developers who need to interact with external services from their applications. It lets you define API models in an ActiveRecord-style syntax, similar to ActiveResource, but it works even when resource names do not follow Rails conventions. Flexirest focuses on simplicity and flexibility, offering built-in caching, custom HTTP verbs, and support for a wide range of request bodies.\n\n# Key Features\n\n- **ActiveRecord-style API definitions** – Declare endpoints with `get`, `post`, `put`, and `delete` class methods inside a subclass of `Flexirest::Base`.  \n- **Flexible URL handling** – Set a `base_url` once and use path parameters (`:id`) or dynamic segments in the endpoint paths.  \n- **Built-in caching** – Cache responses automatically to reduce network traffic for repeated requests.  \n- **Custom request bodies** – Support JSON, XML, form data, and raw body types with easy configuration.  \n- **Faraday integration** – Configure Faraday adapters, middleware, and timeouts on a per-request basis.  \n- **Associations and lazy loading** – Define relationships between API resources and load them only when accessed.  \n- **Parallel requests** – Execute multiple API calls concurrently to improve performance.  \n- **Authentication helpers** – Add basic auth, OAuth tokens, or custom headers with minimal code.  \n- **Logging and error handling** – Capture HTTP errors, parse responses, and log request details for debugging.\n\n# Ecosystem and Community\n\nFlexirest ships with comprehensive documentation covering topics such as Ruby on Rails integration, caching strategies, authentication methods, and XML response parsing. The gem is released under the MIT license, allowing unrestricted use in both open-source and commercial projects. A dedicated issue tracker on GitHub encourages community contributions, while continuous integration tests run on Travis CI to maintain code quality.\n\n# Use Cases\n\n- **Consuming third-party APIs** – Create lightweight models that map directly to external endpoints, enabling CRUD operations without writing raw HTTP requests.  \n- **Integrating with Rails applications** – The `ruby-on-rails-integration` guide shows how to use Flexirest models alongside ActiveRecord objects, keeping API logic separate yet accessible from controllers and views.  \n- **Building microservices** – Define service clients that communicate with other services using REST, benefiting from caching and parallel request support to reduce latency.  \n- **Testing API interactions** – The `faking-calls` documentation demonstrates how to stub external calls during test runs, ensuring deterministic behavior without network dependency.",
       "stack": [
         "Ruby",
         "Api",
@@ -21556,7 +21556,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-14T10:24:11+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -22009,7 +22009,7 @@
       ],
       "updated": "9 months ago",
       "pushedAt": "2026-03-16T04:13:00+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -24167,7 +24167,7 @@
       ],
       "updated": "8 years ago",
       "pushedAt": "2019-02-01T18:31:57+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -24783,7 +24783,7 @@
       ],
       "updated": "8 years ago",
       "pushedAt": "2018-10-30T17:12:42+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "HTML",
@@ -26317,7 +26317,7 @@
       ],
       "updated": "6 months ago",
       "pushedAt": "2026-06-02T01:19:58+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -26362,7 +26362,7 @@
       ],
       "updated": "7 years ago",
       "pushedAt": "2020-03-20T08:34:47+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -26869,7 +26869,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-12T16:38:21+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -27172,7 +27172,7 @@
       "repoUrl": "https://github.com/tiddlyhost/tiddlyhost-com",
       "long1": "Rails application for creating and hosting TiddlyWiki sites, plus resources for deploying it to https://tiddlyhost.com/. Maintained by tiddlyhost on GitHub, where it has earned 223 stars from the community.",
       "long2": "It is actively developed, with work around rails, tiddlywiki.",
-      "descriptionMd": "# Introduction\n\nTiddlyhost is a hosting service that lets users create and manage TiddlyWiki sites online. The web application provides secure SSL connections, password recovery, and full support for the latest TiddlyWiki5 format. It is designed for anyone who wants an easy way to publish personal or collaborative wikis without installing software locally.\n\n# Key Features\n\n- **Secure hosting** – All traffic uses HTTPS with a self-signed certificate in development and trusted certificates in production.\n- **User accounts** – Sign up, confirm email (or skip confirmation for the first user), and recover passwords through built-in forms.\n- **Wildcard subdomains** – Sites are accessed via unique subdomains; local development can simulate this by editing `/etc/hosts`.\n- **TiddlyWiki5 compatibility** – The platform accepts TiddlyWiki5 files, allowing users to edit and save directly from the browser.\n- **Open-source codebase** – The repository contains all server logic, Docker configuration, and Makefile scripts for local development.\n- **Docker-based development** – Developers can spin up a full environment with `make build-base`, install dependencies with `make rails-init`, run tests (`make test`), and start the server (`make start`).\n- **Email simulation** – In development mode, email links are printed to the console via `make signup-link`.\n- **Containerized workflow** – The running container mounts the Rails directory, enabling live code edits without restarting the service.\n\n# Ecosystem and Community\n\nTiddlyhost’s documentation is hosted on GitHub Wiki pages such as the FAQ and Journal. Community interaction occurs through issue tracking on GitHub, where contributors can submit bug reports or feature requests. Docker Compose files and Makefile targets provide clear instructions for developers to contribute locally.\n\n# Use Cases\n\n- **Personal knowledge bases** – Individuals can host private wikis that sync across devices.\n- **Collaborative documentation** – Teams create shared spaces for project notes without managing servers.\n- **Rapid prototyping** – Developers test TiddlyWiki5 features in a live environment before deploying to production.",
+      "descriptionMd": "# Introduction\n\nTiddlyhost is a hosting service that lets users create and manage TiddlyWiki sites online. The web application provides secure SSL connections, password recovery, and full support for the latest TiddlyWiki5 format. It is designed for anyone who wants an easy way to publish personal or collaborative wikis without installing software locally.\n\n# Key Features\n\n- **Secure hosting** – All traffic uses HTTPS with a self-signed certificate in development and trusted certificates in production.\n- **User accounts** – Sign up, confirm email (or skip confirmation for the first user), and recover passwords through built-in forms.\n- **Wildcard subdomains** – Sites are accessed via unique subdomains; local development can simulate this by editing `/etc/hosts`.\n- **TiddlyWiki5 compatibility** – The platform accepts TiddlyWiki5 files, allowing users to edit and save directly from the browser.\n- **Open-source codebase** – The repository contains all server logic, Docker configuration, and Makefile scripts for local development.\n- **Docker-based development** – Developers can spin up a full environment with `make build-base`, install dependencies with `make rails-init`, run tests (`make test`), and start the server (`make start`).\n- **Email simulation** – In development mode, email links are printed to the console via `make signup-link`.\n- **Containerized workflow** – The running container mounts the Rails directory, enabling live code edits without restarting the service.\n\n# Ecosystem and Community\n\nTiddlyhost’s documentation is hosted on GitHub Wiki pages such as the FAQ and Journal. The project uses a BSD license, allowing free use and modification. Community interaction occurs through issue tracking on GitHub, where contributors can submit bug reports or feature requests. Docker Compose files and Makefile targets provide clear instructions for developers to contribute locally.\n\n# Use Cases\n\n- **Personal knowledge bases** – Individuals can host private wikis that sync across devices.\n- **Collaborative documentation** – Teams create shared spaces for project notes without managing servers.\n- **Rapid prototyping** – Developers test TiddlyWiki5 features in a live environment before deploying to production.",
       "stack": [
         "HTML",
         "Rails",
@@ -27180,7 +27180,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-14T03:13:29+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "HTML",
@@ -27257,7 +27257,7 @@
       ],
       "updated": "2 days ago",
       "pushedAt": "2026-12-08T17:11:25+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -29111,7 +29111,7 @@
       ],
       "updated": "7 months ago",
       "pushedAt": "2026-05-05T21:12:19+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "TypeScript",
@@ -31340,7 +31340,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-14T05:53:03+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -32276,7 +32276,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-06T13:27:55+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -34103,7 +34103,7 @@
       ],
       "updated": "2 years ago",
       "pushedAt": "2024-07-18T07:38:33+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -35320,7 +35320,7 @@
       ],
       "updated": "3 years ago",
       "pushedAt": "2023-12-28T16:14:12+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -36717,7 +36717,7 @@
       ],
       "updated": "2 weeks ago",
       "pushedAt": "2026-11-26T06:22:19+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -36821,7 +36821,7 @@
       ],
       "updated": "1 week ago",
       "pushedAt": "2026-11-30T11:56:00+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -38093,7 +38093,7 @@
       ],
       "updated": "3 days ago",
       "pushedAt": "2026-12-07T15:07:49+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -38594,7 +38594,7 @@
       ],
       "updated": "2 days ago",
       "pushedAt": "2026-12-08T07:49:11+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -38996,7 +38996,7 @@
       ],
       "updated": "6 months ago",
       "pushedAt": "2026-06-25T18:26:13+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -39464,7 +39464,7 @@
       ],
       "updated": "3 months ago",
       "pushedAt": "2026-09-04T19:29:23+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -39718,7 +39718,7 @@
       ],
       "updated": "2 years ago",
       "pushedAt": "2024-12-10T15:39:20+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -42655,7 +42655,7 @@
       "repoUrl": "https://github.com/yaroslav/bundlebun",
       "long1": "bundlebun bundles Bun, a fast JavaScript runtime, package manager, and builder, with your Ruby and Rails applications. Maintained by yaroslav on GitHub, where it has earned 100 stars from the community.",
       "long2": "It is actively developed, with work around build-tool, bun, frontops.",
-      "descriptionMd": "# Introduction  \nBundlebun is a Ruby gem that bundles Bun—a fast JavaScript runtime, package manager, and build tool—directly into a Ruby project’s gem bundle. By installing the gem, developers gain a ready-to-use `bin/bun` executable without needing Docker, Homebrew, or manual downloads. The gem automatically pins the Bun version in `Gemfile.lock`, ensuring every team member runs the same binary and simplifying dependency management for JavaScript tooling.\n\n# Key Features  \n- **Zero-setup Bun integration** – `bundle add bundlebun && rake bun:install` creates a `bin/bun` stub that prepends the bundled runtime to the application’s PATH.  \n- **Automatic version handling** – New Bun releases are shipped with the gem; developers can either let Bundlebun update automatically or freeze a specific Bun version in their Gemfile.  \n- **Rake and Ruby API support** – Run commands via `rake bun[command]` or `Bundlebun.system('install')`, while `Bundlebun.call` replaces the current process for direct execution.  \n- **ActiveSupport notifications** – When available, Bundlebun emits `system.bundlebun` and `exec.bundlebun` events that can be logged or monitored in Rails applications.  \n- **Integrated binstubs** – The gem generates platform-specific binstubs (`bin/bun`, `bin\\bun.cmd`) for Unix and Windows environments.  \n\n# Ecosystem and Community  \nBundlebun works out of the box with several Ruby and Rails frontend gems:  \n- **vite-ruby / vite-rails** – Automatic integration via `rake bun:install:vite`; creates a custom `bin/bun-vite` stub and updates `vite.json`.  \n- **cssbundling-rails / jsbundling-rails** – Supports traditional CSS/JS pipelines; the gem can be enabled with `Bundlebun::Integrations::BundlingRails.bun!`.  \n- **ExecJS** – Ensures ExecJS uses the bundled Bun runtime when loaded after Bundlebun.  \n\nDocumentation for each integration is available in the respective gem readmes, and community support can be found through the issue trackers of these projects.\n\n# Use Cases  \n- **Unified JavaScript tooling** – Replace Node.js, npm/yarn, and a separate build tool with a single Bun binary bundled into the Ruby application.  \n- **Consistent team environments** – Pinning Bun in `Gemfile.lock` guarantees that all developers, CI pipelines, and production servers use the same runtime version without Docker or external installers.  \n- **Simplified deployment** – The gem’s binstub eliminates the need for separate JavaScript runtime installation steps during deployment, reducing setup scripts and potential version drift.",
+      "descriptionMd": "# Introduction  \nBundlebun is a Ruby gem that bundles Bun—a fast JavaScript runtime, package manager, and build tool—directly into a Ruby project’s gem bundle. By installing the gem, developers gain a ready-to-use `bin/bun` executable without needing Docker, Homebrew, or manual downloads. The gem automatically pins the Bun version in `Gemfile.lock`, ensuring every team member runs the same binary and simplifying dependency management for JavaScript tooling.\n\n# Key Features  \n- **Zero-setup Bun integration** – `bundle add bundlebun && rake bun:install` creates a `bin/bun` stub that prepends the bundled runtime to the application’s PATH.  \n- **Automatic version handling** – New Bun releases are shipped with the gem; developers can either let Bundlebun update automatically or freeze a specific Bun version in their Gemfile.  \n- **Rake and Ruby API support** – Run commands via `rake bun[command]` or `Bundlebun.system('install')`, while `Bundlebun.call` replaces the current process for direct execution.  \n- **ActiveSupport notifications** – When available, Bundlebun emits `system.bundlebun` and `exec.bundlebun` events that can be logged or monitored in Rails applications.  \n- **Integrated binstubs** – The gem generates platform-specific binstubs (`bin/bun`, `bin\\bun.cmd`) for Unix and Windows environments.  \n\n# Ecosystem and Community  \nBundlebun works out of the box with several Ruby and Rails frontend gems:  \n- **vite-ruby / vite-rails** – Automatic integration via `rake bun:install:vite`; creates a custom `bin/bun-vite` stub and updates `vite.json`.  \n- **cssbundling-rails / jsbundling-rails** – Supports traditional CSS/JS pipelines; the gem can be enabled with `Bundlebun::Integrations::BundlingRails.bun!`.  \n- **ExecJS** – Ensures ExecJS uses the bundled Bun runtime when loaded after Bundlebun.  \n\nThe project is distributed under the MIT license, and its binaries are sourced from the official Bun releases on GitHub (oven-sh/bun). Documentation for each integration is available in the respective gem readmes, and community support can be found through the issue trackers of these projects.\n\n# Use Cases  \n- **Unified JavaScript tooling** – Replace Node.js, npm/yarn, and a separate build tool with a single Bun binary bundled into the Ruby application.  \n- **Consistent team environments** – Pinning Bun in `Gemfile.lock` guarantees that all developers, CI pipelines, and production servers use the same runtime version without Docker or external installers.  \n- **Simplified deployment** – The gem’s binstub eliminates the need for separate JavaScript runtime installation steps during deployment, reducing setup scripts and potential version drift.",
       "stack": [
         "Ruby",
         "Build Tool",
@@ -42665,7 +42665,7 @@
       ],
       "updated": "6 days ago",
       "pushedAt": "2026-12-04T12:25:17+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -42845,49 +42845,6 @@
       "addedAt": "2026-07-15T22:28:31.298201+00:00"
     },
     {
-      "slug": "javlibrary-rails",
-      "name": "javlibrary-rails",
-      "fullName": "syhsyh9696/javlibrary-rails",
-      "category": "Apps",
-      "relation": "built",
-      "stars": 99,
-      "author": "syhsyh9696",
-      "avatar": "https://avatars.githubusercontent.com/u/14850991?v=4",
-      "desc": "AVDICT is a Ruby on Rails application that lets users quickly build and maintain their own Japanese adult video database by crawling data from Javlibrary.",
-      "demo": null,
-      "repoUrl": "https://github.com/syhsyh9696/javlibrary-rails",
-      "long1": "Elegant way to build your own javlibrary database. Maintained by syhsyh9696 on GitHub, where it has earned 99 stars from the community.",
-      "long2": "Its topics on GitHub: avdict, javlibrary, rails.",
-      "descriptionMd": "# Introduction  \njavlibrary-rails is a Ruby application that lets you create and host your own AV database using data from Javlibrary. Designed for developers who want an easy way to store, search, and display adult video metadata, the project provides a lightweight web interface and a set of rake tasks for importing genres, actors, labels, and videos.\n\n# Key Features  \n- **Data Import Rake Tasks** – Run `rake crawler:genre`, `rake crawler:actor`, `rake crawler:label`, or `rake crawler:video` to fetch and populate the database from Javlibrary.  \n- **Modular Design** – The application separates crawling logic from web presentation, allowing developers to extend or replace components without affecting core functionality.  \n- **Ruby-centric Workflow** – Built with Ruby, the project relies on standard bundler dependencies and follows conventional Rails conventions for routing, models, and views.  \n- **Lightweight Setup** – After cloning the repository, a single `bundle install` prepares the environment; no complex configuration is required to start crawling or serving data.  \n\n# Use Cases  \nDevelopers can deploy javlibrary-rails on personal servers to maintain a private catalog of AV titles, integrate the database with other Ruby applications, or use it as a learning project for building web crawlers and data-driven Rails apps.",
-      "stack": [
-        "Avdict",
-        "Javlibrary",
-        "Rails",
-        "Ruby"
-      ],
-      "updated": "7 years ago",
-      "pushedAt": "2020-05-10T17:53:23+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Ruby",
-          "pct": 100,
-          "size": 100
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "avdict",
-        "javlibrary",
-        "rails",
-        "ruby"
-      ],
-      "forks": 23,
-      "issues": 2,
-      "watchers": 6,
-      "addedAt": "2026-07-15T22:28:31.298201+00:00"
-    },
-    {
       "slug": "deployed",
       "name": "deployed",
       "fullName": "geetfun/deployed",
@@ -42901,7 +42858,7 @@
       "repoUrl": "https://github.com/geetfun/deployed",
       "long1": "Mountable deployment engine for Ruby on Rails using Kamal. Maintained by geetfun on GitHub, where it has earned 99 stars from the community.",
       "long2": "Its topics on GitHub: devops, devops-tools, kamal.",
-      "descriptionMd": "# Introduction\nDeployed is a Ruby gem that provides a web interface for the deployment library Kamal. It allows developers to mount a lightweight engine into their application and manage deployments through a browser UI. The gem is intended for teams that already use Kamal and want an easy way to trigger or monitor deployments without writing custom scripts.\n\n# Key Features\n- **Mountable Engine** – Add `mount Deployed::Engine => '/deployed'` to the routes file in development mode, giving instant access at `http://localhost:3000/deployed`.\n- **Integration with Kamal** – The interface talks directly to the Kamal deployment library, so all commands and status information are sourced from the same tool your team already uses.\n- **Simple Installation** – Include `gem 'kamal'` and `gem 'deployed'` in the development group of the Gemfile. Run `bundle install` and the engine is ready to use.\n\n# Ecosystem and Community\nDeployed is distributed as a Ruby gem on RubyGems, with version badges linked to [badge.fury.io](https://badge.fury.io/rb/deployed). Documentation is provided in the repository README, which includes installation steps, route configuration, and a link to a demo video. The project encourages usage of the Kamal deployment library and follows standard Ruby gem conventions for setup and testing.",
+      "descriptionMd": "# Introduction\nDeployed is a Ruby gem that provides a web interface for the deployment library Kamal. It allows developers to mount a lightweight engine into their application and manage deployments through a browser UI. The gem is intended for teams that already use Kamal and want an easy way to trigger or monitor deployments without writing custom scripts.\n\n# Key Features\n- **Mountable Engine** – Add `mount Deployed::Engine => '/deployed'` to the routes file in development mode, giving instant access at `http://localhost:3000/deployed`.\n- **Integration with Kamal** – The interface talks directly to the Kamal deployment library, so all commands and status information are sourced from the same tool your team already uses.\n- **Simple Installation** – Include `gem 'kamal'` and `gem 'deployed'` in the development group of the Gemfile. Run `bundle install` and the engine is ready to use.\n- **Open-source MIT License** – The source code is available under the MIT license, allowing modification and redistribution without restrictions.\n\n# Ecosystem and Community\nDeployed is distributed as a Ruby gem on RubyGems, with version badges linked to [badge.fury.io](https://badge.fury.io/rb/deployed). Documentation is provided in the repository README, which includes installation steps, route configuration, and a link to a demo video. The project encourages usage of the Kamal deployment library and follows standard Ruby gem conventions for setup and testing.",
       "stack": [
         "Ruby",
         "Devops",
@@ -42911,7 +42868,7 @@
       ],
       "updated": "3 years ago",
       "pushedAt": "2023-10-26T11:16:22+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -46149,7 +46106,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-06T06:34:29+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "HTML",
@@ -46947,7 +46904,7 @@
       ],
       "updated": "yesterday",
       "pushedAt": "2026-12-09T03:13:17+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -47062,7 +47019,7 @@
       ],
       "updated": "3 years ago",
       "pushedAt": "2024-03-01T14:40:03+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -48061,7 +48018,7 @@
       ],
       "updated": "yesterday",
       "pushedAt": "2026-12-09T06:27:26+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -48606,7 +48563,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-14T06:25:30+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -49085,7 +49042,7 @@
       "repoUrl": "https://github.com/aviflombaum/railspress-engine",
       "long1": "Content management the Rails way. A simple blog and CMS engine for Rails apps. Maintained by aviflombaum on GitHub, where it has earned 77 stars from the community.",
       "long2": "It is actively developed, with work around cms, rails, rails-engine.",
-      "descriptionMd": "# Introduction\nRailspress-Engine is a content management engine that delivers blogging, CMS blocks, and an entity system for Rails 8 applications. It provides a ready-to-use admin interface for creating, editing, and publishing posts, projects, testimonials, and other custom entities with minimal configuration. The engine supports rich text, image galleries via ActiveStorage, SEO metadata, and a versioned JSON API that can be secured with bootstrap keys for AI assistants or external consumers.\n\n# Key Features\n- **Zero-config installation** – run the install generator, mount the engine, and start writing content without manual setup.\n- **Publishing UI** – draft, publish, schedule posts, and manage categories and tags through a clean admin dashboard.\n- **Built-in blogging** – automatic slugs, filtering scopes, author support, featured images, galleries, and SEO fields for each post.\n- **Entity System** – declare any model with a simple DSL (`include Railspress::Entity`, `railspress_fields`) and obtain full CRUD routes, views, and forms automatically.\n- **CMS Blocks** – organize site copy into content groups, edit inline on the live page via Turbo Streams, and version changes without reloads.\n- **Automatic type detection** – ActionText, ActiveStorage, and column types are inferred; explicit overrides are available with `as:` options.\n- **Smart form layouts** – main column for content, sidebar for metadata, separate sections for attachments with previews.\n- **Hot-reload in development** – edit a model file and see field changes instantly without restarting the server.\n- **API + Agent Integration** – versioned JSON API, secure key management, auditability, and token exchange for external agents.\n\n# Ecosystem and Community\nDocumentation is hosted on ReadTheDocs and includes a live demo application that can be run locally after installing the gem, running migrations, and mounting the engine at `/railspress`. The project integrates with Rails 8 authentication systems such as Devise or custom solutions; configuration blocks allow enabling authors, setting author scopes, and customizing display methods. Community interaction occurs through GitHub issues and pull requests, while the demo app demonstrates all features in a single mountable instance.\n\n# Use Cases\n- **Personal blogs** – create posts with rich text, tags, and scheduled publishing.\n- **Portfolio sites** – manage projects or testimonials as custom entities with galleries and metadata.\n- **Corporate websites** – use CMS blocks for inline editing of site copy and images without full page reloads.\n- **API-driven content services** – expose versioned JSON endpoints secured by bootstrap keys for external consumers or AI assistants.",
+      "descriptionMd": "# Introduction\nRailspress-Engine is a content management engine that delivers blogging, CMS blocks, and an entity system for Rails 8 applications. It provides a ready-to-use admin interface for creating, editing, and publishing posts, projects, testimonials, and other custom entities with minimal configuration. The engine supports rich text, image galleries via ActiveStorage, SEO metadata, and a versioned JSON API that can be secured with bootstrap keys for AI assistants or external consumers.\n\n# Key Features\n- **Zero-config installation** – run the install generator, mount the engine, and start writing content without manual setup.\n- **Publishing UI** – draft, publish, schedule posts, and manage categories and tags through a clean admin dashboard.\n- **Built-in blogging** – automatic slugs, filtering scopes, author support, featured images, galleries, and SEO fields for each post.\n- **Entity System** – declare any model with a simple DSL (`include Railspress::Entity`, `railspress_fields`) and obtain full CRUD routes, views, and forms automatically.\n- **CMS Blocks** – organize site copy into content groups, edit inline on the live page via Turbo Streams, and version changes without reloads.\n- **Automatic type detection** – ActionText, ActiveStorage, and column types are inferred; explicit overrides are available with `as:` options.\n- **Smart form layouts** – main column for content, sidebar for metadata, separate sections for attachments with previews.\n- **Hot-reload in development** – edit a model file and see field changes instantly without restarting the server.\n- **API + Agent Integration** – versioned JSON API, secure key management, auditability, and token exchange for external agents.\n\n# Ecosystem and Community\nRailspress-Engine is distributed as an open-source gem under the MIT license. Documentation is hosted on ReadTheDocs and includes a live demo application that can be run locally after installing the gem, running migrations, and mounting the engine at `/railspress`. The project integrates with Rails 8 authentication systems such as Devise or custom solutions; configuration blocks allow enabling authors, setting author scopes, and customizing display methods. Community interaction occurs through GitHub issues and pull requests, while the demo app demonstrates all features in a single mountable instance.\n\n# Use Cases\n- **Personal blogs** – create posts with rich text, tags, and scheduled publishing.\n- **Portfolio sites** – manage projects or testimonials as custom entities with galleries and metadata.\n- **Corporate websites** – use CMS blocks for inline editing of site copy and images without full page reloads.\n- **API-driven content services** – expose versioned JSON endpoints secured by bootstrap keys for external consumers or AI assistants.",
       "stack": [
         "Ruby",
         "Cms",
@@ -49094,7 +49051,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-12T10:52:40+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -49669,7 +49626,7 @@
       "repoUrl": "https://github.com/readysteady/formeze",
       "long1": "Ruby gem for validating form data. Maintained by readysteady on GitHub, where it has earned 76 stars from the community.",
       "long2": "Its topics on GitHub: form-objects, rails, ruby.",
-      "descriptionMd": "# Introduction\nformeze is a Ruby gem that parses and validates form data. It provides a concise API for defining form objects, handling input sanitization, and generating validation errors. The library targets developers who need lightweight form handling without the overhead of full MVC frameworks.\n\n# Key Features\n- **Declarative form definitions**: Define fields and constraints in a single block.\n- **Built-in validators**: Support for presence, format, length, and custom rules.\n- **Error aggregation**: Collects all validation errors for easy display.\n- **Ruby 3.0+ compatibility**: Requires Ruby version 3.0 or newer.\n- **Gem distribution**: Published on RubyGems with versioned releases (5.1.0 latest).\n\n# Ecosystem and Community\nDocumentation is available through the gem’s homepage and changelog pages on RubyGems.org. The project maintains a public issue tracker for bug reports and feature requests.",
+      "descriptionMd": "# Introduction\nformeze is a Ruby gem that parses and validates form data. It provides a concise API for defining form objects, handling input sanitization, and generating validation errors. The library targets developers who need lightweight form handling without the overhead of full MVC frameworks.\n\n# Key Features\n- **Declarative form definitions**: Define fields and constraints in a single block.\n- **Built-in validators**: Support for presence, format, length, and custom rules.\n- **Error aggregation**: Collects all validation errors for easy display.\n- **Ruby 3.0+ compatibility**: Requires Ruby version 3.0 or newer.\n- **Gem distribution**: Published on RubyGems with versioned releases (5.1.0 latest).\n\n# Ecosystem and Community\nformeze is distributed under the LGPL-3.0 license, allowing free use in both open-source and commercial projects. Documentation is available through the gem’s homepage and changelog pages on RubyGems.org. The project maintains a public issue tracker for bug reports and feature requests.",
       "stack": [
         "Form Objects",
         "Rails",
@@ -49678,7 +49635,7 @@
       ],
       "updated": "2 years ago",
       "pushedAt": "2025-03-24T09:04:34+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -49904,7 +49861,7 @@
       ],
       "updated": "2 years ago",
       "pushedAt": "2024-08-12T10:51:59+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -51222,7 +51179,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-13T23:40:29+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -51605,7 +51562,7 @@
       ],
       "updated": "3 years ago",
       "pushedAt": "2023-09-20T14:56:08+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -51745,7 +51702,7 @@
       ],
       "updated": "9 months ago",
       "pushedAt": "2026-03-07T17:23:29+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -52526,7 +52483,7 @@
       "repoUrl": "https://github.com/solidusio/solidus_starter_frontend",
       "long1": "🎨 Rails-based starter kit for your Solidus storefront. Maintained by solidusio on GitHub, where it has earned 67 stars from the community.",
       "long2": "Its topics on GitHub: ecommerce, hacktoberfest, rails.",
-      "descriptionMd": "# Introduction\nSolidus Starter Frontend is a Rails-based starter kit that provides a clean, modern storefront for the Solidus e-commerce platform. It copies frontend views, assets, routes, controllers and specs into a new or existing Solidus application, giving developers a minimal, semantic codebase to extend quickly. The kit requires Solidus Auth Devise to be added automatically during installation, ensuring authentication components are available out of the box.\n\n# Key Features\n- **Bootstrap for Solidus** – Generates a fresh Solidus app with all necessary frontend files pre-configured, eliminating manual setup steps.\n- **Modern, semantic design** – Uses clean HTML structure and minimal CSS to keep the storefront lightweight and accessible.\n- **Easy customization** – All copied files can be edited freely; developers can replace or extend views, assets, routes, and controllers without conflict.\n- **Branch-specific compatibility** – Each Solidus version has a dedicated branch (`v3.3`, etc.) that guarantees the starter kit works with that particular Solidus release and Rails version.\n- **Automated testing support** – The repository includes CI workflows that test against PostgreSQL, MySQL, SQLite, multiple Ruby versions, and the latest supported Rails and Solidus releases.\n- **Security notifications** – Subscribers to the Solidus Security mailing list receive immediate alerts for any vulnerabilities affecting the starter kit.\n\n# Ecosystem and Community\nSolidus Starter Frontend integrates tightly with the core Solidus ecosystem. During installation it adds the `solidus_auth_devise` gem, which supplies authentication views and controllers required by the storefront. Documentation is available in the repository’s `docs/development.md`, covering contribution guidelines, sandbox setup, changelog updates, release procedures, and Docker development instructions. Community engagement occurs through the Solidus Security mailing list for vulnerability reporting and the official Solidus GitHub organization for issue tracking and pull requests.\n\n# Use Cases\n- **Rapid e-commerce launch** – Start a new online store with a ready-made storefront that follows Solidus conventions.\n- **Custom storefront development** – Copy the starter kit into an existing Solidus project to replace or augment default views and assets.\n- **Learning Solidus architecture** – Examine the generated files to understand how Solidus structures its frontend, routes, and controllers.",
+      "descriptionMd": "# Introduction\nSolidus Starter Frontend is a Rails-based starter kit that provides a clean, modern storefront for the Solidus e-commerce platform. It copies frontend views, assets, routes, controllers and specs into a new or existing Solidus application, giving developers a minimal, semantic codebase to extend quickly. The kit requires Solidus Auth Devise to be added automatically during installation, ensuring authentication components are available out of the box.\n\n# Key Features\n- **Bootstrap for Solidus** – Generates a fresh Solidus app with all necessary frontend files pre-configured, eliminating manual setup steps.\n- **Modern, semantic design** – Uses clean HTML structure and minimal CSS to keep the storefront lightweight and accessible.\n- **Easy customization** – All copied files can be edited freely; developers can replace or extend views, assets, routes, and controllers without conflict.\n- **Branch-specific compatibility** – Each Solidus version has a dedicated branch (`v3.3`, etc.) that guarantees the starter kit works with that particular Solidus release and Rails version.\n- **Automated testing support** – The repository includes CI workflows that test against PostgreSQL, MySQL, SQLite, multiple Ruby versions, and the latest supported Rails and Solidus releases.\n- **Security notifications** – Subscribers to the Solidus Security mailing list receive immediate alerts for any vulnerabilities affecting the starter kit.\n\n# Ecosystem and Community\nSolidus Starter Frontend integrates tightly with the core Solidus ecosystem. During installation it adds the `solidus_auth_devise` gem, which supplies authentication views and controllers required by the storefront. The project is maintained by Nebulab SRLs and released under the New BSD License, allowing commercial use without copyleft restrictions. Documentation is available in the repository’s `docs/development.md`, covering contribution guidelines, sandbox setup, changelog updates, release procedures, and Docker development instructions. Community engagement occurs through the Solidus Security mailing list for vulnerability reporting and the official Solidus GitHub organization for issue tracking and pull requests.\n\n# Use Cases\n- **Rapid e-commerce launch** – Start a new online store with a ready-made storefront that follows Solidus conventions.\n- **Custom storefront development** – Copy the starter kit into an existing Solidus project to replace or augment default views and assets.\n- **Learning Solidus architecture** – Examine the generated files to understand how Solidus structures its frontend, routes, and controllers.",
       "stack": [
         "Ruby",
         "Ecommerce",
@@ -52536,7 +52493,7 @@
       ],
       "updated": "6 months ago",
       "pushedAt": "2026-06-08T18:39:29+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -52870,7 +52827,7 @@
       ],
       "updated": "6 months ago",
       "pushedAt": "2026-06-24T02:22:14+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "HTML",
@@ -53215,7 +53172,7 @@
       "repoUrl": "https://github.com/AgileVentures/LocalSupport",
       "long1": "A directory of local support services and volunteer opportunities. Maintained by AgileVentures on GitHub, where it has earned 64 stars from the community.",
       "long2": "Its topics on GitHub: ruby-on-rails, ruby, rails.",
-      "descriptionMd": "# Introduction\n\nLocalSupport is an open-source web application that powers the Harrow Community Network. It started as a directory of local support services—charities and non-profits in a specific area—and has evolved to focus on volunteer opportunities while still providing access to the original list of organisations. The platform serves residents, volunteers, and community groups looking for ways to contribute locally or find assistance.\n\n# Key Features\n\n- **Volunteer Opportunity Hub** – Users can browse, filter, and sign up for nearby volunteering events.\n- **Service Directory** – A searchable catalogue of charities and non-profits with detailed profiles.\n- **Geolocation Integration** – Locations are mapped using geographic data, enabling distance-based searches.\n- **Responsive Design** – Accessible on desktop and mobile browsers without additional plugins.\n- **Continuous Deployment & Testing** – Built with automated pipelines on Heroku and Travis CI for reliable releases.\n- **Caching Strategy** – Implements caching to improve performance for high-traffic pages.\n- **Rich Documentation** – Installation, contribution guidelines, and developer notes are available in the `docs` directory.\n\n# Ecosystem and Community\n\nThe project’s documentation includes installation instructions, contribution guidelines, and a detailed README that links to a YouTube overview video. It integrates with Heroku for deployment and uses Travis CI for continuous integration, ensuring code quality through automated tests. The repository hosts a `CONTRIBUTING.md` file outlining how developers can contribute, and the issue tracker is active for bug reports and feature requests. Data used by LocalSupport—such as Ordnance Survey and Office of National Statistics datasets—is licensed under the Open Government Licence, with proper attribution maintained throughout the application.",
+      "descriptionMd": "# Introduction\n\nLocalSupport is an open-source web application that powers the Harrow Community Network. It started as a directory of local support services—charities and non-profits in a specific area—and has evolved to focus on volunteer opportunities while still providing access to the original list of organisations. The platform serves residents, volunteers, and community groups looking for ways to contribute locally or find assistance.\n\n# Key Features\n\n- **Volunteer Opportunity Hub** – Users can browse, filter, and sign up for nearby volunteering events.\n- **Service Directory** – A searchable catalogue of charities and non-profits with detailed profiles.\n- **Geolocation Integration** – Locations are mapped using geographic data, enabling distance-based searches.\n- **Responsive Design** – Accessible on desktop and mobile browsers without additional plugins.\n- **Continuous Deployment & Testing** – Built with automated pipelines on Heroku and Travis CI for reliable releases.\n- **Caching Strategy** – Implements caching to improve performance for high-traffic pages.\n- **Rich Documentation** – Installation, contribution guidelines, and developer notes are available in the `docs` directory.\n\n# Ecosystem and Community\n\nLocalSupport is released under the MIT license, allowing free use and modification. The project’s documentation includes installation instructions, contribution guidelines, and a detailed README that links to a YouTube overview video. It integrates with Heroku for deployment and uses Travis CI for continuous integration, ensuring code quality through automated tests. The repository hosts a `CONTRIBUTING.md` file outlining how developers can contribute, and the issue tracker is active for bug reports and feature requests. Data used by LocalSupport—such as Ordnance Survey and Office of National Statistics datasets—is licensed under the Open Government Licence, with proper attribution maintained throughout the application.",
       "stack": [
         "Ruby On Rails",
         "Ruby",
@@ -53224,7 +53181,7 @@
       ],
       "updated": "6 years ago",
       "pushedAt": "2021-01-18T06:26:03+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -53639,7 +53596,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-14T05:12:50+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -54463,7 +54420,7 @@
       ],
       "updated": "yesterday",
       "pushedAt": "2026-12-09T11:57:12+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -56686,7 +56643,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-14T00:50:04+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -56756,7 +56713,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-12T12:57:07+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -57039,7 +56996,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-12T03:31:48+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -57487,7 +57444,7 @@
       ],
       "updated": "5 months ago",
       "pushedAt": "2026-07-13T17:03:44+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -59318,7 +59275,7 @@
       "repoUrl": "https://github.com/sergey-homenko/llm_cost_tracker",
       "long1": "Rails-native LLM cost ledger: track spend by provider, model, and feature with self-hosted storage and budget guardrails. Maintained by sergey-homenko on GitHub, where it has earned 44 stars from the community.",
       "long2": "It is actively developed, with work around ai, anthropic, cost-management.",
-      "descriptionMd": "# Introduction\nllm_cost_tracker is a Ruby gem that records every LLM call your application makes through the official OpenAI, Anthropic SDKs, Faraday, or any OpenAI-compatible API. It captures tokens, cost, and attribution by user, feature, or custom tag without routing traffic through a proxy. Designed for developers building AI-enabled services, llm_cost_tracker helps teams monitor spend, enforce budgets, and gain visibility into model usage across their codebase.\n\n# Key Features\n- **Real-time cost tracking** – logs tokens and monetary cost for each API request as it occurs.\n- **Attribution by context** – associate calls with users, features, or arbitrary tags to slice costs by business unit or product line.\n- **Budget enforcement** – set spending limits that block subsequent requests once a threshold is reached.\n- **Bundled pricing** – automatically apply provider-specific price tables for accurate cost calculation.\n- **Dashboard integration** – expose collected data through an optional web interface for quick insight.\n- **Zero-proxy architecture** – records calls directly to the provider, eliminating additional network hops.\n- **Ruby 3.3+ support** – requires Ruby version 3.3 or newer for optimal performance and compatibility.\n\n# Ecosystem and Community\nDocumentation, changelog, and issue tracker are hosted on GitHub at `sergey-homenko/llm_cost_tracker`. The project includes a comprehensive README, API reference, and example usage snippets in its source repository. Community engagement occurs through GitHub issues and pull requests; contributors can submit enhancements or bug fixes directly to the main branch.",
+      "descriptionMd": "# Introduction\nllm_cost_tracker is a Ruby gem that records every LLM call your application makes through the official OpenAI, Anthropic SDKs, Faraday, or any OpenAI-compatible API. It captures tokens, cost, and attribution by user, feature, or custom tag without routing traffic through a proxy. Designed for developers building AI-enabled services, llm_cost_tracker helps teams monitor spend, enforce budgets, and gain visibility into model usage across their codebase.\n\n# Key Features\n- **Real-time cost tracking** – logs tokens and monetary cost for each API request as it occurs.\n- **Attribution by context** – associate calls with users, features, or arbitrary tags to slice costs by business unit or product line.\n- **Budget enforcement** – set spending limits that block subsequent requests once a threshold is reached.\n- **Bundled pricing** – automatically apply provider-specific price tables for accurate cost calculation.\n- **Dashboard integration** – expose collected data through an optional web interface for quick insight.\n- **Zero-proxy architecture** – records calls directly to the provider, eliminating additional network hops.\n- **Ruby 3.3+ support** – requires Ruby version 3.3 or newer for optimal performance and compatibility.\n\n# Ecosystem and Community\nllm_cost_tracker is distributed via RubyGems (current version 0.15.3) and released under the MIT license. Documentation, changelog, and issue tracker are hosted on GitHub at `sergey-homenko/llm_cost_tracker`. The project includes a comprehensive README, API reference, and example usage snippets in its source repository. Community engagement occurs through GitHub issues and pull requests; contributors can submit enhancements or bug fixes directly to the main branch.",
       "stack": [
         "Ruby",
         "Ai",
@@ -60474,7 +60431,7 @@
       ],
       "updated": "6 years ago",
       "pushedAt": "2021-01-08T15:53:53+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -60725,7 +60682,7 @@
       ],
       "updated": "10 months ago",
       "pushedAt": "2026-02-10T23:11:39+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "HTML",
@@ -61770,7 +61727,7 @@
       "repoUrl": "https://github.com/mapforge-org/mapforge",
       "long1": "Self-hosted collaborative map editor. Create, style and share GeoJSON maps in real time. Open source alternative to Google My Maps and Felt. Maintained by mapforge-org on GitHub, where it has earned 35 stars from the community.",
       "long2": "It is actively developed, with work around geo, geojson, mapping.",
-      "descriptionMd": "# Introduction\nMapforge is an online map editor that lets users create and share custom maps using OpenStreetMap data. It supports importing GeoJSON, GPX, and KML/KMZ files, drawing and styling features, and routing with elevation profiles for walking, cycling, or driving. The platform is free, ad-free, and can be self-hosted on a server.\n\n# Key Features\n- **Data import** – Load maps from GeoJSON, GPX, and KML/KMZ files to start building immediately.  \n- **Custom styling** – Add pictures, adjust colors, symbols, labels, and create 3D polygons or indoor maps.  \n- **Routing with elevation** – Plan routes for walking, bicycle, or car, including an elevation profile view.  \n- **Dynamic layers** – Overlay live OpenStreetMap data via Overpass and switch between base maps such as Streets, Satellite, Topographic, Biking, Watercolor, 3D houses, and 3D terrain.  \n- **Real-time collaboration** – Edit changes are visible to all users instantly; share a single link for viewing or editing.  \n- **Offline support** – Install the web app on mobile devices, use GPS and compass, and track routes in real time with µlogger.  \n- **Export options** – Export maps as GPX or GeoJSON, or run Mapforge on your own server using Docker, MongoDB, Redis, and Action Cable for live sync.  \n\n# Ecosystem and Community\nMapforge’s backend runs on Ruby on Rails 8, MongoDB, and Redis, while the frontend uses MapLibre GL JS, mapbox-gl-draw, and Turf.js. Documentation includes setup instructions for Docker deployment and live-sync configuration.\n\n# Use Cases\n- **Bicycle tour planning** – Create detailed routes with elevation data for cyclists.  \n- **Event mapping** – Map floor plans for conferences or wedding guest guides.  \n- **Field editing** – Edit maps directly on a phone while outdoors, with GPS tracking and real-time updates.",
+      "descriptionMd": "# Introduction\nMapforge is an online map editor that lets users create and share custom maps using OpenStreetMap data. It supports importing GeoJSON, GPX, and KML/KMZ files, drawing and styling features, and routing with elevation profiles for walking, cycling, or driving. The platform is free, ad-free, and can be self-hosted on a server.\n\n# Key Features\n- **Data import** – Load maps from GeoJSON, GPX, and KML/KMZ files to start building immediately.  \n- **Custom styling** – Add pictures, adjust colors, symbols, labels, and create 3D polygons or indoor maps.  \n- **Routing with elevation** – Plan routes for walking, bicycle, or car, including an elevation profile view.  \n- **Dynamic layers** – Overlay live OpenStreetMap data via Overpass and switch between base maps such as Streets, Satellite, Topographic, Biking, Watercolor, 3D houses, and 3D terrain.  \n- **Real-time collaboration** – Edit changes are visible to all users instantly; share a single link for viewing or editing.  \n- **Offline support** – Install the web app on mobile devices, use GPS and compass, and track routes in real time with µlogger.  \n- **Export options** – Export maps as GPX or GeoJSON, or run Mapforge on your own server using Docker, MongoDB, Redis, and Action Cable for live sync.  \n\n# Ecosystem and Community\nMapforge’s backend runs on Ruby on Rails 8, MongoDB, and Redis, while the frontend uses MapLibre GL JS, mapbox-gl-draw, and Turf.js. The project is released under AGPL-3.0, with a self-hosting guide available in the repository. Documentation includes setup instructions for Docker deployment and live-sync configuration.\n\n# Use Cases\n- **Bicycle tour planning** – Create detailed routes with elevation data for cyclists.  \n- **Event mapping** – Map floor plans for conferences or wedding guest guides.  \n- **Field editing** – Edit maps directly on a phone while outdoors, with GPS tracking and real-time updates.",
       "stack": [
         "JavaScript",
         "Geo",
@@ -61780,7 +61737,7 @@
       ],
       "updated": "5 days ago",
       "pushedAt": "2026-12-04T20:36:18+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "JavaScript",
@@ -63268,7 +63225,7 @@
       ],
       "updated": "3 years ago",
       "pushedAt": "2023-08-28T16:18:11+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -64212,7 +64169,7 @@
       "repoUrl": "https://github.com/mwnciau/rblade",
       "long1": "A simple, yet powerful templating engine for Ruby on Rails, inspired by Laravel Blade. Maintained by mwnciau on GitHub, where it has earned 30 stars from the community.",
       "long2": "Its topics on GitHub: ruby, ruby-on-rails, template-engine.",
-      "descriptionMd": "# Introduction\nrblade is a lightweight templating engine written in Ruby that lets developers create reusable view components with concise syntax. It focuses on simplicity while offering powerful features such as template inheritance, sections, and conditional rendering. The gem targets developers who need an alternative to ERB or other engines for building clean, maintainable views.\n\n# Key Features\n- **Blade-style directives**: Use familiar `@if`, `@foreach`, and `@extends` syntax inspired by Laravel Blade.\n- **Template inheritance**: Define a base layout once and extend it in child templates, reducing duplication.\n- **Section handling**: Declare named sections with `@section` and inject them into layouts using `@yield`.\n- **Conditional rendering**: Render blocks only when conditions are met, keeping views readable.\n- **Simple installation**: Add `gem 'rblade', '~> 3.2'` to a Gemfile; the gem requires Ruby ≥ 3.0.0.\n\n# Ecosystem and Community\nSource code and documentation are available on GitHub at `mwnciau/rblade`. The gem is published on RubyGems.org with version 3.2.0 released June 16 2025, and it has been downloaded over twenty thousand times since its initial release. No additional plugins or integrations are listed in the current repository.",
+      "descriptionMd": "# Introduction\nrblade is a lightweight templating engine written in Ruby that lets developers create reusable view components with concise syntax. It focuses on simplicity while offering powerful features such as template inheritance, sections, and conditional rendering. The gem targets developers who need an alternative to ERB or other engines for building clean, maintainable views.\n\n# Key Features\n- **Blade-style directives**: Use familiar `@if`, `@foreach`, and `@extends` syntax inspired by Laravel Blade.\n- **Template inheritance**: Define a base layout once and extend it in child templates, reducing duplication.\n- **Section handling**: Declare named sections with `@section` and inject them into layouts using `@yield`.\n- **Conditional rendering**: Render blocks only when conditions are met, keeping views readable.\n- **Simple installation**: Add `gem 'rblade', '~> 3.2'` to a Gemfile; the gem requires Ruby ≥ 3.0.0.\n\n# Ecosystem and Community\nThe project is distributed under the MIT license, allowing free use in commercial or open-source projects. Source code and documentation are available on GitHub at `mwnciau/rblade`. The gem is published on RubyGems.org with version 3.2.0 released June 16 2025, and it has been downloaded over twenty thousand times since its initial release. No additional plugins or integrations are listed in the current repository.",
       "stack": [
         "Ruby",
         "Ruby On Rails",
@@ -64220,7 +64177,7 @@
       ],
       "updated": "1 year ago",
       "pushedAt": "2025-06-16T18:58:27+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "Ruby",
@@ -64591,7 +64548,7 @@
       "repoUrl": "https://github.com/athityakumar/DashVis",
       "long1": "An open-source Dashboard built for users, to organize their resources via Tables and Folders. Maintained by athityakumar on GitHub, where it has earned 30 stars from the community.",
       "long2": "Its topics on GitHub: dashboard, open-source, datatables.",
-      "descriptionMd": "# Introduction\nDashVis is an open-source dashboard that lets users organize their data in tables and folders. It provides a web interface where you can create, edit, and delete rows and columns within individual tables, and group those tables into folders for easier navigation. The platform supports social login via Google, Facebook, LinkedIn, or GitHub, so users can start managing their resources immediately without setting up an account manually.\n\n# Key Features\n- **Table CRUD** – Create, read, update, and delete rows and columns in any table.  \n- **Folder management** – Add, edit, and remove folders that can contain multiple tables; a single table may belong to several folders.  \n- **Social authentication** – Sign in with Google, Facebook, LinkedIn, or GitHub to access your dashboard.  \n- **Rich text support** – Embed hyperlinks (``) and images (``) directly into table cells for a more engaging view.  \n- **Responsive UI** – The interface adapts to desktop, tablet, and mobile browsers, allowing users to work from any device.  \n\n# Ecosystem and Community\nDocumentation is available through a dedicated Wiki that explains installation steps, user workflows, and advanced usage tips. The project’s live demo can be accessed at `http://dashvis.herokuapp.com`, providing an instant way to explore its features without any setup. Community interaction occurs primarily via the GitHub issue tracker, where users report bugs or request enhancements. The repository also includes a badge indicating that pull requests are welcome, encouraging contributors to submit improvements.\n\n# Use Cases\nDashVis is suited for individuals who need a single place to manage diverse tabular data sets—such as personal notebooks, contact lists, playlists, or financial records—without relying on multiple specialized applications. By grouping tables into folders, users can quickly locate related datasets and maintain an organized overview of their resources.",
+      "descriptionMd": "# Introduction\nDashVis is an open-source dashboard that lets users organize their data in tables and folders. It provides a web interface where you can create, edit, and delete rows and columns within individual tables, and group those tables into folders for easier navigation. The platform supports social login via Google, Facebook, LinkedIn, or GitHub, so users can start managing their resources immediately without setting up an account manually.\n\n# Key Features\n- **Table CRUD** – Create, read, update, and delete rows and columns in any table.  \n- **Folder management** – Add, edit, and remove folders that can contain multiple tables; a single table may belong to several folders.  \n- **Social authentication** – Sign in with Google, Facebook, LinkedIn, or GitHub to access your dashboard.  \n- **Rich text support** – Embed hyperlinks (``) and images (``) directly into table cells for a more engaging view.  \n- **Responsive UI** – The interface adapts to desktop, tablet, and mobile browsers, allowing users to work from any device.  \n- **Open-source license** – Distributed under the MIT License, giving developers freedom to use or modify the code in personal or commercial projects with prior approval.\n\n# Ecosystem and Community\nDashVis is released under the MIT License, which permits modification and redistribution with minimal restrictions. Documentation is available through a dedicated Wiki that explains installation steps, user workflows, and advanced usage tips. The project’s live demo can be accessed at `http://dashvis.herokuapp.com`, providing an instant way to explore its features without any setup. Community interaction occurs primarily via the GitHub issue tracker, where users report bugs or request enhancements. The repository also includes a badge indicating that pull requests are welcome, encouraging contributors to submit improvements.\n\n# Use Cases\nDashVis is suited for individuals who need a single place to manage diverse tabular data sets—such as personal notebooks, contact lists, playlists, or financial records—without relying on multiple specialized applications. By grouping tables into folders, users can quickly locate related datasets and maintain an organized overview of their resources.",
       "stack": [
         "CSS",
         "Dashboard",
@@ -64601,7 +64558,7 @@
       ],
       "updated": "9 years ago",
       "pushedAt": "2017-12-31T18:18:17+00:00",
-      "license": "—",
+      "license": "NOASSERTION",
       "langs": [
         {
           "name": "CSS",
