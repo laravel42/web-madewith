@@ -117,16 +117,29 @@ class Catalog:
 
     # --- writing -------------------------------------------------------------------------------
     def set_text(self, e: Entry, field: str, value: str) -> None:
-        """Write a shown text where it lives: the override when the field is overridden, else the
-        gallery record."""
+        """Write a shown text. The site renders the gallery record; an overridden field is also
+        kept in the override, which publish.py copies onto the record on every run. Both are
+        written, so the change shows at the next build, not only after the next publish."""
         ov = self.override(e.repo)
-        if field in ov:
-            if ov[field] != value:
-                ov[field] = value
-                self._dirty.add("overrides")
-        elif e.project.get(field) != value:
+        if field in ov and ov[field] != value:
+            ov[field] = value
+            self._dirty.add("overrides")
+        if e.project.get(field) != value:
             e.project[field] = value
             self._dirty.add(e.gallery)
+
+    def sync_overrides(self, fields=TEXT_FIELDS) -> int:
+        """Copy overridden text onto the gallery records where they differ (what publish.py does on
+        its next run). Returns the number of fields updated."""
+        n = 0
+        for e in self.entries():
+            ov = self.override(e.repo)
+            for f in fields:
+                if f in ov and e.project.get(f) != ov[f]:
+                    e.project[f] = ov[f]
+                    self._dirty.add(e.gallery)
+                    n += 1
+        return n
 
     def set_field(self, e: Entry, field: str, value) -> None:
         if e.project.get(field) != value:

@@ -63,3 +63,25 @@ def test_fix_bullets_none_custom_and_short_fields():
     assert fix_license_sentences(gutenberg, "Gutenberg", "NOASSERTION") == (gutenberg, [])
     out, _ = fix_license_sentences("LibreNMS is a GPL-licensed, community-driven monitoring system.", "LibreNMS", "—", short=True)
     assert out == "LibreNMS is a community-driven monitoring system."
+
+
+def _filler(n: int) -> str:
+    return " ".join(f"word{i % 97} alpha{i % 89}" for i in range(n))
+
+
+def test_stuffing_ignores_the_subject_code_and_tables():
+    # The subject (name parts, topics, technology) may dominate: an icon library says "icon".
+    text = ("Icons everywhere. " + "icon " * 40 + _filler(200))
+    assert not [p for p in check(text, name="angular-fontawesome", subject=["icon"]) if p[0] == "keyword_stuffing"]
+    assert [p for p in check(text, name="other") if p[0] == "keyword_stuffing"]
+    # Identifiers in code and repeated table cells are not prose.
+    code = "```php\n" + "Str::of('x');\n" * 40 + "```\n\n" + _filler(200)
+    table = "| a | Compatible |\n|---|---|\n" + "| x | Compatible |\n" * 40 + "\n" + _filler(200)
+    for t in (code, table):
+        assert not [p for p in check(t, name="x") if p[0] == "keyword_stuffing"]
+
+
+def test_repeated_code_samples_are_not_repeated_paragraphs():
+    block = "```python\nclass Product(DbModel):\n    name: str\n    price: float\n    is_available: bool\n```"
+    text = f"Async example:\n\n{block}\n\nSync example:\n\n{block}"
+    assert not [p for p in check(text) if p[0] == "repeated_paragraph"]

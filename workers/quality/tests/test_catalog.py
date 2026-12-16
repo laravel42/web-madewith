@@ -43,6 +43,8 @@ def test_writes_where_the_shown_text_lives():
         again = Catalog.load(Path(t) / "data", Path(t) / "config")
         e2 = next(again.entries())
         assert again.text(e2, "descriptionMd") == "fixed" and again.text(e2, "desc") == "new"
+        # The site renders the gallery record: an overridden field is written there too.
+        assert e2.project["descriptionMd"] == "fixed"
         assert (Path(t) / "config" / "project-overrides.json").read_text().endswith("}\n")
         assert not (Path(t) / "data" / "react.json").read_text().endswith("\n")
 
@@ -57,3 +59,12 @@ def test_hide_removes_everywhere_and_records_redirects():
         red = json.loads((Path(t) / "data" / "redirects.json").read_text())
         assert red["/react/project/next-js/"] == {"repo": "meta/next", "to": "/react/"}
         assert json.loads((Path(t) / "config" / "hidden-projects.json").read_text()) == ["vercel/next.js"]
+
+
+def test_sync_overrides_copies_overridden_text_onto_records():
+    with tempfile.TemporaryDirectory() as t:
+        cat = make(Path(t))
+        # The override says "override text"; both gallery copies still have "gallery text".
+        assert cat.sync_overrides() == 2
+        assert all(e.project["descriptionMd"] == "override text" for e in cat.entries() if e.key == "vercel/next.js")
+        assert cat.sync_overrides() == 0

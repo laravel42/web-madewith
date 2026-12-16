@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
+from typing import Iterable
 
 from . import paths
 
@@ -130,7 +131,7 @@ CHECKS = {
     "install_unverified": "an install command for a package the source never names",
     "version_unverified": 'a version number ("v5", "2.4.1") the source never gives',
     "repeated_paragraph": "the same paragraph twice",
-    "keyword_stuffing": "one word (not the project's name) making up over 6% of a 250+ word text",
+    "keyword_stuffing": "one word (not the project's name, topics or technology) making up over 6% of a 250+ word text",
     "broken_markdown": "an unclosed code fence or an empty link",
     "bad_link": "a link that is not http(s), mailto, a site path or an in-page anchor",
 }
@@ -138,7 +139,8 @@ CHECKS = {
 BLOCKING = ("license_mismatch", "prompt_leak", "install_unverified", "version_unverified", "bad_link")
 
 
-def check(text: str, *, name: str = "", license: str | None = None, source: str | None = None) -> list[tuple[str, str]]:
+def check(text: str, *, name: str = "", license: str | None = None, source: str | None = None,
+          subject: Iterable[str] = ()) -> list[tuple[str, str]]:
     """Problems in one model-written text. Install commands and versions are checked against
     `source` (what the model was given) only when it is passed."""
     text = text or ""
@@ -154,13 +156,22 @@ def check(text: str, *, name: str = "", license: str | None = None, source: str 
                 problems.append(("install_unverified", m.group(0)[:120]))
         prose = re.sub(r"\]\([^)]*\)|https?://\S+", "", text)
         problems += [("version_unverified", v) for v in sorted(set(VERSION.findall(prose))) if v.lower().lstrip("v") not in src]
-    paras = [re.sub(r"\W+", " ", p).strip().lower() for p in re.split(r"\n\s*\n", text)]
+    # Code samples are left out: two near-identical examples (async and sync) are not a repeat.
+    no_code = re.sub(r"^\s*```.*?^\s*```", "", text, flags=re.S | re.M)
+    paras = [re.sub(r"\W+", " ", p).strip().lower() for p in re.split(r"\n\s*\n", no_code)]
     problems += [("repeated_paragraph", p[:120]) for p, n in Counter(p for p in paras if len(p) > 80).items() if n > 1]
-    words = [w for w in re.findall(r"[a-z][a-z0-9+#.-]*", text.lower()) if w not in STOP and len(w) > 2]
+    # Prose only: identifiers repeat in code samples (Str:: calls, set_* methods) without stuffing.
+    prose_text = re.sub(r"`[^`\n]*`", " ", re.sub(r"^\s*\|.*$", " ", no_code, flags=re.M))  # tables repeat their values
+    words = [w for w in re.findall(r"[a-z][a-z0-9+#.-]*", prose_text.lower()) if w not in STOP and len(w) > 2]
     if len(words) >= 250:
+        # Words the text is about may dominate it: the project's name (also split at - _ .), its
+        # topics and its technologies (`subject`). An icon library says "icon" a lot.
         own = set(re.findall(r"[a-z][a-z0-9+#.-]*", (name or "").lower()))
+        own |= {w for w in re.split(r"[^a-z0-9+#]+", " ".join([name or "", *subject]).lower()) if w}
+        stem = lambda w: re.sub(r"(?<=[a-z])s$", "", re.sub(r"\d+$", "", w))  # noqa: E731  bootstrap3, modules
+        own_stems = {stem(w) for w in own}
         problems += [("keyword_stuffing", f"{w} ×{n} of {len(words)} words")
-                     for w, n in Counter(words).most_common(3) if n / len(words) > 0.06 and w not in own]
+                     for w, n in Counter(words).most_common(3) if n / len(words) > 0.06 and w not in own and stem(w) not in own_stems]
     if len(FENCE.findall(text)) % 2:
         problems.append(("broken_markdown", "unclosed code fence"))
     # Links are read outside code: `Urls['admin:login']()` in a code span is not an empty link.
@@ -177,3 +188,12 @@ def check(text: str, *, name: str = "", license: str | None = None, source: str 
 
 def blocking(problems: list[tuple[str, str]]) -> list[tuple[str, str]]:
     return [p for p in problems if p[0] in BLOCKING]
+
+
+def exceptions() -> set[str]:
+    """Documented false positives ("code|record", src/config/quality-exceptions.json), skipped by
+    the report and the deploy gate."""
+    try:
+        return {f"{x['code']}|{x['record']}" for x in json.loads((paths.CONFIG / "quality-exceptions.json").read_text())}
+    except (OSError, ValueError, KeyError):
+        return set()

@@ -59,11 +59,17 @@ def run(ctx: Context) -> Result:
     repos = cat.repos()
     first = {k: v[0] for k, v in repos.items()}
     r = Result("projects.report")
+    excepted = rules.exceptions()
+    import json  # noqa: PLC0415
+    names = {d["slug"]: d.get("techName") or d["slug"] for d in json.loads(paths.DOMAIN_CATALOG.read_text())}
     kinds = Counter(rules.license_kind(cat.effective(e).get("license")) for e in first.values())
     for key, e in first.items():
         p = cat.effective(e)
         for field in FIELDS:
-            for code, detail in rules.check(p.get(field) or "", name=p.get("name") or "", license=p.get("license")):
+            subject = [*(p.get("topics") or []), *(x.gallery for x in repos[key]), *(names.get(x.gallery, "") for x in repos[key])]
+            for code, detail in rules.check(p.get(field) or "", name=p.get("name") or "", license=p.get("license"), subject=subject):
+                if f"{code}|project:{key}:{field}" in excepted:
+                    continue
                 r.add(code, repo=e.repo, field=field, detail=detail)
     relations = Counter(e.project.get("relation") or "listed" for v in repos.values() for e in v)
     r.counts = {"repos": len(repos), "pages": sum(len(v) for v in repos.values()),
