@@ -841,7 +841,7 @@ export async function handleDevAdmin(req, res, root) {
         return send(res, 200, await scoreContent(root, kind, scoreKey(kind, id), input));
       }
       case "seo-ideas": {
-        // Paid (about $0.04 a gallery): article ideas for one gallery's technology.
+        // Paid (about $0.08 a gallery): article ideas for one gallery's technology.
         const gallery = JSON.parse(fs.readFileSync(join(root, "src", "config", "domain-catalog.json"), "utf8")).find((d) => d.slug === slug);
         if (!gallery) return send(res, 400, { error: "unknown gallery" });
         const saved = await findIdeas(root, gallery.slug, gallery.techName || gallery.slug);

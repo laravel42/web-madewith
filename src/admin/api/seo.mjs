@@ -165,7 +165,65 @@ export async function refreshSeo(root) {
 // Searches a MadeWithWhat article can serve (comparisons, lists, starters, built-with),
 // as opposed to docs, versions, installs and brand look-ups.
 const FITS = /\b(vs|versus|alternatives?|templates?|starters?|boilerplates?|examples?|projects?|open[- ]source|best|showcase|websites?|sites|built with|made with|apps?|admin|dashboards?|e-?commerce|cms|blogs?|ui|components?|librar(y|ies)|kits?|themes?|clones?|saas|portfolio|landing)\b/;
-const OFF_TOPIC = /\b(docs?|documentation|versions?|install(ation)?|logo|icons?|npm|github|releases?|download|update|error|tutorial|course|jobs?|salary|interview|certification)\b/;
+const OFF_TOPIC = /\b(docs?|documentation|versions?|install(ation)?|logo|icons?|npm|github|releases?|download|update|error|tutorial|course|jobs?|salary|interview|certification|jdk|develop(er|ment) kit)\b/;
+
+// Technologies whose name is also an everyday word, a team or a product: the bare name returns
+// searches about something else ("phoenix suns vs lakers", "rocket vs warriors", "gin and tonic").
+// `seed` is what is searched instead; `context` is what a search must mention to be about the
+// technology (applied to new and already saved ideas).
+const IDEA_SCOPE = {
+  phoenix: { seed: "phoenix framework", context: /\b(elixir|liveview|live ?view|phx|framework|ecto)\b/ },
+  rocket: { seed: "rocket rust", context: /\b(rust|rs|web framework|framework|actix|axum)\b/ },
+  gin: { seed: "gin golang", context: /\b(golang|go|gonic|framework|api)\b/ },
+  fiber: { seed: "go fiber", context: /\b(golang|go|gofiber|framework|api)\b/ },
+  flask: { seed: "flask python", context: /\b(python|framework|api|jinja|app|web)\b/ },
+  express: { seed: "express js", context: /\b(js|node|nodejs|javascript|typescript|framework|api|middleware)\b/ },
+  koa: { seed: "koa js", context: /\b(js|node|nodejs|javascript|framework|middleware)\b/ },
+  hono: { seed: "hono js", context: /\b(js|framework|cloudflare|workers|bun|deno|api)\b/ },
+  ghost: { seed: "ghost cms", context: /\b(cms|blog|blogging|theme|newsletter|publishing)\b/ },
+  medusa: { seed: "medusa js", context: /\b(js|commerce|ecommerce|e-commerce|shop|store|headless)\b/ },
+  twill: { seed: "twill cms", context: /\b(cms|laravel)\b/ },
+  haystack: { seed: "haystack ai", context: /\b(ai|llm|rag|nlp|deepset|pipeline|search)\b/ },
+  monica: { seed: "monica crm", context: /\b(crm|personal|contacts?)\b/ },
+  ionic: { seed: "ionic framework", context: /\b(framework|app|apps|angular|react|vue|capacitor|mobile|cordova)\b/ },
+  lit: { seed: "lit web components", context: /\b(web components?|lit-?element|lit-?html|framework|js)\b/ },
+  astro: { seed: "astro framework", context: /\b(js|framework|web|site|blog|starlight|islands|theme|template|static)\b/ },
+  alpine: { seed: "alpine js", context: /\b(js|alpinejs|javascript|tailwind|livewire|framework)\b/ },
+  rust: { seed: "rust programming", context: /\b(programming|lang|language|cargo|crate|rustlang|code|developer|compiler)\b/ },
+  go: { seed: "golang", context: /\b(golang|go lang|programming|language)\b/ },
+  ruby: { seed: "ruby programming", context: /\b(programming|language|rails|gem|rubygems|code)\b/ },
+  python: { seed: "python programming", context: /\b(programming|language|code|script|django|flask|pip|library|framework|developer)\b/ },
+  java: { seed: "java programming", context: /\b(programming|language|code|jdk|jvm|spring|developer)\b/ },
+  c: { seed: "c programming", context: /\b(programming|language|code|compiler)\b/ },
+  shell: { seed: "shell script", context: /\b(script|scripting|bash|zsh|linux|terminal|command)\b/ },
+  angular: { seed: "angular framework", context: /\b(js|framework|app|component|typescript|material|ui|template|admin|dashboard)\b/ },
+  react: { seed: "react js", context: /\b(js|framework|app|component|native|ui|hooks?|nextjs|next|template|admin|dashboard|library)\b/ },
+  php: { seed: "php programming", context: /\b(programming|language|code|script|laravel|symfony|wordpress|framework|developer|mysql|server|web|composer)\b/ },
+  vue: { seed: "vue js", context: /\b(js|framework|app|component|ui|nuxt|template|admin|dashboard|library)\b/ },
+};
+
+/** Whether a search is about the gallery's technology (always true for unambiguous names). */
+export function ideaInScope(slug, keyword) {
+  const scope = IDEA_SCOPE[slug];
+  if (!scope) return true;
+  const k = keyword.toLowerCase();
+  // The name itself (the seed's first word, as a whole word: "astros" is not "astro"), and a word
+  // that places it in software: related searches bring "star template" for Astro.
+  const name = scope.seed.split(" ")[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // "astrojs", "koajs": the name written with js is already about the software.
+  return new RegExp(`(^|[^a-z0-9])${name}([^a-z0-9]|js|$)`).test(k)
+    && (scope.context.test(k) || new RegExp(`(^|[^a-z0-9])${name}js\\b`).test(k));
+}
+
+/** One key per search intent: "themes for wordpress", "wordpress themes" and "wordpress theme
+ *  wordpress" are the same search. Words are lowercased, singular, deduplicated and sorted,
+ *  without small connecting words. */
+export function ideaKey(keyword) {
+  const words = keyword.toLowerCase().replace(/\bversus\b/g, "vs").replace(/[^a-z0-9+#.\s-]/g, " ").split(/\s+/)
+    .filter((w) => w && !["for", "of", "on", "in", "by", "the", "a", "an", "to", "with", "and", "as", "is", "programming", "language", "lang"].includes(w))
+    .map((w) => (w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w));
+  return [...new Set(words)].sort().join(" ");
+}
 
 // One small pool for the admin (DATABASE_URL, Neon's pooled connection). verify-full:
 // keep checking Neon's certificate (server/src/pg-url.ts).
@@ -202,20 +260,28 @@ export async function saveIdeas(root, slug, ideas, fetchedAt = new Date().toISOS
   }
 }
 
+/** Article ideas for one gallery from DataForSEO keyword suggestions (paid, about $0.08 a gallery).
+ *  `volume` is the clickstream-normalised monthly searches, not Google Ads' grouped figure. */
 export async function findIdeas(root, slug, techName) {
+  // Suggestions contain the searched phrase. Related-search endpoints (keyword_ideas) were tried for
+  // ambiguous names on 2026-12-16 and returned nothing about the technology itself.
   const { result, cost } = await call(credentials(root), "dataforseo_labs/google/keyword_suggestions/live", {
-    keyword: techName.toLowerCase(), location_code: LOCATION, language_code: LANGUAGE, limit: 200,
+    keyword: IDEA_SCOPE[slug]?.seed ?? techName.toLowerCase(), location_code: LOCATION, language_code: LANGUAGE, limit: 500,
     include_seed_keyword: false, order_by: ["keyword_info.search_volume,desc"], filters: ["keyword_info.search_volume", ">", 30],
+    // Google Ads volumes put a long-tail search in the bucket of its head term ("jquery-ui-accordion"
+    // showed 22,200, "react javascript library" 110,000). Clickstream-normalised volumes split
+    // those groups; they double the price (about $0.08 a gallery).
+    include_clickstream_data: true,
   });
   const ideas = (result.items || []).map((it) => {
     const keyword = it.keyword || "";
     const intent = it.search_intent_info?.main_intent || "";
     return {
       keyword,
-      volume: it.keyword_info?.search_volume ?? 0,
+      volume: it.keyword_info_normalized_with_clickstream?.search_volume ?? it.clickstream_keyword_info?.search_volume ?? it.keyword_info?.search_volume ?? 0,
       difficulty: it.keyword_properties?.keyword_difficulty ?? null,
       intent,
-      fits: FITS.test(keyword) && !OFF_TOPIC.test(keyword) && intent !== "navigational",
+      fits: FITS.test(keyword) && !OFF_TOPIC.test(keyword) && intent !== "navigational" && ideaInScope(slug, keyword),
     };
   });
   const saved = { slug, techName, fetchedAt: new Date().toISOString(), cost: Number(cost.toFixed(4)), ideas };
@@ -229,9 +295,18 @@ export async function readIdeas(root) {
     "SELECT gallery, keyword, volume, difficulty, intent, fits, fetched_at FROM seo_keyword_ideas ORDER BY gallery, volume DESC");
   const tech = new Map(JSON.parse(fs.readFileSync(join(root, "src", "config", "domain-catalog.json"), "utf8")).map((d) => [d.slug, d.techName || d.slug]));
   const byGallery = new Map();
+  const seen = new Set(); // rows come most-searched first: the first variant of a search is kept
   for (const r of rows) {
     const g = byGallery.get(r.gallery) ?? { slug: r.gallery, techName: tech.get(r.gallery) ?? r.gallery, fetchedAt: r.fetched_at.toISOString(), ideas: [] };
-    g.ideas.push({ keyword: r.keyword, volume: r.volume, difficulty: r.difficulty, intent: r.intent, fits: r.fits });
+    const key = `${r.gallery}|${ideaKey(r.keyword)}`;
+    // DataForSEO gives rewordings of one search the same volume and difficulty
+    // ("lm studio vs ollama" / "lmstudio vs ollama"): that pair counts as the same search too.
+    const numbers = `${r.gallery}|${r.volume}|${r.difficulty}`;
+    // Saved before the scope check existed: an off-topic search ("phoenix suns vs lakers") or a
+    // reworded duplicate is kept in the table but never counted as fitting the site.
+    const fits = r.fits && ideaInScope(r.gallery, r.keyword) && !OFF_TOPIC.test(r.keyword) && !seen.has(key) && !seen.has(numbers);
+    if (fits) { seen.add(key); seen.add(numbers); }
+    g.ideas.push({ keyword: r.keyword, volume: r.volume, difficulty: r.difficulty, intent: r.intent, fits });
     byGallery.set(r.gallery, g);
   }
   return [...byGallery.values()];

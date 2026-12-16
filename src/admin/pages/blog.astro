@@ -59,7 +59,7 @@ const unsearched = catalog.filter((d) => !searchedGalleries.has(d.slug));
     <p class="dv-muted-sm" style="margin:16px 0 12px;max-width:820px;">
       The 50 best searches to catch traffic with an article: searches about the galleries' technologies that fit the site
       (comparisons, alternatives, templates, starters, lists) and that no article covers yet, ranked by monthly searches on
-      Google US × how easy they are to rank for. From DataForSEO; finding ideas costs about $0.04 a gallery.
+      Google US × how easy they are to rank for. From DataForSEO; finding ideas costs about $0.08 a gallery.
     </p>
     <div class="mb-3 flex flex-wrap items-center gap-2">
       <label class="dt-select">
@@ -376,12 +376,12 @@ const unsearched = catalog.filter((d) => !searchedGalleries.has(d.slug));
     }
   });
 
-  // Finding ideas is paid (about $0.04 a gallery): check the balance and ask first.
+  // Finding ideas is paid (about $0.08 a gallery): check the balance and ask first.
   async function findIdeas(slugs: string[], label: string, btn: HTMLButtonElement) {
     btn.disabled = true;
     try {
       const { balance } = await devCall("seo-balance", undefined, "GET");
-      if (!confirm(`Find article ideas for ${label}? About $${(slugs.length * 0.04).toFixed(2)}. DataForSEO balance: $${Number(balance).toFixed(2)}.`)) return;
+      if (!confirm(`Find article ideas for ${label}? About $${(slugs.length * 0.08).toFixed(2)}. DataForSEO balance: $${Number(balance).toFixed(2)}.`)) return;
       let done = 0;
       for (const slug of slugs) {
         toast(`Finding ideas: ${slug} (${done + 1} of ${slugs.length})`);
