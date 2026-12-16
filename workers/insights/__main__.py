@@ -53,7 +53,7 @@ def main() -> int:
             w = csv.writer(f)
             w.writerow(data["columns"])
             w.writerows(data["rows"])
-        report["dataFile"] = {"path": f"/insights/{slug}.csv", "columns": data["columns"], "rows": len(data["rows"])}
+        report["dataFile"] = {"path": f"/insights/{slug}.csv", "columns": data["columns"], "describe": data.get("describe", {}), "rows": len(data["rows"])}
         path = OUT / f"{slug}.json"
         path.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"{slug}: {report['snapshot']['uniqueRepositories']} repositories, snapshot {report['snapshot']['id']} → {path}")

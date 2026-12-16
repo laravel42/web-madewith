@@ -40,6 +40,19 @@ const principles = [
     </div>
   </section>
 
+  <section class="ins-wrap ins-figures" aria-labelledby="figures-title">
+    <h2 id="figures-title" class="disp ins-h2">Numbers from the reports</h2>
+    <div class="ins-fig-grid">
+      {INSIGHT_REPORTS.flatMap((r) => (r.highlights ?? []).map((h) => (
+        <a href={`/insights/${r.slug}/`} class="ins-fig">
+          <span class="disp">{h.value}</span>
+          <span>{h.label}</span>
+          <small>{r.title}</small>
+        </a>
+      )))}
+    </div>
+  </section>
+
   <section class="ins-wrap ins-last" aria-labelledby="method-title">
     <div class="ins-method">
       <h2 id="method-title" class="disp">How the research is made</h2>
@@ -65,13 +78,21 @@ const principles = [
   .ins-h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 16px; color: #12161a; }
   .ins-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   .ins-last { padding-top: 48px; padding-bottom: 72px; }
+  .ins-figures { padding-top: 48px; }
+  .ins-fig-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .ins-fig { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border: 1px solid #e9ebee; border-radius: 16px; background: #fff; text-decoration: none; color: inherit; transition: border-color .15s ease; }
+  .ins-fig:hover { border-color: #2f6feb; }
+  .ins-fig:focus-visible { outline: 2px solid #2f6feb; outline-offset: 3px; }
+  .ins-fig .disp { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #2c68dd; line-height: 1.05; }
+  .ins-fig span:not(.disp) { font-size: 14.5px; color: #12161a; line-height: 1.45; }
+  .ins-fig small { margin-top: auto; padding-top: 6px; font-size: 12.5px; color: #5c6169; }
   .ins-method { background: #f6f8fb; border: 1px solid #e9ebee; border-radius: 20px; padding: 32px 34px; }
   .ins-method h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px; color: #12161a; }
   .ins-principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
   .ins-principles h3 { font-size: 16px; margin: 0 0 6px; color: #12161a; }
   .ins-principles p { margin: 0; font-size: 14.5px; line-height: 1.6; color: #5c6169; }
   @media (max-width: 900px) {
-    .ins-grid { grid-template-columns: 1fr 1fr; }
+    .ins-grid, .ins-fig-grid { grid-template-columns: 1fr 1fr; }
     .ins-stats { grid-template-columns: 1fr 1fr; }
     .ins-stats div:nth-child(3) { border-left: 0; }
     .ins-stats div:nth-child(n+3) { border-top: 1px solid #e9ebee; }
@@ -80,7 +101,7 @@ const principles = [
   @media (max-width: 620px) {
     .ins-hero, .ins-wrap { padding-left: 0; padding-right: 0; }
     .ins-hero { padding-top: 44px; }
-    .ins-grid { grid-template-columns: 1fr; }
+    .ins-grid, .ins-fig-grid { grid-template-columns: 1fr; }
     .ins-stats dd { font-size: 21px; }
     .ins-stats div { padding: 14px 16px; }
     .ins-method { padding: 24px 20px; }

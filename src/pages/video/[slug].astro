@@ -40,15 +40,26 @@ const chapters = transcriptChapters.length
 // becomes an H2 (two pages had two H1s).
 const demote = (md: string) => md.replace(/^(#{1,5})(?=\s)/gm, "#$1");
 const summaryHtml = renderArticle(demote(transcript?.summary ?? ""));
-// The transcription is one `## <chapter>` section per chapter, in order. Inject
-// each chapter's anchor id into its H2 so the floating nav links straight in.
-let transcriptionHtml = renderArticle(demote(transcript?.transcription ?? ""));
-let h2Index = 0;
-transcriptionHtml = transcriptionHtml.replace(/<h2>/g, () => {
-  const slug = transcriptChapters[h2Index]?.slug ?? `section-${h2Index + 1}`;
-  h2Index += 1;
-  return `<h2 id="${slug}" class="vd-tx-h">`;
-});
+// The transcription is one `## <chapter>` section per chapter, in order. Only a stray H1 is
+// demoted here (to H2): demoting every level turned the chapter headings into H3s and left the
+// chapter links pointing at ids that did not exist. Each chapter heading gets its chapter's
+// anchor id, matched by its text, so a demoted H1 cannot shift the numbering.
+const demoteH1 = (md: string) => md.replace(/^#(?=\s)/gm, "##");
+const headingKey = (s: string) =>
+  s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"')
+    .toLowerCase().replace(/[^a-z0-9]+/g, "");
+const unused = new Map<string, string[]>();
+for (const c of transcriptChapters) {
+  const k = headingKey(c.title);
+  unused.set(k, [...(unused.get(k) ?? []), c.slug]);
+}
+const transcriptionHtml = renderArticle(demoteH1(transcript?.transcription ?? "")).replace(
+  /<h2>([\s\S]*?)<\/h2>/g,
+  (whole, inner: string) => {
+    const slug = unused.get(headingKey(inner))?.shift();
+    return slug ? `<h2 id="${slug}" class="vd-tx-h">${inner}</h2>` : whole;
+  },
+);
 
 const site = Astro.site ?? new URL(Astro.url.origin);
 const canonical = new URL(item.href, site).href;
@@ -133,12 +144,10 @@ const jsonLd = {
           )}
         </header>
 
+        {/* The YouTube player is in the HTML, not loaded on click: Google indexes a video only when it
+            finds the player on the page, and a click-to-load poster hides it. */}
         <div class="vd-player" data-role="player" data-embed={`${embedUrl}?autoplay=1&rel=0`} style={`background:${playerCover};`}>
-          {item.thumbnail && <img class="vd-poster-img" src={item.thumbnail} alt="" width="1280" height="720" fetchpriority="high" decoding="async" onerror="this.remove()" />}
-          <button type="button" class="vd-play-btn" data-role="play" aria-label="Play video">
-            <span class="vd-play-dur">{item.duration}</span>
-            <span class="vd-play-circle"><span class="vd-play-tri" style={`border-color:transparent transparent transparent ${item.accent};`}></span></span>
-          </button>
+          <iframe src={`${embedUrl}?rel=0`} title={item.title} loading="eager" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
 
         <div class="vd-byline">
@@ -611,6 +620,19 @@ const jsonLd = {
       tabs.forEach((tab) => {
         tab.addEventListener("click", () => activate(tab.dataset.tab || "overview"));
       });
+
+      // A link to a chapter (`#getting-started`, shared or from search) points into the
+      // Transcript panel, which starts hidden: open the panel that holds it, then scroll to it.
+      const openHash = () => {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const target = id ? document.getElementById(id) : null;
+        const panel = target?.closest<HTMLElement>("[data-panel]");
+        if (!target || !panel || !root.contains(panel)) return;
+        if (panel.hasAttribute("hidden")) activate(panel.dataset.panel || "overview");
+        requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+      };
+      openHash();
+      window.addEventListener("hashchange", openHash);
     }
 
     function initTocFloat() {

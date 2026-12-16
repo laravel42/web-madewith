@@ -78,6 +78,15 @@ const methodBlocks: [string, string[]][] = [
       <ol>{report.keyFindings.map((f) => <li>{f}</li>)}</ol>
     </section>
 
+    <nav class="rp-toc" aria-label="In this report">
+      <span>In this report</span>
+      <ol>
+        {report.sections.map((s, i) => <li><a href={`#s${i}`}>{s.heading}</a></li>)}
+        <li><a href="#methodology">Methodology</a></li>
+        {report.dataFile && <li><a href="#data">The data</a></li>}
+      </ol>
+    </nav>
+
     {report.sections.map((s, i) => (
       <section class="rp-section" aria-labelledby={`s${i}`}>
         <h2 id={`s${i}`} class="disp">{s.heading}</h2>
@@ -110,6 +119,22 @@ const methodBlocks: [string, string[]][] = [
           <div><h3>Sources</h3><ul>{report.sources.map(([label, href]) => <li><a href={href} rel="noopener">{label}</a></li>)}</ul></div>
         )}
       </div>
+    </section>
+
+    {report.dataFile && (
+      <section id="data" class="rp-data" aria-labelledby="data-title">
+        <h2 id="data-title" class="disp">The data</h2>
+        <p>One row per repository, {report.dataFile.rows.toLocaleString("en-US")} rows, UTF-8 CSV.</p>
+        <dl>
+          {report.dataFile.columns.map((c) => <div><dt><code>{c}</code></dt><dd>{report.dataFile!.describe?.[c] ?? ""}</dd></div>)}
+        </dl>
+        <a class="rp-btn rp-btn-primary" href={report.dataFile.path} download>Download the CSV</a>
+      </section>
+    )}
+
+    <section class="rp-cite" aria-labelledby="cite-title">
+      <h2 id="cite-title" class="disp">Cite this report</h2>
+      <p class="rp-cite-text">MadeWithWhat ({report.collectedAt.slice(0, 4)}). <em>{report.title}</em>. Data from {formatDate(report.collectedAt)}, catalog snapshot {report.snapshot.id}. {url}</p>
     </section>
 
     {others.length > 0 && (
@@ -180,11 +205,28 @@ const methodBlocks: [string, string[]][] = [
   .rp-method-grid ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14.5px; line-height: 1.55; }
   .rp-method a { color: #12161a; text-decoration: underline; text-underline-offset: 3px; }
 
+  .rp-toc { margin-top: 26px; border: 1px solid #e9ebee; border-radius: 16px; padding: 16px 22px; background: #fff; }
+  .rp-toc span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5c6169; }
+  .rp-toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 15px; line-height: 1.8; }
+  .rp-toc a { color: #12161a; text-decoration: none; border-bottom: 1px solid #d8dde6; }
+  .rp-toc a:hover { color: #2c68dd; border-color: currentColor; }
+  .rp-section { scroll-margin-top: 90px; }
+  .rp-data { margin-top: 56px; scroll-margin-top: 90px; }
+  .rp-data p { font-size: 15.5px; margin: 0 0 14px; }
+  .rp-data dl { margin: 0 0 18px; border: 1px solid #e9ebee; border-radius: 16px; overflow: hidden; background: #fff; }
+  .rp-data dl div { display: grid; grid-template-columns: 180px 1fr; gap: 14px; padding: 10px 16px; border-bottom: 1px solid #f0f2f5; font-size: 14.5px; }
+  .rp-data dl div:last-child { border-bottom: 0; }
+  .rp-data dt code { font-size: 13px; color: #12161a; }
+  .rp-data dd { margin: 0; color: #3a4048; }
+  .rp-cite { margin-top: 40px; }
+  .rp-cite-text { margin: 0; padding: 16px 20px; background: #f6f8fb; border: 1px solid #e9ebee; border-radius: 14px; font-size: 14.5px; line-height: 1.6; overflow-wrap: anywhere; user-select: all; }
   .rp-more { margin-top: 56px; }
   .rp-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 
   @media (max-width: 720px) {
     .rp-method-grid, .rp-more-grid { grid-template-columns: 1fr; }
+    .rp-toc ol { columns: 1; }
+    .rp-data dl div { grid-template-columns: 1fr; gap: 2px; }
   }
   @media (max-width: 620px) {
     .rp-hero, .rp-wrap { padding-left: 0; padding-right: 0; }

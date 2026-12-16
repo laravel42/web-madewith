@@ -30,7 +30,7 @@ export interface InsightReport {
   exclusion: string[];
   limitations: string[];
   sources: [string, string][];
-  dataFile?: { path: string; columns: string[]; rows: number };
+  dataFile?: { path: string; columns: string[]; describe?: Record<string, string>; rows: number };
 }
 
 const files = import.meta.glob<InsightReport>("../data/insights/*.json", { eager: true, import: "default" });

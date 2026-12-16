@@ -55,6 +55,25 @@ for (const g of galleries) {
   if (latest) galleryLastmod.set(g.slug, latest);
 }
 const validDate = (v) => (v && !Number.isNaN(Date.parse(v)) ? new Date(v).toISOString() : undefined);
+// Video pages: the date their generated text (summary, transcription, chapters) last changed,
+// from the transcript file's last commit. The YouTube id is the last 11 characters of the slug.
+// Pages whose text came later than Google's first crawl need the date to be recrawled.
+const videoLastmod = new Map();
+{
+  const log = spawnSync("git", ["log", "--name-only", "--format=@%cI", "--", "src/data/transcripts"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  let date = "";
+  for (const line of (log.stdout || "").split("\n")) {
+    if (line.startsWith("@")) date = line.slice(1);
+    else if (line.endsWith(".json")) {
+      const id = line.split("/").pop().slice(0, -5);
+      if (!videoLastmod.has(id)) videoLastmod.set(id, date);
+    }
+  }
+}
+const videoLastmodFor = (path) => {
+  const m = path.match(/^\/video\/[^/]+\/$/);
+  return m ? videoLastmod.get(path.slice(0, -1).slice(-11)) : undefined;
+};
 
 // The catalog is a network of per-technology showcase galleries, all served from
 // madewithwhat.net under /<slug>/ from this one build.
@@ -414,7 +433,7 @@ export default defineConfig({
       serialize(item) {
         const path = new URL(item.url).pathname;
         const gallery = path.split("/")[1];
-        const lastmod = projectLastmod.get(path)?.[1] ?? (galleryLastmod.has(gallery) ? galleryLastmod.get(gallery) : undefined);
+        const lastmod = projectLastmod.get(path)?.[1] ?? videoLastmodFor(path) ?? (galleryLastmod.has(gallery) ? galleryLastmod.get(gallery) : undefined);
         const iso = validDate(lastmod);
         if (iso) item.lastmod = iso;
         return item;

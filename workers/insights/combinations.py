@@ -9,7 +9,7 @@ from __future__ import annotations
 from collections import Counter
 from itertools import combinations
 
-from .common import gallery_cell, tech_names
+from .common import gallery_cell, project_cell, tech_names
 
 SLUG = "technology-combinations"
 TITLE = "Which technologies open-source projects combine"
@@ -33,6 +33,13 @@ def build(cat, collected: str) -> dict:
 
     top = [(a, b, n) for (a, b), n in pairs.most_common() if n >= MIN_PAIR]
     pair_rows = [[f"{names[a]} + {names[b]}", n, pct(n, per_tech[a]), pct(n, per_tech[b])] for a, b, n in top[:30]]
+    def best_example(a: str, b: str):
+        keys = [k for k, s in multi.items() if a in s and b in s]
+        k = max(keys, key=lambda k: listings[k][0].project.get("stars") or 0)
+        return [f"{names[a]} + {names[b]}", project_cell(listings[k][0]), listings[k][0].project.get("stars") or 0]
+    examples = [best_example(a, b) for a, b, _ in top[:15]]
+    widest = sorted(multi, key=lambda k: (-len(multi[k]), -(listings[k][0].project.get("stars") or 0)))[:12]
+    widest_rows = [[project_cell(listings[k][0]), len(multi[k]), ", ".join(names[g] for g in multi[k]), listings[k][0].project.get("stars") or 0] for k in widest]
     combined = [[g, per_tech[g], pct(sum(1 for s in multi.values() if g in s), per_tech[g]),
                  Counter(x for s in multi.values() if g in s for x in s if x != g).most_common(1)[0:1]]
                 for g in per_tech if per_tech[g] >= 200]
@@ -62,11 +69,17 @@ def build(cat, collected: str) -> dict:
             {"heading": "The most common pairs", "text": f"Repositories in which both technologies were found in the code. The two shares are of each technology's own repositories. Pairs seen in fewer than {MIN_PAIR} repositories are left out.",
              "chart": [[f"{names[a]} + {names[b]}", n, pct(n, total)] for a, b, n in top[:12]], "chartValue": "count",
              "table": {"columns": ["Pair", "Repositories", "Of the first one's repositories (%)", "Of the second one's repositories (%)"], "rows": pair_rows}},
+            {"heading": "The best-known project for each pair",
+             "text": "The most-starred repository in which both technologies were found, for the 15 most common pairs.",
+             "table": {"columns": ["Pair", "Repository", "Stars"], "rows": examples}},
             {"heading": "How many tracked technologies a repository uses",
              "chart": [[f"{k} technolog{'y' if k == 1 else 'ies'}", size[k], pct(size[k], total)] for k in sorted(size) if k <= 5]
                       + ([["6 or more", sum(v for k, v in size.items() if k > 5), pct(sum(v for k, v in size.items() if k > 5), total)]] if any(k > 5 for k in size) else []),
              "table": {"columns": ["Technologies", "Repositories", "Share (%)"],
                        "rows": [[k, size[k], pct(size[k], total)] for k in sorted(size)]}},
+            {"heading": "Repositories with the widest stacks",
+             "text": "The repositories in which the most tracked technologies were found, often monorepos with several apps or examples.",
+             "table": {"columns": ["Repository", "Technologies", "Which", "Stars"], "rows": widest_rows}},
             {"heading": "Which technologies are combined most",
              "text": "Technologies with 200 or more repositories, by the share of their repositories that also use another tracked technology, and the partner seen most often.",
              "table": {"columns": ["Technology", "Repositories", "Combined with another (%)", "Most frequent partner"], "rows": combined}},
@@ -87,5 +100,6 @@ def build(cat, collected: str) -> dict:
         ],
         "sources": [],
         "data": {"columns": ["repository", "technologies", "count"],
+                 "describe": {"repository": "GitHub owner/name", "technologies": "tracked technologies found in its code (gallery slugs)", "count": "how many"},
                  "rows": [[listings[k][0].repo, " ".join(s), len(s)] for k, s in sorted(stacks.items())]},
     }

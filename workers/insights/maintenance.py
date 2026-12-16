@@ -12,7 +12,7 @@ from statistics import median
 
 from quality import paths
 
-from .common import gallery_cell, tech_names
+from .common import gallery_cell, project_cell, tech_names
 
 SLUG = "repository-maintenance"
 TITLE = "How actively maintained are open-source projects?"
@@ -73,6 +73,17 @@ def build(cat, collected: str) -> dict:
                          pct(sum(1 for k in keys if age[k] > 730), len(keys)), int(median(age[k] for k in keys))])
     gal_rows.sort(key=lambda r: -r[3])
 
+    names_ = tech_names()
+    cats: dict[str, list[str]] = {}
+    for k in age:
+        cats.setdefault(cat.effective(listings[k][0]).get("category") or "Other", []).append(k)
+    cat_rows = sorted(([c, len(keys), within(keys, 30), within(keys, 180), pct(sum(1 for k in keys if age[k] > 730), len(keys))]
+                       for c, keys in cats.items() if len(keys) >= 300), key=lambda r: -r[3])
+    by_stars = sorted(age, key=lambda k: -stars[k])
+    dormant = [[project_cell(listings[k][0]), stars[k], round(age[k] / 365.25, 1), "yes" if k in archived else "no", gallery_cell(listings[k][0].gallery, names_)]
+               for k in by_stars if age[k] > 730][:15]
+    active = [[project_cell(listings[k][0]), stars[k], age[k], gallery_cell(listings[k][0].gallery, names_)]
+              for k in by_stars if age[k] <= 30][:15]
     n_arch = sum(1 for k in age if k in archived)
     m30 = pct(by_bucket["Last 30 days"], total)
     m180 = pct(by_bucket["Last 30 days"] + by_bucket["1 to 6 months"], total)
@@ -104,6 +115,15 @@ def build(cat, collected: str) -> dict:
              "text": "GitHub stars measure attention, not use. They are used here only to group repositories.",
              "chart": [[r[0], r[1], r[3]] for r in band_rows], "chartLabel": "pushed within 6 months",
              "table": {"columns": ["Stars", "Repositories", "Pushed within 30 days (%)", "Within 6 months (%)", "Over 2 years (%)", "Archived (%)"], "rows": band_rows}},
+            {"heading": "By kind of project",
+             "text": "The catalog's project categories with 300 or more repositories, most active first.",
+             "chart": [[r[0], r[1], r[3]] for r in cat_rows], "chartLabel": "pushed within 6 months",
+             "table": {"columns": ["Category", "Repositories", "Within 30 days (%)", "Within 6 months (%)", "Over 2 years (%)"], "rows": cat_rows}},
+            {"heading": "Popular projects with no push in over two years",
+             "text": "Still starred, no longer pushed to. Some are finished and stable, some are archived, some are abandoned: check the issue tracker and forks before depending on one.",
+             "table": {"columns": ["Repository", "Stars", "Years since push", "Archived", "Listed in"], "rows": dormant}},
+            {"heading": "The most-starred projects pushed to in the last 30 days",
+             "table": {"columns": ["Repository", "Stars", "Days since push", "Listed in"], "rows": active}},
             {"heading": "By technology",
              "text": "Technologies with 200 or more repositories, most active first. A repository listed under several technologies counts in each.",
              "table": {"columns": ["Technology", "Repositories", "Within 30 days (%)", "Within 6 months (%)", "Over 2 years (%)", "Median days since push"], "rows": gal_rows}},
@@ -124,5 +144,6 @@ def build(cat, collected: str) -> dict:
         ],
         "sources": [["GitHub REST API: repository pushed_at and archived", "https://docs.github.com/en/rest/repos/repos#get-a-repository"]],
         "data": {"columns": ["repository", "stars", "days_since_push", "archived", "galleries"],
+                 "describe": {"repository": "GitHub owner/name", "stars": "GitHub stars", "days_since_push": "days from the last push to the catalog refresh date", "archived": "archived by its owner on GitHub", "galleries": "MadeWithWhat technologies it is listed under"},
                  "rows": [[listings[k][0].repo, stars[k], age[k], k in archived, " ".join(sorted(e.gallery for e in listings[k]))] for k in sorted(age)]},
     }
