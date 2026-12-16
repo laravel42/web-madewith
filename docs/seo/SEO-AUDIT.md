@@ -25,7 +25,7 @@ Severity: P0 = wrong signals to search engines or wrong facts on pages at scale;
 |---|---|---|---|---|---|---|---|
 | SEO-01 | P0 | Redirects | 213 two-hop chains, e.g. `/angular/project/acrd-app/` → `/react/project/acrd-app/` → `/react/` | `redirect-map.mjs` used the stored target as is; targets went stale when the target page was itself removed | Build re-resolves each repo to its live primary page and flattens chains | **Fixed** (0 chains in build) | `src/lib/redirect-map.test.mjs` |
 | SEO-02 | P0 | Redirects | `/express/project/next-js/` → `/express/` while `/react/project/next-js/` exists (254 such) | Removal tools write `to: /<gallery>/`; mixed-case `repo` keys never re-resolved | Same as SEO-01 (lookup is lowercased) | **Fixed** | same |
-| SEO-03 | P0 | Redirects | 1,901 URLs of repos gone from the site redirect to a gallery root | No 404/410 path for removed repos | Proposed: stop generating those redirect pages → 404 | **Needs approval** | — |
+| SEO-03 | P0 | Redirects | 1,901 URLs of repos gone from the site redirect to a gallery root | No 404/410 path for removed repos | No redirect page for a project page whose repo is on no gallery: 404 (entries kept, so a returning repo redirects again) | **Fixed** 2026-12-16 | `redirect-map.test.mjs` |
 | SEO-04 | P0 | Sitemap | 40,647 URLs vs the plugin's 45,000-per-file chunk; with 2 chunks the build only warned and did not write `/sitemap.xml` (robots.txt points there) | `singleSitemap()` handled one chunk only | Writes a sitemap index to `/sitemap.xml` when chunked; ledger clean-up applies to every chunk | **Fixed** | build check |
 | SEO-05 | P0 | robots | 4,783 `/author/*` redirects lead to `?author=` URLs, which robots.txt disallowed (added 2026-12-15) | Facet block also covered `?author=` | `?author=` allowed again; `?tag/lang/license` stay blocked | **Fixed** | crawl |
 | SEO-06 | P0 | Facets | Google crawled `/<g>/?tag=…` (GSC referrers); ~10 facet links per project page | Facet filters linked as plain `<a>` | `rel=nofollow` + robots Disallow (2026-12-15) | **Fixed** | crawl |
@@ -38,12 +38,12 @@ Severity: P0 = wrong signals to search engines or wrong facts on pages at scale;
 | SEO-13 | P1 | Sitemap | `/blog/rss/` (a list of feed links) in the sitemap | Not filtered | Excluded | **Fixed** | crawl |
 | SEO-14 | P1 | Sitemap lastmod | Every gallery lastmod moved nightly with `scrapedAt` | lastmod source | Latest project change in the gallery | **Fixed** | — |
 | SEO-15 | P2 | 404 | `/404.html` canonical `/404/` (does not exist) | NetworkLayout always emitted a canonical | No canonical on noindex pages | **Fixed** | crawl |
-| SEO-16 | P2 | Titles | 443 titles over 70 characters | Long project names + suffix | Backlog | Open | crawl |
-| SEO-17 | P2 | Headings | 2 video pages with two H1s (from transcript markdown) | Markdown H1 in transcript | Backlog | Open | crawl |
-| SEO-18 | P1 | URLs | 30 project URLs now show a different repo than before (`/vue/project/website/` discordjs → honojs) | Slugs depend on star order within a gallery; identity keyed on fullName | Proposed: freeze a slug once published (see plan P0-8) | Open (design) | — |
+| SEO-16 | P2 | Titles | 443 titles over 70 characters | Long project names + suffix | Video titles fitted to 65 characters (all 443 were video pages with YouTube titles) | **Fixed** | crawl |
+| SEO-17 | P2 | Headings | 2 video pages with two H1s (from transcript markdown) | Markdown H1 in transcript | Summary/transcript headings demoted one level | **Fixed** | crawl |
+| SEO-18 | P1 | URLs | 30 project URLs now show a different repo than before (`/vue/project/website/` discordjs → honojs) | Slugs depend on star order within a gallery; identity keyed on fullName | Published slugs frozen (`unique_slugs(previous=…)`); real GitHub ids backfilled | **Fixed** (existing URLs kept as they are now) | `test_frozen_slugs.py` |
 | SEO-19 | P1 | OG | Every project page shares its gallery's OG image | No per-project image | Backlog (per-project OG card) | Open | crawl |
 | SEO-21 | P1 | Sitemap | `/ollama/project/llm/` and `/llamaindex/project/llm/` left out of the sitemap | The utility-page filter `/(newsletter|submit|llm)/$` matched any path ending in `/llm/` | Filter anchored to `/llm/` and `/<gallery>/llm/` | **Fixed** (next build) | crawl |
-| SEO-20 | P2 | Hosting | `public/_headers` uses Cloudflare Pages syntax; deploy is S3/CloudFront | Leftover | Backlog: move headers to CloudFront or delete | Open | — |
+| SEO-20 | P2 | Hosting | `public/_headers` uses Cloudflare Pages syntax; deploy is S3/CloudFront | Not a defect: `deploy_s3.py` mirrors its rules on upload | Closed | — |
 
 ### Historical claims checked
 

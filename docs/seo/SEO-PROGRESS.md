@@ -40,15 +40,29 @@ No ranking or traffic change is claimed: nothing has been measured in Search Con
 - Bug caught by the new tests: the license fixer's sentence splitter needed a capital letter, so 8 texts lost a neighbouring sentence on 2026-12-15; repaired from git history.
 - Crawler bug: the word "nofollow" in a card's `data-desc` was read as a rel value; fixed, with a test.
 
-## Open decisions
+### 2026-12-16 (second round, decisions taken)
+- P0-7: project URLs of repos on no gallery answer 404 (1,901 redirect pages no longer built; reversible).
+- P0-8: published slugs are frozen; `backfill_github_ids.py` replaces synthetic ids with GitHub's real ones and reports renames and duplicate rows.
+- P1-3: new repos need a license GitHub detects; live ones show "license: none detected" (no license file) or "license: custom" (NOASSERTION). The two are now stored apart: 1,984 licenses updated, and 560 texts whose claim about a custom license was dropped on 12-15 were restored.
+- P1-4: `moderate.py` (keyword screen → Claude verdict → `src/config/moderation.json`), nightly; 34 of 184 candidates hidden (13 explicit, 21 malicious). Clone campaigns blocked at publish.
+- P1-5/P1-7: metadata merged on upsert; both evidence formats read.
+- P1-1/P1-6: summary writer and SEO rewrites fact-checked; overrides record their source.
+- P1-2: 19 texts repaired mechanically; the license fixer now finds lowercase override keys (21 more sentences).
+- P1-9/SEO-17: video titles fitted; transcript headings demoted.
+- P1-10: links through redirects repointed (48) and links to removed projects unlinked (8), in the site data, the API server's copy and the database.
+- P1-11: `approve.py` holds a draft that duplicates a published article (`--force` to override).
+- P1-12: article writer keeps its tools, with an untrusted-content rule.
 
-- P0-7: 1,901 redirects of removed repos → 404.
-- P0-8: stable identity (GitHub `databaseId`) and frozen slugs.
-- P1-3: license eligibility for unlicensed repos.
-- P1-12: code execution in the article writer.
+## Still open
+
+- 170 keyword-stuffed About texts need a model rewrite (regeneration queue in the quality report).
+- Gallery copy and video text are not fact-checked at generation time.
+- Per-project OG images (P1-8); two blog titles over 70 characters; two different videos share a title.
+- Core Web Vitals measurement; per-day model cost totals; `publish_due.py` deploys the working tree.
 
 ## Rollout notes
 
 - Deploy order: build → `seo:crawl` → upload. A failing check stops the upload.
 - The schema change is additive (`ADD COLUMN IF NOT EXISTS`) and already applied to the local DB; `bun run db:migrate` applies it elsewhere.
-- Redirect targets change for ~250 URLs (gallery root → the repo's live page). No URL is removed.
+- Redirect targets change for ~250 URLs (gallery root → the repo's live page).
+- Removed URLs: 1,901 old project URLs of repos on no gallery, plus the 37 pages of the 34 moderated repos, answer 404 after the next deploy (`deploy:s3 --delete` removes their redirect files). Their entries stay in `src/data/redirects.json`, so a repo that returns redirects again.

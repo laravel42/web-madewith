@@ -26,11 +26,11 @@ Every model-written field, where it comes from and what checks it. Measured 2026
 | CG-04 | P0 | `content_factory.py` wrote non-draft articles by default; `hydrate-blog.mjs` runs on every build | `FACTORY_DRAFTS` defaulted to 0 | Drafts by default | **Fixed** | — |
 | CG-05 | P1 | Links in generated About text rendered as followed links | Renderer kept any http(s) link | `rel="nofollow ugc"` on external links in model-written Markdown | **Fixed** | `markdown.test.ts` |
 | CG-06 | P1 | `long2` said "actively developed" for every project (43,398 lines) | Template | Based on `pushedAt`; data rewritten | **Fixed** | — |
-| CG-07 | P1 | Published texts: 170 keyword-stuffed About texts, 44 links to repo-relative paths (rendered as `#`), 35 license claims left in short summaries, 3 broken Markdown | Older generations | Listed in the quality report for regeneration | Open | `quality_report.py` |
-| CG-08 | P1 | `write_article.py` / `fable_writer.py` run agentic Claude with WebFetch and python/node/bun; fetched pages can steer it | Tool allow-list chosen for research | Decision: keep (human approval gate) or drop code execution | **Needs decision** | — |
-| CG-09 | P1 | Bulk SEO rewrites saved into `project-overrides.json` look like hand edits (no provenance) and block regeneration | No source field | Plan P1-6: store `_source` per override | Open | — |
+| CG-07 | P1 | Published texts: 170 keyword-stuffed About texts, 44 links to repo-relative paths (rendered as `#`), 35 license claims left in short summaries, 3 broken Markdown | Older generations | `repair_texts.py` fixed 19 (repo-relative links → GitHub, unclosed fences); the license fixer now also reads lowercase override keys (21 more sentences); 170 keyword-stuffed texts remain for a model rewrite | Partly fixed | `test_content_checks.py` |
+| CG-08 | P1 | `write_article.py` / `fable_writer.py` run agentic Claude with WebFetch and python/node/bun; fetched pages can steer it | Tool allow-list chosen for research | **Decided**: keep the tools (every article needs human approval; code computes dataset statistics); both writers now carry an untrusted-content rule | Closed | — |
+| CG-09 | P1 | Bulk SEO rewrites saved into `project-overrides.json` look like hand edits (no provenance) and block regeneration | No source field | Overrides carry `_source` ("editor" or "fix-pages: <model>") | **Fixed** | — |
 | CG-10 | P1 | `publish_due.py` deploys the whole working tree when an article is due | Simplicity | Plan: deploy from a clean checkout of `main` | Open | — |
-| CG-11 | P2 | `fix-technologies.mjs` footers may link projects that are not in the gallery (29 links went through redirects) | Footer links not validated | Plan: run `fix-article-links.mjs` over gallery config | Open | crawl |
+| CG-11 | P2 | `fix-technologies.mjs` footers may link projects that are not in the gallery (29 links went through redirects) | Footer links not validated | `fix-article-links.mjs` also covers gallery copy and repoints links that hit a redirect (48 links) | **Fixed** | crawl |
 | CG-12 | P2 | No per-day cost totals; Kiro calls log no usage | Logging | Plan | Open | — |
 
 ## Regeneration priority

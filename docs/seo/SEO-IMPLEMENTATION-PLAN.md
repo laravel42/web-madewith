@@ -12,11 +12,13 @@ Prioritised backlog. Done items move to SEO-PROGRESS.md. Items marked **decision
 | P0-4 | Manual-override protection for technology verdicts | Done |
 | P0-5 | License truth: GitHub lookup, corrected texts, generation-time check | Done |
 | P0-6 | Prompt-injection framing and SSRF guard in the About writer | Done |
-| P0-7 | **Decision**: 1,901 URLs of repos gone from the site → 404 instead of a redirect to the gallery (soft 404). Implementation: `buildRedirectMap` skips entries whose repo is not live and whose old path is a project page; `crawl_site.py` then reports them as gone. Risk: loses any residual link equity of those URLs (most are spam or dev-only listings). | Waiting |
-| P0-8 | **Decision**: stable identity. Fetch `databaseId` in the scraper's GraphQL query, backfill the 18,531 synthetic ids (≈370 GraphQL calls, free), key overrides/hidden/categories by id as well as name, and freeze a project's slug once published (new same-name repos get the owner suffix instead of taking the slug). Changes URL assignment logic; existing URLs unchanged. | Waiting |
-| P0-9 | Run the crawler check in `workers/nightly.sh` and the admin deploy job before uploading; stop the deploy on failure | Next |
+| P0-7 | **Decision**: 1,901 URLs of repos gone from the site → 404 instead of a redirect to the gallery (soft 404). Implementation: `buildRedirectMap` skips entries whose repo is not live and whose old path is a project page; `crawl_site.py` then reports them as gone. Risk: loses any residual link equity of those URLs (most are spam or dev-only listings). | Done 2026-12-16 |
+| P0-8 | **Decision**: stable identity. Fetch `databaseId` in the scraper's GraphQL query, backfill the 18,531 synthetic ids (≈370 GraphQL calls, free), key overrides/hidden/categories by id as well as name, and freeze a project's slug once published (new same-name repos get the owner suffix instead of taking the slug). Changes URL assignment logic; existing URLs unchanged. | Done 2026-12-16 |
+| P0-9 | Run the crawler check in `workers/nightly.sh` and the admin deploy job before uploading; stop the deploy on failure | Done |
 
 ## P1 — quality and efficiency
+
+Status 2026-12-16: P1-1 done for the About and summary writers and the SEO rewrites (gallery copy and video text still unchecked); P1-2 done for the mechanical problems (19 texts), 170 keyword-stuffed texts wait for a model rewrite; P1-3 decided (license required for new repos, badge for live ones); P1-4, P1-5, P1-6, P1-7, P1-9, P1-10, P1-11 done; P1-12 decided (keep tools, untrusted-content rule); P1-8 open.
 
 | ID | Item |
 |---|---|
