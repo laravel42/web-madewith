@@ -159,6 +159,10 @@ CREATE TABLE IF NOT EXISTS repository_technologies (
   UNIQUE (repository_id, technology_id)
 );
 CREATE INDEX IF NOT EXISTS repository_technologies_technology_idx ON repository_technologies (technology_id);
+-- A verdict set by a person or a reviewed check (the admin, check_gallery_fit.py): the automated
+-- classifiers (classify_tech.py --write, madewith-github qualify) leave such a pair alone.
+ALTER TABLE repository_technologies ADD COLUMN IF NOT EXISTS manual_override BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE repository_technologies ADD COLUMN IF NOT EXISTS override_source TEXT;
 
 CREATE TABLE IF NOT EXISTS repository_manifests (
   id            BIGSERIAL PRIMARY KEY,

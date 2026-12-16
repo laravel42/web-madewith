@@ -147,6 +147,7 @@ def apply(verdicts: list[dict], dry: bool) -> None:
         with conn.cursor() as cur:
             for v in no:
                 cur.execute("""UPDATE repository_technologies rt SET status = 'rejected',
+                                 manual_override = true, override_source = 'claude-gallery-check',
                                  evidence = (COALESCE(rt.evidence::jsonb, '[]'::jsonb) || to_jsonb(%s::text))::json
                                FROM repositories r, technologies t
                                WHERE rt.repository_id = r.id AND rt.technology_id = t.id

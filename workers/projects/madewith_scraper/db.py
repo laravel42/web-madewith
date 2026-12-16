@@ -835,9 +835,13 @@ def load_repos_for_slug(conn, slug: str) -> list[dict]:
                 WHERE (r.metadata->>'catalog_slug' = %s
                    OR (r.metadata::jsonb->'catalog_slugs') ? %s)
                   AND (r.metadata::jsonb -> 'github_gone') IS NULL
+                  -- a pair rejected for this gallery stays out here too
+                  AND NOT EXISTS (SELECT 1 FROM repository_technologies rt
+                                  JOIN technologies t ON t.id = rt.technology_id
+                                  WHERE rt.repository_id = r.id AND t.slug = %s AND rt.status = 'rejected')
                 ORDER BY r.stars DESC NULLS LAST
                 """,
-                (slug, slug),
+                (slug, slug, tech_slug),
             )
             rows = cur.fetchall()
     out = []

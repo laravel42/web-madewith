@@ -918,14 +918,16 @@ def main() -> int:
             if updates:
                 cur.executemany("""UPDATE repository_technologies SET status = %s, confidence = %s, evidence = %s,
                                        verified_at = now(), updated_at = now()
-                                   WHERE repository_id = %s AND technology_id = %s""", updates)
+                                   WHERE repository_id = %s AND technology_id = %s
+                                     AND NOT manual_override""", updates)
             if inserts:
                 cur.executemany("""INSERT INTO repository_technologies
                                        (repository_id, technology_id, confidence, status, auto_approved, evidence, verified_at)
                                    VALUES (%s, %s, %s, 'verified', true, %s, now())
                                    ON CONFLICT (repository_id, technology_id) DO UPDATE
                                      SET status = 'verified', confidence = EXCLUDED.confidence, evidence = EXCLUDED.evidence,
-                                         auto_approved = true, verified_at = now(), updated_at = now()""", inserts)
+                                         auto_approved = true, verified_at = now(), updated_at = now()
+                                     WHERE NOT repository_technologies.manual_override""", inserts)
         conn.commit()
         print(f"wrote {len(updates)} changed pairs and {len(inserts)} new ones")
         # The publish-time cross-gallery scrub reads this, so it never undoes a

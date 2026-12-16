@@ -180,14 +180,15 @@ class Database:
         """Drop auto-verified technology links for a repository (e.g. once it is
         recognised as a curated list rather than a project)."""
         with self.connection() as conn, conn.cursor() as cur:
-            cur.execute("DELETE FROM repository_technologies WHERE repository_id=%s AND status='verified'",(repo_id,))
+            cur.execute("DELETE FROM repository_technologies WHERE repository_id=%s AND status='verified' AND NOT manual_override",(repo_id,))
             return cur.rowcount
 
     def save_detection(self, repo_id:int, technology_id:int, d:TechDetection)->None:
         evidence=[asdict(e) for e in d.evidence]
         with self.connection() as conn, conn.cursor() as cur:
             cur.execute("""INSERT INTO repository_technologies(repository_id,technology_id,confidence,status,auto_approved,evidence,verified_at,created_at,updated_at)
-            VALUES(%s,%s,%s,%s,%s,%s,now(),now(),now()) ON CONFLICT(repository_id,technology_id) DO UPDATE SET confidence=EXCLUDED.confidence,status=EXCLUDED.status,auto_approved=EXCLUDED.auto_approved,evidence=EXCLUDED.evidence,verified_at=now(),updated_at=now()""",
+            VALUES(%s,%s,%s,%s,%s,%s,now(),now(),now()) ON CONFLICT(repository_id,technology_id) DO UPDATE SET confidence=EXCLUDED.confidence,status=EXCLUDED.status,auto_approved=EXCLUDED.auto_approved,evidence=EXCLUDED.evidence,verified_at=now(),updated_at=now()
+            WHERE NOT repository_technologies.manual_override""",
             (repo_id,technology_id,d.confidence,"verified" if d.accepted else "rejected",d.accepted,json.dumps(evidence)))
 
     def save_classification(self, repo_id:int, c:Classification)->None:
