@@ -2286,69 +2286,6 @@
       "addedAt": "2026-07-15T22:28:32.681223+00:00"
     },
     {
-      "slug": "dendryte",
-      "name": "dendryte",
-      "fullName": "kestrelchat/dendryte",
-      "category": "Real-time",
-      "relation": "built",
-      "stars": 17,
-      "author": "kestrelchat",
-      "avatar": "https://avatars.githubusercontent.com/u/251253115?v=4",
-      "desc": "Dendryte is an open-source Rust server that implements the Kestrel end-to-end communication protocol, providing a scalable chat backend built on Rocket and community-driven development.",
-      "demo": null,
-      "repoUrl": "https://github.com/kestrelchat/dendryte",
-      "long1": "The official open-source server implementation for Kestrel. Maintained by kestrelchat on GitHub, where it has earned 17 stars from the community.",
-      "long2": "It is actively developed, with work around chat-server, e2ee, rocket.",
-      "descriptionMd": "# Introduction\nDendryte is the official open-source server for Kestrel, an end-to-end communication platform. Written in Rust, it implements the core messaging logic, authentication, and secure storage required by Kestrel clients. The project targets developers who need a lightweight, self-hosted chat backend that can be deployed on a single machine or scaled with Docker Compose. Dendryte is designed to run with minimal external dependencies: a single TOML configuration file controls database connections, rate limits, and feature flags.\n\nThe server supports encrypted message transport using the ChaCha20-Poly1305 AEAD algorithm and includes user-level key management. It also integrates hCaptcha for bot protection and provides an HTTP API that can be extended with Rocket routes if desired. The codebase is actively maintained by the Kestrel team, with contributors adding new features through pull requests.\n\n# Key Features\n- **End-to-end encryption** – Messages are encrypted on the client side and stored in a way that only the intended recipients can decrypt them.\n- **Rust 1.94+ compatibility** – The project requires a recent Rust toolchain, ensuring access to modern language features and safety guarantees.\n- **Docker-ready deployment** – A `docker compose` file is included for quick local or staging setups; the configuration file (`dendryte.toml`) can be copied from an example template.\n- **hCaptcha integration** – Built-in support for hCaptcha protects registration and login endpoints against automated abuse.\n- **Extensible API** – The server exposes a RESTful interface that can be wrapped by Rocket or other web frameworks; the codebase includes `rocket_okapi` for OpenAPI documentation generation.\n- **Database agnostic** – Dendryte uses SQLx, allowing connection to PostgreSQL, MySQL, or SQLite with minimal changes in the configuration file.\n- **Zero-knowledge password hashing** – User passwords are hashed with Argon2 before storage, ensuring that credentials remain secure even if the database is compromised.\n- **Comprehensive logging and metrics** – The server logs key events and can be instrumented for monitoring; it also supports integration with Redis for session management.\n\n# Ecosystem and Community\nDendryte’s ecosystem is centered around its Rust dependencies. Key libraries include:\n- `argon2` for password hashing\n- `chacha20poly1305` for authenticated encryption\n- `sqlx` for database access\n- `rocket_okapi` for automatic OpenAPI generation\n- `redis` for optional session storage\n\ndendryte is released under the AGPL-3.0 license. Documentation is available in the repository’s README and through generated API docs when running the server with Rocket integration. Community interaction occurs via a Discord channel (link provided in the badges) where users can discuss deployment, contribute code, or request new features.",
-      "stack": [
-        "Chat Server",
-        "E2Ee",
-        "Rocket",
-        "Rust"
-      ],
-      "updated": "5 months ago",
-      "pushedAt": "2026-07-13T18:40:30+00:00",
-      "license": "AGPL-3.0",
-      "langs": [
-        {
-          "name": "Rust",
-          "pct": 94.46775234596097,
-          "size": 152214
-        },
-        {
-          "name": "Lua",
-          "pct": 2.472568392830545,
-          "size": 3984
-        },
-        {
-          "name": "Python",
-          "pct": 1.8773894046968869,
-          "size": 3025
-        },
-        {
-          "name": "Dockerfile",
-          "pct": 0.8248100888734422,
-          "size": 1329
-        },
-        {
-          "name": "Shell",
-          "pct": 0.35747976763815104,
-          "size": 576
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "chat-server",
-        "e2ee",
-        "rocket",
-        "rust"
-      ],
-      "forks": 4,
-      "issues": 12,
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.681223+00:00"
-    },
-    {
       "slug": "rocket-i18n",
       "name": "rocket_i18n",
       "fullName": "Plume-org/rocket_i18n",

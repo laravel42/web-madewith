@@ -90534,75 +90534,6 @@
       "addedAt": "2026-09-06T02:26:41.225231+00:00"
     },
     {
-      "slug": "django-likes",
-      "name": "django-likes",
-      "fullName": "praekelt/django-likes",
-      "category": "Libraries",
-      "relation": "listed",
-      "stars": 79,
-      "author": "praekelt",
-      "avatar": "https://avatars.githubusercontent.com/u/81810?v=4",
-      "desc": "django-likes is a Django app that adds Facebook-style like buttons to any model object by leveraging django-secretballot; it supports authenticated or anonymous users, one-time likes per object, and provides template tags and signals for customization.",
-      "demo": null,
-      "repoUrl": "https://github.com/praekelt/django-likes",
-      "long1": "Django app providing view interface to django-secretballot. Maintained by praekelt on GitHub, where it has earned 79 stars from the community.",
-      "long2": "Its topics on GitHub: python, django, django-secretballot.",
-      "descriptionMd": "# Introduction\n\ndjango-likes is a Python package that adds a Facebook or Google+1 style like button to any Django model object. It works by exposing the voting functionality of **django-secretballot** through convenient view routes and template tags. The project targets developers who want to give users the ability to like content in their Django applications without writing custom vote logic.\n\nThe package supports Python 2.7 and 3.5-3.7, and is compatible with Django 1.11, 2.0, and 2.1. It requires **django-secretballot** 1.0.0 to be installed and configured first. Once set up, django-likes provides a ready-made URL namespace (`/likes/`) that handles like requests and returns JSON responses for AJAX use.\n\n# Key Features\n\n- **Content-type based liking** – Any Django model instance can receive likes; the package uses the content type framework to store votes uniquely per object.\n- **Single vote enforcement** – Authenticated or anonymous users may like an object only once. The underlying secretballot logic prevents duplicate votes.\n- **Template inclusion tag** – `{% likes object %}` renders a button that shows the current like count and allows the user to submit a new like. The tag works with both standard and AJAX requests.\n- **AJAX support** – When static files are served, the included JavaScript handles click events asynchronously, updating the button without reloading the page.\n- **Signal hooks** – Two signals (`likes_enabled_test` and `can_vote_test`) let developers customize when liking is allowed or denied. Handlers can raise exceptions to block voting for specific objects or users.\n- **Middleware integration** – Adding `SecretBallotUserIpUseragentMiddleware` records the request IP and user-agent, which secretballot uses to detect duplicate votes from the same client.\n\n# Ecosystem and Community\n\ndjango-likes is built on top of **django-secretballot**, a lightweight voting framework that stores votes in a generic table. The package requires only the standard Django middleware stack plus the `django.core.context_processors.request` context processor so that the request object is available to the `{% likes %}` tag.\n\nInstallation follows the typical Python workflow:\n\n1. Add `likes` to `INSTALLED_APPS`.\n2. Include its URLs:  \n   ```python\n   url('likes/', include('likes.urls')),\n   ```\n3. Insert the middleware class into `MIDDLEWARE_CLASSES`.  \n4. Ensure static files are served and jQuery is loaded in templates that use the like button.\n\nDocumentation for django-likes resides in the repository README, which also links to the **django-secretballot** documentation for configuration details. The project’s license is not specified in the source, so users should consult the repository metadata for licensing information.",
-      "stack": [
-        "Python",
-        "Django",
-        "Django Secretballot"
-      ],
-      "updated": "5 years ago",
-      "pushedAt": "2021-11-09T09:50:11+00:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 90,
-          "size": 0
-        },
-        {
-          "name": "JavaScript",
-          "pct": 5,
-          "size": 0
-        },
-        {
-          "name": "HTML",
-          "pct": 5,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/praekelt/django-likes/releases/tag/2.0.1",
-          "name": "2.0.1"
-        },
-        {
-          "url": "https://github.com/praekelt/django-likes/releases/tag/2.0.0",
-          "name": "2.0.0"
-        },
-        {
-          "url": "https://github.com/praekelt/django-likes/releases/tag/1.11",
-          "name": "1.11"
-        },
-        {
-          "url": "https://github.com/praekelt/django-likes/releases/tag/1.10",
-          "name": "1.10"
-        },
-        {
-          "url": "https://github.com/praekelt/django-likes/releases/tag/0.2",
-          "name": "0.2"
-        }
-      ],
-      "topics": [
-        "python",
-        "django",
-        "django-secretballot"
-      ],
-      "addedAt": "2026-09-06T02:26:41.225231+00:00"
-    },
-    {
       "slug": "chat",
       "name": "chat",
       "fullName": "kigsmtua/chat",
@@ -109098,61 +109029,6 @@
         "selling-houses",
         "bootstrap4",
         "django"
-      ],
-      "addedAt": "2026-09-06T02:26:41.225231+00:00"
-    },
-    {
-      "slug": "django-preferences",
-      "name": "django-preferences",
-      "fullName": "praekelt/django-preferences",
-      "category": "Libraries",
-      "relation": "built",
-      "stars": 59,
-      "author": "praekelt",
-      "avatar": "https://avatars.githubusercontent.com/u/81810?v=4",
-      "desc": "Django-preferences is a Python package that provides singleton admin views for site-specific preference models, allowing developers to define and edit application settings through Django’s admin interface and access them via a simple API or context processor.",
-      "demo": null,
-      "repoUrl": "https://github.com/praekelt/django-preferences",
-      "long1": "Django app allowing users to set app specific preferences through the admin interface. Maintained by praekelt on GitHub, where it has earned 59 stars from the community.",
-      "long2": "Its topics on GitHub: python, django, django-application.",
-      "descriptionMd": "# Introduction\ndjango-preferences is a lightweight Django application that lets developers create site-specific configuration settings through the admin interface. By defining a model that inherits from `preferences.models.Preferences`, you can expose fields such as email addresses, feature flags, or any other scalar value and manage them in one place per site. The app relies on Django’s built-in “sites” framework, so each preference instance is tied to a particular site entry, enabling multi-site deployments without custom code.\n\n# Key Features\n- **Singleton admin views** – Each `Preferences` subclass appears once in the admin under its own label, preventing duplicate entries and simplifying management.  \n- **Site association** – Preferences are automatically linked to Django sites; you can have separate settings for each site instance.  \n- **Simple API access** – Import the `preferences` module and read values as attributes: `preferences.MyPreferences.portal_contact_email`.  \n- **Template context processor** – Add `preferences.context_processors.preferences_cp` to your TEMPLATES setting to expose a `preferences` variable in all templates, allowing direct use of preference values with `{{ preferences.MyPreferences.portal_contact_email }}`.  \n- **Admin integration** – Register your model with `preferences.admin.PreferencesAdmin` or inherit from it; the admin interface then displays the fields defined on your subclass.\n\n# Ecosystem and Community\ndjango-preferences requires Django 1.11, 2.0, or 2.1 and Python 2.7 or 3.5-3.7. It depends only on `django.contrib.sites`, which is a standard part of Django’s contrib package. The project is distributed as a PyPI package (`django-preferences`) and includes continuous integration badges for Travis CI and Coveralls, indicating active testing and code coverage monitoring. Documentation is provided in the repository README and the source code, covering installation steps, model definition, admin registration, and template usage. No external plugins or third-party integrations are listed; all functionality is contained within the app itself.",
-      "stack": [
-        "Python",
-        "Django",
-        "Django Application"
-      ],
-      "updated": "8 years ago",
-      "pushedAt": "2018-12-20T12:48:05+00:00",
-      "license": "BSD-3-Clause",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/praekelt/django-preferences/releases/tag/1.0.0",
-          "name": "1.0.0"
-        },
-        {
-          "url": "https://github.com/praekelt/django-preferences/releases/tag/0.2",
-          "name": "0.2"
-        },
-        {
-          "url": "https://github.com/praekelt/django-preferences/releases/tag/0.1",
-          "name": "0.1"
-        },
-        {
-          "url": "https://github.com/praekelt/django-preferences/releases/tag/0.0.6",
-          "name": "0.0.6"
-        }
-      ],
-      "topics": [
-        "python",
-        "django",
-        "django-application"
       ],
       "addedAt": "2026-09-06T02:26:41.225231+00:00"
     },

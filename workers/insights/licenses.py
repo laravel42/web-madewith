@@ -143,7 +143,7 @@ def build(cat, collected: str) -> dict:
              "text": "Copyleft licenses let anyone use and change the code, on condition that derived work is shared under the same terms (for AGPL, also when it is offered as a network service).",
              "table": {"columns": ["Repository", "License", "Stars", "Listed in"], "rows": copyleft_top}},
             {"heading": "By the year the repository was created",
-             "text": "Repositories grouped by their GitHub creation date (years with at least 100 repositories). This describes the repositories in the catalog today, not every repository created that year: older repositories are in the catalog because they are still popular or maintained.",
+             "text": "Repositories grouped by their GitHub creation date (years with at least 100 repositories). This describes the repositories in the catalog today, not every repository created that year: older repositories are in the catalog because they are still popular or maintained. Since December 2026 the catalog only publishes new repositories that have a license GitHub detects, which lowers the no-license share of recent years.",
              "table": {"columns": ["Created", "Repositories", "MIT (%)", "Permissive (%)", "Copyleft (%)", "No license file (%)"], "rows": cohort_rows}},
             {"heading": "By technology",
              "text": "Technologies with 200 or more repositories, most copyleft first. A repository listed under several technologies counts in each.",
