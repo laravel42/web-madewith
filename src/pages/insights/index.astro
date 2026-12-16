@@ -1,0 +1,36 @@
+---
+import NetworkLayout from "../../layouts/NetworkLayout.astro";
+import { INSIGHT_REPORTS } from "../../lib/insights";
+
+const title = "Insights: research from the open-source catalog";
+const description = "Original, reproducible research computed from the MadeWithWhat catalog of open-source repositories: licenses, technologies and maintenance, with methodology and downloadable data.";
+---
+<NetworkLayout title={title} description={description}>
+  <main class="wrap insights">
+    <p class="eyebrow">MadeWithWhat Insights</p>
+    <h1 class="disp">Research from the open-source catalog</h1>
+    <p class="lede">Each report is computed from the repositories published on MadeWithWhat on the date it states, with its method, limits and the data behind it as a CSV. The catalog is a selection of repositories per technology, so these numbers describe the catalog, not all of GitHub.</p>
+    <ul class="reports">
+      {INSIGHT_REPORTS.map((r) => (
+        <li>
+          <a href={`/insights/${r.slug}/`} class="disp">{r.title}</a>
+          <p>{r.description}</p>
+          <p class="meta">Data collected {r.collectedAt} · {r.snapshot.uniqueRepositories.toLocaleString("en-US")} repositories</p>
+        </li>
+      ))}
+    </ul>
+  </main>
+</NetworkLayout>
+
+<style>
+  .insights { padding-top: 40px; padding-bottom: 64px; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5c665f; margin: 0 0 8px; }
+  h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; margin: 0 0 16px; }
+  .lede { font-size: 18px; line-height: 1.6; color: #3a443f; max-width: 720px; margin: 0 0 32px; }
+  .reports { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+  .reports li { border: 1px solid #e3e7e4; border-radius: 12px; padding: 20px 22px; }
+  .reports a { font-size: 22px; font-weight: 700; color: #12161a; }
+  .reports a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .reports p { margin: 8px 0 0; color: #3a443f; line-height: 1.55; }
+  .reports .meta { font-size: 14px; color: #5c665f; }
+</style>

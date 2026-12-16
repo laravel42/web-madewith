@@ -11,6 +11,7 @@ file formats, override lookup and the hide/remove-with-redirect rules live in on
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -88,6 +89,15 @@ class Catalog:
         for e in self.entries():
             out.setdefault(e.key, []).append(e)
         return out
+
+    def snapshot_id(self) -> str:
+        """Identifies this generation of the catalog: a hash of every gallery file, the overrides
+        and the hidden list as they are on disk. Two reports with the same id used the same data."""
+        h = hashlib.sha256()
+        for f in sorted(self._files.values()) + [self.overrides_file, self.hidden_file]:
+            if f.exists():
+                h.update(f.name.encode() + b"\0" + f.read_bytes())
+        return h.hexdigest()[:12]
 
     def live(self) -> set[str]:
         return {e.key for e in self.entries()}

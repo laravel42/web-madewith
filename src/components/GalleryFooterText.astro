@@ -1,13 +1,28 @@
 ---
 // The gallery's own text under the cards: Markdown written in the admin's technology
 // editor (Footer text, theme.footerMd from src/data/config/<slug>.json), for readers and
-// search engines that need more than a list. {total} becomes the project count.
+// search engines that need more than a list. {total} becomes the project count. Category and
+// stars cells of tables that link to project pages come from the catalog (lib/footer-facts.ts).
 import type { Theme } from "../config/domains";
 import { renderArticle } from "../lib/markdown";
+import { getCatalog } from "../lib/catalog";
+import { syncFactTables } from "../lib/footer-facts";
 
 interface Props { theme: Theme; total: string; }
 const { theme, total } = Astro.props;
-const md = (theme.footerMd || "").replaceAll("{total}", total).trim();
+const byGallery = new Map<string, Map<string, { category?: string; stars?: number }>>();
+function projectAt(path: string) {
+  const [, gallery, , slug] = path.split("/");
+  if (!byGallery.has(gallery)) {
+    let pages = new Map<string, { category?: string; stars?: number }>();
+    try {
+      pages = new Map(getCatalog(gallery).projects.map((p) => [p.slug, { category: p.category, stars: p.stars }]));
+    } catch { /* not a gallery: the row stays as written */ }
+    byGallery.set(gallery, pages);
+  }
+  return byGallery.get(gallery)!.get(slug);
+}
+const md = syncFactTables((theme.footerMd || "").replaceAll("{total}", total).trim(), projectAt).md;
 const html = md ? renderArticle(md) : "";
 // An accordion, one item per ## section: the H2 stays a real heading inside its <summary> (every
 // section stays in the HTML) and the first one starts open. Text before the first H2 becomes the

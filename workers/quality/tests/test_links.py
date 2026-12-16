@@ -1,6 +1,12 @@
 """quality.linking: what happens to a site link in a generated text."""
+import tempfile
+from pathlib import Path
+
 import _setup  # noqa: F401
 from quality.linking import Linker
+
+BUILD = Path(tempfile.mkdtemp())  # a build with only the home page: /technologies/php is not in it
+(BUILD / "index.html").write_text("<html></html>")
 
 
 def linker():
@@ -9,6 +15,7 @@ def linker():
     lk.projects = {"/react/project/next-js/", "/react/project/b/"}
     lk.galleries = {"php": "php", "react": "react"}
     lk.gallery_roots = {"/php/", "/react/"}
+    lk.dist = BUILD
     return lk
 
 

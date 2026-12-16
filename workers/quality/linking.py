@@ -26,6 +26,8 @@ def _norm(s: str) -> str:
 
 
 class Linker:
+    dist = paths.DIST  # the build that non-project paths are checked against
+
     def __init__(self, catalog: Catalog):
         self.redirects = redirect_map()
         self.projects = {e.path for e in catalog.entries()}
@@ -42,9 +44,9 @@ class Linker:
             return True
         if "/project/" in clean:
             return False
-        if not (paths.DIST / "index.html").exists():
+        if not (self.dist / "index.html").exists():
             return True  # no build to check against: leave it
-        f = paths.DIST / clean.lstrip("/")
+        f = self.dist / clean.lstrip("/")
         return f.is_file() or (f / "index.html").exists()
 
     def gallery_for(self, path: str) -> str | None:

@@ -14,8 +14,10 @@ bun run quality run projects                    # a pipeline, dry run: what woul
 bun run quality run projects --apply            # change it
 bun run quality run articles.links --apply      # one stage
 bun run quality run nightly --apply             # projects, articles and videos
-bun run seo:crawl                               # pre-deploy gate (quality run predeploy --check)
+bun run seo:crawl                               # pre-deploy gate: crawl + no new content problems
 bun run seo:quality                             # the three reports
+bun run quality run site.search                 # Search Console: last 28 days vs the 28 before
+bun run quality run site.search --baseline 2026-09-26:2026-10-15 --inspect 25
 ```
 
 Without `--apply` every stage is a dry run: it reports what it would change and writes nothing.
@@ -38,7 +40,7 @@ first and stops on a failure.
 | `videos` | texts → links → report |
 | `nightly` | projects → articles → videos |
 | `fix` | every texts and links stage, plus projects.licenses (no model calls) |
-| `predeploy` | site.crawl (run with `--check`) |
+| `predeploy` | site.crawl → site.gate (run with `--check`) |
 
 ## Stages
 
@@ -46,11 +48,12 @@ first and stops on a failure.
 |---|---|---|
 | `projects.moderation` | `moderation.json`, hidden list | A keyword screen, then a Claude verdict. Explicit or malicious repos are hidden; manual verdicts are never replaced. |
 | `projects.gallery-fit` | DB, gallery files, redirects | Claude judges listings whose text never names the gallery's technology. A "no" is rejected in the DB with `manual_override` and taken off the gallery. |
-| `projects.identity` | DB, hidden list, redirects | Real GitHub ids for synthetic rows. A repo published under an old and a current name is merged into the current one. |
+| `projects.identity` | DB, hidden list, redirects | Real GitHub ids for synthetic rows. A repo published under an old and a current name is merged into the current one; the old row records `duplicate_of`. |
+| `projects.created` | DB | GitHub creation dates (`github_created_at`) for published repos; fills empty values only. |
 | `projects.licenses` | gallery files, overrides | Licenses from GitHub (`--refresh new\|all\|none`). Sentences that claim another license are corrected. |
 | `projects.texts` | overrides, gallery files | Repo-relative links point at GitHub, localhost links become text, unclosed code fences are closed. |
 | `projects.links` | project texts, gallery copy (site, API server, DB) | Links through a redirect go to its destination; links to removed projects become text. |
-| `projects.report` | no | Catalog, license coverage, classifier verdicts, problems in project text. |
+| `projects.report` | no | Catalog, listings by relation (built / works / tagged only), live duplicate identities, repos shown under a pre-rename name, license coverage, classifier verdicts, problems in project text. |
 | `articles.texts` | article files | Localhost links and unclosed code fences in bodies (drafts included). |
 | `articles.links` | article files | Internal links in bodies. |
 | `articles.report` | no | Body problems, front matter (missing or long title and description, missing image), duplicate topics, merged duplicates. |
@@ -58,6 +61,8 @@ first and stops on a failure.
 | `videos.links` | transcript files | Internal links in summaries, transcriptions and SEO descriptions. |
 | `videos.report` | no | Listed videos with no summary, generated text for unlisted videos, hidden videos still listed, duplicate titles, missing SEO descriptions, problems in summaries. |
 | `site.crawl` | no | Parses every page of `dist/`: sitemap eligibility, canonicals, redirects, links, orphans, duplicates, headings, JSON-LD. `--check` fails on a blocking problem; `--live` checks a rate-limited sample of the live site. |
+| `site.gate` | no | Critical text problems in published projects and articles (license claims, prompt leaks, bad links, broken Markdown) compared with the last passing deploy (`workers/logs/quality/gate-last-pass.json`). A new one fails `--check`; old ones are reported. Exceptions: `src/config/quality-exceptions.json`. |
+| `site.search` | no | Search Console: daily history, 7/28/90-day comparisons, page types, galleries, branded vs non-branded, lost pages and queries, sitemaps, URL inspection (`--inspect N`). `--current` / `--baseline START:END` choose the windows. |
 
 ## Layout
 
@@ -71,6 +76,7 @@ workers/quality/
   rules.py                 license kinds and claims, text checks (from shared/content-rules.json)
   repairs.py, linking.py   mechanical Markdown repairs; internal link decisions (shared by the stages)
   crawler.py               page parsing and site-wide SEO checks
+  search_console.py        Search Console reads (paged Search Analytics, sitemaps, URL inspection), URL grouping
   github.py, judge.py      GraphQL lookups through `gh`; batch Claude verdicts, logged
   redirects.py             the build's redirect map (src/lib/redirect-map.mjs via bun)
   gallery_copy.py          the three stores of gallery copy (site, API server, database)
@@ -90,3 +96,17 @@ the same file.
 3. Record each affected record with `result.add(kind, …)`.
 4. Register it in `stages/__init__.py` as `<type>.<name>`, and add it to its content type's pipeline.
 5. Add an offline test in `tests/`.
+
+## Insights reports
+
+`workers/insights` computes the research reports published at `/insights/` from the same catalog:
+
+```bash
+bun run insights list
+bun run insights build open-source-licenses     # src/data/insights/<slug>.json + public/insights/<slug>.csv
+```
+
+Each report states its collection date, the catalog snapshot id (a hash of the gallery files,
+overrides and hidden list: `Catalog.snapshot_id()`), scope, method, inclusion and exclusion
+rules, limitations and sources. The CSV holds one row per repository. A report that needs history
+(growth, trends) must use stored observations (`repository_star_snapshots`), never estimates.

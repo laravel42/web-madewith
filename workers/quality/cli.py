@@ -10,7 +10,8 @@
 
 Options: --apply, --limit N, --model sonnet, --refresh new|all|none (projects.licenses), --workers N
 (projects.gallery-fit), --no-judge (projects.gallery-fit: act on stored verdicts only), --check /
---live / --sample / --urls / --concurrency / --rate (site.crawl). Exit status 1 when a stage fails.
+--live / --sample / --urls / --concurrency / --rate (site.crawl),
+--current / --baseline START:END and --inspect N (site.search). Exit status 1 when a stage fails.
 """
 from __future__ import annotations
 
@@ -39,6 +40,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--urls")
     p.add_argument("--concurrency", type=int, default=4)
     p.add_argument("--rate", type=float, default=8)
+    p.add_argument("--current", help="site.search: period START:END (default: last 28 days)")
+    p.add_argument("--baseline", help="site.search: period START:END (default: the one before --current)")
+    p.add_argument("--inspect", type=int, default=0, help="site.search: URL-inspect the N pages that lost most")
     args = ap.parse_args(argv)
 
     if args.cmd == "list":
@@ -48,7 +52,7 @@ def main(argv: list[str] | None = None) -> int:
         for name, stages in PIPELINES.items():
             print(f"{name:<22} {' → '.join(stages)}")
         return 0
-    options = {k: getattr(args, k) for k in ("refresh", "workers", "no_judge", "check", "live", "sample", "urls", "concurrency", "rate")}
+    options = {k: getattr(args, k) for k in ("refresh", "workers", "no_judge", "check", "live", "sample", "urls", "concurrency", "rate", "current", "baseline", "inspect")}
     ctx = Context(apply=args.apply, limit=args.limit, model=args.model, options=options)
     results = run(args.names, ctx)
     return 0 if all(r.ok for r in results) else 1

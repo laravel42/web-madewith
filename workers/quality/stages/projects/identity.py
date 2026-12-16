@@ -7,6 +7,9 @@
 2. A synthetic row whose name resolves to an id another row already has is the same repository
    imported twice, under its old and current name (facebook/docusaurus and meta/docusaurus). When
    both are published, the old-name copy is hidden and its pages redirect to the current one.
+   With --apply the old row also records what it duplicates (metadata.duplicate_of: the current
+   name, metadata.duplicate_of_id: GitHub's id), so the alias is explicit in the database, not
+   only in the hidden list. Rows are never deleted.
 """
 from __future__ import annotations
 
@@ -42,6 +45,13 @@ def run(ctx: Context) -> Result:
             gid, name = hit["databaseId"], hit["nameWithOwner"]
             if gid in used:
                 duplicates[row["full_name"].lower()] = name.lower()
+                if ctx.apply:
+                    cur.execute("""UPDATE repositories SET updated_at = now(),
+                                     metadata = (COALESCE(metadata::jsonb, '{}'::jsonb)
+                                                 || jsonb_build_object('duplicate_of', %s::text, 'duplicate_of_id', %s::bigint))::json
+                                   WHERE id = %s AND (metadata::jsonb ->> 'duplicate_of') IS DISTINCT FROM %s""",
+                                (name, gid, row["id"], name))
+                    r.add("alias_recorded" if cur.rowcount else "alias_known", repo=row["full_name"], current=name)
                 continue
             used.add(gid)
             renamed = name.lower() != row["full_name"].lower()

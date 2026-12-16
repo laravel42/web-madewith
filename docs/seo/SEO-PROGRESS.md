@@ -20,6 +20,24 @@ How to measure: `bun run seo:crawl` (needs a build in `dist/`), `bun run seo:qua
 | Texts failing content checks | — | 256 (170 keyword stuffing, 44 repo-relative links, 35 license, 3 markdown, 3 leak, 1 repeat) |
 | Offline tests | 30 runnable, no runner | **40 Python + 12 JS**, `bun run test` |
 
+### Phase A (2026-12-16), local build
+
+| Metric | Before | After |
+|---|---|---|
+| Blocking crawl problems | 0 | 0 |
+| Links through a redirect (crawl) | 6 | 0 |
+| Article titles over 70 characters | 2 | 0 |
+| Gallery footer tables contradicting the catalog's category | 73 of 76 footers carried a frozen Category column (freeCodeCamp, Next.js…) | 0: filled from the catalog at build |
+| Live duplicate repository identities | not measured | 0 (206 alias rows recorded) |
+| Repos shown under a pre-rename name | not measured | 22 (A-8) |
+| Listings that rest on a topic or language only | not measured | 11,436 of 43,021 (A-5, decision) |
+| Published repos with a GitHub creation date | 0 | filled by `projects.created` |
+| Critical text problems tracked by the deploy gate | not gated | 11, recorded as the baseline; new ones fail the deploy |
+| Offline tests | 51 Python + 13 JS | 58 Python + 19 JS |
+| Search Console, 28 days to 12-12 | 6 clicks, 3,384 impressions, position 53.6 (baseline 09-26..10-15: 518 clicks, 34,539 impressions, 10.5) | to be measured 28 days after the next deploy |
+
+Verified locally only: nothing in this round is deployed.
+
 No ranking or traffic change is claimed: nothing has been measured in Search Console since these changes.
 
 ## Log
@@ -53,6 +71,20 @@ No ranking or traffic change is claimed: nothing has been measured in Search Con
 - P1-11: `approve.py` holds a draft that duplicates a published article (`--force` to override).
 - P1-12: article writer keeps its tools, with an untrusted-content rule.
 - Identity backfill: 18,077 real GitHub ids set. It found 181 repos published twice under an old and a current name (230 pages); the old-name copies are hidden and redirect to the current page (`projects.identity`).
+
+### 2026-12-16 (Phase A of the recovery brief)
+- Baseline before changes: 51 Python + 13 JS tests pass; crawl clean (78,580 pages, 40,431 in the sitemap); 38,452 repos on 43,021 pages.
+- Search Console analysed (`site.search`, SEARCH-CONSOLE-ANALYSIS.md): two overnight drops, 09-21 (recovered 09-26) and 10-16 (not recovered). Every page type and gallery fell from about position 10 to 50 or 60 while pages stayed indexed and self-canonical; branded queries still rank. No confirmed Google update on 10-16; no deploy log for that period. Cause not proven.
+- Search Console has 4 sitemap submissions for the same URLs, one of them 404 (decision A-2).
+- Classification consistency: gallery footer tables (73 of the 76 footers) froze categories and stars that contradicted the catalog (freeCodeCamp Docs vs Apps, Next.js DevTools vs Libraries). They are now filled from the catalog at build.
+- Relationship labels: project pages show "<tech> · built with / works with / tagged", following the classifier's evidence.
+- Technology qualification measured: 11,436 listings (27%) rest on a topic or language only, including ui-ux-pro-max-skill, RuView and 30-Days-Of-JavaScript in React. Impact assessment and options in A-5 (decision). Codewhale was already rejected; freeCodeCamp is genuine; Bun's React is a devDependency (A-6).
+- Identity: Docusaurus, Reactive Resume, Flarum and Aimeos verified. The 206 old-name rows now record `duplicate_of` in the database, and the report counts live duplicate identities (0). 22 repos are still shown under their pre-rename name (A-8).
+- Catalog totals verified consistent; reports carry a catalog snapshot id.
+- `projects.created`: GitHub creation dates for published repos (the column was empty for all 44,108 rows).
+- `/insights/` with a first reproducible report, *Open-source licenses in the MadeWithWhat catalog* (CSV, method, limits). Rebuild: `bun run insights build open-source-licenses`.
+- `site.gate` in the pre-deploy pipeline: a deploy that adds a new license claim, prompt leak, bad link or broken Markdown problem fails; existing ones are reported.
+- Two article titles shortened through `seoTitle`. A link test no longer depends on the local build.
 
 ## Still open
 

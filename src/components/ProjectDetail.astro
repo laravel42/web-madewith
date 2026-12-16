@@ -13,6 +13,7 @@ import type { Project } from "../lib/catalog";
 import { readableOn, readableOnDark, readableOnLight, readableOnSurfaceDark, tint } from "../config/accessible-color";
 import { formatStars, timeAgo } from "../lib/catalog";
 import { chosenName, projectDisplayLong, projectDisplayName } from "../lib/preview-text";
+import { relationBadge } from "../lib/relation";
 import ProjectCard from "./ProjectCard.astro";
 
 interface Props { theme: Theme; project: Project; related: Project[]; }
@@ -34,6 +35,8 @@ const aboutMd = prepareAboutMarkdown(project.descriptionMd || "", aboutName, cho
 const descriptionHtml = aboutMd ? renderArticle(aboutMd) : "";
 // Computed facts (activity, rank, license, alternatives): no LLM, unique per page.
 const health = projectHealth(project, getCatalog(theme.slug), theme.slug);
+// How the project relates to this gallery's technology, from the classifier's evidence.
+const relation = relationBadge(project, theme.techName);
 // A real SPDX id gets a link to the gallery filtered by it; "—" or empty does not.
 const hasLicense = !!project.license && !/^(—|-|NOASSERTION)$/.test(project.license.trim());
 // The badge always links to the canonical copy of this page.
@@ -158,6 +161,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
           updated <span style="color:#e8efe9;">{updatedAgo}</span>
         </div>
       )}
+      <span class="license-shield is-relation" title={relation.title}><span>{theme.techName}</span><span>{relation.value}</span></span>
       {hasLicense && (
         <a href={`${base}/?license=${encodeURIComponent(project.license)}`} rel="nofollow" class="license-shield"
           title={health.license.summary} aria-label={`License: ${health.license.name}`}><span>license</span><span>{health.license.name}</span></a>
@@ -273,6 +277,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
           Updated <span style={`font-weight:700; color:${pageStrong};`}>{updatedAgo}</span>
         </div>
       )}
+      <span class="license-shield is-relation" title={relation.title}><span>{theme.techName}</span><span>{relation.value}</span></span>
       {hasLicense && (
         <a href={`${base}/?license=${encodeURIComponent(project.license)}`} rel="nofollow" class="license-shield"
           title={health.license.summary} aria-label={`License: ${health.license.name}`}><span>license</span><span>{health.license.name}</span></a>
@@ -376,6 +381,8 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
   .license-shield:hover span:last-child { background: #006aa8; }
   .license-shield.is-none span:last-child { background: #8a5a00; } /* 5.9:1 under white */
   .license-shield.is-none:hover span:last-child { background: #8a5a00; }
+  .license-shield.is-relation span:last-child { background: #2f6b3a; } /* 6.4:1 under white */
+  .license-shield.is-relation:hover span:last-child { background: #2f6b3a; }
   .license-shield:focus-visible { outline: 2px solid #0077bb; outline-offset: 2px; }
   /* No About text (most projects): the sidebar boxes spread across the full
      width in columns instead of leaving an empty main column. */

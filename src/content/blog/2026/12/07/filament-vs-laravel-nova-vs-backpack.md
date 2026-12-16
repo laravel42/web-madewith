@@ -1,5 +1,6 @@
 ---
 title: "Filament vs Laravel Nova vs Backpack: Choosing a Laravel Admin Panel in 2026"
+seoTitle: "Filament vs Nova vs Backpack: Laravel Admin Panels in 2026"
 description: "Filament, Laravel Nova and Backpack compared on license, price, resources, customisation and multi-tenancy, with real open-source examples from our catalog."
 excerpt: "Three Laravel admin panels checked against their docs and pricing pages on 7 December 2026, then measured against 2,574 open-source Laravel projects: which is free, which is paid, and which one open-source apps actually ship."
 slug: "filament-vs-laravel-nova-vs-backpack"

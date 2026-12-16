@@ -14,7 +14,7 @@ WRITES = False
 FIELDS = ("desc", "descriptionMd", "seoTitle", "seoDescription")
 
 
-def database() -> dict:
+def database(live: set[str]) -> dict:
     sys.path.insert(0, str(paths.WORKERS / "projects"))
     from madewith_scraper import db
     conn = db.connect()
@@ -27,9 +27,24 @@ def database() -> dict:
         cur.execute("""SELECT count(*) AS repositories,
                               count(*) FILTER (WHERE (metadata::jsonb -> 'github_gone') IS NOT NULL) AS gone_on_github,
                               count(*) FILTER (WHERE github_repository_id < 0) AS synthetic_ids,
-                              count(*) FILTER (WHERE archived) AS archived
+                              count(*) FILTER (WHERE archived) AS archived,
+                              count(*) FILTER (WHERE (metadata::jsonb ->> 'duplicate_of') IS NOT NULL) AS alias_rows
                        FROM repositories""")
-        return {"pairs": pairs, "manualOverrides": overrides, **dict(cur.fetchone())}
+        stats = dict(cur.fetchone())
+        # The same GitHub repository published twice: an alias row (old name) that is live, or two
+        # live rows sharing a real id.
+        cur.execute("SELECT lower(full_name) AS name, metadata::jsonb ->> 'duplicate_of' AS of FROM repositories WHERE (metadata::jsonb ->> 'duplicate_of') IS NOT NULL")
+        aliases = [x for x in cur.fetchall() if x["name"] in live and x["name"] != (x["of"] or "").lower()]
+        live_alias = [x for x in aliases if (x["of"] or "").lower() in live]
+        # Published once, under the name before a rename (the current-name row has not qualified).
+        stats["published_under_old_name"] = len(aliases) - len(live_alias)
+        stats["published_under_old_name_examples"] = [f"{x['name']} → {x['of']}" for x in aliases if x not in live_alias][:25]
+        cur.execute("""SELECT github_repository_id, array_agg(lower(full_name)) AS names FROM repositories
+                       WHERE github_repository_id > 0 GROUP BY 1 HAVING count(*) > 1""")
+        shared = [x for x in cur.fetchall() if sum(n in live for n in x["names"]) > 1]
+        stats["published_duplicate_identities"] = len(live_alias) + len(shared)
+        stats["published_duplicate_examples"] = [x["name"] for x in live_alias[:10]] + [", ".join(x["names"]) for x in shared[:10]]
+        return {"pairs": pairs, "manualOverrides": overrides, **stats}
     finally:
         conn.close()
 
@@ -45,17 +60,22 @@ def run(ctx: Context) -> Result:
         for field in FIELDS:
             for code, detail in rules.check(p.get(field) or "", name=p.get("name") or "", license=p.get("license")):
                 r.add(code, repo=e.repo, field=field, detail=detail)
+    relations = Counter(e.project.get("relation") or "listed" for v in repos.values() for e in v)
     r.counts = {"repos": len(repos), "pages": sum(len(v) for v in repos.values()),
+                "pages_built": relations["built"], "pages_works": relations["works"], "pages_listed": relations["listed"],
                 "reposInSeveralGalleries": sum(1 for v in repos.values() if len(v) > 1),
                 "license_spdx": kinds["spdx"], "license_custom": kinds["custom"], "license_none": kinds["none"],
                 **{f"text_{k}": v for k, v in r.counts.items()}}
     try:
-        db_stats = database()
+        db_stats = database(set(repos))
         r.items.insert(0, {"kind": "database", **db_stats})
+        r.counts["published_duplicate_identities"] = db_stats["published_duplicate_identities"]
+        r.counts["published_under_old_name"] = db_stats["published_under_old_name"]
     except Exception as e:  # noqa: BLE001
         db_stats = {"error": str(e)[:120]}
     texts = {k: v for k, v in r.counts.items() if k.startswith("text_")}
-    r.summary = (f"{r.counts['repos']} repos on {r.counts['pages']} pages; licenses {kinds['spdx']} identified, "
+    r.summary = (f"{r.counts['repos']} repos on {r.counts['pages']} pages (built {relations['built']}, works {relations['works']}, "
+                 f"tagged only {relations['listed']}); duplicate identities live: {r.counts.get('published_duplicate_identities', '?')}; licenses {kinds['spdx']} identified, "
                  f"{kinds['custom']} custom, {kinds['none']} none; text problems {texts or 'none'}")
     ctx.log(f"database: {db_stats}")
     return r

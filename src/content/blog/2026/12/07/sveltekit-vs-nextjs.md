@@ -1,5 +1,6 @@
 ---
 title: "SvelteKit vs Next.js in 2026: what open-source projects actually choose"
+seoTitle: "SvelteKit vs Next.js in 2026: What Open-Source Projects Choose"
 description: "SvelteKit vs Next.js in 2026, measured on our catalog: 1,216 Next.js and 161 SvelteKit projects at 200+ stars, where each one leads, and how to choose."
 excerpt: "We compared Next.js 16 and SvelteKit 3 on rendering, data loading, deployment and ecosystem, then counted what the open-source projects in our catalog are built with."
 slug: "sveltekit-vs-nextjs"

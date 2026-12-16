@@ -35,6 +35,38 @@ Status 2026-12-16: P1-1 done for the About and summary writers and the SEO rewri
 | P1-11 | Editorial dedup before writing: compare the brief against published titles/keyphrases (the Twenty CRM topic was written 4 times; 3 are now noindex duplicates) |
 | P1-12 | **Decision**: article writer tools (code execution next to web content) |
 
+## Phase A — 2026-12-16 brief (verification and recovery)
+
+Baseline taken 2026-12-16 before any change. All 51 Python and 13 JS tests pass. `seo:crawl`: 78,580 pages, 41,290
+indexable, 40,431 in the sitemap, no blocking problem. `projects.report`: 38,452 repos on 43,021 pages.
+Search Console: see SEARCH-CONSOLE-ANALYSIS.md. Each item below was checked against the current
+code, data and live site. Earlier audits were not assumed to still hold.
+
+| ID | Verified problem | Affected | Root cause | Fix | Acceptance | Status |
+|---|---|---|---|---|---|---|
+| A-1 | Organic traffic fell overnight on 2026-10-16: positions went from about 10 to 50 or 60 on every page type and gallery; pages stay indexed | Whole site: 518 → 6 clicks per 28 days | Not proven. The pattern fits a site-level quality re-evaluation, not a technical failure (SEARCH-CONSOLE-ANALYSIS.md) | `site.search` stage for repeatable measurement; quality work below | Same-baseline comparison 28 days after each deploy | Analysed |
+| A-2 | Search Console has 4 sitemaps for the same URLs; `/sitemap-1.xml` answers 404 (1 error) | 4 submissions | Old chunked sitemap names left in the property | Remove `sitemap-0.xml`, `sitemap-1.xml`, `sitemap-index.xml` from the property, keep `sitemap.xml` | Sitemaps API lists only `sitemap.xml` with 0 errors | **Decision** (account change) |
+| A-3 | Gallery footer ranking tables contradict the catalog: freeCodeCamp is "Docs" there and "Apps" on its card and page; Next.js is "DevTools" there and "Libraries" in the data | 73 of the 76 gallery footers have a Category column | Model-written footers freeze category and stars when saved | `syncFactTables` (src/lib/footer-facts.ts) fills Category and stars from the catalog at build | `footer-facts.test.ts`; built React footer shows Apps and Libraries | Done |
+| A-4 | Every listing reads the same whatever the evidence: a repo tagged `react` on GitHub looks the same as one built with React | 43,021 pages | `relation` was used only in titles and meta descriptions | A relation badge on the project page: "React · built with / works with / tagged", with the evidence in its title | `relation.test.ts` | Done |
+| A-5 | 11,436 listings (27%) are on a gallery with no evidence beyond a GitHub topic or the repo's language. Examples: ui-ux-pro-max-skill (Python), RuView (Rust) and 30-Days-Of-JavaScript in React | 11,436 pages; 10,251 are the repo's only listing; 3,215 had impressions and 201 had clicks (Aug to Dec) | The publisher accepts `uncertain` pairs as "listed" | Options: (a) unlist pairs without manifest evidence (10,251 pages go 404); (b) keep them but noindex; (c) **recommended**: scan the manifests again and run the Claude gallery check on these pairs, and unlist only the ones that fail | After the change, no published listing rests on a topic alone | **Decision** (mass URL change) |
+| A-6 | Bun is "built with React" in the React gallery; React is only in its root package.json (tests and benchmarks) | 1 page (pattern: monorepo dev dependencies) | Any manifest dependency scores +100 | Tell dev/test dependencies apart in `classify_tech` (needs the manifest's dependency section) | Bun is shown as "works with" or "tagged" | Open |
+| A-7 | Same repository under two names | 206 DB rows | Imported before and after a rename | `projects.identity` records `duplicate_of` / `duplicate_of_id` on the old row; `projects.report` counts live duplicates | `published_duplicate_identities` = 0 (now 0) | Done |
+| A-8 | 22 repos are published under their name before a rename, because the current-name row has not qualified | 22 pages | Rename detected after publish | Show the current GitHub name and link and keep the URL (publish reads `metadata.github_name`) | Report `published_under_old_name` = 0 | Open |
+| A-9 | Docusaurus, Reactive Resume, Flarum and Aimeos duplicates | — | — | Verified. facebook/docusaurus and reactive-resume/app are old names, hidden and redirected. flarum/flarum (skeleton) and flarum/framework (core) are different repos, as are the 6 aimeos/* repos (Laravel package, distribution, headless, TYPO3, Symfony, Pagible) | — | No change needed |
+| A-10 | No GitHub creation date in the database | 44,108 rows (`github_created_at` empty) | Never fetched | `projects.created` fills empty values from GraphQL `createdAt` | 0 published repos without a date | Done (see SEO-PROGRESS) |
+| A-11 | Catalog totals | — | — | Verified consistent. The home page counts distinct repos (38,452), each gallery counts its listings, and GitHub's `totalRepos` is shown nowhere. There is no About page (`/about/` is 404) | Reports carry a catalog snapshot id | Verified |
+| A-12 | Star history covers 5 days (12-03 to 12-10), not all repos each day | `repository_star_snapshots` | Snapshots taken irregularly | Daily snapshot of every published repo in the nightly job; growth rankings only after 30 days | 30 consecutive daily snapshots | Open |
+| A-13 | Two article titles over 70 characters | 2 articles | Long editorial titles | `seoTitle` added (58 and 62 characters) | `articles.report` long_title = 0 | Done |
+| A-14 | Leftover content problems | 170 keyword-stuffed About texts, 47 listed videos without a summary, 1 pair of videos with the same title | Model output | Regeneration queue (needs model credits) | `projects.report` keyword_stuffing < 50 | Open |
+| A-15 | No original research section | — | — | `/insights/` with a first reproducible report (licenses), CSV data, methodology and limits (`workers/insights`) | The report rebuilds from the catalog with one command | Done |
+
+### Phase B and later (not started)
+
+Stronger qualification evidence (dev and prod dependencies, imports, file structure), project page
+facts with their source and date, trending rankings (after A-12), comparisons and alternatives,
+topic hubs, Ask MadeWithWhat retrieval from catalog queries, an About and methodology page, a
+corrections form, badges and embeds, and Core Web Vitals field data.
+
 ## P2
 
 Core Web Vitals measurement per page type (Lighthouse on a sample), per-day model cost totals, deploy from a clean checkout in `publish_due.py`, remove `public/_headers` or port it to CloudFront, two-H1 video pages, multi-category support, the old `categories.ts` classifier.
