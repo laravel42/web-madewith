@@ -19,11 +19,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # workers/: the quality package
 
-from insights import licenses  # noqa: E402
+from insights import combinations, licenses, maintenance  # noqa: E402
 from quality import paths  # noqa: E402
 from quality.catalog import Catalog  # noqa: E402
 
-REPORTS = {licenses.SLUG: licenses}
+REPORTS = {m.SLUG: m for m in (licenses, combinations, maintenance)}
 OUT = paths.DATA / "insights"
 CSV_DIR = paths.ROOT / "public" / "insights"  # served as /insights/<slug>.csv
 
@@ -47,6 +47,7 @@ def main() -> int:
         data = report.pop("data")
         # A table with no rows (creation years before projects.created has run) is left out.
         report["sections"] = [x for x in report["sections"] if not x.get("table") or x["table"]["rows"]]
+        report["keyFindings"] = [f for f in report["keyFindings"] if f]
         CSV_DIR.mkdir(parents=True, exist_ok=True)
         with (CSV_DIR / f"{slug}.csv").open("w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)

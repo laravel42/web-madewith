@@ -10,6 +10,8 @@ from collections import Counter, defaultdict
 
 from quality import paths, rules
 
+from .common import gallery_cell, tech_names
+
 SLUG = "open-source-licenses"
 TITLE = "Open-source licenses in the MadeWithWhat catalog"
 
@@ -30,10 +32,10 @@ def license_group(spdx: str | None) -> str:
         return "strong copyleft"
     if s.startswith(PERMISSIVE):
         return "permissive"
-    return "other (content, fonts, regional)"
+    return "other"
 
 
-GROUPS = ["permissive", "strong copyleft", "weak copyleft", "other (content, fonts, regional)", "custom (unidentified file)", "no license file"]
+GROUPS = ["permissive", "strong copyleft", "weak copyleft", "other", "custom (unidentified file)", "no license file"]
 
 
 def pct(n: int, total: int) -> float:
@@ -78,6 +80,7 @@ def build(cat, collected: str) -> dict:
                     pct(c["strong copyleft"] + c["weak copyleft"], c["_n"]), pct(c["no license file"], c["_n"])]
                    for y, c in sorted(cohort.items()) if c["_n"] >= 100]
 
+    names = tech_names()
     gal_rows = []
     for slug, d in cat.galleries.items():
         keys = {p["fullName"].lower() for p in d["projects"]}
@@ -85,7 +88,7 @@ def build(cat, collected: str) -> dict:
             continue
         g = Counter(group[k] for k in keys if k in group)
         top = Counter(lic[k] for k in keys if k in lic and rules.license_kind(lic[k]) == "spdx").most_common(1)
-        gal_rows.append([slug, len(keys), top[0][0] if top else "—", pct(g["permissive"], len(keys)),
+        gal_rows.append([gallery_cell(slug, names), len(keys), top[0][0] if top else "—", pct(g["permissive"], len(keys)),
                          pct(g["strong copyleft"] + g["weak copyleft"], len(keys)), pct(g["no license file"], len(keys))])
     gal_rows.sort(key=lambda r: -r[4])
 
@@ -95,10 +98,15 @@ def build(cat, collected: str) -> dict:
     return {
         "slug": SLUG,
         "title": TITLE,
-        "description": f"Which licenses {total:,} open-source repositories in the MadeWithWhat catalog use, by license family, by the year each repository was created and by technology gallery.",
+        "description": f"Which licenses {total:,} open-source repositories in the MadeWithWhat catalog use, by license family{', by the year each repository was created' if cohort_rows else ''} and by technology.",
         "collectedAt": collected,
         "snapshot": {"id": cat.snapshot_id(), "uniqueRepositories": total, "galleryListings": sum(len(v) for v in listings.values()),
                      "galleries": len(cat.galleries)},
+        "highlights": [
+            {"value": f"{pct(mit, total)}%", "label": "of repositories use the MIT license"},
+            {"value": f"{pct(by_group['no license file'], total)}%", "label": "have no license file at all"},
+            {"value": f"{pct(copyleft, total)}%", "label": "use a copyleft license (GPL, AGPL, LGPL, MPL…)"},
+        ],
         "keyFindings": [
             f"{pct(with_license, total)}% of the {total:,} repositories have a license file GitHub identifies; {pct(by_group['no license file'], total)}% have no license file at all, and {pct(by_group['custom (unidentified file)'], total)}% have one GitHub cannot match to a standard license.",
             f"MIT is the license of {pct(mit, total)}% of all repositories and {pct(mit, with_license)}% of those with an identified license.",
@@ -115,9 +123,9 @@ def build(cat, collected: str) -> dict:
             {"heading": "By the year the repository was created",
              "text": "Repositories grouped by their GitHub creation date (years with at least 100 repositories). This describes the repositories in the catalog today, not every repository created that year: older repositories are in the catalog because they are still popular or maintained.",
              "table": {"columns": ["Created", "Repositories", "MIT (%)", "Permissive (%)", "Copyleft (%)", "No license file (%)"], "rows": cohort_rows}},
-            {"heading": "By gallery",
-             "text": "Galleries with at least 200 repositories, most copyleft first. A repository listed in several galleries counts in each.",
-             "table": {"columns": ["Gallery", "Repositories", "Most used license", "Permissive (%)", "Copyleft (%)", "No license file (%)"], "rows": gal_rows}},
+            {"heading": "By technology",
+             "text": "Technologies with 200 or more repositories, most copyleft first. A repository listed under several technologies counts in each.",
+             "table": {"columns": ["Technology", "Repositories", "Most used license", "Permissive (%)", "Copyleft (%)", "No license file (%)"], "rows": gal_rows}},
         ],
         "methodology": [
             "Scope: every repository published on madewithwhat.net on the collection date, counted once (a repository listed in several galleries is one repository, except in the by-gallery table).",
@@ -133,7 +141,7 @@ def build(cat, collected: str) -> dict:
             "The catalog is a selection: repositories qualify for a gallery by their technology and are ranked by stars. These shares describe this catalog, not all of GitHub or the software industry.",
             "GitHub's detection reads the main license file only. A repository can carry several licenses (dual licensing, per-directory licenses); only the detected one is counted.",
             "No license file does not mean no license: some projects state terms in a README or a package manifest. Without a license file, reuse terms are unclear.",
-            f"{total - len(years):,} repositories have no creation date in the database and are left out of the by-year table.",
+            *([f"{total - len(years):,} repositories have no creation date in the database and are left out of the by-year table."] if cohort_rows else []),
         ],
         "sources": [
             ["GitHub GraphQL API: Repository.licenseInfo", "https://docs.github.com/en/graphql/reference/objects#repository"],

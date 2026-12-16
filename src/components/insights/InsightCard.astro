@@ -1,0 +1,37 @@
+---
+// A report in a list: its headline figure and a preview of its first chart on a dark panel,
+// then the title, description and data date.
+import InsightBars from "./InsightBars.astro";
+import { formatDate, type InsightReport } from "../../lib/insights";
+
+interface Props { report: InsightReport }
+const { report } = Astro.props;
+const lead = report.highlights?.[0];
+const chart = report.sections.find((s) => s.chart?.length);
+---
+<a href={`/insights/${report.slug}/`} class="ic">
+  <div class="ic-panel">
+    {lead && <div class="ic-figure"><span class="disp">{lead.value}</span><span>{lead.label}</span></div>}
+    {chart && <InsightBars section={chart} compact dark limit={4} />}
+  </div>
+  <div class="ic-body">
+    <div class="ic-kicker">Research report</div>
+    <h2 class="disp">{report.title}</h2>
+    <p>{report.description}</p>
+    <div class="ic-meta">Data from {formatDate(report.collectedAt)} · {report.snapshot.uniqueRepositories.toLocaleString("en-US")} repositories{report.dataFile && " · CSV"}</div>
+  </div>
+</a>
+
+<style>
+  .ic { text-decoration: none; display: flex; flex-direction: column; background: #fff; border: 1px solid #e9ebee; border-radius: 20px; overflow: hidden; color: inherit; text-decoration: none; box-shadow: 0 14px 36px rgba(20, 30, 50, 0.05); transition: transform .15s ease, box-shadow .15s ease; }
+  .ic:hover { transform: translateY(-3px); box-shadow: 0 20px 50px rgba(20, 30, 50, 0.09); }
+  .ic:focus-visible { outline: 2px solid #2f6feb; outline-offset: 3px; }
+  .ic-panel { background: linear-gradient(135deg, #141a2e, #1f2b52); padding: 22px 22px 20px; display: grid; gap: 16px; align-content: start; min-height: 228px; }
+  .ic-figure { display: grid; gap: 2px; color: #b8c0d4; font-size: 13px; line-height: 1.4; }
+  .ic-figure .disp { font-size: 38px; font-weight: 800; letter-spacing: -0.02em; color: #fff; line-height: 1; }
+  .ic-body { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .ic-kicker { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #2c68dd; }
+  .ic h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0; color: #12161a; }
+  .ic p { margin: 0; font-size: 14.5px; line-height: 1.55; color: #5c6169; }
+  .ic-meta { margin-top: auto; padding-top: 6px; font-size: 12.5px; color: #5c6169; }
+</style>

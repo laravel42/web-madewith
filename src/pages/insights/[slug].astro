@@ -1,6 +1,8 @@
 ---
 import NetworkLayout from "../../layouts/NetworkLayout.astro";
-import { INSIGHT_REPORTS, formatCell, type InsightReport } from "../../lib/insights";
+import InsightBars from "../../components/insights/InsightBars.astro";
+import InsightCard from "../../components/insights/InsightCard.astro";
+import { INSIGHT_REPORTS, formatCell, formatDate, type InsightReport } from "../../lib/insights";
 import { safeJsonForScript } from "../../lib/json-script";
 
 export function getStaticPaths() {
@@ -10,6 +12,8 @@ export function getStaticPaths() {
 const { report } = Astro.props as { report: InsightReport };
 const site = Astro.site!.href;
 const url = new URL(`/insights/${report.slug}/`, site).href;
+const others = INSIGHT_REPORTS.filter((r) => r.slug !== report.slug);
+const TABLE_ROWS = 12; // longer tables show the rest behind "Show all"
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -35,91 +39,158 @@ const jsonLd = {
     },
   ],
 };
+const methodBlocks: [string, string[]][] = [
+  ["Included", report.inclusion],
+  ["Excluded", report.exclusion],
+  ["Limitations", report.limitations],
+];
 ---
 <NetworkLayout title={report.title} description={report.description} ogType="article">
   <Fragment slot="head">
     <script type="application/ld+json" set:html={safeJsonForScript(jsonLd)} />
   </Fragment>
-  <main class="wrap report">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/insights/">Insights</a> / <span>{report.title}</span></nav>
-    <h1 class="disp">{report.title}</h1>
-    <p class="meta">
-      Data collected <time datetime={report.collectedAt}>{report.collectedAt}</time> ·
-      {report.snapshot.uniqueRepositories.toLocaleString("en-US")} repositories in {report.snapshot.galleries} galleries ·
-      catalog snapshot <code>{report.snapshot.id}</code>
-      {report.dataFile && <> · <a href={report.dataFile.path} download>Download the data (CSV, {report.dataFile.rows.toLocaleString("en-US")} rows)</a></>}
-    </p>
 
-    <section class="findings">
-      <h2 class="disp">Key findings</h2>
-      <ul>{report.keyFindings.map((f) => <li>{f}</li>)}</ul>
+  <header class="rp-hero">
+    <nav class="rp-crumbs" aria-label="Breadcrumb"><a href="/insights/">Insights</a><span aria-hidden="true">/</span><span>Research report</span></nav>
+    <h1 class="disp">{report.title}</h1>
+    <p class="rp-lede">{report.description}</p>
+    <div class="rp-meta">
+      <span>Data from <time datetime={report.collectedAt}>{formatDate(report.collectedAt)}</time></span>
+      <span>{report.snapshot.uniqueRepositories.toLocaleString("en-US")} repositories</span>
+      <span>{report.snapshot.galleries} technologies</span>
+      <span title="Identifies the catalog data this report was computed from">Snapshot <code>{report.snapshot.id}</code></span>
+    </div>
+    <div class="rp-actions">
+      {report.dataFile && <a class="rp-btn rp-btn-primary" href={report.dataFile.path} download>Download the data <small>CSV · {report.dataFile.rows.toLocaleString("en-US")} rows</small></a>}
+      <a class="rp-btn" href="#methodology">Methodology</a>
+    </div>
+  </header>
+
+  <div class="rp-wrap">
+    {report.highlights && (
+      <dl class="rp-highlights">
+        {report.highlights.map((h) => <div><dd class="disp">{h.value}</dd><dt>{h.label}</dt></div>)}
+      </dl>
+    )}
+
+    <section class="rp-findings" aria-labelledby="findings">
+      <h2 id="findings" class="disp">Key findings</h2>
+      <ol>{report.keyFindings.map((f) => <li>{f}</li>)}</ol>
     </section>
 
-    {report.sections.map((s) => (
-      <section>
-        <h2 class="disp">{s.heading}</h2>
-        {s.text && <p>{s.text}</p>}
-        {s.chart && (
-          <div class="bars" role="img" aria-label={`${s.heading}: ${s.chart.map(([l, , p]) => `${l} ${p.toFixed(1)}%`).join(", ")}`}>
-            {s.chart.map(([label, n, share]) => (
-              <div class="bar-row" title={`${label}: ${n.toLocaleString("en-US")} repositories (${share.toFixed(1)}%)`}>
-                <span class="bar-label">{label}</span>
-                <span class="bar-track"><span class="bar" style={`width:${Math.max(share, 0.4)}%`}></span></span>
-                <span class="bar-value">{share.toFixed(1)}%</span>
-              </div>
-            ))}
-          </div>
-        )}
+    {report.sections.map((s, i) => (
+      <section class="rp-section" aria-labelledby={`s${i}`}>
+        <h2 id={`s${i}`} class="disp">{s.heading}</h2>
+        {s.text && <p class="rp-text">{s.text}</p>}
+        {s.chart && <div class="rp-chart"><InsightBars section={s} /></div>}
         {s.table && (
-          <div class="table-wrap">
+          <div class="rp-table">
             <table>
               <thead><tr>{s.table.columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
-              <tbody>{s.table.rows.map((row) => <tr>{row.map((v, i) => <td class={typeof v === "number" ? "num" : undefined}>{formatCell(v, s.table!.columns[i])}</td>)}</tr>)}</tbody>
+              <tbody>
+                {s.table.rows.map((row, r) => <tr class={r >= TABLE_ROWS ? "extra" : undefined}>{row.map((v, j) => <td class={typeof v === "number" ? "num" : undefined}>{typeof v === "object" ? <a href={v.href}>{v.text}</a> : formatCell(v, s.table!.columns[j])}</td>)}</tr>)}
+              </tbody>
             </table>
+            {s.table.rows.length > TABLE_ROWS && (
+              <details><summary><span class="more">Show all {s.table.rows.length} rows</span><span class="less">Show the first {TABLE_ROWS}</span></summary></details>
+            )}
           </div>
         )}
       </section>
     ))}
 
-    <section>
-      <h2 class="disp">Methodology</h2>
-      <ul>{report.methodology.map((m) => <li>{m}</li>)}</ul>
-      <h3 class="disp">Included</h3>
-      <ul>{report.inclusion.map((m) => <li>{m}</li>)}</ul>
-      <h3 class="disp">Excluded</h3>
-      <ul>{report.exclusion.map((m) => <li>{m}</li>)}</ul>
-      <h3 class="disp">Limitations</h3>
-      <ul>{report.limitations.map((m) => <li>{m}</li>)}</ul>
-      <h3 class="disp">Sources</h3>
-      <ul>{report.sources.map(([label, href]) => <li><a href={href} rel="noopener">{label}</a></li>)}</ul>
+    <section id="methodology" class="rp-method" aria-labelledby="method-title">
+      <h2 id="method-title" class="disp">Methodology</h2>
+      <ul class="rp-method-main">{report.methodology.map((m) => <li>{m}</li>)}</ul>
+      <div class="rp-method-grid">
+        {methodBlocks.map(([h, items]) => (
+          <div><h3>{h}</h3><ul>{items.map((m) => <li>{m}</li>)}</ul></div>
+        ))}
+        {report.sources.length > 0 && (
+          <div><h3>Sources</h3><ul>{report.sources.map(([label, href]) => <li><a href={href} rel="noopener">{label}</a></li>)}</ul></div>
+        )}
+      </div>
     </section>
-  </main>
+
+    {others.length > 0 && (
+      <section class="rp-more" aria-labelledby="more-title">
+        <h2 id="more-title" class="disp">More research</h2>
+        <div class="rp-more-grid">{others.map((r) => <InsightCard report={r} />)}</div>
+      </section>
+    )}
+  </div>
 </NetworkLayout>
 
 <style>
-  .report { padding-top: 32px; padding-bottom: 64px; color: #3a443f; line-height: 1.65; font-size: 17px; }
-  .crumbs { font-size: 14px; color: #5c665f; margin-bottom: 12px; }
-  .crumbs a, .report section a, .meta a { color: #12161a; text-decoration: underline; text-underline-offset: 3px; }
-  h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.12; color: #12161a; margin: 0 0 12px; }
-  h2 { font-size: 24px; color: #12161a; margin: 40px 0 10px; }
-  h3 { font-size: 18px; color: #12161a; margin: 24px 0 6px; }
-  .meta { font-size: 14px; color: #5c665f; margin: 0 0 8px; }
-  .meta code { font-size: 13px; }
-  .findings { background: #f6f8f7; border: 1px solid #e3e7e4; border-radius: 12px; padding: 4px 22px 10px; margin-top: 24px; }
-  .findings h2 { margin-top: 18px; }
-  ul { padding-left: 22px; }
-  li { margin: 6px 0; }
-  /* One series, one hue; values in text ink, the bar carries no meaning of its own. */
-  .bars { display: grid; gap: 8px; margin: 16px 0 20px; max-width: 760px; }
-  .bar-row { display: grid; grid-template-columns: minmax(120px, 220px) 1fr 56px; align-items: center; gap: 12px; font-size: 15px; }
-  .bar-label { color: #12161a; overflow-wrap: anywhere; }
-  .bar-track { height: 12px; background: #eef1ef; border-radius: 4px; overflow: hidden; }
-  .bar { display: block; height: 100%; background: #2f6feb; border-radius: 0 4px 4px 0; }
-  .bar-value { text-align: right; font-variant-numeric: tabular-nums; color: #12161a; }
-  .table-wrap { overflow-x: auto; margin: 12px 0 8px; }
-  table { border-collapse: collapse; font-size: 15px; min-width: 100%; }
-  th, td { border-bottom: 1px solid #e3e7e4; padding: 8px 12px; text-align: left; white-space: nowrap; }
-  th { color: #12161a; font-weight: 700; }
-  td.num { text-align: right; font-variant-numeric: tabular-nums; }
-  @media (max-width: 560px) { .bar-row { grid-template-columns: 110px 1fr 48px; font-size: 14px; } }
+  .rp-hero { max-width: 880px; margin: 0 auto; padding: 56px 28px 34px; text-align: center; }
+  .rp-crumbs { display: flex; justify-content: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #5c6169; margin-bottom: 18px; }
+  .rp-crumbs a { color: #2c68dd; text-decoration: none; }
+  .rp-crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .rp-hero h1 { font-size: clamp(32px, 6vw, 50px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.06; margin: 0; color: #12161a; }
+  .rp-lede { font-size: 17.5px; color: #5c6169; margin: 18px auto 0; line-height: 1.55; max-width: 640px; }
+  .rp-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
+  .rp-meta span { font-size: 12.5px; font-weight: 600; color: #3a4048; background: #f3f5f8; border: 1px solid #e6e8eb; border-radius: 18px; padding: 5px 12px; }
+  .rp-meta code { font-size: 12px; }
+  .rp-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+  .rp-btn { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; padding: 11px 18px; border-radius: 22px; border: 1px solid #d9dde3; color: #12161a; background: #fff; }
+  .rp-btn small { font-weight: 500; opacity: .85; }
+  .rp-btn-primary { background: #2f6feb; border-color: #2f6feb; color: #fff; }
+  .rp-btn:hover { box-shadow: 0 6px 18px rgba(20, 30, 50, 0.1); }
+  .rp-btn:focus-visible { outline: 2px solid #2f6feb; outline-offset: 3px; }
+
+  .rp-wrap { max-width: 880px; margin: 0 auto; padding: 0 28px 72px; width: 100%; color: #3a4048; }
+  .rp-highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 8px 0 26px; }
+  .rp-highlights div { background: linear-gradient(135deg, #141a2e, #1f2b52); border-radius: 18px; padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 6px; }
+  .rp-highlights dd { margin: 0; font-size: 38px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: #fff; }
+  .rp-highlights dt { font-size: 14px; line-height: 1.45; color: #b8c0d4; }
+
+  .rp-findings { background: #f6f8fb; border: 1px solid #e9ebee; border-radius: 18px; padding: 24px 28px 18px; }
+  .rp-findings h2, .rp-section h2, .rp-method h2, .rp-more h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: #12161a; margin: 0 0 12px; }
+  .rp-findings ol { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+  .rp-findings li { font-size: 16px; line-height: 1.6; padding-left: 4px; }
+  .rp-findings li::marker { font-weight: 800; color: #2c68dd; }
+
+  .rp-section { margin-top: 48px; }
+  .rp-text { font-size: 16px; line-height: 1.65; margin: 0 0 18px; max-width: 720px; }
+  .rp-chart { background: #fff; border: 1px solid #e9ebee; border-radius: 16px; padding: 22px 24px; margin-bottom: 14px; }
+  .rp-table { border: 1px solid #e9ebee; border-radius: 16px; overflow-x: auto; background: #fff; }
+  .rp-table table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .rp-table th, .rp-table td { padding: 10px 14px; text-align: left; white-space: nowrap; border-bottom: 1px solid #f0f2f5; }
+  .rp-table th { font-size: 12.5px; font-weight: 700; color: #5c6169; background: #f8f9fb; }
+  .rp-table td { color: #12161a; }
+  .rp-table td a { color: #12161a; text-decoration: underline; text-decoration-color: #c9cfd8; text-underline-offset: 3px; }
+  .rp-table td a:hover { color: #2c68dd; text-decoration-color: currentColor; }
+  .rp-table td.num, .rp-table th:not(:first-child) { text-align: right; }
+  .rp-table td.num { font-variant-numeric: tabular-nums; }
+  .rp-table tbody tr:last-child td { border-bottom: 0; }
+  .rp-table details { border-top: 1px solid #f0f2f5; }
+  /* Rows past the first 12 stay in the HTML and show when "Show all" is opened. */
+  .rp-table tr.extra { display: none; }
+  .rp-table:has(details[open]) tr.extra { display: table-row; }
+  .rp-table summary .less, .rp-table details[open] summary .more { display: none; }
+  .rp-table details[open] summary .less { display: inline; }
+  .rp-table summary { cursor: pointer; padding: 12px 14px; font-size: 14px; font-weight: 700; color: #2c68dd; }
+  .rp-table summary:focus-visible { outline: 2px solid #2f6feb; outline-offset: -2px; }
+
+  .rp-method { margin-top: 56px; scroll-margin-top: 90px; }
+  .rp-method-main { margin: 0 0 22px; padding-left: 20px; display: grid; gap: 8px; font-size: 15.5px; line-height: 1.6; }
+  .rp-method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .rp-method-grid > div { border: 1px solid #e9ebee; border-radius: 16px; padding: 18px 20px; background: #fff; }
+  .rp-method-grid h3 { font-size: 15px; margin: 0 0 8px; color: #12161a; }
+  .rp-method-grid ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14.5px; line-height: 1.55; }
+  .rp-method a { color: #12161a; text-decoration: underline; text-underline-offset: 3px; }
+
+  .rp-more { margin-top: 56px; }
+  .rp-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+
+  @media (max-width: 720px) {
+    .rp-method-grid, .rp-more-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    .rp-hero, .rp-wrap { padding-left: 0; padding-right: 0; }
+    .rp-hero { padding-top: 40px; }
+    .rp-findings { padding: 20px 18px 14px; }
+    .rp-chart { padding: 16px; }
+    .rp-highlights dd { font-size: 32px; }
+  }
 </style>
