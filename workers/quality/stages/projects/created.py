@@ -32,15 +32,16 @@ def run(ctx: Context) -> Result:
         conn.commit()  # end the read: lookups take minutes and Postgres ends idle transactions
         for i in range(0, len(rows), CHUNK):  # saved per chunk, so an interruption keeps the work done
             chunk = rows[i:i + CHUNK]
-            found = github.lookup([x["full_name"] for x in chunk], "createdAt")
+            found = github.lookup([x["full_name"] for x in chunk], "createdAt", workers=4)
+            dates = []
             for row in chunk:
                 hit = found.get(row["full_name"])
                 if not hit or not hit.get("createdAt"):
                     r.add("not_found", repo=row["full_name"])
                     continue
-                cur.execute("UPDATE repositories SET github_created_at = %s WHERE id = %s AND github_created_at IS NULL",
-                            (hit["createdAt"], row["id"]))
-                r.counts["filled"] = r.counts.get("filled", 0) + 1
+                dates.append((hit["createdAt"], row["id"]))
+            cur.executemany("UPDATE repositories SET github_created_at = %s WHERE id = %s AND github_created_at IS NULL", dates)
+            r.counts["filled"] = r.counts.get("filled", 0) + len(dates)
             conn.commit()
             ctx.log(f"{min(i + CHUNK, len(rows))}/{len(rows)}")
     finally:

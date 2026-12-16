@@ -109,6 +109,9 @@ run_step "add:videos" env VIDEO_LIMIT="$VIDEOS" bun run add:videos </dev/null
 run_step "quality: projects" bun run quality run projects --apply || true
 run_step "quality: articles" bun run quality run articles --apply || true
 run_step "quality: videos" bun run quality run videos --apply || true
+# Daily stars and forks of every published repo (repository_star_snapshots / repository_metrics):
+# the observations growth rankings and Insights trends need. About 8 minutes, GitHub GraphQL only.
+run_step "metrics: daily GitHub counts" bun run quality run projects.metrics --apply || true
 
 # --- commit the content (only content paths; your other work is untouched) ---
 CONTENT=(src/data src/content/blog public/assets workers/posts/data src/config/project-categories.json src/config/moderation.json src/config/hidden-projects.json src/config/project-overrides.json)

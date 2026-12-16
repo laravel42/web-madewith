@@ -26,14 +26,28 @@ def _query(names: list[str], fields: str) -> dict:
     return data
 
 
-def lookup(names: Iterable[str], fields: str, progress: Callable[[int, int], None] | None = None) -> dict[str, dict | None]:
+def lookup(names: Iterable[str], fields: str, progress: Callable[[int, int], None] | None = None,
+           workers: int = 1) -> dict[str, dict | None]:
+    """{name: fields or None}. `workers` > 1 sends that many GraphQL calls at a time (GitHub's
+    secondary rate limit allows a few concurrent requests; keep it at 4 or below)."""
     names = list(names)
+    chunks = [names[i:i + BATCH] for i in range(0, len(names), BATCH)]
     out: dict[str, dict | None] = {}
-    for i in range(0, len(names), BATCH):
-        chunk = names[i:i + BATCH]
+    done = 0
+
+    def one(chunk: list[str]) -> dict:
         data = _query(chunk, fields)
-        for j, n in enumerate(chunk):
-            out[n] = data.get(f"r{j}")
+        return {n: data.get(f"r{j}") for j, n in enumerate(chunk)}
+
+    if workers <= 1:
+        results = map(one, chunks)
+    else:
+        from concurrent.futures import ThreadPoolExecutor
+        pool = ThreadPoolExecutor(workers)
+        results = pool.map(one, chunks)
+    for chunk, res in zip(chunks, results):
+        out.update(res)
+        done += len(chunk)
         if progress:
-            progress(min(i + BATCH, len(names)), len(names))
+            progress(done, len(names))
     return out

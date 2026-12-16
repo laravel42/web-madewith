@@ -12,7 +12,7 @@ from __future__ import annotations
 from types import ModuleType
 
 from .articles import links as article_links, report as article_report, texts as article_texts
-from .projects import created, gallery_fit, identity, licenses, links as project_links, moderation, report as project_report, texts as project_texts
+from .projects import created, gallery_fit, metrics, identity, licenses, links as project_links, moderation, report as project_report, texts as project_texts
 from .site import crawl, gate, search
 from .videos import links as video_links, report as video_report, texts as video_texts
 
@@ -21,6 +21,7 @@ STAGES: dict[str, ModuleType] = {
     "projects.gallery-fit": gallery_fit,
     "projects.identity": identity,
     "projects.created": created,
+    "projects.metrics": metrics,
     "projects.licenses": licenses,
     "projects.texts": project_texts,
     "projects.links": project_links,
