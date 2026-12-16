@@ -15,9 +15,9 @@ import re
 import sys
 from datetime import datetime, timezone
 
-from .. import paths
-from ..judge import judge
-from .base import Context, Result
+from ... import paths
+from ...judge import judge
+from ..base import Context, Result
 
 DESCRIPTION = "explicit or malicious repos (keyword screen, Claude verdict)"
 WRITES = True
@@ -54,7 +54,7 @@ def screen(name: str, desc: str, topics: list[str]) -> str | None:
 
 
 def run(ctx: Context) -> Result:
-    r = Result("moderation")
+    r = Result("projects.moderation")
     verdicts = json.loads(paths.MODERATION.read_text()) if paths.MODERATION.exists() else {}
     cat = ctx.catalog
     first = {k: v[0] for k, v in cat.repos().items()}

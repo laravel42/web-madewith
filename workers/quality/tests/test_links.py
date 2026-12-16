@@ -1,6 +1,6 @@
-"""quality.stages.links: what happens to a site link in a generated text."""
+"""quality.linking: what happens to a site link in a generated text."""
 import _setup  # noqa: F401
-from quality.stages.links import Linker
+from quality.linking import Linker
 
 
 def linker():

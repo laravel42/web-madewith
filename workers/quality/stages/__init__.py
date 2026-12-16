@@ -1,33 +1,59 @@
-"""The pipeline's stages and named pipelines.
+"""The pipeline's stages, by what they work on, and the named pipelines.
 
 Each stage module has DESCRIPTION, WRITES (whether --apply changes anything) and run(ctx) → Result.
 
-  crawl        technical SEO crawl of the build (--check: the pre-deploy gate)
-  report       catalog, database, text and crawl quality report
-  licenses     licenses from GitHub, and text claims that contradict them
-  texts        repo-relative links and unclosed code fences in About texts
-  links        internal links through redirects or to missing pages (texts, articles, gallery copy)
-  gallery-fit  projects in a gallery whose technology they do not use (Claude)
-  moderation   explicit or malicious repos (Claude)
-  identity     real GitHub ids; repos published under an old and a current name
+  projects.*  the galleries' projects (src/data/<slug>.json, overrides, gallery copy, database)
+  articles.*  blog articles (src/content/blog)
+  videos.*    video listings and their generated text (src/data/videos, src/data/transcripts)
+  site.*      the built site as a whole (dist/)
 """
 from __future__ import annotations
 
 from types import ModuleType
 
-from . import crawl, gallery_fit, identity, licenses, links, moderation, report, texts
+from .articles import links as article_links, report as article_report, texts as article_texts
+from .projects import gallery_fit, identity, licenses, links as project_links, moderation, report as project_report, texts as project_texts
+from .site import crawl
+from .videos import links as video_links, report as video_report, texts as video_texts
 
 STAGES: dict[str, ModuleType] = {
-    "crawl": crawl, "report": report, "licenses": licenses, "texts": texts, "links": links,
-    "gallery-fit": gallery_fit, "moderation": moderation, "identity": identity,
+    "projects.moderation": moderation,
+    "projects.gallery-fit": gallery_fit,
+    "projects.identity": identity,
+    "projects.licenses": licenses,
+    "projects.texts": project_texts,
+    "projects.links": project_links,
+    "projects.report": project_report,
+    "articles.texts": article_texts,
+    "articles.links": article_links,
+    "articles.report": article_report,
+    "videos.texts": video_texts,
+    "videos.links": video_links,
+    "videos.report": video_report,
+    "site.crawl": crawl,
 }
 
-# Named pipelines: what runs together, in order.
+# Named pipelines: what runs together, in order. A pipeline can include another by name.
 PIPELINES: dict[str, list[str]] = {
-    # After the nightly publish: new repos moderated and checked, then the text fixes, then the report.
-    "nightly": ["moderation", "gallery-fit", "licenses", "texts", "links", "report"],
+    # New repos are moderated and checked first (Claude), then licenses (GitHub, new repos),
+    # mechanical text repairs and links, then the report.
+    "projects": ["projects.moderation", "projects.gallery-fit", "projects.licenses", "projects.texts",
+                 "projects.links", "projects.report"],
+    "articles": ["articles.texts", "articles.links", "articles.report"],
+    "videos": ["videos.texts", "videos.links", "videos.report"],
+    # Every content type, after the nightly publish (workers/nightly.sh).
+    "nightly": ["projects", "articles", "videos"],
+    # Fixes without model calls, every content type.
+    "fix": ["projects.licenses", "projects.texts", "projects.links", "articles.texts", "articles.links",
+            "videos.texts", "videos.links"],
     # Before an upload: the build must pass the crawl's blocking checks (run with --check).
-    "predeploy": ["crawl"],
-    # Everything that fixes content, without model calls.
-    "fix": ["licenses", "texts", "links"],
+    "predeploy": ["site.crawl"],
 }
+
+
+def expand(names: list[str]) -> list[str]:
+    """Stage names in order, pipelines (and pipelines within pipelines) expanded."""
+    out: list[str] = []
+    for n in names:
+        out += expand(PIPELINES[n]) if n in PIPELINES else [n]
+    return out

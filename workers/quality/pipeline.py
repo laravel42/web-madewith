@@ -8,7 +8,7 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 
 from . import paths
-from .stages import PIPELINES, STAGES
+from .stages import PIPELINES, STAGES, expand
 from .stages.base import Context, Result
 
 
@@ -33,7 +33,7 @@ def run_stage(name: str, ctx: Context) -> Result:
 
 
 def run(names: list[str], ctx: Context) -> list[Result]:
-    order = [s for n in names for s in (PIPELINES.get(n, [n]))]
+    order = expand(names)
     unknown = [n for n in order if n not in STAGES]
     if unknown:
         raise SystemExit(f"unknown stage(s): {', '.join(unknown)}. Stages: {', '.join(STAGES)}; pipelines: {', '.join(PIPELINES)}")

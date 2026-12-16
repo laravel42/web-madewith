@@ -12,9 +12,9 @@ from __future__ import annotations
 
 import json
 
-from .. import github, paths, rules
-from ..catalog import TEXT_FIELDS
-from .base import Context, Result
+from ... import github, paths, rules
+from ...catalog import TEXT_FIELDS
+from ..base import Context, Result
 
 DESCRIPTION = "licenses from GitHub, and text claims that contradict them"
 WRITES = True
@@ -36,7 +36,7 @@ def stored(spdx: str | None) -> str:
 
 def run(ctx: Context) -> Result:
     cat = ctx.catalog
-    r = Result("licenses")
+    r = Result("projects.licenses")
     repos = cat.repos()
     cache = load_cache()
     mode = ctx.options.get("refresh") or "new"

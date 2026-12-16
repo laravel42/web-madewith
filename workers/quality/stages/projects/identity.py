@@ -12,8 +12,8 @@ from __future__ import annotations
 
 import sys
 
-from .. import github, paths
-from .base import Context, Result
+from ... import github, paths
+from ..base import Context, Result
 
 DESCRIPTION = "real GitHub ids, and repos published under an old and a current name"
 WRITES = True
@@ -22,7 +22,7 @@ WRITES = True
 def run(ctx: Context) -> Result:
     sys.path.insert(0, str(paths.WORKERS / "projects"))
     from madewith_scraper import db
-    r = Result("identity")
+    r = Result("projects.identity")
     conn = db.connect()
     try:
         cur = conn.cursor()

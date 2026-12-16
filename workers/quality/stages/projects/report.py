@@ -1,16 +1,15 @@
-"""report: one picture of catalog quality: what is published, license coverage, what the
-classifiers decided, what published texts get wrong (rules.check) and what the last crawl found.
+"""projects.report: one picture of project quality: what is published, license coverage, what the
+classifiers decided and what published texts get wrong (rules.check).
 Every problem lists the affected records, so it can be fixed, not only counted."""
 from __future__ import annotations
 
-import json
 import sys
 from collections import Counter
 
-from .. import paths, rules
-from .base import Context, Result
+from ... import paths, rules
+from ..base import Context, Result
 
-DESCRIPTION = "catalog, database, text and crawl quality report"
+DESCRIPTION = "catalog, licenses, classifier verdicts and project text problems"
 WRITES = False
 FIELDS = ("desc", "descriptionMd", "seoTitle", "seoDescription")
 
@@ -35,16 +34,11 @@ def database() -> dict:
         conn.close()
 
 
-def last_crawl() -> dict | None:
-    runs = sorted(paths.LOGS.glob("*/*-crawl.json"))
-    return json.loads(runs[-1].read_text()) if runs else None
-
-
 def run(ctx: Context) -> Result:
     cat = ctx.catalog
     repos = cat.repos()
     first = {k: v[0] for k, v in repos.items()}
-    r = Result("report")
+    r = Result("projects.report")
     kinds = Counter(rules.license_kind(cat.effective(e).get("license")) for e in first.values())
     for key, e in first.items():
         p = cat.effective(e)
@@ -60,9 +54,6 @@ def run(ctx: Context) -> Result:
         r.items.insert(0, {"kind": "database", **db_stats})
     except Exception as e:  # noqa: BLE001
         db_stats = {"error": str(e)[:120]}
-    crawl = last_crawl()
-    if crawl:
-        r.items.insert(0, {"kind": "crawl", "at": crawl["at"], "summary": crawl["summary"], "counts": crawl["counts"]})
     texts = {k: v for k, v in r.counts.items() if k.startswith("text_")}
     r.summary = (f"{r.counts['repos']} repos on {r.counts['pages']} pages; licenses {kinds['spdx']} identified, "
                  f"{kinds['custom']} custom, {kinds['none']} none; text problems {texts or 'none'}")

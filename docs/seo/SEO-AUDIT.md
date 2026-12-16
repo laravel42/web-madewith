@@ -1,6 +1,6 @@
 # SEO audit — madewithwhat.net
 
-Baseline measured 2026-12-16 on the build deployed that day (the `crawl` stage (`workers/quality`), report `workers/logs/quality/<date>/dist-2026-12-16T0013.json`) and the published data (the `report` stage). Every finding below was checked against the code and the build; historical claims that could not be reproduced are marked.
+Baseline measured 2026-12-16 on the build deployed that day (`site.crawl` (`workers/quality`), report `workers/logs/quality/<date>/dist-2026-12-16T0013.json`) and the published data (`projects.report`). Every finding below was checked against the code and the build; historical claims that could not be reproduced are marked.
 
 ## Baseline
 

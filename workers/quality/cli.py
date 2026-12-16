@@ -1,15 +1,16 @@
 """Command line for the quality pipeline.
 
     python workers/quality list                         # stages and pipelines
-    python workers/quality run links texts              # dry run: what would change
-    python workers/quality run links texts --apply      # change it
-    python workers/quality run nightly --apply          # a named pipeline
-    python workers/quality run crawl --check            # pre-deploy gate (exit 1 on a blocking problem)
-    python workers/quality run crawl --live --sample 300
+    python workers/quality run projects                 # a pipeline, dry run: what would change
+    python workers/quality run projects --apply         # change it
+    python workers/quality run articles.links --apply   # one stage
+    python workers/quality run nightly --apply          # projects, articles and videos
+    python workers/quality run predeploy --check        # pre-deploy gate (exit 1 on a blocking problem)
+    python workers/quality run site.crawl --live --sample 300
 
-Options: --apply, --limit N, --model sonnet, --refresh new|all|none (licenses), --workers N
-(gallery-fit), --no-judge (gallery-fit: act on stored verdicts only), --check / --live / --sample /
---urls / --concurrency / --rate (crawl). Exit status 1 when a stage fails.
+Options: --apply, --limit N, --model sonnet, --refresh new|all|none (projects.licenses), --workers N
+(projects.gallery-fit), --no-judge (projects.gallery-fit: act on stored verdicts only), --check /
+--live / --sample / --urls / --concurrency / --rate (site.crawl). Exit status 1 when a stage fails.
 """
 from __future__ import annotations
 
@@ -42,10 +43,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "list":
         for name, mod in STAGES.items():
-            print(f"{name:<12} {mod.DESCRIPTION}{'' if mod.WRITES else '  (read-only)'}")
-        print()
+            print(f"{name:<22} {mod.DESCRIPTION}{'' if mod.WRITES else '  (read-only)'}")
+        print("\npipelines:")
         for name, stages in PIPELINES.items():
-            print(f"{name:<12} {' → '.join(stages)}")
+            print(f"{name:<22} {' → '.join(stages)}")
         return 0
     options = {k: getattr(args, k) for k in ("refresh", "workers", "no_judge", "check", "live", "sample", "urls", "concurrency", "rate")}
     ctx = Context(apply=args.apply, limit=args.limit, model=args.model, options=options)

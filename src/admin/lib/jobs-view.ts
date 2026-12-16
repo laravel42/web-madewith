@@ -34,15 +34,25 @@ export const JOB_SECTIONS: JobSection[] = [
     ] }],
   },
   {
-    id: "quality", title: "Quality", note: "Check and fix what the site publishes (workers/quality); each run's result is in workers/logs/quality",
-    subs: [{ label: "", rows: [
-      { ids: ["quality-fix"], name: "Fix licenses, texts and links", detail: "Wrong license claims, repo-relative and localhost links, broken fences, links through redirects or to removed projects.", badges: ["free"] },
-      { ids: ["quality-moderate"], name: "Moderation and gallery fit", detail: "New keyword matches and gallery pairs judged by Sonnet; explicit or malicious repos hidden, wrong-gallery listings removed.", badges: ["claude"] },
-      { ids: ["quality-licenses"], name: "Refresh licenses from GitHub", detail: "Every project's license looked up again (about 25 minutes).", badges: ["free"] },
-      { ids: ["quality-identity"], name: "GitHub ids and renamed duplicates", detail: "Real ids for repos that lack one; repos published under an old and a current name merged.", badges: ["free"] },
-      { ids: ["quality-report"], name: "Quality report", detail: "Catalog, database, text and crawl problems with the affected records. Changes nothing.", badges: ["free"] },
-      { ids: ["quality-crawl"], name: "Check the build", detail: "The pre-deploy gate: sitemap, canonicals, redirects and links of dist/. About 10 s.", badges: ["free"] },
-    ] }],
+    id: "quality", title: "Quality", note: "Check and fix what the site publishes, per content type (workers/quality); each run's result is in workers/logs/quality",
+    subs: [
+      { label: "Projects", rows: [
+        { ids: ["quality-projects"], name: "Projects pipeline", detail: "New projects moderated and gallery-checked by Sonnet, new licenses from GitHub, then text claims, texts and links fixed.", badges: ["claude"] },
+        { ids: ["quality-licenses"], name: "Refresh every license", detail: "Every project's license looked up again on GitHub (about 25 minutes).", badges: ["free"] },
+        { ids: ["quality-identity"], name: "GitHub ids and renamed duplicates", detail: "Real ids for repos that lack one; repos published under an old and a current name merged.", badges: ["free"] },
+      ] },
+      { label: "Articles", rows: [
+        { ids: ["quality-articles"], name: "Articles pipeline", detail: "Localhost links and broken fences repaired, internal links fixed; report on front matter and duplicate topics.", badges: ["free"] },
+      ] },
+      { label: "Videos", rows: [
+        { ids: ["quality-videos"], name: "Videos pipeline", detail: "Summaries and transcriptions repaired and their links fixed; report on missing summaries, orphans and duplicates.", badges: ["free"] },
+      ] },
+      { label: "Site", rows: [
+        { ids: ["quality-fix"], name: "Fix everything without models", detail: "Licenses, texts and links across projects, articles and videos.", badges: ["free"] },
+        { ids: ["quality-report"], name: "Quality reports", detail: "Projects, articles and videos, with the affected records. Changes nothing.", badges: ["free"] },
+        { ids: ["quality-crawl"], name: "Check the build", detail: "The pre-deploy gate: sitemap, canonicals, redirects and links of dist/. About 10 s.", badges: ["free"] },
+      ] },
+    ],
   },
   {
     id: "content", title: "Content", note: "Find, describe and publish projects, videos and articles",

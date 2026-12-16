@@ -21,9 +21,9 @@ import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
-from .. import paths
-from ..judge import judge
-from .base import Context, Result
+from ... import paths
+from ...judge import judge
+from ..base import Context, Result
 
 DESCRIPTION = "projects listed in a gallery whose technology they do not use (Claude-judged)"
 WRITES = True
@@ -132,7 +132,7 @@ def reject(rows: list[dict]) -> None:
 
 
 def run(ctx: Context) -> Result:
-    r = Result("gallery-fit")
+    r = Result("projects.gallery-fit")
     known = verdicts()
     todo = sorted((c for c in candidates(ctx) if (c["gallery"], c["repo"].lower()) not in known), key=lambda c: -c["stars"])
     if ctx.limit:

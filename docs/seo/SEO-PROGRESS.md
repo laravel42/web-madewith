@@ -30,7 +30,7 @@ No ranking or traffic change is claimed: nothing has been measured in Search Con
 - 126 clone-spam repos hidden (DQ-03); 523 wrong-gallery entries removed after a Claude Sonnet check (DQ-01). Deployed.
 
 ### 2026-12-16
-- the `crawl` stage (`workers/quality`): crawl of every built page (or a rate-limited live sample), sitemap/canonical/redirect/link/orphan/duplicate checks, JSON report; `--check` gates the nightly, admin and scheduled-article deploys.
+- `site.crawl` (`workers/quality`): crawl of every built page (or a rate-limited live sample), sitemap/canonical/redirect/link/orphan/duplicate checks, JSON report; `--check` gates the nightly, admin and scheduled-article deploys.
 - Redirects re-resolved to the repo's live primary page and flattened (SEO-01/02); `?author=` unblocked (SEO-05).
 - Sitemap survives 45,000+ URLs; gallery lastmod from content; `/blog/rss/` and the `llm` slug filter fixed (SEO-04, 13, 14).
 - JSON-LD: primary copy only, no invented author/publisher, SPDX license URL, ItemLists to canonical pages (SEO-07 to 10).
@@ -42,9 +42,9 @@ No ranking or traffic change is claimed: nothing has been measured in Search Con
 
 ### 2026-12-16 (second round, decisions taken)
 - P0-7: project URLs of repos on no gallery answer 404 (1,901 redirect pages no longer built; reversible).
-- P0-8: published slugs are frozen; the `identity` stage replaces synthetic ids with GitHub's real ones and reports renames and duplicate rows.
+- P0-8: published slugs are frozen; `projects.identity` replaces synthetic ids with GitHub's real ones and reports renames and duplicate rows.
 - P1-3: new repos need a license GitHub detects; live ones show "license: none detected" (no license file) or "license: custom" (NOASSERTION). The two are now stored apart: 1,984 licenses updated, and 560 texts whose claim about a custom license was dropped on 12-15 were restored.
-- P1-4: the `moderation` stage (keyword screen → Claude verdict → `src/config/moderation.json`), nightly; 34 of 184 candidates hidden (13 explicit, 21 malicious). Clone campaigns blocked at publish.
+- P1-4: `projects.moderation` (keyword screen → Claude verdict → `src/config/moderation.json`), nightly; 34 of 184 candidates hidden (13 explicit, 21 malicious). Clone campaigns blocked at publish.
 - P1-5/P1-7: metadata merged on upsert; both evidence formats read.
 - P1-1/P1-6: summary writer and SEO rewrites fact-checked; overrides record their source.
 - P1-2: 19 texts repaired mechanically; the license fixer now finds lowercase override keys (21 more sentences).
@@ -52,7 +52,7 @@ No ranking or traffic change is claimed: nothing has been measured in Search Con
 - P1-10: links through redirects repointed (48) and links to removed projects unlinked (8), in the site data, the API server's copy and the database.
 - P1-11: `approve.py` holds a draft that duplicates a published article (`--force` to override).
 - P1-12: article writer keeps its tools, with an untrusted-content rule.
-- Identity backfill: 18,077 real GitHub ids set. It found 181 repos published twice under an old and a current name (230 pages); the old-name copies are hidden and redirect to the current page (the `identity` stage).
+- Identity backfill: 18,077 real GitHub ids set. It found 181 repos published twice under an old and a current name (230 pages); the old-name copies are hidden and redirect to the current page (`projects.identity`).
 
 ## Still open
 

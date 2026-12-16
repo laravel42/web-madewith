@@ -102,10 +102,13 @@ fi
 run_step "add:projects" env NEW_PROJECTS_TARGET="$TARGET" ${PROJECTS:+NEW_PROJECTS_LIMIT="$PROJECTS"} ${DESCRIBE:+ENRICH_LIMIT="$DESCRIBE"} \
   CRAWL_HOURS="$CRAWL_HOURS" bun run add:projects
 run_step "add:videos" env VIDEO_LIMIT="$VIDEOS" bun run add:videos </dev/null
-# Content quality on what was just published (workers/quality, pipeline "nightly"): moderation and
-# gallery fit of new repos (Claude), licenses from GitHub for new repos, text and link repairs, and
-# the quality report. Every stage's result is in workers/logs/quality/<date>/.
-run_step "quality" bun run quality run nightly --apply || true
+# Content quality on what was just published (workers/quality), one pipeline per content type,
+# each its own step: projects (moderation and gallery fit of new repos by Claude, licenses from
+# GitHub, text claims, texts, links, report), articles and videos (texts, links, report). Every
+# stage's result is in workers/logs/quality/<date>/.
+run_step "quality: projects" bun run quality run projects --apply || true
+run_step "quality: articles" bun run quality run articles --apply || true
+run_step "quality: videos" bun run quality run videos --apply || true
 
 # --- commit the content (only content paths; your other work is untouched) ---
 CONTENT=(src/data src/content/blog public/assets workers/posts/data src/config/project-categories.json src/config/moderation.json src/config/hidden-projects.json src/config/project-overrides.json)

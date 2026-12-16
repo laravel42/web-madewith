@@ -1,6 +1,6 @@
-"""quality.stages.texts: mechanical repairs."""
+"""quality.repairs: mechanical Markdown repairs."""
 import _setup  # noqa: F401
-from quality.stages.texts import repair
+from quality.repairs import repair
 
 
 def test_relative_links_point_at_github():
