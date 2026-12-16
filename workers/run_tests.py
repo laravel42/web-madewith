@@ -11,7 +11,7 @@ import traceback
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DIRS = ["quality/tests", "projects/tests", "github/tests"]
+DIRS = ["quality/tests", "projects/tests", "github/tests", "videos/tests"]
 SKIP = {
     "test_categorize_laravel.py": "needs DATABASE_URL",
     "test_classify_engine.py": "its fixture worker/test/fixtures/golden.json no longer exists",

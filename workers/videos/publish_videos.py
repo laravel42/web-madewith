@@ -95,6 +95,33 @@ def display_description(row: dict) -> str:
     return sanitize_description(row.get("description") or "")
 
 
+DATE_FIELDS = ("publishedAt", "discoveredAt")
+
+
+def utc_iso(value: datetime | None) -> str | None:
+    """A timestamp in UTC. `.isoformat()` alone writes the database session's time zone, which
+    differs between runs (−06:00 locally, UTC in jobs) and rewrote every date on each publish."""
+    return value.astimezone(timezone.utc).isoformat() if value else None
+
+
+def same_videos(previous: list, current: list) -> bool:
+    """True when two video lists hold the same data, comparing dates by the moment they name
+    rather than by how they are written ("…T05:17:21-06:00" equals "…T11:17:21+00:00")."""
+    def norm(videos: list) -> list:
+        out = []
+        for v in videos:
+            v = dict(v)
+            for k in DATE_FIELDS:
+                if v.get(k):
+                    try:
+                        v[k] = datetime.fromisoformat(v[k]).astimezone(timezone.utc).isoformat()
+                    except (TypeError, ValueError):
+                        pass
+            out.append(v)
+        return out
+    return isinstance(previous, list) and norm(previous) == norm(current)
+
+
 def serialize(row: dict) -> dict:
     seconds = row.get("duration_seconds") or 0
     channel_id = row.get("channel_id") or ""
@@ -106,8 +133,8 @@ def serialize(row: dict) -> dict:
         "channelUrl": f"https://www.youtube.com/channel/{channel_id}" if channel_id else None,
         "url": row.get("video_url"),
         "thumbnail": row.get("thumbnail_url"),
-        "publishedAt": row["published_at"].isoformat() if row.get("published_at") else None,
-        "discoveredAt": row["discovered_at"].isoformat() if row.get("discovered_at") else None,
+        "publishedAt": utc_iso(row.get("published_at")),
+        "discoveredAt": utc_iso(row.get("discovered_at")),
         "duration": format_duration(seconds),
         "durationSeconds": seconds,
         "views": row.get("view_count") or 0,
@@ -160,10 +187,14 @@ def main() -> None:
             scraped_at = datetime.now(timezone.utc).isoformat()
             try:
                 previous = json.loads(out.read_text(encoding="utf-8"))
-                if previous.get("videoCount") == len(relevant) and previous.get("videos") == relevant:
-                    scraped_at = previous.get("scrapedAt", scraped_at)
             except (OSError, json.JSONDecodeError):
-                pass
+                previous = {}
+            if (previous.get("videoCount") == len(relevant) and previous.get("techName") == domain["techName"]
+                    and same_videos(previous.get("videos"), relevant)):
+                # Nothing changed: leave the file as it is (not even re-formatted dates).
+                print(f"= {slug:<14} {len(relevant)} videos, unchanged")
+                published += 1
+                continue
             payload = {
                 "slug": slug,
                 "techName": domain["techName"],
