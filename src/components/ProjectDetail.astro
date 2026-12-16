@@ -111,8 +111,8 @@ const chipInk = readableOn(tint(chipColor, 58, "#1a221d"), chipBg);
 const demo = project.demo;
 
 // Latest 5 releases/tags (may be empty if the repo has none).
-// "Featured on MadeWithWhat" README badge: hidden for now, flip to bring it back.
-const SHOW_BADGE = false;
+// "Featured on MadeWithWhat" README badge with its Markdown, for maintainers to add to their README.
+const SHOW_BADGE = true;
 const versions = (project.versions || []).slice(0, 5);
 const homeLabel = editorial ? "Back to gallery" : "Back to projects";
 // The category pill keeps its 13% tint on white on every shell, so its ink is
@@ -183,7 +183,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
             <h2 class="disp" style="font-size:19px; font-weight:700; color:#f1f6f2; margin:0 0 12px;"># about this project</h2>
             <div class="project-readme is-terminal" style="--readme-body:#c7d0ca;" set:html={descriptionHtml} />
           </section>
-          {SHOW_BADGE && <BadgeSnippet pageUrl={canonicalPageUrl} accent={accentText} radius="10px" dark />}
+          {SHOW_BADGE && <BadgeSnippet pageUrl={canonicalPageUrl} name={displayName} accent={accentText} radius="10px" dark />}
       </div>}
       <div class="mw-side">
         <div style="background:#101410; border:1px solid #1f2622; border-radius:10px; padding:15px; margin-bottom:16px;">
@@ -224,7 +224,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
             </div>
           )}
         </div>
-        {SHOW_BADGE && !descriptionHtml && <BadgeSnippet pageUrl={canonicalPageUrl} accent={accentText} radius="10px" dark />}
+        {SHOW_BADGE && !descriptionHtml && <BadgeSnippet pageUrl={canonicalPageUrl} name={displayName} accent={accentText} radius="10px" dark />}
       </div>
     </div>
 
@@ -299,7 +299,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
             <h2 class="disp" style="font-size:19px; font-weight:700; margin:0 0 12px;">About this project</h2>
             <div class="project-readme" style="--readme-body:#3a443f;" set:html={descriptionHtml} />
           </section>
-          {SHOW_BADGE && <BadgeSnippet pageUrl={canonicalPageUrl} accent={readableOnLight(chipColor)} radius={radius} />}
+          {SHOW_BADGE && <BadgeSnippet pageUrl={canonicalPageUrl} name={displayName} accent={readableOnLight(chipColor)} radius={radius} />}
       </div>}
       <div class="mw-side">
         <div style={`background:#fff; color:${cardInk}; border:1px solid #eef0ef; border-radius:${radius}; padding:16px; margin-bottom:16px;`}>
@@ -340,7 +340,7 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
             </div>
           )}
         </div>
-        {SHOW_BADGE && !descriptionHtml && <BadgeSnippet pageUrl={canonicalPageUrl} accent={readableOnLight(chipColor)} radius={radius} />}
+        {SHOW_BADGE && !descriptionHtml && <BadgeSnippet pageUrl={canonicalPageUrl} name={displayName} accent={readableOnLight(chipColor)} radius={radius} />}
       </div>
     </div>
 
