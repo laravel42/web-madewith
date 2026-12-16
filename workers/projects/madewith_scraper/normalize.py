@@ -210,6 +210,9 @@ def normalise(repo: dict) -> dict:
     desc = (repo.get("description") or "A project worth exploring.").strip()
     stars = (repo.get("stargazers_count") or 0)
     owner = (repo.get("owner") or {}).get("login", "unknown")
+    current = repo.get("_github_name")  # renamed or transferred: show the current owner/name
+    if current:
+        owner = current.split("/", 1)[0]
     topics = (repo.get("topics") or [])[:3]
     base = desc.rstrip(".")
     long1 = f"{base}. Maintained by {owner} on GitHub, where it has earned {stars:,} stars from the community."
@@ -251,7 +254,8 @@ def normalise(repo: dict) -> dict:
     slug = re.sub(r"(^-|-$)", "", re.sub(r"[^a-z0-9]+", "-", (repo.get("name") or "").lower())) or repo.get("name")
     return {
         "slug": slug,
-        "name": repo.get("name"),
+        "name": current.split("/", 1)[1] if current else repo.get("name"),
+        # The record's key (overrides, hidden list, frozen slug): the name it was imported under.
         "fullName": repo.get("full_name"),
         # The AI check's verdict (category_check.py), read from the drafted
         # description, over the keyword classifier's guess from GitHub text.
@@ -262,7 +266,7 @@ def normalise(repo: dict) -> dict:
         "avatar": (repo.get("owner") or {}).get("avatar_url"),
         "desc": desc,
         "demo": homepage if homepage and re.match(r"^https?://", homepage) else None,
-        "repoUrl": repo.get("html_url"),
+        "repoUrl": f"https://github.com/{current}" if current else repo.get("html_url"),
         "long1": long1,
         "long2": long2,
         "descriptionMd": description_md,

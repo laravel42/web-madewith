@@ -10,6 +10,9 @@
    With --apply the old row also records what it duplicates (metadata.duplicate_of: the current
    name, metadata.duplicate_of_id: GitHub's id), so the alias is explicit in the database, not
    only in the hidden list. Rows are never deleted.
+3. A repository published under the name it had before a rename or transfer is shown under its
+   current owner/name, with its current GitHub link. fullName (the record's key) and the page URL
+   stay as they are. The publisher does the same from now on (normalize.py, `_github_name`).
 """
 from __future__ import annotations
 
@@ -63,8 +66,23 @@ def run(ctx: Context) -> Result:
                                WHERE id = %s""", (gid, renamed, name, row["id"]))
         if ctx.apply:
             conn.commit()
+        cur.execute("""SELECT lower(full_name) AS key, COALESCE(metadata::jsonb ->> 'github_name', metadata::jsonb ->> 'duplicate_of') AS current
+                       FROM repositories WHERE COALESCE(metadata::jsonb ->> 'github_name', metadata::jsonb ->> 'duplicate_of') IS NOT NULL""")
+        current_names = {x["key"]: x["current"] for x in cur.fetchall() if x["current"] and x["current"].lower() != x["key"]}
     finally:
         conn.close()
+    for key, listings in ctx.catalog.repos().items():
+        current = current_names.get(key)
+        if not current or "/" not in current:
+            continue
+        owner, name = current.split("/", 1)
+        want = {"name": name, "author": owner, "repoUrl": f"https://github.com/{current}"}
+        if any(e.project.get(k) != v for e in listings for k, v in want.items()):
+            r.add("shown_under_old_name", repo=key, current=current)
+            if ctx.apply:
+                for e in listings:
+                    for k, v in want.items():
+                        ctx.catalog.set_field(e, k, v)
     live = ctx.catalog.live()
     merge = {old: current for old, current in duplicates.items() if old != current and old in live and current in live}
     for old, current in sorted(merge.items()):
@@ -72,5 +90,6 @@ def run(ctx: Context) -> Result:
     if ctx.apply and merge:
         ctx.catalog.hide(merge, redirect_repo=lambda e: merge[e.key])
     r.summary = (f"{r.counts.get('id_set', 0)} real ids found; {len(duplicates)} rows duplicate another; "
+                 f"{r.counts.get('shown_under_old_name', 0)} repos shown under an old name{' (now current)' if ctx.apply else ''}; "
                  f"{len(merge)} repos published under an old and a current name{' (merged)' if ctx.apply and merge else ''}")
     return r

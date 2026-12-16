@@ -14,7 +14,7 @@ WRITES = False
 FIELDS = ("desc", "descriptionMd", "seoTitle", "seoDescription")
 
 
-def database(live: set[str]) -> dict:
+def database(live: set[str], shown: dict[str, str]) -> dict:
     sys.path.insert(0, str(paths.WORKERS / "projects"))
     from madewith_scraper import db
     conn = db.connect()
@@ -36,9 +36,14 @@ def database(live: set[str]) -> dict:
         cur.execute("SELECT lower(full_name) AS name, metadata::jsonb ->> 'duplicate_of' AS of FROM repositories WHERE (metadata::jsonb ->> 'duplicate_of') IS NOT NULL")
         aliases = [x for x in cur.fetchall() if x["name"] in live and x["name"] != (x["of"] or "").lower()]
         live_alias = [x for x in aliases if (x["of"] or "").lower() in live]
-        # Published once, under the name before a rename (the current-name row has not qualified).
-        stats["published_under_old_name"] = len(aliases) - len(live_alias)
-        stats["published_under_old_name_examples"] = [f"{x['name']} → {x['of']}" for x in aliases if x not in live_alias][:25]
+        # Published once under the name before a rename and still shown with it (projects.identity
+        # shows the current name; `shown` maps a repo key to the GitHub URL its pages link to).
+        cur.execute("""SELECT lower(full_name) AS name, COALESCE(metadata::jsonb ->> 'github_name', metadata::jsonb ->> 'duplicate_of') AS of
+                       FROM repositories WHERE COALESCE(metadata::jsonb ->> 'github_name', metadata::jsonb ->> 'duplicate_of') IS NOT NULL""")
+        stale = [x for x in cur.fetchall() if x["name"] in live and x["of"] and x["name"] != x["of"].lower()
+                 and shown.get(x["name"], "").lower() != f"https://github.com/{x['of']}".lower()]
+        stats["published_under_old_name"] = len(stale)
+        stats["published_under_old_name_examples"] = [f"{x['name']} → {x['of']}" for x in stale][:25]
         cur.execute("""SELECT github_repository_id, array_agg(lower(full_name)) AS names FROM repositories
                        WHERE github_repository_id > 0 GROUP BY 1 HAVING count(*) > 1""")
         shared = [x for x in cur.fetchall() if sum(n in live for n in x["names"]) > 1]
@@ -67,7 +72,7 @@ def run(ctx: Context) -> Result:
                 "license_spdx": kinds["spdx"], "license_custom": kinds["custom"], "license_none": kinds["none"],
                 **{f"text_{k}": v for k, v in r.counts.items()}}
     try:
-        db_stats = database(set(repos))
+        db_stats = database(set(repos), {k: v[0].project.get("repoUrl") or "" for k, v in repos.items()})
         r.items.insert(0, {"kind": "database", **db_stats})
         r.counts["published_duplicate_identities"] = db_stats["published_duplicate_identities"]
         r.counts["published_under_old_name"] = db_stats["published_under_old_name"]

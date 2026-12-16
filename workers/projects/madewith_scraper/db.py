@@ -778,6 +778,11 @@ def _row_to_raw(row: dict) -> dict | None:
         raw["_generated_description"] = meta["generated_description"]
     if meta and meta.get("generated_abstract"):
         raw["_generated_abstract"] = meta["generated_abstract"]
+    # The repository's current GitHub name when it was renamed or transferred after import
+    # (projects.identity): the page shows it, while full_name stays the record's key.
+    current = (meta or {}).get("github_name") or (meta or {}).get("duplicate_of")
+    if current and "/" in current and current.lower() != str(raw.get("full_name") or "").lower():
+        raw["_github_name"] = current
     if row.get("stars_delta_30d") is not None:
         raw["_stars_delta_30d"] = int(row["stars_delta_30d"])
     # Latest repository_metrics snapshot (see _PUBLISH_COLUMNS). Only fills gaps:
