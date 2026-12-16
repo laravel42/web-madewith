@@ -98,6 +98,10 @@ def save_project(payload: dict) -> str:
     if not touched:
         raise SystemExit(f"{repo} is not in any gallery")
     entry = {**entry, **fields, "editedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")}
+    # Who wrote it: "editor" for a person in the admin, or the bulk tool and model ("fix-pages:claude"),
+    # so a model's rewrite can be told from a hand edit and regenerated later.
+    source = str(payload.get("_source") or "editor")[:80]
+    entry["_source"] = source
     if originals:
         entry["_original"] = originals
     overrides[key] = entry

@@ -13,6 +13,7 @@
  */
 import fs from "node:fs";
 import { join } from "node:path";
+import { buildRedirectMap } from "../../src/lib/redirect-map.mjs";
 
 const ROOT = new URL("../..", import.meta.url).pathname.replace(/\/$/, "");
 const DIST = join(ROOT, "dist");
@@ -45,7 +46,11 @@ const galleryFor = (path) => {
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith(".md") ? [join(d, e.name)] : []));
 let repointed = 0, unlinked = 0, files = 0;
-const projectFiles = [join(ROOT, "src", "config", "project-overrides.json"), ...catalog.map((d) => join(ROOT, "src", "data", `${d.slug}.json`)).filter((f) => fs.existsSync(f))];
+const projectFiles = [join(ROOT, "src", "config", "project-overrides.json"), ...catalog.map((d) => join(ROOT, "src", "data", `${d.slug}.json`)).filter((f) => fs.existsSync(f)),
+  // Gallery copy (footer text with links to projects), written by fix-technologies.mjs.
+  ...catalog.map((d) => join(ROOT, "src", "data", "config", `${d.slug}.json`)).filter((f) => fs.existsSync(f))];
+// Old addresses that redirect: a link to one is pointed at where it leads now.
+const redirects = buildRedirectMap(new URL(`file://${ROOT}/`));
 const blogFiles = walk(join(ROOT, "src", "content", "blog"));
 if (LIVE) {
   // Every site path linked from the texts, and each gallery a broken one could point at.
@@ -68,7 +73,12 @@ if (LIVE) {
 const SITE_LINK = /(?<!!)\[([^\]]+)\]\(((?:https?:\/\/(?:www\.)?madewithwhat\.net)?(\/[^)\s]*))\)/g;
 function fixLinks(text, changes) {
   return text.replace(SITE_LINK, (all, label, href, path) => {
+    const moved = redirects.get(path.split(/[?#]/)[0]);
+    if (moved) { repointed++; changes.push(`${path} → ${moved}`); return `[${label}](${moved})`; }
     if (exists(path)) return all;
+    // A project page that is gone: keep the name as text (a link labelled with the project to a
+    // gallery that no longer lists it would mislead).
+    if (/\/project\//.test(path)) { unlinked++; changes.push(`${path} → (text only)`); return label; }
     const to = galleryFor(path);
     if (to && exists(to)) { repointed++; changes.push(`${path} → ${to}`); return `[${label}](${to})`; }
     unlinked++; changes.push(`${path} → (text only)`);

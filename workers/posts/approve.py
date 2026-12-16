@@ -142,6 +142,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--at", help="publish time, ISO 8601 with offset (default: now)")
     ap.add_argument("--reject", action="store_true", help="delete these drafts")
     ap.add_argument("--unschedule", action="store_true", help="send scheduled articles back to the drafts")
+    ap.add_argument("--force", action="store_true", help="approve even when the draft duplicates a published article")
     args = ap.parse_args(argv)
 
     found = drafts()
@@ -188,6 +189,19 @@ def main(argv: list[str]) -> int:
         return 1
     if when.tzinfo is None:
         when = when.astimezone()
+    # The same topic twice splits search traffic between two pages (the Twenty CRM guide was
+    # written four times): a draft that duplicates a published article is held unless --force.
+    if not args.force:
+        from review import published_articles, rule_problems
+        published = published_articles()
+        dupes = []
+        for slug in args.slugs:
+            text = found[slug][-1].read_text(encoding="utf-8")
+            dupes += [f"{slug}: {p}" for p in rule_problems(text, published) if p.startswith("duplicates")]
+        if dupes:
+            print("Not approved: " + "; ".join(dupes) + ". Update the published article instead, or pass --force.",
+                  file=sys.stderr)
+            return 1
     for slug in args.slugs:
         for path in found[slug]:
             approve(path, when)

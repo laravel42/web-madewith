@@ -62,7 +62,15 @@ def named(text):
 
 
 def no_license(spdx):
-    return not spdx or spdx in ("NOASSERTION", "Other", "-", "—")
+    """No license file at all (GitHub reports none; the site stores "—")."""
+    return not spdx or spdx in ("-", "—")
+
+
+def custom_license(spdx):
+    """A license file GitHub cannot identify (NOASSERTION): custom or compound terms, e.g.
+    Gutenberg's GPL with extra notices. What the text says about it cannot be checked either way,
+    so it is left alone."""
+    return spdx in ("NOASSERTION", "Other", "OTHER")
 
 
 def statement(name, spdx, bullet):
@@ -88,6 +96,8 @@ def fix_text(text, name, spdx, short=False):
     A short field (summary, SEO description) of a project with no license only loses the adjective
     ("a GPL-licensed, community-driven tool" → "a community-driven tool"): dropping its sentence
     would leave the summary empty."""
+    if custom_license(spdx):
+        return text, []
     fam = family(spdx)
     # Only a claim about the project's own license: "Bootstrap CSS (Apache 2.0)" names a dependency's.
     wrong = lambda s: bool(CLAIM.search(s)) and bool(named(s) - ({fam} if fam else set()))
@@ -120,6 +130,12 @@ def fix_text(text, name, spdx, short=False):
                 out.append(s)
         lines.append(" ".join(out))
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip(), changed
+
+
+def ov_for(overrides: dict, full_name: str) -> dict:
+    """A project's override entry: the editor keys them by the lowercased name, older entries by
+    the name as written. (Missing the lowercase ones left every rewritten text unchecked.)"""
+    return overrides.get(full_name.lower()) or overrides.get(full_name) or {}
 
 
 def load_galleries():
@@ -171,7 +187,7 @@ def main():
         for p in d["projects"]:
             fn = p.get("fullName")
             if fn and fn not in eff:
-                eff[fn] = {**p, **overrides.get(fn, {})}
+                eff[fn] = {**p, **ov_for(overrides, fn)}
 
     if UPSTREAM:
         names = sorted(eff) if UPSTREAM == "all" else sorted(
@@ -184,10 +200,10 @@ def main():
     relicensed = {}
     for fn, q in eff.items():
         if fn in up:
-            new = up[fn] or "NOASSERTION"
-            old = q.get("license")
-            # "—" (the scraper's) and NOASSERTION both mean no license GitHub recognises: no change.
-            if new != (old or "NOASSERTION") and not (no_license(new) and no_license(old)):
+            # None = no license file ("—" on the site); NOASSERTION = a file GitHub cannot identify.
+            new = up[fn] or "—"
+            old = q.get("license") or "—"
+            if new != old and not (no_license(new) and no_license(old)):
                 relicensed[fn] = (q.get("license"), new)
     for fn, (old, new) in sorted(relicensed.items()):
         print(f"license {fn}: {old} → {new}")
@@ -204,7 +220,7 @@ def main():
             spdx = relicensed.get(fn, (None, eff.get(fn, p).get("license")))[1]
             name = eff.get(fn, p).get("name") or p.get("name") or fn
             for k in FIELDS:
-                ov = overrides.get(fn, {})
+                ov = ov_for(overrides, fn)
                 target = ov if k in ov else p
                 new, changed = fix_text(target.get(k), name, spdx, short=k != "descriptionMd")
                 if changed:

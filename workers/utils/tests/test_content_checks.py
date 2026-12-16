@@ -52,3 +52,17 @@ def test_repeated_paragraph_and_markdown():
     assert "broken_markdown" in codes("```js\nconst a = 1;\n")
     assert "bad_link" in codes("See [docs](javascript:alert(1)).")
     assert "bad_link" not in codes("See [docs](https://example.com/docs) and [home](/react/).")
+
+
+def test_custom_license_is_not_checked():
+    assert codes("Released under the GPLv2 license.", license="NOASSERTION") == []
+
+
+def test_repair_relative_links_and_fences():
+    from repair_texts import repair
+    out, _ = repair("See [setup](docs/setup.md) and ![logo](./img/logo.svg).", "https://github.com/a/b")
+    assert out == "See [setup](https://github.com/a/b/blob/HEAD/docs/setup.md) and ![logo](https://github.com/a/b/raw/HEAD/img/logo.svg)."
+    # ``` inside inline code is not a fence (uiwjs/react-md-editor)
+    text = "Supports code fences (`` ``` ``) and tables."
+    assert repair(text, "https://github.com/a/b") == (text, [])
+    assert "broken_markdown" not in codes(text)

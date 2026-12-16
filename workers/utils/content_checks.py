@@ -37,7 +37,7 @@ FAMILIES = [
 ]
 FAM_RX = [(f, re.compile(rx)) for f, rx in FAMILIES]
 CLAIM = re.compile(r"licen[cs]|released under|distributed under|available under|open[- ]source under|under the terms", re.I)
-NO_LICENSE = {"", "—", "-", "NOASSERTION", "OTHER", "NONE"}
+NO_LICENSE = {"", "—", "-", "NONE"}
 
 LEAK = re.compile(
     r"grounding source|<<<SOURCE|SOURCE>>>|\bas an ai language model\b|\bI am an ai\b|\bthe (?:prompt|task|brief) (?:asks|says|requires)|"
@@ -72,6 +72,8 @@ def sentences(text: str) -> list[str]:
 
 
 def license_problems(text: str, license: str | None) -> list[str]:
+    if (license or "").strip().upper() in ("NOASSERTION", "OTHER"):
+        return []  # a license file GitHub cannot identify: claims about it cannot be checked
     own = family(license)
     unknown = (license or "").strip().upper() in NO_LICENSE
     bad = []
@@ -114,7 +116,7 @@ def check(text: str, *, name: str = "", license: str | None = None, source: str 
         for w, n in Counter(words).most_common(3):
             if n / len(words) > 0.06 and w not in own_name:
                 problems.append(("keyword_stuffing", f"{w} ×{n} of {len(words)} words"))
-    if text.count("```") % 2:
+    if len(re.findall(r"^\s*```", text, re.M)) % 2:
         problems.append(("broken_markdown", "unclosed code fence"))
     for label, href in re.findall(r"(?<!!)\[([^\]]*)\]\(([^)]*)\)", text):
         h = href.strip().split(" ")[0]

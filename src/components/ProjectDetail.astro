@@ -162,6 +162,15 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
         <a href={`${base}/?license=${encodeURIComponent(project.license)}`} rel="nofollow" class="license-shield"
           title={health.license.summary} aria-label={`License: ${health.license.name}`}><span>license</span><span>{health.license.name}</span></a>
       )}
+      {!hasLicense && (
+        project.license?.trim() === "NOASSERTION"
+          ? <span class="license-shield is-none" title="The repository has a license file GitHub cannot match to a standard license: read its terms before reusing the code.">
+              <span>license</span><span>custom</span>
+            </span>
+          : <span class="license-shield is-none" title="GitHub detects no license in this repository. Without one, the code is not open source: reuse needs the author's permission.">
+              <span>license</span><span>none detected</span>
+            </span>
+      )}
     </div>
 
     <div class:list={["mw-split", { "no-main": !descriptionHtml }]} style="display:grid; grid-template-columns:minmax(0,2.25fr) minmax(0,1fr); gap:40px; margin-top:30px; padding-top:30px; border-top:1px solid #1f2622;">
@@ -268,6 +277,15 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
         <a href={`${base}/?license=${encodeURIComponent(project.license)}`} rel="nofollow" class="license-shield"
           title={health.license.summary} aria-label={`License: ${health.license.name}`}><span>license</span><span>{health.license.name}</span></a>
       )}
+      {!hasLicense && (
+        project.license?.trim() === "NOASSERTION"
+          ? <span class="license-shield is-none" title="The repository has a license file GitHub cannot match to a standard license: read its terms before reusing the code.">
+              <span>license</span><span>custom</span>
+            </span>
+          : <span class="license-shield is-none" title="GitHub detects no license in this repository. Without one, the code is not open source: reuse needs the author's permission.">
+              <span>license</span><span>none detected</span>
+            </span>
+      )}
     </div>
 
     <div class:list={["mw-split", { "no-main": !descriptionHtml }]} style="display:grid; grid-template-columns:minmax(0,2.25fr) minmax(0,1fr); gap:40px; margin-top:30px; padding-top:30px; border-top:1px solid #eef0ef;">
@@ -356,6 +374,8 @@ const previewVariant = isTerminal ? "terminal" : editorial ? "editorial" : "defa
   .license-shield span:first-child { background: #555; }
   .license-shield span:last-child { background: #0077bb; } /* shields.io #007ec6 is 4.4:1 under white */
   .license-shield:hover span:last-child { background: #006aa8; }
+  .license-shield.is-none span:last-child { background: #8a5a00; } /* 5.9:1 under white */
+  .license-shield.is-none:hover span:last-child { background: #8a5a00; }
   .license-shield:focus-visible { outline: 2px solid #0077bb; outline-offset: 2px; }
   /* No About text (most projects): the sidebar boxes spread across the full
      width in columns instead of leaving an empty main column. */

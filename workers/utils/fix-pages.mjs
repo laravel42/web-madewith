@@ -184,7 +184,8 @@ async function fixOne({ p, galleries, tech, siblings, saved }, say) {
   const better = !invented && grade.score > saved.score;
   if (better) {
     // Saved as graded: fitted to 60 and 160 characters (gpt-oss sometimes overshoots past the editor's 200-character cap).
-    const payload = { repo: p.fullName, desc: f.summary, descriptionMd: f.about, seoTitle: shortenTitle(f.title), seoDescription: fitDescription(f.metaDescription) };
+    const payload = { repo: p.fullName, desc: f.summary, descriptionMd: f.about, seoTitle: shortenTitle(f.title), seoDescription: fitDescription(f.metaDescription),
+      _source: `fix-pages: ${WRITER}` };
     const r = spawnSync(PY, [join(ROOT, "workers", "admin", "edit_content.py"), "project"], { input: JSON.stringify(payload), encoding: "utf8" });
     if (r.status !== 0) throw new Error(`save failed: ${(r.stderr || r.stdout).trim().split("\n").at(-1)}`);
     writeScore(ROOT, grade);

@@ -1,5 +1,6 @@
 ---
 import { safeJsonForScript } from "../../lib/json-script";
+import { fitTitle } from "../../lib/seo-text";
 import NetworkLayout from "../../layouts/NetworkLayout.astro";
 import { allVideoCards, getVideoDetail, isoDuration, slugifyVideo } from "../../lib/video-view";
 import { getTranscript, segmentTime } from "../../lib/transcripts";
@@ -35,10 +36,13 @@ const chapters = transcriptChapters.length
     }))
   : item.chapters.map((c) => ({ ...c, slug: undefined as string | undefined, description: "" }));
 
-const summaryHtml = renderArticle(transcript?.summary ?? "");
+// The page's H1 is the video title: a "# Heading" in the generated summary or transcription
+// becomes an H2 (two pages had two H1s).
+const demote = (md: string) => md.replace(/^(#{1,5})(?=\s)/gm, "#$1");
+const summaryHtml = renderArticle(demote(transcript?.summary ?? ""));
 // The transcription is one `## <chapter>` section per chapter, in order. Inject
 // each chapter's anchor id into its H2 so the floating nav links straight in.
-let transcriptionHtml = renderArticle(transcript?.transcription ?? "");
+let transcriptionHtml = renderArticle(demote(transcript?.transcription ?? ""));
 let h2Index = 0;
 transcriptionHtml = transcriptionHtml.replace(/<h2>/g, () => {
   const slug = transcriptChapters[h2Index]?.slug ?? `section-${h2Index + 1}`;
@@ -49,7 +53,9 @@ transcriptionHtml = transcriptionHtml.replace(/<h2>/g, () => {
 const site = Astro.site ?? new URL(Astro.url.origin);
 const canonical = new URL(item.href, site).href;
 const embedUrl = `https://www.youtube-nocookie.com/embed/${item.videoId}`;
-const title = `${item.title} — ${item.techName} video`;
+// The video's own title, with "— <Tech> video" only when it fits: YouTube titles run to 100+
+// characters, and search results cut titles at about 60.
+const title = fitTitle([`${item.title} — ${item.techName} video`, item.title], 65);
 // Prefer the AI-written SEO description (~500 chars) over the raw excerpt.
 const description = transcript?.seoDescription ?? item.excerpt;
 const topics = [item.techName, item.kind, item.groupLabel];

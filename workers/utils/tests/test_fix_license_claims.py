@@ -32,3 +32,9 @@ def test_short_field_keeps_its_sentence():
     # LibreNMS summary: dropping the sentence would empty the summary; only the adjective goes.
     out, _ = fix_text("LibreNMS is a GPL-licensed, community-driven monitoring system.", "LibreNMS", "—", short=True)
     assert out == "LibreNMS is a community-driven monitoring system."
+
+
+def test_custom_license_claims_are_left_alone():
+    # WordPress/gutenberg: GitHub reports NOASSERTION, the project is GPL.
+    text = "The Gutenberg project is released under the GPLv2 license."
+    assert fix_text(text, "Gutenberg", "NOASSERTION") == (text, [])

@@ -837,7 +837,10 @@ function inventedFacts(out, source, known, license) {
   const licenses = LICENSE_NAMES
     .filter((l) => new RegExp(`\\b${l}\\b`).test(claims))
     .filter((l) => (own === undefined ? !new RegExp(`\\b${l}\\b`, "i").test(source) : l !== own));
-  return [...nums, ...licenses];
+  // Text about the prompt or the model itself (same patterns as workers/utils/content_checks.py).
+  const leaks = (out.match(/grounding source|<<<SOURCE|SOURCE>>>|\bas an ai language model\b|\bthe (?:prompt|task|brief) (?:asks|says|requires)|\bhere is the (?:rewritten|requested|readme|description)\b/gi) || [])
+    .map((m) => `prompt leak: "${m}"`);
+  return [...nums, ...licenses, ...leaks];
 }
 
 // A star count rounded down to two significant figures, for "more than N GitHub stars": 459,312 →
