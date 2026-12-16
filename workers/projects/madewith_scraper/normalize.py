@@ -208,11 +208,18 @@ def normalise(repo: dict) -> dict:
     topics = (repo.get("topics") or [])[:3]
     base = desc.rstrip(".")
     long1 = f"{base}. Maintained by {owner} on GitHub, where it has earned {stars:,} stars from the community."
-    long2 = (
-        f"It's actively developed around {', '.join(topics)}, and is a solid reference for anyone building with these tools."
-        if topics
-        else "It's actively developed and a solid reference for anyone building on this stack."
-    )
+    # Only what the data shows: "actively developed" was claimed for every project, abandoned ones
+    # included. Recent pushes (within ~6 months) earn it; otherwise the line names the topics only.
+    pushed = repo.get("pushed_at") or ""
+    try:
+        recent = (datetime.now(timezone.utc) - datetime.fromisoformat(pushed.replace("Z", "+00:00"))).days <= 183
+    except ValueError:
+        recent = False
+    if topics:
+        long2 = (f"It is actively developed, with work around {', '.join(topics)}." if recent
+                 else f"Its topics on GitHub: {', '.join(topics)}.")
+    else:
+        long2 = "It is actively developed." if recent else ""
     # The LLM-written project README (workers/projects/discovery_worker.py,
     # stored in repositories.metadata and surfaced by db._row_to_raw). Rendered
     # as Markdown in the detail page's README/About block; long1/long2 stay as

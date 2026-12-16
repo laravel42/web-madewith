@@ -74,7 +74,9 @@ def statement(name, spdx, bullet):
 
 
 CLAIM = re.compile(r"licen[cs]|released under|distributed under|available under|open[- ]source under|under the terms", re.I)
-SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z*\[_(\"'`])")
+# Any sentence end followed by more text: a capital is not required ("…editor. drawDB is…" is two
+# sentences). Common abbreviations do not end a sentence.
+SENTENCE = re.compile(r"(?<!\be\.g\.)(?<!\bi\.e\.)(?<!\bvs\.)(?<!\betc\.)(?<=[.!?])\s+(?=\S)")
 BULLET = re.compile(r"^(\s*(?:[-*+]|\d+\.)\s+)")
 
 

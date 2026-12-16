@@ -107,9 +107,10 @@ LLM_MAX_RETRIES = int(os.getenv("FACTORY_MAX_RETRIES", "5"))
 # than shipping a stub.
 MIN_BODY_CHARS = int(os.getenv("FACTORY_MIN_BODY_CHARS", "6000"))
 SLUG_MAX_LEN = 180
-# FACTORY_DRAFTS=1: new articles carry "draft: true" and stay off the live site
-# until approved. The nightly job sets it.
-DRAFTS = os.getenv("FACTORY_DRAFTS", "0") == "1"
+# New articles carry "draft: true" and stay off the live site until approved
+# (workers/posts/approve.py). FACTORY_DRAFTS=0 publishes them directly, by explicit choice only:
+# hydrate-blog.mjs runs on every build, so an unreviewed article would otherwise go live with it.
+DRAFTS = os.getenv("FACTORY_DRAFTS", "1") == "1"
 GITHUB_API_VERSION = os.getenv("GITHUB_API_VERSION", "2022-11-28")
 SITE_NAME = os.getenv("SITE_NAME", "MadeWithWhat")
 SITE_URL = os.getenv("SITE_URL", "https://madewithwhat.net").rstrip("/")
