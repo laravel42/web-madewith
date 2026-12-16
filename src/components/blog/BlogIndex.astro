@@ -1,5 +1,5 @@
 ---
-import { BLOG_CATEGORIES, BLOG_CATEGORY_META, articleIndexItem, getArticles, safeJsonForScript } from "../../lib/blog";
+import { BLOG_CATEGORIES, BLOG_CATEGORY_META, articleHref, articleIndexItem, getArticles, safeJsonForScript } from "../../lib/blog";
 import BlogCardCover from "./BlogCardCover.astro";
 import NewsletterInlineForm from "../NewsletterInlineForm.astro";
 import { MW_LOGOS } from "../../lib/logos";
@@ -7,6 +7,10 @@ import { blogIndexCardHtml } from "../../lib/blog-index-card";
 import "../../styles/marquee-rows.css";
 
 const articles = getArticles().map(articleIndexItem);
+// Every article as a plain link, in the HTML: the grid shows 12 and pages the rest in the browser,
+// which left articles only reachable from other articles (or from nowhere). Articles that point
+// their canonical at another one (merged duplicates) are left out.
+const archive = getArticles().filter((a) => !a.canonical || new URL(a.canonical, "https://madewithwhat.net").pathname === articleHref(a.slug));
 const featured = articles[0];
 const featuredLogo = featured ? MW_LOGOS[featured.tech.techName] ?? "" : "";
 const categories = BLOG_CATEGORIES.filter((c) => c !== "All");
@@ -95,6 +99,13 @@ const initialGridHtml = articles
     </div>
 
     <nav data-role="blog-pager" aria-label="Pagination" hidden style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; margin-top:40px;"></nav>
+  </section>
+
+  <section aria-labelledby="blog-archive-title" class="shell-pad-x blog-archive" style="max-width:1080px; margin:0 auto; padding:10px 28px 30px; width:100%;">
+    <h2 id="blog-archive-title" class="disp" style="font-size:20px; font-weight:800; color:#12161a; margin:0 0 14px;">All articles</h2>
+    <ul style="columns:2 320px; column-gap:32px; margin:0; padding:0; list-style:none;">
+      {archive.map((a) => <li style="break-inside:avoid; padding:5px 0; font-size:14.5px; line-height:1.45;"><a href={articleHref(a.slug)} style="color:#2a3140; text-decoration:none; border-bottom:1px solid #d8dde6;">{a.title}</a></li>)}
+    </ul>
   </section>
 
   <section aria-label="Newsletter" class="shell-pad-x" style="max-width:1080px; margin:0 auto; padding:26px 28px 70px; width:100%;">

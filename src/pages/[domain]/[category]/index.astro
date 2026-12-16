@@ -4,6 +4,7 @@ import { safeJsonForScript } from "../../../lib/json-script";
 import { DOMAINS, getResolvedTheme } from "../../../config/domains";
 import { CATEGORY_META } from "../../../config/categories";
 import { canonicalUrl } from "../../../config/domain-settings";
+import { canonicalProjectPath } from "../../../lib/project-canonical";
 import { getCatalog } from "../../../lib/catalog";
 import {
   CATEGORY_PAGE_LIMIT,
@@ -99,7 +100,7 @@ const jsonLd = {
           "@type": "ListItem",
           position: i + 1,
           name: projectDisplayName(p),
-          url: canonicalUrl(theme, `${base}/project/${p.slug}/`, site),
+          url: canonicalUrl(theme, canonicalProjectPath(p, theme.slug), site),
         })),
       },
     },

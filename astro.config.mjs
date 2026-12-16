@@ -48,6 +48,12 @@ for (const g of galleries) {
   }
 }
 if (projectLastmod.size !== storedLastmod.size) lastmodChanged = true;
+// A gallery (and its category pages) changed when one of its projects last did, not at every
+// nightly scrape: scrapedAt moves even when nothing on the page is different.
+for (const g of galleries) {
+  const latest = g.projects.map((p) => projectLastmod.get(`/${g.slug}/project/${p.slug}/`)?.[1]).filter(Boolean).sort().at(-1);
+  if (latest) galleryLastmod.set(g.slug, latest);
+}
 const validDate = (v) => (v && !Number.isNaN(Date.parse(v)) ? new Date(v).toISOString() : undefined);
 
 // The catalog is a network of per-technology showcase galleries, all served from
@@ -350,13 +356,8 @@ function singleSitemap() {
         const index = new URL("sitemap-index.xml", dir);
         if (!fs.existsSync(index)) return;
         const chunks = [...fs.readFileSync(index, "utf8").matchAll(/<loc>[^<]*\/(sitemap-\d+\.xml)<\/loc>/g)].map((m) => m[1]);
-        if (chunks.length !== 1) {
-          logger.warn(`sitemap has ${chunks.length} chunks: /sitemap.xml not written, use /sitemap-index.xml`);
-          return;
-        }
         // Removed blog/video pages are redirect pages now (src/lib/content-ledger.mjs);
         // only the build knows which, so drop them from the sitemap here.
-        const chunk = new URL(chunks[0], dir);
         const redirected = new Set(
           [...readLedger(new URL("./", import.meta.url)).keys()].filter((path) => {
             try {
@@ -366,17 +367,25 @@ function singleSitemap() {
             }
           }),
         );
-        if (redirected.size) {
-          const xml = fs.readFileSync(chunk, "utf8").replace(/<url>.*?<\/url>/gs, (block) => {
-            const loc = block.match(/<loc>([^<]*)<\/loc>/)?.[1];
-            return loc && redirected.has(new URL(loc).pathname) ? "" : block;
-          });
-          fs.writeFileSync(chunk, xml);
-          logger.info(`${redirected.size} removed blog/video pages redirect and are left out of the sitemap`);
+        let urls = 0;
+        for (const name of chunks) {
+          const chunk = new URL(name, dir);
+          let xml = fs.readFileSync(chunk, "utf8");
+          if (redirected.size) {
+            xml = xml.replace(/<url>.*?<\/url>/gs, (block) => {
+              const loc = block.match(/<loc>([^<]*)<\/loc>/)?.[1];
+              return loc && redirected.has(new URL(loc).pathname) ? "" : block;
+            });
+            fs.writeFileSync(chunk, xml);
+          }
+          urls += (xml.match(/<loc>/g) || []).length;
         }
-        fs.copyFileSync(chunk, new URL("sitemap.xml", dir));
-        const urls = (fs.readFileSync(new URL("sitemap.xml", dir), "utf8").match(/<loc>/g) || []).length;
-        logger.info(`sitemap.xml written (${urls} URLs)`);
+        if (redirected.size) logger.info(`${redirected.size} removed blog/video pages redirect and are left out of the sitemap`);
+        // robots.txt names /sitemap.xml: the one chunk while everything fits in it, else the
+        // index of the chunks (a sitemap index is valid at that address too), so a catalog that
+        // outgrows 45,000 URLs keeps being submitted instead of silently dropping out.
+        fs.copyFileSync(chunks.length === 1 ? new URL(chunks[0], dir) : index, new URL("sitemap.xml", dir));
+        logger.info(`sitemap.xml written (${urls} URLs${chunks.length === 1 ? "" : `, an index of ${chunks.length} files`})`);
       },
     },
   };
@@ -390,7 +399,8 @@ export default defineConfig({
       // submit / llm), and no generated OG image endpoints.
       filter: (page) =>
         !/^\/admin(\/|$)/.test(new URL(page).pathname) &&
-        !/\/(newsletter|submit|llm)\/?$/.test(page) &&
+        // Utility pages only (/llm/, /<gallery>/newsletter/), not a project slugged "llm".
+        !/^\/(?:[^/]+\/)?(newsletter|submit|llm)\/?$/.test(new URL(page).pathname) &&
         !/\/og\.png$/.test(page) &&
         !/^\/[^/]+\/cards\/$/.test(new URL(page).pathname) &&
         // Paginated gallery lists (/<gallery>/page/2/): crawlable and linked,
@@ -398,7 +408,9 @@ export default defineConfig({
         !/^\/[^/]+\/page\/\d+\/$/.test(new URL(page).pathname) &&
         !duplicatePaths.has(new URL(page).pathname) &&
         !redirectPaths.has(new URL(page).pathname) &&
-        !new URL(page).pathname.startsWith("/author/"),
+        !new URL(page).pathname.startsWith("/author/") &&
+        // An HTML list of feed links, not content for search.
+        new URL(page).pathname !== "/blog/rss/",
       serialize(item) {
         const path = new URL(item.url).pathname;
         const gallery = path.split("/")[1];

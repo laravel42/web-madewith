@@ -44,9 +44,19 @@ export function protectDunders(md: string): string {
 }
 
 /** Render an article's Markdown to HTML, upgrading GitHub-style callouts. */
+/**
+ * Links out of model-written text carry rel="nofollow ugc": the model chose them from a README or
+ * homepage, nobody vouched for them, and a followed link would pass the page's standing to them.
+ * Links within madewithwhat.net stay followed.
+ */
+export function nofollowExternal(html: string): string {
+  return html.replace(/<a href="(https?:\/\/[^"]+)"/gi, (all, href: string) =>
+    /^https?:\/\/(www\.)?madewithwhat\.net(\/|$)/i.test(href) ? all : `<a href="${href}" rel="nofollow ugc"`);
+}
+
 export function renderArticle(md: string): string {
   if (!md?.trim()) return "";
-  const html = marked.parse(protectDunders(md), { async: false, gfm: true, breaks: false }) as string;
+  const html = nofollowExternal(marked.parse(protectDunders(md), { async: false, gfm: true, breaks: false }) as string);
   return html.replace(
     /<blockquote>\s*<p>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(?:<br\s*\/?>)?\s*/gi,
     (_m, type: string) => {

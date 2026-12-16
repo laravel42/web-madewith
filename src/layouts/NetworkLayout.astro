@@ -38,7 +38,7 @@ const ogImage = image ?? new URL("/og.png", site).href;
     <title>{pageTitle}</title>
     <meta name="description" content={metaDescription} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="MadeWithWhat" />
     <meta property="og:title" content={pageTitle} />

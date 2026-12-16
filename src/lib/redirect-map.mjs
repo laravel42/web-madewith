@@ -33,11 +33,17 @@ export function buildRedirectMap(root, galleries = loadGalleries(root), multi = 
   const map = new Map();
 
   const livePaths = new Set(galleries.flatMap((g) => g.projects.map((p) => `/${g.slug}/project/${p.slug}/`)));
+  const live = liveProjectPages(galleries, multi);
   const redirectsFile = new URL("src/data/redirects.json", root);
   if (fs.existsSync(redirectsFile)) {
     for (const [from, e] of Object.entries(JSON.parse(fs.readFileSync(redirectsFile, "utf8")))) {
       const path = from.endsWith("/") ? from : `${from}/`;
-      if (!livePaths.has(path) && e.to && e.to !== from && e.to !== path) map.set(path, e.to);
+      if (livePaths.has(path)) continue;
+      // The repository's own page wherever it is live now (its canonical gallery): a project that
+      // left one gallery, or moved twice, still lands on itself rather than on a gallery listing
+      // that does not contain it (which search engines read as a soft 404).
+      const to = (e.repo && live.get(String(e.repo).toLowerCase())) || e.to;
+      if (to && to !== from && to !== path) map.set(path, to);
     }
   }
 
@@ -74,6 +80,36 @@ export function buildRedirectMap(root, galleries = loadGalleries(root), multi = 
       to = `/${top}/?author=${encodeURIComponent(login)}`;
     }
     map.set(`/author/${encodeURIComponent(login)}/`, to);
+  }
+  return flattenChains(map);
+}
+
+/** fullName (lowercased) → the path of its canonical live page. */
+export function liveProjectPages(galleries, multi = multiGalleryRepos(galleries)) {
+  const pages = new Map();
+  for (const g of galleries) {
+    for (const p of g.projects) {
+      const repo = (p.fullName || "").toLowerCase();
+      if (!repo) continue;
+      const path = `/${g.slug}/project/${p.slug}/`;
+      const primary = multi.get(repo)?.primary;
+      if (!pages.has(repo) || primary === g.slug) pages.set(repo, path);
+    }
+  }
+  return pages;
+}
+
+/** Every redirect pointed straight at its final destination: a → b → c becomes a → c (and b → c). */
+export function flattenChains(map) {
+  for (const [from, to] of map) {
+    let dest = to;
+    const seen = new Set([from]);
+    while (map.has(dest) && !seen.has(dest)) {
+      seen.add(dest);
+      dest = map.get(dest);
+    }
+    if (seen.has(dest)) map.delete(from); // a loop: leave the page out rather than redirect forever
+    else if (dest !== to) map.set(from, dest);
   }
   return map;
 }

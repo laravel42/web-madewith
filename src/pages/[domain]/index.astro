@@ -4,6 +4,7 @@ import { DOMAINS, getResolvedTheme, type Theme } from "../../config/domains";
 import { getCatalog, rankedProjects, formatGalleryTotal, topCategoryFilters } from "../../lib/catalog";
 import { projectDisplayName } from "../../lib/preview-text";
 import { canonicalUrl } from "../../config/domain-settings";
+import { canonicalProjectPath } from "../../lib/project-canonical";
 import CatalogLayout from "../../layouts/CatalogLayout.astro";
 import Hero from "../../components/Hero.astro";
 import ProjectGrid from "../../components/ProjectGrid.astro";
@@ -44,7 +45,8 @@ const jsonLd = {
           "@type": "ListItem",
           position: i + 1,
           name: projectDisplayName(p),
-          url: canonicalUrl(theme, `/${theme.slug}/project/${p.slug}/`, site),
+          // The project's canonical page (a repo in several galleries has one primary copy).
+          url: canonicalUrl(theme, canonicalProjectPath(p, theme.slug), site),
         })),
       },
     },

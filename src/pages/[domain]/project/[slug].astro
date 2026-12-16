@@ -44,9 +44,12 @@ const jsonLd = {
       description: projectPreviewExcerpt(project),
       codeRepository: project.repoUrl,
       ...(project.langs?.length ? { programmingLanguage: project.langs.map((l) => l.name) } : {}),
-      ...(project.license ? { license: project.license } : {}),
+      // Only a license GitHub detects, as its SPDX page ("—" and NOASSERTION mean none is known).
+      ...(project.license && !/^(—|-|NOASSERTION|Other)$/.test(project.license.trim())
+        ? { license: `https://spdx.org/licenses/${project.license.trim()}.html` } : {}),
       ...(project.stack?.length ? { keywords: project.stack.join(", ") } : {}),
-      author: { "@type": "Person", name: project.author },
+      // No author: whether the owner is a person or an organisation is not in the data, and
+      // "Person" was claimed for vercel, microsoft and every other org.
       isPartOf: { "@type": "WebSite", name: `Made with ${theme.techName}`, url: galleryUrl },
     },
     {
@@ -58,10 +61,13 @@ const jsonLd = {
     },
   ],
 };
+// A copy of a project listed in several galleries points its canonical at the primary page and
+// carries no structured data of its own: otherwise each copy described the same @id differently.
+const isCanonicalCopy = canonicalPath === `/${theme.slug}/project/${project.slug}/`;
 ---
 <CatalogLayout theme={theme} active="" title={title} description={description} canonicalPath={canonicalPath}>
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={safeJsonForScript(jsonLd)} />
+    {isCanonicalCopy && <script type="application/ld+json" set:html={safeJsonForScript(jsonLd)} />}
   </Fragment>
   <ProjectDetail theme={theme} project={project} related={related} />
 </CatalogLayout>
