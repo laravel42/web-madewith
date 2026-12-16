@@ -11,6 +11,7 @@ from ..base import Context, Result
 
 DESCRIPTION = "GitHub creation dates for published repositories (fills empty values only)"
 WRITES = True
+CHUNK = 1000
 
 
 def run(ctx: Context) -> Result:
@@ -28,17 +29,20 @@ def run(ctx: Context) -> Result:
             r.counts["missing"] = len(rows)
             r.summary = f"{len(rows)} published repositories have no creation date (run with --apply to fetch them from GitHub)"
             return r
-        found = github.lookup([x["full_name"] for x in rows], "createdAt",
-                              progress=lambda i, n: ctx.log(f"{i}/{n}") if i % 2500 == 0 else None)
-        for row in rows:
-            hit = found.get(row["full_name"])
-            if not hit or not hit.get("createdAt"):
-                r.add("not_found", repo=row["full_name"])
-                continue
-            cur.execute("UPDATE repositories SET github_created_at = %s WHERE id = %s AND github_created_at IS NULL",
-                        (hit["createdAt"], row["id"]))
-            r.counts["filled"] = r.counts.get("filled", 0) + 1
-        conn.commit()
+        conn.commit()  # end the read: lookups take minutes and Postgres ends idle transactions
+        for i in range(0, len(rows), CHUNK):  # saved per chunk, so an interruption keeps the work done
+            chunk = rows[i:i + CHUNK]
+            found = github.lookup([x["full_name"] for x in chunk], "createdAt")
+            for row in chunk:
+                hit = found.get(row["full_name"])
+                if not hit or not hit.get("createdAt"):
+                    r.add("not_found", repo=row["full_name"])
+                    continue
+                cur.execute("UPDATE repositories SET github_created_at = %s WHERE id = %s AND github_created_at IS NULL",
+                            (hit["createdAt"], row["id"]))
+                r.counts["filled"] = r.counts.get("filled", 0) + 1
+            conn.commit()
+            ctx.log(f"{min(i + CHUNK, len(rows))}/{len(rows)}")
     finally:
         conn.close()
     r.summary = f"{r.counts.get('filled', 0)} creation dates stored; {r.counts.get('not_found', 0)} repositories not found on GitHub"
