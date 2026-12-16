@@ -1,0 +1,19 @@
+{
+  "//": "Rules for checking generated project text, shared by workers/quality (Python) and src/admin/api/seo.mjs (JS). Patterns are written in the subset both regex engines read the same way.",
+  "licenseFamilies": [
+    { "name": "AGPL", "spdxPrefix": "AGPL", "pattern": "\\bAGPL|GNU Affero" },
+    { "name": "LGPL", "spdxPrefix": "LGPL", "pattern": "\\bLGPL|GNU Lesser" },
+    { "name": "GPL", "spdxPrefix": "GPL", "pattern": "\\bGPL|GNU General Public" },
+    { "name": "MIT", "spdxPrefix": "MIT", "pattern": "\\bMIT(?=[- ]licen|[- ]License|\\b[^.]{0,12}\\blicen)|under (?:the |an? )?MIT\\b" },
+    { "name": "Apache", "spdxPrefix": "APACHE", "pattern": "\\bApache(?:[- ]2(?:\\.0)?\\b|[- ]licen|[- ]License)|under (?:the )?Apache\\b" },
+    { "name": "BSD", "spdxPrefix": "BSD", "pattern": "\\bBSD(?:-[234]|[- ]licen|[- ]License|[- ]style)|under (?:the |a )?BSD\\b" },
+    { "name": "MPL", "spdxPrefix": "MPL", "pattern": "\\bMPL\\b|Mozilla Public" },
+    { "name": "ISC", "spdxPrefix": "ISC", "pattern": "\\bISC(?=[- ]licen|[- ]License)|under (?:the |an )?ISC\\b" },
+    { "name": "Unlicense", "spdxPrefix": "UNLICENSE", "pattern": "\\bUnlicense\\b" },
+    { "name": "CC0", "spdxPrefix": "CC0", "pattern": "\\bCC0\\b" }
+  ],
+  "licenseClaim": "licen[cs]|released under|distributed under|available under|open[- ]source under|under the terms",
+  "noLicense": ["", "—", "-"],
+  "customLicense": ["NOASSERTION", "OTHER"],
+  "promptLeak": "grounding source|<<<SOURCE|SOURCE>>>|\\bas an ai language model\\b|\\bI am an ai\\b|\\bthe (?:prompt|task|brief) (?:asks|says|requires)|\\bI (?:cannot|can't|don't have) (?:access|browse)|\\bhere is the (?:rewritten|requested|readme|description)\\b|\\b(?:target|required) word count\\b"
+}

@@ -1,9 +1,6 @@
-"""crawl_site: page facts and the site-wide checks (sitemap, canonicals, redirects, links, orphans)."""
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from crawl_site import SITE, analyse, parse_page  # noqa: E402
+"""quality.crawler: page facts and the site-wide checks (sitemap, canonicals, redirects, links, orphans)."""
+import _setup  # noqa: F401
+from quality.crawler import SITE, analyse, parse_page
 
 
 def page(path, canonical=None, links=(), robots=None, redirect=None, title="T", h1="H"):

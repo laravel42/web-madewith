@@ -34,6 +34,17 @@ export const JOB_SECTIONS: JobSection[] = [
     ] }],
   },
   {
+    id: "quality", title: "Quality", note: "Check and fix what the site publishes (workers/quality); each run's result is in workers/logs/quality",
+    subs: [{ label: "", rows: [
+      { ids: ["quality-fix"], name: "Fix licenses, texts and links", detail: "Wrong license claims, repo-relative and localhost links, broken fences, links through redirects or to removed projects.", badges: ["free"] },
+      { ids: ["quality-moderate"], name: "Moderation and gallery fit", detail: "New keyword matches and gallery pairs judged by Sonnet; explicit or malicious repos hidden, wrong-gallery listings removed.", badges: ["claude"] },
+      { ids: ["quality-licenses"], name: "Refresh licenses from GitHub", detail: "Every project's license looked up again (about 25 minutes).", badges: ["free"] },
+      { ids: ["quality-identity"], name: "GitHub ids and renamed duplicates", detail: "Real ids for repos that lack one; repos published under an old and a current name merged.", badges: ["free"] },
+      { ids: ["quality-report"], name: "Quality report", detail: "Catalog, database, text and crawl problems with the affected records. Changes nothing.", badges: ["free"] },
+      { ids: ["quality-crawl"], name: "Check the build", detail: "The pre-deploy gate: sitemap, canonicals, redirects and links of dist/. About 10 s.", badges: ["free"] },
+    ] }],
+  },
+  {
     id: "content", title: "Content", note: "Find, describe and publish projects, videos and articles",
     subs: [
       { label: "Projects", rows: [

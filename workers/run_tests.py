@@ -11,7 +11,7 @@ import traceback
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DIRS = ["utils/tests", "projects/tests", "github/tests"]
+DIRS = ["quality/tests", "projects/tests", "github/tests"]
 SKIP = {
     "test_categorize_laravel.py": "needs DATABASE_URL",
     "test_classify_engine.py": "its fixture worker/test/fixtures/golden.json no longer exists",
@@ -26,6 +26,7 @@ def main() -> int:
                 skipped.append(f"{d}/{f.name}: {SKIP[f.name]}")
                 continue
             sys.path.insert(0, str(f.parent.parent))
+            sys.path.insert(0, str(f.parent))
             spec = importlib.util.spec_from_file_location(f"{d.replace('/', '_')}_{f.stem}", f)
             mod = importlib.util.module_from_spec(spec)
             try:

@@ -45,6 +45,17 @@ export const JOBS = {
   // workers/utils/fix-technologies.mjs: resumable; galleries with footer text scoring 80+ are skipped.
   "fill-technologies": { label: "Fill technology pages with AI: title, meta, hero and footer text", group: "Site", cmd: "bun workers/utils/fix-technologies.mjs --below 80 --workers 2",
     confirm: "Write the title tag, meta description, hero copy and footer text of every technology gallery that has no footer text or scores below 80, with Claude Opus 5.5 (Claude plan) and Gemini 3.8 Flash grading (Cursor plan)? About a minute per gallery, two at a time. A rewrite is saved only when it scores higher (or, with no footer yet, no lower)." },
+  // workers/quality: the content quality pipeline (stages: python workers/quality list).
+  "quality-fix": { label: "Quality: fix licenses, texts and links", group: "Quality", cmd: "bun run quality run fix --apply",
+    confirm: "Correct license claims, repair texts and fix internal links across project texts, articles and gallery copy?" },
+  "quality-moderate": { label: "Quality: moderation and gallery fit of new projects", group: "Quality", cmd: "bun run quality run moderation gallery-fit --apply",
+    confirm: "Judge new keyword matches and new gallery pairs with Claude Sonnet, then hide explicit or malicious repos and take projects out of galleries they do not belong to?" },
+  "quality-licenses": { label: "Quality: refresh every license from GitHub", group: "Quality", cmd: "bun run quality run licenses --refresh all --apply",
+    confirm: "Look up every project's license on GitHub (about 25 minutes, free) and correct the gallery files and text claims?" },
+  "quality-identity": { label: "Quality: GitHub ids and renamed duplicates", group: "Quality", cmd: "bun run quality run identity --apply",
+    confirm: "Store real GitHub ids for repos that lack one and merge repos published under an old and a current name?" },
+  "quality-report": { label: "Quality: report", group: "Quality", cmd: "bun run quality run report" },
+  "quality-crawl": { label: "Quality: check the build (pre-deploy gate)", group: "Quality", cmd: "bun run seo:crawl" },
   "check-categories": { label: "Check project categories with AI (next 1,000)", group: "Projects", cmd: `${PY} workers/projects/category_check.py --limit 1000` },
   "videos-scrape": { label: "Find new videos", group: "Videos", cmd: "bun run pipeline videos:scrape" },
   "videos-publish": { label: "Transcribe, summarise and publish videos", group: "Videos", cmd: "bun run pipeline videos:publish" },

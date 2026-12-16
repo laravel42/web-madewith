@@ -102,12 +102,13 @@ fi
 run_step "add:projects" env NEW_PROJECTS_TARGET="$TARGET" ${PROJECTS:+NEW_PROJECTS_LIMIT="$PROJECTS"} ${DESCRIBE:+ENRICH_LIMIT="$DESCRIBE"} \
   CRAWL_HOURS="$CRAWL_HOURS" bun run add:projects
 run_step "add:videos" env VIDEO_LIMIT="$VIDEOS" bun run add:videos </dev/null
-# Moderation of what was just published: new keyword matches are judged by Claude
-# (workers/projects/moderate.py) and explicit or malicious repos are hidden.
-run_step "moderate" bash -c "workers/.venv/bin/python workers/projects/moderate.py && workers/.venv/bin/python workers/projects/moderate.py --apply" || true
+# Content quality on what was just published (workers/quality, pipeline "nightly"): moderation and
+# gallery fit of new repos (Claude), licenses from GitHub for new repos, text and link repairs, and
+# the quality report. Every stage's result is in workers/logs/quality/<date>/.
+run_step "quality" bun run quality run nightly --apply || true
 
 # --- commit the content (only content paths; your other work is untouched) ---
-CONTENT=(src/data src/content/blog public/assets workers/posts/data src/config/project-categories.json src/config/moderation.json src/config/hidden-projects.json)
+CONTENT=(src/data src/content/blog public/assets workers/posts/data src/config/project-categories.json src/config/moderation.json src/config/hidden-projects.json src/config/project-overrides.json)
 section "commit content"
 git add -- "${CONTENT[@]}"
 if git diff --cached --quiet -- "${CONTENT[@]}"; then

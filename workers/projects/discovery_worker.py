@@ -70,7 +70,8 @@ load_dotenv(REPO_ROOT / ".env", override=True)
 sys.path.insert(0, str(BASE_DIR))
 sys.path.insert(0, str(REPO_ROOT / "workers" / "utils"))
 from content_skills import with_skills  # noqa: E402
-import content_checks  # noqa: E402  deterministic fact checks for generated text
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from quality import rules  # noqa: E402  deterministic fact checks for generated text (shared/content-rules.json)
 from madewith_scraper import db  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utils"))
 import llm_trace  # noqa: E402  every LLM call is logged with its full prompt (admin → Logs)
@@ -837,9 +838,8 @@ def generate_readme(repo: dict[str, Any], domain: dict[str, Any], client: OpenAI
             # Facts the source does not back: a license other than the repository's, an install
             # command or version the README never gives, text about the prompt itself.
             license = (repo.get("license") or {}).get("spdx_id") if isinstance(repo.get("license"), dict) else repo.get("license")
-            facts = [p for p in content_checks.check(markdown, name=repo.get("name") or "", license=license,
-                                                      source=f"{context_text}\n{json.dumps(repo.get('topics') or [])}")
-                     if p[0] in ("license_mismatch", "prompt_leak", "install_unverified", "version_unverified", "bad_link")]
+            facts = rules.blocking(rules.check(markdown, name=repo.get("name") or "", license=license,
+                                               source=f"{context_text}\n{json.dumps(repo.get('topics') or [])}"))
             if facts:
                 raise ValueError("states facts the source does not support: "
                                  + "; ".join(f"{code}: {detail}" for code, detail in facts[:4])
@@ -960,7 +960,7 @@ def generate_abstract(repo: dict[str, Any], client: OpenAI,
             if "\n" in text:
                 raise ValueError("abstract must be a single paragraph")
             license = (repo.get("license") or {}).get("spdx_id") if isinstance(repo.get("license"), dict) else repo.get("license")
-            facts = [p for p in content_checks.check(text, name=repo.get("name") or "", license=license, source=context_text)
+            facts = [p for p in rules.check(text, name=repo.get("name") or "", license=license, source=context_text)
                      if p[0] in ("license_mismatch", "prompt_leak", "version_unverified")]
             if facts:
                 raise ValueError("states facts the source does not support: "

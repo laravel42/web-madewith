@@ -1,6 +1,6 @@
 # Indexation policy
 
-What each public route tells search engines, and why. The crawler (`bun run seo:crawl`, `workers/utils/crawl_site.py --check`) fails the build check when a page breaks these rules.
+What each public route tells search engines, and why. The crawler (`bun run seo:crawl`, ``quality run predeploy --check``) fails the build check when a page breaks these rules.
 
 ## Per route
 

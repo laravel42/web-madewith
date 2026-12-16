@@ -1,41 +1,28 @@
-#!/usr/bin/env python3
 """
-Site crawler for technical SEO checks: every built page (dist/) parsed once, the link graph walked
-from the home page, and the result checked against the sitemap. Writes a machine-readable report
-(workers/logs/seo/crawl/<mode>-<date>.json) and prints a summary.
+Technical SEO crawl of the site: every built page (dist/) parsed once, the link graph walked from
+the home page and checked against the sitemap; or, live, a rate-limited HTTP sample. Used by the
+`crawl` stage (stages/crawl.py).
 
-  python3 workers/utils/crawl_site.py                       # crawl dist/ (run after `bun run build`)
-  python3 workers/utils/crawl_site.py --live --sample 300   # HTTP checks against https://madewithwhat.net
-  python3 workers/utils/crawl_site.py --live --urls urls.txt --concurrency 4 --rate 8
-  python3 workers/utils/crawl_site.py --check               # exit 1 when a sitemap/canonical/link rule fails
-
-dist mode reads files, so it costs production nothing and covers every page. Live mode checks what
-only HTTP shows (status codes, X-Robots-Tag, real redirects, response times) for a sample or a URL
-list, with a concurrency cap, a request rate limit and retries. Both modes collect the same page
-facts: status, redirect target, canonical, meta robots, title, meta description, H1s, heading
-order, internal links, JSON-LD types (and parse errors), Open Graph/Twitter tags, a content hash
-and the text length.
+Page facts: status, redirect target, canonical, meta robots, title, meta description, H1s, heading
+order, internal links (nofollow read from rel only), JSON-LD types and parse errors, Open
+Graph/Twitter tags, a content hash and the text length.
 """
 from __future__ import annotations
 
-import argparse
 import hashlib
 import html
 import json
-import os
 import re
-import sys
 import time
 import urllib.request
 from collections import Counter, defaultdict, deque
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-DIST = ROOT / "dist"
-SITE = "https://madewithwhat.net"
-OUT_DIR = ROOT / "workers" / "logs" / "seo" / "crawl"
+from . import paths
+
+DIST = paths.DIST
+SITE = paths.SITE
 
 RX = {
     "title": re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I),
@@ -387,66 +374,7 @@ def live_summary(rows: list[dict]) -> dict:
             "counts": {k: len(v) for k, v in issues.items()}, "findings": {k: v[:200] for k, v in issues.items()}}
 
 
+# Problems that fail a `crawl --check` (the pre-deploy gate).
 CHECKS = ["sitemap_missing_page", "sitemap_redirect", "sitemap_noindex", "sitemap_non_canonical", "sitemap_query_url",
           "sitemap_duplicate_url", "sitemap_over_50k_urls", "canonical_to_missing", "canonical_to_redirect", "redirect_chain",
           "broken_link_targets", "jsonld_parse_error"]
-
-
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--live", action="store_true", help="check over HTTP instead of reading dist/")
-    ap.add_argument("--urls", help="with --live: file of URLs (one per line); default: a sample of the sitemap")
-    ap.add_argument("--sample", type=int, default=200, help="with --live and no --urls: how many sitemap URLs")
-    ap.add_argument("--concurrency", type=int, default=4)
-    ap.add_argument("--rate", type=float, default=8, help="with --live: requests per second, overall")
-    ap.add_argument("--workers", type=int, default=os.cpu_count() or 4)
-    ap.add_argument("--check", action="store_true", help="exit 1 if a blocking check fails")
-    args = ap.parse_args()
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H%M")
-
-    if args.live:
-        if args.urls:
-            urls = [l.strip() for l in Path(args.urls).read_text().splitlines() if l.strip()]
-        else:
-            import random
-            sm = sitemap_urls(fetch=True)
-            random.seed(7)
-            urls = [SITE + "/", SITE + "/robots.txt"] + random.sample(sm, min(args.sample, len(sm)))
-        rows = crawl_live(urls, args.concurrency, args.rate)
-        report = {"mode": "live", "at": stamp, "summary": live_summary(rows), "rows": rows}
-        out = OUT_DIR / f"live-{stamp}.json"
-        out.write_text(json.dumps(report, indent=1))
-        s = report["summary"]
-        print(f"live: {s['checked']} URLs, status {s['status']}, p50 {s['msP50']} ms, p95 {s['msP95']} ms")
-        for k, n in s["counts"].items():
-            print(f"  {k}: {n}")
-        print(f"report: {out}")
-        return 0
-
-    if not (DIST / "index.html").exists():
-        print("No build in dist/: run `bun run build` first.", file=sys.stderr)
-        return 2
-    t0 = time.monotonic()
-    pages, sitemap, files = crawl_dist(args.workers)
-    summary = analyse(pages, sitemap, files)
-    summary["seconds"] = round(time.monotonic() - t0)
-    out = OUT_DIR / f"dist-{stamp}.json"
-    out.write_text(json.dumps(summary, indent=1))
-    print(f"dist: {summary['pages']} pages ({summary['redirectPages']} redirect pages), {summary['indexablePages']} indexable, "
-          f"{summary['sitemapUrls']} sitemap URLs, {summary['seconds']}s")
-    print(f"  kinds: {summary['pageKinds']}")
-    print(f"  click depth: {summary['clickDepth']}")
-    for k, n in sorted(summary["counts"].items()):
-        if n:
-            print(f"  {k}: {n}")
-    print(f"report: {out}")
-    failed = [k for k in CHECKS if summary["counts"].get(k)]
-    if args.check and failed:
-        print(f"FAILED: {', '.join(failed)}", file=sys.stderr)
-        return 1
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

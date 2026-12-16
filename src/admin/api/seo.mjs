@@ -819,9 +819,18 @@ const roundedDown = (n, k) => n <= k && n >= k / 2 && n >= 10 && n % (n >= 1000 
 
 // A project text may name only the repository's own license: the old text or a README can name
 // another (a dependency's, or one the project has since left), so a license found there does not count.
-const LICENSE_NAMES = ["AGPL", "LGPL", "GPL", "MIT", "Apache", "BSD", "MPL", "ISC", "Unlicense", "CC0"];
-const LICENSE_CLAIM = /licen[cs]|released under|distributed under|available under|open[- ]source under|under the terms/i;
-const licenseFamily = (spdx) => LICENSE_NAMES.find((l) => String(spdx || "").toUpperCase().startsWith(l.toUpperCase())) || null;
+// License families, what counts as a license claim and prompt leaks: shared/content-rules.json,
+// the same rules the Python quality pipeline applies (workers/quality/rules.py).
+const RULES = JSON.parse(fs.readFileSync(new URL("../../../shared/content-rules.json", import.meta.url), "utf8"));
+const LICENSE_FAMILIES = RULES.licenseFamilies.map((f) => ({ name: f.name, prefix: f.spdxPrefix, rx: new RegExp(f.pattern) }));
+const LICENSE_CLAIM = new RegExp(RULES.licenseClaim, "i");
+const PROMPT_LEAK = new RegExp(RULES.promptLeak, "gi");
+/** "spdx" (GitHub identified it), "custom" (NOASSERTION) or "none" (no license file, "—"). */
+const licenseKind = (spdx) => {
+  const s = String(spdx ?? "").trim().toUpperCase();
+  return RULES.noLicense.includes(s) ? "none" : RULES.customLicense.includes(s) ? "custom" : "spdx";
+};
+const licenseFamily = (spdx) => LICENSE_FAMILIES.find((f) => String(spdx || "").toUpperCase().startsWith(f.prefix))?.name ?? null;
 
 function inventedFacts(out, source, known, license) {
   const src = source.toLowerCase().replace(/(\d),(\d)/g, "$1$2");
@@ -830,16 +839,18 @@ function inventedFacts(out, source, known, license) {
   const text = out.replace(/\]\([^)]*\)/g, "]").replace(/https?:\/\/\S+/g, "");
   const nums = [...new Set((text.match(/\b\d[\d.,]*\d\b/g) || []).map((n) => n.replace(/,/g, "")))]
     .filter((n) => !src.includes(n) && !known.some((k) => k > 0 && (Math.abs(Number(n) - k) / k <= 0.1 || roundedDown(Number(n), k))));
-  const own = license === undefined ? undefined : licenseFamily(license);
-  // With the repository's license known, only sentences that state a license count ("integrates
-  // with Apache Kafka" is not a license claim).
-  const claims = own === undefined ? out : out.split(/(?<=[.!?])\s+|\n/).filter((s) => LICENSE_CLAIM.test(s)).join("\n");
-  const licenses = LICENSE_NAMES
-    .filter((l) => new RegExp(`\\b${l}\\b`).test(claims))
-    .filter((l) => (own === undefined ? !new RegExp(`\\b${l}\\b`, "i").test(source) : l !== own));
-  // Text about the prompt or the model itself (same patterns as workers/utils/content_checks.py).
-  const leaks = (out.match(/grounding source|<<<SOURCE|SOURCE>>>|\bas an ai language model\b|\bthe (?:prompt|task|brief) (?:asks|says|requires)|\bhere is the (?:rewritten|requested|readme|description)\b/gi) || [])
-    .map((m) => `prompt leak: "${m}"`);
+  // Licenses: with the repository's license known, a sentence stating another one (or any, when it
+  // has no license file) is invented; claims about a custom license cannot be checked. Without it,
+  // a license named nowhere in the source is.
+  let licenses = [];
+  if (license === undefined) {
+    licenses = LICENSE_FAMILIES.filter((f) => f.rx.test(out) && !f.rx.test(source)).map((f) => f.name);
+  } else if (licenseKind(license) !== "custom") {
+    const own = licenseFamily(license);
+    const claims = out.split(/(?<=[.!?])\s+|\n/).filter((s) => LICENSE_CLAIM.test(s)).join("\n");
+    licenses = LICENSE_FAMILIES.filter((f) => f.rx.test(claims) && (licenseKind(license) === "none" || f.name !== own)).map((f) => f.name);
+  }
+  const leaks = (out.match(PROMPT_LEAK) || []).map((m) => `prompt leak: "${m}"`);
   return [...nums, ...licenses, ...leaks];
 }
 
@@ -860,7 +871,7 @@ export async function fixProject(root, repo, current, score, opts = {}) {
   const facts = {
     name: current.name || p.name, repository: p.fullName, author: p.author, stars: p.stars,
     // The license GitHub detects in the repository, the only one the text may name.
-    license: p.license && !/^(—|-|NOASSERTION|Other)$/.test(p.license) ? p.license : "none detected: do not name a license",
+    license: { spdx: p.license, custom: "a custom license GitHub cannot identify: do not name one", none: "none detected: do not name a license" }[licenseKind(p.license)],
     languages: (p.langs || []).map((l) => l.name), topics: p.topics || [], homepage: p.demo || null,
     // The month of the last push, not the site's relative "6 days ago": a relative date in the text
     // would be wrong a week later (and the date check below holds such a rewrite back).
