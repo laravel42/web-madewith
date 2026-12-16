@@ -32479,59 +32479,6 @@
       "addedAt": "2026-07-15T22:28:32.342322+00:00"
     },
     {
-      "slug": "express-env-example",
-      "name": "express-env-example",
-      "fullName": "kelyvin/express-env-example",
-      "category": "Templates",
-      "relation": "built",
-      "stars": 130,
-      "author": "kelyvin",
-      "avatar": "https://avatars.githubusercontent.com/u/1530102?u=c920abbab7972e11134e345f3e20673cfb4438b2&v=4",
-      "desc": "Kelvicthrust/express-env-example is a well-architected Express environment designed for scalable Node.js applications, demonstrating modular routing, middleware composition, and best practices for production readiness.",
-      "demo": "https://goo.gl/HTvl4X",
-      "repoUrl": "https://github.com/kelyvin/express-env-example",
-      "long1": "A sample express environment that is well architected for scale. Read about it here:. Maintained by kelyvin on GitHub, where it has earned 130 stars from the community.",
-      "long2": "Its topics on GitHub: nodejs, express, expressjs.",
-      "descriptionMd": "# Introduction\nexpress-env-example is a Node.js starter template that demonstrates how to organize an Express-based application into clear, testable modules. The project shows a clean folder hierarchy with separate `app` and `server` directories, keeping view logic apart from server logic. It provides a sample routing architecture inspired by MVC patterns used in .NET Web API, illustrating controllers, services, and route configuration as distinct responsibilities.\n\nThe template is aimed at developers who want to avoid the common anti-pattern of monolithic Express files that mix middleware, authentication, API routes, view rendering, and error handling into one large script. By following this structure, teams can write unit tests for individual routes without pulling in unrelated code, simplify refactoring, and maintain a scalable codebase as new features grow.\n\n# Key Features\n- **Modular folder layout** – `app/` contains front-end assets and UI components, while `server/` holds all back-end logic. This separation reduces coupling between client and server code.\n- **Controller–service pattern** – Routes delegate request handling to controllers, which in turn call services for business logic. This mirrors the clear responsibilities seen in mature frameworks like ASP.NET MVC/Web API.\n- **Explicit route configuration** – A dedicated routing module registers endpoints, keeping the main entry point (`index.js`) focused solely on starting the server.\n- **Example authentication flow** – The template includes a Facebook OAuth example that shows how to set up passport strategies, issue JWTs, and store tokens in HTTP-only cookies.\n- **GraphQL integration** – A `/graphql` endpoint demonstrates how to plug in `express-graphql`, passing request context to the schema resolver.\n- **Server-side rendering stub** – An example route renders a React component to static markup, illustrating how to integrate view rendering with Express while keeping it isolated from API logic.\n- **Pretty error handling** – Errors are caught by middleware that uses PrettyError for readable stack traces and renders an error page using the same React renderer as normal pages.\n- **Database sync placeholder** – The template shows a `models.sync()` call before launching the server, indicating where ORM initialization would occur.\n\nThese features collectively provide a blueprint for building maintainable Express applications that separate concerns, enable unit testing, and follow proven architectural patterns.",
-      "stack": [
-        "JavaScript",
-        "Node",
-        "Express",
-        "Expressjs",
-        "Routing"
-      ],
-      "updated": "9 years ago",
-      "pushedAt": "2018-03-14T00:38:30+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "JavaScript",
-          "pct": 93,
-          "size": 0
-        },
-        {
-          "name": "HTML",
-          "pct": 7,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "nodejs",
-        "express",
-        "expressjs",
-        "routing",
-        "guide",
-        "example",
-        "routes",
-        "server"
-      ],
-      "forks": 48,
-      "issues": 1,
-      "watchers": 14,
-      "addedAt": "2026-07-15T22:28:32.342322+00:00"
-    },
-    {
       "slug": "plantrecog",
       "name": "PlantRecog",
       "fullName": "sarthakpranesh/PlantRecog",
@@ -33073,79 +33020,6 @@
       "forks": 8,
       "issues": 9,
       "watchers": 6,
-      "addedAt": "2026-07-15T22:28:32.342322+00:00"
-    },
-    {
-      "slug": "http-middleware",
-      "name": "http-middleware",
-      "fullName": "mswjs/http-middleware",
-      "category": "Testing",
-      "relation": "built",
-      "stars": 126,
-      "author": "mswjs",
-      "avatar": "https://avatars.githubusercontent.com/u/64637271?v=4",
-      "desc": "Serve turns Mock Service Worker handlers into an HTTP server, letting you spawn a standalone server or plug them as middleware into Express, Hono, or Fastify. It translates HTTP, GraphQL, and WebSocket mocks automatically for local testing or integration.",
-      "demo": "https://npm.im/@mswjs/http-middleware",
-      "repoUrl": "https://github.com/mswjs/http-middleware",
-      "long1": "Spawn an HTTP server from your request handlers or apply them to an existing server using a middleware. Maintained by mswjs on GitHub, where it has earned 126 stars from the community.",
-      "long2": "Its topics on GitHub: msw, http, server.",
-      "descriptionMd": "# Introduction\nServe is a library that turns Mock Service Worker (MSW) handlers into an actual HTTP server. It lets you spawn a standalone server or apply the same handlers as middleware to existing Express, Hono, or Fastify applications. Serve is designed for developers who need to run MSW mocks outside of the browser, such as when testing with curl, integrating with non-JavaScript services, or building Dockerized workflows.\n\n# Key Features\n- **Reuse existing MSW definitions** – Convert HTTP, GraphQL, and WebSocket mocks into server-side handlers automatically.  \n- **Standalone mode** – Spin up a local HTTP server that listens on any port you choose, exposing the same API surface as your production service.  \n- **Middleware integration** – Attach MSW handlers to Express, Hono, or Fastify servers without rewriting routes.  \n- **Cross-language compatibility** – Because Serve runs in Node.js, it can be called from scripts written in other languages that make HTTP requests against the mock server.  \n- **Docker friendly** – The server can be containerized and used as part of a multi-service architecture for integration testing or development.\n\n# Use Cases\n- **Local API exploration** – Run `serve` to expose your MSW handlers, then curl or use Postman to inspect responses directly from the command line.  \n- **Non-JavaScript clients** – A Go or Python application can point its HTTP client at the Serve instance to receive deterministic mock responses during integration tests.  \n- **Complex application stacks** – In a Docker Compose setup, one service can host the mock server while others consume it, allowing end-to-end testing without needing a full production backend.  \n- **Continuous integration pipelines** – Spin up Serve in a CI job to provide stable API mocks for test suites that rely on external services.",
-      "stack": [
-        "TypeScript",
-        "Msw",
-        "Http",
-        "Server",
-        "Express"
-      ],
-      "updated": "1 year ago",
-      "pushedAt": "2025-06-11T14:44:04+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "TypeScript",
-          "pct": 95,
-          "size": 0
-        },
-        {
-          "name": "JavaScript",
-          "pct": 5,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/mswjs/http-middleware/releases/tag/v0.10.3",
-          "name": "v0.10.3"
-        },
-        {
-          "url": "https://github.com/mswjs/http-middleware/releases/tag/v0.10.2",
-          "name": "v0.10.2"
-        },
-        {
-          "url": "https://github.com/mswjs/http-middleware/releases/tag/v0.10.1",
-          "name": "v0.10.1"
-        },
-        {
-          "url": "https://github.com/mswjs/http-middleware/releases/tag/v0.10.0",
-          "name": "v0.10.0"
-        },
-        {
-          "url": "https://github.com/mswjs/http-middleware/releases/tag/v0.9.2",
-          "name": "v0.9.2"
-        }
-      ],
-      "topics": [
-        "msw",
-        "http",
-        "server",
-        "express",
-        "request",
-        "handler",
-        "middleware"
-      ],
-      "forks": 13,
-      "issues": 6,
-      "watchers": 2,
       "addedAt": "2026-07-15T22:28:32.342322+00:00"
     },
     {
@@ -50296,69 +50170,6 @@
       ],
       "forks": 32,
       "watchers": 3,
-      "addedAt": "2026-07-15T22:28:32.342322+00:00"
-    },
-    {
-      "slug": "study-track",
-      "name": "Study-Track",
-      "fullName": "codeXsidd/Study-Track",
-      "category": "Apps",
-      "relation": "built",
-      "stars": 70,
-      "author": "codeXsidd",
-      "avatar": "https://avatars.githubusercontent.com/u/179855721?u=0f1fbfc4f08c3ba8d0643caf623e8d8b1841ca5c&v=4",
-      "desc": "Studivexa is an AI-powered productivity workspace for students and developers that offers gamified learning, a deep focus room, smart CodeInsight AI assistance, and analytics to track progress.",
-      "demo": "https://studytrack-hub.vercel.app/",
-      "repoUrl": "https://github.com/codeXsidd/Study-Track",
-      "long1": "🚀 An ultra-premium, AI-powered productivity workspace for students and all developers. Features gamified learning, smart CodeInsight AI, deep focus rooms, and analytics. Maintained by codeXsidd on GitHub, where it has earned 70 stars from the community.",
-      "long2": "Its topics on GitHub: ai-tutor, codeinsight, express.",
-      "descriptionMd": "# Introduction\n\nStudivexa is an AI-powered productivity workspace designed for students and developers who want to manage study tasks, track habits, and stay focused in one place. The platform combines a modern React front end with a Node.js/Express API that stores data in MongoDB Atlas. By integrating Google Gemini AI, Studivexa offers intelligent task breakdowns, daily briefings, flashcards, and an AI tutor that can answer questions while you work. Users can create study plans, monitor progress through heatmaps and habit trackers, and earn gamified rewards such as XP points and streak badges.\n\n# Key Features\n\n- **AI Task Breakdown** – Gemini AI converts large study goals into 15-30 minute subtasks automatically.\n- **Daily Briefing & Quick Actions** – A personalized start-of-day summary with one-click actions to jump straight into work.\n- **Procrastination Simulator** – AI-generated narratives that illustrate the consequences of delaying tasks, encouraging immediate action.\n- **Flashcards & Quizzes** – Interactive testing material generated from user notes and study content.\n- **AI Tutor Chat** – Real-time explanations, code debugging help, and analogies while in the Focus Room.\n- **GPA/CGPA Analytics** – Multi-semester performance tracking with live progression charts and predictive GPA calculations.\n- **Habit Builder & Mastery Roadmap** – Visual tools to create 7-day routines, track monthly progress, and map long-term learning goals.\n- **Pomodoro Timer with XP Rewards** – Focused work cycles that reward completion with experience points.\n- **Portfolio & Certificates Hub** – Central location for hosting academic achievements and project showcases.\n- **Deep Focus Room** – Distraction-free workspace featuring background ambience and an integrated AI tutor.\n\n# Ecosystem and Community\n\nStudivexa’s architecture relies on a React (Vite) front end styled with Tailwind CSS, routing via React Router V6, and data visualization through Chart.js. The backend is built with Node.js and Express, connecting to MongoDB Atlas for secure storage of tasks, grades, habits, and encrypted user data. Google Generative AI SDK (`@google/genai`) powers the Gemini features, while JWT authentication secures user sessions. Deployment is split between Vercel for the front end and Render for the backend API.\n\n# Use Cases\n\n- **Student Planning** – Create a daily study schedule, break down assignments, and track completion with visual heatmaps.\n- **Habit Formation** – Build consistent study routines using the habit builder and receive streak rewards.\n- **Learning Reinforcement** – Generate flashcards from notes to test understanding before exams.\n- **Academic Performance Tracking** – Monitor GPA trends, predict required grades for target CGPA, and adjust study plans accordingly.",
-      "stack": [
-        "JavaScript",
-        "Ai Tutor",
-        "Codeinsight",
-        "Express",
-        "Gamification"
-      ],
-      "updated": "7 months ago",
-      "pushedAt": "2026-05-06T09:26:42+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "JavaScript",
-          "pct": 98,
-          "size": 0
-        },
-        {
-          "name": "CSS",
-          "pct": 2,
-          "size": 0
-        },
-        {
-          "name": "HTML",
-          "pct": 0,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/codeXsidd/Study-Track/releases/tag/v1.0.0",
-          "name": "v1.0.0"
-        }
-      ],
-      "topics": [
-        "ai-tutor",
-        "codeinsight",
-        "express",
-        "gamification",
-        "gemini-ai",
-        "mongodb",
-        "nodejs",
-        "productivity",
-        "react",
-        "web-development"
-      ],
-      "forks": 1,
       "addedAt": "2026-07-15T22:28:32.342322+00:00"
     },
     {

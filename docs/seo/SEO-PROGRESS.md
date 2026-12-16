@@ -52,6 +52,7 @@ No ranking or traffic change is claimed: nothing has been measured in Search Con
 - P1-10: links through redirects repointed (48) and links to removed projects unlinked (8), in the site data, the API server's copy and the database.
 - P1-11: `approve.py` holds a draft that duplicates a published article (`--force` to override).
 - P1-12: article writer keeps its tools, with an untrusted-content rule.
+- Identity backfill: 18,077 real GitHub ids set. It found 181 repos published twice under an old and a current name (230 pages); the old-name copies are hidden and redirect to the current page (`merge_renamed.py`).
 
 ## Still open
 

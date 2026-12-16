@@ -60618,80 +60618,6 @@
       "addedAt": "2026-09-06T02:26:41.225231+00:00"
     },
     {
-      "slug": "chanx",
-      "name": "chanx",
-      "fullName": "huynguyengl99/chanx",
-      "category": "Libraries",
-      "relation": "built",
-      "stars": 156,
-      "author": "huynguyengl99",
-      "avatar": "https://avatars.githubusercontent.com/u/49433085?u=7b626115686c5d97a2a32a03119f5300e425cc9f&v=4",
-      "desc": "chanx provides typed WebSocket APIs for Python that route messages by type, validate them with Pydantic, broadcast to groups, generate AsyncAPI documentation, and produce typed clients in TypeScript, Python, and Go for use with Django Channels or any ASGI framework.",
-      "demo": null,
-      "repoUrl": "https://github.com/huynguyengl99/chanx",
-      "long1": "A batteries-included WebSocket framework for Django Channels, FastAPI, and ASGI-based applications. Maintained by huynguyengl99 on GitHub, where it has earned 156 stars from the community.",
-      "long2": "It is actively developed, with work around django, django-channels, fastapi.",
-      "descriptionMd": "# Introduction\nchanx is a Python library that provides typed WebSocket APIs for asynchronous frameworks such as Django Channels, FastAPI, and Starlette. By defining each message as a Pydantic model with a literal action field, chanx routes incoming JSON to the appropriate handler without manual if/elif chains. The framework validates every payload before execution, returning structured errors for invalid data. Developers can write one consumer class that runs on any ASGI stack by changing only the import path.\n\n# Key Features\n- **Typed message handling** – Each WebSocket event is a Pydantic model; handlers accept typed arguments and return typed responses.\n- **Automatic routing** – Incoming JSON is dispatched to the handler whose argument type matches the `action` literal, eliminating boilerplate routing code.\n- **Group broadcasting** – Handlers can broadcast messages to predefined groups or topics via the channel layer, supporting real-time updates across multiple clients.\n- **AsyncAPI documentation** – chanx generates an AsyncAPI 3.0 spec from your handlers and serves an interactive docs page that reflects the actual contract of your API.\n- **Typed client generation** – From the same spec, `chanx-js` produces Python or TypeScript clients with React, Vue, Svelte, and Solid bindings, ensuring type safety on both server and client sides.\n- **Framework agnostic consumer** – A single consumer class can be used in Django Channels (`chanx.channels.websocket`) or FastAPI/Starlette (`chanx.fast_channels.websocket`); only the import changes.\n- **Testing utilities** – Built-in communicators for both frameworks and authenticators that reuse Django REST Framework permission classes simplify unit tests.\n\n# Ecosystem and Community\nchanx integrates with:\n- **Django Channels** via `chanx.channels.websocket.AsyncJsonWebsocketConsumer`\n- **FastAPI / Starlette** via `chanx.fast_channels.websocket.AsyncJsonWebsocketConsumer`\n- **Pydantic** for data validation\n- **AsyncAPI 3.0** for spec generation\n- **chanx-js** for client code in Python and TypeScript\n\nDocumentation, tutorials, and quick-start guides are available on the project website, covering chat applications, AI streaming, background jobs, and testing strategies.\n\n# Use Cases\nDevelopers use chanx to build:\n- Real-time chat rooms where messages are broadcast to group members.\n- AI streaming services that push incremental responses over WebSockets.\n- Background job systems that notify clients of progress via typed notifications.\n- End-to-end test suites for WebSocket consumers across Django and FastAPI stacks.",
-      "stack": [
-        "Python",
-        "Django",
-        "Django Channels",
-        "Fastapi",
-        "Websocket"
-      ],
-      "updated": "4 months ago",
-      "pushedAt": "2026-08-06T11:04:18+00:00",
-      "license": "NOASSERTION",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 84,
-          "size": 0
-        },
-        {
-          "name": "HTML",
-          "pct": 15,
-          "size": 0
-        },
-        {
-          "name": "JavaScript",
-          "pct": 1,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/huynguyengl99/chanx/releases/tag/v2.9.0",
-          "name": "v2.9.0"
-        },
-        {
-          "url": "https://github.com/huynguyengl99/chanx/releases/tag/v2.8.1",
-          "name": "v2.8.1"
-        },
-        {
-          "url": "https://github.com/huynguyengl99/chanx/releases/tag/v2.8.0",
-          "name": "v2.8.0"
-        },
-        {
-          "url": "https://github.com/huynguyengl99/chanx/releases/tag/v2.7.1",
-          "name": "v2.7.1"
-        },
-        {
-          "url": "https://github.com/huynguyengl99/chanx/releases/tag/v2.7.0",
-          "name": "v2.7.0"
-        }
-      ],
-      "topics": [
-        "django",
-        "django-channels",
-        "fastapi",
-        "websocket"
-      ],
-      "forks": 5,
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:31.247234+00:00"
-    },
-    {
       "slug": "python-diango-web",
       "name": "python-diango-web",
       "fullName": "youlaitech/python-diango-web",
@@ -115495,58 +115421,6 @@
         "github-actions",
         "github-actions-docker",
         "django-docker"
-      ],
-      "addedAt": "2026-09-06T02:26:41.225231+00:00"
-    },
-    {
-      "slug": "python-backend-examples",
-      "name": "python-backend-examples",
-      "fullName": "taptorestart/python-backend-examples",
-      "category": "Examples",
-      "relation": "listed",
-      "stars": 54,
-      "author": "taptorestart",
-      "avatar": "https://avatars.githubusercontent.com/u/72000500?u=22960897448dbf8bab63a2fbef669566e0004c39&v=4",
-      "desc": "Python Back-end Examples offers minimal to advanced sample projects for Flask, FastAPI, Django and Django REST Framework, covering routing, ORM, authentication, file uploads, testing, deployment, and integrations such as Redis and MySQL.",
-      "demo": null,
-      "repoUrl": "https://github.com/taptorestart/python-backend-examples",
-      "long1": "Flask, FastAPI, Django, DRF. Maintained by taptorestart on GitHub, where it has earned 54 stars from the community.",
-      "long2": "Its topics on GitHub: django, python, flask.",
-      "descriptionMd": "# Introduction\nPython-Backend-Examples is a curated collection of lightweight Python back-end projects that demonstrate common patterns and best practices across several popular frameworks. The repository provides ready-to-run samples for Flask, FastAPI, Django, Django REST Framework (DRF), gRPC, Kafka, Docker, and testing utilities. It serves developers who want quick reference implementations or learning material for building APIs, web services, and event-driven applications in Python.\n\n# Key Features\n- **Multi-framework coverage** – Each framework has a minimal example plus advanced variations that illustrate routing, authentication, ORM usage, file handling, and deployment.\n- **Clear folder structure** – Projects are organized by technology (e.g., `flask`, `fastapi`, `django`) and further subdivided into functional categories such as “Minimal”, “ORM”, or “Testing”.\n- **Real-world integrations** – Examples include FastAPI with SQLite/ MySQL ORM, OAuth2 flows with JWT tokens, Redis caching, Celery workers in Django, and Kafka producers/consumers.\n- **Documentation links** – Every example is linked to the official framework guide (e.g., FastAPI tutorial, Flask minimal) so readers can dive deeper into concepts.\n- **Docker support** – A dedicated Docker example shows how to run a cron job inside a container, illustrating deployment patterns.\n\n# Ecosystem and Community\nThe repository references several well-known open-source projects that use the showcased frameworks:\n- **Flask** – Apache Airflow demonstrates large-scale usage of Flask.\n- **FastAPI** – The official FastAPI documentation is linked for each example, providing a direct path to deeper learning resources.\n- **Django** – Projects such as djangoproject.com, django-cms, django-oscar, django-shop, and saleor are listed, illustrating Django’s presence in content management, e-commerce, and community sites.\n- **DRF** – CVAT, Label Studio, and a personal forms project show how DRF powers computer vision annotation tools and form handling services.\n- **gRPC** – A simple message server/client example illustrates gRPC’s role in microservice communication.\n- **Kafka** – The Kafka Python client example demonstrates event streaming with a producer/consumer pair.\n\n# Use Cases\n- **API prototyping** – FastAPI minimal, Flask minimal, and Django minimal examples provide quick back-end prototypes for RESTful services.\n- **Authentication flows** – FastAPI OAuth2 with JWT and password hashing examples show how to secure endpoints.\n- **Database integration** – ORM examples in Flask, FastAPI (SQLite/MySQL), and Django illustrate model definition, migrations, and query usage.\n- **Background processing** – The Django Celery worker example demonstrates task queues for asynchronous work.\n- **Event streaming** – Kafka producer/consumer sample is useful for building event-driven architectures.\n- **Testing** – REST API end-to-end tests with `requests` and CORS testing in Flask help validate service behavior.",
-      "stack": [
-        "Django",
-        "Python",
-        "Flask",
-        "Orm"
-      ],
-      "updated": "4 years ago",
-      "pushedAt": "2023-05-27T00:33:12+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "Python",
-          "pct": 92,
-          "size": 0
-        },
-        {
-          "name": "HTML",
-          "pct": 6,
-          "size": 0
-        },
-        {
-          "name": "JavaScript",
-          "pct": 2,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "django",
-        "python",
-        "flask",
-        "orm",
-        "fastapi",
-        "backend"
       ],
       "addedAt": "2026-09-06T02:26:41.225231+00:00"
     },

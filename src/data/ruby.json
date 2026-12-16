@@ -803,63 +803,6 @@
       "addedAt": "2026-12-07T18:22:24.144429+00:00"
     },
     {
-      "slug": "trip-rb",
-      "name": "trip.rb",
-      "fullName": "1robertrb/trip.rb",
-      "category": "Libraries",
-      "relation": "built",
-      "stars": 71,
-      "author": "1robertrb",
-      "avatar": "https://avatars.githubusercontent.com/u/8934693?u=f0872a213e08e7acf3e542b71501061cde8cd1fb&v=4",
-      "desc": "Trip is a Ruby library that runs code inside a Fiber while tracing execution with TracePoint. It can pause on specified events and resume, allowing inspection of bindings during pauses.",
-      "demo": null,
-      "repoUrl": "https://github.com/1robertrb/trip.rb",
-      "long1": "A concurrent tracer that can pause and resume code. Maintained by 1robertrb on GitHub, where it has earned 71 stars from the community.",
-      "long2": "Its topics on GitHub: ruby, fiber, fibers.",
-      "descriptionMd": "# Introduction\n\nTrip is a concurrent tracer for Ruby that uses TracePoint to capture method call, return, and raise events while executing a block of code. It allows developers to pause execution at specific points, inspect the binding where an event occurred, and resume from there. Trip targets Ruby programmers who need fine-grained control over program flow during debugging or analysis.\n\n# Key Features\n\n- **Fiber-based execution** – Trip runs the traced block inside a Fiber, enabling it to yield control back to the caller whenever a pause condition is met.\n- **Custom pause conditions** – `Trip#pause_when` accepts a block that receives an event object; only events that satisfy the block cause a pause. This lets users filter by method name, file path, or any other attribute of the event.\n- **Event filtering at start** – The first argument to `Trip.new` specifies which TracePoint events (e.g., `:call`, `:return`, `:raise`) should be monitored. Passing `\"*\"` includes all events.\n- **Binding inspection and evaluation** – When paused, the current binding is exposed through the event object, allowing code execution or variable inspection in that context (`event.binding.eval`).\n- **IRB integration for exceptions** – Trip can pause on `:raise` events and launch an IRB session inside the exception’s binding, facilitating interactive debugging.\n- **Array export of events** – `Trip#to_a` runs a full trace and returns an array of `Trip::Event` objects, useful for post-hoc analysis such as counting require calls.\n\n# Ecosystem and Community\n\nTrip is distributed as a RubyGem. The project’s source code is hosted on GitHub and GitLab under the BSD Zero Clause license, which permits unrestricted use and modification. Documentation is available through the README and the Trip::Event API reference at https://0x1eef.github.io/x/trip.rb/Trip/Event.html. No additional plugins or integrations are listed in the repository.\n\n# Use Cases\n\n- **Debugging method calls** – By pausing on `:call` events from a specific file, developers can step through network requests made by `Net::HTTP`, inspecting arguments and return values.\n- **Tracing require activity** – Using `Trip.new(%i[call]) { require \"pry\" }` with `pause_when` set to the `require` method allows counting how many times files are loaded during a program’s startup.\n- **Interactive exception handling** – When an error is raised inside a complex routine, Trip can pause on the raise event and start IRB in that binding, letting developers examine local variables at the point of failure.\n- **Dynamic code evaluation** – While paused, a developer can modify local state (`event.binding.eval(\"message << ' cool.'\")`) before resuming execution, demonstrating Trip’s ability to alter program flow mid-run.",
-      "stack": [
-        "Ruby",
-        "Fiber",
-        "Fibers"
-      ],
-      "updated": "2 years ago",
-      "pushedAt": "2025-01-06T18:30:27+00:00",
-      "license": "0BSD",
-      "langs": [
-        {
-          "name": "Ruby",
-          "pct": 100,
-          "size": 0
-        },
-        {
-          "name": "Shell",
-          "pct": 0,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/1robertrb/trip.rb/releases/tag/v0.1.2",
-          "name": "v0.1.2"
-        },
-        {
-          "url": "https://github.com/1robertrb/trip.rb/releases/tag/v0.1.1",
-          "name": "v0.1.1"
-        },
-        {
-          "url": "https://github.com/1robertrb/trip.rb/releases/tag/v0.1.0",
-          "name": "v0.1.0"
-        }
-      ],
-      "topics": [
-        "ruby",
-        "fiber",
-        "fibers"
-      ],
-      "forks": 1,
-      "addedAt": "2026-12-07T18:22:24.144429+00:00"
-    },
-    {
       "slug": "trip-rb-altruby",
       "name": "trip.rb",
       "fullName": "altruby/trip.rb",
