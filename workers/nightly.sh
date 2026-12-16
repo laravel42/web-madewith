@@ -128,7 +128,13 @@ if run_step "build" bun run build; then
       || failures+=("commit build state")
   fi
   if [[ "$DEPLOY" == 1 ]]; then
-    run_step "deploy" bun run deploy:s3 --delete || true
+    # The SEO checks on the build (sitemap, canonicals, redirects, links): a failing build is not
+    # uploaded (workers/utils/crawl_site.py; report in workers/logs/seo/crawl/).
+    if run_step "seo-check" bun run seo:crawl; then
+      run_step "deploy" bun run deploy:s3 --delete || true
+    else
+      echo "deploy skipped: the SEO check failed"
+    fi
   else
     echo "deploy skipped (NIGHTLY_DEPLOY=$DEPLOY)"
   fi

@@ -57,7 +57,7 @@ export const JOBS = {
   "publish-due": { label: "Publish scheduled articles that are due", group: "Blog", cmd: `${PY} workers/posts/publish_due.py` },
   build: { label: "Production build", group: "Site", cmd: "bun run build" },
   deploy: { label: "Deploy dist/ to production", group: "Site", cmd: "bun run deploy:s3 --delete", confirm: "Upload the current dist/ to madewithwhat.net and delete stale files?" },
-  "build-deploy": { label: "Build, then deploy to production", group: "Site", cmd: "bun run build && bun run deploy:s3 --delete", confirm: "Build the site and deploy it to madewithwhat.net?" },
+  "build-deploy": { label: "Build, then deploy to production", group: "Site", cmd: "bun run build && bun run seo:crawl && bun run deploy:s3 --delete", confirm: "Build the site and deploy it to madewithwhat.net?" },
   nightly: { label: "Full nightly run (no deploy)", group: "Nightly", cmd: "NIGHTLY_DEPLOY=0 workers/nightly.sh" },
   "nightly-deploy": { label: "Full nightly run, then deploy", group: "Nightly", cmd: "NIGHTLY_DEPLOY=1 workers/nightly.sh", confirm: "Start a full nightly run that ends by deploying to madewithwhat.net?" },
 };

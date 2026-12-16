@@ -30,7 +30,7 @@ from approve import DRAFT_LINE, LEDGER, ROOT, SITE, field, frontmatter, live_pat
 
 JOBS = ROOT / "workers" / "logs" / "jobs"
 LOCK = ROOT / "workers" / "logs" / "publish-due.lock"
-COMMAND = "bun run build && bun run deploy:s3 --delete"
+COMMAND = "bun run build && bun run seo:crawl && bun run deploy:s3 --delete"
 
 
 def due() -> list[tuple[str, str, datetime]]:
