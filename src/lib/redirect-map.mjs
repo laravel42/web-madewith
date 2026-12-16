@@ -42,7 +42,14 @@ export function buildRedirectMap(root, galleries = loadGalleries(root), multi = 
       // The repository's own page wherever it is live now (its canonical gallery): a project that
       // left one gallery, or moved twice, still lands on itself rather than on a gallery listing
       // that does not contain it (which search engines read as a soft 404).
-      const to = (e.repo && live.get(String(e.repo).toLowerCase())) || e.to;
+      const liveTo = e.repo ? live.get(String(e.repo).toLowerCase()) : undefined;
+      // A project page whose repo is on no gallery any more (deleted on GitHub, hidden as spam,
+      // rejected from its only gallery) gets no redirect: the old URL answers 404 (CloudFront
+      // serves the 404 page) instead of a redirect to an unrelated listing, which search engines
+      // treat as a soft 404. The entry stays in redirects.json, so the URL redirects again if
+      // the repo returns.
+      if (!liveTo && e.repo && /\/project\//.test(path)) continue;
+      const to = liveTo || e.to;
       if (to && to !== from && to !== path) map.set(path, to);
     }
   }

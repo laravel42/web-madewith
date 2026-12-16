@@ -25,3 +25,21 @@ test("a repo's live page is its primary gallery's copy", () => {
   assert.equal(live.get("vercel/next.js"), "/react/project/next-js/");
   assert.equal(live.get("a/b"), "/react/project/b/");
 });
+
+test("a removed repo's old page gets no redirect (404, not a soft 404 to its gallery)", async () => {
+  const fs = await import("node:fs");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rm-"));
+  fs.mkdirSync(path.join(dir, "src/data"), { recursive: true });
+  fs.mkdirSync(path.join(dir, "src/config"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "src/data/redirects.json"), JSON.stringify({
+    "/express/project/next-js/": { repo: "vercel/next.js", to: "/express/" },
+    "/svelte/project/ai--manus/": { repo: "spam/ai--manus", to: "/svelte/" },
+  }));
+  const { buildRedirectMap } = await import("./redirect-map.mjs");
+  const galleries = [{ slug: "react", projects: [{ fullName: "vercel/next.js", slug: "next-js", author: "vercel" }] }];
+  const m = buildRedirectMap(new URL(`file://${dir}/`), galleries, new Map());
+  assert.equal(m.get("/express/project/next-js/"), "/react/project/next-js/");
+  assert.equal(m.has("/svelte/project/ai--manus/"), false);
+});
