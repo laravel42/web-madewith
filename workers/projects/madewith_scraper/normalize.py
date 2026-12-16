@@ -47,7 +47,12 @@ def gallery_relation(repo: dict) -> str:
     The project page's meta description says "Built with" only for "built".
     """
     evidence = repo.get("_gallery_evidence") or []
-    if any(str(e).startswith(("+100", "+80", "+60 official")) for e in evidence):
+    if any(str(e).startswith(("+100", "+80", "+60 official")) for e in evidence if not isinstance(e, dict)):
+        return "built"
+    # madewith-github's detector stores objects ({kind, strong, score, …}): a strong dependency,
+    # config-file or package-type signal is the same proof as classify_tech's +100/+80 lines.
+    if any(isinstance(e, dict) and e.get("strong") and e.get("kind") in ("dependency", "dependency_prefix", "config_file", "manifest_value")
+           for e in evidence):
         return "built"
     return "works" if repo.get("_built_elsewhere") else "listed"
 
@@ -282,19 +287,20 @@ def normalise(repo: dict) -> dict:
 
 
 def rank_and_keep(domain: dict, repos: list[dict], keep: int | None = None,
-                  live: frozenset[str] | set[str] = frozenset()) -> list[dict]:
+                  live: frozenset[str] | set[str] = frozenset(),
+                  previous: dict[str, str] | None = None) -> list[dict]:
     filtered = filter_repos(domain, dedupe_repos(repos), live=live)
     filtered.sort(key=lambda r: r.get("stargazers_count") or 0, reverse=True)
     if keep is not None:
         filtered = filtered[:keep]
-    return unique_slugs([normalise(r) for r in filtered])
+    return unique_slugs([normalise(r) for r in filtered], previous)
 
 
 def _slug_part(value: str | None) -> str:
     return re.sub(r"(^-|-$)", "", re.sub(r"[^a-z0-9]+", "-", (value or "").lower()))
 
 
-def unique_slugs(projects: list[dict]) -> list[dict]:
+def unique_slugs(projects: list[dict], previous: dict[str, str] | None = None) -> list[dict]:
     """Give every project in a gallery a distinct URL slug.
 
     Slugs come from the bare repo name, so `angular/components` and
@@ -302,9 +308,23 @@ def unique_slugs(projects: list[dict]) -> list[dict]:
     the most-starred repo keeps the short slug and later ones become
     `repo-owner` (then `repo-owner-2`, …), matching the live URLs. Mirrored in src/lib/catalog.ts so
     already-published JSON gets the same URLs.
+
+    `previous` (fullName lowercased → slug, from the gallery's published file) freezes URLs: a
+    project keeps the slug it was published under, so a more-starred newcomer with the same
+    name gets the owner suffix instead of taking over the address (before 2026-12-16,
+    /vue/project/website/ switched from discordjs/website to honojs/website).
     """
     taken: set[str] = set()
-    for p in projects:
+    kept: set[int] = set()
+    for i, p in enumerate(projects):
+        old = (previous or {}).get((p.get("fullName") or "").lower())
+        if old and old not in taken:
+            p["slug"] = old
+            taken.add(old)
+            kept.add(i)
+    for i, p in enumerate(projects):
+        if i in kept:
+            continue
         slug = p["slug"]
         if slug in taken:
             slug = "-".join(x for x in (slug, _slug_part(p.get("author"))) if x)

@@ -813,7 +813,9 @@ def load_repos_for_slug(conn, slug: str) -> list[dict]:
                    EXISTS (SELECT 1 FROM repository_technologies rt2
                             WHERE rt2.repository_id = r.id AND rt2.technology_id <> rt.technology_id
                               AND rt2.status = 'verified'
-                              AND rt2.evidence::text ~ '"\\+(100|80) ') AS built_elsewhere
+                              -- classify_tech's "+100/+80 …" lines, or madewith-github's strong objects
+                              AND (rt2.evidence::text ~ '"\\+(100|80) '
+                                   OR rt2.evidence::text ~ '"strong": ?true')) AS built_elsewhere
             FROM repositories r
             JOIN repository_technologies rt ON rt.repository_id = r.id
             JOIN technologies t ON t.id = rt.technology_id

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -34,10 +35,38 @@ NEW_LIMIT = int(_NEW_ENV) if _NEW_ENV else None
 NEW_MIN_STARS = int(__import__("os").environ.get("NEW_PROJECT_MIN_STARS", "50"))
 
 
+def has_license(repo: dict) -> bool:
+    """A license GitHub recognises (an SPDX id). A public repository without one is not open
+    source: nobody may reuse it, so the directory does not add it (projects already live stay,
+    shown as "No license detected")."""
+    lic = repo.get("license")
+    spdx = (lic.get("spdx_id") if isinstance(lic, dict) else lic) or ""
+    return bool(spdx) and spdx not in ("NOASSERTION", "OTHER", "—")
+
+
 def passes_new_bar(repo: dict) -> bool:
     stars = int(repo.get("stars") or repo.get("stargazers_count") or 0)
     site = (repo.get("homepage_url") or repo.get("homepage") or "").strip()
-    return bool((repo.get("description") or "").strip()) and (stars >= NEW_MIN_STARS or bool(site))
+    return (bool((repo.get("description") or "").strip()) and (stars >= NEW_MIN_STARS or bool(site))
+            and has_license(repo))
+
+
+# The same description under many unrelated accounts is a spam campaign (126 "ai--manus" clones
+# reached the site in 2026-12). Counted over every repo a publish loads, before anything is added.
+CLONE_MIN_OWNERS = 5
+
+
+def clone_descriptions(repos: list[dict]) -> set[str]:
+    owners: dict[str, set[str]] = {}
+    for r in repos:
+        key = " ".join(re.findall(r"\w+", (r.get("description") or "").lower()))
+        if len(key) >= 30:
+            owners.setdefault(key, set()).add((r.get("full_name") or "").split("/")[0].lower())
+    return {k for k, v in owners.items() if len(v) >= CLONE_MIN_OWNERS}
+
+
+def is_clone(repo: dict, clones: set[str]) -> bool:
+    return " ".join(re.findall(r"\w+", (repo.get("description") or "").lower())) in clones
 
 
 # Projects hidden from the dev control panel (workers/admin/content_actions.py):
@@ -70,16 +99,26 @@ def _apply_overrides(projects: list[dict]) -> list[dict]:
     return projects
 
 
-def _gate_new(repos: list[dict], live: set[str]) -> list[dict]:
-    """Drop hidden repos, and the repos not on the site yet that do not clear the bar."""
+def _gate_new(repos: list[dict], live: set[str], clones: set[str] = frozenset()) -> list[dict]:
+    """Drop hidden repos, and the repos not on the site yet that do not clear the bar or belong to
+    a clone campaign."""
     hidden = _hidden()
     return [r for r in repos
             if (r.get("full_name") or "").lower() not in hidden
-            and ((r.get("full_name") or "").lower() in live or passes_new_bar(r))]
+            and ((r.get("full_name") or "").lower() in live or (passes_new_bar(r) and not is_clone(r, clones)))]
 
 
 def _live_anywhere() -> set[str]:
     return set().union(*(_published_names(f) for f in DATA_DIR.glob("*.json")))
+
+
+def _published_slugs(out: Path) -> dict[str, str]:
+    """fullName (lowercased) → slug of every project in a gallery's published file."""
+    try:
+        previous = json.loads(out.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return {(p.get("fullName") or "").lower(): p["slug"] for p in previous.get("projects", []) if p.get("slug")}
 
 
 def _published_names(out: Path) -> set[str]:
@@ -98,7 +137,9 @@ def _allowed_new(domains: list[dict], conn) -> tuple[dict[str, list[dict]], set[
     # "New" means new to the site: a repo already live in another gallery
     # costs nothing (and the cross-domain scrub decides where it belongs).
     live_anywhere = _live_anywhere()
-    repos_by_slug = {d["slug"]: _gate_new(db.load_repos_for_slug(conn, d["slug"]), live_anywhere) for d in domains}
+    loaded = {d["slug"]: db.load_repos_for_slug(conn, d["slug"]) for d in domains}
+    clones = clone_descriptions([r for rs in loaded.values() for r in rs])
+    repos_by_slug = {slug: _gate_new(rs, live_anywhere, clones) for slug, rs in loaded.items()}
     if NEW_LIMIT is None:
         return repos_by_slug, None
     candidates: dict[str, int] = {}
@@ -122,8 +163,11 @@ def new_publishable() -> dict[str, tuple[str, int]]:
     conn = db.connect()
     try:
         found: dict[str, tuple[str, int]] = {}
-        for domain in load_domains():
-            repos = _gate_new(db.load_repos_for_slug(conn, domain["slug"]), live_anywhere)
+        domains = load_domains()
+        loaded = {d["slug"]: db.load_repos_for_slug(conn, d["slug"]) for d in domains}
+        clones = clone_descriptions([r for rs in loaded.values() for r in rs])
+        for domain in domains:
+            repos = _gate_new(loaded[domain["slug"]], live_anywhere, clones)
             for p in rank_and_keep(domain, repos, KEEP):
                 name = (p.get("fullName") or "").lower()
                 if name and name not in live_anywhere and name not in found:
@@ -175,7 +219,9 @@ def main() -> None:
             out = DATA_DIR / f"{slug}.json"
             # Projects already live in this gallery keep their page (see filter_repos);
             # hidden ones never do.
-            projects = _apply_overrides(rank_and_keep(domain, repos, KEEP, live=_published_names(out) - _hidden()))
+            # Live projects keep their page and their URL (slugs are frozen once published).
+            projects = _apply_overrides(rank_and_keep(domain, repos, KEEP, live=_published_names(out) - _hidden(),
+                                                      previous=_published_slugs(out)))
             if not projects:
                 print(f"• {slug:<14} no projects")
                 continue

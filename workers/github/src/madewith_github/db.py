@@ -118,7 +118,10 @@ class Database:
           "mirror":bool(item.get("mirror_url")),"primary_language":item.get("language"),"license_spdx":((item.get("license") or {}).get("spdx_id")),
           "default_branch":item.get("default_branch"),"open_issues":item.get("open_issues_count"),"etag":item.get("_etag"),"discovered_at":now,
           "metadata":json.dumps({"visibility":item.get("visibility"),"size_kb":item.get("size"),"search_score":item.get("score")}),"updated_at":now,"created_at":now}
-        cols=list(values); placeholders=','.join(['%s']*len(cols)); updates=','.join(f"{c}=EXCLUDED.{c}" for c in cols if c not in {"created_at","discovered_at"})
+        cols=list(values); placeholders=','.join(['%s']*len(cols)); # metadata is merged, not replaced: other workers keep github_gone, the generated
+        # description and abstract, catalog slugs and the raw record in it.
+        updates=','.join(("metadata=(COALESCE(repositories.metadata::jsonb,'{}'::jsonb) || EXCLUDED.metadata::jsonb)::json" if c=="metadata" else f"{c}=EXCLUDED.{c}")
+                         for c in cols if c not in {"created_at","discovered_at"})
         with self.connection() as conn, conn.cursor() as cur:
             cur.execute(f"INSERT INTO repositories({','.join(cols)}) VALUES({placeholders}) ON CONFLICT(github_repository_id) DO UPDATE SET {updates} RETURNING id", tuple(values.values()))
             return cur.fetchone()["id"]
