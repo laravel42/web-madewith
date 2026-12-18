@@ -1054,6 +1054,195 @@ Keep every accurate sentence of the current text that already does its section's
   return { summary, about, title, metaDescription, words, warnings, model, seconds: Math.round((Date.now() - started) / 1000) };
 }
 
+/** The repository's README as raw Markdown (first 24,000 characters); throws when GitHub has none. */
+export async function fetchReadme(root, fullName) {
+  const gh = envValue(root, "GITHUB_TOKEN");
+  const res = await fetch(`https://api.github.com/repos/${fullName}/readme`, {
+    headers: { Accept: "application/vnd.github.raw+json", "User-Agent": "MadeWithWhat-Grounding/1.0", ...(gh ? { Authorization: `Bearer ${gh}` } : {}) },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) throw new Error(`README of ${fullName}: GitHub ${res.status}`);
+  return (await res.text()).slice(0, 24_000);
+}
+
+/** What a project text may say: the README, plus the project's own website when the catalog has one
+ *  (the description writer reads it too, so a detail from it is not invented). The site is best effort. */
+async function projectSource(root, p) {
+  const readme = await fetchReadme(root, p.fullName);
+  let site = "";
+  if (p.demo && /^https?:\/\//.test(p.demo) && !/github\.com/.test(p.demo)) {
+    try {
+      const r = await fetch(p.demo, { headers: { "User-Agent": "MadeWithWhat-Grounding/1.0" }, redirect: "follow", signal: AbortSignal.timeout(20_000) });
+      if (r.ok && /text\/html/.test(r.headers.get("content-type") || "")) {
+        site = (await r.text()).replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ")
+          .replace(/&#39;|&rsquo;/g, "'").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim().slice(0, 12_000);
+      }
+    } catch { /* the README alone */ }
+  }
+  return site ? `${readme}\n\n--- The project's website (${p.demo}) ---\n${site}` : readme;
+}
+
+/** Correct a project text so it says only what the README supports: each claim the grounding check
+ *  flagged is fixed from the README or removed, everything else kept. Written by the fix writer
+ *  (LM Studio by default); the caller checks the result again before saving it.
+ *  current: { desc, descriptionMd, seoTitle, seoDescription }. */
+export async function correctProject(root, repo, current, fabrications, opts = {}) {
+  const rec = projectRecord(root, repo);
+  if (!rec) throw new Error(`no project ${repo} in the galleries`);
+  const { p, tech } = rec;
+  const readme = await projectSource(root, p);
+  const prompt = `You are correcting one project page on MadeWithWhat (madewithwhat.net), a directory of open-source projects.
+A fact check against the repository's README found claims in the page that the README does not support. Correct the page so
+every statement is supported by the README or the catalog facts below. Nothing else may be added.
+
+## Catalog facts
+Repository: ${p.fullName} by ${p.author}; license detected by GitHub: ${p.license || "none"} (name no other license);
+listed in the ${tech} gallery (a category only: do not call it "built with ${tech}" or a ${tech} library unless the README says so).
+
+## README and the project's website (the source of truth; it may be in another language: write in English)
+###
+${readme}
+###
+
+## Claims to correct (fix each one from the README, or remove it if the README gives nothing to replace it)
+${fabrications.map((i) => `- "${i.claim}": ${i.why}`).join("\n")}
+
+## Current page
+Title tag: ${current.seoTitle || "(none)"}
+Meta description: ${current.seoDescription || "(none)"}
+Summary: ${current.desc}
+About text (Markdown):
+${current.descriptionMd}
+
+## Rules
+- Keep the About text's headings, order and every sentence that is accurate; change only what the list above needs.
+  A removed claim may be replaced with a true detail from the README (what it does, how it is installed or used).
+- No number, version, benchmark, command, file type, integration, audience or date that is not in the README.
+- Describe what the project actually is, as the README does (its purpose and who it is for).
+- Return: summary (140-300 characters, starting with the name), about (the corrected Markdown), title (50-60 characters,
+  the name first), metaDescription (140-160 characters, one complete sentence ending with a full stop).`;
+  const { out, model } = await fixJson(root, prompt, { type: "object", properties: { summary: { type: "string" }, about: { type: "string" }, title: { type: "string" }, metaDescription: { type: "string" } }, required: ["summary", "about", "title", "metaDescription"], additionalProperties: false },
+    { writer: opts.writer, temperature: 0.2, caller: `seo-ground project ${repo}` });
+  const tidy = (t) => String(t || "").replace(/[‐‑]/g, "-").replace(/[   ]/g, " ").trim();
+  // Fitted as the fixer does: one shortening request before a cut, so a meta description does not end mid-list.
+  const title = await fitOption(root, [tidy(out.title)], "title", "page title tag", { writer: opts.writer, caller: `seo-ground shorten title ${repo}` });
+  const metaDescription = await fitOption(root, [tidy(out.metaDescription)], "meta", "meta description", { writer: opts.writer, caller: `seo-ground shorten meta description ${repo}` });
+  return { summary: tidy(out.summary), about: tidy(out.about), title: tidy(title), metaDescription: tidy(metaDescription), model };
+}
+
+/** A new meta description for a project page, written from its (already grounded) summary and About text only:
+ *  140-160 characters, one complete sentence. For pages whose description a hard trim cut short. */
+export async function writeMetaDescription(root, repo, current, opts = {}) {
+  const prompt = `Write the meta description of a project page: three options, each ${lengthAsk("meta")}, one complete plain
+sentence ending with a full stop, the project name first: what it is and why a developer would use it. Use only what this
+text says; add nothing. No list of more than three items. No ellipsis, no quotes.
+
+Summary: ${current.desc}
+About text:
+${current.descriptionMd}`;
+  const { out } = await fixJson(root, prompt, { type: "object", properties: { metaDescriptions: optionsSchema() }, required: ["metaDescriptions"], additionalProperties: false },
+    { writer: opts.writer, temperature: 0.3, caller: `seo-ground meta ${repo}` });
+  return fitOption(root, out.metaDescriptions, "meta", "meta description", { writer: opts.writer, caller: `seo-ground shorten meta description ${repo}` });
+}
+
+/** Check a project text against the repository's README (the source of truth) and list the claims
+ *  the README does not support, as workers/projects/audit_descriptions.py does. The SEO grader only
+ *  sees the page, so it passed rewrites with invented features, numbers and stacks (2026-12-16: all
+ *  9 saved fixes of new projects had some). Returns { fabrications, embellishments, model }; throws
+ *  when the README or the model cannot be reached, so a caller can hold the text back.
+ *  opts: { endpoint, token, model } (the fixer's grader), else the site's scorer. */
+export async function groundingCheck(root, repo, text, opts = {}) {
+  const rec = projectRecord(root, repo);
+  if (!rec) throw new Error(`no project ${repo} in the galleries`);
+  const { p, tech } = rec;
+  const readme = await projectSource(root, p);
+  const provider = opts.endpoint ? null : scoreProvider(root);
+  const endpoint = opts.endpoint ?? provider?.endpoint, token = opts.token ?? provider?.token, model = opts.model ?? provider?.model;
+  if (!endpoint || !token) throw new Error("no model for the grounding check (Neon AI Gateway or Gemini key)");
+  const prompt = `You are auditing a project description for factual grounding.
+
+SOURCE: the repository README and, when given, the project's website (everything that may be treated as true), plus these catalog facts:
+- Repository: ${p.fullName} by ${p.author}; GitHub stars: ${p.stars}; license detected by GitHub: ${p.license || "none"}
+- Repository languages: ${(p.langs || []).map((l) => l.name).join(", ") || "unknown"}; last push: ${p.pushedAt || "unknown"}
+- Gallery it is catalogued in: ${tech} (a directory category: this does NOT mean the project is built on ${tech})
+README:
+###
+${readme}
+###
+
+TEXT TO AUDIT:
+###
+${text}
+###
+
+List every claim in the text the source does not support, each as exactly one kind:
+"fabrication": a checkable fact the source does not contain or contradicts: an invented feature, integration, file type,
+command, version, number, benchmark, comparison, date, audience or purpose; a wrong description of what the project is; a
+claim it is built on/with or is a ${tech} library when the source does not say so; text about another project.
+"embellishment": unsupported tone or judgement ("seamless", "powerful", "ideal for", "contributions are welcome"), or a
+plausible use case the source does not state. No false fact is asserted.
+Do NOT flag a reasonable paraphrase of the source, a star count at or below the catalog's, or "last updated in <month of the
+last push>". Quote each claim briefly (under 20 words).`;
+  const schema = { type: "object", properties: { issues: { type: "array", items: { type: "object", properties: { kind: { type: "string", enum: ["fabrication", "embellishment"] }, claim: { type: "string" }, why: { type: "string" } }, required: ["kind", "claim", "why"], additionalProperties: false } } }, required: ["issues"], additionalProperties: false };
+  const messages = [{ role: "user", content: prompt }];
+  const t0 = Date.now();
+  const trace = { caller: `seo-grounding ${repo}`, provider: provider?.name ?? "neon", endpoint, model, prompt: messages, params: { response_format: "json_schema" } };
+  let data = {};
+  try {
+    const r = await fetch(`${endpoint}/chat/completions`, {
+      method: "POST", headers: { Authorization: `Bearer ${token}`, "content-type": "application/json" },
+      // No temperature: Gemini 3.8 Flash on the Neon gateway rejects the parameter.
+      body: JSON.stringify({ model, messages, response_format: { type: "json_schema", json_schema: { name: "grounding", strict: true, schema } } }),
+      signal: AbortSignal.timeout(opts.timeoutMs ?? 180_000),
+    });
+    data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(`grounding check ${r.status}: ${JSON.stringify(data).slice(0, 200)}`);
+    traceLlm({ ...trace, response: data.choices?.[0]?.message?.content ?? "", usage: data.usage, ms: Date.now() - t0 });
+  } catch (err) {
+    traceLlm({ ...trace, response: data?.choices?.[0]?.message?.content ?? "", usage: data?.usage, ms: Date.now() - t0, error: err.message });
+    throw err;
+  }
+  const issues = JSON.parse(data.choices?.[0]?.message?.content || "{}").issues;
+  if (!Array.isArray(issues)) throw new Error("the grounding check returned no issue list");
+  let fabrications = issues.filter((i) => i.kind === "fabrication");
+  // The check is a model too and flags true claims (2026-12-16: "works with @cloudflare/vite-plugin",
+  // which the README says word for word). A second look per claim: one the README supports with a
+  // passage that is really in it (checked here, not taken on the model's word) is dropped.
+  if (fabrications.length) {
+    const ask = `For each claim, decide whether this source (a README, possibly followed by the project's website) supports it (states it, or it follows directly from what it states).
+If it does, quote the shortest source passage (copied exactly, under 30 words) that supports it; if not, leave the quote empty.
+README:
+###
+${readme}
+###
+Claims:
+${fabrications.map((i, n) => `${n + 1}. ${i.claim}`).join("\n")}`;
+    const cschema = { type: "object", properties: { verdicts: { type: "array", items: { type: "object", properties: { n: { type: "integer" }, supported: { type: "boolean" }, quote: { type: "string" } }, required: ["n", "supported", "quote"], additionalProperties: false } } }, required: ["verdicts"], additionalProperties: false };
+    const cm = [{ role: "user", content: ask }];
+    const t1 = Date.now();
+    let cd = {};
+    try {
+      const r = await fetch(`${endpoint}/chat/completions`, {
+        method: "POST", headers: { Authorization: `Bearer ${token}`, "content-type": "application/json" },
+        body: JSON.stringify({ model, messages: cm, response_format: { type: "json_schema", json_schema: { name: "confirm", strict: true, schema: cschema } } }),
+        signal: AbortSignal.timeout(opts.timeoutMs ?? 180_000),
+      });
+      cd = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(`grounding confirm ${r.status}: ${JSON.stringify(cd).slice(0, 200)}`);
+      traceLlm({ ...trace, caller: `seo-grounding-confirm ${repo}`, prompt: cm, response: cd.choices?.[0]?.message?.content ?? "", usage: cd.usage, ms: Date.now() - t1 });
+    } catch (err) {
+      traceLlm({ ...trace, caller: `seo-grounding-confirm ${repo}`, prompt: cm, response: "", ms: Date.now() - t1, error: err.message });
+      throw err;
+    }
+    const norm = (s) => String(s).toLowerCase().replace(/[`*_>#|\[\]()]/g, "").replace(/\s+/g, " ").trim();
+    const src = norm(readme);
+    const supported = new Set((JSON.parse(cd.choices?.[0]?.message?.content || "{}").verdicts || [])
+      .filter((v) => v.supported && v.quote && norm(v.quote).length >= 8 && src.includes(norm(v.quote))).map((v) => v.n - 1));
+    fabrications = fabrications.filter((_, n) => !supported.has(n));
+  }
+  return { fabrications, embellishments: issues.filter((i) => i.kind !== "fabrication"), model };
+}
+
 /** Save a score that was graded with { save: false } (the bulk fix grades before it decides). */
 export function writeScore(root, result) {
   fs.mkdirSync(join(dir(root), "scores"), { recursive: true });

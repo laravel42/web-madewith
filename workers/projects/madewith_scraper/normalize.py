@@ -276,7 +276,8 @@ def normalise(repo: dict) -> dict:
         # pushedAt). Cards render this via timeAgo(); `updated` stays the human
         # string for the detail sidebar.
         "pushedAt": repo.get("pushed_at"),
-        "license": spdx if spdx and spdx != "NOASSERTION" else "—",
+        # NOASSERTION is a license file GitHub cannot identify ("license: custom"), not no license.
+        "license": spdx or "—",
         "langs": repo.get("_langs") or synth_langs(repo.get("language")),
         "versions": repo.get("_versions") or [],
         "topics": repo.get("topics") or [],

@@ -1,8 +1,8 @@
 {
   "slug": "octobercms",
-  "scrapedAt": "2026-12-10T06:57:45.743034+00:00",
+  "scrapedAt": "2026-12-16T22:19:50.853491+00:00",
   "source": "scrapy-github",
-  "totalRepos": 103,
+  "totalRepos": 101,
   "projects": [
     {
       "slug": "oc-shopaholic-plugin",
@@ -71,7 +71,7 @@
         "lovata",
         "laravel"
       ],
-      "forks": 52,
+      "forks": 53,
       "issues": 91,
       "watchers": 18,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
@@ -98,7 +98,7 @@
         "Octobercms Plugin",
         "Laravel"
       ],
-      "updated": "3 weeks ago",
+      "updated": "4 weeks ago",
       "pushedAt": "2026-11-18T09:45:42+00:00",
       "license": "MIT",
       "langs": [
@@ -131,7 +131,7 @@
         "laravel",
         "laravel-ecommerce"
       ],
-      "forks": 121,
+      "forks": 125,
       "issues": 1,
       "watchers": 13,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
@@ -142,13 +142,13 @@
       "fullName": "aspendigital/docker-octobercms",
       "category": "DevTools",
       "relation": "listed",
-      "stars": 152,
+      "stars": 151,
       "author": "aspendigital",
       "avatar": "https://avatars.githubusercontent.com/u/1483141?v=4",
       "desc": "Docker images for October CMS that bundle PHP, Composer and all required dependencies, enabling quick setup of October projects across multiple PHP versions.",
       "demo": null,
       "repoUrl": "https://github.com/aspendigital/docker-octobercms",
-      "long1": "Dockerized October CMS: PHP, Composer, October core and dependencies. Maintained by aspendigital on GitHub, where it has earned 152 stars from the community.",
+      "long1": "Dockerized October CMS: PHP, Composer, October core and dependencies. Maintained by aspendigital on GitHub, where it has earned 151 stars from the community.",
       "long2": "Its topics on GitHub: octobercms, laravel, composer.",
       "descriptionMd": "# Introduction\nDocker-Octobercms is a collection of Docker images that bundle PHP, Composer and the latest October CMS release into ready-to-run containers. The project provides pre-built images for multiple PHP versions (7.1–7.4) and server configurations (Apache or FPM), making it simple to spin up an October CMS instance with a single `docker run` command. Developers can start a local development environment, test plugins, or deploy production sites without manually installing dependencies.\n\nThe repository includes detailed tags such as `build.476-php7.4-apache`, `edge-build.476-php7.3-fpm`, and legacy images for PHP 5.6 that support older October CMS builds. Each tag references a Dockerfile that installs the required extensions, Composer, and pulls the specified October CMS build from GitHub. The README supplies quick-start instructions, volume mounting examples for plugin development, and a sample `docker-compose.yml` to simplify multi-service setups.\n\n# Key Features\n- **Multiple PHP & Server Options** – Images cover PHP 7.1 through 7.4 with both Apache and FPM stacks, allowing developers to match their target environment.\n- **Edge and Legacy Builds** – Edge tags pull the latest October CMS release (build 476), while legacy tags support older builds such as 420+ or 419 that require PHP 5.6.\n- **Composer Integration** – Each image installs Composer automatically, enabling dependency management inside the container without extra steps.\n- **Pre-installed Dependencies** – The Dockerfiles include all extensions required by October CMS, so the container is ready for immediate use after pulling.\n- **Volume Mounting for Development** – By binding local directories to `/var/www/html`, developers can edit plugin code on their host machine and see changes reflected instantly in the running container.\n- **Docker-Compose Ready** – A minimal `docker-compose.yml` example demonstrates how to expose ports, mount volumes, and run the web service with a single command.\n- **Clear Tag Naming Convention** – Tags such as `build.476-php7.2-apache` or `edge-build.476-php7.4-fpm` convey both the October CMS build number and the PHP/server configuration, simplifying image selection.\n\nThese features enable rapid deployment of October CMS environments for testing, development, or production with minimal setup effort.",
       "stack": [
@@ -207,7 +207,7 @@
         "php",
         "docker"
       ],
-      "forks": 55,
+      "forks": 56,
       "issues": 19,
       "watchers": 5,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
@@ -337,68 +337,6 @@
       "addedAt": "2026-12-04T00:14:59.452180+00:00"
     },
     {
-      "slug": "oc-fortify-admin-ip-access-plugin",
-      "name": "oc-fortify-admin-ip-access-plugin",
-      "fullName": "wobqqq/oc-fortify-admin-ip-access-plugin",
-      "category": "Authentication",
-      "relation": "built",
-      "stars": 85,
-      "author": "wobqqq",
-      "avatar": "https://avatars.githubusercontent.com/u/31685258?u=7ee748458caa1b0bb1daaf17b3de5e30564bf762&v=4",
-      "desc": "The Wobqqq Fortify Admin IP Access plugin for October CMS restricts backend access to a configurable list of IPv4 and IPv6 addresses or subnets, providing an additional security layer by blocking unauthorized login attempts.",
-      "demo": "https://octobercms.com/plugin/wobqqq-fortifyadminipaccess",
-      "repoUrl": "https://github.com/wobqqq/oc-fortify-admin-ip-access-plugin",
-      "long1": "🔐 Restrict the October CMS backend to whitelisted IPs and subnets (IPv4/IPv6). Maintained by wobqqq on GitHub, where it has earned 85 stars from the community.",
-      "long2": "It is actively developed, with work around admin-panel, fortify, ip-whitelist.",
-      "descriptionMd": "# Introduction\noc-fortify-admin-ip-access-plugin is an October CMS admin-panel security extension that restricts access to the backend by IP address or subnet. Designed for site administrators who need an extra layer of protection against unauthorized login attempts, it integrates directly with the Fortify security suite. The plugin provides a simple interface in the CMS settings where allowed IP addresses can be added, edited, or removed.\n\n# Key Features\n- **IP Whitelist Management** – Add single IPs, subnets, or IPv6 ranges through an intuitive admin panel.\n- **Real-time Validation** – Console commands validate addresses with value objects and prevent duplicates or invalid entries.\n- **Fortify Integration** – Works alongside the Fortify dashboard widget to give a unified view of security status.\n- **Immediate Application** – Whitelist rules take effect as soon as settings are saved, ensuring no delay between configuration and enforcement.\n- **Command-line Controls** – Add or disable IP access via artisan commands (`wobqqq.fortify:admin-ip-access:add-ip`, `disable`).\n- **Compatibility** – Requires PHP 8.2+ and October CMS 3.0+. The plugin is compatible with v4.x of the platform; earlier versions are not tested.\n\n# Ecosystem and Community\nThe plugin depends on the free Fortify security suite, a comprehensive set of diagnostics and hardening tools for October CMS. Related extensions that complement this functionality include:\n- **IP Blocker** – manually block specific IP addresses.\n- **Smart IP Blocker** – automatic blocking based on request rate.\n- **Input Sanitizer** – block and sanitize malicious input.\n- **CSP** – add Content Security Policy headers to prevent XSS.\n\nDocumentation is available through the plugin’s website, with a changelog detailing each release. The project is hosted on GitHub under the owner `wobqqq`, and support can be requested via email at wobqqq@gmail.com.\n\n# Use Cases\n- **Remote Administration** – Allow only office or VPN IP ranges to access the backend during maintenance windows.\n- **Prevent Brute-Force Attacks** – Block all traffic except from known administrators, reducing exposure to credential stuffing attempts.\n- **Compliance Requirements** – Meet security policies that mandate network-level restrictions for administrative interfaces.",
-      "stack": [
-        "PHP",
-        "Admin Panel",
-        "Fortify",
-        "Ip Whitelist",
-        "October Plugin"
-      ],
-      "updated": "2 months ago",
-      "pushedAt": "2026-10-03T07:25:40+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "PHP",
-          "pct": 95,
-          "size": 0
-        },
-        {
-          "name": "Makefile",
-          "pct": 4,
-          "size": 0
-        },
-        {
-          "name": "Dockerfile",
-          "pct": 1,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/wobqqq/oc-fortify-admin-ip-access-plugin/releases/tag/v1.0.5",
-          "name": "v1.0.5"
-        },
-        {
-          "url": "https://github.com/wobqqq/oc-fortify-admin-ip-access-plugin/releases/tag/v1.0.4",
-          "name": "v1.0.4"
-        }
-      ],
-      "topics": [
-        "admin-panel",
-        "fortify",
-        "ip-whitelist",
-        "october-plugin",
-        "octobercms",
-        "security"
-      ],
-      "addedAt": "2026-12-04T00:14:59.452180+00:00"
-    },
-    {
       "slug": "oc-fortify-csp-plugin",
       "name": "oc-fortify-csp-plugin",
       "fullName": "wobqqq/oc-fortify-csp-plugin",
@@ -519,6 +457,68 @@
         "octobercms",
         "waf",
         "xss"
+      ],
+      "addedAt": "2026-12-04T00:14:59.452180+00:00"
+    },
+    {
+      "slug": "oc-fortify-admin-ip-access-plugin",
+      "name": "oc-fortify-admin-ip-access-plugin",
+      "fullName": "wobqqq/oc-fortify-admin-ip-access-plugin",
+      "category": "Authentication",
+      "relation": "built",
+      "stars": 85,
+      "author": "wobqqq",
+      "avatar": "https://avatars.githubusercontent.com/u/31685258?u=7ee748458caa1b0bb1daaf17b3de5e30564bf762&v=4",
+      "desc": "The Wobqqq Fortify Admin IP Access plugin for October CMS restricts backend access to a configurable list of IPv4 and IPv6 addresses or subnets, providing an additional security layer by blocking unauthorized login attempts.",
+      "demo": "https://octobercms.com/plugin/wobqqq-fortifyadminipaccess",
+      "repoUrl": "https://github.com/wobqqq/oc-fortify-admin-ip-access-plugin",
+      "long1": "🔐 Restrict the October CMS backend to whitelisted IPs and subnets (IPv4/IPv6). Maintained by wobqqq on GitHub, where it has earned 85 stars from the community.",
+      "long2": "It is actively developed, with work around admin-panel, fortify, ip-whitelist.",
+      "descriptionMd": "# Introduction\noc-fortify-admin-ip-access-plugin is an October CMS admin-panel security extension that restricts access to the backend by IP address or subnet. Designed for site administrators who need an extra layer of protection against unauthorized login attempts, it integrates directly with the Fortify security suite. The plugin provides a simple interface in the CMS settings where allowed IP addresses can be added, edited, or removed.\n\n# Key Features\n- **IP Whitelist Management** – Add single IPs, subnets, or IPv6 ranges through an intuitive admin panel.\n- **Real-time Validation** – Console commands validate addresses with value objects and prevent duplicates or invalid entries.\n- **Fortify Integration** – Works alongside the Fortify dashboard widget to give a unified view of security status.\n- **Immediate Application** – Whitelist rules take effect as soon as settings are saved, ensuring no delay between configuration and enforcement.\n- **Command-line Controls** – Add or disable IP access via artisan commands (`wobqqq.fortify:admin-ip-access:add-ip`, `disable`).\n- **Compatibility** – Requires PHP 8.2+ and October CMS 3.0+. The plugin is compatible with v4.x of the platform; earlier versions are not tested.\n\n# Ecosystem and Community\nThe plugin depends on the free Fortify security suite, a comprehensive set of diagnostics and hardening tools for October CMS. Related extensions that complement this functionality include:\n- **IP Blocker** – manually block specific IP addresses.\n- **Smart IP Blocker** – automatic blocking based on request rate.\n- **Input Sanitizer** – block and sanitize malicious input.\n- **CSP** – add Content Security Policy headers to prevent XSS.\n\nDocumentation is available through the plugin’s website, with a changelog detailing each release. The project is hosted on GitHub under the owner `wobqqq`, and support can be requested via email at wobqqq@gmail.com.\n\n# Use Cases\n- **Remote Administration** – Allow only office or VPN IP ranges to access the backend during maintenance windows.\n- **Prevent Brute-Force Attacks** – Block all traffic except from known administrators, reducing exposure to credential stuffing attempts.\n- **Compliance Requirements** – Meet security policies that mandate network-level restrictions for administrative interfaces.",
+      "stack": [
+        "PHP",
+        "Admin Panel",
+        "Fortify",
+        "Ip Whitelist",
+        "October Plugin"
+      ],
+      "updated": "2 months ago",
+      "pushedAt": "2026-10-03T07:25:40+00:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 95,
+          "size": 0
+        },
+        {
+          "name": "Makefile",
+          "pct": 4,
+          "size": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 1,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/wobqqq/oc-fortify-admin-ip-access-plugin/releases/tag/v1.0.5",
+          "name": "v1.0.5"
+        },
+        {
+          "url": "https://github.com/wobqqq/oc-fortify-admin-ip-access-plugin/releases/tag/v1.0.4",
+          "name": "v1.0.4"
+        }
+      ],
+      "topics": [
+        "admin-panel",
+        "fortify",
+        "ip-whitelist",
+        "october-plugin",
+        "octobercms",
+        "security"
       ],
       "addedAt": "2026-12-04T00:14:59.452180+00:00"
     },
@@ -665,7 +665,7 @@
         "Octobercms Plugin",
         "Search"
       ],
-      "updated": "3 weeks ago",
+      "updated": "4 weeks ago",
       "pushedAt": "2026-11-16T08:01:05+00:00",
       "license": "MIT",
       "langs": [
@@ -807,18 +807,18 @@
         "Wintercms",
         "Wintercms Plugin"
       ],
-      "updated": "4 months ago",
-      "pushedAt": "2026-08-04T20:20:08+00:00",
+      "updated": "2 weeks ago",
+      "pushedAt": "2026-12-04T09:18:43+00:00",
       "license": "MIT",
       "langs": [
         {
           "name": "PHP",
-          "pct": 71,
+          "pct": 72,
           "size": 0
         },
         {
           "name": "HTML",
-          "pct": 29,
+          "pct": 28,
           "size": 0
         },
         {
@@ -828,6 +828,10 @@
         }
       ],
       "versions": [
+        {
+          "url": "https://github.com/gergo85/oc-news/releases/tag/v1.17.0",
+          "name": "v1.17.0"
+        },
         {
           "url": "https://github.com/gergo85/oc-news/releases/tag/v1.16.1",
           "name": "v1.16.1"
@@ -843,10 +847,6 @@
         {
           "url": "https://github.com/gergo85/oc-news/releases/tag/v1.15.0",
           "name": "v1.15.0"
-        },
-        {
-          "url": "https://github.com/gergo85/oc-news/releases/tag/v1.14.0",
-          "name": "v1.14.0"
         }
       ],
       "topics": [
@@ -855,7 +855,7 @@
         "wintercms",
         "wintercms-plugin"
       ],
-      "forks": 30,
+      "forks": 29,
       "issues": 24,
       "watchers": 8,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
@@ -986,7 +986,7 @@
         "contenttools",
         "octobercms-plugin"
       ],
-      "forks": 18,
+      "forks": 16,
       "issues": 8,
       "watchers": 2,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
@@ -1125,7 +1125,7 @@
         "plugin",
         "lovata"
       ],
-      "forks": 20,
+      "forks": 19,
       "issues": 15,
       "watchers": 5,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
@@ -1283,7 +1283,7 @@
         "Navigation",
         "Menu Navigation"
       ],
-      "updated": "8 years ago",
+      "updated": "9 years ago",
       "pushedAt": "2018-06-14T12:27:05+00:00",
       "license": "MIT",
       "langs": [
@@ -1394,7 +1394,7 @@
         "Laravel",
         "Php"
       ],
-      "updated": "8 months ago",
+      "updated": "9 months ago",
       "pushedAt": "2026-04-01T08:42:26+00:00",
       "license": "GPL-2.0",
       "langs": [
@@ -1446,7 +1446,7 @@
         "october-cms",
         "caching"
       ],
-      "forks": 28,
+      "forks": 30,
       "issues": 7,
       "watchers": 8,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
@@ -1496,76 +1496,9 @@
         "serializer",
         "laravel"
       ],
-      "forks": 16,
+      "forks": 15,
       "issues": 2,
       "watchers": 7,
-      "addedAt": "2026-07-15T22:28:32.854745+00:00"
-    },
-    {
-      "slug": "oc-good-news-plugin",
-      "name": "oc-good-news-plugin",
-      "fullName": "oc-shopaholic/oc-good-news-plugin",
-      "category": "Blogs",
-      "relation": "built",
-      "stars": 24,
-      "author": "oc-shopaholic",
-      "avatar": "https://avatars.githubusercontent.com/u/50704397?v=4",
-      "desc": "Good News is a lightweight October CMS plugin that provides simple blogging functionality, allowing users to create and manage posts and categories, add navigation lists, display latest posts, and filter by category, all via an extensible API.",
-      "demo": "https://octobercms.com/plugin/lovata-goodnews",
-      "repoUrl": "https://github.com/oc-shopaholic/oc-good-news-plugin",
-      "long1": "📰 News (blogging) plugin for October CMS. Maintained by oc-shopaholic on GitHub, where it has earned 24 stars from the community.",
-      "long2": "Its topics on GitHub: octobercms, news, blog.",
-      "descriptionMd": "# Introduction\nGood News is a lightweight blogging plugin that provides core functionality for creating and managing news or blog posts. It offers an intuitive back-end interface for adding articles, organizing them into categories, and displaying recent content on the front end. The plugin is designed to be simple yet extensible, allowing developers to add custom fields or modify behavior without altering the original source code.\n\n# Key Features\n- **Post Management** – Create, edit, delete, and organize posts directly from the CMS dashboard.  \n- **Category Support** – Define categories, assign posts to multiple categories, and view category statistics such as article count.  \n- **Navigation Integration** – Add a list of categories to site navigation with minimal configuration.  \n- **Latest Posts Block** – Insert a block that automatically displays the most recent articles on any page.  \n- **Filtered Category Block** – Display posts from a selected category or multiple categories in a reusable component.  \n- **SEO Enhancements** – Include meta fields for titles, descriptions, and keywords on both article and category pages.  \n- **Translatable URLs** – Generate language-specific URLs for articles and categories to support multilingual sites.  \n- **Site Linking** – Link articles and categories to different sites within a multi-site setup, with helper methods in collection classes.  \n- **Caching & Performance** – Reduce database queries when the cache is empty, improving load times on high-traffic pages.  \n- **Extensible Architecture** – Extend models, fields, and methods through Laravel’s service container without modifying core files.\n\n# Ecosystem and Community\nGood News requires the Toolbox plugin for essential helpers such as pagination rendering, object caching, and UI string handling. The plugin is compatible with October CMS versions 4.x (latest), 3.x, 2.x, and 1.x. Documentation is available through the official Lovata ecosystem site, covering installation via Composer or Artisan commands, configuration options, and customization guidelines. Community support is provided through a dedicated GitHub repository where users can report bugs, request features, and contribute code following the project’s contribution instructions. Localization efforts are coordinated via Crowdin, allowing translations into additional languages. The plugin is released under the GNU GPL v3 license, ensuring free use and redistribution for both personal and commercial projects.",
-      "stack": [
-        "PHP",
-        "Octobercms",
-        "News",
-        "Blog",
-        "Plugin"
-      ],
-      "updated": "1 year ago",
-      "pushedAt": "2025-07-02T19:24:12+00:00",
-      "license": "GPL-3.0",
-      "langs": [
-        {
-          "name": "PHP",
-          "pct": 88,
-          "size": 0
-        },
-        {
-          "name": "HTML",
-          "pct": 12,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/oc-shopaholic/oc-good-news-plugin/releases/tag/1.3.1",
-          "name": "1.3.1"
-        },
-        {
-          "url": "https://github.com/oc-shopaholic/oc-good-news-plugin/releases/tag/1.3.0",
-          "name": "1.3.0"
-        },
-        {
-          "url": "https://github.com/oc-shopaholic/oc-good-news-plugin/releases/tag/1.1.0",
-          "name": "1.1.0"
-        },
-        {
-          "url": "https://github.com/oc-shopaholic/oc-good-news-plugin/releases/tag/1.0.0",
-          "name": "1.0.0"
-        }
-      ],
-      "topics": [
-        "octobercms",
-        "news",
-        "blog",
-        "plugin",
-        "lovata"
-      ],
-      "forks": 10,
-      "issues": 10,
-      "watchers": 6,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
@@ -1635,9 +1568,76 @@
         "octobercms-theme",
         "theme"
       ],
-      "forks": 5,
+      "forks": 4,
       "issues": 7,
       "watchers": 3,
+      "addedAt": "2026-07-15T22:28:32.854745+00:00"
+    },
+    {
+      "slug": "oc-good-news-plugin",
+      "name": "oc-good-news-plugin",
+      "fullName": "oc-shopaholic/oc-good-news-plugin",
+      "category": "Blogs",
+      "relation": "built",
+      "stars": 24,
+      "author": "oc-shopaholic",
+      "avatar": "https://avatars.githubusercontent.com/u/50704397?v=4",
+      "desc": "Good News is a lightweight October CMS plugin that provides simple blogging functionality, allowing users to create and manage posts and categories, add navigation lists, display latest posts, and filter by category, all via an extensible API.",
+      "demo": "https://octobercms.com/plugin/lovata-goodnews",
+      "repoUrl": "https://github.com/oc-shopaholic/oc-good-news-plugin",
+      "long1": "📰 News (blogging) plugin for October CMS. Maintained by oc-shopaholic on GitHub, where it has earned 24 stars from the community.",
+      "long2": "Its topics on GitHub: octobercms, news, blog.",
+      "descriptionMd": "# Introduction\nGood News is a lightweight blogging plugin that provides core functionality for creating and managing news or blog posts. It offers an intuitive back-end interface for adding articles, organizing them into categories, and displaying recent content on the front end. The plugin is designed to be simple yet extensible, allowing developers to add custom fields or modify behavior without altering the original source code.\n\n# Key Features\n- **Post Management** – Create, edit, delete, and organize posts directly from the CMS dashboard.  \n- **Category Support** – Define categories, assign posts to multiple categories, and view category statistics such as article count.  \n- **Navigation Integration** – Add a list of categories to site navigation with minimal configuration.  \n- **Latest Posts Block** – Insert a block that automatically displays the most recent articles on any page.  \n- **Filtered Category Block** – Display posts from a selected category or multiple categories in a reusable component.  \n- **SEO Enhancements** – Include meta fields for titles, descriptions, and keywords on both article and category pages.  \n- **Translatable URLs** – Generate language-specific URLs for articles and categories to support multilingual sites.  \n- **Site Linking** – Link articles and categories to different sites within a multi-site setup, with helper methods in collection classes.  \n- **Caching & Performance** – Reduce database queries when the cache is empty, improving load times on high-traffic pages.  \n- **Extensible Architecture** – Extend models, fields, and methods through Laravel’s service container without modifying core files.\n\n# Ecosystem and Community\nGood News requires the Toolbox plugin for essential helpers such as pagination rendering, object caching, and UI string handling. The plugin is compatible with October CMS versions 4.x (latest), 3.x, 2.x, and 1.x. Documentation is available through the official Lovata ecosystem site, covering installation via Composer or Artisan commands, configuration options, and customization guidelines. Community support is provided through a dedicated GitHub repository where users can report bugs, request features, and contribute code following the project’s contribution instructions. Localization efforts are coordinated via Crowdin, allowing translations into additional languages. The plugin is released under the GNU GPL v3 license, ensuring free use and redistribution for both personal and commercial projects.",
+      "stack": [
+        "PHP",
+        "Octobercms",
+        "News",
+        "Blog",
+        "Plugin"
+      ],
+      "updated": "1 year ago",
+      "pushedAt": "2025-07-02T19:24:12+00:00",
+      "license": "GPL-3.0",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 88,
+          "size": 0
+        },
+        {
+          "name": "HTML",
+          "pct": 12,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/oc-shopaholic/oc-good-news-plugin/releases/tag/1.3.1",
+          "name": "1.3.1"
+        },
+        {
+          "url": "https://github.com/oc-shopaholic/oc-good-news-plugin/releases/tag/1.3.0",
+          "name": "1.3.0"
+        },
+        {
+          "url": "https://github.com/oc-shopaholic/oc-good-news-plugin/releases/tag/1.1.0",
+          "name": "1.1.0"
+        },
+        {
+          "url": "https://github.com/oc-shopaholic/oc-good-news-plugin/releases/tag/1.0.0",
+          "name": "1.0.0"
+        }
+      ],
+      "topics": [
+        "octobercms",
+        "news",
+        "blog",
+        "plugin",
+        "lovata"
+      ],
+      "forks": 10,
+      "issues": 10,
+      "watchers": 6,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
@@ -2218,22 +2218,34 @@
         "Saas",
         "Php"
       ],
-      "updated": "5 weeks ago",
-      "pushedAt": "2026-11-03T07:17:49+00:00",
+      "updated": "2 days ago",
+      "pushedAt": "2026-12-14T12:03:35+00:00",
       "license": "MIT",
       "langs": [
         {
           "name": "PHP",
-          "pct": 92,
+          "pct": 93,
           "size": 0
         },
         {
           "name": "HTML",
-          "pct": 8,
+          "pct": 7,
           "size": 0
         }
       ],
       "versions": [
+        {
+          "url": "https://github.com/initbiz/cumuluscore-plugin/releases/tag/3.24.2",
+          "name": "3.24.2"
+        },
+        {
+          "url": "https://github.com/initbiz/cumuluscore-plugin/releases/tag/3.24.1",
+          "name": "3.24.1"
+        },
+        {
+          "url": "https://github.com/initbiz/cumuluscore-plugin/releases/tag/3.24.0",
+          "name": "3.24.0"
+        },
         {
           "url": "https://github.com/initbiz/cumuluscore-plugin/releases/tag/3.23.7",
           "name": "3.23.7"
@@ -2241,18 +2253,6 @@
         {
           "url": "https://github.com/initbiz/cumuluscore-plugin/releases/tag/3.23.6",
           "name": "3.23.6"
-        },
-        {
-          "url": "https://github.com/initbiz/cumuluscore-plugin/releases/tag/3.23.5",
-          "name": "3.23.5"
-        },
-        {
-          "url": "https://github.com/initbiz/cumuluscore-plugin/releases/tag/3.23.4",
-          "name": "3.23.4"
-        },
-        {
-          "url": "https://github.com/initbiz/cumuluscore-plugin/releases/tag/3.23.3",
-          "name": "3.23.3"
         }
       ],
       "topics": [
@@ -2310,6 +2310,67 @@
       ],
       "forks": 8,
       "watchers": 3,
+      "addedAt": "2026-07-15T22:28:32.854745+00:00"
+    },
+    {
+      "slug": "oc-mail",
+      "name": "oc-mail",
+      "fullName": "MatissJanis/oc-mail",
+      "category": "Dashboards",
+      "relation": "listed",
+      "stars": 14,
+      "author": "MatissJanis",
+      "avatar": "https://avatars.githubusercontent.com/u/886567?u=b7cda450f5a7a84ec3240cbaddd6c9f3a8c75477&v=4",
+      "desc": "Mja.Mail is an OctoberCMS plugin that logs outgoing emails, recording subjects, recipients, and timestamps in a database while appending a transparent 1×1 tracking pixel so administrators can view detailed send and open statistics from the backend.",
+      "demo": null,
+      "repoUrl": "https://github.com/MatissJanis/oc-mail",
+      "long1": "OctoberCMS mail statistics and logging plugin. Maintained by MatissJanis on GitHub, where it has earned 14 stars from the community.",
+      "long2": "Its topics on GitHub: octobercms, laravel, php.",
+      "descriptionMd": "# Introduction\noc-mail is a PHP plugin designed for logging outgoing emails and providing detailed statistics. It captures every email sent through Laravel’s event system, records the data in a database, and appends a transparent 1×1 PNG image to each message so that opens can be tracked. The plugin targets developers who need insight into their mail flows without adding complex infrastructure.\n\n# Key Features\n- **Automatic logging** – hooks into Laravel events to record email content, recipients, and timestamps as soon as an email is dispatched.\n- **Open tracking** – injects a tiny invisible image that registers when the message is opened by the recipient.\n- **Database-backed analytics** – stores all metrics in tables that can be queried or displayed through a backend interface for quick review.\n- **Easy installation** – available on the October CMS plugin marketplace; install via the backend “Updates” panel and the plugin activates immediately.\n- **Open source license** – released under the MIT License, allowing free use, modification, and distribution in commercial projects.\n\n# Ecosystem and Community\nThe plugin is listed on the October CMS plugin page, where users can leave reviews or donate to support further development. Documentation includes step-by-step installation instructions and links to the official plugin page for additional resources. The project’s license information is fully disclosed, ensuring transparency about usage rights.",
+      "stack": [
+        "Octobercms",
+        "Laravel",
+        "Php",
+        "Octobercms Plugin"
+      ],
+      "updated": "4 years ago",
+      "pushedAt": "2022-10-21T19:21:50+00:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 77,
+          "size": 0
+        },
+        {
+          "name": "HTML",
+          "pct": 23,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/MatissJanis/oc-mail/releases/tag/v1.3.0",
+          "name": "v1.3.0"
+        },
+        {
+          "url": "https://github.com/MatissJanis/oc-mail/releases/tag/v1.2.2",
+          "name": "v1.2.2"
+        },
+        {
+          "url": "https://github.com/MatissJanis/oc-mail/releases/tag/v1.2.1",
+          "name": "v1.2.1"
+        }
+      ],
+      "topics": [
+        "octobercms",
+        "laravel",
+        "php",
+        "octobercms-plugin"
+      ],
+      "forks": 10,
+      "issues": 3,
+      "watchers": 2,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
@@ -2374,64 +2435,52 @@
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
-      "slug": "oc-mail",
-      "name": "oc-mail",
-      "fullName": "MatissJanis/oc-mail",
-      "category": "Dashboards",
-      "relation": "listed",
+      "slug": "october-fly",
+      "name": "october-fly",
+      "fullName": "tamer-hassan/october-fly",
+      "category": "Libraries",
+      "relation": "built",
       "stars": 14,
-      "author": "MatissJanis",
-      "avatar": "https://avatars.githubusercontent.com/u/886567?u=b7cda450f5a7a84ec3240cbaddd6c9f3a8c75477&v=4",
-      "desc": "Mja.Mail is an OctoberCMS plugin that logs outgoing emails, recording subjects, recipients, and timestamps in a database while appending a transparent 1×1 tracking pixel so administrators can view detailed send and open statistics from the backend.",
+      "author": "tamer-hassan",
+      "avatar": "https://avatars.githubusercontent.com/u/512891?u=93a84c507abe748c97067ae6233830c88dd20355&v=4",
+      "desc": "OctoberFly is a PHP package that accelerates OctoberCMS by integrating the Swoole extension, enabling coroutine-based performance improvements for Laravel 5.5-based sites.",
       "demo": null,
-      "repoUrl": "https://github.com/MatissJanis/oc-mail",
-      "long1": "OctoberCMS mail statistics and logging plugin. Maintained by MatissJanis on GitHub, where it has earned 14 stars from the community.",
-      "long2": "Its topics on GitHub: octobercms, laravel, php.",
-      "descriptionMd": "# Introduction\noc-mail is a PHP plugin designed for logging outgoing emails and providing detailed statistics. It captures every email sent through Laravel’s event system, records the data in a database, and appends a transparent 1×1 PNG image to each message so that opens can be tracked. The plugin targets developers who need insight into their mail flows without adding complex infrastructure.\n\n# Key Features\n- **Automatic logging** – hooks into Laravel events to record email content, recipients, and timestamps as soon as an email is dispatched.\n- **Open tracking** – injects a tiny invisible image that registers when the message is opened by the recipient.\n- **Database-backed analytics** – stores all metrics in tables that can be queried or displayed through a backend interface for quick review.\n- **Easy installation** – available on the October CMS plugin marketplace; install via the backend “Updates” panel and the plugin activates immediately.\n- **Open source license** – released under the MIT License, allowing free use, modification, and distribution in commercial projects.\n\n# Ecosystem and Community\nThe plugin is listed on the October CMS plugin page, where users can leave reviews or donate to support further development. Documentation includes step-by-step installation instructions and links to the official plugin page for additional resources. The project’s license information is fully disclosed, ensuring transparency about usage rights.",
+      "repoUrl": "https://github.com/tamer-hassan/october-fly",
+      "long1": "Speed up OctoberCMS with Swoole. Maintained by tamer-hassan on GitHub, where it has earned 14 stars from the community.",
+      "long2": "Its topics on GitHub: octobercms, swoole, laravel.",
+      "descriptionMd": "# Introduction  \nOctoberFly is a PHP package that speeds up web applications by integrating the Swoole extension into Laravel-based projects. It targets developers who need faster request handling in environments built on Laravel 5.5.* and compatible with OctoberCMS. By adding a single service provider, the package enables coroutine support and non-blocking I/O for PHP scripts.\n\n# Key Features  \n- **Swoole integration** – requires only the `swoole` extension (pecl install swoole) and optionally `inotify`.  \n- **Service provider registration** – add `OctoberFly\\Providers\\ServiceProvider` to the `providers` array in `config/app.php`.  \n- **Configuration publishing** – run `php artisan vendor:publish --tag=fly-server` and `--tag=fly-app` to generate server and application settings.  \n- **Built-in command line tool** – start a Swoole-powered server with `php vendor/tamerhassan/october-fly/bin/fly start`.  \n- **LaravelFly foundation** – based on the LaravelFly project, providing a familiar API for coroutine usage within Laravel applications.",
       "stack": [
         "Octobercms",
+        "Swoole",
         "Laravel",
-        "Php",
-        "Octobercms Plugin"
+        "Php"
       ],
-      "updated": "4 years ago",
-      "pushedAt": "2022-10-21T19:21:50+00:00",
-      "license": "MIT",
+      "updated": "8 years ago",
+      "pushedAt": "2018-09-15T16:07:43+00:00",
+      "license": "—",
       "langs": [
         {
           "name": "PHP",
-          "pct": 77,
-          "size": 0
-        },
-        {
-          "name": "HTML",
-          "pct": 23,
+          "pct": 100,
           "size": 0
         }
       ],
       "versions": [
         {
-          "url": "https://github.com/MatissJanis/oc-mail/releases/tag/v1.3.0",
-          "name": "v1.3.0"
-        },
-        {
-          "url": "https://github.com/MatissJanis/oc-mail/releases/tag/v1.2.2",
-          "name": "v1.2.2"
-        },
-        {
-          "url": "https://github.com/MatissJanis/oc-mail/releases/tag/v1.2.1",
-          "name": "v1.2.1"
+          "url": "https://github.com/tamer-hassan/october-fly/releases/tag/v0.8",
+          "name": "v0.8"
         }
       ],
       "topics": [
         "octobercms",
+        "swoole",
         "laravel",
         "php",
-        "octobercms-plugin"
+        "coroutine"
       ],
-      "forks": 10,
-      "issues": 3,
-      "watchers": 2,
+      "forks": 4,
+      "issues": 1,
+      "watchers": 4,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
@@ -2512,57 +2561,8 @@
         "octobercms-plugin",
         "plugin"
       ],
-      "forks": 8,
+      "forks": 7,
       "watchers": 3,
-      "addedAt": "2026-07-15T22:28:32.854745+00:00"
-    },
-    {
-      "slug": "october-fly",
-      "name": "october-fly",
-      "fullName": "tamer-hassan/october-fly",
-      "category": "Libraries",
-      "relation": "built",
-      "stars": 14,
-      "author": "tamer-hassan",
-      "avatar": "https://avatars.githubusercontent.com/u/512891?u=93a84c507abe748c97067ae6233830c88dd20355&v=4",
-      "desc": "OctoberFly is a PHP package that accelerates OctoberCMS by integrating the Swoole extension, enabling coroutine-based performance improvements for Laravel 5.5-based sites.",
-      "demo": null,
-      "repoUrl": "https://github.com/tamer-hassan/october-fly",
-      "long1": "Speed up OctoberCMS with Swoole. Maintained by tamer-hassan on GitHub, where it has earned 14 stars from the community.",
-      "long2": "Its topics on GitHub: octobercms, swoole, laravel.",
-      "descriptionMd": "# Introduction  \nOctoberFly is a PHP package that speeds up web applications by integrating the Swoole extension into Laravel-based projects. It targets developers who need faster request handling in environments built on Laravel 5.5.* and compatible with OctoberCMS. By adding a single service provider, the package enables coroutine support and non-blocking I/O for PHP scripts.\n\n# Key Features  \n- **Swoole integration** – requires only the `swoole` extension (pecl install swoole) and optionally `inotify`.  \n- **Service provider registration** – add `OctoberFly\\Providers\\ServiceProvider` to the `providers` array in `config/app.php`.  \n- **Configuration publishing** – run `php artisan vendor:publish --tag=fly-server` and `--tag=fly-app` to generate server and application settings.  \n- **Built-in command line tool** – start a Swoole-powered server with `php vendor/tamerhassan/october-fly/bin/fly start`.  \n- **LaravelFly foundation** – based on the LaravelFly project, providing a familiar API for coroutine usage within Laravel applications.",
-      "stack": [
-        "Octobercms",
-        "Swoole",
-        "Laravel",
-        "Php"
-      ],
-      "updated": "8 years ago",
-      "pushedAt": "2018-09-15T16:07:43+00:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "PHP",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/tamer-hassan/october-fly/releases/tag/v0.8",
-          "name": "v0.8"
-        }
-      ],
-      "topics": [
-        "octobercms",
-        "swoole",
-        "laravel",
-        "php",
-        "coroutine"
-      ],
-      "forks": 4,
-      "issues": 1,
-      "watchers": 4,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
@@ -2614,34 +2614,35 @@
         "galleries",
         "photos"
       ],
-      "forks": 9,
+      "forks": 8,
       "issues": 1,
       "watchers": 2,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
-      "slug": "oc-cors-plugin",
-      "name": "oc-cors-plugin",
-      "fullName": "OFFLINE-GmbH/oc-cors-plugin",
-      "category": "Libraries",
+      "slug": "jwtauth",
+      "name": "JWTAuth",
+      "fullName": "FlusherDock1/JWTAuth",
+      "category": "Authentication",
       "relation": "built",
       "stars": 12,
-      "author": "OFFLINE-GmbH",
-      "avatar": "https://avatars.githubusercontent.com/u/8600031?v=4",
-      "desc": "The OFFLINE-GmbH/oc-cors-plugin for October CMS configures and delivers Cross-Origin Resource Sharing headers via backend settings or a filesystem config file, supporting standard CORS directives such as Allow-Origin, Allow-Methods, Allow-Headers, Credentials, Expose-Headers, and Max-Age.",
-      "demo": null,
-      "repoUrl": "https://github.com/OFFLINE-GmbH/oc-cors-plugin",
-      "long1": "Setup and manage Cross-Origin Resource Sharing headers in October CMS. Maintained by OFFLINE-GmbH on GitHub, where it has earned 12 stars from the community.",
-      "long2": "Its topics on GitHub: octobercms, cors-plugin, octobercms-plugin.",
-      "descriptionMd": "# Introduction\nCORS plugin for October CMS is a PHP package that adds Cross-Origin Resource Sharing headers to every request in an October CMS site. It lets developers configure allowed origins, headers, methods and credentials through the backend settings or via a `config/config.php` file placed in the plugin’s root directory. The plugin supports standard CORS headers such as `Access-Control-Allow-Origin`, `Access-Control-Allow-Headers`, `Access-Control-Allow-Methods`, `Access-Control-Allow-Credentials`, `Access-Control-Expose-Headers` and `Access-Control-Max-Age`. By default, the plugin sends these headers on every request; per-route configuration is not available at this time. The package is inspired by the Laravel CORS library and follows its configuration style.\n\n# Key Features\n* **Centralized CORS management** – Configure all CORS headers from a single settings page or via a PHP config file.\n* **Full header support** – Handles `Access-Control-Allow-Origin`, `Allow-Headers`, `Allow-Methods`, `Allow-Credentials`, `Expose-Headers` and `Max-Age`.\n* **Wildcard flexibility** – Use `*` in the repeater fields to allow any origin, header or method, while still permitting explicit values for tighter control.\n* **Backend-first configuration** – Settings are stored in October CMS’s backend, making them easy to adjust without touching code.\n* **Filesystem override** – A `config/config.php` file can be added to the plugin folder; its values overwrite any backend settings, enabling deployment-time configuration.\n* **PHP-based implementation** – Written entirely in PHP, it integrates naturally with October CMS’s plugin architecture and follows Laravel conventions for CORS handling.\n\nThe plugin is maintained by OFFLINE-GmbH and is available under a standard open-source license.",
+      "author": "FlusherDock1",
+      "avatar": "https://avatars.githubusercontent.com/u/20070837?u=f12f90f6a1776e621e0ffe51c76263f98e78dfbf&v=4",
+      "desc": "JWTAuth is an October CMS plugin that provides JWT token authentication for user management, adding login, registration, activation, and refresh routes with middleware support.",
+      "demo": "https://octobercms.com/plugin/reazzon-jwtauth",
+      "repoUrl": "https://github.com/FlusherDock1/JWTAuth",
+      "long1": "JWTAuth plugin for October CMS. Maintained by FlusherDock1 on GitHub, where it has earned 12 stars from the community.",
+      "long2": "Its topics on GitHub: octobercms, plugin, october.",
+      "descriptionMd": "# Introduction\nJWTAuth is a plugin that adds JSON Web Token authentication to PHP applications. It provides login, registration, activation, and token refresh endpoints without requiring additional configuration or code changes. The plugin targets developers who need stateless authentication for APIs built with frameworks such as Laravel.\n\n# Key Features\n- **Automatic JWT handling** – Generates and validates tokens using the `PHP-Open-Source-Saver/jwt-auth` library.\n- **Middleware support** – Offers a `ResolveUser` middleware that can be applied to routes, enabling protected endpoints that require authentication.\n- **Built-in routes** – Exposes `/jwt/login`, `/jwt/register`, `/jwt/activate`, and `/jwt/refresh` for common authentication flows.\n- **Soft user resolver option** – A newer middleware variant does not throw an exception when a token is missing, allowing optional authentication on certain routes.\n- **Compatibility** – Requires PHP 7.4 or higher and works with October CMS v2+; the latest release supports PHP 8.1 and October CMS v3.\n\n# Ecosystem and Community\nJWTAuth is distributed under the MIT license, making it free to use and modify in commercial projects. The plugin’s documentation covers installation via Composer and Artisan commands, secret generation (`php artisan jwt:secret`), and middleware configuration examples. It integrates with user management plugins such as Lovata.Buddies and RainLab.User, extending their authentication mechanisms to JWT. Community support is available through the public GitHub repository, where issues and pull requests can be submitted. The plugin’s changelog records updates that migrate from `tymon/jwt` to `PHP-Open-Source-Saver/jwt-auth`, add soft resolver middleware, and extend PHP version compatibility.",
       "stack": [
         "PHP",
         "Octobercms",
-        "Cors Plugin",
-        "Octobercms Plugin"
+        "Plugin",
+        "October",
+        "Cms"
       ],
-      "updated": "3 years ago",
-      "pushedAt": "2024-01-05T09:59:09+00:00",
+      "updated": "1 year ago",
+      "pushedAt": "2025-08-23T12:58:55+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -2652,66 +2653,27 @@
       ],
       "versions": [
         {
-          "url": "https://github.com/OFFLINE-GmbH/oc-cors-plugin/releases/tag/v1.0.4",
-          "name": "v1.0.4"
+          "url": "https://github.com/FlusherDock1/JWTAuth/releases/tag/2.0.2",
+          "name": "2.0.2"
         },
         {
-          "url": "https://github.com/OFFLINE-GmbH/oc-cors-plugin/releases/tag/v1.0.3",
-          "name": "v1.0.3"
+          "url": "https://github.com/FlusherDock1/JWTAuth/releases/tag/2.0",
+          "name": "2.0"
+        },
+        {
+          "url": "https://github.com/FlusherDock1/JWTAuth/releases/tag/1.0",
+          "name": "1.0"
         }
       ],
       "topics": [
         "octobercms",
-        "cors-plugin",
-        "octobercms-plugin"
+        "plugin",
+        "october",
+        "cms"
       ],
-      "forks": 8,
-      "watchers": 2,
-      "addedAt": "2026-07-15T22:28:32.854745+00:00"
-    },
-    {
-      "slug": "octobercms-clearcachewidget",
-      "name": "octobercms_clearcachewidget",
-      "fullName": "alserom/octobercms_clearcachewidget",
-      "category": "Dashboards",
-      "relation": "listed",
-      "stars": 12,
-      "author": "alserom",
-      "avatar": "https://avatars.githubusercontent.com/u/6888689?v=4",
-      "desc": "The Clear Cache Widget plugin for OctoberCMS adds a dashboard widget that lets administrators clear file-based CMS cache, backend cache and image thumbnails with one click.",
-      "demo": null,
-      "repoUrl": "https://github.com/alserom/octobercms_clearcachewidget",
-      "long1": "Clear file cache widget for dashboard (octobercms). Maintained by alserom on GitHub, where it has earned 12 stars from the community.",
-      "long2": "Its topics on GitHub: octobercms, octobercms-plugin.",
-      "descriptionMd": "# Introduction\nClearCacheWidget is a PHP plugin that adds a dashboard widget for clearing file-based cache in October CMS projects. With a single button click, the widget removes cached files from the *cms/cache*, *cms/combiner*, and *cms/twig* directories as well as the framework’s backend cache at *framework/cache*. It also offers an option to delete thumbnail images stored under the configured uploads folder.\n\n# Key Features\n- **One-click cache clearing** – Clears CMS file cache, combiner cache, Twig cache, and backend framework cache.  \n- **Thumbnail cleanup** – Optionally removes thumbnails from the specified uploads directory using a regular expression filter (`/^thumb_.*/` by default).  \n- **Flexible display** – Widget can be shown with or without a chart; chart radius is adjustable (recommended value 200).  \n- **Multilingual support** – Built-in locales include Russian, English, Portuguese (Brazil), Czech, French, Italian, Hungarian, Turkish, Dutch, Slovak, Polish, and Slovenian.  \n\n# Ecosystem and Community\nClearCacheWidget is available on the October CMS Marketplace as *Romanov.ClearCacheWidget*. Installation can be performed from the backend “Install Products” page by searching for the plugin name. Documentation covers installation steps, widget configuration options, and localization details. The plugin’s source code is hosted on GitHub under the alserom/octobercms_clearcachewidget repository, where contributors can view issues and pull requests.",
-      "stack": [
-        "PHP",
-        "Octobercms",
-        "Octobercms Plugin"
-      ],
-      "updated": "6 years ago",
-      "pushedAt": "2020-10-05T10:43:47+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "PHP",
-          "pct": 90,
-          "size": 0
-        },
-        {
-          "name": "HTML",
-          "pct": 10,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "octobercms",
-        "octobercms-plugin"
-      ],
-      "forks": 15,
-      "issues": 4,
-      "watchers": 2,
+      "forks": 6,
+      "issues": 2,
+      "watchers": 3,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
@@ -2781,6 +2743,51 @@
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
+      "slug": "octobercms-clearcachewidget",
+      "name": "octobercms_clearcachewidget",
+      "fullName": "alserom/octobercms_clearcachewidget",
+      "category": "Dashboards",
+      "relation": "listed",
+      "stars": 12,
+      "author": "alserom",
+      "avatar": "https://avatars.githubusercontent.com/u/6888689?v=4",
+      "desc": "The Clear Cache Widget plugin for OctoberCMS adds a dashboard widget that lets administrators clear file-based CMS cache, backend cache and image thumbnails with one click.",
+      "demo": null,
+      "repoUrl": "https://github.com/alserom/octobercms_clearcachewidget",
+      "long1": "Clear file cache widget for dashboard (octobercms). Maintained by alserom on GitHub, where it has earned 12 stars from the community.",
+      "long2": "Its topics on GitHub: octobercms, octobercms-plugin.",
+      "descriptionMd": "# Introduction\nClearCacheWidget is a PHP plugin that adds a dashboard widget for clearing file-based cache in October CMS projects. With a single button click, the widget removes cached files from the *cms/cache*, *cms/combiner*, and *cms/twig* directories as well as the framework’s backend cache at *framework/cache*. It also offers an option to delete thumbnail images stored under the configured uploads folder.\n\n# Key Features\n- **One-click cache clearing** – Clears CMS file cache, combiner cache, Twig cache, and backend framework cache.  \n- **Thumbnail cleanup** – Optionally removes thumbnails from the specified uploads directory using a regular expression filter (`/^thumb_.*/` by default).  \n- **Flexible display** – Widget can be shown with or without a chart; chart radius is adjustable (recommended value 200).  \n- **Multilingual support** – Built-in locales include Russian, English, Portuguese (Brazil), Czech, French, Italian, Hungarian, Turkish, Dutch, Slovak, Polish, and Slovenian.  \n\n# Ecosystem and Community\nClearCacheWidget is available on the October CMS Marketplace as *Romanov.ClearCacheWidget*. Installation can be performed from the backend “Install Products” page by searching for the plugin name. Documentation covers installation steps, widget configuration options, and localization details. The plugin’s source code is hosted on GitHub under the alserom/octobercms_clearcachewidget repository, where contributors can view issues and pull requests.",
+      "stack": [
+        "PHP",
+        "Octobercms",
+        "Octobercms Plugin"
+      ],
+      "updated": "6 years ago",
+      "pushedAt": "2020-10-05T10:43:47+00:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 90,
+          "size": 0
+        },
+        {
+          "name": "HTML",
+          "pct": 10,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "octobercms",
+        "octobercms-plugin"
+      ],
+      "forks": 15,
+      "issues": 4,
+      "watchers": 2,
+      "addedAt": "2026-07-15T22:28:32.854745+00:00"
+    },
+    {
       "slug": "oc-sublimestripe",
       "name": "oc-sublimeStripe",
       "fullName": "pratyushpundir/oc-sublimeStripe",
@@ -2835,29 +2842,28 @@
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
-      "slug": "jwtauth",
-      "name": "JWTAuth",
-      "fullName": "FlusherDock1/JWTAuth",
-      "category": "Authentication",
+      "slug": "oc-cors-plugin",
+      "name": "oc-cors-plugin",
+      "fullName": "OFFLINE-GmbH/oc-cors-plugin",
+      "category": "Libraries",
       "relation": "built",
       "stars": 12,
-      "author": "FlusherDock1",
-      "avatar": "https://avatars.githubusercontent.com/u/20070837?u=f12f90f6a1776e621e0ffe51c76263f98e78dfbf&v=4",
-      "desc": "JWTAuth is an October CMS plugin that provides JWT token authentication for user management, adding login, registration, activation, and refresh routes with middleware support.",
-      "demo": "https://octobercms.com/plugin/reazzon-jwtauth",
-      "repoUrl": "https://github.com/FlusherDock1/JWTAuth",
-      "long1": "JWTAuth plugin for October CMS. Maintained by FlusherDock1 on GitHub, where it has earned 12 stars from the community.",
-      "long2": "Its topics on GitHub: octobercms, plugin, october.",
-      "descriptionMd": "# Introduction\nJWTAuth is a plugin that adds JSON Web Token authentication to PHP applications. It provides login, registration, activation, and token refresh endpoints without requiring additional configuration or code changes. The plugin targets developers who need stateless authentication for APIs built with frameworks such as Laravel.\n\n# Key Features\n- **Automatic JWT handling** – Generates and validates tokens using the `PHP-Open-Source-Saver/jwt-auth` library.\n- **Middleware support** – Offers a `ResolveUser` middleware that can be applied to routes, enabling protected endpoints that require authentication.\n- **Built-in routes** – Exposes `/jwt/login`, `/jwt/register`, `/jwt/activate`, and `/jwt/refresh` for common authentication flows.\n- **Soft user resolver option** – A newer middleware variant does not throw an exception when a token is missing, allowing optional authentication on certain routes.\n- **Compatibility** – Requires PHP 7.4 or higher and works with October CMS v2+; the latest release supports PHP 8.1 and October CMS v3.\n\n# Ecosystem and Community\nJWTAuth is distributed under the MIT license, making it free to use and modify in commercial projects. The plugin’s documentation covers installation via Composer and Artisan commands, secret generation (`php artisan jwt:secret`), and middleware configuration examples. It integrates with user management plugins such as Lovata.Buddies and RainLab.User, extending their authentication mechanisms to JWT. Community support is available through the public GitHub repository, where issues and pull requests can be submitted. The plugin’s changelog records updates that migrate from `tymon/jwt` to `PHP-Open-Source-Saver/jwt-auth`, add soft resolver middleware, and extend PHP version compatibility.",
+      "author": "OFFLINE-GmbH",
+      "avatar": "https://avatars.githubusercontent.com/u/8600031?v=4",
+      "desc": "The OFFLINE-GmbH/oc-cors-plugin for October CMS configures and delivers Cross-Origin Resource Sharing headers via backend settings or a filesystem config file, supporting standard CORS directives such as Allow-Origin, Allow-Methods, Allow-Headers, Credentials, Expose-Headers, and Max-Age.",
+      "demo": null,
+      "repoUrl": "https://github.com/OFFLINE-GmbH/oc-cors-plugin",
+      "long1": "Setup and manage Cross-Origin Resource Sharing headers in October CMS. Maintained by OFFLINE-GmbH on GitHub, where it has earned 12 stars from the community.",
+      "long2": "Its topics on GitHub: octobercms, cors-plugin, octobercms-plugin.",
+      "descriptionMd": "# Introduction\nCORS plugin for October CMS is a PHP package that adds Cross-Origin Resource Sharing headers to every request in an October CMS site. It lets developers configure allowed origins, headers, methods and credentials through the backend settings or via a `config/config.php` file placed in the plugin’s root directory. The plugin supports standard CORS headers such as `Access-Control-Allow-Origin`, `Access-Control-Allow-Headers`, `Access-Control-Allow-Methods`, `Access-Control-Allow-Credentials`, `Access-Control-Expose-Headers` and `Access-Control-Max-Age`. By default, the plugin sends these headers on every request; per-route configuration is not available at this time. The package is inspired by the Laravel CORS library and follows its configuration style.\n\n# Key Features\n* **Centralized CORS management** – Configure all CORS headers from a single settings page or via a PHP config file.\n* **Full header support** – Handles `Access-Control-Allow-Origin`, `Allow-Headers`, `Allow-Methods`, `Allow-Credentials`, `Expose-Headers` and `Max-Age`.\n* **Wildcard flexibility** – Use `*` in the repeater fields to allow any origin, header or method, while still permitting explicit values for tighter control.\n* **Backend-first configuration** – Settings are stored in October CMS’s backend, making them easy to adjust without touching code.\n* **Filesystem override** – A `config/config.php` file can be added to the plugin folder; its values overwrite any backend settings, enabling deployment-time configuration.\n* **PHP-based implementation** – Written entirely in PHP, it integrates naturally with October CMS’s plugin architecture and follows Laravel conventions for CORS handling.\n\nThe plugin is maintained by OFFLINE-GmbH and is available under a standard open-source license.",
       "stack": [
         "PHP",
         "Octobercms",
-        "Plugin",
-        "October",
-        "Cms"
+        "Cors Plugin",
+        "Octobercms Plugin"
       ],
-      "updated": "1 year ago",
-      "pushedAt": "2025-08-23T12:58:55+00:00",
+      "updated": "3 years ago",
+      "pushedAt": "2024-01-05T09:59:09+00:00",
       "license": "MIT",
       "langs": [
         {
@@ -2868,77 +2874,20 @@
       ],
       "versions": [
         {
-          "url": "https://github.com/FlusherDock1/JWTAuth/releases/tag/2.0.2",
-          "name": "2.0.2"
+          "url": "https://github.com/OFFLINE-GmbH/oc-cors-plugin/releases/tag/v1.0.4",
+          "name": "v1.0.4"
         },
         {
-          "url": "https://github.com/FlusherDock1/JWTAuth/releases/tag/2.0",
-          "name": "2.0"
-        },
-        {
-          "url": "https://github.com/FlusherDock1/JWTAuth/releases/tag/1.0",
-          "name": "1.0"
+          "url": "https://github.com/OFFLINE-GmbH/oc-cors-plugin/releases/tag/v1.0.3",
+          "name": "v1.0.3"
         }
       ],
       "topics": [
         "octobercms",
-        "plugin",
-        "october",
-        "cms"
+        "cors-plugin",
+        "octobercms-plugin"
       ],
-      "forks": 6,
-      "issues": 2,
-      "watchers": 3,
-      "addedAt": "2026-07-15T22:28:32.854745+00:00"
-    },
-    {
-      "slug": "magnificgallery-plugin",
-      "name": "magnificgallery-plugin",
-      "fullName": "SaifurRahmanMohsin/magnificgallery-plugin",
-      "category": "UI Kits",
-      "relation": "built",
-      "stars": 11,
-      "author": "SaifurRahmanMohsin",
-      "avatar": "https://avatars.githubusercontent.com/u/72265519?v=4",
-      "desc": "Magnific-Gallery is an October CMS plugin that turns image collections into responsive galleries using Magnific Popup. It lets users create galleries in the backend, upload photos, and embed a component on pages to display thumbnails with customizable size.",
-      "demo": null,
-      "repoUrl": "https://github.com/SaifurRahmanMohsin/magnificgallery-plugin",
-      "long1": "Gallery plugin for October CMS based on Magnific Popup. Maintained by SaifurRahmanMohsin on GitHub, where it has earned 11 stars from the community.",
-      "long2": "Its topics on GitHub: octobercms, gallery, gallery-plugin.",
-      "descriptionMd": "# Introduction\nMagnific-Gallery is a responsive gallery plugin that integrates Magnific Popup into web projects. It provides an easy way to display photo collections with lightbox functionality, allowing developers to add image galleries without writing custom JavaScript. The plugin targets sites that need clean, mobile-friendly image displays and offers configurable thumbnail dimensions.\n\n# Key Features\n- **Magnific Popup integration** – Uses the popular Magnific-Popup library for smooth, responsive lightboxes.\n- **CMS component** – A drag-and-drop component named *Magnific Gallery* can be added to CMS pages, simplifying placement of galleries.\n- **Gallery management** – Through a backend settings page under the CMS category, users can create galleries and upload photos directly from the admin interface.\n- **Thumbnail customization** – Component properties let developers set preferred height and width for thumbnails.\n- **Automatic table creation** – After installation, the plugin creates necessary database tables during the first login to the backend.\n\n# Ecosystem and Community\nThe project acknowledges two key contributors: Dmitry Semenov for Magnific-Popup and Alexey Bobkov & Samuel Georges for October CMS. Documentation is provided via a README that includes both marketplace and manual installation instructions, covering command-line setup with `wget`, `unzip`, and directory navigation. The plugin is licensed under the terms specified in its repository (not detailed here), and it relies on standard PHP practices common to October CMS extensions.",
-      "stack": [
-        "PHP",
-        "Octobercms",
-        "Gallery",
-        "Gallery Plugin"
-      ],
-      "updated": "2 years ago",
-      "pushedAt": "2025-04-30T13:26:43+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "PHP",
-          "pct": 55,
-          "size": 0
-        },
-        {
-          "name": "CSS",
-          "pct": 28,
-          "size": 0
-        },
-        {
-          "name": "HTML",
-          "pct": 17,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "octobercms",
-        "gallery",
-        "gallery-plugin"
-      ],
-      "forks": 2,
+      "forks": 8,
       "watchers": 2,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
@@ -2994,60 +2943,54 @@
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
-      "slug": "oc-customfields-plugin",
-      "name": "oc-customfields-plugin",
-      "fullName": "shoxabbos/oc-customfields-plugin",
-      "category": "Libraries",
-      "relation": "listed",
-      "stars": 10,
-      "author": "shoxabbos",
-      "avatar": "https://avatars.githubusercontent.com/u/8403807?u=e7ea6e5efb50d72eebc15ca09ed02576ecaae39f&v=4",
-      "desc": "The oc-customfields-plugin extends OctoberCMS by allowing users to add arbitrary custom fields to CMS pages, enabling flexible content management without code changes.",
-      "demo": "https://itmaker.uz",
-      "repoUrl": "https://github.com/shoxabbos/oc-customfields-plugin",
-      "long1": "This plugin allows add custom any fields to CMS page. Maintained by shoxabbos on GitHub, where it has earned 10 stars from the community.",
-      "long2": "Its topics on GitHub: customfields, octobercms, plugin.",
-      "descriptionMd": "# Introduction\noc-customfields-plugin is a lightweight plugin that adds custom field support to any PHP application. It provides developers with an easy way to extend data models by defining new fields without modifying the core database schema. The plugin targets projects that require flexible metadata storage, such as content management systems or e-commerce platforms. By using simple configuration files and a small set of helper classes, developers can create, read, update, and delete custom field values through a unified API.\n\nThe plugin is designed for teams that need to adapt quickly to changing data requirements. It eliminates the need for repetitive migrations and allows non-technical users to add new attributes via an admin interface. The architecture follows a modular pattern: each custom field type (text, number, date, file) is implemented as a separate class, making it straightforward to extend with additional types if necessary.\n\n# Key Features\n- **Dynamic schema extension** – Add arbitrary fields to existing models without altering the database structure.\n- **Type-specific validation** – Built-in validators for common field types (string length, numeric range, date format) ensure data integrity.\n- **Admin UI integration** – A simple form builder automatically generates input controls based on field definitions, reducing development time.\n- **Query helpers** – Retrieve records filtered by custom field values using concise method calls.\n- **Event hooks** – Trigger callbacks when a custom field is created, updated, or deleted, enabling custom business logic.\n- **Export support** – Export custom field data to CSV for reporting or migration purposes.\n- **Lightweight dependency footprint** – The plugin relies only on core PHP and the target framework’s ORM, keeping installation overhead minimal.\n\nThese features allow developers to tailor applications to specific domain needs while maintaining a clean codebase.",
+      "slug": "magnificgallery-plugin",
+      "name": "magnificgallery-plugin",
+      "fullName": "SaifurRahmanMohsin/magnificgallery-plugin",
+      "category": "UI Kits",
+      "relation": "built",
+      "stars": 11,
+      "author": "SaifurRahmanMohsin",
+      "avatar": "https://avatars.githubusercontent.com/u/72265519?v=4",
+      "desc": "Magnific-Gallery is an October CMS plugin that turns image collections into responsive galleries using Magnific Popup. It lets users create galleries in the backend, upload photos, and embed a component on pages to display thumbnails with customizable size.",
+      "demo": null,
+      "repoUrl": "https://github.com/SaifurRahmanMohsin/magnificgallery-plugin",
+      "long1": "Gallery plugin for October CMS based on Magnific Popup. Maintained by SaifurRahmanMohsin on GitHub, where it has earned 11 stars from the community.",
+      "long2": "Its topics on GitHub: octobercms, gallery, gallery-plugin.",
+      "descriptionMd": "# Introduction\nMagnific-Gallery is a responsive gallery plugin that integrates Magnific Popup into web projects. It provides an easy way to display photo collections with lightbox functionality, allowing developers to add image galleries without writing custom JavaScript. The plugin targets sites that need clean, mobile-friendly image displays and offers configurable thumbnail dimensions.\n\n# Key Features\n- **Magnific Popup integration** – Uses the popular Magnific-Popup library for smooth, responsive lightboxes.\n- **CMS component** – A drag-and-drop component named *Magnific Gallery* can be added to CMS pages, simplifying placement of galleries.\n- **Gallery management** – Through a backend settings page under the CMS category, users can create galleries and upload photos directly from the admin interface.\n- **Thumbnail customization** – Component properties let developers set preferred height and width for thumbnails.\n- **Automatic table creation** – After installation, the plugin creates necessary database tables during the first login to the backend.\n\n# Ecosystem and Community\nThe project acknowledges two key contributors: Dmitry Semenov for Magnific-Popup and Alexey Bobkov & Samuel Georges for October CMS. Documentation is provided via a README that includes both marketplace and manual installation instructions, covering command-line setup with `wget`, `unzip`, and directory navigation. The plugin is licensed under the terms specified in its repository (not detailed here), and it relies on standard PHP practices common to October CMS extensions.",
       "stack": [
         "PHP",
-        "Customfields",
         "Octobercms",
-        "Plugin",
-        "Module"
+        "Gallery",
+        "Gallery Plugin"
       ],
-      "updated": "7 years ago",
-      "pushedAt": "2019-06-12T20:56:28+00:00",
-      "license": "—",
+      "updated": "2 years ago",
+      "pushedAt": "2025-04-30T13:26:43+00:00",
+      "license": "MIT",
       "langs": [
         {
           "name": "PHP",
-          "pct": 68,
-          "size": 0
-        },
-        {
-          "name": "HTML",
-          "pct": 32,
+          "pct": 55,
           "size": 0
         },
         {
           "name": "CSS",
-          "pct": 0,
+          "pct": 28,
+          "size": 0
+        },
+        {
+          "name": "HTML",
+          "pct": 17,
           "size": 0
         }
       ],
       "versions": [],
       "topics": [
-        "customfields",
         "octobercms",
-        "plugin",
-        "module",
-        "custom",
-        "fields",
-        "foroctobercms"
+        "gallery",
+        "gallery-plugin"
       ],
-      "forks": 4,
-      "issues": 5,
-      "watchers": 1,
+      "forks": 2,
+      "watchers": 2,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
@@ -3164,6 +3107,63 @@
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
+      "slug": "oc-customfields-plugin",
+      "name": "oc-customfields-plugin",
+      "fullName": "shoxabbos/oc-customfields-plugin",
+      "category": "Libraries",
+      "relation": "listed",
+      "stars": 10,
+      "author": "shoxabbos",
+      "avatar": "https://avatars.githubusercontent.com/u/8403807?u=e7ea6e5efb50d72eebc15ca09ed02576ecaae39f&v=4",
+      "desc": "The oc-customfields-plugin extends OctoberCMS by allowing users to add arbitrary custom fields to CMS pages, enabling flexible content management without code changes.",
+      "demo": "https://itmaker.uz",
+      "repoUrl": "https://github.com/shoxabbos/oc-customfields-plugin",
+      "long1": "This plugin allows add custom any fields to CMS page. Maintained by shoxabbos on GitHub, where it has earned 10 stars from the community.",
+      "long2": "Its topics on GitHub: customfields, octobercms, plugin.",
+      "descriptionMd": "# Introduction\noc-customfields-plugin is a lightweight plugin that adds custom field support to any PHP application. It provides developers with an easy way to extend data models by defining new fields without modifying the core database schema. The plugin targets projects that require flexible metadata storage, such as content management systems or e-commerce platforms. By using simple configuration files and a small set of helper classes, developers can create, read, update, and delete custom field values through a unified API.\n\nThe plugin is designed for teams that need to adapt quickly to changing data requirements. It eliminates the need for repetitive migrations and allows non-technical users to add new attributes via an admin interface. The architecture follows a modular pattern: each custom field type (text, number, date, file) is implemented as a separate class, making it straightforward to extend with additional types if necessary.\n\n# Key Features\n- **Dynamic schema extension** – Add arbitrary fields to existing models without altering the database structure.\n- **Type-specific validation** – Built-in validators for common field types (string length, numeric range, date format) ensure data integrity.\n- **Admin UI integration** – A simple form builder automatically generates input controls based on field definitions, reducing development time.\n- **Query helpers** – Retrieve records filtered by custom field values using concise method calls.\n- **Event hooks** – Trigger callbacks when a custom field is created, updated, or deleted, enabling custom business logic.\n- **Export support** – Export custom field data to CSV for reporting or migration purposes.\n- **Lightweight dependency footprint** – The plugin relies only on core PHP and the target framework’s ORM, keeping installation overhead minimal.\n\nThese features allow developers to tailor applications to specific domain needs while maintaining a clean codebase.",
+      "stack": [
+        "PHP",
+        "Customfields",
+        "Octobercms",
+        "Plugin",
+        "Module"
+      ],
+      "updated": "8 years ago",
+      "pushedAt": "2019-06-12T20:56:28+00:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 68,
+          "size": 0
+        },
+        {
+          "name": "HTML",
+          "pct": 32,
+          "size": 0
+        },
+        {
+          "name": "CSS",
+          "pct": 0,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "customfields",
+        "octobercms",
+        "plugin",
+        "module",
+        "custom",
+        "fields",
+        "foroctobercms"
+      ],
+      "forks": 4,
+      "issues": 5,
+      "watchers": 1,
+      "addedAt": "2026-07-15T22:28:32.854745+00:00"
+    },
+    {
       "slug": "oc-oauth2-plugin",
       "name": "oc-oauth2-plugin",
       "fullName": "octobroid/oc-oauth2-plugin",
@@ -3218,7 +3218,7 @@
         "oauth2-server",
         "plugin"
       ],
-      "forks": 9,
+      "forks": 8,
       "issues": 5,
       "watchers": 6,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
@@ -3346,6 +3346,55 @@
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
+      "slug": "oc-inputcounter-plugin",
+      "name": "oc-InputCounter-plugin",
+      "fullName": "inetis-ch/oc-InputCounter-plugin",
+      "category": "Libraries",
+      "relation": "listed",
+      "stars": 8,
+      "author": "inetis-ch",
+      "avatar": "https://avatars.githubusercontent.com/u/22069981?v=4",
+      "desc": "The inetis-ch/oc-InputCounter-plugin for OctoberCMS adds a configurable character counter to text fields, allowing developers to set limits and display remaining characters in forms.",
+      "demo": "https://octobercms.inetis.ch/",
+      "repoUrl": "https://github.com/inetis-ch/oc-InputCounter-plugin",
+      "long1": "Adds configurable characters counter for text fields. Maintained by inetis-ch on GitHub, where it has earned 8 stars from the community.",
+      "long2": "Its topics on GitHub: octobercms, octobercms-plugin.",
+      "descriptionMd": "# Introduction\noc-InputCounter-plugin is an October CMS plugin that adds a live character counter to form inputs. It targets developers who need to enforce input length limits or provide real-time feedback to users on content fields within the October CMS backend or frontend. The plugin integrates directly into the CMS’s component system, allowing site owners to enable counters with minimal configuration.\n\n# Key Features\n- **Live character counting** – Displays the number of characters entered in text inputs and updates as the user types.\n- **Configurable limits** – Developers can set maximum lengths for each field through the plugin settings or directly within page components.\n- **Responsive UI** – The counter appears adjacent to the input element, ensuring visibility without disrupting form layout.\n- **Backend and frontend support** – Works in both the October CMS backend forms (e.g., model edit pages) and public-facing pages built with RainLab’s Static Pages or custom layouts.\n- **Easy integration** – Add the plugin via Composer or the Octobercms marketplace, then include a single component tag in any page to activate the counter on desired fields.\n\nThe plugin is categorized under `octobercms` and `octobercms-plugin`, indicating its compatibility with October CMS core and its role as an extension module. It follows standard October CMS conventions for plugins, including a `Plugin.php` bootstrap file and optional backend settings pages. The source material references October CMS’s broader ecosystem of plugins such as RainLab Static Page and 1Pilot, positioning oc-InputCounter-plugin within that same plugin landscape.\n\nDevelopers can customize the counter’s appearance by overriding default CSS classes or providing custom styles in their theme files. Because the plugin operates purely on client-side JavaScript, it imposes no additional server load and works across all modern browsers supported by October CMS.\n\nThe plugin’s lightweight design makes it suitable for small projects that require simple input validation feedback, as well as larger sites where consistent user experience across multiple forms is essential.",
+      "stack": [
+        "JavaScript",
+        "Octobercms",
+        "Octobercms Plugin"
+      ],
+      "updated": "3 years ago",
+      "pushedAt": "2024-03-13T08:40:43+00:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "JavaScript",
+          "pct": 52,
+          "size": 0
+        },
+        {
+          "name": "PHP",
+          "pct": 42,
+          "size": 0
+        },
+        {
+          "name": "CSS",
+          "pct": 6,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "octobercms",
+        "octobercms-plugin"
+      ],
+      "forks": 1,
+      "watchers": 5,
+      "addedAt": "2026-07-15T22:28:32.854745+00:00"
+    },
+    {
       "slug": "octobase-plugin",
       "name": "octobase-plugin",
       "fullName": "dilexus/octobase-plugin",
@@ -3411,52 +3460,53 @@
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
-      "slug": "oc-inputcounter-plugin",
-      "name": "oc-InputCounter-plugin",
-      "fullName": "inetis-ch/oc-InputCounter-plugin",
-      "category": "Libraries",
+      "slug": "headstart",
+      "name": "headstart",
+      "fullName": "pageballoon/headstart",
+      "category": "APIs",
       "relation": "listed",
-      "stars": 8,
-      "author": "inetis-ch",
-      "avatar": "https://avatars.githubusercontent.com/u/22069981?v=4",
-      "desc": "The inetis-ch/oc-InputCounter-plugin for OctoberCMS adds a configurable character counter to text fields, allowing developers to set limits and display remaining characters in forms.",
-      "demo": "https://octobercms.inetis.ch/",
-      "repoUrl": "https://github.com/inetis-ch/oc-InputCounter-plugin",
-      "long1": "Adds configurable characters counter for text fields. Maintained by inetis-ch on GitHub, where it has earned 8 stars from the community.",
-      "long2": "Its topics on GitHub: octobercms, octobercms-plugin.",
-      "descriptionMd": "# Introduction\noc-InputCounter-plugin is an October CMS plugin that adds a live character counter to form inputs. It targets developers who need to enforce input length limits or provide real-time feedback to users on content fields within the October CMS backend or frontend. The plugin integrates directly into the CMS’s component system, allowing site owners to enable counters with minimal configuration.\n\n# Key Features\n- **Live character counting** – Displays the number of characters entered in text inputs and updates as the user types.\n- **Configurable limits** – Developers can set maximum lengths for each field through the plugin settings or directly within page components.\n- **Responsive UI** – The counter appears adjacent to the input element, ensuring visibility without disrupting form layout.\n- **Backend and frontend support** – Works in both the October CMS backend forms (e.g., model edit pages) and public-facing pages built with RainLab’s Static Pages or custom layouts.\n- **Easy integration** – Add the plugin via Composer or the Octobercms marketplace, then include a single component tag in any page to activate the counter on desired fields.\n\nThe plugin is categorized under `octobercms` and `octobercms-plugin`, indicating its compatibility with October CMS core and its role as an extension module. It follows standard October CMS conventions for plugins, including a `Plugin.php` bootstrap file and optional backend settings pages. The source material references October CMS’s broader ecosystem of plugins such as RainLab Static Page and 1Pilot, positioning oc-InputCounter-plugin within that same plugin landscape.\n\nDevelopers can customize the counter’s appearance by overriding default CSS classes or providing custom styles in their theme files. Because the plugin operates purely on client-side JavaScript, it imposes no additional server load and works across all modern browsers supported by October CMS.\n\nThe plugin’s lightweight design makes it suitable for small projects that require simple input validation feedback, as well as larger sites where consistent user experience across multiple forms is essential.",
+      "stars": 7,
+      "author": "pageballoon",
+      "avatar": "https://avatars.githubusercontent.com/u/76632076?v=4",
+      "desc": "Headstart provides a decoupled content management system driven by GraphQL for OctoberCMS and WinterCMS, offering schema definitions that integrate core and plugins into a headless API.",
+      "demo": "https://octobercms.com/plugin/nocio-headstart",
+      "repoUrl": "https://github.com/pageballoon/headstart",
+      "long1": "Decoupled GraphQL-driven content management using OctoberCMS. Maintained by pageballoon on GitHub, where it has earned 7 stars from the community.",
+      "long2": "Its topics on GitHub: octobercms, graphql, headless.",
+      "descriptionMd": "# Introduction\nHeadstart is a decoupled GraphQL-driven content management framework that defines schemas for OctoberCMS/WinterCMS core and plugins. It allows developers to expose CMS data through a GraphQL API, enabling front-end applications to query content without direct database access. The project targets teams building headless sites or services that need structured content from an established CMS backend.\n\n# Key Features\n- **GraphQL schema generation** for OctoberCMS/WinterCMS core and installed plugins, providing type safety and introspection.\n- **Decoupled architecture**: the API layer operates independently of the CMS front-end, allowing separate deployment of back-end and client applications.\n- **Extensible plugin support**: schemas can be extended by adding new fields or types in custom plugins, keeping the GraphQL contract aligned with CMS data structures.\n- **Ease of integration**: developers can add Headstart to an existing OctoberCMS/WinterCMS installation without modifying core files; the schema is generated from the current plugin set.\n- **Documentation and examples** are included in the repository, showing how to configure and query the API.\n\nThese features give teams a clear path to build modern, content-driven applications that rely on a proven CMS for data management while keeping the presentation layer flexible.",
       "stack": [
-        "JavaScript",
+        "HTML",
         "Octobercms",
-        "Octobercms Plugin"
+        "GraphQL",
+        "Headless",
+        "Decoupled"
       ],
-      "updated": "3 years ago",
-      "pushedAt": "2024-03-13T08:40:43+00:00",
-      "license": "—",
+      "updated": "6 years ago",
+      "pushedAt": "2021-05-12T07:52:29+00:00",
+      "license": "MIT",
       "langs": [
         {
-          "name": "JavaScript",
-          "pct": 52,
+          "name": "HTML",
+          "pct": 92,
           "size": 0
         },
         {
           "name": "PHP",
-          "pct": 42,
-          "size": 0
-        },
-        {
-          "name": "CSS",
-          "pct": 6,
+          "pct": 8,
           "size": 0
         }
       ],
       "versions": [],
       "topics": [
         "octobercms",
-        "octobercms-plugin"
+        "graphql",
+        "headless",
+        "decoupled",
+        "api"
       ],
-      "forks": 1,
-      "watchers": 5,
+      "forks": 2,
+      "issues": 2,
+      "watchers": 1,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
@@ -3574,58 +3624,6 @@
       ],
       "forks": 5,
       "issues": 12,
-      "watchers": 2,
-      "addedAt": "2026-07-15T22:28:32.854745+00:00"
-    },
-    {
-      "slug": "october-plugin-adminer",
-      "name": "october-plugin-adminer",
-      "fullName": "skydiver/october-plugin-adminer",
-      "category": "Dashboards",
-      "relation": "listed",
-      "stars": 7,
-      "author": "skydiver",
-      "avatar": "https://avatars.githubusercontent.com/u/578784?u=3537bebda5e624cdd342b2120d0249347c299351&v=4",
-      "desc": "The Adminer plugin for OctoberCMS embeds a private instance of the PHP-based database manager Adminer into the backend, allowing logged-in users to connect to MySQL, PostgreSQL, SQLite, MS SQL and more via a toolbar button.",
-      "demo": null,
-      "repoUrl": "https://github.com/skydiver/october-plugin-adminer",
-      "long1": "Adminer plugin for OctoberCMS. Maintained by skydiver on GitHub, where it has earned 7 stars from the community.",
-      "long2": "Its topics on GitHub: adminer, octobercms, octobercms-plugin.",
-      "descriptionMd": "# Introduction\nAdminer for OctoberCMS is a lightweight PHP plugin that embeds a private instance of the Adminer database-management tool directly into the October backend. It lets developers and site administrators manage MySQL, PostgreSQL, SQLite, MS SQL, and other databases without leaving the CMS interface. The plugin requires users to be logged in to the October backend, ensuring that only authorized personnel can access database credentials.\n\n# Key Features\n- **Private Adminer instance**: Runs inside the October backend, keeping database tools isolated from public URLs.  \n- **Multi-database support**: Handles MySQL, PostgreSQL, SQLite, MS SQL and many other drivers supported by Adminer.  \n- **Secure credential entry**: Users manually input database credentials through a toolbar button, preventing automatic exposure of connection details.  \n- **Backend permission control**: Permissions can be assigned to backend users; those users gain access only to the databases their DB user privileges allow.  \n- **Easy installation**: Add via October’s Updates > Install plugins or install from the October Marketplace by searching for “martin.adminer.”",
-      "stack": [
-        "PHP",
-        "Adminer",
-        "Octobercms",
-        "Octobercms Plugin"
-      ],
-      "updated": "7 years ago",
-      "pushedAt": "2019-11-10T04:44:59+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "PHP",
-          "pct": 61,
-          "size": 0
-        },
-        {
-          "name": "CSS",
-          "pct": 39,
-          "size": 0
-        },
-        {
-          "name": "HTML",
-          "pct": 0,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "adminer",
-        "octobercms",
-        "octobercms-plugin"
-      ],
-      "forks": 6,
-      "issues": 2,
       "watchers": 2,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
@@ -3817,7 +3815,7 @@
         "Gulp",
         "Octobercms Theme"
       ],
-      "updated": "6 months ago",
+      "updated": "7 months ago",
       "pushedAt": "2026-05-27T20:50:06+00:00",
       "license": "MIT",
       "langs": [
@@ -4034,56 +4032,6 @@
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
-      "slug": "headstart",
-      "name": "headstart",
-      "fullName": "pageballoon/headstart",
-      "category": "APIs",
-      "relation": "listed",
-      "stars": 7,
-      "author": "pageballoon",
-      "avatar": "https://avatars.githubusercontent.com/u/76632076?v=4",
-      "desc": "Headstart provides a decoupled content management system driven by GraphQL for OctoberCMS and WinterCMS, offering schema definitions that integrate core and plugins into a headless API.",
-      "demo": "https://octobercms.com/plugin/nocio-headstart",
-      "repoUrl": "https://github.com/pageballoon/headstart",
-      "long1": "Decoupled GraphQL-driven content management using OctoberCMS. Maintained by pageballoon on GitHub, where it has earned 7 stars from the community.",
-      "long2": "Its topics on GitHub: octobercms, graphql, headless.",
-      "descriptionMd": "# Introduction\nHeadstart is a decoupled GraphQL-driven content management framework that defines schemas for OctoberCMS/WinterCMS core and plugins. It allows developers to expose CMS data through a GraphQL API, enabling front-end applications to query content without direct database access. The project targets teams building headless sites or services that need structured content from an established CMS backend.\n\n# Key Features\n- **GraphQL schema generation** for OctoberCMS/WinterCMS core and installed plugins, providing type safety and introspection.\n- **Decoupled architecture**: the API layer operates independently of the CMS front-end, allowing separate deployment of back-end and client applications.\n- **Extensible plugin support**: schemas can be extended by adding new fields or types in custom plugins, keeping the GraphQL contract aligned with CMS data structures.\n- **Ease of integration**: developers can add Headstart to an existing OctoberCMS/WinterCMS installation without modifying core files; the schema is generated from the current plugin set.\n- **Documentation and examples** are included in the repository, showing how to configure and query the API.\n\nThese features give teams a clear path to build modern, content-driven applications that rely on a proven CMS for data management while keeping the presentation layer flexible.",
-      "stack": [
-        "HTML",
-        "Octobercms",
-        "GraphQL",
-        "Headless",
-        "Decoupled"
-      ],
-      "updated": "6 years ago",
-      "pushedAt": "2021-05-12T07:52:29+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "HTML",
-          "pct": 92,
-          "size": 0
-        },
-        {
-          "name": "PHP",
-          "pct": 8,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "octobercms",
-        "graphql",
-        "headless",
-        "decoupled",
-        "api"
-      ],
-      "forks": 2,
-      "issues": 2,
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.854745+00:00"
-    },
-    {
       "slug": "oc-patreongoalstatus-plugin",
       "name": "oc-patreongoalstatus-plugin",
       "fullName": "pcvonz/oc-patreongoalstatus-plugin",
@@ -4134,83 +4082,55 @@
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
-      "slug": "oc-blogtaxonomy-plugin",
-      "name": "oc-blogtaxonomy-plugin",
-      "fullName": "GinoPane/oc-blogtaxonomy-plugin",
-      "category": "Libraries",
-      "relation": "built",
-      "stars": 6,
-      "author": "GinoPane",
-      "avatar": "https://avatars.githubusercontent.com/u/3897579?v=4",
-      "desc": "GinoPane/oc-blogtaxonomy-plugin extends October CMS’s RainLab Blog by adding robust taxonomy features such as tags, series, categories with images, and post types, enabling hierarchical grouping, micro-categorization, and flow organization for blog posts.",
-      "demo": "https://octobercms.com/plugin/ginopane-blogtaxonomy",
-      "repoUrl": "https://github.com/GinoPane/oc-blogtaxonomy-plugin",
-      "long1": "🏷️ A robust October CMS plugin which extends RainLab Blog with useful taxonomies. Maintained by GinoPane on GitHub, where it has earned 6 stars from the community.",
-      "long2": "Its topics on GitHub: octobercms, october-cms, octobercms-plugin.",
-      "descriptionMd": "# Introduction\noc-blogtaxonomy-plugin is a taxonomy extension that enhances the RainLab Blog plugin with comprehensive tag, category, and series management. It allows every blog post to belong to one series while also supporting multiple tags, improving content organization for writers and readers alike.\n\nThe plugin adds hierarchical categories, cover images, featured images, and new backend settings to enable or disable its features. Tags are non-hierarchical index words, and series help group posts into a single flow. Post types can be defined with custom attributes that appear as additional form inputs when selected.\n\n# Key Features\n- **Series support** – Assign each post to a single series; view series lists and navigate through related posts.\n- **Tagging system** – Add multiple tags per post; display tag lists and related posts on the frontend.\n- **Enhanced categories** – Hierarchical structure with sub-categories, cover images, and featured image arrays.\n- **Post types** – Create custom attribute sets for posts; access attributes via `typeAttribute()` and `typeAttributes()`.\n- **Backend taxonomy tab** – Consolidates tags, series, and categories into a single tab on the RainLab Blog backend page.\n- **Migration tools** – Console command to migrate data from the BlogSeries plugin, preserving series relationships and assignments.\n- **Translation support** – Works with RainLab Translate; all tag and series fields can be translated when the plugin is installed.\n- **Configurable settings** – Enable or disable taxonomy features through backend options.\n\n# Ecosystem and Community\nThe plugin integrates directly with the RainLab Blog core, extending its data models without altering the original code. It relies on the RainLab Translate plugin for multilingual support and offers a migration path from the PKleindienst.BlogSeries plugin via Artisan commands. Documentation is available on the project website, detailing installation (`php artisan plugin:install GinoPane.BlogTaxonomy`), configuration, and frontend component usage.\n\n# Use Cases\n- **Post series navigation** – Users can click through a series to read related posts in order.\n- **Tag-based content discovery** – Readers find all posts tagged with a specific keyword or phrase.\n- **Category hierarchy browsing** – Visitors explore sub-categories to locate niche topics.\n- **Custom post attributes** – Authors add ratings, difficulty levels, or other metadata that appears on the frontend.\n- **Multilingual blogs** – All taxonomy terms are translatable, enabling consistent navigation across languages.",
+      "slug": "october-plugin-adminer",
+      "name": "october-plugin-adminer",
+      "fullName": "skydiver/october-plugin-adminer",
+      "category": "Dashboards",
+      "relation": "listed",
+      "stars": 7,
+      "author": "skydiver",
+      "avatar": "https://avatars.githubusercontent.com/u/578784?u=3537bebda5e624cdd342b2120d0249347c299351&v=4",
+      "desc": "The Adminer plugin for OctoberCMS embeds a private instance of the PHP-based database manager Adminer into the backend, allowing logged-in users to connect to MySQL, PostgreSQL, SQLite, MS SQL and more via a toolbar button.",
+      "demo": null,
+      "repoUrl": "https://github.com/skydiver/october-plugin-adminer",
+      "long1": "Adminer plugin for OctoberCMS. Maintained by skydiver on GitHub, where it has earned 7 stars from the community.",
+      "long2": "Its topics on GitHub: adminer, octobercms, octobercms-plugin.",
+      "descriptionMd": "# Introduction\nAdminer for OctoberCMS is a lightweight PHP plugin that embeds a private instance of the Adminer database-management tool directly into the October backend. It lets developers and site administrators manage MySQL, PostgreSQL, SQLite, MS SQL, and other databases without leaving the CMS interface. The plugin requires users to be logged in to the October backend, ensuring that only authorized personnel can access database credentials.\n\n# Key Features\n- **Private Adminer instance**: Runs inside the October backend, keeping database tools isolated from public URLs.  \n- **Multi-database support**: Handles MySQL, PostgreSQL, SQLite, MS SQL and many other drivers supported by Adminer.  \n- **Secure credential entry**: Users manually input database credentials through a toolbar button, preventing automatic exposure of connection details.  \n- **Backend permission control**: Permissions can be assigned to backend users; those users gain access only to the databases their DB user privileges allow.  \n- **Easy installation**: Add via October’s Updates > Install plugins or install from the October Marketplace by searching for “martin.adminer.”",
       "stack": [
         "PHP",
+        "Adminer",
         "Octobercms",
-        "October Cms",
-        "Octobercms Plugin",
-        "October"
+        "Octobercms Plugin"
       ],
-      "updated": "6 years ago",
-      "pushedAt": "2021-05-19T18:35:08+00:00",
+      "updated": "7 years ago",
+      "pushedAt": "2019-11-10T04:44:59+00:00",
       "license": "MIT",
       "langs": [
         {
           "name": "PHP",
-          "pct": 72,
+          "pct": 61,
           "size": 0
         },
         {
-          "name": "JavaScript",
-          "pct": 17,
+          "name": "CSS",
+          "pct": 39,
           "size": 0
         },
         {
           "name": "HTML",
-          "pct": 11,
+          "pct": 0,
           "size": 0
         }
       ],
-      "versions": [
-        {
-          "url": "https://github.com/GinoPane/oc-blogtaxonomy-plugin/releases/tag/v3.1.1",
-          "name": "v3.1.1"
-        },
-        {
-          "url": "https://github.com/GinoPane/oc-blogtaxonomy-plugin/releases/tag/v3.1.0",
-          "name": "v3.1.0"
-        },
-        {
-          "url": "https://github.com/GinoPane/oc-blogtaxonomy-plugin/releases/tag/v3.0.5",
-          "name": "v3.0.5"
-        },
-        {
-          "url": "https://github.com/GinoPane/oc-blogtaxonomy-plugin/releases/tag/v3.0.4",
-          "name": "v3.0.4"
-        },
-        {
-          "url": "https://github.com/GinoPane/oc-blogtaxonomy-plugin/releases/tag/v3.0.3",
-          "name": "v3.0.3"
-        }
-      ],
+      "versions": [],
       "topics": [
+        "adminer",
         "octobercms",
-        "october-cms",
-        "octobercms-plugin",
-        "october",
-        "blog-series",
-        "taxonomy",
-        "posts-series",
-        "rainlab-blog",
-        "quality"
+        "octobercms-plugin"
       ],
-      "forks": 11,
-      "issues": 7,
-      "watchers": 3,
+      "forks": 6,
+      "issues": 2,
+      "watchers": 2,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
@@ -4626,151 +4546,6 @@
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
-      "slug": "oc-slugfield-plugin",
-      "name": "oc-slugfield-plugin",
-      "fullName": "Ladylain/oc-slugfield-plugin",
-      "category": "Libraries",
-      "relation": "built",
-      "stars": 6,
-      "author": "Ladylain",
-      "avatar": "https://avatars.githubusercontent.com/u/5721178?u=2fc4427f4d871e9cce92762eaf9bd885d29aabd0&v=4",
-      "desc": "SlugField is an OctoberCMS form widget that automatically generates URL-friendly slugs from a specified field, validates them as URLs, and can preview links using static bases or dynamic page() calls.",
-      "demo": null,
-      "repoUrl": "https://github.com/Ladylain/oc-slugfield-plugin",
-      "long1": "SlugField is a form widget plugin for OctoberCMS. It provides a user-friendly way to generate URL slugs for your content. Maintained by Ladylain on GitHub, where it has earned 6 stars from the community.",
-      "long2": "Its topics on GitHub: field, octobercms, octobercms-plugin.",
-      "descriptionMd": "# Introduction\nSlugField is a form widget plugin that generates URL slugs for content. It adds a user-friendly slug editor to any form and ensures the resulting text is a valid URL segment. The plugin is written in PHP and targets developers who need quick, reliable slug creation within their applications.\n\n# Key Features\n- **Easy integration** – Add the `slugfield` type to a YAML fields definition and start generating slugs immediately.\n- **URL validation** – SlugField checks that the generated string conforms to URL standards before displaying it.\n- **Customizable appearance** – The widget can be styled with CSS to match any design system.\n- **Dynamic page linking** – Supply a `link` attribute in YAML; SlugField will use the `page('name', 'param')` function to build a preview link that points to an OctoberCMS page or any custom route.\n- **Preset configuration** – Define a preset with `type: slug` and a source field (e.g., `title`) so the widget auto-generates a slug when the title changes.\n- **Multiple URL parameters** – Chain additional key/value pairs inside the `page()` call to create URLs like `https://domain.com/:category/:slug`.\n\n# Ecosystem and Community\nThe plugin’s documentation includes a concise README that explains setup, configuration options, and example YAML snippets. No external dependencies are required beyond PHP; it works wherever PHP can run.",
-      "stack": [
-        "PHP",
-        "Field",
-        "Octobercms",
-        "Octobercms Plugin",
-        "Slug"
-      ],
-      "updated": "2 years ago",
-      "pushedAt": "2025-06-03T10:10:44+00:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "PHP",
-          "pct": 98,
-          "size": 0
-        },
-        {
-          "name": "CSS",
-          "pct": 2,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/Ladylain/oc-slugfield-plugin/releases/tag/v1.0.5",
-          "name": "v1.0.5"
-        },
-        {
-          "url": "https://github.com/Ladylain/oc-slugfield-plugin/releases/tag/v1.0.4",
-          "name": "v1.0.4"
-        },
-        {
-          "url": "https://github.com/Ladylain/oc-slugfield-plugin/releases/tag/v1.0.2",
-          "name": "v1.0.2"
-        },
-        {
-          "url": "https://github.com/Ladylain/oc-slugfield-plugin/releases/tag/v1.0.1",
-          "name": "v1.0.1"
-        },
-        {
-          "url": "https://github.com/Ladylain/oc-slugfield-plugin/releases/tag/v1.0.0",
-          "name": "v1.0.0"
-        }
-      ],
-      "topics": [
-        "field",
-        "octobercms",
-        "octobercms-plugin",
-        "slug"
-      ],
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:32.854745+00:00"
-    },
-    {
-      "slug": "oc-awesomeiconslist-plugin",
-      "name": "oc-awesomeiconslist-plugin",
-      "fullName": "GinoPane/oc-awesomeiconslist-plugin",
-      "category": "UI Kits",
-      "relation": "built",
-      "stars": 6,
-      "author": "GinoPane",
-      "avatar": "https://avatars.githubusercontent.com/u/3897579?v=4",
-      "desc": "GinoPane/oc-awesomeiconslist-plugin provides a backend form widget for October CMS that lists all current Font Awesome icons (over 1500), allowing selection by class name or Unicode value and filtering by type.",
-      "demo": "https://octobercms.com/plugin/ginopane-awesomeiconslist",
-      "repoUrl": "https://github.com/GinoPane/oc-awesomeiconslist-plugin",
-      "long1": "🆒 The latest Font Awesome icons list as a backend form widget. Maintained by GinoPane on GitHub, where it has earned 6 stars from the community.",
-      "long2": "Its topics on GitHub: octobercms, octobercms-plugin, font-awesome.",
-      "descriptionMd": "# Introduction\noc-awesomeiconslist-plugin is a lightweight October CMS plugin that supplies the latest Font Awesome icon list as a backend form widget and a frontend component. It allows developers to embed an extensive icon picker in their forms, returning either ready-to-use Font Awesome classes or Unicode values. The plugin targets content editors and designers who need quick access to over 1,500 icons from the current Font Awesome release.\n\n# Key Features\n- **Comprehensive icon set** – Provides the full list of 1,537 icons from the latest Font Awesome version (currently 6.6.0), far exceeding the 590-icon subset available in October CMS’s built-in Builder widget.\n- **Backend form widget** – Registers a new widget named `awesomeiconslist`. It supports configuration options such as:\n  - `unicodeValue` to return Unicode strings like `&#xf164;`\n  - `emptyOption` to allow no selection\n  - `placeholder` for custom placeholder text (requires an empty option)\n  - `iconTypes` to filter by “regular”, “solid”, or “brands”\n- **Frontend component** – Adds a component called `FontAwesomeCssLink` that injects the latest Font Awesome CSS link into pages, ensuring icons render correctly without manual CDN setup.\n- **Easy installation** – Install via Composer with `php artisan plugin:install GinoPane.AwesomeIconsList`.\n- **Regular updates** – The plugin tracks Font Awesome releases; recent updates include 6.6.0 (Sep 2024) and earlier major upgrades to 5.x series.\n\n# Ecosystem and Community\nThe plugin is part of a family of free Font Awesome-related plugins, including:\n- **Awesome Social Links** – A list of branded social links.\n- **Awesome Categories** – Adds icon support to blog categories.\nThese projects share the same author repository and are bundled together in the “Awesome Bundle 3” collection. Documentation is available on the plugin’s website, with a changelog detailing each version’s Font Awesome update.\n\n# Use Cases\n- **Form design** – Embed the `awesomeiconslist` widget in backend forms to let editors choose icons for menu items, feature blocks, or custom fields.\n- **Content styling** – Use the returned class (e.g., `far fa-thumbs-up`) directly in templates to display icons without additional CSS work.\n- **Unicode integration** – When Unicode values are required (for example, embedding icons in PDFs or non-web contexts), set `unicodeValue: true` and retrieve strings like `&#xf164;`.\n- **Brand icon selection** – Filter the list to “brands” for selecting company logos or social media icons.\n- **Frontend page loading** – Add the `FontAwesomeCssLink` component once per page to load the latest Font Awesome stylesheet automatically.",
-      "stack": [
-        "HTML",
-        "Octobercms",
-        "Octobercms Plugin",
-        "Font Awesome",
-        "Fontawesome Icons"
-      ],
-      "updated": "2 years ago",
-      "pushedAt": "2024-09-19T19:17:27+00:00",
-      "license": "MIT",
-      "langs": [
-        {
-          "name": "HTML",
-          "pct": 94,
-          "size": 0
-        },
-        {
-          "name": "PHP",
-          "pct": 6,
-          "size": 0
-        },
-        {
-          "name": "CSS",
-          "pct": 0,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/GinoPane/oc-awesomeiconslist-plugin/releases/tag/v1.4.0",
-          "name": "v1.4.0"
-        },
-        {
-          "url": "https://github.com/GinoPane/oc-awesomeiconslist-plugin/releases/tag/v1.3.6",
-          "name": "v1.3.6"
-        },
-        {
-          "url": "https://github.com/GinoPane/oc-awesomeiconslist-plugin/releases/tag/v1.3.5",
-          "name": "v1.3.5"
-        },
-        {
-          "url": "https://github.com/GinoPane/oc-awesomeiconslist-plugin/releases/tag/v1.3.4",
-          "name": "v1.3.4"
-        },
-        {
-          "url": "https://github.com/GinoPane/oc-awesomeiconslist-plugin/releases/tag/v1.3.3",
-          "name": "v1.3.3"
-        }
-      ],
-      "topics": [
-        "octobercms",
-        "octobercms-plugin",
-        "font-awesome",
-        "fontawesome-icons",
-        "fontawesome-icon-list",
-        "fontawesome5"
-      ],
-      "forks": 4,
-      "issues": 3,
-      "watchers": 2,
-      "addedAt": "2026-07-15T22:28:32.854745+00:00"
-    },
-    {
       "slug": "bloghub-plugin",
       "name": "bloghub-plugin",
       "fullName": "RatMD/bloghub-plugin",
@@ -4901,6 +4676,83 @@
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
+      "slug": "oc-awesomeiconslist-plugin",
+      "name": "oc-awesomeiconslist-plugin",
+      "fullName": "GinoPane/oc-awesomeiconslist-plugin",
+      "category": "UI Kits",
+      "relation": "built",
+      "stars": 6,
+      "author": "GinoPane",
+      "avatar": "https://avatars.githubusercontent.com/u/3897579?v=4",
+      "desc": "GinoPane/oc-awesomeiconslist-plugin provides a backend form widget for October CMS that lists all current Font Awesome icons (over 1500), allowing selection by class name or Unicode value and filtering by type.",
+      "demo": "https://octobercms.com/plugin/ginopane-awesomeiconslist",
+      "repoUrl": "https://github.com/GinoPane/oc-awesomeiconslist-plugin",
+      "long1": "🆒 The latest Font Awesome icons list as a backend form widget. Maintained by GinoPane on GitHub, where it has earned 6 stars from the community.",
+      "long2": "Its topics on GitHub: octobercms, octobercms-plugin, font-awesome.",
+      "descriptionMd": "# Introduction\noc-awesomeiconslist-plugin is a lightweight October CMS plugin that supplies the latest Font Awesome icon list as a backend form widget and a frontend component. It allows developers to embed an extensive icon picker in their forms, returning either ready-to-use Font Awesome classes or Unicode values. The plugin targets content editors and designers who need quick access to over 1,500 icons from the current Font Awesome release.\n\n# Key Features\n- **Comprehensive icon set** – Provides the full list of 1,537 icons from the latest Font Awesome version (currently 6.6.0), far exceeding the 590-icon subset available in October CMS’s built-in Builder widget.\n- **Backend form widget** – Registers a new widget named `awesomeiconslist`. It supports configuration options such as:\n  - `unicodeValue` to return Unicode strings like `&#xf164;`\n  - `emptyOption` to allow no selection\n  - `placeholder` for custom placeholder text (requires an empty option)\n  - `iconTypes` to filter by “regular”, “solid”, or “brands”\n- **Frontend component** – Adds a component called `FontAwesomeCssLink` that injects the latest Font Awesome CSS link into pages, ensuring icons render correctly without manual CDN setup.\n- **Easy installation** – Install via Composer with `php artisan plugin:install GinoPane.AwesomeIconsList`.\n- **Regular updates** – The plugin tracks Font Awesome releases; recent updates include 6.6.0 (Sep 2024) and earlier major upgrades to 5.x series.\n\n# Ecosystem and Community\nThe plugin is part of a family of free Font Awesome-related plugins, including:\n- **Awesome Social Links** – A list of branded social links.\n- **Awesome Categories** – Adds icon support to blog categories.\nThese projects share the same author repository and are bundled together in the “Awesome Bundle 3” collection. Documentation is available on the plugin’s website, with a changelog detailing each version’s Font Awesome update.\n\n# Use Cases\n- **Form design** – Embed the `awesomeiconslist` widget in backend forms to let editors choose icons for menu items, feature blocks, or custom fields.\n- **Content styling** – Use the returned class (e.g., `far fa-thumbs-up`) directly in templates to display icons without additional CSS work.\n- **Unicode integration** – When Unicode values are required (for example, embedding icons in PDFs or non-web contexts), set `unicodeValue: true` and retrieve strings like `&#xf164;`.\n- **Brand icon selection** – Filter the list to “brands” for selecting company logos or social media icons.\n- **Frontend page loading** – Add the `FontAwesomeCssLink` component once per page to load the latest Font Awesome stylesheet automatically.",
+      "stack": [
+        "HTML",
+        "Octobercms",
+        "Octobercms Plugin",
+        "Font Awesome",
+        "Fontawesome Icons"
+      ],
+      "updated": "2 years ago",
+      "pushedAt": "2024-09-19T19:17:27+00:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "HTML",
+          "pct": 94,
+          "size": 0
+        },
+        {
+          "name": "PHP",
+          "pct": 6,
+          "size": 0
+        },
+        {
+          "name": "CSS",
+          "pct": 0,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/GinoPane/oc-awesomeiconslist-plugin/releases/tag/v1.4.0",
+          "name": "v1.4.0"
+        },
+        {
+          "url": "https://github.com/GinoPane/oc-awesomeiconslist-plugin/releases/tag/v1.3.6",
+          "name": "v1.3.6"
+        },
+        {
+          "url": "https://github.com/GinoPane/oc-awesomeiconslist-plugin/releases/tag/v1.3.5",
+          "name": "v1.3.5"
+        },
+        {
+          "url": "https://github.com/GinoPane/oc-awesomeiconslist-plugin/releases/tag/v1.3.4",
+          "name": "v1.3.4"
+        },
+        {
+          "url": "https://github.com/GinoPane/oc-awesomeiconslist-plugin/releases/tag/v1.3.3",
+          "name": "v1.3.3"
+        }
+      ],
+      "topics": [
+        "octobercms",
+        "octobercms-plugin",
+        "font-awesome",
+        "fontawesome-icons",
+        "fontawesome-icon-list",
+        "fontawesome5"
+      ],
+      "forks": 4,
+      "issues": 3,
+      "watchers": 2,
+      "addedAt": "2026-07-15T22:28:32.854745+00:00"
+    },
+    {
       "slug": "vitewindmanager-plugin",
       "name": "vitewindmanager-plugin",
       "fullName": "chkilel/vitewindmanager-plugin",
@@ -4958,6 +4810,154 @@
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
+      "slug": "oc-slugfield-plugin",
+      "name": "oc-slugfield-plugin",
+      "fullName": "Ladylain/oc-slugfield-plugin",
+      "category": "Libraries",
+      "relation": "built",
+      "stars": 6,
+      "author": "Ladylain",
+      "avatar": "https://avatars.githubusercontent.com/u/5721178?u=2fc4427f4d871e9cce92762eaf9bd885d29aabd0&v=4",
+      "desc": "SlugField is an OctoberCMS form widget that automatically generates URL-friendly slugs from a specified field, validates them as URLs, and can preview links using static bases or dynamic page() calls.",
+      "demo": null,
+      "repoUrl": "https://github.com/Ladylain/oc-slugfield-plugin",
+      "long1": "SlugField is a form widget plugin for OctoberCMS. It provides a user-friendly way to generate URL slugs for your content. Maintained by Ladylain on GitHub, where it has earned 6 stars from the community.",
+      "long2": "Its topics on GitHub: field, octobercms, octobercms-plugin.",
+      "descriptionMd": "# Introduction\nSlugField is a form widget plugin that generates URL slugs for content. It adds a user-friendly slug editor to any form and ensures the resulting text is a valid URL segment. The plugin is written in PHP and targets developers who need quick, reliable slug creation within their applications.\n\n# Key Features\n- **Easy integration** – Add the `slugfield` type to a YAML fields definition and start generating slugs immediately.\n- **URL validation** – SlugField checks that the generated string conforms to URL standards before displaying it.\n- **Customizable appearance** – The widget can be styled with CSS to match any design system.\n- **Dynamic page linking** – Supply a `link` attribute in YAML; SlugField will use the `page('name', 'param')` function to build a preview link that points to an OctoberCMS page or any custom route.\n- **Preset configuration** – Define a preset with `type: slug` and a source field (e.g., `title`) so the widget auto-generates a slug when the title changes.\n- **Multiple URL parameters** – Chain additional key/value pairs inside the `page()` call to create URLs like `https://domain.com/:category/:slug`.\n\n# Ecosystem and Community\nThe plugin’s documentation includes a concise README that explains setup, configuration options, and example YAML snippets. No external dependencies are required beyond PHP; it works wherever PHP can run.",
+      "stack": [
+        "PHP",
+        "Field",
+        "Octobercms",
+        "Octobercms Plugin",
+        "Slug"
+      ],
+      "updated": "2 years ago",
+      "pushedAt": "2025-06-03T10:10:44+00:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 98,
+          "size": 0
+        },
+        {
+          "name": "CSS",
+          "pct": 2,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/Ladylain/oc-slugfield-plugin/releases/tag/v1.0.5",
+          "name": "v1.0.5"
+        },
+        {
+          "url": "https://github.com/Ladylain/oc-slugfield-plugin/releases/tag/v1.0.4",
+          "name": "v1.0.4"
+        },
+        {
+          "url": "https://github.com/Ladylain/oc-slugfield-plugin/releases/tag/v1.0.2",
+          "name": "v1.0.2"
+        },
+        {
+          "url": "https://github.com/Ladylain/oc-slugfield-plugin/releases/tag/v1.0.1",
+          "name": "v1.0.1"
+        },
+        {
+          "url": "https://github.com/Ladylain/oc-slugfield-plugin/releases/tag/v1.0.0",
+          "name": "v1.0.0"
+        }
+      ],
+      "topics": [
+        "field",
+        "octobercms",
+        "octobercms-plugin",
+        "slug"
+      ],
+      "watchers": 1,
+      "addedAt": "2026-07-15T22:28:32.854745+00:00"
+    },
+    {
+      "slug": "oc-blogtaxonomy-plugin",
+      "name": "oc-blogtaxonomy-plugin",
+      "fullName": "GinoPane/oc-blogtaxonomy-plugin",
+      "category": "Libraries",
+      "relation": "built",
+      "stars": 6,
+      "author": "GinoPane",
+      "avatar": "https://avatars.githubusercontent.com/u/3897579?v=4",
+      "desc": "GinoPane/oc-blogtaxonomy-plugin extends October CMS’s RainLab Blog by adding robust taxonomy features such as tags, series, categories with images, and post types, enabling hierarchical grouping, micro-categorization, and flow organization for blog posts.",
+      "demo": "https://octobercms.com/plugin/ginopane-blogtaxonomy",
+      "repoUrl": "https://github.com/GinoPane/oc-blogtaxonomy-plugin",
+      "long1": "🏷️ A robust October CMS plugin which extends RainLab Blog with useful taxonomies. Maintained by GinoPane on GitHub, where it has earned 6 stars from the community.",
+      "long2": "Its topics on GitHub: octobercms, october-cms, octobercms-plugin.",
+      "descriptionMd": "# Introduction\noc-blogtaxonomy-plugin is a taxonomy extension that enhances the RainLab Blog plugin with comprehensive tag, category, and series management. It allows every blog post to belong to one series while also supporting multiple tags, improving content organization for writers and readers alike.\n\nThe plugin adds hierarchical categories, cover images, featured images, and new backend settings to enable or disable its features. Tags are non-hierarchical index words, and series help group posts into a single flow. Post types can be defined with custom attributes that appear as additional form inputs when selected.\n\n# Key Features\n- **Series support** – Assign each post to a single series; view series lists and navigate through related posts.\n- **Tagging system** – Add multiple tags per post; display tag lists and related posts on the frontend.\n- **Enhanced categories** – Hierarchical structure with sub-categories, cover images, and featured image arrays.\n- **Post types** – Create custom attribute sets for posts; access attributes via `typeAttribute()` and `typeAttributes()`.\n- **Backend taxonomy tab** – Consolidates tags, series, and categories into a single tab on the RainLab Blog backend page.\n- **Migration tools** – Console command to migrate data from the BlogSeries plugin, preserving series relationships and assignments.\n- **Translation support** – Works with RainLab Translate; all tag and series fields can be translated when the plugin is installed.\n- **Configurable settings** – Enable or disable taxonomy features through backend options.\n\n# Ecosystem and Community\nThe plugin integrates directly with the RainLab Blog core, extending its data models without altering the original code. It relies on the RainLab Translate plugin for multilingual support and offers a migration path from the PKleindienst.BlogSeries plugin via Artisan commands. Documentation is available on the project website, detailing installation (`php artisan plugin:install GinoPane.BlogTaxonomy`), configuration, and frontend component usage.\n\n# Use Cases\n- **Post series navigation** – Users can click through a series to read related posts in order.\n- **Tag-based content discovery** – Readers find all posts tagged with a specific keyword or phrase.\n- **Category hierarchy browsing** – Visitors explore sub-categories to locate niche topics.\n- **Custom post attributes** – Authors add ratings, difficulty levels, or other metadata that appears on the frontend.\n- **Multilingual blogs** – All taxonomy terms are translatable, enabling consistent navigation across languages.",
+      "stack": [
+        "PHP",
+        "Octobercms",
+        "October Cms",
+        "Octobercms Plugin",
+        "October"
+      ],
+      "updated": "6 years ago",
+      "pushedAt": "2021-05-19T18:35:08+00:00",
+      "license": "MIT",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 72,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 17,
+          "size": 0
+        },
+        {
+          "name": "HTML",
+          "pct": 11,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/GinoPane/oc-blogtaxonomy-plugin/releases/tag/v3.1.1",
+          "name": "v3.1.1"
+        },
+        {
+          "url": "https://github.com/GinoPane/oc-blogtaxonomy-plugin/releases/tag/v3.1.0",
+          "name": "v3.1.0"
+        },
+        {
+          "url": "https://github.com/GinoPane/oc-blogtaxonomy-plugin/releases/tag/v3.0.5",
+          "name": "v3.0.5"
+        },
+        {
+          "url": "https://github.com/GinoPane/oc-blogtaxonomy-plugin/releases/tag/v3.0.4",
+          "name": "v3.0.4"
+        },
+        {
+          "url": "https://github.com/GinoPane/oc-blogtaxonomy-plugin/releases/tag/v3.0.3",
+          "name": "v3.0.3"
+        }
+      ],
+      "topics": [
+        "octobercms",
+        "october-cms",
+        "octobercms-plugin",
+        "october",
+        "blog-series",
+        "taxonomy",
+        "posts-series",
+        "rainlab-blog",
+        "quality"
+      ],
+      "forks": 11,
+      "issues": 7,
+      "watchers": 3,
+      "addedAt": "2026-07-15T22:28:32.854745+00:00"
+    },
+    {
       "slug": "oc-boxes-support",
       "name": "oc-boxes-support",
       "fullName": "OFFLINE-GmbH/oc-boxes-support",
@@ -5001,6 +5001,85 @@
         "oc-boxes-plugin"
       ],
       "watchers": 5,
+      "addedAt": "2026-07-15T22:28:32.854745+00:00"
+    },
+    {
+      "slug": "oc-lottie-plugin",
+      "name": "oc-lottie-plugin",
+      "fullName": "croqo/oc-lottie-plugin",
+      "category": "Libraries",
+      "relation": "built",
+      "stars": 5,
+      "author": "croqo",
+      "avatar": "https://avatars.githubusercontent.com/u/16340665?u=e43b1dfe796d083ca11542b74044164470650b22&v=4",
+      "desc": "The croqo/oc-lottie-plugin is an October CMS extension that lets site owners embed and control Lottie animations via a simple component, specifying animation URL, visual preset, and aspect ratio.",
+      "demo": null,
+      "repoUrl": "https://github.com/croqo/oc-lottie-plugin",
+      "long1": "October CMS plugin to play lottie animations for your visitors. Maintained by croqo on GitHub, where it has earned 5 stars from the community.",
+      "long2": "Its topics on GitHub: bodymovin, javascript, laravel.",
+      "descriptionMd": "# Introduction\noc-lottie-plugin is an October CMS extension that lets you embed Lottie animations on your website with minimal effort. The plugin loads the lottie-web JavaScript player and renders any animation defined by a JSON URL. It targets developers who want to add lightweight, vector-based motion graphics without writing custom scripts or handling complex dependencies.\n\n# Key Features\n- **Simple component syntax** – Add the `[lottie]` INI section once per page, then call `{% component 'lottie' url='…' %}` wherever an animation is needed.  \n- **Multiple instances** – The same component can be used repeatedly on a single page with different URLs.  \n- **Customizable appearance** – Pass a `look` parameter (`image`, `wallpaper`, etc.) to apply predefined CSS presets that control size, background, and positioning.  \n- **Aspect ratio control** – Set the `ratio` property (e.g., `xMidYMid slice`) to adjust the SVG’s preserveAspectRatio setting for precise layout handling.  \n- **Zero-config JavaScript injection** – The plugin automatically injects the lottie-web script into the page, eliminating manual script tags.\n\n# Use Cases\nDevelopers can use oc-lottie-plugin to:\n- Display animated icons or illustrations in headers and footers without increasing page weight.  \n- Create interactive hero sections that play a Lottie animation on load or on user interaction.  \n- Replace static images with scalable animations for product showcases, marketing banners, or informational graphics.  \n- Integrate animated feedback (e.g., success or error states) directly into form components or modal dialogs.",
+      "stack": [
+        "PHP",
+        "Bodymovin",
+        "Laravel",
+        "Lottie",
+        "Lottie Web"
+      ],
+      "updated": "3 years ago",
+      "pushedAt": "2023-07-15T07:47:57+00:00",
+      "license": "NOASSERTION",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 45,
+          "size": 0
+        },
+        {
+          "name": "Sass",
+          "pct": 32,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 23,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/croqo/oc-lottie-plugin/releases/tag/v1.3.0-beta",
+          "name": "v1.3.0-beta"
+        },
+        {
+          "url": "https://github.com/croqo/oc-lottie-plugin/releases/tag/v1.2.3",
+          "name": "v1.2.3"
+        },
+        {
+          "url": "https://github.com/croqo/oc-lottie-plugin/releases/tag/v1.2.2",
+          "name": "v1.2.2"
+        },
+        {
+          "url": "https://github.com/croqo/oc-lottie-plugin/releases/tag/v1.2.0",
+          "name": "v1.2.0"
+        },
+        {
+          "url": "https://github.com/croqo/oc-lottie-plugin/releases/tag/v1.1.0",
+          "name": "v1.1.0"
+        }
+      ],
+      "topics": [
+        "bodymovin",
+        "javascript",
+        "laravel",
+        "lottie",
+        "lottie-web",
+        "october-cms",
+        "octobercms",
+        "octobercms-plugin",
+        "php"
+      ],
+      "forks": 1,
+      "watchers": 2,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },
     {
@@ -5553,85 +5632,6 @@
       ],
       "forks": 2,
       "issues": 1,
-      "watchers": 2,
-      "addedAt": "2026-07-15T22:28:32.854745+00:00"
-    },
-    {
-      "slug": "oc-lottie-plugin",
-      "name": "oc-lottie-plugin",
-      "fullName": "croqo/oc-lottie-plugin",
-      "category": "Libraries",
-      "relation": "built",
-      "stars": 5,
-      "author": "croqo",
-      "avatar": "https://avatars.githubusercontent.com/u/16340665?u=e43b1dfe796d083ca11542b74044164470650b22&v=4",
-      "desc": "The croqo/oc-lottie-plugin is an October CMS extension that lets site owners embed and control Lottie animations via a simple component, specifying animation URL, visual preset, and aspect ratio.",
-      "demo": null,
-      "repoUrl": "https://github.com/croqo/oc-lottie-plugin",
-      "long1": "October CMS plugin to play lottie animations for your visitors. Maintained by croqo on GitHub, where it has earned 5 stars from the community.",
-      "long2": "Its topics on GitHub: bodymovin, javascript, laravel.",
-      "descriptionMd": "# Introduction\noc-lottie-plugin is an October CMS extension that lets you embed Lottie animations on your website with minimal effort. The plugin loads the lottie-web JavaScript player and renders any animation defined by a JSON URL. It targets developers who want to add lightweight, vector-based motion graphics without writing custom scripts or handling complex dependencies.\n\n# Key Features\n- **Simple component syntax** – Add the `[lottie]` INI section once per page, then call `{% component 'lottie' url='…' %}` wherever an animation is needed.  \n- **Multiple instances** – The same component can be used repeatedly on a single page with different URLs.  \n- **Customizable appearance** – Pass a `look` parameter (`image`, `wallpaper`, etc.) to apply predefined CSS presets that control size, background, and positioning.  \n- **Aspect ratio control** – Set the `ratio` property (e.g., `xMidYMid slice`) to adjust the SVG’s preserveAspectRatio setting for precise layout handling.  \n- **Zero-config JavaScript injection** – The plugin automatically injects the lottie-web script into the page, eliminating manual script tags.\n\n# Use Cases\nDevelopers can use oc-lottie-plugin to:\n- Display animated icons or illustrations in headers and footers without increasing page weight.  \n- Create interactive hero sections that play a Lottie animation on load or on user interaction.  \n- Replace static images with scalable animations for product showcases, marketing banners, or informational graphics.  \n- Integrate animated feedback (e.g., success or error states) directly into form components or modal dialogs.",
-      "stack": [
-        "PHP",
-        "Bodymovin",
-        "Laravel",
-        "Lottie",
-        "Lottie Web"
-      ],
-      "updated": "3 years ago",
-      "pushedAt": "2023-07-15T07:47:57+00:00",
-      "license": "NOASSERTION",
-      "langs": [
-        {
-          "name": "PHP",
-          "pct": 45,
-          "size": 0
-        },
-        {
-          "name": "Sass",
-          "pct": 32,
-          "size": 0
-        },
-        {
-          "name": "JavaScript",
-          "pct": 23,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/croqo/oc-lottie-plugin/releases/tag/v1.3.0-beta",
-          "name": "v1.3.0-beta"
-        },
-        {
-          "url": "https://github.com/croqo/oc-lottie-plugin/releases/tag/v1.2.3",
-          "name": "v1.2.3"
-        },
-        {
-          "url": "https://github.com/croqo/oc-lottie-plugin/releases/tag/v1.2.2",
-          "name": "v1.2.2"
-        },
-        {
-          "url": "https://github.com/croqo/oc-lottie-plugin/releases/tag/v1.2.0",
-          "name": "v1.2.0"
-        },
-        {
-          "url": "https://github.com/croqo/oc-lottie-plugin/releases/tag/v1.1.0",
-          "name": "v1.1.0"
-        }
-      ],
-      "topics": [
-        "bodymovin",
-        "javascript",
-        "laravel",
-        "lottie",
-        "lottie-web",
-        "october-cms",
-        "octobercms",
-        "octobercms-plugin",
-        "php"
-      ],
-      "forks": 1,
       "watchers": 2,
       "addedAt": "2026-07-15T22:28:32.854745+00:00"
     },

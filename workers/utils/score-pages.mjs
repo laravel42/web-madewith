@@ -8,6 +8,7 @@
 //   bun workers/utils/score-pages.mjs --min-stars 1000     # a different star cutoff
 //   bun workers/utils/score-pages.mjs --limit 20 --dry-run
 //   ... --no-articles | --no-projects | --workers 8 | --rescore | --missing (never-scored pages only)
+//   ... --repos owner/a,owner/b       # only these projects (any stars), e.g. just-published ones
 //   ... --model amazon-ergo-1-0      # another model on the Neon AI Gateway (free in its catalog)
 //   ... --kiro claude-opus-4.8       # a model on the Kiro CLI, in Kiro credits (kiro-cli chat --list-models)
 //
@@ -30,7 +31,8 @@ const ROOT = new URL("../..", import.meta.url).pathname.replace(/\/$/, "");
 const args = process.argv.slice(2);
 const opt = (name, fallback) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : fallback; };
 const flag = (name) => args.includes(name);
-const MIN_STARS = Number(opt("--min-stars", 500));
+const REPOS = new Set((opt("--repos", "") || "").split(",").map((r) => r.trim().toLowerCase()).filter(Boolean));
+const MIN_STARS = REPOS.size ? 0 : Number(opt("--min-stars", 500));
 const LIMIT = Number(opt("--limit", 0));
 const WORKERS = Math.max(1, Number(opt("--workers", 8)));
 // --model <id>: grade with another model on the Neon AI Gateway (e.g. amazon-ergo-1-0, free in its
@@ -101,6 +103,7 @@ if (!flag("--no-projects")) {
   }
   for (const { p, galleries, tech, siblings } of [...byRepo.values()].sort((a, b) => (b.p.stars || 0) - (a.p.stars || 0))) {
     if ((p.stars || 0) < MIN_STARS) continue;
+    if (REPOS.size && !REPOS.has((p.fullName || "").toLowerCase())) continue;
     const name = p.name || "", body = prepareAboutMarkdown(p.descriptionMd || "", name, chosenName(p));
     if (body.length < 200) continue;
     // As src/pages/[domain]/project/[slug].astro builds them and CatalogLayout trims them.

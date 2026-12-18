@@ -8,8 +8,9 @@
  * the rewrite with Gemini 3.8 Flash through Cursor (as the editor's Score button does).
  *
  * A rewrite is saved (workers/admin/edit_content.py, so it lands in project-overrides.json and
- * survives publishes) only when its new score beats the old one and it has no fact the page
- * does not give; otherwise the page stays as it is. Every attempt is logged to
+ * survives publishes) only when its new score beats the old one, it has no number the page
+ * does not give, and the README check (seo.mjs groundingCheck) finds no claim the repository's
+ * README does not support; otherwise the page stays as it is. Every attempt is logged to
  * workers/logs/seo/fix-pages.jsonl and skipped on the next run (--retry tries them again).
  *
  *   bun workers/utils/fix-pages.mjs --dry-run            # what would be fixed
@@ -34,7 +35,7 @@ import { spawnSync } from "node:child_process";
 import { prepareAboutMarkdown } from "../../src/lib/about-markdown.ts";
 import { chosenName, projectMetaDescription, projectPageTitle, projectTitleName } from "../../src/lib/preview-text.ts";
 import { fitDescription, leadDescription, leadTitle, shortenTitle } from "../../src/lib/seo-text.ts";
-import { SCORE_MODEL, SCORE_RULES, envValue, fixProject, kiroCredits, llmModel, readScore, scoreContent, scoreKey, writeScore } from "../../src/admin/api/seo.mjs";
+import { SCORE_MODEL, SCORE_RULES, envValue, fixProject, groundingCheck, kiroCredits, llmModel, readScore, scoreContent, scoreKey, writeScore } from "../../src/admin/api/seo.mjs";
 
 const ROOT = new URL("../..", import.meta.url).pathname.replace(/\/$/, "");
 const args = process.argv.slice(2);
@@ -180,7 +181,22 @@ async function fixOne({ p, galleries, tech, siblings, saved }, say) {
   say(`grading with ${grader.label}…`);
   const grade = await scoreContent(ROOT, "project", scoreKey("project", p.fullName), input, { ...grader.opts, save: false });
   say(`graded ${grade.score}/100 in ${grade.seconds}s (was ${saved.score}); still open: ${open(grade.checks).join(" · ") || "nothing"}`);
-  const invented = f.warnings.find((w) => w.startsWith("Not in the page's facts") || w.startsWith("A date the facts"));
+  let invented = f.warnings.find((w) => w.startsWith("Not in the page's facts") || w.startsWith("A date the facts"));
+  // The grader sees only the page, not the repository: a rewrite that scores higher is checked
+  // against the README before it is saved, and any invented claim holds it back (fails closed).
+  if (!invented && grade.score > saved.score) {
+    try {
+      const g = await groundingCheck(ROOT, p.fullName, `Title: ${f.title}\nMeta description: ${f.metaDescription}\nSummary: ${f.summary}\n\n${f.about}`,
+        NEON_GW ?? {});
+      if (g.fabrications.length) {
+        invented = `README does not support: ${g.fabrications.map((i) => `"${i.claim}"`).join("; ")}`;
+        f.warnings.push(invented);
+      } else say(`grounded in the README (${g.model})${g.embellishments.length ? `; ${g.embellishments.length} unsupported judgement(s) allowed` : ""}`);
+    } catch (err) {
+      invented = `README check failed: ${err.message}`;
+      f.warnings.push(invented);
+    }
+  }
   const better = !invented && grade.score > saved.score;
   if (better) {
     // Saved as graded: fitted to 60 and 160 characters (gpt-oss sometimes overshoots past the editor's 200-character cap).

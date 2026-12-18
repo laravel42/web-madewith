@@ -1,6 +1,6 @@
 {
   "slug": "c",
-  "scrapedAt": "2026-12-10T06:58:01.189526+00:00",
+  "scrapedAt": "2026-12-16T22:20:09.070539+00:00",
   "source": "scrapy-github",
   "totalRepos": 38,
   "projects": [
@@ -88,8 +88,8 @@
         "Fiber",
         "Http Client"
       ],
-      "updated": "2 weeks ago",
-      "pushedAt": "2026-11-29T10:13:51+00:00",
+      "updated": "3 days ago",
+      "pushedAt": "2026-12-14T04:28:52+00:00",
       "license": "LGPL-2.1",
       "langs": [
         {
@@ -144,7 +144,7 @@
         "memcached-clients",
         "redis"
       ],
-      "forks": 948,
+      "forks": 946,
       "issues": 40,
       "watchers": 206,
       "addedAt": "2026-12-07T18:22:24.135198+00:00"
@@ -238,13 +238,13 @@
       "fullName": "edubart/minicoro",
       "category": "Libraries",
       "relation": "built",
-      "stars": 1001,
+      "stars": 1007,
       "author": "edubart",
       "avatar": "https://avatars.githubusercontent.com/u/322030?u=1cf0bdd819f869e49442c85ca591650da3f312be&v=4",
       "desc": "Minicoro is a single-header C library that provides stackful asymmetric coroutines, supporting nesting, custom allocators, and cross-platform operation via assembly, ucontext, or fibers, with a lightweight API inspired by Lua and designed for use in multithreaded applications.",
       "demo": null,
       "repoUrl": "https://github.com/edubart/minicoro",
-      "long1": "Single header stackful cross-platform coroutine library in pure C. Maintained by edubart on GitHub, where it has earned 1,001 stars from the community.",
+      "long1": "Single header stackful cross-platform coroutine library in pure C. Maintained by edubart on GitHub, where it has earned 1,007 stars from the community.",
       "long2": "Its topics on GitHub: coroutine, c, coroutine-library.",
       "descriptionMd": "# Introduction\nMinicoro is a single-file C library that implements stackful asymmetric coroutines. It provides an API inspired by Lua’s coroutine model while being designed for use in plain C programs. The library is intended primarily as the coroutine backend for the Nelua programming language, but it can be used independently in any C project that requires lightweight cooperative multitasking.\n\n# Key Features\n- **Stackful asymmetric coroutines** – each coroutine has its own stack and can suspend execution with `mco_yield` and resume later with `mco_resume`.  \n- **Cross-platform assembly implementation** – on supported CPUs the library uses hand-written assembly for creation, resumption, yielding, and destruction, giving only a few CPU cycles per context switch.  \n- **Fallback to ucontext or fibers** – if assembly is not available, Minicoro automatically falls back to POSIX `ucontext` or Windows fibers, ensuring compatibility on Android, iOS, Linux, macOS, WebAssembly, Raspberry Pi, and RISC-V.  \n- **Custom allocators and stack size** – users can supply their own memory allocator, set a custom stack size per coroutine, or enable a virtual-memory backed allocator that grows stacks to reduce peak memory usage.  \n- **Yield across any C function** – coroutines can be yielded from deep inside nested calls without passing the coroutine handle explicitly.  \n- **Data storage between yield and resume** – `mco_push`/`mco_pop` provide a LIFO buffer for passing temporary values, useful for initial arguments or return data.  \n- **Thread-safe usage guidelines** – while individual coroutines are not thread-safe, the library can be used in multithreaded applications when compiled with a C compiler that supports `thread_local`.  \n- **Minimal dependencies and header-only** – Minicoro is a single header file (`minicoro.h`) with no external libraries required. It compiles under most C89 compilers.  \n- **Debug support** – the API returns explicit error codes for misuse, and the library works with Valgrind, AddressSanitizer, and ThreadSanitizer.\n\n# Ecosystem and Community\nMinicoro is tightly integrated as the coroutine engine for the Nelua programming language, providing the low-level cooperative multitasking that Nelua scripts rely on. The library’s design mirrors Lua’s coroutine API, making it familiar to developers who have used Lua or other coroutine-based languages. Documentation is included in the header file and the README, with example code demonstrating creation, resumption, yielding, and destruction of coroutines. The project is distributed under an open-source license that allows free use in both commercial and non-commercial projects.\n\n# Use Cases\n- **Embedded systems** – lightweight cooperative multitasking without the overhead of OS threads.  \n- **Game engines or scripting runtimes** – providing a coroutine layer for game logic, AI, or UI scripts.  \n- **Concurrent I/O handling** – yielding while waiting for network or file operations to avoid blocking the main thread.  \n- **Educational tools** – demonstrating context switching and stack management in systems programming courses.",
       "stack": [
@@ -296,7 +296,7 @@
         "assembly",
         "header-only"
       ],
-      "forks": 59,
+      "forks": 66,
       "issues": 8,
       "watchers": 20,
       "addedAt": "2026-12-07T18:22:24.135198+00:00"
@@ -383,7 +383,7 @@
         "Es6",
         "Sql"
       ],
-      "updated": "7 months ago",
+      "updated": "8 months ago",
       "pushedAt": "2026-04-26T16:11:48+00:00",
       "license": "MIT",
       "langs": [
@@ -486,7 +486,7 @@
         "coroutine",
         "fiber"
       ],
-      "forks": 160,
+      "forks": 163,
       "issues": 2,
       "watchers": 46,
       "addedAt": "2026-12-07T18:22:24.135198+00:00"
@@ -497,13 +497,13 @@
       "fullName": "postgrespro/jsquery",
       "category": "Libraries",
       "relation": "built",
-      "stars": 710,
+      "stars": 711,
       "author": "postgrespro",
       "avatar": "https://avatars.githubusercontent.com/u/12005770?v=4",
       "desc": "JsQuery is a PostgreSQL extension that introduces a JSON query language for jsonb data, providing path-based expressions, comparison and type operators, and GIN index support to enable efficient nested object and array searches.",
       "demo": null,
       "repoUrl": "https://github.com/postgrespro/jsquery",
-      "long1": "JsQuery – json query language with GIN indexing support. Maintained by postgrespro on GitHub, where it has earned 710 stars from the community.",
+      "long1": "JsQuery – json query language with GIN indexing support. Maintained by postgrespro on GitHub, where it has earned 711 stars from the community.",
       "long2": "It is actively developed, with work around jsonb, gin, query-language.",
       "descriptionMd": "# Introduction\n\nJsQuery is a PostgreSQL extension that introduces a dedicated JSON query language for the `jsonb` data type. It defines a new `jsquery` datatype, similar to `tsquery`, and adds an immutable `@@` match operator that evaluates expressions against JSON documents. The extension targets developers who need advanced search capabilities inside nested objects and arrays in PostgreSQL 9.4 or later.\n\nJsQuery provides syntax for path selection, comparison operators, and logical composition, enabling queries such as `*.color = \"red\"` or `numbers.#: IS NUMERIC`. By integrating GIN-style indexing support, the extension allows these expressions to be evaluated efficiently on indexed columns, improving performance for complex JSON searches.\n\n# Key Features\n\n- **Dedicated query language** – The `jsquery` datatype stores a full JSON query expression that can be reused across queries.\n- **Path selection syntax** – Paths use dot notation with placeholders (`#`, `%`, `*`, `@#`, `$`) to target array indices, object keys, or the entire document.\n- **Rich operator set** – Supports equality (`=`), numeric comparisons (`>`, `<`), list membership (`IN`), array containment (`&&`, `@>`, `<@`), existence checks (`= *`), and type tests (`IS ARRAY`, `IS NUMERIC`, `IS OBJECT`, `IS STRING`, `IS BOOLEAN`).\n- **Logical composition** – Expressions can be combined with `AND`, `OR`, `NOT`, and grouped using parentheses for complex predicates.\n- **Prefix expressions** – Allow subexpressions to be applied to values selected by a path, e.g., `#(a = 1 AND b = 2)`.\n- **Every-semantics placeholders** – `#:`, `%:`, `*:` enable conditions that must hold for all elements of an array or object.\n- **GIN indexing support** – The extension is designed to work with PostgreSQL’s GIN indexes, enabling fast evaluation of `jsquery` predicates on indexed columns.\n- **Open source under PostgreSQL license** – Distributed under the same permissive license as PostgreSQL, facilitating integration into existing projects.\n\n# Ecosystem and Community\n\nJsQuery is distributed as a standard PostgreSQL extension. Installation requires PostgreSQL 9.4 or newer, development headers, and build tools such as `flex` and `bison`. The source repository on GitHub contains the full C implementation, build scripts (`Makefile` with `USE_PGXS=1`), and unit tests that can be run with `make installcheck`. Documentation is embedded in the README and includes syntax examples, path placeholder explanations, and operator descriptions. The project is licensed under the PostgreSQL license, allowing free use and modification within commercial or open-source databases.",
       "stack": [
@@ -554,7 +554,7 @@
         "json",
         "json-query"
       ],
-      "forks": 50,
+      "forks": 52,
       "issues": 14,
       "watchers": 60,
       "addedAt": "2026-12-07T18:22:24.135198+00:00"
@@ -649,7 +649,7 @@
         "Dji",
         "Dji Sdk"
       ],
-      "updated": "8 months ago",
+      "updated": "9 months ago",
       "pushedAt": "2026-04-01T08:41:33+00:00",
       "license": "NOASSERTION",
       "langs": [
@@ -766,7 +766,7 @@
         "Face Anti Spoofing",
         "Face Attributes"
       ],
-      "updated": "4 weeks ago",
+      "updated": "5 weeks ago",
       "pushedAt": "2026-11-14T07:35:50+00:00",
       "license": "—",
       "langs": [
@@ -801,7 +801,7 @@
         "face-verification",
         "facial-recognition"
       ],
-      "forks": 85,
+      "forks": 84,
       "watchers": 7,
       "addedAt": "2026-12-07T18:22:24.135198+00:00"
     },
@@ -982,7 +982,7 @@
         "web-framework",
         "express"
       ],
-      "forks": 12,
+      "forks": 13,
       "watchers": 8,
       "addedAt": "2026-12-07T18:22:24.135198+00:00"
     },
@@ -1038,7 +1038,7 @@
         "unix",
         "go"
       ],
-      "forks": 43,
+      "forks": 62,
       "watchers": 7,
       "addedAt": "2026-12-07T18:22:24.135198+00:00"
     },
@@ -1063,7 +1063,7 @@
         "C Programming",
         "C23"
       ],
-      "updated": "1 week ago",
+      "updated": "2 weeks ago",
       "pushedAt": "2026-11-30T14:24:45+00:00",
       "license": "MIT",
       "langs": [
@@ -1107,6 +1107,7 @@
         "pointers",
         "posix"
       ],
+      "forks": 30,
       "addedAt": "2026-12-10T00:01:25.089632+00:00"
     },
     {
@@ -1306,6 +1307,7 @@
         "springcloudalibaba",
         "spark-streaming"
       ],
+      "forks": 7,
       "addedAt": "2026-12-07T18:22:24.135198+00:00"
     },
     {
@@ -1384,7 +1386,7 @@
         "Payload",
         "Penumbra"
       ],
-      "updated": "5 months ago",
+      "updated": "6 months ago",
       "pushedAt": "2026-07-01T23:01:25+00:00",
       "license": "AGPL-3.0",
       "langs": [
@@ -1428,6 +1430,63 @@
       ],
       "forks": 8,
       "issues": 1,
+      "watchers": 1,
+      "addedAt": "2026-12-07T18:22:24.135198+00:00"
+    },
+    {
+      "slug": "flipper-zero-ghost-camera-detector",
+      "name": "Flipper-Zero-Ghost-Camera-Detector",
+      "fullName": "sacriphanius/Flipper-Zero-Ghost-Camera-Detector",
+      "category": "Apps",
+      "relation": "built",
+      "stars": 39,
+      "author": "sacriphanius",
+      "avatar": "https://avatars.githubusercontent.com/u/70727291?u=44b5296cce3acaaac94854f39ab5a6bdb02fbe83&v=4",
+      "desc": "Sobe turns a Flipper Zero into an infrared camera detector that passively scans for 38 kHz IR modulation and actively sends pulses to detect lens reflections, providing real-time probability scores using only the device’s internal hardware.",
+      "demo": null,
+      "repoUrl": "https://github.com/sacriphanius/Flipper-Zero-Ghost-Camera-Detector",
+      "long1": "Sobe is a research and educational anti-surveillance tool for Flipper Zero. It turns your device into an infrared camera detector using only internal hardware. Maintained by sacriphanius on GitHub, where it has earned 39 stars from the community.",
+      "long2": "Its topics on GitHub: camera, detector, flipper-zero.",
+      "descriptionMd": "# Introduction\nSobe is an infrared camera detector application for the Flipper Zero that turns the device into a professional-grade IR surveillance countermeasure tool. It scans for the 38 kHz modulation common in night-vision cameras and can actively sweep with IR pulses to detect lens backscatter. The app runs entirely on the Flipper’s internal hardware, but also supports optional external IR transmitters or receivers for advanced users.\n\n# Key Features\n- **Passive surveillance** – continuously monitors ambient IR noise at 38 kHz, displaying a real-time ambient level.\n- **Active reflection sweep** – emits short IR pulses and measures reflected signals to reveal camera lenses.\n- **Hardware selection menu** – choose between Internal Loop (safe, no extra hardware), External TX (torch mode) or External RX (sensor mode).\n- **Peak hold indicator** – remembers the highest recent reflection spike for easier visual confirmation.\n- **Probability scoring** – heuristic algorithm outputs a 0-100 % confidence score that a camera is present.\n- **High-speed scanning** – ~40 Hz scan rate with a 100 ms analysis window, enabling near real-time feedback.\n\n# Use Cases\nSobe can be used by security researchers and privacy advocates to detect hidden infrared cameras in environments such as offices, homes, or public spaces. Typical scenarios include:\n- **Remote-control testing** – pointing a TV or AC remote at the Flipper raises the probability score due to 38 kHz modulation.\n- **Mirror reflection test** – directing the active sweep at a mirror produces a high reflect spike that simulates lens backscatter.\n- **Room sweeps** – using External TX mode with an IR torch allows sweeping large areas quickly, while Internal Loop mode provides a safe baseline scan without additional equipment.",
+      "stack": [
+        "C",
+        "Camera",
+        "Detector",
+        "Flipper Zero",
+        "Flipper Zero Application"
+      ],
+      "updated": "10 months ago",
+      "pushedAt": "2026-02-12T09:17:45+00:00",
+      "license": "—",
+      "langs": [
+        {
+          "name": "C",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/sacriphanius/Flipper-Zero-Ghost-Camera-Detector/releases/tag/V2.00",
+          "name": "V2.00"
+        },
+        {
+          "url": "https://github.com/sacriphanius/Flipper-Zero-Ghost-Camera-Detector/releases/tag/V_1.0.0",
+          "name": "V_1.0.0"
+        }
+      ],
+      "topics": [
+        "camera",
+        "detector",
+        "flipper-zero",
+        "flipper-zero-application",
+        "flipperzero",
+        "ghost",
+        "infrared",
+        "infrared-sensors",
+        "ir"
+      ],
+      "forks": 3,
       "watchers": 1,
       "addedAt": "2026-12-07T18:22:24.135198+00:00"
     },
@@ -1487,63 +1546,7 @@
         "security",
         "software-engineering"
       ],
-      "addedAt": "2026-12-07T18:22:24.135198+00:00"
-    },
-    {
-      "slug": "flipper-zero-ghost-camera-detector",
-      "name": "Flipper-Zero-Ghost-Camera-Detector",
-      "fullName": "sacriphanius/Flipper-Zero-Ghost-Camera-Detector",
-      "category": "Apps",
-      "relation": "built",
-      "stars": 37,
-      "author": "sacriphanius",
-      "avatar": "https://avatars.githubusercontent.com/u/70727291?u=44b5296cce3acaaac94854f39ab5a6bdb02fbe83&v=4",
-      "desc": "Sobe turns a Flipper Zero into an infrared camera detector that passively scans for 38 kHz IR modulation and actively sends pulses to detect lens reflections, providing real-time probability scores using only the device’s internal hardware.",
-      "demo": null,
-      "repoUrl": "https://github.com/sacriphanius/Flipper-Zero-Ghost-Camera-Detector",
-      "long1": "Sobe is a research and educational anti-surveillance tool for Flipper Zero. It turns your device into an infrared camera detector using only internal hardware. Maintained by sacriphanius on GitHub, where it has earned 37 stars from the community.",
-      "long2": "Its topics on GitHub: camera, detector, flipper-zero.",
-      "descriptionMd": "# Introduction\nSobe is an infrared camera detector application for the Flipper Zero that turns the device into a professional-grade IR surveillance countermeasure tool. It scans for the 38 kHz modulation common in night-vision cameras and can actively sweep with IR pulses to detect lens backscatter. The app runs entirely on the Flipper’s internal hardware, but also supports optional external IR transmitters or receivers for advanced users.\n\n# Key Features\n- **Passive surveillance** – continuously monitors ambient IR noise at 38 kHz, displaying a real-time ambient level.\n- **Active reflection sweep** – emits short IR pulses and measures reflected signals to reveal camera lenses.\n- **Hardware selection menu** – choose between Internal Loop (safe, no extra hardware), External TX (torch mode) or External RX (sensor mode).\n- **Peak hold indicator** – remembers the highest recent reflection spike for easier visual confirmation.\n- **Probability scoring** – heuristic algorithm outputs a 0-100 % confidence score that a camera is present.\n- **High-speed scanning** – ~40 Hz scan rate with a 100 ms analysis window, enabling near real-time feedback.\n\n# Use Cases\nSobe can be used by security researchers and privacy advocates to detect hidden infrared cameras in environments such as offices, homes, or public spaces. Typical scenarios include:\n- **Remote-control testing** – pointing a TV or AC remote at the Flipper raises the probability score due to 38 kHz modulation.\n- **Mirror reflection test** – directing the active sweep at a mirror produces a high reflect spike that simulates lens backscatter.\n- **Room sweeps** – using External TX mode with an IR torch allows sweeping large areas quickly, while Internal Loop mode provides a safe baseline scan without additional equipment.",
-      "stack": [
-        "C",
-        "Camera",
-        "Detector",
-        "Flipper Zero",
-        "Flipper Zero Application"
-      ],
-      "updated": "10 months ago",
-      "pushedAt": "2026-02-12T09:17:45+00:00",
-      "license": "—",
-      "langs": [
-        {
-          "name": "C",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/sacriphanius/Flipper-Zero-Ghost-Camera-Detector/releases/tag/V2.00",
-          "name": "V2.00"
-        },
-        {
-          "url": "https://github.com/sacriphanius/Flipper-Zero-Ghost-Camera-Detector/releases/tag/V_1.0.0",
-          "name": "V_1.0.0"
-        }
-      ],
-      "topics": [
-        "camera",
-        "detector",
-        "flipper-zero",
-        "flipper-zero-application",
-        "flipperzero",
-        "ghost",
-        "infrared",
-        "infrared-sensors",
-        "ir"
-      ],
-      "forks": 3,
-      "watchers": 1,
+      "forks": 14,
       "addedAt": "2026-12-07T18:22:24.135198+00:00"
     },
     {
@@ -1568,7 +1571,7 @@
         "Payload",
         "Ps4"
       ],
-      "updated": "10 months ago",
+      "updated": "11 months ago",
       "pushedAt": "2026-01-26T17:23:13+00:00",
       "license": "—",
       "langs": [
@@ -1762,7 +1765,7 @@
         "injection",
         "injector"
       ],
-      "forks": 3,
+      "forks": 4,
       "issues": 1,
       "watchers": 3,
       "addedAt": "2026-12-07T18:22:24.135198+00:00"
@@ -2268,6 +2271,7 @@
         "tui",
         "zh-cn"
       ],
+      "forks": 1,
       "addedAt": "2026-12-07T18:22:24.135198+00:00"
     }
   ]

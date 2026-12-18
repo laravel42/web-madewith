@@ -1,6 +1,6 @@
 {
   "slug": "espocrm",
-  "scrapedAt": "2026-12-10T06:57:51.914920+00:00",
+  "scrapedAt": "2026-12-16T22:19:57.659840+00:00",
   "source": "scrapy-github",
   "totalRepos": 26,
   "projects": [
@@ -22,8 +22,8 @@
       "stack": [
         "Espocrm"
       ],
-      "updated": "1 week ago",
-      "pushedAt": "2026-11-30T07:48:40+00:00",
+      "updated": "yesterday",
+      "pushedAt": "2026-12-15T18:27:00+00:00",
       "license": "—",
       "langs": [
         {
@@ -43,7 +43,7 @@
       "topics": [
         "espocrm"
       ],
-      "forks": 221,
+      "forks": 232,
       "issues": 9,
       "watchers": 19,
       "addedAt": "2026-07-15T22:28:33.020887+00:00"
@@ -70,22 +70,34 @@
         "Crm",
         "Espocrm"
       ],
-      "updated": "1 week ago",
-      "pushedAt": "2026-11-30T16:40:55+00:00",
+      "updated": "5 days ago",
+      "pushedAt": "2026-12-11T19:50:36+00:00",
       "license": "AGPL-3.0",
       "langs": [
         {
           "name": "Shell",
-          "pct": 81,
+          "pct": 79,
           "size": 0
         },
         {
           "name": "Dockerfile",
-          "pct": 19,
+          "pct": 21,
           "size": 0
         }
       ],
       "versions": [
+        {
+          "url": "https://github.com/espocrm/espocrm-docker/releases/tag/9.3.12",
+          "name": "9.3.12"
+        },
+        {
+          "url": "https://github.com/espocrm/espocrm-docker/releases/tag/10.1.6",
+          "name": "10.1.6"
+        },
+        {
+          "url": "https://github.com/espocrm/espocrm-docker/releases/tag/10.0.13",
+          "name": "10.0.13"
+        },
         {
           "url": "https://github.com/espocrm/espocrm-docker/releases/tag/10.1.5",
           "name": "10.1.5"
@@ -93,18 +105,6 @@
         {
           "url": "https://github.com/espocrm/espocrm-docker/releases/tag/10.1.4",
           "name": "10.1.4"
-        },
-        {
-          "url": "https://github.com/espocrm/espocrm-docker/releases/tag/10.1.3",
-          "name": "10.1.3"
-        },
-        {
-          "url": "https://github.com/espocrm/espocrm-docker/releases/tag/10.1.2",
-          "name": "10.1.2"
-        },
-        {
-          "url": "https://github.com/espocrm/espocrm-docker/releases/tag/10.1.1",
-          "name": "10.1.1"
         }
       ],
       "topics": [
@@ -113,7 +113,7 @@
         "crm",
         "espocrm"
       ],
-      "forks": 51,
+      "forks": 55,
       "issues": 5,
       "watchers": 5,
       "addedAt": "2026-07-15T22:28:33.020887+00:00"
@@ -124,13 +124,13 @@
       "fullName": "espocrm/ext-template",
       "category": "Templates",
       "relation": "built",
-      "stars": 49,
+      "stars": 50,
       "author": "espocrm",
       "avatar": "https://avatars.githubusercontent.com/u/6860351?v=4",
       "desc": "EspoCRM/ext-template is a starter repository that provides a ready-made structure and scripts for building, configuring, and packaging EspoCRM extensions in JavaScript.",
       "demo": null,
       "repoUrl": "https://github.com/espocrm/ext-template",
-      "long1": "Template repository for EspoCRM extensions. Maintained by espocrm on GitHub, where it has earned 49 stars from the community.",
+      "long1": "Template repository for EspoCRM extensions. Maintained by espocrm on GitHub, where it has earned 50 stars from the community.",
       "long2": "It is actively developed, with work around espocrm, php.",
       "descriptionMd": "# Introduction\n\next-template is a starter repository designed to help developers create new extensions quickly. It provides an initialization script (`init.php`) that prompts for the extension name and other metadata, then replaces placeholders in the README with those values. After running `php init.php`, the project automatically generates a `config.json` file based on `config-default.json`. The template includes scripts to install Node dependencies (`npm install`), run Composer commands, and build an EspoCRM instance that contains the extension.\n\nThe repository is written mainly in JavaScript with PHP configuration files. It supports building a full EspoCRM environment locally by downloading the specified repository branch, installing the extension, and running tests. The build process creates a `site` directory where the development instance can be accessed at `http://localhost`. Credentials for the default admin user are hard-coded as username = admin and password = 1.\n\next-template also contains helper scripts such as `copy-custom.js`, which copies custom entity files from an EspoCRM instance back into the repository, and a file watcher configuration for PhpStorm that automatically runs `npm run sync` when source files change. The template encourages developers to keep the extension logic in the `src` directory and use `npm run sync` to propagate changes to the local instance.\n\n# Key Features\n\n- **Automated initialization** – `init.php` gathers extension details, replaces placeholders, and creates a ready-to-use configuration file.\n- **Configurable EspoCRM source** – `config.json` allows specifying the repository URL, branch or tag, database credentials, and site URL for the development environment.\n- **Local instance builder** – Running `npm run all` downloads EspoCRM, installs the extension, and prepares a fully functional instance in the `site` folder.\n- **Sync workflow** – The `npm run sync` command copies updated files from `src` to the running EspoCRM instance, enabling rapid testing without rebuilding the whole environment.\n- **After-install hook** – Executing `node build --after-install` applies any custom PHP scripts (`AfterInstall.php`) to the instance after installation.\n- **Extension packaging** – The `npm run extension` command packages the extension into a ZIP file located in the `build` directory, ready for distribution or deployment.\n- **Dependency management** – Developers can add Composer dependencies by placing a `composer.json` inside the module’s custom folder; running `npm run all` or `npm run composer-install` installs them automatically.\n- **Testing utilities** – The repository includes scripts to prepare a lightweight test instance (`npm run prepare-test`) and to execute unit tests with PHPUnit (`vendor/bin/phpunit`) or via NPM (`npm run unit-tests`).\n- **Static analysis support** – PHPStan is configured to scan both source code and the generated `site` directory, helping maintain code quality.\n- **Extensibility hooks** – The template supports installing additional extensions automatically by placing ZIP files in an `extensions` folder; they are installed during the build process.",
       "stack": [
@@ -138,8 +138,8 @@
         "Espocrm",
         "Php"
       ],
-      "updated": "2 weeks ago",
-      "pushedAt": "2026-11-24T08:12:15+00:00",
+      "updated": "5 days ago",
+      "pushedAt": "2026-12-11T10:38:53+00:00",
       "license": "NOASSERTION",
       "langs": [
         {
@@ -158,7 +158,7 @@
         "espocrm",
         "php"
       ],
-      "forks": 31,
+      "forks": 35,
       "issues": 4,
       "watchers": 11,
       "addedAt": "2026-07-15T22:28:33.020887+00:00"
@@ -169,13 +169,13 @@
       "fullName": "Kharg/link-button",
       "category": "UI Kits",
       "relation": "listed",
-      "stars": 28,
+      "stars": 29,
       "author": "Kharg",
       "avatar": "https://avatars.githubusercontent.com/u/32223252?v=4",
       "desc": "Kharg/link-button is an EspoCRM extension that adds a customizable button field capable of storing URLs and performing actions such as opening links in new tabs, the current tab, popups, modals, or triggering advanced workflows.",
       "demo": null,
       "repoUrl": "https://github.com/Kharg/link-button",
-      "long1": "Button field for EspoCRM. Maintained by Kharg on GitHub, where it has earned 28 stars from the community.",
+      "long1": "Button field for EspoCRM. Maintained by Kharg on GitHub, where it has earned 29 stars from the community.",
       "long2": "Its topics on GitHub: bootstrap, button, espocrm.",
       "descriptionMd": "# Introduction\nLink Button is a JavaScript extension that adds a customizable button field to any entity in an application. The field stores URLs and can trigger multiple actions, such as opening the link in a new tab, replacing the current page, showing content in a popup window, or embedding it inside a modal dialog. Designed for developers who need flexible link handling within forms, Link Button offers 17 visual styles—from standard Bootstrap colors to outline variants—and six size options, including block-level buttons.\n\n# Key Features\n- **Multi-action links**: Open URLs in new tabs, current tabs, popups, or Espo-style modals.  \n- **Advanced workflow integration**: Trigger an Advanced Pack manual workflow directly from the button.  \n- **Extensive styling**: 17 Bootstrap-based styles (default, primary, success, danger, etc.) and outline versions.  \n- **Responsive sizing**: Six size presets (`btn-sm`, `btn-md`, `btn-lg`, plus block variants).  \n- **Easy configuration**: After installation, create the field via the entity manager without additional code changes.\n\n# Use Cases\n- A contact record can include a “Website” button that opens the company site in a new tab or shows it inside a modal for quick review.  \n- In a sales pipeline, a button can launch an embedded form or workflow to update deal status automatically.  \n- Project management entities may use the button to link to external documentation while keeping users within the CRM interface.",
       "stack": [
@@ -236,7 +236,7 @@
         "link",
         "espocrm-extension"
       ],
-      "forks": 6,
+      "forks": 5,
       "issues": 1,
       "watchers": 3,
       "addedAt": "2026-07-15T22:28:33.020887+00:00"
@@ -263,8 +263,8 @@
         "Espocrm Extension",
         "Crm"
       ],
-      "updated": "8 weeks ago",
-      "pushedAt": "2026-10-17T11:10:45+00:00",
+      "updated": "yesterday",
+      "pushedAt": "2026-12-16T07:06:58+00:00",
       "license": "AGPL-3.0",
       "langs": [
         {
@@ -311,7 +311,7 @@
         "espocrm-extension",
         "crm"
       ],
-      "forks": 11,
+      "forks": 17,
       "watchers": 4,
       "addedAt": "2026-07-15T22:28:33.020887+00:00"
     },
@@ -441,6 +441,75 @@
       "addedAt": "2026-07-15T22:28:33.020887+00:00"
     },
     {
+      "slug": "bull",
+      "name": "bull",
+      "fullName": "yurikuzn/bull",
+      "category": "UI Kits",
+      "relation": "listed",
+      "stars": 14,
+      "author": "yurikuzn",
+      "avatar": "https://avatars.githubusercontent.com/u/1006792?u=6fc19709853dc58fae4976e5c7b8b6b5c4ef00f9&v=4",
+      "desc": "Bullbone is a JavaScript front-end view framework for EspoCRM that provides nested views, a layout engine and Backbone.js–style events in the browser.",
+      "demo": null,
+      "repoUrl": "https://github.com/yurikuzn/bull",
+      "long1": "Front-end view framework for EspoCRM. Maintained by yurikuzn on GitHub, where it has earned 14 stars from the community.",
+      "long2": "Its topics on GitHub: espocrm.",
+      "descriptionMd": "# Introduction\nBull is a front-end view framework written in JavaScript that focuses on building modular, nested views for web applications. It provides a lightweight layout engine and event handling based on Backbone.js concepts. The library targets developers who need to compose complex user interfaces with reusable components.\n\n# Key Features\n- **Nested Views** – Create hierarchical view structures that can be rendered independently or together.\n- **Layout Engine** – Define flexible layouts for arranging child views within parent containers.\n- **Backbone-style Events** – Utilize event propagation and handling patterns familiar from Backbone.js to manage component communication.\n\n# Ecosystem and Community\nBull is documented in the EspoCRM developer guide, with a dedicated section on view development. The project’s source code resides on GitHub under the yurikuzn organization, and its build process uses npm scripts such as `npm run prepare` for bundling and `npm run build-test` for running test specifications.",
+      "stack": [
+        "JavaScript",
+        "Espocrm"
+      ],
+      "updated": "10 months ago",
+      "pushedAt": "2026-02-26T10:19:38+00:00",
+      "license": "AGPL-3.0",
+      "langs": [
+        {
+          "name": "JavaScript",
+          "pct": 95,
+          "size": 0
+        },
+        {
+          "name": "CSS",
+          "pct": 5,
+          "size": 0
+        },
+        {
+          "name": "Smarty",
+          "pct": 0,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/yurikuzn/bull/releases/tag/1.2.17",
+          "name": "1.2.17"
+        },
+        {
+          "url": "https://github.com/yurikuzn/bull/releases/tag/1.2.16",
+          "name": "1.2.16"
+        },
+        {
+          "url": "https://github.com/yurikuzn/bull/releases/tag/1.2.15",
+          "name": "1.2.15"
+        },
+        {
+          "url": "https://github.com/yurikuzn/bull/releases/tag/1.2.14",
+          "name": "1.2.14"
+        },
+        {
+          "url": "https://github.com/yurikuzn/bull/releases/tag/1.2.13",
+          "name": "1.2.13"
+        }
+      ],
+      "topics": [
+        "espocrm"
+      ],
+      "forks": 2,
+      "issues": 2,
+      "watchers": 2,
+      "addedAt": "2026-07-15T22:28:33.020887+00:00"
+    },
+    {
       "slug": "ext-mcp",
       "name": "ext-mcp",
       "fullName": "espocrm/ext-mcp",
@@ -462,8 +531,8 @@
         "Espocrm Extension",
         "Mcp"
       ],
-      "updated": "2 weeks ago",
-      "pushedAt": "2026-11-25T07:56:06+00:00",
+      "updated": "2 days ago",
+      "pushedAt": "2026-12-14T14:19:04+00:00",
       "license": "AGPL-3.0",
       "langs": [
         {
@@ -513,6 +582,7 @@
         "ai",
         "open-source"
       ],
+      "forks": 3,
       "addedAt": "2026-12-04T00:14:59.652758+00:00"
     },
     {
@@ -581,77 +651,8 @@
         "field",
         "espocrm-extension"
       ],
-      "forks": 3,
-      "watchers": 5,
-      "addedAt": "2026-07-15T22:28:33.020887+00:00"
-    },
-    {
-      "slug": "bull",
-      "name": "bull",
-      "fullName": "yurikuzn/bull",
-      "category": "UI Kits",
-      "relation": "listed",
-      "stars": 14,
-      "author": "yurikuzn",
-      "avatar": "https://avatars.githubusercontent.com/u/1006792?u=6fc19709853dc58fae4976e5c7b8b6b5c4ef00f9&v=4",
-      "desc": "Bullbone is a JavaScript front-end view framework for EspoCRM that provides nested views, a layout engine and Backbone.js–style events in the browser.",
-      "demo": null,
-      "repoUrl": "https://github.com/yurikuzn/bull",
-      "long1": "Front-end view framework for EspoCRM. Maintained by yurikuzn on GitHub, where it has earned 14 stars from the community.",
-      "long2": "Its topics on GitHub: espocrm.",
-      "descriptionMd": "# Introduction\nBull is a front-end view framework written in JavaScript that focuses on building modular, nested views for web applications. It provides a lightweight layout engine and event handling based on Backbone.js concepts. The library targets developers who need to compose complex user interfaces with reusable components.\n\n# Key Features\n- **Nested Views** – Create hierarchical view structures that can be rendered independently or together.\n- **Layout Engine** – Define flexible layouts for arranging child views within parent containers.\n- **Backbone-style Events** – Utilize event propagation and handling patterns familiar from Backbone.js to manage component communication.\n\n# Ecosystem and Community\nBull is documented in the EspoCRM developer guide, with a dedicated section on view development. The project’s source code resides on GitHub under the yurikuzn organization, and its build process uses npm scripts such as `npm run prepare` for bundling and `npm run build-test` for running test specifications.",
-      "stack": [
-        "JavaScript",
-        "Espocrm"
-      ],
-      "updated": "9 months ago",
-      "pushedAt": "2026-02-26T10:19:38+00:00",
-      "license": "AGPL-3.0",
-      "langs": [
-        {
-          "name": "JavaScript",
-          "pct": 95,
-          "size": 0
-        },
-        {
-          "name": "CSS",
-          "pct": 5,
-          "size": 0
-        },
-        {
-          "name": "Smarty",
-          "pct": 0,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/yurikuzn/bull/releases/tag/1.2.17",
-          "name": "1.2.17"
-        },
-        {
-          "url": "https://github.com/yurikuzn/bull/releases/tag/1.2.16",
-          "name": "1.2.16"
-        },
-        {
-          "url": "https://github.com/yurikuzn/bull/releases/tag/1.2.15",
-          "name": "1.2.15"
-        },
-        {
-          "url": "https://github.com/yurikuzn/bull/releases/tag/1.2.14",
-          "name": "1.2.14"
-        },
-        {
-          "url": "https://github.com/yurikuzn/bull/releases/tag/1.2.13",
-          "name": "1.2.13"
-        }
-      ],
-      "topics": [
-        "espocrm"
-      ],
       "forks": 2,
-      "issues": 2,
-      "watchers": 2,
+      "watchers": 5,
       "addedAt": "2026-07-15T22:28:33.020887+00:00"
     },
     {
@@ -725,9 +726,81 @@
         "espocrm-extension",
         "ui"
       ],
-      "forks": 5,
+      "forks": 4,
       "issues": 5,
       "watchers": 4,
+      "addedAt": "2026-07-15T22:28:33.020887+00:00"
+    },
+    {
+      "slug": "ext-dark-theme",
+      "name": "ext-dark-theme",
+      "fullName": "dubas-pro/ext-dark-theme",
+      "category": "UI Kits",
+      "relation": "listed",
+      "stars": 11,
+      "author": "dubas-pro",
+      "avatar": "https://avatars.githubusercontent.com/u/27334252?v=4",
+      "desc": "Dubas-pro/ext-dark-theme provides a dark theme for EspoCRM, adapted by devs from devcrm.it and built on the default EspoCRM theme, offering improved UI consistency and usability.",
+      "demo": "https://devcrm.it/dark-theme",
+      "repoUrl": "https://github.com/dubas-pro/ext-dark-theme",
+      "long1": "Dark theme for EspoCRM adjusted by devs from devcrm.it. Theme created from the default EspoCRM theme. Maintained by dubas-pro on GitHub, where it has earned 11 stars from the community.",
+      "long2": "It is actively developed, with work around espocrm, theme, dark-theme.",
+      "descriptionMd": "# Introduction\nThe **ext-dark-theme** extension provides a dark visual style for web applications. It focuses on improving readability and reducing eye strain by applying a dark color palette to the user interface. The latest release, version 2.1.0, was published on March 6 2023 and includes several bug fixes that enhance overall usability. Developers looking to add a dark theme to their project can download the extension from the official site and integrate it directly into their existing codebase.\n\n# Key Features\n- **Dark Color Scheme** – Applies a consistent dark background with contrasting text throughout the application, improving visibility in low-light environments.\n- **UI Element Adjustments** – Fixes gaps between the navigation bar and main content area, ensuring a cohesive layout.\n- **Button Stability** – Resolves issues where buttons became stuck or unresponsive after certain interactions.\n- **Form Field Compatibility** – Corrects the display of radio button fields so they render properly in dark mode.\n- **Calendar Styling** – Enhances calendar background colors and overall appearance for better readability.\n- **Email Folder Background** – Fixes background rendering when moving an email to a new folder, maintaining visual consistency.\n- **Login Page Theme** – Applies the dark theme to the login page, providing a uniform look from the first interaction.\n\nThese improvements were delivered in the 2.1.0 update and are available for download at https://devcrm.it/download/?file=65fe4158-d761-44cc-88b5-c9b51f3c8a2e. The extension is distributed as a single package that can be added to an existing project with minimal configuration changes, allowing developers to switch between light and dark modes without extensive refactoring.",
+      "stack": [
+        "Less",
+        "Espocrm",
+        "Theme",
+        "Dark Theme"
+      ],
+      "updated": "4 weeks ago",
+      "pushedAt": "2026-11-22T07:18:56+00:00",
+      "license": "GPL-3.0",
+      "langs": [
+        {
+          "name": "Less",
+          "pct": 75,
+          "size": 0
+        },
+        {
+          "name": "JavaScript",
+          "pct": 13,
+          "size": 0
+        },
+        {
+          "name": "PHP",
+          "pct": 12,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/dubas-pro/ext-dark-theme/releases/tag/2.6.0",
+          "name": "2.6.0"
+        },
+        {
+          "url": "https://github.com/dubas-pro/ext-dark-theme/releases/tag/2.4.0",
+          "name": "2.4.0"
+        },
+        {
+          "url": "https://github.com/dubas-pro/ext-dark-theme/releases/tag/2.2.0",
+          "name": "2.2.0"
+        },
+        {
+          "url": "https://github.com/dubas-pro/ext-dark-theme/releases/tag/2.1.0",
+          "name": "2.1.0"
+        },
+        {
+          "url": "https://github.com/dubas-pro/ext-dark-theme/releases/tag/2.0.0",
+          "name": "2.0.0"
+        }
+      ],
+      "topics": [
+        "espocrm",
+        "theme",
+        "dark-theme"
+      ],
+      "forks": 1,
+      "watchers": 2,
       "addedAt": "2026-07-15T22:28:33.020887+00:00"
     },
     {
@@ -788,78 +861,6 @@
         "sharing",
         "filesharing",
         "espocrm-extension"
-      ],
-      "forks": 1,
-      "watchers": 2,
-      "addedAt": "2026-07-15T22:28:33.020887+00:00"
-    },
-    {
-      "slug": "ext-dark-theme",
-      "name": "ext-dark-theme",
-      "fullName": "dubas-pro/ext-dark-theme",
-      "category": "UI Kits",
-      "relation": "listed",
-      "stars": 11,
-      "author": "dubas-pro",
-      "avatar": "https://avatars.githubusercontent.com/u/27334252?v=4",
-      "desc": "Dubas-pro/ext-dark-theme provides a dark theme for EspoCRM, adapted by devs from devcrm.it and built on the default EspoCRM theme, offering improved UI consistency and usability.",
-      "demo": "https://devcrm.it/dark-theme",
-      "repoUrl": "https://github.com/dubas-pro/ext-dark-theme",
-      "long1": "Dark theme for EspoCRM adjusted by devs from devcrm.it. Theme created from the default EspoCRM theme. Maintained by dubas-pro on GitHub, where it has earned 11 stars from the community.",
-      "long2": "It is actively developed, with work around espocrm, theme, dark-theme.",
-      "descriptionMd": "# Introduction\nThe **ext-dark-theme** extension provides a dark visual style for web applications. It focuses on improving readability and reducing eye strain by applying a dark color palette to the user interface. The latest release, version 2.1.0, was published on March 6 2023 and includes several bug fixes that enhance overall usability. Developers looking to add a dark theme to their project can download the extension from the official site and integrate it directly into their existing codebase.\n\n# Key Features\n- **Dark Color Scheme** – Applies a consistent dark background with contrasting text throughout the application, improving visibility in low-light environments.\n- **UI Element Adjustments** – Fixes gaps between the navigation bar and main content area, ensuring a cohesive layout.\n- **Button Stability** – Resolves issues where buttons became stuck or unresponsive after certain interactions.\n- **Form Field Compatibility** – Corrects the display of radio button fields so they render properly in dark mode.\n- **Calendar Styling** – Enhances calendar background colors and overall appearance for better readability.\n- **Email Folder Background** – Fixes background rendering when moving an email to a new folder, maintaining visual consistency.\n- **Login Page Theme** – Applies the dark theme to the login page, providing a uniform look from the first interaction.\n\nThese improvements were delivered in the 2.1.0 update and are available for download at https://devcrm.it/download/?file=65fe4158-d761-44cc-88b5-c9b51f3c8a2e. The extension is distributed as a single package that can be added to an existing project with minimal configuration changes, allowing developers to switch between light and dark modes without extensive refactoring.",
-      "stack": [
-        "Less",
-        "Espocrm",
-        "Theme",
-        "Dark Theme"
-      ],
-      "updated": "3 weeks ago",
-      "pushedAt": "2026-11-22T07:18:56+00:00",
-      "license": "GPL-3.0",
-      "langs": [
-        {
-          "name": "Less",
-          "pct": 75,
-          "size": 0
-        },
-        {
-          "name": "JavaScript",
-          "pct": 13,
-          "size": 0
-        },
-        {
-          "name": "PHP",
-          "pct": 12,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/dubas-pro/ext-dark-theme/releases/tag/2.6.0",
-          "name": "2.6.0"
-        },
-        {
-          "url": "https://github.com/dubas-pro/ext-dark-theme/releases/tag/2.4.0",
-          "name": "2.4.0"
-        },
-        {
-          "url": "https://github.com/dubas-pro/ext-dark-theme/releases/tag/2.2.0",
-          "name": "2.2.0"
-        },
-        {
-          "url": "https://github.com/dubas-pro/ext-dark-theme/releases/tag/2.1.0",
-          "name": "2.1.0"
-        },
-        {
-          "url": "https://github.com/dubas-pro/ext-dark-theme/releases/tag/2.0.0",
-          "name": "2.0.0"
-        }
-      ],
-      "topics": [
-        "espocrm",
-        "theme",
-        "dark-theme"
       ],
       "forks": 1,
       "watchers": 2,
@@ -1040,46 +1041,6 @@
       "addedAt": "2026-07-15T22:28:33.020887+00:00"
     },
     {
-      "slug": "ext-public-attachment",
-      "name": "ext-public-attachment",
-      "fullName": "dubas-pro/ext-public-attachment",
-      "category": "Libraries",
-      "relation": "listed",
-      "stars": 8,
-      "author": "dubas-pro",
-      "avatar": "https://avatars.githubusercontent.com/u/27334252?v=4",
-      "desc": "dubas-pro/ext-public-attachment is an EspoCRM extension that enables users to share files directly with clients through secure public links and can be embedded in emails.",
-      "demo": "https://devcrm.it",
-      "repoUrl": "https://github.com/dubas-pro/ext-public-attachment",
-      "long1": "The extension created by devcrm.it to EspoCRM. The extension let you share files with your clients. Maintained by dubas-pro on GitHub, where it has earned 8 stars from the community.",
-      "long2": "Its topics on GitHub: espocrm, extension.",
-      "descriptionMd": "# Introduction\next-public-attachment is a lightweight PHP extension that adds the ability to share attachments via public URLs. It is designed for developers who need to expose files stored in a CRM system without requiring authentication or complex permission handling. The extension works by generating secure, time-limited links that can be embedded in emails, web pages, or shared with external partners.\n\nThe project targets teams that use file sharing as part of their workflow but want to keep the process simple and integrated into their existing PHP codebase. By providing a clear API for creating, validating, and revoking public URLs, ext-public-attachment removes the need for custom scripts or third-party hosting services.\n\n# Key Features\n* **Public URL Generation** – Create short, unique links that point directly to an attachment file. The link can be configured with an optional expiration timestamp.\n* **Secure Access Control** – Links are signed with a server-side secret, preventing tampering and ensuring only valid URLs can download the file.\n* **Expiration Handling** – Attachments can be set to expire after a defined period (e.g., 24 hours). Once expired, the URL returns a 404 response automatically.\n* **Download Tracking** – The extension logs each access attempt, allowing administrators to audit usage and detect potential abuse.\n* **Customizable Storage Paths** – Files are served from configurable directories, making it easy to integrate with existing storage solutions such as local filesystem or cloud buckets.\n* **Error Handling** – Graceful responses for missing files, expired links, or invalid signatures help maintain a smooth user experience.\n* **Minimal Dependencies** – The code relies only on core PHP functions and the standard SPL, ensuring compatibility across most hosting environments.\n\n# Ecosystem and Community\nThe extension is released under an open-source license that permits modification and redistribution. Documentation is available in Markdown format within the repository, covering installation steps, configuration options, and example usage snippets. A dedicated issue tracker allows users to report bugs or request enhancements, while pull requests are accepted for improvements that follow the project's coding style.\n\nThe project integrates naturally with any PHP-based CRM or content management system that stores attachments on disk. Because it does not depend on a specific framework, developers can embed it into existing applications without refactoring their codebase.\n\n# Use Cases\n* **External Reporting** – Share PDF reports with clients via a single link that expires after delivery.\n* **Marketing Campaigns** – Distribute promotional assets (images, videos) to partners or social media platforms without exposing the underlying file system.\n* **Support Ticketing** – Provide customers with temporary access to log files or screenshots attached to support tickets.\n* **Event Registrations** – Offer downloadable event materials that are only available for a limited time after registration.\n\nThese scenarios demonstrate how ext-public-attachment simplifies file distribution while maintaining security and auditability.",
-      "stack": [
-        "PHP",
-        "Espocrm",
-        "Extension"
-      ],
-      "updated": "6 years ago",
-      "pushedAt": "2020-12-07T17:30:24+00:00",
-      "license": "GPL-3.0",
-      "langs": [
-        {
-          "name": "PHP",
-          "pct": 100,
-          "size": 0
-        }
-      ],
-      "versions": [],
-      "topics": [
-        "espocrm",
-        "extension"
-      ],
-      "forks": 1,
-      "issues": 1,
-      "watchers": 1,
-      "addedAt": "2026-07-15T22:28:33.020887+00:00"
-    },
-    {
       "slug": "espocrm-comments-extension",
       "name": "espocrm-comments-extension",
       "fullName": "mozkomor05/espocrm-comments-extension",
@@ -1144,6 +1105,46 @@
       "forks": 2,
       "issues": 2,
       "watchers": 2,
+      "addedAt": "2026-07-15T22:28:33.020887+00:00"
+    },
+    {
+      "slug": "ext-public-attachment",
+      "name": "ext-public-attachment",
+      "fullName": "dubas-pro/ext-public-attachment",
+      "category": "Libraries",
+      "relation": "listed",
+      "stars": 8,
+      "author": "dubas-pro",
+      "avatar": "https://avatars.githubusercontent.com/u/27334252?v=4",
+      "desc": "dubas-pro/ext-public-attachment is an EspoCRM extension that enables users to share files directly with clients through secure public links and can be embedded in emails.",
+      "demo": "https://devcrm.it",
+      "repoUrl": "https://github.com/dubas-pro/ext-public-attachment",
+      "long1": "The extension created by devcrm.it to EspoCRM. The extension let you share files with your clients. Maintained by dubas-pro on GitHub, where it has earned 8 stars from the community.",
+      "long2": "Its topics on GitHub: espocrm, extension.",
+      "descriptionMd": "# Introduction\next-public-attachment is a lightweight PHP extension that adds the ability to share attachments via public URLs. It is designed for developers who need to expose files stored in a CRM system without requiring authentication or complex permission handling. The extension works by generating secure, time-limited links that can be embedded in emails, web pages, or shared with external partners.\n\nThe project targets teams that use file sharing as part of their workflow but want to keep the process simple and integrated into their existing PHP codebase. By providing a clear API for creating, validating, and revoking public URLs, ext-public-attachment removes the need for custom scripts or third-party hosting services.\n\n# Key Features\n* **Public URL Generation** – Create short, unique links that point directly to an attachment file. The link can be configured with an optional expiration timestamp.\n* **Secure Access Control** – Links are signed with a server-side secret, preventing tampering and ensuring only valid URLs can download the file.\n* **Expiration Handling** – Attachments can be set to expire after a defined period (e.g., 24 hours). Once expired, the URL returns a 404 response automatically.\n* **Download Tracking** – The extension logs each access attempt, allowing administrators to audit usage and detect potential abuse.\n* **Customizable Storage Paths** – Files are served from configurable directories, making it easy to integrate with existing storage solutions such as local filesystem or cloud buckets.\n* **Error Handling** – Graceful responses for missing files, expired links, or invalid signatures help maintain a smooth user experience.\n* **Minimal Dependencies** – The code relies only on core PHP functions and the standard SPL, ensuring compatibility across most hosting environments.\n\n# Ecosystem and Community\nThe extension is released under an open-source license that permits modification and redistribution. Documentation is available in Markdown format within the repository, covering installation steps, configuration options, and example usage snippets. A dedicated issue tracker allows users to report bugs or request enhancements, while pull requests are accepted for improvements that follow the project's coding style.\n\nThe project integrates naturally with any PHP-based CRM or content management system that stores attachments on disk. Because it does not depend on a specific framework, developers can embed it into existing applications without refactoring their codebase.\n\n# Use Cases\n* **External Reporting** – Share PDF reports with clients via a single link that expires after delivery.\n* **Marketing Campaigns** – Distribute promotional assets (images, videos) to partners or social media platforms without exposing the underlying file system.\n* **Support Ticketing** – Provide customers with temporary access to log files or screenshots attached to support tickets.\n* **Event Registrations** – Offer downloadable event materials that are only available for a limited time after registration.\n\nThese scenarios demonstrate how ext-public-attachment simplifies file distribution while maintaining security and auditability.",
+      "stack": [
+        "PHP",
+        "Espocrm",
+        "Extension"
+      ],
+      "updated": "6 years ago",
+      "pushedAt": "2020-12-07T17:30:24+00:00",
+      "license": "GPL-3.0",
+      "langs": [
+        {
+          "name": "PHP",
+          "pct": 100,
+          "size": 0
+        }
+      ],
+      "versions": [],
+      "topics": [
+        "espocrm",
+        "extension"
+      ],
+      "forks": 1,
+      "issues": 1,
+      "watchers": 1,
       "addedAt": "2026-07-15T22:28:33.020887+00:00"
     },
     {
@@ -1217,72 +1218,6 @@
       "addedAt": "2026-07-15T22:28:33.020887+00:00"
     },
     {
-      "slug": "barcode-scanner-field",
-      "name": "barcode-scanner-field",
-      "fullName": "tgranqvist/barcode-scanner-field",
-      "category": "Libraries",
-      "relation": "listed",
-      "stars": 7,
-      "author": "tgranqvist",
-      "avatar": "https://avatars.githubusercontent.com/u/24589919?v=4",
-      "desc": "tgranqvist/barcode-scanner-field is an Espo CRM extension that adds a barcode scanner field, enabling camera-based scanning, required-field enforcement and personal-data marking while supporting HTTPS permissions.",
-      "demo": null,
-      "repoUrl": "https://github.com/tgranqvist/barcode-scanner-field",
-      "long1": "Espo CRM barcode scanner extension. Maintained by tgranqvist on GitHub, where it has earned 7 stars from the community.",
-      "long2": "Its topics on GitHub: espocrm, extension.",
-      "descriptionMd": "# Introduction\nbarcode-scanner-field is a JavaScript extension that adds a barcode scanning field to web forms. It enables users to capture barcodes directly from a device camera and populate the form field with the decoded value. The extension supports setting the field as required and marking it as containing personal data, making it suitable for applications that need compliance with privacy regulations.\n\n# Key Features\n- **Barcode scanning** – Uses the ZXing browser library to read common barcode formats through the device’s camera.\n- **Camera permission handling** – Requires HTTPS hosting and proper Permissions-Policy headers (e.g., `camera=(self)`) so browsers grant camera access.\n- **Required field support** – The scanned value can be enforced as mandatory before form submission.\n- **Personal data flag** – Allows developers to mark the field for privacy compliance purposes.\n- **Audio feedback** – Plays a store-scanner beep sound from Freesound when a barcode is successfully read, enhancing user experience.\n- **Development template integration** – Built with the Espo extension template, which provides scaffolding and tooling for rapid development on Windows environments.\n\n# Ecosystem and Community\nThe project relies on several open-source resources:\n- **Espo extension template** – Supplies the foundational structure for creating extensions in a consistent manner.\n- **ZXing browser layer** – Handles decoding of barcode images captured from the camera.\n- **Freesound beep clip** – Provides an audible cue upon successful scan, sourced from Pixabay’s store scanner beep.\n\nDocumentation is available through the repository README and linked resources. The extension is distributed under the standard open-source license used by its dependencies, ensuring compatibility with other projects that adopt similar libraries.",
-      "stack": [
-        "JavaScript",
-        "Espocrm",
-        "Extension"
-      ],
-      "updated": "1 year ago",
-      "pushedAt": "2025-12-01T10:37:26+00:00",
-      "license": "CC0-1.0",
-      "langs": [
-        {
-          "name": "JavaScript",
-          "pct": 46,
-          "size": 0
-        },
-        {
-          "name": "Smarty",
-          "pct": 35,
-          "size": 0
-        },
-        {
-          "name": "PHP",
-          "pct": 19,
-          "size": 0
-        }
-      ],
-      "versions": [
-        {
-          "url": "https://github.com/tgranqvist/barcode-scanner-field/releases/tag/v1.3.0",
-          "name": "v1.3.0"
-        },
-        {
-          "url": "https://github.com/tgranqvist/barcode-scanner-field/releases/tag/v1.2.0",
-          "name": "v1.2.0"
-        },
-        {
-          "url": "https://github.com/tgranqvist/barcode-scanner-field/releases/tag/v1.1.1",
-          "name": "v1.1.1"
-        },
-        {
-          "url": "https://github.com/tgranqvist/barcode-scanner-field/releases/tag/v1.0.0",
-          "name": "v1.0.0"
-        }
-      ],
-      "topics": [
-        "espocrm",
-        "extension"
-      ],
-      "forks": 1,
-      "issues": 3,
-      "addedAt": "2026-07-15T22:28:33.020887+00:00"
-    },
-    {
       "slug": "dockerised-espocrm",
       "name": "dockerised-espocrm",
       "fullName": "theBuzzyCoder/dockerised-espocrm",
@@ -1352,6 +1287,72 @@
       "addedAt": "2026-07-15T22:28:33.020887+00:00"
     },
     {
+      "slug": "barcode-scanner-field",
+      "name": "barcode-scanner-field",
+      "fullName": "tgranqvist/barcode-scanner-field",
+      "category": "Libraries",
+      "relation": "listed",
+      "stars": 7,
+      "author": "tgranqvist",
+      "avatar": "https://avatars.githubusercontent.com/u/24589919?v=4",
+      "desc": "tgranqvist/barcode-scanner-field is an Espo CRM extension that adds a barcode scanner field, enabling camera-based scanning, required-field enforcement and personal-data marking while supporting HTTPS permissions.",
+      "demo": null,
+      "repoUrl": "https://github.com/tgranqvist/barcode-scanner-field",
+      "long1": "Espo CRM barcode scanner extension. Maintained by tgranqvist on GitHub, where it has earned 7 stars from the community.",
+      "long2": "Its topics on GitHub: espocrm, extension.",
+      "descriptionMd": "# Introduction\nbarcode-scanner-field is a JavaScript extension that adds a barcode scanning field to web forms. It enables users to capture barcodes directly from a device camera and populate the form field with the decoded value. The extension supports setting the field as required and marking it as containing personal data, making it suitable for applications that need compliance with privacy regulations.\n\n# Key Features\n- **Barcode scanning** – Uses the ZXing browser library to read common barcode formats through the device’s camera.\n- **Camera permission handling** – Requires HTTPS hosting and proper Permissions-Policy headers (e.g., `camera=(self)`) so browsers grant camera access.\n- **Required field support** – The scanned value can be enforced as mandatory before form submission.\n- **Personal data flag** – Allows developers to mark the field for privacy compliance purposes.\n- **Audio feedback** – Plays a store-scanner beep sound from Freesound when a barcode is successfully read, enhancing user experience.\n- **Development template integration** – Built with the Espo extension template, which provides scaffolding and tooling for rapid development on Windows environments.\n\n# Ecosystem and Community\nThe project relies on several open-source resources:\n- **Espo extension template** – Supplies the foundational structure for creating extensions in a consistent manner.\n- **ZXing browser layer** – Handles decoding of barcode images captured from the camera.\n- **Freesound beep clip** – Provides an audible cue upon successful scan, sourced from Pixabay’s store scanner beep.\n\nDocumentation is available through the repository README and linked resources. The extension is distributed under the standard open-source license used by its dependencies, ensuring compatibility with other projects that adopt similar libraries.",
+      "stack": [
+        "JavaScript",
+        "Espocrm",
+        "Extension"
+      ],
+      "updated": "1 year ago",
+      "pushedAt": "2025-12-01T10:37:26+00:00",
+      "license": "CC0-1.0",
+      "langs": [
+        {
+          "name": "JavaScript",
+          "pct": 46,
+          "size": 0
+        },
+        {
+          "name": "Smarty",
+          "pct": 35,
+          "size": 0
+        },
+        {
+          "name": "PHP",
+          "pct": 19,
+          "size": 0
+        }
+      ],
+      "versions": [
+        {
+          "url": "https://github.com/tgranqvist/barcode-scanner-field/releases/tag/v1.3.0",
+          "name": "v1.3.0"
+        },
+        {
+          "url": "https://github.com/tgranqvist/barcode-scanner-field/releases/tag/v1.2.0",
+          "name": "v1.2.0"
+        },
+        {
+          "url": "https://github.com/tgranqvist/barcode-scanner-field/releases/tag/v1.1.1",
+          "name": "v1.1.1"
+        },
+        {
+          "url": "https://github.com/tgranqvist/barcode-scanner-field/releases/tag/v1.0.0",
+          "name": "v1.0.0"
+        }
+      ],
+      "topics": [
+        "espocrm",
+        "extension"
+      ],
+      "forks": 1,
+      "issues": 3,
+      "addedAt": "2026-07-15T22:28:33.020887+00:00"
+    },
+    {
       "slug": "copy-lead-notes",
       "name": "copy-lead-notes",
       "fullName": "Kharg/copy-lead-notes",
@@ -1408,7 +1409,7 @@
         "stream",
         "espocrm-extension"
       ],
-      "forks": 2,
+      "forks": 1,
       "issues": 2,
       "watchers": 2,
       "addedAt": "2026-07-15T22:28:33.020887+00:00"
